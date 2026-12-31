@@ -1,0 +1,39 @@
+# Augury Adept: Black Lotus (blue) pays {1}{W/U}{W/U} on turn 3, and the Adept attacks on turn 5 with no blocker. The turn-3 and
+# turn-5 draws are Islands, so the revealed top card is Tidings (mana value 5): Bot1 gains 5 (20 -> 25) and puts Tidings in hand.
+# Bot2 takes 2 (20 -> 18).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Augury Adept
+Island x4
+Island
+Island
+Tidings
+Island x8
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Augury Adept.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Attack(Augury Adept > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 18
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 8
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Island; Augury Adept

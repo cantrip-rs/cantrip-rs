@@ -1,0 +1,40 @@
+# Augury Adept: Bot2 casts Phyrexian Walker (0/3) on turn 4 and blocks the Adept on turn 5. The Adept deals no combat damage to a
+# player, so nothing is revealed: Bot1 stays at 20, Bot2 stays at 20, and the Tidings stays on top of Bot1's library.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Augury Adept
+Island x4
+Island
+Island
+Tidings
+Island x8
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Augury Adept.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Augury Adept > Bot2)
+Bot2.Block(Phyrexian Walker > Augury Adept)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 9
+Bot2.Battlefield = Phyrexian Walker
