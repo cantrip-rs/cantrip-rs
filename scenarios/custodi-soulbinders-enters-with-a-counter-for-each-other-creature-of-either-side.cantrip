@@ -1,0 +1,42 @@
+# Custodi Soulbinders {3}{W} 0/0: "This creature enters with X +1/+1 counters on it, where X is the number of other creatures on the
+# battlefield." Turn 1 Bot1 casts its Ornithopter (one creature of its own) and keeps Black Lotus. Bot2 casts two Ornithopters on turn 2.
+# On turn 3 Bot1 plays an Island (a land, not counted) and casts Custodi with the Lotus's WWW and a Plains. Three other creatures: one of
+# Bot1's and two of Bot2's: so it enters with 3 counters and is a 3/3. Custodi itself is not counted (it is not yet on the battlefield).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Ornithopter
+Custodi Soulbinders
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Custodi Soulbinders.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Custodi Soulbinders.Power = 3
+Bot1.Battlefield.Custodi Soulbinders.Toughness = 3
+Bot1.Battlefield.Custodi Soulbinders.Counters.PlusOnePlusOne = 3
