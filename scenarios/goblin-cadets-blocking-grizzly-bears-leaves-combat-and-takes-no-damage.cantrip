@@ -1,0 +1,46 @@
+# Goblin Cadets blocks Grizzly Bears, then goes to the opponent and leaves combat (CR 506.4, 509.1h): the Bears stays blocked, deals no
+# damage to the player, and takes no damage, because the Cadets is no longer a blocker. Without the removal the 2/1 Cadets would trade with the 2/2 Bears.
+[Bot1 Deck]
+Goblin Cadets
+Mountain x20
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Goblin Cadets.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Goblin Cadets > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 4
+Bot2.Battlefield.Grizzly Bears.Power = 2
