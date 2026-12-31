@@ -1,0 +1,47 @@
+# Cloudgoat Ranger attacks on turn 3 and its ability taps the three Kithkin Soldiers. A second activation in the same combat has no
+# untapped Kithkin to pay with and is refused; the attacker keeps only the first +2/+0, so Bot2 takes 5 and no more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Cloudgoat Ranger
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cloudgoat Ranger.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cloudgoat Ranger > Bot2)
+Bot1.Battlefield.Cloudgoat Ranger.Activate
+! Bot1.Battlefield.Cloudgoat Ranger.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
