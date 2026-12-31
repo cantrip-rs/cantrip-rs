@@ -1,25 +1,8 @@
-use cantrip_api::select::{Choice, LargestFn, SelectFn, Verdict, set_part};
 use cantrip_api::*;
 use cantrip_mechanics::{choose, select, targets};
 use cantrip_oracle as oracle;
 
-/// "Controlled by the same opponent" (CR 109.4, 115.1): the creatures chosen all have one controller. Judged again as the spell
-/// resolves, a creature that has left read as it last was (CR 608.2b).
-fn same_controller(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    let first = choice.selected.first().map(|&c| q.controller(c));
-    let complete = choice.selected.iter().all(|&c| Some(q.controller(c)) == first);
-    let addable = Bits::of(choice.candidates.len(), |i| first.is_none_or(|p| q.controller(choice.candidates[i]) == p));
-    Verdict { complete, addable }
-}
-
-/// A largest set the rule allows: the creatures of the controller who has the most.
-fn largest_same_controller(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
-    let owned = |c: ObjectId| choice.candidates.iter().filter(|&&o| q.controller(o) == q.controller(c)).count() as u64;
-    let best = choice.candidates.iter().copied().max_by_key(|&c| owned(c));
-    best.map_or_else(Vec::new, |b| choice.candidates.iter().copied().filter(|&o| q.controller(o) == q.controller(b)).collect())
-}
-
-const SAME_CONTROLLER: Part = set_part(&(same_controller as SelectFn), &(largest_same_controller as LargestFn), 0, "controlled by the same opponent");
+const SAME_CONTROLLER: select::Part = targets::controlled_by_one("controlled by the same opponent");
 
 /// "That player chooses one of those creatures. Trial of Agony deals 5 damage to that creature, and the other can't block this turn"
 /// (CR 608.2d, 509.1b): the creatures still legal as it resolves (CR 608.2b; ruling 2024-09-20: with one left, its controller

@@ -1,0 +1,74 @@
+# Silversmote Ghoul returns from the graveyard tapped at the beginning of your end step only if you gained 3 or more life
+# that turn (CR 603.4, 119.3): on turn 3 nothing was gained, on turn 5 Soul Warden gains 2 (two tokens), on turn 7 Healing
+# Salve gains 3 and Lightning Bolt then takes 3, which doesn't matter (the ruling). The Ghoul's own ability draws a card for
+# {1}{B} and sacrificing it.
+
+[Bot1 Deck]
+Silversmote Ghoul
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Soul Warden
+Raise the Alarm
+Healing Salve
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Silversmote Ghoul.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Silversmote Ghoul.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Silversmote Ghoul.Power = 3
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raise the Alarm.Cast
+[T5 Bot1.End]
+? Bot1.Life = 22
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Silversmote Ghoul.Tapped = true
+Bot1.Battlefield.Silversmote Ghoul.Power = 3
+Bot1.Battlefield.Silversmote Ghoul.Toughness = 1
+Bot1.Battlefield.Silversmote Ghoul.Subtypes = Vampire; Zombie

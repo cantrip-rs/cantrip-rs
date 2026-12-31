@@ -1,0 +1,120 @@
+# Feather, the Redeemed: Giant Growth on Bot1's own creature is exiled instead of put into the graveyard as it resolves and
+# returns to hand at the next end step (CR 614.1a, 603.7); one at Bot2's Grizzly Bears goes to the graveyard, and one Bot2
+# counters does too (the ruling). On turn 9 Unsummon returns Feather with a Growth on Memnite still on the stack: the Growth
+# and the Unsummon are still exiled and returned though Feather has left (the ruling).
+
+[Bot1 Deck]
+Feather, the Redeemed
+Giant Growth
+Giant Growth
+Giant Growth
+Mox Ruby
+Mox Pearl
+Black Lotus
+Mox Emerald
+Memnite
+Mox Sapphire
+Unsummon
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Mox Emerald
+Mox Sapphire
+Island
+Counterspell
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Feather, the Redeemed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth#1.Cast(Feather, the Redeemed)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Giant Growth
+? Bot1.Battlefield.Feather, the Redeemed.Power = 6
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Giant Growth; Giant Growth; Giant Growth
+? Exile =
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth#1.Cast(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Giant Growth; Black Lotus
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth#1.Cast(Feather, the Redeemed)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Giant Growth)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Giant Growth; Giant Growth; Black Lotus
+[T7 Bot1.End]
+? Bot1.Graveyard = Giant Growth; Giant Growth; Black Lotus
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Feather, the Redeemed)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+[T9 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Feather, the Redeemed; Giant Growth; Unsummon
+Bot1.Graveyard = Giant Growth; Giant Growth; Black Lotus
+Exile =

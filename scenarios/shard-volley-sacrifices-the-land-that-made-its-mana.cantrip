@@ -1,0 +1,29 @@
+# Shard Volley: "As an additional cost to cast this spell, sacrifice a land." (CR 118.8, 601.2h). With {R} from a Mox Ruby but
+# no land it cannot be cast; with a Mountain it is paid by the Mountain's own mana and the Mountain is sacrificed. It deals
+# 3 damage to Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Shard Volley
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Hand.Shard Volley.Cast(Bot2; Cost: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shard Volley.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Graveyard = Shard Volley; Mountain

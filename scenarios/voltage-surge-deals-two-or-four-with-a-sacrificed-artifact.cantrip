@@ -1,0 +1,64 @@
+# Voltage Surge: 2 damage, or 4 when an artifact was sacrificed as its additional cost. The first Surge is cast without it on
+# Bot2's Giant Spider (2/4): 2 damage, it lives. The second sacrifices Bot1's Ornithopter: 4 damage on a second Spider.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ornithopter
+Voltage Surge
+Voltage Surge
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Giant Spider
+Giant Spider
+Mox Emerald
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Voltage Surge.Cast
+Bot1.Modes(without)
+Bot1.Target(Bot2.Battlefield.Giant Spider#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Giant Spider#1.Damage = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Voltage Surge.Cast
+Bot1.Modes(Sacrifice an)
+Bot1.Target(Bot2.Battlefield.Giant Spider#2)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Giant Spider.Damage = 2
+Bot2.Graveyard = Giant Spider; Black Lotus; Black Lotus
+Bot1.Graveyard = Voltage Surge; Ornithopter; Black Lotus; Voltage Surge

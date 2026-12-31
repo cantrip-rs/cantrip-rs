@@ -18,14 +18,14 @@ pub fn permissions_for<'a>(cx: &'a Cx, card: ObjectId, player: PlayerId) -> impl
 
 /// Uses up the "a card" permission (`Playable::ExiledWith { one: true }`) that `player` plays or casts `card` by, as it is
 /// played and while the card is still where the permission covers it: one card is all it lets be played. Of two that are
-/// the same - two of one ability's triggers - one is used. "One of those cards" (`PlayGrant::one_of`) is used up as a whole: the
-/// permissions for the others of its group end, and the one for `card` ends as it moves.
+/// the same - two of one ability's triggers - one is used. Of "one of those cards" and "up to two of those cards" (`PlayGrant::among`)
+/// one of the number is used up, and with the last of it the permissions for the others of the group end.
 pub(crate) fn use_up_permission(cx: &mut Cx, card: ObjectId, player: PlayerId, by: Option<Grant>) {
     let Some(by) = by else { return };
     let s = cx.s();
-    let group = s.permissions.iter().find(|p| p.grant.one_of.is_some() && p.player == player && p.by == by && s.permission_covers(p, card));
-    if let Some(one_of) = group.map(|p| p.grant.one_of) {
-        cx.st().permissions_retain(|p| p.grant.one_of != one_of || p.player != player || p.what == Playable::Card(card));
+    let mut named = s.permissions.iter().filter(|p| p.player == player && p.by == by && s.permission_covers(p, card));
+    if let Some(among) = named.find_map(|p| p.grant.among) {
+        cx.st().permission_group_played(among, player, card);
         return;
     }
     let Some(at) = s.permissions.iter().position(|p| {
