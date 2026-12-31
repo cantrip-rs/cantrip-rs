@@ -1,0 +1,52 @@
+# Bot2 discards one unplayed Island at its turn-4 cleanup (CR 514.1), so its graveyard holds the Ornithopter and that Island.
+# Wight of Precinct Six ({1}{B}): +1/+1 for each creature card in your opponents' graveyards (CR 613.4c). Bot1 casts Lightning Bolt on
+# Bot2's Ornithopter on turn 3, so that creature card is in Bot2's graveyard. Wight cast on turn 5 is 1/1 + 1 = 2/2.
+[Bot1 Deck]
+Swamp
+Mountain
+Lightning Bolt
+Wight of Precinct Six
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Wight of Precinct Six.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wight of Precinct Six.Power = 2
+Bot1.Battlefield.Wight of Precinct Six.Toughness = 2
+Bot2.Graveyard.Count = 2
