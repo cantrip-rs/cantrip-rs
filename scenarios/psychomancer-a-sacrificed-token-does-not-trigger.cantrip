@@ -1,0 +1,42 @@
+# Psychomancer watches nontoken artifacts. Bot1 sacrifices a Triskelavite token, an artifact: only the token's own ability goes on the stack. It
+# deals 1 to Bot2, and Bot1 gains no life.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Jet
+Mox Pearl
+Triskelavus
+Psychomancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Triskelavus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Triskelavus.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Psychomancer.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Triskelavite Token.Activate(Bot2)
+? Stack.Count = 1
+[T1 Bot1.End]
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Battlefield.Triskelavite Token = (absent)
+Bot1.Battlefield.Psychomancer.Power = 1
