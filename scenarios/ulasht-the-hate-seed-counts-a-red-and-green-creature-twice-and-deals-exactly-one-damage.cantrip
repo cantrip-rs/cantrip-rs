@@ -1,0 +1,59 @@
+# Ulasht, the Hate Seed: Burning-Tree Emissary is both red and green, so it counts once as each (the ruling of 2006-02-01), and Mogg
+# Fanatic is red: three counters. Seal of Fire is red but no creature, and adds none. On turn 5, for {1} and a counter Ulasht then deals 1 damage to the Emissary, a 2/2, which survives it.
+
+[Bot1 Deck]
+Mountain
+Gleemox x3
+Burning-Tree Emissary
+Mogg Fanatic
+Seal of Fire
+Ulasht, the Hate Seed
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Burning-Tree Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mogg Fanatic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Seal of Fire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ulasht, the Hate Seed.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ulasht, the Hate Seed.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ulasht, the Hate Seed.Activate
+Bot1.Modes(1)
+Bot1.Target(Bot1.Battlefield.Burning-Tree Emissary)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Burning-Tree Emissary.Damage = 1
+Bot1.Battlefield.Ulasht, the Hate Seed.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ulasht, the Hate Seed.Power = 2
