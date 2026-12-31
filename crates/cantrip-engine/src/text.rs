@@ -460,6 +460,7 @@ mod tests {
             "Prosper, Tome-Bound | Mystic Arcanum | label",
             "Quistis Trepe | Blue Magic | label",
             "Red Death, Shipwrecker | Alluring Eyes | label",
+            "Redemptor Dreadnought | Fallen Warrior | label",
             "Restoration Magic | {0} | rules text",
             "Restoration Magic | {1} | rules text",
             "Restoration Magic | {3}{W} | rules text",

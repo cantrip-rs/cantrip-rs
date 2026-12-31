@@ -1,0 +1,11 @@
+{
+  "name": "Redemptor Dreadnought",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Astartes Dreadnought",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Fallen Warrior — As an additional cost to cast this spell, you may exile a creature card from your graveyard.\nTrample\nPlasma Incinerator — Whenever this creature attacks, if a card is exiled with it, it gets +X/+X until end of turn, where X is the power of the exiled card.",
+  "keywords": [
+    "Trample"
+  ]
+}
