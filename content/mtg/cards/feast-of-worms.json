@@ -1,0 +1,6 @@
+{
+  "name": "Feast of Worms",
+  "manaCost": "{3}{G}{G}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Destroy target land. If that land was legendary, its controller sacrifices another land of their choice."
+}

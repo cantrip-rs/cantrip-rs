@@ -1,0 +1,42 @@
+# Feast of Worms on Bot2's Karakas while Terra Eternal gives all lands indestructible: Karakas is not destroyed (CR 702.12b), but it is legendary,
+# so Bot2 still sacrifices "another land": Karakas itself is refused, the Swamp is sacrificed (CR 701.21a: no destruction) and the Island stays.
+[Bot1 Deck]
+Feast of Worms
+Terra Eternal
+Black Lotus
+Black Lotus
+Forest x17
+[Bot2 Deck]
+Karakas
+Island
+Swamp x18
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Karakas.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Terra Eternal.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Feast of Worms.Cast(Bot2.Battlefield.Karakas)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Karakas)
+Bot2.Choose(Swamp)
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Graveyard = Swamp
+Bot2.Battlefield = Karakas; Island
