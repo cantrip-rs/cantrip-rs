@@ -1,0 +1,27 @@
+# Winding Way: land is chosen, with only two cards left to reveal (CR 609.3): the Dryad Arbor, a land creature, goes to hand and
+# the Grizzly Bears to the graveyard.
+
+[Bot1 Deck]
+Winding Way
+Black Lotus
+Island x5
+Dryad Arbor
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Winding Way.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Land)
+
+[Expect]
+Bot1.Hand = Dryad Arbor; Island; Island; Island; Island; Island
+Bot1.Graveyard = Winding Way; Grizzly Bears; Black Lotus
+Bot1.Library.Count = 0
