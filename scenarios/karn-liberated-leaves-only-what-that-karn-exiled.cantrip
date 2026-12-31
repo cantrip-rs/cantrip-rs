@@ -1,0 +1,87 @@
+# CR 607.2a, 400.7: each Karn Liberated is linked to what he exiled alone. The first exiles Bot2's Grizzly Bears; Karn is exiled by his
+# own -3 and is gone. The second Karn's +4 finds Bot1's hand empty, then has Bot1 exile its Memnite, and he restarts the game: the Bears
+# are in Bot2's deck again, and the Memnite is all that enters. His -14 brings him to 0 loyalty, so he is in the graveyard as the
+# ability resolves, which it does all the same.
+[Shuffles]
+Keep
+Keep
+[Bot1 Deck]
+Karn Liberated
+Black Lotus
+Gleemox x4
+Karn Liberated
+Island
+Island
+Island
+Memnite
+Island x29
+[Bot2 Deck]
+Grizzly Bears
+Swamp x39
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Hand.Karn Liberated.Cast
+Bot1.Pass
+Bot1.Battlefield.Karn Liberated.Activate(Bot2; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Bot1.Battlefield.Karn Liberated; Ability: Exile target permanent)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears; Karn Liberated
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Hand.Karn Liberated.Cast
+Bot1.Pass
+Bot1.Battlefield.Karn Liberated.Activate(Bot1; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears; Karn Liberated
+[T9 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Bot1; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Ability: Restart)
+? Bot1.Graveyard = Karn Liberated; Black Lotus
+? Bot1.Battlefield.Karn Liberated = (absent)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+Bot1.Keep
+Bot2.Keep
+[T1 Bot1.Main1]
+[Expect]
+Turn = 1
+Exile =
+Bot1.Battlefield = Memnite
+Bot2.Battlefield =
+Bot2.Library.Count = 33
+Bot1.Library.Count = 32

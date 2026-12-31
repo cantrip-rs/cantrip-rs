@@ -2573,6 +2573,48 @@ Bot1.Battlefield.Ornithopter.Power = 0
         }
     }
 
+    /// CR 728: Karn Liberated restarts the game. Every seat is told so once, after the last of the old game and before anything of the new
+    /// one, in one run of sequences; it is the same game of the match, which goes on; what each seat sees of the new one is its own
+    /// hand, by handles none of which it had before, so none says which card of the old game became which of the new.
+    #[test]
+    fn a_restarted_game_is_told_as_a_new_one() {
+        let original = include_str!("../../../scenarios/karn-liberated-restarts-the-game-with-the-non-aura-permanent-cards-he-exiled.cantrip");
+        let activation = "Bot1.Battlefield.Karn Liberated.Activate(Ability: Restart)\n";
+        let prefix = original.split(activation).next().unwrap();
+        let text = format!("{prefix}{activation}[Handover Bot1.Pass]\n");
+        let mut session = Session::of_game(Session::scenario(&text, "restart", Vec::new(), &[]).ok().unwrap().game);
+        session.show_public();
+        let handles = |view: &Value| -> HashSet<i64> { view["Objects"].as_array().unwrap().iter().filter_map(|o| o["Handle"]["Id"].as_i64().or_else(|| o["Handle"].as_i64())).collect() };
+        let before = session.step();
+        give(&mut session, Answer::Pass);
+        let last = session.sequence;
+        let restarted = give(&mut session, Answer::Pass);
+        assert_eq!((&restarted["Finished"], &restarted["Outcome"], &restarted["Requests"][0]["Seat"]), (&json!(false), &json!("InProgress"), &json!(1)));
+        assert_eq!(restarted["Requests"][0]["Prompt"]["$type"], "MulliganPromptMessage");
+        for (viewer, other) in [("1", 2), ("2", 1)] {
+            let events = restarted["Events"][viewer].as_array().unwrap();
+            let at = events.iter().position(|e| e["$type"] == "GameRestartedEvent").expect("told");
+            assert_eq!((&events[at]["Player"], of_type(events, "GameRestartedEvent").len()), (&json!(1), 1));
+            assert_eq!(events[0]["$type"], "AbilityResolvedEvent");
+            assert_eq!(at, 1, "the end of the old game says nothing of its cards: {events:?}");
+            assert!(events.iter().all(|e| e["Sequence"].as_u64().unwrap() > last));
+            let view = &restarted["Views"][viewer];
+            assert_eq!(view["Turn"], 0);
+            let (old, new) = (handles(&before["Views"][viewer]), handles(view));
+            assert!(!old.is_empty() && !new.is_empty() && old.is_disjoint(&new), "{old:?} {new:?}");
+            let objects = view["Objects"].as_array().unwrap();
+            assert_eq!(objects.iter().filter(|o| o["Zone"] == "Hand").count(), 7, "its own hand: {objects:?}");
+            assert!(objects.iter().all(|o| o["Zone"] == "Exile" || o["Zone"] == "Hand" && o["ZoneOwner"] != other));
+        }
+        give(&mut session, Answer::No);
+        let begun = give(&mut session, Answer::No);
+        let events = begun["Events"]["2"].as_array().unwrap();
+        assert_eq!(of_type(events, "HandKeptEvent").len(), 1);
+        assert!(of_type(events, "StepBeganEvent").iter().all(|e| e["Turn"] == 1 && e["ActivePlayer"] == 1));
+        assert_eq!(begun["Views"]["2"]["Turn"], 1);
+        assert_eq!(begun["Views"]["2"]["Objects"].as_array().unwrap().iter().filter(|o| o["Zone"] == "Battlefield").count(), 2);
+    }
+
     /// A game ended from outside its rules (`Session::end`: a draw agreed to, a match clock) ends as every game does: the
     /// face-down permanent on the battlefield is revealed by its owner (CR 708.9) to every seat, with the game's end.
     #[test]

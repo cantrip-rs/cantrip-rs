@@ -1,0 +1,83 @@
+# CR 728.2: Bot1's Memnite, brought into the game by Living Wish, is part of Bot1's deck in the game Karn Liberated restarts: 41 cards,
+# less the Island and the Steam Vents left in exile and the seven drawn. The Living Wish that exiled itself was not exiled with Karn and is in the deck too.
+# CR 103.2b: before the new hands are drawn each player says again whether to reveal a companion their deck allows: Bot1 reveals Jegantha
+# again, Bot2, who had revealed his, does not. CR 728.4, 614.12a: Bot1 pays 2 of the new game's 20 life as the Steam Vents enter.
+[Shuffles]
+Keep
+Keep
+[Bot1 Deck]
+Karn Liberated
+Black Lotus
+Gleemox x4
+Living Wish
+Steam Vents
+Island x32
+[Bot1 Sideboard]
+Memnite
+[Bot1 Companion]
+Jegantha, the Wellspring
+[Bot2 Deck]
+Swamp x40
+[Bot2 Companion]
+Jegantha, the Wellspring
+[Actions]
+? Bot2.Companion = Jegantha, the Wellspring
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Hand.Karn Liberated.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Hand.Living Wish.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Exile = Living Wish
+Bot1.Battlefield.Karn Liberated.Activate(Bot1; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Steam Vents)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Bot1; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Ability: Restart)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+? Bot1.Companion =
+Bot1.Accept
+? Bot1.Companion = Jegantha, the Wellspring
+Bot2.Decline
+? Bot1.Hand.Count = 7
+? Bot1.Library.Count = 32
+? Exile = Island; Steam Vents
+Bot1.Keep
+Bot2.Keep
+? Bot1.Life = 20
+Bot1.Accept
+[T1 Bot1.Main1]
+[Expect]
+Turn = 1
+Bot1.Life = 18
+Bot1.Battlefield = Island; Steam Vents
+Bot1.Sideboard = Jegantha, the Wellspring
+Bot1.Companion = Jegantha, the Wellspring
+Bot2.Sideboard = Jegantha, the Wellspring
+Bot2.Companion =
