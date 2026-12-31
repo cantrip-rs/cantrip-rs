@@ -1,0 +1,61 @@
+# Flames of the Blood Hand deals Bot2 4 through Rem Karolus's prevention, and Bot2 gains no life this turn; Bot1 still does. Next turn
+# Bot2 gains life again.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Flames of the Blood Hand
+Healing Salve
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Rem Karolus, Stalwart Slayer
+Mox Pearl
+Healing Salve
+Mox Pearl
+Healing Salve
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Rem Karolus, Stalwart Slayer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flames of the Blood Hand.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19

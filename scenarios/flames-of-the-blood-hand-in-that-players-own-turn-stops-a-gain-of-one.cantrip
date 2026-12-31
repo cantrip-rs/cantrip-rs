@@ -1,0 +1,32 @@
+# Flames of the Blood Hand is an instant: Bot1 casts it in Bot2's turn, and Scoured Barrens' 1 life is not gained either.
+
+[Bot1 Deck]
+Black Lotus
+Flames of the Blood Hand
+Island x20
+
+[Bot2 Deck]
+Memnite
+Scoured Barrens
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flames of the Blood Hand.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+Bot2.Hand.Scoured Barrens.Play
+Bot2.Pass
+Bot1.Pass
+? Stack =
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 16
