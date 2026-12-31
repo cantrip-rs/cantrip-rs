@@ -1,0 +1,43 @@
+# Rogue Skycaptain's upkeep trigger with the Skycaptain gone: Bot2 returns it to Bot1's hand in response. The card in hand is a new object
+# (CR 400.7), so no counter is put on anything and nobody gains control of it. Bot1 could pay {2}, but isn't asked and goes on with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Rogue Skycaptain
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rogue Skycaptain.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Rogue Skycaptain)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Rogue Skycaptain.Colors = Red
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Rogue Skycaptain.Colors = Red
+Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby
+Bot2.Battlefield = Mox Sapphire
