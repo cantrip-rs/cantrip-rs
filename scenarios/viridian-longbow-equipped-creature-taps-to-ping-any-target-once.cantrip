@@ -1,0 +1,59 @@
+# Viridian Longbow (CR 613.1f, 113.6, 602.1, 602.2, 120.3a, 702.6a): Bot1's Memnite is 1/1 and gets "{T}: This creature deals 1
+# damage to any target" only while equipped. Turn 1: the Longbow ({1}, paid by Mox Sapphire) is cast. Turn 3: Memnite is not yet
+# equipped, so it has no ping (refused); the Longbow's Equip {3} (three untapped Moxen) attaches it. The Memnite then pings Bot2
+# (20 -> 19), taps, and cannot ping again while tapped. Hand: 7 opening, -1 Island (turn 1), -5 casts (three Moxen, Memnite,
+# Longbow) = 1, +1 turn 3 draw (Plains) = 2, -1 Island (turn 3) = 1. Library: 20 - 7 - 1 = 12.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Memnite
+Viridian Longbow
+Island
+Island
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Viridian Longbow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Memnite.Activate(Bot2)
+Bot1.Battlefield.Viridian Longbow.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Memnite.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Memnite.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Viridian Longbow.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 12

@@ -1,0 +1,45 @@
+# Viridian Longbow (CR 702.6a, 601.2h, 118.3, 113.6): the Longbow ({1}, paid by Mox Sapphire on turn 1) grants a ping only to the
+# creature it is attached to. Bot1's Memnite has no ping on turn 3 while unequipped (refused, CR 602.1). With only two Moxen
+# untapped (Sapphire and Ruby), Equip {3} onto Memnite is short by one mana and is refused (CR 118.3), so the Longbow stays
+# unattached, Memnite stays 1/1, and Bot2 stays at 20. Hand: 7 opening, -4 casts (Sapphire, Ruby, Memnite, Longbow) = 3,
+# +1 turn 3 draw (Island) = 4. Library: 20 - 7 - 1 = 12.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Memnite
+Viridian Longbow
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Viridian Longbow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Memnite.Activate(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Viridian Longbow.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Viridian Longbow.AttachedTo = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12
