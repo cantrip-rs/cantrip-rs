@@ -1,0 +1,8 @@
+{
+  "name": "Gloom Sower",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 8,
+  "toughness": 6,
+  "oracleText": "Whenever this creature becomes blocked by a creature, that creature's controller loses 2 life and you gain 2 life."
+}
