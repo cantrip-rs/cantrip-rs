@@ -1,0 +1,8 @@
+{
+  "name": "Captain America, First Avenger",
+  "manaCost": "{R}{W}{U}",
+  "type": "Legendary Creature — Human Soldier Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Throw ... — {3}, Unattach an Equipment from Captain America: He deals damage equal to that Equipment's mana value divided as you choose among one, two, or three targets.\n... Catch — At the beginning of combat on your turn, attach up to one target Equipment you control to Captain America."
+}

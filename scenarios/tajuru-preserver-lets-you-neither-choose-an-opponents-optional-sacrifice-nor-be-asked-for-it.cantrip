@@ -1,0 +1,58 @@
+# Tajuru Preserver, a sacrifice an opponent's ability only offers (the rulings, CR 101.2, 118.12): Bot2 can't sacrifice Memnite to Ogre
+# Marauder's "unless", so the Ogre can't be blocked, and is never asked to sacrifice its two creatures to Prowling Pangolin, which stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Black Lotus
+Ogre Marauder
+Prowling Pangolin
+Swamp x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Tajuru Preserver
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Tajuru Preserver.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Ogre Marauder.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Ogre Marauder > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ogre Marauder.Keywords = CantBeBlocked
+[T5 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Prowling Pangolin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Prowling Pangolin.Power = 6
+Bot2.Battlefield = Memnite; Mox Emerald; Mox Jet; Tajuru Preserver
+Bot2.Life = 17

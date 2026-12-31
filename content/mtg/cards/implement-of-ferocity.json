@@ -1,0 +1,6 @@
+{
+  "name": "Implement of Ferocity",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{G}, Sacrifice this artifact: Put a +1/+1 counter on target creature. Activate only as a sorcery.\nWhen this artifact is put into a graveyard from the battlefield, draw a card."
+}

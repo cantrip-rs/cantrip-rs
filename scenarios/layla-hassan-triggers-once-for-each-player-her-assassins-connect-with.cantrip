@@ -1,0 +1,65 @@
+# Layla Hassan: "whenever one or more Assassins you control deal combat damage to a player" (CR 603.2): two Hired Poisoners dealing damage at
+# the same time to Bot2 and to Bot3 are one trigger for each of the two players, and both Black Lotuses come back.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Layla Hassan
+Hired Poisoner
+Hired Poisoner
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Layla Hassan.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Hired Poisoner#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+? Bot1.Graveyard = Black Lotus; Black Lotus
+Bot1.Attack(Hired Poisoner#1 > Bot2; Hired Poisoner#2 > Bot3)
+Bot1.Target(Black Lotus#1)
+Bot1.Target(Black Lotus#2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot3.Life = 19
+Bot1.Graveyard.Count = 0

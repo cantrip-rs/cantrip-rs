@@ -206,6 +206,12 @@ pub fn mana_lost_becomes(cx: &Cx) -> Vec<(PlayerId, Mana, ObjectId)> {
     becomes
 }
 
+/// Whether a player losing unspent mana loses that much life with it (`CardDef::lost_mana_costs_life`): one permanent that says so
+/// is as good as several.
+pub(crate) fn lost_mana_costs_life(cx: &Cx) -> bool {
+    sources(cx, &[RuleList::LostManaCostsLife]).next().is_some()
+}
+
 /// The one type `player`'s mana would become where `becomes` (`mana_lost_becomes`) names only one for them, None where it
 /// names none or more than one (`choose_mana_lost_becomes` asks then).
 pub(crate) fn only_mana_lost_becomes(becomes: &[(PlayerId, Mana, ObjectId)], player: PlayerId) -> Option<Mana> {
@@ -1511,10 +1517,11 @@ pub fn goaders(q: &dyn Query, cards: &CardTable, creature: ObjectId) -> Vec<Play
 
 /// The requirements to attack that the static abilities of the permanents on the battlefield with their abilities (CR 613.1f)
 /// put on `eligible` (CR 508.1d, `CardDef::attack_requirements`: "enchanted creature ... attacks each combat if able"): one for
-/// each such ability and each creature it is about, so two on a creature make two. With them, those that bind only a
+/// each such ability and each creature it is about, so two on a creature make two; one that names whom to attack
+/// (`CardDef::attack_requirements_on_players`) is one too, on any of the players among `targets` it is true of. With them, those that bind only a
 /// declaration with an attacker in it (`CardDef::attack_requirements_if_any`). A board with no such permanent, nearly every
 /// board, makes none.
-pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId]) -> (Vec<RequiredAttack>, Vec<RequiredAttack>) {
+pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId], targets: &[Target]) -> (Vec<RequiredAttack>, Vec<RequiredAttack>) {
     let (mut required, mut if_any) = (Vec::new(), Vec::new());
     for t in sources(cx, &[RuleList::AttackRequirements]) {
         for (k, rule) in t.def.attack_requirements.iter().enumerate() {
@@ -1527,6 +1534,14 @@ pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId]) -> (Vec<RequiredAttac
         for (k, rule) in t.def.attack_requirements_if_any.iter().enumerate() {
             let asker = t.asker(cx, RuleList::AttackRequirements, t.def.attack_requirements.len() + t.def.attack_demands.len() + k);
             if_any.extend(eligible.iter().filter(|&&id| rule(cx, &asker, id)).map(|&attacker| RequiredAttack { attacker, aim: AttackAim::Anything }));
+        }
+        let before = t.def.attack_requirements.len() + t.def.attack_demands.len() + t.def.attack_requirements_if_any.len();
+        for (k, rule) in t.def.attack_requirements_on_players.iter().enumerate() {
+            let asker = t.asker(cx, RuleList::AttackRequirements, before + k);
+            required.extend(eligible.iter().filter_map(|&attacker| {
+                let players = targets.iter().filter_map(|at| at.player()).filter(|&p| rule(cx, &asker, attacker, p));
+                AttackAim::one_of(players).map(|aim| RequiredAttack { attacker, aim })
+            }));
         }
     }
     (required, if_any)
@@ -2218,6 +2233,12 @@ fn lasting_rule_takes_in(q: &dyn Query, cards: &CardTable, effect: &ContinuousEf
 pub fn land_play_barred(cx: &Cx, player: PlayerId, land: ObjectId, face: CardId) -> bool {
     lasting_rules_binding(cx, cx.cards(), player, LastingRuleKind::CantBePlayedAsLand)
         .any(|e| lasting_rule_takes_in(&QueryAsFace { q: cx, cards: cx.cards(), spell: land, face }, cx.cards(), e, land))
+}
+
+/// Whether a resolved rule forbids `player` to search libraries now (CR 101.2, 701.23; `LastingRuleKind::CantSearch`), whichever
+/// library it is and whatever has them search it. One look at the effects, which is all it costs where none is such a rule.
+pub(crate) fn search_barred(cx: &Cx, player: PlayerId) -> bool {
+    lasting_rules_binding(cx, cx.cards(), player, LastingRuleKind::CantSearch).any(|e| !waits(cx, e))
 }
 
 /// Who asks a rule a resolved spell or ability made for a duration (CR 611.2a): the `k`th of `kind` that `card`, the card whose

@@ -1241,9 +1241,16 @@ impl Lessened {
             _ => ManaCost::ZERO,
         }
     }
+
+    /// The total the ability `asker` is divides, where it sets it (`PayRule::divides`).
+    pub(crate) fn divides(&self, cx: &Cx, asker: Asker) -> Option<u32> {
+        let divides = self.part.rule.divides?;
+        Some(divides(cx, &pay::Payment::of(asker, None, &self.part, &[]), &self.objects))
+    }
 }
 
-/// Chooses what the parts of `cost` that take something off the total, or add to it, take (`PayRule::less`, `PayRule::more_mana`), as the
+/// Chooses what the parts of `cost` that take something off the total, or add to it, or set the total its ability divides
+/// (CR 601.5), take (`PayRule::less`, `PayRule::more_mana`, `PayRule::divides`), as the
 /// controller of `asker` - the spell or the ability whose cost it is, `paid` for - announces they will pay it (CR 601.2b: emerge's
 /// permanent, CR 702.119c; harmonize's creature, 702.180b; the cards a March exiles), before X and the targets, so that the total is
 /// determined knowing them (CR 601.2f). Nothing moves yet. A part with nothing it may take asks nothing and takes nothing, but one that

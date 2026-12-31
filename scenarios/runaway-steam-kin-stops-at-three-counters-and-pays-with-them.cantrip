@@ -1,0 +1,71 @@
+# Runaway Steam-Kin (CR 603.4, 605.1a). Casting it triggers nothing, nor does a colorless Mox Ruby. Three Lightning Bolts put
+# three counters on it, each trigger resolving before its Bolt; the fourth Bolt triggers nothing. Removing the three counters
+# adds {R}{R}{R}, which pays for another Bolt, which triggers again.
+
+[Bot1 Deck]
+Black Lotus x2
+Runaway Steam-Kin
+Lightning Bolt x4
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Runaway Steam-Kin.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Runaway Steam-Kin.Counters.PlusOnePlusOne = 1
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Runaway Steam-Kin.Power = 4
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Runaway Steam-Kin.Activate
+? Bot1.Mana = {R}{R}{R}
+? Bot1.Battlefield.Runaway Steam-Kin.Power = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Runaway Steam-Kin.Counters.PlusOnePlusOne = 1
+Bot2.Life = 5

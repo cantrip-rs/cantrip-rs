@@ -1,0 +1,55 @@
+# Vampire's Bite gives +3/+0 (not toughness) until end of turn: unkicked, no lifelink; kicked for {2}{B} more, lifelink, and
+# the 5 combat damage gains its controller 5 (CR 702.33d, 702.15).
+
+[Bot1 Deck]
+Vampire's Bite
+Vampire's Bite
+Grizzly Bears
+Mox Jet
+Mox Emerald
+Mox Pearl
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire's Bite#1.Cast(Grizzly Bears)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire's Bite.Cast(Grizzly Bears; Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Lifelink
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 15

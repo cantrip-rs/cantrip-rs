@@ -1,0 +1,6 @@
+{
+  "name": "Retract",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Return all artifacts you control to their owner's hand."
+}

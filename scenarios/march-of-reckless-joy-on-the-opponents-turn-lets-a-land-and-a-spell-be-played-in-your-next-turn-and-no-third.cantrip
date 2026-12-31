@@ -1,0 +1,59 @@
+# March of Reckless Joy cast in Bot2's turn 2 with X = 4: exiling Lightning Helix, red and white, takes {2} off {4}{R} (CR
+# 601.2f), so three red mana pays it exactly; Swords to Plowshares, white, may not be exiled for it. Its mana value is X plus 1
+# whatever was paid (the ruling). In Bot1's next turn a cast of the exiled Grizzly Bears is begun, a Gleemox is tapped for it, and
+# it is taken back (CR 734.1), so it is none of the two cards. The Mountain is played (CR 305.1) and Memnite cast: two cards, and the
+# Ornithopter, castable before the second was played, and the Grizzly Bears no more.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+March of Reckless Joy
+Lightning Helix
+Swords to Plowshares
+Swords to Plowshares
+Mountain
+Memnite
+Ornithopter
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.March of Reckless Joy.Cast(X: 4)
+! Bot1.Choose(Swords to Plowshares)
+Bot1.Choose(Lightning Helix)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Turn = 2
+? Exile = Lightning Helix
+? Stack.March of Reckless Joy.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Helix; Mountain; Memnite; Ornithopter; Grizzly Bears
+[T3 Bot1.Main1]
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Cancel
+Bot1.Exile.Mountain.Play
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Ornithopter.Cast
+! Bot1.Exile.Grizzly Bears.Cast
+
+[Expect]
+Turn = 3
+Step = Main1
+Exile = Lightning Helix; Ornithopter; Grizzly Bears
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Mountain; Memnite

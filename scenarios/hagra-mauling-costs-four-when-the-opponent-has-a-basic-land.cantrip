@@ -1,0 +1,43 @@
+# Hagra Mauling: Bot2 has a basic Island, so there is no reduction: three mana are one short and the cast needs all four
+# ({2}{B}{B}). The reduction is judged on the opponents' lands, not Bot1's (Bot1 has none basic).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Hagra Mauling
+Swamp x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Hagra Mauling.Cast(Bot2.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hagra Mauling.Cast(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus

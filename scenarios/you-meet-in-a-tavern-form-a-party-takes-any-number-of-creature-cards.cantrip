@@ -1,0 +1,37 @@
+# You Meet in a Tavern, "Form a Party": look at the top five, reveal any number of creature cards and put them into your hand,
+# the rest on the bottom. The five are Memnite, Walking Corpse, Forest, Island and Pacifism: two creature cards are taken, a
+# land is refused, and the Plains below them is now on top.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+You Meet in a Tavern
+Swamp x4
+Memnite
+Walking Corpse
+Forest
+Island
+Pacifism
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.You Meet in a Tavern.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+Bot1.Choose(Memnite; Walking Corpse)
+
+[Expect]
+Bot1.Hand = Memnite; Swamp; Swamp; Swamp; Swamp; Walking Corpse
+Bot1.Library.Count = 4
+Bot1.Graveyard.Count = 2

@@ -1,0 +1,30 @@
+# The only creature card Discerning Taste puts into the graveyard is Char-Rumbler (-1/3): no life is gained or lost
+# (CR 107.1b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Sol Ring
+Discerning Taste
+Island x3
+Char-Rumbler
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Discerning Taste.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Char-Rumbler; Island; Island)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Char-Rumbler.Colors = Red

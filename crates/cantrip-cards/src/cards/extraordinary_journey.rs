@@ -13,13 +13,8 @@ fn x_of_this(q: &dyn Query, asker: &Asker) -> u32 {
 /// permission, for the new object, to cast it or play it as a land, under the usual timing and costs. A token that was exiled has
 /// ceased to exist (CR 111.7), is no longer in exile, and gets none.
 fn exile_and_owners_may_play(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let exiled = g.exile_all(&targets::legal_objects(g, item));
-    for card in exiled {
-        let (owner, in_exile) = (g.obj(card).owner, g.obj(card).zone.is(ZoneKind::Exile));
-        if in_exile {
-            g.allow_play(card, owner, PlayGrant { lands: true, ..PlayGrant::CAST });
-        }
-    }
+    let creatures = targets::legal_objects(g, item);
+    effects::exile_and_owners_may_play(g, &creatures, PlayGrant { lands: true, ..PlayGrant::CAST });
     Ok(())
 }
 

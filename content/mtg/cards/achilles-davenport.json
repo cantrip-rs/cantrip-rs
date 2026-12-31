@@ -1,0 +1,11 @@
+{
+  "name": "Achilles Davenport",
+  "manaCost": "{2}{U}{B}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Freerunning {U}{B} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)\nMenace (This creature can't be blocked except by two or more creatures.)\nOther Assassins you control get +1/+1.",
+  "keywords": [
+    "Menace"
+  ]
+}

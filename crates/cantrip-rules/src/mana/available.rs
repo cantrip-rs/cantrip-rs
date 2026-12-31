@@ -88,13 +88,12 @@ pub(crate) fn affordable_with(cx: &Cx, a: &Available, player: PlayerId, source: 
     }
     let chars = cx.chars(source);
     if cx.s().obj(source).zone.is(ZoneKind::Stack) {
-        let subtypes = a.reads_subtypes_or_colors();
         let any = if a.spenders.is_empty() || a.any == AnyMana::Type {
             AnyMana::No
         } else {
             static_rules::lets_spend_any_mana(cx, &a.spenders, &SpendingAsked { player, source: Some(source), purpose: SpendingFor::Casting })
         };
-        a.covers_here(cost, &spell_payment(cx, player, source, subtypes, symbols), &|cost| any.max(outer).view(cost), &|| false)
+        a.covers_here(cost, &spell_payment(cx, player, source, a.spell_reads(), symbols), &|cost| any.max(outer).view(cost), &|| false)
     } else {
         a.covers_viewed(cost, &ability_payment(cx, source, &chars, false, symbols), &|cost| outer.view(cost))
     }

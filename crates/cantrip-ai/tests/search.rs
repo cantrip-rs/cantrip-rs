@@ -1022,7 +1022,8 @@ fn searched_answers_are_accepted() {
                     loop {
                         let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                         let Some(path) = sample.get(i) else { break };
-                        corpus_play(path, evaluator, tally);
+                        let played = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| corpus_play(path, evaluator, tally)));
+                        assert!(played.is_ok(), "the panic above is of {}", path.display());
                     }
                 })
                 .unwrap();

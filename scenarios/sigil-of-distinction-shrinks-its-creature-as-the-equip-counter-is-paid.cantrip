@@ -1,0 +1,42 @@
+# Sigil of Distinction cast with X = 3 (CR 614.1c): equipping removes a charge counter as its cost, so Memnite gets +2/+2. Moving it to
+# Ornithopter removes another, and the Memnite is smaller at once, before the ability resolves (the ruling).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Memnite
+Ornithopter
+Sigil of Distinction
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sigil of Distinction.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sigil of Distinction.Counters.Charge = 3
+Bot1.Battlefield.Sigil of Distinction.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Sigil of Distinction.Activate(Ornithopter)
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Sigil of Distinction.Counters.Charge = 1

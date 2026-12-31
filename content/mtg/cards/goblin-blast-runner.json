@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Blast-Runner",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "This creature gets +2/+0 and has menace as long as you sacrificed a permanent this turn."
+}

@@ -1,0 +1,72 @@
+# Mercurial Transformation on an attached Aura and on a planeswalker. Hermetic Study becomes an Octopus: only a creature, no Aura
+# (CR 205.1a), so it comes off the Memnite, which loses the ability it gave, and stays on the battlefield (CR 704.5p); as the turn
+# ends it is an Aura attached to nothing and goes to the graveyard (CR 704.5m). Jace Beleren becomes a Frog: still legendary, with
+# its loyalty counters but no loyalty abilities, and on the next turn it is Jace again with the same loyalty.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Memnite
+Hermetic Study
+Jace Beleren
+Mercurial Transformation
+Mercurial Transformation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hermetic Study.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mercurial Transformation.Cast(Hermetic Study)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+? Bot1.Battlefield.Hermetic Study.AttachedTo = (absent)
+? Bot1.Battlefield.Hermetic Study.Types = Creature
+? Bot1.Battlefield.Hermetic Study.Subtypes = Octopus
+? Bot1.Battlefield.Hermetic Study.Power = 4
+! Bot1.Battlefield.Memnite.Activate(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mercurial Transformation.Cast(Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+? Bot1.Battlefield.Jace Beleren.Types = Creature
+? Bot1.Battlefield.Jace Beleren.Subtypes = Frog
+? Bot1.Battlefield.Jace Beleren.Supertypes = Legendary
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
+! Bot1.Battlefield.Jace Beleren.Activate
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Hermetic Study = (absent)
+Bot1.Graveyard = Hermetic Study; Mercurial Transformation; Black Lotus; Mercurial Transformation; Black Lotus
+Bot1.Battlefield.Jace Beleren.Types = Planeswalker
+Bot1.Battlefield.Jace Beleren.Subtypes = Jace
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3

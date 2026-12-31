@@ -25,7 +25,7 @@ use crate::pay::offer::{
 };
 use crate::cast::cost::{lessens_mana, mana_less, most_less, cast_change, tapped_less};
 use crate::pay::window::ManaWindow;
-use crate::permissions::MOST_MANA_VALUE_TRIED;
+use crate::permissions::{MOST_MANA_VALUE_TRIED, spell_has_given_alternative};
 use crate::targets::{
     candidates, divided_slots, eligible_modes, mode_specs, offer_spell, slots_satisfiable, within_together,
 };
@@ -907,7 +907,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
 /// which the payment judges again on the stack. Its subtypes are the face's, a changeling face's every creature type
 /// (CR 702.73a), and for the whole card those effects give it where it is. They and its colors are only worked out when some
 /// mana at hand is restricted by subtype or by color (`ManaRestriction::reads_subtypes_or_colors`: "colorless spells",
-/// CR 105.2c); otherwise no mana at hand reads them. A face's colors, which only the layers say (`layers::chars_as_face`),
+/// CR 105.2c; "a spell with devoid", CR 702.114a, which is worked out with them); otherwise no mana at hand reads them. A face's colors, which only the layers say (`layers::chars_as_face`),
 /// are worked out only when some mana at hand reads colors (`ManaRestriction::reads_colors`), and are empty otherwise.
 ///
 /// Its mana value is its own with X as `announced` (`mana_value_at`); `x`, whether its mana cost has {X} in it. `symbols`,
@@ -915,9 +915,14 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
 ///
 /// A spell being cast, judged as its X is announced, is what it is on the stack (`spell_payment`), which doesn't say its X yet. A card
 /// not on the stack is judged unkicked, as the least it could be cast for is (`cast_looks_covered`).
-fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, symbols: CostSymbols, announced: u32) -> ManaPayment {
+///
+/// `player` is who pays and `caster` who casts it, two players only for assist (CR 702.132a). Whether it has freerunning (CR 702.173a) is
+/// asked of it as the caster's spell, only where some mana at hand reads it (`ManaRestriction::reads_freerunning`): printed on the
+/// face, whatever the card has lost where it is, or given to the spell.
+#[allow(clippy::too_many_arguments)]
+fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, caster: PlayerId, card: ObjectId, def: &CardDef, symbols: CostSymbols, announced: u32) -> ManaPayment {
     if cx.s().obj(card).zone.is(ZoneKind::Stack) {
-        let mut kind = spell_payment(cx, player, card, a.reads_subtypes_or_colors(), symbols);
+        let mut kind = spell_payment(cx, player, card, a.spell_reads(), symbols);
         if let ManaPayment::Spell { mana_value, kicked, .. } = &mut kind {
             *mana_value = mana_value_at(cx, card, def, announced);
             // A kicker whose X can't be 0 is kicked by the X announced (CR 702.33a, 107.3a), which the spell doesn't say yet either.
@@ -935,7 +940,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     let commander = cx.s().obj(card).commander && own_card;
     let flashback = from == ZoneKind::Graveyard && (cx.casting_for(card, WayKind::Flashback) || has_flashback(cx, card));
     if !a.reads_subtypes_or_colors() {
-        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, symbols };
+        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, freerunning: false, devoid: false, symbols };
     }
     let mut subtypes = def.subtypes;
     // Those of the spell it would be on the stack, where they could be other than the card's where it is (`SpellsAsCast`):
@@ -944,10 +949,12 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     // (`chars_as_cast`'s), an effect's color counted (Painter's Servant's) - else the face's own.
     let itself = std::ptr::eq(def, whole);
     let face = if itself { None } else { face_of(cx, card, def) };
-    let colors = match spell_chars(cx, card, face) {
+    let as_spell = spell_chars(cx, card, face);
+    // Whether it has devoid (CR 702.114a) is read the same way.
+    let (colors, keywords) = match as_spell {
         Some(spell) => {
             subtypes = subtypes.union(spell.subtypes);
-            spell.colors
+            (spell.colors, spell.keywords)
         }
         None => {
             let _face_up = layers::judged_face_up(cx.s(), card);
@@ -955,20 +962,27 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
                 None if itself => {
                     let chars = cx.chars(card);
                     subtypes = subtypes.union(chars.subtypes);
-                    chars.colors
+                    (chars.colors, chars.keywords)
                 }
                 // Worked out through the layers only where some mana at hand reads them (`ManaRestriction::reads_colors`):
                 // where none does, mana limited by subtype alone (Cavern of Souls's) asks only the face's subtypes.
-                Some(face) if a.reads_colors() => layers::chars_as_face(cx.cards(), cx.s(), &cx.g.log, card, face).colors,
-                Some(_) => ColorSet::NONE,
-                None => def.colors(),
+                Some(face) if a.reads_colors() => {
+                    let chars = layers::chars_as_face(cx.cards(), cx.s(), &cx.g.log, card, face);
+                    (chars.colors, chars.keywords)
+                }
+                Some(_) => (ColorSet::NONE, Keywords::NONE),
+                None => (def.colors(), def.printed_keywords()),
             }
         }
     };
     if def.keywords.has(Keyword::Changeling) && (def.types.has(CardType::Creature) || def.types.has(CardType::Kindred)) {
         subtypes = Subtype::CREATURE_TYPES.into_iter().fold(subtypes, SubtypeSet::with);
     }
-    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, symbols }
+    let freerunning = a.spell_reads().freerunning && (def.ways.iter().any(|way| way.kind == WayKind::Freerunning) || {
+        let _face_up = layers::judged_face_up(cx.s(), card);
+        spell_has_given_alternative(cx, cx.cards(), card, face, caster, as_spell, Some(WayKind::Freerunning))
+    });
+    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, freerunning, devoid: keywords.has(Keyword::Devoid), symbols }
 }
 
 /// The mana value the spell `def` (the card `card`) has with X announced as `x`, or as the least it may be (CR 202.3e): the
@@ -1125,7 +1139,7 @@ impl JudgedCast<'_> {
     /// permanent lets it (CR 609.4b).
     fn covered(&self, cx: &Cx, a: &Available, cost: &ManaCost, takes: &dyn Fn() -> bool) -> bool {
         let any = self.any.max(casts_with_any_mana(cx, a, self.player, self.card, self.def));
-        let kind = spell_kind(cx, a, self.player, self.card, self.def, self.symbols, self.x);
+        let kind = spell_kind(cx, a, self.player, self.player, self.card, self.def, self.symbols, self.x);
         a.covers_here(cost, &kind, &|cost| as_paid_on(any, self.share.0, &self.share.1, cost), takes)
     }
 }
@@ -1366,7 +1380,7 @@ fn looks_covered(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, face:
 #[inline(never)]
 fn covers_assisted(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, cost: ManaCost, exiled: u32, any: AnyMana, share: Share, symbols: CostSymbols, x: u32, taking: &dyn Fn() -> bool) -> bool {
     let covers = |cx: &Cx, a: &Available, paid: u32| covers_spell(cx, a, player, card, def, cost, exiled, any, share, symbols, x, taking, Some(paid));
-    let pays = |cx: &Cx, helper: PlayerId, a: &Available, over: u32| assist_could_pay(cx, a, helper, card, def, over..=cost.generic, symbols, x);
+    let pays = |cx: &Cx, helper: PlayerId, a: &Available, over: u32| assist_could_pay(cx, a, helper, player, card, def, over..=cost.generic, symbols, x);
     let (mut most, mut takes) = (0u32, false);
     for helper in helpers(cx, player) {
         let by = available_in_public(cx, helper, player);
@@ -1492,13 +1506,13 @@ fn helpers(cx: &Cx, caster: PlayerId) -> impl Iterator<Item = PlayerId> {
 }
 
 /// The most of the amounts `of` of generic mana of the spell `def` (the card `card`) that `helper`, another player than its
-/// caster, could pay for it with assist (CR 702.132a), 0 for none: with their pool and their mana abilities, `a`, as the advice
+/// `caster`, could pay for it with assist (CR 702.132a), 0 for none: with their pool and their mana abilities, `a`, as the advice
 /// counts them, and one more for each card in their hand, which the caster doesn't see (CR 400.2): any of them may be one that
 /// makes a mana (Elvish Spirit Guide), and none is told to be.
 /// `symbols`: whether the total cost contains {X} or {C} (`spell_symbols`); `x`, the X announced (`spell_kind`).
 #[allow(clippy::too_many_arguments)]
-fn assist_could_pay(cx: &Cx, a: &Available, helper: PlayerId, card: ObjectId, def: &CardDef, of: std::ops::RangeInclusive<u32>, symbols: CostSymbols, x: u32) -> u32 {
-    let kind = spell_kind(cx, a, helper, card, def, symbols, x);
+fn assist_could_pay(cx: &Cx, a: &Available, helper: PlayerId, caster: PlayerId, card: ObjectId, def: &CardDef, of: std::ops::RangeInclusive<u32>, symbols: CostSymbols, x: u32) -> u32 {
+    let kind = spell_kind(cx, a, helper, caster, card, def, symbols, x);
     let hidden = count_u32(cx.s().zone(Zone::hand(helper)).len());
     let pays = |n: u32| a.covers_for(&ManaCost { generic: n.saturating_sub(hidden), ..ManaCost::ZERO }, &kind);
     // Who can pay an amount of generic mana can pay any less, so the most is found by halving: at an X nothing bounds

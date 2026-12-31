@@ -1,0 +1,53 @@
+# Spinning Darkness cast from the graveyard under Yawgmoth's Will may use its alternative cost, and is not one of "the top three
+# black cards of your graveyard" itself, being on the stack as the cost is paid (CR 601.2a): with exactly three other black cards
+# there, those three are exiled. The Will exiles Spinning Darkness as it resolves.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Faithless Looting x2
+Memnite
+Yawgmoth's Will
+Dark Ritual
+Duress
+Bog Imp
+Spinning Darkness
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dark Ritual; Duress)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bog Imp; Spinning Darkness)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Yawgmoth's Will.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Spinning Darkness.Cast(Bot1.Battlefield.Memnite; Ability: Exile)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Bog Imp; Dark Ritual; Duress; Memnite; Spinning Darkness; Yawgmoth's Will
+Bot1.Life = 23

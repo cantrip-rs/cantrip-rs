@@ -1,0 +1,65 @@
+# Embiggen: "+1/+1 for each supertype, card type, and subtype it has" (CR 205). Memnite is an artifact creature - Construct:
+# three, a 4/4. Bot2's General Kudro is a legendary creature - Human Soldier: four, a 7/7. Woodland Changeling has every
+# creature type, Brushwagg among them, so it is not a legal target. After the turn both are themselves again.
+
+[Bot1 Deck]
+Mox Emerald x2
+Memnite
+Embiggen x2
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Pearl
+Mox Jet
+Mox Emerald
+General Kudro of Drannith
+Woodland Changeling
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.General Kudro of Drannith.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Woodland Changeling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Embiggen.Cast(Bot2.Battlefield.Woodland Changeling)
+Bot1.Hand.Embiggen.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Embiggen.Cast(Bot2.Battlefield.General Kudro of Drannith)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.General Kudro of Drannith.Power = 7
+? Bot2.Battlefield.General Kudro of Drannith.Toughness = 7
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.General Kudro of Drannith.Power = 3

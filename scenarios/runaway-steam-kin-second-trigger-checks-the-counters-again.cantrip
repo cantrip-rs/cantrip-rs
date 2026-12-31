@@ -1,0 +1,51 @@
+# Runaway Steam-Kin: with two counters, a second red spell is cast while the first one's trigger waits, so both trigger with
+# fewer than three; the first trigger to resolve makes three, and the other finds three and puts none (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus x2
+Runaway Steam-Kin
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Runaway Steam-Kin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Runaway Steam-Kin.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 4
+
+[Expect]
+Bot1.Battlefield.Runaway Steam-Kin.Counters.PlusOnePlusOne = 3
+Bot2.Life = 8

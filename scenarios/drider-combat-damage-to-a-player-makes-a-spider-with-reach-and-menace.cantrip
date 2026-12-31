@@ -1,0 +1,38 @@
+# Drider hits Bot2: a 2/1 black Spider token with reach and menace.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Drider
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Drider.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Drider > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Drider; Spider Token
+Bot1.Battlefield.Drider.Keywords = Reach
+Bot1.Battlefield.Spider Token.Power = 2
+Bot1.Battlefield.Spider Token.Toughness = 1
+Bot1.Battlefield.Spider Token.Colors = Black
+Bot1.Battlefield.Spider Token.Keywords = Menace; Reach

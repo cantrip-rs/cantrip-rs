@@ -1,0 +1,8 @@
+{
+  "name": "Kratos, Stoic Father",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — God Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever you attack with one or more Gods and whenever a God dies, you get an experience counter.\nAt the beginning of your end step, put a number of +1/+1 counters on target creature equal to the number of experience counters you have.\nPartner—Father & son (You can have two commanders if both have this ability.)"
+}

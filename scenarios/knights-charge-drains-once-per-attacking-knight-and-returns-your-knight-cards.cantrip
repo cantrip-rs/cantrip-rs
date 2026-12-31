@@ -1,0 +1,86 @@
+# Knights' Charge: two attacking Knights drain twice, the attacking Memnite not at all. Bot2's Wrath of God puts them all in graveyards;
+# the sacrifice then returns both of Bot1's Knight creature cards, not Memnite's card and not Bot2's Knight card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Knights' Charge
+White Knight
+Memnite
+Knight Errant
+Plains
+Plains
+Sol Ring
+Mox Ruby
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+White Knight
+Black Lotus
+Wrath of God
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Knights' Charge.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.White Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Knight Errant.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(White Knight > Bot2; Knight Errant > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Knights' Charge.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.White Knight.Power = 2
+Bot1.Battlefield.Knight Errant.Power = 2
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.White Knight = (absent)
+Bot1.Battlefield.Knights' Charge = (absent)
