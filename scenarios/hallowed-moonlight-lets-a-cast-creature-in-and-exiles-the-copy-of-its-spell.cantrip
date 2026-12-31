@@ -1,0 +1,40 @@
+# Isamaru was cast and enters. Double Major's copy of the spell was not (CR 707.10): the token it would become is exiled instead, and
+# ceases to exist.
+
+[Bot1 Deck]
+Black Lotus
+Hallowed Moonlight
+Isamaru, Hound of Konda
+Mox Emerald
+Mox Sapphire
+Double Major
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hallowed Moonlight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Double Major.Cast(Stack.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Isamaru, Hound of Konda; Mox Emerald; Mox Sapphire
+Exile =
