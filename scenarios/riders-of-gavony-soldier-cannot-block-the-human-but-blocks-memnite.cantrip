@@ -1,0 +1,43 @@
+# Riders of Gavony ({2}{W}{W}): as it enters Bot1 chooses Soldier (CR 614.12a). Human creatures Bot1 controls have protection from creatures of that type (CR 702.16a, 613.1f). Bot2's Akroan Crusader is a Human Soldier: it cannot block the Riders (refused), but it can block Memnite, a non-Human, so the Memnite is blocked and the Riders' three damage gets through.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Riders of Gavony
+Memnite
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Akroan Crusader
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Riders of Gavony.Cast
+Bot1.Pass
+Bot1.Modes(Soldier)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Akroan Crusader.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Riders of Gavony > Bot2; Memnite > Bot2)
+! Bot2.Block(Akroan Crusader > Riders of Gavony)
+Bot2.Block(Akroan Crusader > Memnite)
+[T3 Bot1.EndCombat]
+? Bot1.Battlefield.Riders of Gavony.ChosenSubtype = Soldier
+? Bot2.Life = 17

@@ -1,0 +1,11 @@
+{
+  "name": "Riders of Gavony",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance\nAs this creature enters, choose a creature type.\nHuman creatures you control have protection from creatures of the chosen type.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
