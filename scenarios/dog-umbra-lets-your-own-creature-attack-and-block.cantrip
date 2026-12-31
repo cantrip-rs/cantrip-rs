@@ -1,0 +1,38 @@
+# "As long as another player controls enchanted creature": with Dog Umbra on it, Bot1's own Phyrexian Walker attacks and blocks.
+
+[Bot1 Deck]
+Phyrexian Walker
+Black Lotus
+Dog Umbra
+Island x15
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x15
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dog Umbra.Cast(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin)
+Bot1.Block(Phyrexian Walker > Raging Goblin)
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Phyrexian Walker.Damage = 1
+? Bot1.Battlefield = Dog Umbra; Phyrexian Walker
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Tapped = true
+Bot1.Battlefield = Dog Umbra; Phyrexian Walker
+Bot2.Life = 20
