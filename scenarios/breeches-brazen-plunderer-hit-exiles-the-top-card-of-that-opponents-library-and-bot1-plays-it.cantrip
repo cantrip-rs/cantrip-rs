@@ -1,0 +1,71 @@
+# Breeches, Brazen Plunderer: "Whenever one or more Pirates you control deal damage to your opponents, exile the top card of each of those
+# opponents' libraries. You may play those cards this turn, and you may spend mana as though it were mana of any color to cast those spells."
+# Bot1 casts Breeches on turn three with three Moxen, a Mountain and a Forest, and on turn five it attacks Bot2, which has no creature. Breeches
+# deals 3 (Bot2 goes from 20 to 17), and the trigger exiles the top card of Bot2's library: the Plains on top, the one card Bot2 has exiled.
+# Bot1 has not played a land on turn five, so it plays that Plains from exile in the second main phase.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Forest
+Forest
+Breeches, Brazen Plunderer
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Island
+Island
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Breeches, Brazen Plunderer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Breeches, Brazen Plunderer > Bot2)
+! Bot2.Block(Memnite > Breeches, Brazen Plunderer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main2]
+Bot1.Exile.Plains.Play
+[Expect]
+Bot2.Life = 17
+Exile.Count = 0
+Bot1.Battlefield.Plains.Tapped = false

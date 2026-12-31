@@ -1,0 +1,32 @@
+# "You may play those cards this turn": the Memnite Breeches exiled on turn 3 is not cast, and on turn 5 it no longer can be.
+
+[Bot1 Deck]
+Gleemox x4
+Breeches, Brazen Plunderer
+Island x25
+
+[Bot2 Deck]
+Island x8
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Breeches, Brazen Plunderer.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Breeches, Brazen Plunderer > Bot2)
+[T3 Bot1.Main2]
+? Exile = Memnite
+[T5 Bot1.Main1]
+! Bot1.Exile.Memnite.Cast
+
+[Expect]
+Exile = Memnite
+Bot2.Life = 17
