@@ -1,0 +1,51 @@
+# Midnight Angel Armor ({3}{W}{W}): on turn 1 Bot1 taps four Moxes for four mana (Pearl gives white), then the Plains for a second white.
+# Four mana is refused first (one too few). When it enters it creates a 1/1 white Soldier and attaches itself to it, so the Soldier is
+# 4/4 with flying and vigilance (CR 111.1, 603.6a, 701.3a, 613.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Midnight Angel Armor
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Midnight Angel Armor.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Midnight Angel Armor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token.Power = 4
+Bot1.Battlefield.Soldier Token.Toughness = 4
+Bot1.Battlefield.Soldier Token.Colors = White
+Bot1.Battlefield.Soldier Token.Keywords = Flying; Vigilance
+Bot1.Battlefield.Midnight Angel Armor.AttachedTo = Soldier Token
+Bot1.Battlefield.Count = 7
+Bot1.Hand.Count = 1
