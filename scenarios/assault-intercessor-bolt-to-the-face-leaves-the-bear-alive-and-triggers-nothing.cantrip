@@ -1,0 +1,48 @@
+# Lightning Bolt to Bot2's face does not kill a creature, so Assault Intercessor's "a creature an opponent controls dies" trigger
+# never happens: Bot2 goes 20 to 17 and nothing else changes (Oracle text; CR 603.2).
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Swamp
+Assault Intercessor
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Assault Intercessor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
