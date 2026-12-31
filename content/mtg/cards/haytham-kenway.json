@@ -1,0 +1,8 @@
+{
+  "name": "Haytham Kenway",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Protection from Assassins\nOther Knights you control get +2/+2 and have protection from Assassins.\nWhen Haytham Kenway enters, for each opponent, exile up to one target creature that player controls until Haytham Kenway leaves the battlefield."
+}

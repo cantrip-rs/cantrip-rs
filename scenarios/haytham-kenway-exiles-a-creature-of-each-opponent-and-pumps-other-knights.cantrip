@@ -1,0 +1,92 @@
+# Haytham Kenway: other Knights get +2/+2 and protection from Assassins (CR 702.16); when he enters, up to one creature of each opponent is exiled
+# until he leaves (CR 610.3), and they return to their owners when he dies.
+
+[Bot1 Deck]
+Knight of New Benalia
+Mox Pearl
+Plains
+Black Lotus
+Mox Sapphire
+Haytham Kenway
+Mox Jet
+Mox Ruby
+Terminate
+Plains x20
+
+[Bot2 Deck]
+Hired Poisoner
+Mox Jet
+Memnite
+Plains x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Knight of New Benalia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hired Poisoner.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Haytham Kenway.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Knight of New Benalia.Power = 5
+? Bot1.Battlefield.Knight of New Benalia.Toughness = 3
+? Bot1.Battlefield.Knight of New Benalia.ProtectionFromSubtypes = Assassin
+? Bot1.Battlefield.Haytham Kenway.Power = 3
+? Bot1.Battlefield.Haytham Kenway.ProtectionFromSubtypes = Assassin
+? Bot2.Battlefield.Memnite = (absent)
+? Bot3.Battlefield.Ornithopter = (absent)
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Knight of New Benalia > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Block(Hired Poisoner > Knight of New Benalia)
+[T4 Bot1.Main2]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Terminate.Cast(Bot1.Battlefield.Haytham Kenway)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 3
+Bot3.Battlefield.Count = 2
+Exile =
+Bot1.Battlefield.Knight of New Benalia.Power = 3
+Bot2.Life = 15
