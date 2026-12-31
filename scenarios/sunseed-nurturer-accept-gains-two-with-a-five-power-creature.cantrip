@@ -1,0 +1,64 @@
+# Sunseed Nurturer ({2}{W}, 1/1): "At the beginning of your end step, if you control a creature with power 5 or greater, you may
+# gain 2 life." On turn 7 Bot1 controls Archers of Qarsi (5/2, no artifact), so the intervening "if" holds at the end step and the may question is asked.
+# Bot1 accepts and goes from 20 to 22. Bot2 has no creatures and takes no part.
+
+[Bot1 Deck]
+Plains x3
+Forest
+Sunseed Nurturer
+Archers of Qarsi
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Sunseed Nurturer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Archers of Qarsi.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield = Archers of Qarsi; Forest; Plains; Plains; Plains; Sunseed Nurturer

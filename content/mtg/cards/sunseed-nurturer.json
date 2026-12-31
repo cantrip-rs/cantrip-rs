@@ -1,0 +1,8 @@
+{
+  "name": "Sunseed Nurturer",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Druid Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "At the beginning of your end step, if you control a creature with power 5 or greater, you may gain 2 life.\n{T}: Add {C}."
+}
