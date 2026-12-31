@@ -1,0 +1,33 @@
+# Under Solemnity no counter can be put on a creature, so Dimension X Pizzasaur's "when you do" does not trigger. Bot1 is not asked for
+# a creature to destroy, though Ornithopter's mana value, 0, is not more than the number of counters among Bot1's permanents, 0.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Solemnity
+Ornithopter
+Dimension X Pizzasaur
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dimension X Pizzasaur.Cast
+Bot1.Target(Bot1.Battlefield.Dimension X Pizzasaur)
+Bot1.Pass
+! Bot1.Target
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Dimension X Pizzasaur.Power = 2
