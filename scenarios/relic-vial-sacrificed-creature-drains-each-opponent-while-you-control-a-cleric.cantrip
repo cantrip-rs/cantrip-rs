@@ -1,0 +1,79 @@
+# Relic Vial with a Cleric in play (three players): when Memnite is sacrificed to the Vial's ability, the granted trigger makes each opponent
+# lose 1 (Bot2 and Bot3 to 19) and Bot1 gains 1 (21). Bot1 draws an Island. With three players the starting player does not skip
+# the first draw (CR 103.8 skips it only in a two-player game), so Bot1 also draws Memnite on turn 1: Memnite is in hand on turn 4 and the
+# library is 18 after the turn-4 draw and the Vial's draw.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Relic Vial
+Cleric of Chill Depths
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cleric of Chill Depths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Relic Vial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Relic Vial.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 19
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite
+Bot1.Hand = Island; Island
+Bot1.Library.Count = 18
+

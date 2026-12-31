@@ -1,0 +1,55 @@
+# Relic Vial: a Cleric that Bot2 controls does not turn the drain on. Bot2 has Cleric of Chill Depths; on turn 3 Bot1 sacrifices Memnite
+# to the {2}, {T} ability, which draws an Island, and the creature dying triggers nothing (Bot1 20, Bot2 20).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Relic Vial
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Jet
+Cleric of Chill Depths
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Relic Vial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Cleric of Chill Depths.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Relic Vial.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Cleric of Chill Depths.Tapped = false
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite
+Bot1.Hand = Island; Island
