@@ -1,0 +1,8 @@
+{
+  "name": "Belbe, Corrupted Observer",
+  "manaCost": "{B}{G}",
+  "type": "Legendary Creature — Phyrexian Zombie Elf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of each postcombat main phase, the active player adds {C}{C} for each of your opponents who lost life this turn. (Damage causes loss of life.)"
+}
