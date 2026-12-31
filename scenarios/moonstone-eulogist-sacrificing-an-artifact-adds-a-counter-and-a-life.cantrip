@@ -1,0 +1,51 @@
+# Moonstone Eulogist is on the battlefield from turn 3. On turn 5 Bot1 sacrifices its second Black Lotus (an artifact) for mana:
+# the Eulogist trigger puts a +1/+1 counter on it and Bot1 gains 1 life, so it is 5/5 and Bot1 goes 20 to 21.
+[Bot1 Deck]
+Moonstone Eulogist
+Black Lotus
+Black Lotus
+Swamp x2
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Moonstone Eulogist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield = Swamp; Swamp; Moonstone Eulogist
+Bot1.Battlefield.Moonstone Eulogist.Power = 5
+Bot1.Battlefield.Moonstone Eulogist.Toughness = 5
+Bot1.Battlefield.Moonstone Eulogist.Counters.PlusOnePlusOne = 1
