@@ -1,0 +1,59 @@
+# Rapid Augmenter, on the battlefield from turn 3, sees Llanowar Elves (base power 1) put onto the battlefield by Reanimate on turn 5.
+# The Elves were never cast, so the Augmenter's second ability puts a +1/+1 counter on it and makes it unblockable this turn
+# (CR 509.1b, 611.2c); the first ability gives the Elves haste (CR 611.2a), so both attack. Bot2's Memnite cannot block the Augmenter.
+
+[Bot1 Deck]
+Island
+Mountain
+Mox Jet
+Swamp
+Entomb
+Reanimate
+Rapid Augmenter
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Llanowar Elves)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rapid Augmenter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Rapid Augmenter; Rapid Augmenter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rapid Augmenter > Bot2; Llanowar Elves > Bot2)
+! Bot2.Block(Memnite > Rapid Augmenter)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rapid Augmenter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Rapid Augmenter.Power = 2
+Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot2.Life = 17
