@@ -1,0 +1,6 @@
+{
+  "name": "Aluren",
+  "manaCost": "{2}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Any player may cast creature spells with mana value 3 or less without paying their mana costs and as though they had flash."
+}

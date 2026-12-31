@@ -1,0 +1,59 @@
+# Chandra's Defeat kills Koth, a red planeswalker that is not a Chandra, and offers nothing. On Chandra Nalaar the discard is a
+# "may": Bot1 declines it, discarding and drawing nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Chandra's Defeat
+Chandra's Defeat
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Koth of the Hammer
+Chandra Nalaar
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Koth of the Hammer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Chandra's Defeat.Cast(Bot2.Battlefield.Koth of the Hammer)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Bot2.Graveyard = Koth of the Hammer; Black Lotus; Black Lotus
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Chandra Nalaar.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Chandra's Defeat.Cast(Bot2.Battlefield.Chandra Nalaar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot2.Battlefield.Chandra Nalaar.Counters.Loyalty = 1
+Bot1.Library.Count = 19
+Bot1.Graveyard = Chandra's Defeat; Chandra's Defeat

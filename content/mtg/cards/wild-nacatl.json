@@ -1,0 +1,8 @@
+{
+  "name": "Wild Nacatl",
+  "manaCost": "{G}",
+  "type": "Creature — Cat Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature gets +1/+1 as long as you control a Mountain.\nThis creature gets +1/+1 as long as you control a Plains."
+}

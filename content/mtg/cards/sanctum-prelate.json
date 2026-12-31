@@ -1,0 +1,8 @@
+{
+  "name": "Sanctum Prelate",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "As this creature enters, choose a number.\nNoncreature spells with mana value equal to the chosen number can't be cast."
+}

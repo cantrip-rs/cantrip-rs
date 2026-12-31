@@ -1,0 +1,35 @@
+# Bot2 takes Jackal Pup with Act of Treason and hits it with Lightning Bolt: "you" is its controller, so Bot2 takes 3.
+
+[Bot1 Deck]
+Mox Ruby
+Jackal Pup
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Act of Treason
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Jackal Pup.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Jackal Pup)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Jackal Pup)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20

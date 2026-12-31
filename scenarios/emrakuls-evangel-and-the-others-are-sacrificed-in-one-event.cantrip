@@ -1,0 +1,39 @@
+# Emrakul's Evangel: "Sacrifice this creature and any number of other non-Eldrazi creatures" is one sacrifice (CR 701.21a, 603.2c):
+# Vengeful Townsfolk's "whenever one or more other creatures you control die" triggers once, for one counter. The Evangel is none of
+# the others: with three of them X is three at most.
+
+[Bot1 Deck]
+Black Lotus x2
+Emrakul's Evangel
+Vengeful Townsfolk
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Emrakul's Evangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vengeful Townsfolk.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Emrakul's Evangel.Activate(X: 2)
+! Bot1.Battlefield.Emrakul's Evangel.Activate(X: 4)
+Bot1.Choose(Memnite; Ornithopter)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Vengeful Townsfolk.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Eldrazi Horror Token#3.Power = 3
+Bot1.Battlefield.Count = 4

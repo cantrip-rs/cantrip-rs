@@ -1,0 +1,33 @@
+# Extract the Truth, first mode: an artifact and a land can't be chosen; the creature, enchantment and planeswalker can, and
+# Bot1 takes the enchantment, which is discarded.
+
+[Bot1 Deck]
+Black Lotus
+Extract the Truth
+Island x18
+
+[Bot2 Deck]
+Sol Ring
+Glorious Anthem
+Hill Giant
+Jace Beleren
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Extract the Truth.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Sol Ring)
+! Bot1.Choose(Island)
+! Bot1.Choose(Hill Giant; Glorious Anthem)
+Bot1.Choose(Glorious Anthem)
+
+[Expect]
+Bot2.Graveyard = Glorious Anthem
+Bot2.Hand.Count = 6
+Stack.Count = 0

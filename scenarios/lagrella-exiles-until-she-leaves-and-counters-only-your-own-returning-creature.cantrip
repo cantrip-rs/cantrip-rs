@@ -1,0 +1,74 @@
+# Lagrella, the Magpie: entering, she exiles creatures controlled by different players (Bot1's two are refused together).
+# When Lightning Bolt kills her both return: Bot1's Memnite gets two +1/+1 counters; Bot2's Grizzly Bears, not entering under
+# Bot1's control, gets none. Lagrella's own "other" leaves her out.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Memnite
+Eager Cadet
+Lagrella, the Magpie
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lagrella, the Magpie.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Memnite; Eager Cadet)
+Bot1.Target(Memnite; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+? Bot1.Battlefield.Memnite = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Lagrella, the Magpie)
+Bot2.Pass
+Bot1.Pass
+? Exile =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard.Lagrella, the Magpie.Power = 2

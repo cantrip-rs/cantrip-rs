@@ -1,0 +1,63 @@
+# Artificial Evolution makes "God" read "Bear": Bot2's Grizzly Bears dying to Lightning Bolt gives Bot1 an experience
+# counter, whoever controlled it (CR 612.2, 700.4).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Kratos, Stoic Father
+Artificial Evolution
+Lightning Bolt
+Plains x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Plains x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kratos, Stoic Father.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kratos, Stoic Father)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(God)
+Bot1.Modes(Bear)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Experience = 1
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Lightning Bolt; Artificial Evolution; Black Lotus

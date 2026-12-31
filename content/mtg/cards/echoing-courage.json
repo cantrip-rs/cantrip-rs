@@ -1,0 +1,6 @@
+{
+  "name": "Echoing Courage",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature and all other creatures with the same name as that creature get +2/+2 until end of turn."
+}

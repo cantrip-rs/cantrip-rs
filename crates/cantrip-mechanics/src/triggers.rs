@@ -86,6 +86,39 @@ fn card_put_into_an_opponents_graveyard(q: &dyn Query, me: &Asker, event: &Event
 /// turn", as a delayed trigger) print it.
 pub const CARD_PUT_INTO_AN_OPPONENTS_GRAVEYARD: Trigger = when_asked(EventMask::ZONE_CHANGE, card_put_into_an_opponents_graveyard);
 
+/// Whether another land came onto the battlefield under `that` player's control together with `land`. While triggers are looked for,
+/// the history stops before the whole event, so a land of theirs that it has no arrival of on any turn is one that arrived in
+/// this one (as `history::itself_while_it_entered_this_turn` reads it).
+fn another_land_entered_with_it(q: &dyn Query, that: PlayerId, land: ObjectId) -> bool {
+    let arrived_before = |id: ObjectId| {
+        let arrivals = EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Battlefield);
+        q.history().select(arrivals).any(|r| matches!(r.event, Event::ZoneChange { new, .. } if new == id))
+    };
+    q.permanents_of(that).into_iter().any(|id| {
+        id != land && q.chars(id).is(CardType::Land) && q.obj(id).controlled_since == q.state().turn.number && !arrived_before(id)
+    })
+}
+
+fn an_opponents_second_land_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Land) => {
+            let that = q.controller(*new);
+            let opponent = q.state().opponents(me.controller).any(|p| p == that);
+            let another = || {
+                crate::history::land_entered_under_control_this_turn(q.history(), that) || another_land_entered_with_it(q, that, *new)
+            };
+            if opponent && another() { Fired::about(Target::Player(that)) } else { None }
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever a land enters under an opponent's control, if that player had another land enter the battlefield under their control
+/// this turn" (CR 603.2, 603.4): that opponent is the ability's subject. Two lands that enter together are each another land to the
+/// other, so both trigger it, and the other land counts whatever has happened to it since. The "if" is asked here and not again
+/// as the ability resolves: what has happened this turn stays so. Confounding Conundrum and Tunnel Ignus print it.
+pub const AN_OPPONENTS_SECOND_LAND_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, an_opponents_second_land_enters);
+
 /// "Whenever a creature card is put into an opponent's graveyard from anywhere" (CR 603.2c): `card_put_into_an_opponents_graveyard` for a
 /// card that is a creature there; the card is the subject. Undead Alchemist asks it of the cards that come from a library.
 pub fn creature_card_put_into_an_opponents_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -6134,6 +6167,23 @@ pub const END_OF_COMBAT: Trigger = when(EventMask::STEP_BEGAN, end_of_combat);
 pub const CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_you_control_enters);
 pub const CREATURE_WITH_POWER_FOUR_OR_MORE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_you_control_with_power_at_least_enters::<4>);
 pub const CREATURE_YOU_CONTROL_ATTACKS: Trigger = when_asked(EventMask::ATTACKS, creature_you_control_attacks);
+
+/// "Whenever an artifact an opponent controls is put into a graveyard from the battlefield" (CR 603.10a, 603.2): looked back on,
+/// the artifact as it last was on the battlefield, under the controller it last had, not its owner; a token too. That player is the
+/// trigger's subject ("that player"). Kibo, Uktabi Prince, Sardian Avenger and Pain Distributor print it.
+pub fn artifact_an_opponent_controls_is_put_into_a_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, to, .. }
+            if from.is(ZoneKind::Battlefield) && to.is(ZoneKind::Graveyard) && q.chars(*old).is(CardType::Artifact) && q.obj(*old).controller != me.controller =>
+        {
+            Fired::about(Target::Player(q.obj(*old).controller))
+        }
+        _ => None,
+    }
+}
+
+pub const AN_ARTIFACT_AN_OPPONENT_CONTROLS_IS_PUT_INTO_A_GRAVEYARD: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, artifact_an_opponent_controls_is_put_into_a_graveyard);
 
 /// "Whenever a commander you control enters or attacks" (CR 603.2, 903.3): a permanent that is a player's designated commander
 /// (`Obj::commander`, which follows the card between zones and that no copy ever receives, CR 707.2) entering the battlefield under

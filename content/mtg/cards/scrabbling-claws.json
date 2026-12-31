@@ -1,0 +1,6 @@
+{
+  "name": "Scrabbling Claws",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{T}: Target player exiles a card from their graveyard.\n{1}, Sacrifice this artifact: Exile target card from a graveyard. Draw a card."
+}

@@ -1,0 +1,38 @@
+# A creature card above Death Spark but not directly (the ruling): Spark at Bot2, then a Lightning Bolt kills Bot1's Memnite, so
+# the graveyard is Memnite, Bolt, Spark. Nothing triggers at Bot1's upkeep.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Memnite
+Death Spark
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Death Spark.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Lightning Bolt; Death Spark
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Memnite; Lightning Bolt; Death Spark

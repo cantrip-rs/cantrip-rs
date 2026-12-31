@@ -32,9 +32,9 @@ fn mulligan_all(game: &mut Game) -> (u32, usize) {
                 Answer::Yes
             }
             RequestKind::Mulligan { .. } => Answer::No,
-            _ if game.state.turn.number == 0 && request.player == bot1 => {
-                // The cards a keep puts on the bottom: all of Bot1's hand here.
-                Answer::Cards(game.state.zone(Zone::hand(bot1)).to_vec())
+            // The cards the mulligan puts on the bottom as it is taken.
+            RequestKind::ChooseCards { cards, rule, .. } if game.state.turn.number == 0 && request.player == bot1 => {
+                Answer::Cards(cards[..rule.count.most().expect("a number") as usize].to_vec())
             }
             _ => break,
         };
@@ -48,7 +48,7 @@ fn a_duelist_mulligans_until_their_opening_hand_would_be_empty() {
     let mut game = deal(2, 2);
     let (asked, hand) = mulligan_all(&mut game);
     assert_eq!(asked, 2, "a starting hand of two allows two mulligans, and the player keeps after them");
-    assert_eq!(hand, 0, "two mulligans put both cards of the third hand on the bottom");
+    assert_eq!(hand, 0, "the second mulligan puts both cards of its hand on the bottom");
     assert_eq!(game.state.player(PlayerId(1)).starting_hand_size, 7);
     assert_eq!(game.state.zone(Zone::hand(PlayerId(1))).len(), 7);
 }
@@ -60,6 +60,45 @@ fn a_multiplayer_first_mulligan_is_free_with_any_starting_hand() {
     let (asked, hand) = mulligan_all(&mut game);
     assert_eq!(asked, 3);
     assert_eq!(hand, 0);
+}
+
+/// CR 103.5: once every player has declared, the round's mulligans are taken together - every hand is drawn again before anyone
+/// chooses what goes on the bottom, in turn order - and only then does the first of them declare again, with the smaller hand.
+/// The first mulligan of three players puts nothing there (CR 103.5c).
+#[test]
+fn a_rounds_mulligans_are_taken_together_and_whole_before_the_next_declaration() {
+    let mut game = deal(3, 7);
+    let (mut seen, mut declared) = (Vec::new(), [0; 3]);
+    while let Some(request) = game.pending().cloned().filter(|_| game.state.turn.number == 0) {
+        let p = request.player.index();
+        let hands = [0, 1, 2].map(|p| game.state.zone(Zone::hand(PlayerId(p))).len());
+        let answer = match &request.kind {
+            RequestKind::ChooseStartingPlayer { .. } => Answer::Player(PlayerId(0)),
+            RequestKind::Mulligan { mulligans } => {
+                assert_eq!(usize::from(*mulligans), declared[p]);
+                seen.push(("declare", p, hands));
+                declared[p] += 1;
+                // Bot1 and Bot3 mulligan twice; Bot2 keeps at once.
+                if p != 1 && declared[p] <= 2 { Answer::Yes } else { Answer::No }
+            }
+            RequestKind::ChooseCards { cards, rule, .. } => {
+                assert_eq!(rule.count.most(), Some(1));
+                seen.push(("bottom", p, hands));
+                Answer::Cards(vec![cards[0]])
+            }
+            other => panic!("{other:?}"),
+        };
+        game.answer(request.id, request.player, answer).expect("an answer the opening takes");
+    }
+    assert_eq!(
+        seen,
+        [
+            ("declare", 0, [7, 7, 7]), ("declare", 1, [7, 7, 7]), ("declare", 2, [7, 7, 7]),
+            ("declare", 0, [7, 7, 7]), ("declare", 2, [7, 7, 7]),
+            ("bottom", 0, [7, 7, 7]), ("bottom", 2, [6, 7, 7]),
+            ("declare", 0, [6, 7, 6]), ("declare", 2, [6, 7, 6]),
+        ]
+    );
 }
 
 #[test]

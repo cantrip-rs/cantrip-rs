@@ -1,0 +1,56 @@
+# Tunnel Ignus: "Whenever a land enters under an opponent's control, if that player had another land enter the battlefield under
+# their control this turn, this creature deals 3 damage to that player." Bot2's Skyshroud Claim puts two Forests onto the
+# battlefield as its first lands of turn 2: each is another land to the other, so it triggers twice (the ruling). Bot1's own
+# land drop does nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Tunnel Ignus
+Island x20
+
+[Bot2 Deck]
+Mox Emerald x4
+Skyshroud Claim
+Mountain x3
+Forest x2
+Mountain x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tunnel Ignus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Battlefield.Mox Emerald#3.Activate
+Bot2.Battlefield.Mox Emerald#4.Activate
+Bot2.Hand.Skyshroud Claim.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Forest; Forest)
+? Bot2.Life = 20
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20
+Bot1.Battlefield.Tunnel Ignus.Power = 2
+Bot1.Battlefield.Tunnel Ignus.Toughness = 1
+Bot1.Battlefield.Tunnel Ignus.Subtypes = Elemental

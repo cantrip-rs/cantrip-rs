@@ -28,7 +28,7 @@ static GIVER: CardDef = CardDef {
     spell_alternatives: &[SpellAlternative {
         text: "Blitz",
         applies: |q, asker, spell, player| player == asker.controller && q.chars(spell).is(CardType::Creature) && q.mana_value(spell) >= 4,
-        cost: InsteadOfManaCost::ItsManaCost,
+        cost: InsteadOfManaCost::ItsManaCost(Cost::NONE),
         kind: WayKind::Blitz,
         gains: Some(1),
         end_step_rider: Some(0),
@@ -75,6 +75,16 @@ static VARIABLE: CardDef = creature("Given Blitz Test Variable", mana("{X}{2}"))
 static COLORLESS: CardDef = creature("Given Blitz Test Colorless", mana("{C}{C}{C}{C}"));
 static ONE_GENERIC: CardDef = creature("Given Blitz Test One Generic", mana("{1}{C}{C}{C}"));
 static TWOBRID: CardDef = creature("Given Blitz Test Twobrid", mana("{2/R}{2/R}"));
+/// A creature with no mana cost, and one that isn't a creature.
+static NO_COST: CardDef = CardDef { has_cost: false, ..creature("Given Emerge Test No Cost", ManaCost::ZERO) };
+static NO_CREATURE: CardDef = CardDef { types: TypeSet::of(&[CardType::Artifact]), ..creature("Given Emerge Test No Creature", mana("{5}")) };
+/// "Each creature spell you cast has emerge. The emerge cost is equal to its mana cost."
+static EMERGER: CardDef = CardDef {
+    name: "Given Emerge Test Giver",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    spell_alternatives: &[cantrip_mechanics::emerge::granted(cantrip_mechanics::statics::creature_spells_you_cast, "Emerge")],
+    ..CardDef::BLANK
+};
 /// Its own blitz, for {2}.
 static OWN: CardDef = CardDef { ways: &[WayDef { kind: WayKind::Blitz, ..way(cost("{2}"), ZoneKind::Hand, "Blitz {2}") }], ..creature("Given Blitz Test Own", mana("{4}")) };
 
@@ -87,7 +97,7 @@ fn put(g: &mut Game, def: &'static CardDef, zone: Zone) -> ObjectId {
 
 /// Your main phase with `card` in your hand, the giver and what makes blitz cheaper on the battlefield, and ten mana.
 fn game(card: &'static CardDef) -> (Game, ObjectId, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &GIVER, &CHEAPER, &FIVE, &THREE, &VARIABLE, &OWN, &MUCH_CHEAPER, &TAX, &DISCOUNT, &COLORLESS, &ONE_GENERIC, &TWOBRID])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &GIVER, &CHEAPER, &FIVE, &THREE, &VARIABLE, &OWN, &MUCH_CHEAPER, &TAX, &DISCOUNT, &COLORLESS, &ONE_GENERIC, &TWOBRID, &NO_COST, &NO_CREATURE, &EMERGER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -258,4 +268,23 @@ fn the_keyword_of_each_of_two_givers_is_one_to_choose() {
         resolve_without(&mut g, spell, Some(first));
         assert_eq!(g.state.delayed.len(), riders);
     }
+}
+
+/// Emerge given for the mana cost (CR 702.119a, 118.6): a cost of that keyword, with the creature sacrificed as part of it, so none is
+/// paid with nothing to sacrifice; no card without a mana cost is cast for it, and none that is no creature spell.
+#[test]
+fn emerge_given_for_the_mana_cost_is_for_creature_spells_that_have_one() {
+    let emerges = |def| {
+        let (mut g, card, _) = game(def);
+        let emerger = put(&mut g, &EMERGER, Zone::BATTLEFIELD);
+        put(&mut g, &THREE, Zone::BATTLEFIELD);
+        let r = next(&mut g);
+        let RequestKind::Priority { options } = &r.kind else { panic!("{:?}", r.kind) };
+        options.iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(card) && o.paid_by.is_some_and(|by| by.object == emerger))
+    };
+    assert!(emerges(&THREE) && emerges(&VARIABLE));
+    assert!(!emerges(&NO_COST));
+    assert!(!emerges(&NO_CREATURE));
+    let cost = EMERGER.spell_alternatives[0].cost.cost_for(mana("{X}{4}{R}"));
+    assert_eq!((cost.mana, cost.parts.iter().count()), (mana("{X}{4}{R}"), 1));
 }

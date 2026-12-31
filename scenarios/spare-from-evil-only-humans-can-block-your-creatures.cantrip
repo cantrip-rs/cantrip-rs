@@ -1,0 +1,56 @@
+# Spare from Evil: "Creatures you control gain protection from non-Human creatures until end of turn." Grizzly Bears can't
+# block the protected Memnite; Elite Vanguard, a Human, can. Ornithopter cast after it resolved gets nothing (the ruling),
+# and on turn 4 the protection has ended.
+
+[Bot1 Deck]
+Gleemox x3
+Memnite
+Spare from Evil
+Ornithopter
+Island
+Island x8
+
+[Bot2 Deck]
+Gleemox x3
+Grizzly Bears
+Elite Vanguard
+Island x2
+Island x8
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Spare from Evil.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears > Memnite)
+Bot2.Block(Elite Vanguard > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Memnite; Spare from Evil
+? Bot2.Graveyard = Elite Vanguard
+[Expect]
+Bot1.Graveyard = Memnite; Spare from Evil

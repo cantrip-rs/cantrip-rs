@@ -38,8 +38,7 @@ Bot1.Hand.Swamp.Play
 ! Bot1.Battlefield.Viscerid Drone.Activate(Ability: #1; Target: Ornithopter)
 ! Bot1.Battlefield.Viscerid Drone.Activate(Ability: #2; Target: Grizzly Bears; Cost: short)
 Bot1.Battlefield.Viscerid Drone.Activate(Ability: #1; Target: Grizzly Bears)
-Bot1.Choose(Memnite)
-Bot1.Choose(Swamp)
+Bot1.Choose(Memnite; Swamp)
 ? Bot1.Battlefield = Island; Mox Sapphire; Viscerid Drone
 ? Bot1.Battlefield.Viscerid Drone.Tapped = true
 

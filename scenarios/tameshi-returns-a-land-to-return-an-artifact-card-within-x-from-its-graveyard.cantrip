@@ -1,0 +1,85 @@
+# Tameshi's {X}{W}, "Return a land you control": with X = 1 the two Black Lotuses (mana value 0) may be targeted, not Howling Mine (2),
+# not the creature card Savannah Lions, not Bot2's Lotus; one Lotus comes back. The Island returned as a cost is a noncreature
+# permanent returned to hand: Tameshi draws. With the Island replayed and the other Lotus still a target, the ability is refused in
+# Bot1's upkeep (sorcery only) and works in the main phase after it.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Tameshi, Reality Architect
+Howling Mine
+Mox Ruby
+Black Lotus
+Black Lotus
+Shatter
+Lightning Bolt
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tameshi, Reality Architect.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Howling Mine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Howling Mine)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tameshi, Reality Architect.Activate(X: 1; Spend: W)
+! Bot1.Target(Howling Mine)
+! Bot1.Target(Savannah Lions)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Black Lotus#1)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Island.Play
+[T9 Bot1.Upkeep]
+! Bot1.Battlefield.Tameshi, Reality Architect.Activate
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tameshi, Reality Architect.Activate(X: 0; Spend: W)
+Bot1.Target(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Black Lotus; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Tameshi, Reality Architect

@@ -419,9 +419,9 @@ public sealed class GameClient
     /// selection the host refuses is mended one card at a time from what may be added - the cards proposed first, then the
     /// rest in the question's order - until it is one (<see cref="Settling"/>), so a player that picks without knowing the
     /// question's rule ("with different names", "total mana value 6 or less") still answers what the rules take. A choice of
-    /// targets whose slot judges its targets together (<see cref="ChooseTargetPromptMessage.Verdict"/>: "that each have a
-    /// different mana value X or less") is settled the same way, its object targets the cards and any player chosen kept as
-    /// it is. The prompt is cleared as soon as this is called, as for any answer.
+    /// targets whose targets are judged together (<see cref="ChooseTargetPromptMessage.Verdict"/>: "that each have a
+    /// different mana value X or less", "at least one Flagbearer"; <see cref="ChooseDividedTargetsPromptMessage.Verdict"/>) is
+    /// settled the same way, its targets the cards. The prompt is cleared as soon as this is called, as for any answer.
     /// </para>
     /// </summary>
     public void Answer(AnswerPayload answer)
@@ -433,16 +433,16 @@ public sealed class GameClient
             throw new InvalidOperationException("Nothing has been asked.");
         }
 
-        // The cards the answer picks, for a question judged by a rule: a choice of cards' own, or the objects among the targets of
-        // a slot that judges its targets together (the players chosen kept aside, as the rule does not judge them).
-        (IReadOnlyList<ViewHandle> Cards, List<TargetMessage> Players)? picked = (Prompt.Prompt, answer) switch
+        // The cards the answer picks, for a question judged by a rule: a choice of cards' own, or the targets of a slot that
+        // judges its targets together (`TargetMessage.Pick`).
+        IReadOnlyList<ViewHandle>? picked = (Prompt.Prompt, answer) switch
         {
-            (ISelectionPrompt { Judged: true } and not ChooseTargetPromptMessage, CardsChosenAnswer cards) => (cards.Cards, []),
-            (ChooseTargetPromptMessage { Verdict: not null }, TargetsChosenAnswer targets) =>
-                ([.. targets.Targets.Where(target => !target.IsPlayer).Select(target => target.Object)], [.. targets.Targets.Where(target => target.IsPlayer)]),
+            (ISelectionPrompt { Judged: true } and not (ChooseTargetPromptMessage or ChooseDividedTargetsPromptMessage), CardsChosenAnswer cards) => cards.Cards,
+            (ChooseTargetPromptMessage { Verdict: not null }, TargetsChosenAnswer targets) => [.. targets.Targets.Select(target => target.Pick)],
+            (ChooseDividedTargetsPromptMessage { Verdict: not null }, TargetsDividedAnswer divided) => [.. divided.Shares.Select(share => share.Target.Pick)],
             _ => null,
         };
-        if (picked is { } chosen && Verdict(chosen.Cards) is not { Complete: true })
+        if (picked is { } chosen && Verdict(chosen) is not { Complete: true })
         {
             // A question whose check was refused before is not settled the same way again, so an automatic seat cannot go
             // round forever: it is answered with the question's own default.
@@ -450,13 +450,13 @@ public sealed class GameClient
             {
                 PromptMessage refused = Prompt;
                 Prompt = null;
-                Mended($"request {refused.RequestId} ({refused.Prompt.GetType().Name}): a check of it was refused before; sending the question's default for {Cards(chosen.Cards)}");
+                Mended($"request {refused.RequestId} ({refused.Prompt.GetType().Name}): a check of it was refused before; sending the question's default for {Cards(chosen)}");
                 LastAnswered = refused.RequestId;
                 _transport.Send(new AnswerMessage { RequestId = refused.RequestId, Answer = refused.Prompt.Default() });
                 return;
             }
 
-            _settling = new Settling(Prompt, chosen.Cards) { Players = chosen.Players };
+            _settling = new Settling(Prompt, chosen) { Shares = (answer as TargetsDividedAnswer)?.Shares ?? [] };
             Prompt = null;
             Settle();
             return;
@@ -545,13 +545,18 @@ public sealed class GameClient
         }
 
         if (!_checking.Add(KeyOf(cards))) return;
-        _transport.Send(new CheckSelectionMessage { RequestId = asked.RequestId, Selected = cards });
+        _transport.Send(new CheckSelectionMessage
+        {
+            RequestId = asked.RequestId,
+            Selected = [.. cards.Where(card => card.Value >= 0)],
+            Players = [.. cards.Where(card => card.Value < 0).Select(card => -card.Value)],
+        });
     }
 
     private void Note(SelectionVerdictMessage message)
     {
         if (message.RequestId != _verdictsFor) return;
-        string key = KeyOf(message.Selected);
+        string key = KeyOf([.. message.Selected, .. message.Players.Select(player => new ViewHandle(-player))]);
         _checking.Remove(key);
         _verdicts[key] = message.Verdict;
         VerdictRevision++;
@@ -599,8 +604,8 @@ public sealed class GameClient
 
         public List<ViewHandle> Proposal { get; } = [.. proposal];
 
-        /// <summary>For a choice of targets, the players among the targets proposed: sent as they are, the rule judging only objects.</summary>
-        public List<TargetMessage> Players { get; init; } = [];
+        /// <summary>For targets that divide a total, the shares proposed (<see cref="ChooseDividedTargetsPromptMessage.Among"/>).</summary>
+        public List<TargetShareMessage> Shares { get; init; } = [];
 
         public bool Mending { get; set; }
 
@@ -659,7 +664,7 @@ public sealed class GameClient
 
             HashSet<int> tried = settling.Tried[^1];
             bool Offered(ViewHandle card) =>
-                !settling.Picked.Contains(card) && !tried.Contains(card.Value) && verdict.Addable.Contains(card);
+                !settling.Picked.Contains(card) && !tried.Contains(card.Value) && verdict.MayAdd(card);
 
             // The cards proposed come first, in the order proposed. Cards the proposal never named are added only to reach an
             // answer: once the cards picked are one, an optional choice is not grown into a card its player never picked.
@@ -704,12 +709,15 @@ public sealed class GameClient
                 Mended($"request {asked.RequestId} ({asked.Prompt.GetType().Name}): proposed {Cards(_settling.Proposal)}, sent {Cards(cards)}");
             }
 
-            List<TargetMessage> players = _settling.Players;
+            List<TargetShareMessage> shares = _settling.Shares;
             _settling = null;
             LastAnswered = asked.RequestId;
-            AnswerPayload sent = asked.Prompt is ChooseTargetPromptMessage
-                ? new TargetsChosenAnswer { Targets = [.. players, .. cards.Select(card => new TargetMessage { Object = card })] }
-                : new CardsChosenAnswer { Cards = [.. cards] };
+            AnswerPayload sent = asked.Prompt switch
+            {
+                ChooseTargetPromptMessage => new TargetsChosenAnswer { Targets = [.. cards.Select(TargetMessage.Of)] },
+                ChooseDividedTargetsPromptMessage divided => divided.Among(cards, shares),
+                _ => new CardsChosenAnswer { Cards = [.. cards] },
+            };
             _transport.Send(new AnswerMessage { RequestId = asked.RequestId, Answer = sent });
         }
 

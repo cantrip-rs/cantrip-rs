@@ -69,6 +69,9 @@ pub enum Request {
         seat: i32,
         #[serde(rename = "Selected", default)]
         selected: Vec<ViewHandle>,
+        /// The players among the targets selected, for a choice of targets.
+        #[serde(rename = "Players", default)]
+        players: Vec<i32>,
     },
     /// What the rules make of a declaration of blockers for an outstanding declaration (docs/host-protocol.md, "Checking a
     /// declaration of blockers"): nothing advances.
@@ -315,7 +318,7 @@ impl Tables {
             }
             Request::Start { game_id } => self.with(game_id, |g| Ok(g.step())),
             Request::Answer { game_id, request_id, seat, answer } => self.with(game_id, |g| g.answer(request_id, seat, &answer)),
-            Request::Check { game_id, request_id, seat, selected } => self.with(game_id, |g| g.check(request_id, seat, &selected)),
+            Request::Check { game_id, request_id, seat, selected, players } => self.with(game_id, |g| g.check(request_id, seat, &selected, &players)),
             Request::CheckBlocks { game_id, request_id, seat, blocks } => self.with(game_id, |g| g.check_blocks(request_id, seat, &blocks)),
             Request::CheckAttacks { game_id, request_id, seat, attacks } => self.with(game_id, |g| g.check_attacks(request_id, seat, &attacks)),
             Request::Concede { game_id, seat } => self.with(game_id, |g| g.concede(seat)),

@@ -1,0 +1,85 @@
+# Captain America, First Avenger: Masterwork of Ingenuity ({1}) copying Bot2's Fireshrieker has the mana value of what it copies, 3
+# (CR 202.3, 707.2). The division is announced considering it (CR 601.5), among targets that must include Coalition Honor Guard,
+# a Flagbearer: 3 to Bot2 alone is refused, 2 and 1 is not. Bot2 destroys the unattached copy in response, which changes nothing:
+# the damage was determined as the ability was activated (CR 608.2d).
+
+[Variant]
+Bot2: hand 8; maximum 20
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Captain America, First Avenger
+Black Lotus
+Masterwork of Ingenuity
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Fireshrieker
+Coalition Honor Guard
+Mox Pearl
+Mox Jet
+Plains
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Captain America, First Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Fireshrieker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Coalition Honor Guard.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Masterwork of Ingenuity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Fireshrieker)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Captain America, First Avenger.Activate(Ability: Throw)
+Bot1.Choose(Fireshrieker)
+! Bot1.Divide(Bot2: 3)
+Bot1.Divide(Bot2: 2; Bot2.Battlefield.Coalition Honor Guard: 1)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Fireshrieker)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Masterwork of Ingenuity; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Battlefield.Coalition Honor Guard.Damage = 1

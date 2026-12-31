@@ -1,0 +1,11 @@
+{
+  "name": "Dusk Legion Duelist",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Vampire Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nWhenever one or more +1/+1 counters are put on this creature, draw a card. This ability triggers only once each turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

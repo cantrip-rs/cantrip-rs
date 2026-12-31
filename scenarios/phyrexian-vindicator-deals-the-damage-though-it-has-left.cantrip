@@ -1,0 +1,53 @@
+# Phyrexian Vindicator exiled with its ability on the stack still deals the damage (CR 113.7a, 608.2h): Bot2's Lightning Bolt is
+# prevented, Swords to Plowshares answers the reflexive ability, and Bot2 is dealt the 3 all the same.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Phyrexian Vindicator
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Lightning Bolt
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Vindicator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Vindicator)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Phyrexian Vindicator)
+Bot2.Pass
+Bot1.Pass
+? Exile = Phyrexian Vindicator
+? Bot1.Life = 25
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Phyrexian Vindicator = (absent)
+Turn = 2

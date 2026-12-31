@@ -1,0 +1,32 @@
+# Tourach unkicked discards nothing. Bot2 discards at each of its cleanups from turn 2 to 8, a counter each; Bot1's own cleanup discard
+# on turn 9 adds none.
+
+[Bot1 Deck]
+Gleemox x2
+Tourach, Dread Cantor
+Island x4
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Tourach, Dread Cantor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 7
+[T9 Bot1.Cleanup]
+Bot1.Discard(Island)
+[T10 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Tourach, Dread Cantor.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Tourach, Dread Cantor.Power = 6
+Bot1.Graveyard = Island

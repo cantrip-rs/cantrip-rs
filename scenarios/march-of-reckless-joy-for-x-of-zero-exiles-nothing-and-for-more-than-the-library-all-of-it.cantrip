@@ -1,0 +1,56 @@
+# March of Reckless Joy with X = 0, two red cards exiled for it: more than there is to take off, and it still costs {R} (the ruling).
+# It exiles nothing. A second with X = 5 over a library of three exiles the three there are (CR 609.3); two may be played, and
+# not the third. Bot2's library stays as it was.
+
+[Bot1 Deck]
+Gleemox
+Black Lotus
+Black Lotus
+March of Reckless Joy
+March of Reckless Joy
+Lightning Bolt
+Shock
+Memnite
+Ornithopter
+Phyrexian Walker
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.March of Reckless Joy.Cast(X: 0)
+Bot1.Choose(Lightning Bolt; Shock)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt; Shock
+? Bot1.Library.Count = 3
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.March of Reckless Joy.Cast(X: 5)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt; Shock; Memnite; Ornithopter; Phyrexian Walker
+Bot1.Exile.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Ornithopter.Cast
+
+[Expect]
+Turn = 1
+Exile = Lightning Bolt; Shock; Ornithopter
+Bot1.Library.Count = 0
+Bot2.Library.Count = 13
+Bot1.Battlefield = Gleemox; Memnite; Phyrexian Walker

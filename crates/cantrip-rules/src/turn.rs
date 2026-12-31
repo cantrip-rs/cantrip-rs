@@ -134,6 +134,16 @@ fn empty_pools(s: &mut GameState, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])
     s.drop_spent_mana_riders();
 }
 
+/// Whether some player loses life with the mana they lose as the step ends (`static_rules::lost_mana_costs_life`), asked only where
+/// there is mana to lose.
+fn lost_mana_costs_life(game: &mut Game, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])]) -> bool {
+    if !game.state.apnap().any(|p| game.state.would_lose_mana(p, ends, kept_of(kept, p))) {
+        return false;
+    }
+    let cx = Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    crate::static_rules::lost_mana_costs_life(&cx)
+}
+
 /// The players who choose which of several effects turns the mana they would lose as the step ends into other mana (CR
 /// 616.1), in APNAP order (CR 101.4): those still in the game with more than one such type and some mana to lose.
 fn mana_choosers(s: &GameState, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])], becomes: &[(PlayerId, Mana, ObjectId)]) -> Vec<PlayerId> {
@@ -144,12 +154,12 @@ fn mana_choosers(s: &GameState, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])],
 }
 
 /// Moves the game on to its next step, or its first turn, and puts that step's work on the agenda. Mana empties as the step
-/// ends (CR 500.5); where a player chooses what their lost mana becomes (CR 616.1), that is a frame of its own
-/// (`FrameKind::EmptyMana`, `empty_mana_step`), which then moves the game on.
+/// ends (CR 500.5); where a player chooses what their lost mana becomes, or loses life with it, which effects may replace (CR
+/// 616.1), that is a frame of its own (`FrameKind::EmptyMana`, `empty_mana_step`), which then moves the game on.
 pub fn next_step(game: &mut Game) {
     if game.state.turn.number > 0 {
         let (ends, kept, becomes) = mana_emptying(game);
-        if !mana_choosers(&game.state, ends, &kept, &becomes).is_empty() {
+        if !mana_choosers(&game.state, ends, &kept, &becomes).is_empty() || lost_mana_costs_life(game, ends, &kept) {
             game.state.frame_push(Frame::new(FrameKind::EmptyMana));
             return;
         }
@@ -160,7 +170,9 @@ pub fn next_step(game: &mut Game) {
 
 /// The pools empty as the step ends (CR 500.5), each player who has more than one effect that would turn the mana they lose
 /// into other mana choosing which applies (CR 616.1), in APNAP order (CR 101.4); then the game moves on to the next step.
-/// Every question is asked before any pool empties, so a run replayed with its answers does the same.
+/// Every such question is asked before any pool empties, so a run replayed with its answers does the same. The life lost with the
+/// mana (`static_rules::lost_mana_costs_life`) is one loss of every player's at once (CR 500.5, 119.3), without the stack; what it
+/// triggers and the state-based actions wait for the next time a player would get priority (CR 603.3, 704.3).
 pub(crate) fn empty_mana_step(cx: &mut Cx) -> R<Flow> {
     cx.at_once(empty_mana)
 }
@@ -180,9 +192,14 @@ fn empty_mana(cx: &mut Cx) -> R<Flow> {
             chosen.push((p, mana));
         }
     }
-    empty_pools(cx.st(), ends, &kept, |p| {
-        chosen.iter().find(|&&(q, _)| q == p).map(|&(_, m)| m).or_else(|| crate::static_rules::only_mana_lost_becomes(&becomes, p))
-    });
+    let becomes = |p| chosen.iter().find(|&&(q, _)| q == p).map(|&(_, m)| m).or_else(|| crate::static_rules::only_mana_lost_becomes(&becomes, p));
+    let losses: Vec<(PlayerId, i32)> = if crate::static_rules::lost_mana_costs_life(cx) {
+        cx.s().apnap().filter(|&p| becomes(p).is_none()).map(|p| (p, cx.s().mana_to_lose(p, ends, kept_of(&kept, p)) as i32)).collect()
+    } else {
+        Vec::new()
+    };
+    empty_pools(cx.st(), ends, &kept, becomes);
+    ops::lose_life_together(cx, &losses);
     advance(cx.g);
     Ok(Flow::Done)
 }
@@ -512,8 +529,8 @@ fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
     if s.effects.iter().any(waits) {
         s.effects_retain(|e| !waits(e));
     }
-    // A permission to play cards that lasts until their next turn too (`Expiry::UntilNextTurnOf`).
-    s.permissions_retain(|perm| perm.grant.expiry != Expiry::UntilNextTurnOf(p));
+    // A permission to play cards that lasts until their next turn, or until the end step of it, too.
+    s.permissions_retain(|perm| !matches!(perm.grant.expiry, Expiry::UntilNextTurnOf(q) | Expiry::UntilNextEndStepOf(q) if q == p));
     for at in (0..s.delayed.len()).rev() {
         if s.delayed[at].when.until_next_turn_of() == Some(p)
             || matches!(s.delayed[at].when, DelayedWhen::NextTurnStep { player: q, .. } | DelayedWhen::ThroughNextTurnOf { player: q, .. } if q == p)
@@ -523,13 +540,13 @@ fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
     }
 }
 
-/// The start of the game (CR 103): who goes first, the opening hands, mulligans.
 /// The mulligans of `taken` that count (CR 103.5c): in a multiplayer game the first is free, putting no card on the
-/// bottom and not counting toward the number a player may take. That is the number of cards put on the bottom on keeping.
-pub fn counted_mulligans(s: &GameState, taken: u8) -> u8 {
+/// bottom and not counting toward the number a player may take. That is how many cards the last of them put on the bottom.
+fn counted_mulligans(s: &GameState, taken: u8) -> u8 {
     if s.players.len() >= 3 { taken.saturating_sub(1) } else { taken }
 }
 
+/// The start of the game (CR 103): who goes first, the opening hands, mulligans.
 pub fn opening(cx: &mut Cx) -> R<Flow> {
     // A scenario's fixed deal has dealt and kept the hands already, and goes straight to the opening-hand actions.
     let dealt = cx.s().seats().all(|p| cx.s().player(p).kept);
@@ -557,8 +574,8 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
 
-    // The London mulligan (CR 103.5): undecided players decide in turn order, those who mulligan redraw together,
-    // and the round repeats.
+    // The London mulligan (CR 103.5): undecided players declare in turn order, then those who mulligan do so together, and
+    // the round repeats.
     loop {
         // A player who has left decides nothing (CR 800.4a).
         let undecided: Vec<PlayerId> = order.iter().copied().filter(|&p| !cx.s().player(p).kept && !cx.s().player(p).lost).collect();
@@ -567,41 +584,23 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
         let mut redraw = Vec::new();
         for p in undecided {
-            let mulligans = cx.s().player(p).mulligans;
-            // As many counted mulligans as the starting hand size and the player keeps: another would leave an opening
-            // hand of zero cards (CR 103.5; `docs/rules-exceptions.md` RX-6), and they put the whole hand on the bottom as
-            // any keep does.
-            let answer = if counted_mulligans(cx.s(), mulligans) >= cx.s().player(p).starting_hand_size {
+            act_before_declaring(cx, p)?;
+            // A player may mulligan until their opening hand would be zero cards (CR 103.5), as it is once their counted
+            // mulligans are as many as their starting hand size: with no card left in it they keep, and are not asked.
+            let answer = if cx.s().zone(Zone::hand(p)).is_empty() {
                 Some(Answer::No)
             } else {
+                let mulligans = cx.s().player(p).mulligans;
                 cx.ask_rule(p, RequestKind::Mulligan { mulligans })?
             };
             match answer {
                 None => continue,
                 Some(Answer::Yes) => redraw.push(p),
-                Some(_) => {
-                    cx.st().update_player(p, |pl| pl.kept = true);
-                    let bottom = counted_mulligans(cx.s(), mulligans);
-                    if bottom > 0 {
-                        let hand = cx.s().zone(Zone::hand(p)).to_vec();
-                        let answer = cx.ask_rule(
-                            p,
-                            RequestKind::choose_cards(hand[0], Purpose::Discard, hand.clone(), hand, u32::from(bottom), false, ""),
-                        )?;
-                        if let Some(Answer::Cards(bottom)) = answer {
-                            for card in bottom {
-                                let library = Zone::library(p);
-                                let new = ops::move_to(cx, card, library);
-                                // To the bottom, not the top.
-                                cx.st().zone_remove(library, new);
-                                cx.st().zone_push(library, new);
-                            }
-                        }
-                    }
-                }
+                Some(_) => cx.st().update_player(p, |pl| pl.kept = true),
             }
         }
-        for p in redraw {
+        // Every hand of the round is shuffled away and drawn again before any player chooses what goes on the bottom.
+        for &p in &redraw {
             // One who left as a later player was asked has no hand to draw again (CR 800.4a).
             if cx.s().player(p).lost {
                 continue;
@@ -614,6 +613,9 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
                 ops::draw(cx, p);
             }
             cx.st().update_player(p, |pl| pl.mulligans += 1);
+        }
+        for p in redraw {
+            mulligan_to_the_bottom(cx, p)?;
         }
     }
 
@@ -651,6 +653,47 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
     Ok(Flow::Done)
+}
+
+/// CR 103.5b: as `p` would declare whether they will take a mulligan, they may do what a card in their hand lets them "any time
+/// [they] could mulligan", and again with the hand it leaves them; then they declare. Two copies of a card offer the same, so
+/// one that is declined is not followed by the other.
+fn act_before_declaring(cx: &mut Cx, p: PlayerId) -> R<()> {
+    let mut declined: Vec<CardId> = Vec::new();
+    loop {
+        let offered = cx.s().zone(Zone::hand(p)).iter().find_map(|&id| {
+            let card = cx.s().obj(id).card;
+            cx.card(card).mulligan_time.filter(|_| !declined.contains(&card)).map(|action| (id, card, action))
+        });
+        let Some((id, card, action)) = offered else { return Ok(()) };
+        match cx.ask_rule(p, RequestKind::May { source: id, purpose: Purpose::Ask(action.ask) })? {
+            Some(Answer::Yes) => (action.act)(cx, id, p),
+            // Declined, or a player who has left, who does nothing more (CR 800.4a).
+            Some(_) => declined.push(card),
+            None => return Ok(()),
+        }
+    }
+}
+
+/// The end of taking a mulligan (CR 103.5): as many cards of the new hand as `p` has taken counted mulligans go on the bottom of
+/// their library in any order, before they next declare.
+fn mulligan_to_the_bottom(cx: &mut Cx, p: PlayerId) -> R<()> {
+    let hand = cx.s().zone(Zone::hand(p)).to_vec();
+    let count = u32::from(counted_mulligans(cx.s(), cx.s().player(p).mulligans)).min(u32::try_from(hand.len()).unwrap_or(u32::MAX));
+    if count == 0 {
+        return Ok(());
+    }
+    let ask = RequestKind::choose_cards(hand[0], Purpose::Discard, hand.clone(), hand, count, false, "");
+    if let Some(Answer::Cards(bottom)) = cx.ask_rule(p, ask)? {
+        for card in bottom {
+            let library = Zone::library(p);
+            let new = ops::move_to(cx, card, library);
+            // To the bottom, not the top.
+            cx.st().zone_remove(library, new);
+            cx.st().zone_push(library, new);
+        }
+    }
+    Ok(())
 }
 
 /// CR 103.6b: `p` may reveal each card of their opening hand that says so, once each, and what it says happens. The card is shown
@@ -2064,7 +2107,7 @@ pub(crate) fn block_capacity(cx: &Cx, blocker: ObjectId, rule_sources: &[ObjectI
 
 /// The requirements on a declaration of attackers by `eligible` among `targets` (CR 508.1d), one for each source: each
 /// instance of "attacks each combat if able" it has (printed or gained, `Chars::must_attack`); one for each static ability of a
-/// permanent that says so of it (an Aura's, `static_rules::attack_requirements`); one for each "attacks if able",
+/// permanent that says so of it (an Aura's, or its own that names whom to attack, `static_rules::attack_requirements`); one for each "attacks if able",
 /// "attacks you if able" or "attacks [this permanent] if able" rule about a set that takes it in, and two for each that also says
 /// "attacks a player other than you if able" (`LastingRuleKind`); for each player who goaded it,
 /// two (CR 701.15b-c: attack, and attack a player other than that one), goad being an effect and no ability, which a creature
@@ -2077,7 +2120,7 @@ pub(crate) fn block_capacity(cx: &Cx, blocker: ObjectId, rule_sources: &[ObjectI
 /// ability sets (CR 508.1c); with the most of them any declaration obeys attacking for free, and one that does
 /// (`AttackRules::solve`).
 fn attack_rules(cx: &Cx, eligible: &[ObjectId], targets: &[Target], barred: Vec<(ObjectId, Target)>, costs: &[AttackCost]) -> AttackRules {
-    let (mut required, if_any) = crate::static_rules::attack_requirements(cx, eligible);
+    let (mut required, if_any) = crate::static_rules::attack_requirements(cx, eligible, targets);
     // The static abilities that goad, found once for every creature.
     let goad_sources = crate::static_rules::goad_sources(cx, cx.cards());
     for &id in eligible {
@@ -3358,8 +3401,7 @@ pub(crate) fn cleanup(cx: &mut Cx) -> R<()> {
                     Expiry::EndOfTurn => false,
                     // The turn had no combat phase to end the second at, if it still stands.
                     Expiry::EndOfYourNextTurn | Expiry::EndOfCombatOnYourNextTurn => !(p.player == active && number > p.turn),
-                    Expiry::UntilYourNextEndStep | Expiry::UntilYourNextStep(_) | Expiry::UntilNextTurnOf(_) => true,
-                    Expiry::WhileControls(_) | Expiry::WhileOnBattlefield(_) | Expiry::UntilAnotherExiledWith(_) => true,
+                    Expiry::UntilNextEndStepOf(_) | Expiry::UntilYourNextStep(_) | Expiry::UntilNextTurnOf(_) | Expiry::WhileControls(_) | Expiry::WhileOnBattlefield(_) | Expiry::UntilAnotherExiledWith(_) => true,
                 }
         });
     }

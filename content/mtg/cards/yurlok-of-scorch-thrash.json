@@ -1,0 +1,11 @@
+{
+  "name": "Yurlok of Scorch Thrash",
+  "manaCost": "{1}{B}{R}{G}",
+  "type": "Legendary Creature — Lizard Shaman",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Vigilance\nA player losing unspent mana causes that player to lose that much life.\n{1}, {T}: Each player adds {B}{R}{G}.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

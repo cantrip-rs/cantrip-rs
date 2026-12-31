@@ -1,0 +1,42 @@
+# Karn's Sylex: "Players can't pay life to cast spells or to activate abilities that aren't mana abilities." Gitaxian Probe's
+# Phyrexian blue can't be paid with life, so without blue mana it isn't castable, and Bloodstained Mire's "pay 1 life"
+# ability is not offered. Mana Confluence's mana ability still costs life, and pays the Probe.
+
+[Bot1 Deck]
+Gleemox x3
+Karn's Sylex
+Gitaxian Probe
+Bloodstained Mire
+Mana Confluence
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Karn's Sylex.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Gitaxian Probe.Cast(Bot2; Mana: short)
+Bot1.Hand.Bloodstained Mire.Play
+! Bot1.Battlefield.Bloodstained Mire.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mana Confluence.Play
+Bot1.Battlefield.Mana Confluence.Activate(Color: Blue)
+Bot1.Hand.Gitaxian Probe.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Gitaxian Probe
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Karn's Sylex; Bloodstained Mire; Mana Confluence

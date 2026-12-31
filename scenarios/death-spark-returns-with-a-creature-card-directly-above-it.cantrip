@@ -1,0 +1,50 @@
+# Death Spark: "Death Spark deals 1 damage to any target. At the beginning of your upkeep, if this card is in your graveyard with a
+# creature card directly above it, you may pay {1}. If you do, return this card to your hand." Cast at Bot1's own Memnite, Spark goes
+# to the graveyard and then the Memnite dies on top of it. At Bot1's upkeep on turn 3 Bot1 pays {1} and takes it back. Cast again
+# at Bot2 (nothing put above it), nothing triggers at the next upkeep.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Memnite
+Death Spark
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Death Spark.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Death Spark
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+? Bot1.Mana =
+? Bot1.Graveyard = Memnite
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Death Spark.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Death Spark; Memnite
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Death Spark; Memnite

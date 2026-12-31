@@ -1,0 +1,70 @@
+# Sphere of Annihilation cast with X = 3. At Bot1's next upkeep it exiles itself, Trained Armodon (mana value 3), Jace Beleren
+# (a planeswalker of 3) and Bot2's Memnite, and the Grizzly Bears card in Bot1's graveyard. Hill Giant (4), on the
+# battlefield and in the graveyard, and the noncreature cards stay.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Mox Ruby
+Mox Pearl
+Black Lotus
+Buried Alive
+Sphere of Annihilation
+Island x3
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Trained Armodon
+Hill Giant
+Jace Beleren
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Hill Giant)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Sphere of Annihilation.Cast(X: 3)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sphere of Annihilation.Counters.Void = 3
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Hill Giant
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Sol Ring
+Bot1.Graveyard = Buried Alive; Hill Giant
+Exile.Count = 5

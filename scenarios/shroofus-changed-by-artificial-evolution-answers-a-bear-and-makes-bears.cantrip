@@ -1,0 +1,55 @@
+# Artificial Evolution makes "Saproling" read "Bear": Grizzly Bears dealing 2 combat damage makes two Bear tokens (CR 612.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Black Lotus
+Shroofus Sproutsire
+Grizzly Bears
+Artificial Evolution
+Plains x14
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shroofus Sproutsire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Shroofus Sproutsire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Saproling)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Bear Token; Bear Token; Grizzly Bears; Mox Emerald; Mox Jet; Mox Sapphire; Shroofus Sproutsire

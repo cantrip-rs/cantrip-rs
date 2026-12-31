@@ -1,0 +1,31 @@
+# Massacre's free cast needs you to control a Swamp as well: on turn 3 Bot2 has a Plains and Bot1 only an Island and a Plains,
+# so it is not offered; once Bot1 has a Swamp on turn 5 it is.
+
+[Bot1 Deck]
+Island
+Massacre
+Plains
+Swamp
+Island x3
+Island x10
+
+[Bot2 Deck]
+Plains
+Plains x15
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Massacre.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Massacre.Cast(Ability: Without)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Massacre

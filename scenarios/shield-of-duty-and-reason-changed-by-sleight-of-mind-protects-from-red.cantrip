@@ -1,0 +1,43 @@
+# Shield of Duty and Reason reads its color words from its own text (CR 612): Sleight of Mind changes green to red, so the
+# enchanted Memnite has protection from red and blue and Bot2's Lightning Bolt can't target it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Memnite
+Shield of Duty and Reason
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shield of Duty and Reason.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Shield of Duty and Reason)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+? Bot1.Battlefield.Memnite.ProtectionFrom = Blue; Red
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+
+[Expect]
+Bot1.Battlefield.Memnite.ProtectionFrom = Blue; Red

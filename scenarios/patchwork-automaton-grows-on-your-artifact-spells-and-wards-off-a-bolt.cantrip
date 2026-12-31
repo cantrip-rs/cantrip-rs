@@ -1,0 +1,46 @@
+# Patchwork Automaton (CR 702.21a, 603.2): a counter for Bot1's Mox Pearl spell, none for its Llanowar Elves or Bot2's Mox;
+# Bot2's Bolt at it is countered by ward, as Bot2 can't pay {2}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Patchwork Automaton
+Forest
+Llanowar Elves
+Mox Pearl
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Patchwork Automaton.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Patchwork Automaton)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Patchwork Automaton.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Patchwork Automaton.Power = 2
+Bot2.Graveyard = Lightning Bolt

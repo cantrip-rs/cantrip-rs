@@ -505,7 +505,9 @@ public static class GameText
             or ManaSpendFilterView.ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts or ManaSpendFilterView.ColorlessSpellsOrSpellsWithColorlessCosts
             or ManaSpendFilterView.ColoredSpellsWithoutX
             or ManaSpendFilterView.KickedSpells or ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells or ManaSpendFilterView.MulticoloredSpells
-            or ManaSpendFilterView.PowerUpAbilities or ManaSpendFilterView.NotSpells or ManaSpendFilterView.ColorlessSpellsOrAnyAbility))
+            or ManaSpendFilterView.PowerUpAbilities or ManaSpendFilterView.NotSpells or ManaSpendFilterView.ColorlessSpellsOrAnyAbility
+            or ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities or ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells
+            or ManaSpendFilterView.DevoidSpells))
         {
             string only = apart.Filter switch
             {
@@ -518,9 +520,13 @@ public static class GameText
                 ManaSpendFilterView.KickedSpells => " (only for kicked spells)",
                 ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells => " (only for instant, sorcery and kicked spells)",
                 ManaSpendFilterView.MulticoloredSpells => " (only for multicolored spells)",
+                ManaSpendFilterView.DevoidSpells => " (only for spells with devoid)",
                 ManaSpendFilterView.PowerUpAbilities => " (only for power-up abilities)",
                 ManaSpendFilterView.NotSpells => " (can't be spent on spells)",
                 ManaSpendFilterView.ColorlessSpellsOrAnyAbility => " (only for colorless spells and abilities)",
+                ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities =>
+                    $" (only for {string.Join(" or ", apart.SpendSubtypes)} spells, spells with freerunning and abilities of {string.Join(" or ", apart.SpendSubtypes)} sources)",
+                ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells => $" (only for {string.Join(" or ", apart.SpendSubtypes)} spells and spells with freerunning)",
                 ManaSpendFilterView.Nothing => " (can't be spent on anything)",
                 ManaSpendFilterView.NotGenericCosts => " (can't pay generic costs)",
                 ManaSpendFilterView.SpellsNotGenericCosts => " (only for spells, and can't pay generic costs)",

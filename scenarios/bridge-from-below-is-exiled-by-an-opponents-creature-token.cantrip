@@ -1,0 +1,46 @@
+# Bridge from Below: its second ability says "a creature", not "a nontoken creature": a Soldier token of Bot2's dying exiles
+# the Bridge, and makes Bot1 no Zombie.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Entomb
+Lightning Bolt
+Island x4
+Bridge from Below
+Island x11
+
+[Bot2 Deck]
+Black Lotus
+Raise the Alarm
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bridge from Below)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Raise the Alarm.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Bridge from Below
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Stack.Count = 0

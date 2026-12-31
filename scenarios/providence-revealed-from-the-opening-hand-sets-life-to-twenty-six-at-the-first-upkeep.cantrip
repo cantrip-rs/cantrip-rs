@@ -1,0 +1,30 @@
+# Two copies of Providence revealed: Bot1's life becomes 26 at the first upkeep, not 32 (ruling 2016-07-13), from 4 (it gains 22).
+# Bot2 is untouched.
+
+[Life]
+Bot1: 4
+
+[Bot1 Deck]
+Providence
+Providence
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Accept
+[T1 Bot1.Upkeep]
+Bot1.Triggers(Providence; Providence)
+? Stack = Providence; Providence
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 26
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 20
+Bot1.Hand.Count = 7

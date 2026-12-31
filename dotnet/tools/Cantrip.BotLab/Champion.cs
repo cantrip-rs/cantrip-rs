@@ -452,7 +452,7 @@ public sealed class Champion
                     }
                     else if (sent is CheckSelectionMessage check && Outbound is { } checking)
                     {
-                        checking.Check(check.Selected);
+                        checking.Check([.. check.Selected, .. check.Players.Select(player => new ViewHandle(-player))]);
                     }
                     else if (sent is CheckBlocksMessage blocks && Outbound is { } blocking)
                     {

@@ -1,0 +1,45 @@
+# Blood Fountain returns "up to two" target creature cards: with two Memnites in the graveyard Bot1 targets only one, and the other
+# stays there.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Careful Study
+Blood Fountain
+Memnite x2
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Fountain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blood Fountain.Activate
+Bot1.Target(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Graveyard = Blood Fountain; Black Lotus; Careful Study; Memnite

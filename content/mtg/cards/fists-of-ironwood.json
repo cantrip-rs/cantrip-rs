@@ -1,0 +1,6 @@
+{
+  "name": "Fists of Ironwood",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, create two 1/1 green Saproling creature tokens.\nEnchanted creature has trample."
+}

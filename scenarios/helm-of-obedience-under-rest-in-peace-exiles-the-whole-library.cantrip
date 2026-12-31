@@ -1,0 +1,49 @@
+# Helm of Obedience with Rest in Peace out: no card is put into the graveyard, so the process never stops: Bot2's whole library
+# is exiled, even with X = 1 (the ruling). Its Memnite is exiled too, and the Helm stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Helm of Obedience
+Mox Pearl
+Mox Ruby
+Rest in Peace
+Mox Jet
+Island x13
+
+[Bot2 Deck]
+Island x7
+Island
+Memnite
+Island x2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Helm of Obedience.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Helm of Obedience.Activate(Bot2; X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Helm of Obedience.Tapped = true
+Bot2.Library.Count = 0
+Bot2.Graveyard =
+Exile.Count = 5

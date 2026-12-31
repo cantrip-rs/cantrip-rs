@@ -1,0 +1,71 @@
+# Ratonhnhaké:ton: an opponent's Lightning Bolt is refused before it deals damage. With Parallel Lives two tokens are made and the
+# reflexive ability triggers once for each (CR 603.12a), each about its own token. Bot2 Bolts one token in response: that
+# Equipment enters unattached; the other goes on the living token.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Ratonhnhaké꞉ton
+Careful Study
+Black Lotus
+Parallel Lives
+Bonesplitter
+Bone Saw
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ratonhnhaké꞉ton.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Ratonhnhaké꞉ton)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonesplitter; Bone Saw)
+Bot1.Attack(Ratonhnhaké꞉ton > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bonesplitter)
+Bot1.Target(Bone Saw)
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Assassin Token#1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Bone Saw.Power = (absent)

@@ -302,7 +302,7 @@ public enum CardChoicePurposeView
     /// <summary>Reveal cards from hand and add their text to the spell being cast, in the chosen order (CR 702.47).</summary>
     Splice = 18,
 
-    /// <summary>Put on the bottom of the chooser's library: the cards put back for the mulligans taken, once a hand is kept (CR 103.5).</summary>
+    /// <summary>Put on the bottom of the chooser's library: the cards a mulligan puts back as it is taken (CR 103.5).</summary>
     PutOnBottom = 19,
 
     /// <summary>Attach the chosen Auras or Equipment to a permanent as an effect resolves (CR 701.3a).</summary>
@@ -615,6 +615,18 @@ public enum ManaSpendFilterView
     NotSpells = 70,
     /// <summary>Only to cast colorless spells or to activate abilities of any source: Sage of the Unknowable's.</summary>
     ColorlessSpellsOrAnyAbility = 71,
+    /// <summary>
+    /// Only to cast spells with one of the subtypes named beside it or spells that have freerunning, or to activate abilities of
+    /// sources with one of them (CR 106.6, 702.173a): Brotherhood Headquarters' Assassins.
+    /// </summary>
+    SubtypeSpellsOrFreerunningSpellsOrAbilities = 72,
+    /// <summary>
+    /// Only to cast spells with one of the subtypes named beside it or spells that have freerunning: Brotherhood Headquarters' mana that
+    /// may be spent only to cast spells too (Piracy).
+    /// </summary>
+    SubtypeSpellsOrFreerunningSpells = 73,
+    /// <summary>Only to cast spells with devoid, never another colorless one (CR 106.6, 702.114a): Corrupted Crossroads'.</summary>
+    DevoidSpells = 74,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

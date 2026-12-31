@@ -689,7 +689,7 @@ fn choose_trigger_targets_after(
             // slot has a legal choice for, and its filter asks about them, as for a spell (`targets::opponent_choosing`).
             let slot_player = if spec.opponent_chooses {
                 let decided = crate::targets::decide_opponent_choosing(cx, &asker, *opponent, false, "chooses its targets", &|cx, p| {
-                    let own = crate::resolve::Given { q: cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
+                    let own = crate::resolve::Given { q: cx, earlier: &[], reads_earlier: Default::default(), subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
                     let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates_for(cx, Some(p)));
                     crate::targets::enough_together(&own, &asker, &together, &candidates, spec.bounds(counted).0)
                 })?;
@@ -716,7 +716,7 @@ fn choose_trigger_targets_after(
                     })
                 });
             }
-            let own = crate::resolve::Given { q: &*cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
+            let own = crate::resolve::Given { q: &*cx, earlier: &[], reads_earlier: Default::default(), subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
             let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates);
             let (least, most) = spec.bounds(counted);
             if !crate::targets::enough_together(&own, &asker, &together, &candidates, least) {
@@ -774,7 +774,7 @@ fn choose_trigger_targets_after(
                 count,
                 // "Any number of targets" (CR 115.1d) is said so, not as "up to" the candidates there are.
                 any_number: spec.is_any_number(),
-                together,
+                together, obliged: None,
             };
             // Its label reads in the words of the text it is put on the stack with (`Request::words`).
             if let Answer::Targets(chosen) = cx.ask_core_in(chooser, ask, false, text.map(|(_, words)| words))? {
@@ -1203,6 +1203,35 @@ fn consider(
     }
 }
 
+/// Whether `event`, were it to happen now, would trigger an ability of the permanent `source` (CR 603.2, 603.10a). Nothing
+/// happens: a cost whose steps the payer orders asks it of what one step takes away about what another does (CR 601.2h).
+pub(crate) fn would_trigger(cx: &Cx, source: ObjectId, event: &Event) -> bool {
+    let (mut statics, mut found) = (TriggerStatics::new(None), Vec::new());
+    for look_back in [true, false] {
+        consider(cx, source, look_back, true, event, true, EventMask::of(event), &mut statics, &mut found, None, None, None);
+    }
+    // A state trigger is about the state, not the event (CR 603.8).
+    found.iter().any(|(_, t, _)| t.state.is_none())
+}
+
+/// Whether the static abilities of the permanent `rules` would stop an ability of a permanent that `event`, were it to happen now,
+/// would trigger, or make it trigger again (CR 603.2, 603.2d). Nothing happens, as with `would_trigger`.
+pub(crate) fn rules_triggers_of(cx: &Cx, rules: ObjectId, event: &Event) -> bool {
+    let triggered = |sources: Vec<ObjectId>| {
+        let mut statics = TriggerStatics { now: Some(sources), ..TriggerStatics::new(None) };
+        let mut found = Vec::new();
+        for &id in cx.s().battlefield() {
+            for look_back in [true, false] {
+                consider(cx, id, look_back, true, event, true, EventMask::of(event), &mut statics, &mut found, None, None, None);
+            }
+        }
+        found.iter().filter(|(_, t, _)| t.state.is_none()).map(|(_, _, again)| 1 + again.len()).sum::<usize>()
+    };
+    let all = trigger_rule_sources(cx, cx.s().battlefield());
+    let without = all.iter().copied().filter(|&id| id != rules).collect();
+    triggered(all) != triggered(without)
+}
+
 /// One triggering for each occurrence of its trigger event that one event contains (CR 603.2c: "it can trigger repeatedly
 /// if one event contains multiple occurrences"; `TriggeredDef::occurrences`), each a triggering of its own, carrying the
 /// static abilities that make it trigger an additional time (CR 603.2d). Once, nearly always: then the triggering is pushed
@@ -1599,7 +1628,7 @@ const GIVEN: u8 = 128;
 
 /// Those of `ids` whose card has a rule that stops abilities from triggering or makes them trigger again, and has not lost
 /// its abilities (CR 613.1f).
-fn trigger_rule_sources(cx: &Cx, ids: &[ObjectId]) -> Vec<ObjectId> {
+pub(crate) fn trigger_rule_sources(cx: &Cx, ids: &[ObjectId]) -> Vec<ObjectId> {
     ids.iter()
         .copied()
         .filter(|&id| cx.cards().texts(cx.s(), cx.s().obj(id)).any(|c| cx.cards().trigger_rules[c.0 as usize]) && !cx.lost_all_abilities(id))
@@ -2168,11 +2197,11 @@ fn that_mana_spent(cx: &Cx, rider: u32, event: &Event) -> u32 {
 /// the `event_subject` (CR 603.7c), and so does a "when [event]" one (`WhenEvent`) made about a player.
 pub(crate) fn delayed_fires(q: &dyn Query, d: &cantrip_state::Delayed, t: &TriggeredDef, asker: &Asker, event: &Event) -> Option<Fired> {
     let about = if d.when == DelayedWhen::ThisTurn || d.watched_player().is_some() { d.subject } else { Target::None };
-    let own = crate::resolve::Given { q, earlier: &[], subject: about, slot_player: None, gift: false, x: None, data: [u32::MAX; 2],
+    let own = crate::resolve::Given { q, earlier: &[], reads_earlier: Default::default(), subject: about, slot_player: None, gift: false, x: None, data: [u32::MAX; 2],
         text: d.words.map(|w| (d.watched(), w)), chosen: d.chosen, members: d.members };
     if d.when.watching() {
         let source_asker = Asker { source: d.source, ..*asker };
-        let source_text = crate::resolve::Given { text: d.words.map(|w| (d.source, w)), ..own };
+        let source_text = crate::resolve::Given { text: d.words.map(|w| (d.source, w)), reads_earlier: Default::default(), ..own };
         if t.only_if.is_some_and(|c| !c(&source_text, &source_asker))
             || t.condition.is_some_and(|c| !c(&source_text, &source_asker)) { return None; }
         t.condition_matches(&own, asker, event)
@@ -2300,6 +2329,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                     let asker = Asker { asks: Asking::Ability(AbilityInstance::new(d.ability, d.acquired)), source: d.watched(), controller: d.controller, by: delayed_link(cx, &d) };
                     // Its text is the one that created it (`Delayed::words`, CR 603.7, 113.7a), its source's now notwithstanding.
                     let given = crate::resolve::Given {
+                        reads_earlier: Default::default(),
                         q: &*cx,
                         earlier: &[],
                         subject: Target::None,
@@ -2786,9 +2816,9 @@ pub(crate) fn expire_step_deadlines(cx: &mut Cx, step: Step) {
             }
         }
     }
-    let expires = |p: &cantrip_state::PlayPermission| p.player == active && match p.grant.expiry {
-        Expiry::UntilYourNextEndStep => step == Step::End,
-        Expiry::UntilYourNextStep(s) => s == step,
+    let expires = |p: &cantrip_state::PlayPermission| match p.grant.expiry {
+        Expiry::UntilNextEndStepOf(player) => player == active && step == Step::End,
+        Expiry::UntilYourNextStep(s) => p.player == active && s == step,
         _ => false,
     };
     if cx.s().permissions.iter().any(expires) { cx.st().permissions_retain(|p| !expires(p)); }

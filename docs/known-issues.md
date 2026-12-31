@@ -127,8 +127,24 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-200](#ki-200-a-spell-that-chooses-x-modes-is-announced-with-an-x-of-at-most-255) | A spell that chooses X modes is announced with an X of at most 255 | Pri-3 | Won't fix: beyond practical scale |
 | [KI-201](#ki-201-reverse-the-sands-shows-a-life-total-below-zero-as-0) | Reverse the Sands shows a life total below zero as 0 | Pri-2 | Open |
 | [KI-373](#ki-373-a-choice-of-cards-asked-in-a-cards-own-words-is-captioned-to-keep) | A choice of cards asked in a card's own words is captioned "to keep" | Pri-2 | Open |
+| [KI-444](#ki-444-the-order-of-a-costs-parts-is-asked-where-it-cant-matter-and-again-after-each-mana-paid) | The order of a cost's parts is asked where it can't matter, and again after each mana paid | Pri-2 | Open |
 
 ## Issues
+
+### KI-444: The order of a cost's parts is asked where it can't matter, and again after each mana paid
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-2 | Open | engine | 2026-12-30, review of costs paid as one event |
+
+**Notes.** The payer is asked which part of a cost to pay first (CR 601.2h) where the order could matter
+(`cantrip-rules/src/pay/executor.rs`, `order_matters`). `Footprint::meets` judges it with care: a craft cost with a permanent among
+the possible materials that reads or changes others (Barrowgoyf, Mycosynth Lattice) is asked about though either order pays the
+same. And where the payer chooses the mana first, the question can come back after each mana paid. What is paid is right either
+way; it costs clicks. A fix judges `meets` by what the parts would really change, and keeps the payer's choice of the mana until
+the mana is paid.
+
+**Scenarios.** None yet; every craft card with Barrowgoyf or Mycosynth Lattice among its materials reaches it.
 
 ### KI-373: A choice of cards asked in a card's own words is captioned "to keep"
 
@@ -1629,3 +1645,17 @@ much, but the player would then have to name 256 modes one at a time, by hand an
 **Notes.** The question "Get the life total of" carries the total as the player choice's `amount`, which can't be negative. A player kept in
 the game below zero life (Platinum Angel) has its total asked about as 0. The total given is the right one. The fix makes the amount
 signed, or sends the player whose total it is (a new protocol version). Display only.
+
+### KI-419: A pause before the first turn says that a player is asked about their opening hand
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-2 | Open | host (`crates/cantrip-host/src/session.rs`, `asked_of_opening_hand`) | 2026-12-30, reviewing Serum Powder (#5216) |
+
+**Notes.** A player is asked whether to begin the game with a Leyline or reveal a Chancellor (CR 103.6) only when their opening hand has one.
+Asked of the seat that gave the last answer, the question is held: that seat looks as though it were still deciding whether to keep.
+Asked of any other - in a duel, the starting player once the other has kept - the others are told of the last hand kept and then of
+no first turn until it is answered, and the clock runs for the player asked. So they can tell that the player holds such a card, even when
+they decline. The game's rules are followed, and the card is not named. No stop of the game explains the pause: the first question of
+an ordinary game is the starting player's in the upkeep, which would have to be told before what the opening hands do. A fix
+could ask every player whether they have anything to do before the first turn, at the cost of a click in every game.

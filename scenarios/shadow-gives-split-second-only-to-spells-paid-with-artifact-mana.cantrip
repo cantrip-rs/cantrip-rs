@@ -1,0 +1,58 @@
+# Bot1's Bolt paid with Mox Ruby has split second: Bot2 can't respond (CR 702.61b). The one paid with a Mountain has not, and
+# Bot2's Shock answers it. The Shock, paid with Bot2's Mox, has not either ("each spell you cast"): Bot1 answers it with a third Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Shadow the Hedgehog
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Lightning Bolt
+Plains x13
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shadow the Hedgehog.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+! Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 11
+Bot1.Life = 18

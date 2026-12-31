@@ -2291,6 +2291,16 @@ pub fn create_a_1_2_spider(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
+/// The 2/1 black Spider creature token with reach and menace. Drider and Lolth, Spider Queen make it.
+pub static SPIDER_2_1_REACH_MENACE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Reach, Keyword::Menace]),
+    ..token!(Spider)
+};
+
 /// The 1/1 green and white Human Citizen creature token. Silk, Web Weaver and News Helicopter make it.
 pub static HUMAN_CITIZEN: CardDef = CardDef {
     colors: Some(ColorSet(0b10001)),

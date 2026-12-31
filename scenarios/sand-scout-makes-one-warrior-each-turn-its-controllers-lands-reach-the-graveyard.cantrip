@@ -1,0 +1,54 @@
+# Sand Scout (CR 603.2c): with the lands level as it enters nothing is searched. Bot2's own Strip Mine going to Bot2's graveyard
+# makes nothing. On turn 3 Bot1's Strip Mine goes to the graveyard (one token), and the Plains it destroys, in the same turn,
+# makes no second one; on turn 5 the next Strip Mine makes another token.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Sand Scout
+Strip Mine
+Plains
+Strip Mine
+Plains
+Plains x12
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sand Scout.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Battlefield.Strip Mine.Activate(Target: Bot2.Battlefield.Strip Mine; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sand Warrior Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Target: Bot1.Battlefield.Plains; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Target: Bot1.Battlefield.Strip Mine; Ability: Destroy)
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Sand Scout; Sand Warrior Token; Sand Warrior Token
+Bot1.Battlefield.Sand Warrior Token#1.Colors = Green; Red; White
+Bot1.Battlefield.Sand Warrior Token#1.Power = 1

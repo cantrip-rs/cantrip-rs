@@ -1,0 +1,76 @@
+# Spinal Graft gives +3/+3; Bot2 gives its enchanted Grizzly Bears a regeneration shield, and when its Giant Growth then
+# targets the Bears the Graft destroys it: it can't be regenerated (CR 603.2, 701.19c). A Giant Growth on the Bear Cub beside
+# it destroys nothing.
+
+[Bot1 Deck]
+Spinal Graft
+Mox Jet
+Mox Sapphire
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Regeneration
+Bear Cub
+Giant Growth
+Giant Growth
+Black Lotus
+Mox Emerald
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Bear Cub.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Regeneration.Cast(Grizzly Bears)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spinal Graft.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 5
+? Bot2.Battlefield.Grizzly Bears.Toughness = 5
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth#1.Cast(Bear Cub)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Bear Cub.Power = 5
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Regeneration.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Giant Growth.Cast(Grizzly Bears)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Giant Growth; Regeneration; Grizzly Bears; Giant Growth; Black Lotus
+Bot1.Graveyard = Spinal Graft; Swamp
+Bot2.Battlefield.Bear Cub.Power = 5

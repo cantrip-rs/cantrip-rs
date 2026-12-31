@@ -1,0 +1,75 @@
+# Kibo's Banana goes to each player. Bot2 eats theirs (2 life), so Kibo and Kird Ape get a +1/+1 counter (not Memnite); Bot1
+# eating their own triggers nothing. Kibo's attack makes Bot2, the defending player, sacrifice an artifact of their choice, which
+# triggers it again (CR 508.5, 603.10a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Kibo, Uktabi Prince
+Kird Ape
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Mox Jet
+Sol Ring
+Plains x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kibo, Uktabi Prince.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kird Ape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kibo, Uktabi Prince.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Banana.Types = Artifact
+Bot1.Pass
+Bot2.Battlefield.Banana.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 22
+? Bot1.Battlefield.Kird Ape.Power = 2
+Bot1.Battlefield.Banana.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Kird Ape.Power = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Kibo, Uktabi Prince > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Jet
+Bot1.Battlefield.Kibo, Uktabi Prince.Power = 4
+Bot1.Battlefield.Kird Ape.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 18

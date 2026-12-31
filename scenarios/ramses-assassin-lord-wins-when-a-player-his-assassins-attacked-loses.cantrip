@@ -1,0 +1,66 @@
+# Ramses, Assassin Lord: Other Assassins get +1/+1. Hired Poisoner (2/2) attacks Bot2 and is then destroyed; when Bot2 later loses
+# (Lightning Bolt) in a three-player game, Bot1 wins with Bot3 still in the game (CR 104.2a would not have ended it).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Ramses, Assassin Lord
+Hired Poisoner
+Lightning Bolt
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Life]
+Bot2: 5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ramses, Assassin Lord.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Hired Poisoner.Power = 2
+? Bot1.Battlefield.Ramses, Assassin Lord.Power = 4
+Bot1.Attack(Hired Poisoner > Bot2)
+[T4 Bot1.Main2]
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hired Poisoner)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Result = Bot1 won
+Bot2.Status = Lost
+Bot3.Life = 20

@@ -1,0 +1,9 @@
+{
+  "name": "Slaughter Pact",
+  "manaCost": "{0}",
+  "colorIndicator": [
+    "Black"
+  ],
+  "type": "Instant",
+  "oracleText": "Destroy target nonblack creature.\nAt the beginning of your next upkeep, pay {2}{B}. If you don't, you lose the game."
+}

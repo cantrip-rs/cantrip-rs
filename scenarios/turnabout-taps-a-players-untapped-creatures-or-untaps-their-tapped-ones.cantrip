@@ -1,0 +1,64 @@
+# Turnabout chooses as it resolves: Tap, creatures of Bot2 (Bot1's Memnite stays untapped, Bot2's lands untouched); later Untap, lands
+# of Bot1's own, which were tapped for it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Memnite
+Island
+Island
+Island
+Island
+Turnabout
+Turnabout
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Turnabout.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Creature)
+Bot1.Modes(Tap)
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite#1.Tapped = true
+? Bot2.Battlefield.Memnite#2.Tapped = true
+? Bot2.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Turnabout.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Land)
+Bot1.Modes(Untap)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Island#1.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = false
+Bot1.Battlefield.Island#3.Tapped = false
+Bot1.Battlefield.Mox Sapphire#1.Tapped = true

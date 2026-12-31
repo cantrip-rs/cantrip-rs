@@ -1,0 +1,19 @@
+{
+  "name": "Failure // Comply",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Failure",
+      "manaCost": "{1}{U}",
+      "type": "Instant",
+      "oracleText": "Return target spell to its owner's hand."
+    },
+    {
+      "name": "Comply",
+      "manaCost": "{W}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nChoose a card name. Until your next turn, your opponents can't cast spells with the chosen name.",
+      "aftermath": true
+    }
+  ]
+}

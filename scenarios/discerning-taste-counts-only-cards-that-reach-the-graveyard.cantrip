@@ -1,0 +1,32 @@
+# With Bot2's Leyline of the Void the cards Discerning Taste would put into Bot1's graveyard are exiled: Hill Giant never
+# gets there, so no life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Sol Ring
+Discerning Taste
+Island x3
+Hill Giant
+Island x14
+
+[Bot2 Deck]
+Leyline of the Void
+Island x20
+
+[Actions]
+Bot2.Accept
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Discerning Taste.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Hill Giant; Island; Island)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Count = 0

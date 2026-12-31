@@ -1,0 +1,49 @@
+# CR 400.7c, 615.1: Hallow targets Bot2's Flametongue Kavu spell; the Kavu it becomes deals 4 to Bot1's Serra Angel with its
+# enters trigger, all prevented, and Bot1 gains 4.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Black Lotus
+Serra Angel
+Hallow
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Flametongue Kavu
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Flametongue Kavu.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hallow.Cast(Stack.Flametongue Kavu)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Serra Angel.Damage = 0
+Bot2.Battlefield.Flametongue Kavu.Power = 4

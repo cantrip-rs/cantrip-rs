@@ -1,0 +1,52 @@
+# Jackal Pup blocked by two Memnites is dealt 2 damage at once: one trigger, 2 to Bot1, though the Pup is dead. A second Pup hit
+# by a Lightning Bolt is dealt 3, more than its toughness, and Bot1 takes 3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Jackal Pup
+Jackal Pup
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Jackal Pup.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Jackal Pup.Power = 2
+? Bot1.Battlefield.Jackal Pup.Toughness = 1
+? Bot1.Battlefield.Jackal Pup.Subtypes = Jackal
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Jackal Pup > Bot2)
+Bot2.Block(Memnite#1 > Bot1.Battlefield.Jackal Pup; Memnite#2 > Bot1.Battlefield.Jackal Pup)
+Bot1.AssignDamage(Jackal Pup > Memnite#1: 1; Jackal Pup > Memnite#2: 1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+[T3 Bot1.Main2]
+Bot1.Hand.Jackal Pup.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jackal Pup)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot1.Battlefield = Mox Ruby

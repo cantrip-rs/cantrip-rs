@@ -46,6 +46,14 @@ static BAN: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Players can't search libraries this turn.", whose rule a test makes itself (`ban_searches`).
+static DOUBT: CardDef = CardDef {
+    name: "Searching Test Doubt",
+    types: TypeSet::of(&[CardType::Instant]),
+    lasting_rules: &[LastingRule { text: "Players can't search libraries this turn.", rule: LastingRuleKind::CantSearch, applies: |_, _, _, _| false }],
+    ..CardDef::BLANK
+};
+
 /// A game of `players`, each with five cards in their library and seven in their hand, the permanents given on the battlefield under their controllers'
 /// control, and A's `spell` about to resolve; the permanents' objects.
 fn game(players: usize, permanents: &[(&'static CardDef, PlayerId)], spell: &'static CardDef) -> (Game, Vec<ObjectId>) {
@@ -54,7 +62,7 @@ fn game(players: usize, permanents: &[(&'static CardDef, PlayerId)], spell: &'st
 
 /// `game`, `prepare`d with the permanents' objects before the spell begins to resolve.
 fn game_with(players: usize, permanents: &[(&'static CardDef, PlayerId)], spell: &'static CardDef, prepare: impl FnOnce(&mut Game, &[ObjectId])) -> (Game, Vec<ObjectId>) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CARD_FOUND, &TUTOR, &GRASP, &CONTROLLER, &EXILER, &BAN])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CARD_FOUND, &TUTOR, &GRASP, &CONTROLLER, &EXILER, &BAN, &DOUBT])));
     // Seven cards for the opening hands, which are dealt, so that nobody loses for drawing from an empty library.
     let mut g = Game::new(table, &Setup { decks: vec![vec![table.id_of(&CARD_FOUND); 7]; players], ..Default::default() });
     g.verify = true;
@@ -94,6 +102,13 @@ fn game_with(players: usize, permanents: &[(&'static CardDef, PlayerId)], spell:
 fn control(g: &mut Game, source: ObjectId, timestamp: u32, controller: PlayerId, player: PlayerId) {
     let kind = EffectKind::ControlsPlayer(player);
     g.state.effect_push(ContinuousEffect { source, controller, timestamp, affected: source, kind, duration: Duration::Indefinite, words: Words::NONE });
+}
+
+/// The rule of `DOUBT` about `about`, made by B, for `duration`.
+fn ban_searches(g: &mut Game, about: Target, duration: Duration) {
+    let timestamp = g.state.timestamp();
+    let kind = EffectKind::LastingRule { card: g.cards.id_of(&DOUBT), index: 0, about, value: 0 };
+    g.state.effect_push(ContinuousEffect { source: ObjectId::NONE, controller: B, timestamp, affected: ObjectId::NONE, kind, duration, words: Words::NONE });
 }
 
 /// The search asked now, of A: where it says the card goes, and the library's first card.
@@ -192,6 +207,48 @@ fn a_search_that_cant_be_made_gives_no_control() {
     g.answer(request, A, Answer::Cards(Vec::new())).unwrap();
     g.run();
     assert!(!g.log.iter().any(|r| matches!(r.event, Event::Searched { .. } | Event::PlayerControlled { .. })));
+}
+
+/// "Players can't search libraries this turn" (CR 101.2, 611.2c): neither their own nor another's, and as with any search that can't be
+/// made there is no control, no exile and nothing recorded.
+#[test]
+fn a_resolved_ban_stops_the_search_of_any_library() {
+    for spell in [&TUTOR, &GRASP] {
+        let (g, _) = game_with(2, &[(&CONTROLLER, B), (&EXILER, B)], spell, |g, _| ban_searches(g, Target::None, Duration::EndOfTurn));
+        let Some(Request { kind: RequestKind::SearchLibrary { library, destination, .. }, .. }) = g.pending() else { panic!("{:?}", g.pending()) };
+        assert!(library.is_empty() && *destination == SearchDestination::Hand && !searching(&g));
+        assert!(!g.log.iter().any(|r| matches!(r.event, Event::Searched { .. })));
+    }
+}
+
+/// A ban on one player leaves the others free, and one about a turn to come says nothing yet.
+#[test]
+fn a_resolved_ban_holds_for_the_player_named_and_while_it_lasts() {
+    for (about, duration, barred) in [
+        (Target::Player(A), Duration::EndOfTurn, true),
+        (Target::Player(B), Duration::EndOfTurn, false),
+        (Target::None, Duration::DuringNextTurnOf(A), false),
+    ] {
+        let (g, _) = game_with(2, &[], &TUTOR, |g, _| ban_searches(g, about, duration));
+        let Some(Request { kind: RequestKind::SearchLibrary { library, .. }, .. }) = g.pending() else { panic!("{:?}", g.pending()) };
+        assert_eq!(library.is_empty(), barred, "{about:?} {duration:?}");
+    }
+}
+
+/// The ban is on the player, every one of them, and so holds where no spell or ability causes the search.
+#[test]
+fn a_resolved_ban_needs_no_causer() {
+    let (mut g, _) = game(3, &[], &TUTOR);
+    find(&mut g);
+    assert!(g.state.stack.is_empty());
+    let free = |g: &mut Game| {
+        let cx = crate::Cx { g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        assert_eq!(cx.effect_controller(), None);
+        [A, B, C].map(|p| cantrip_api::Game::may_search(&cx, p, p))
+    };
+    assert_eq!(free(&mut g), [true; 3]);
+    ban_searches(&mut g, Target::None, Duration::EndOfTurn);
+    assert_eq!(free(&mut g), [false; 3]);
 }
 
 /// Of two players' controls the newer permanent's works (CR 613.7a, 724.1a), and of their exiles the card's owner chooses one (CR

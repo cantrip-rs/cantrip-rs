@@ -1,0 +1,45 @@
+# Helm of Obedience with X = 3: Bot2 mills an Island, then a Memnite, and stops at the creature. The Helm is sacrificed and the
+# Memnite enters under Bot1's control; the third card is not milled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Helm of Obedience
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island x14
+
+[Bot2 Deck]
+Island x7
+Island
+Memnite
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Helm of Obedience.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Helm of Obedience.Activate(Bot2; X: 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Helm of Obedience; Black Lotus
+Bot2.Graveyard = Island
+Bot2.Library.Count = 11
+Bot2.Library.Top = Forest

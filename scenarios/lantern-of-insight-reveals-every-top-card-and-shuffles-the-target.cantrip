@@ -1,0 +1,33 @@
+# Lantern of Insight: both players' top cards are public while it is on the battlefield. {T}, sacrifice it: the target player,
+# Bot2, shuffles, Bot1 does not, and the tops are hidden again.
+
+[Bot1 Deck]
+Mox Ruby
+Lantern of Insight
+Island x5
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x7
+Forest
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Hand.Lantern of Insight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Swamp
+? Bot1.Sees.Bot2.LibraryTop = Forest
+Bot1.Battlefield.Lantern of Insight.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lantern of Insight
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Bot2.Sees.Bot1.LibraryTop = (hidden)

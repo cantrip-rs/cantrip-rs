@@ -1,0 +1,50 @@
+# Conjurer's Bauble: "{T}, Sacrifice this artifact: Put up to one target card from your graveyard on the bottom of your
+# library. Draw a card." The first Bauble takes Shock out of the graveyard to the bottom and then draws Memnite. The second
+# is activated with the first Bauble in the graveyard and takes no target: it still draws.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Shock
+Conjurer's Bauble
+Conjurer's Bauble
+Island
+Memnite
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Conjurer's Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Conjurer's Bauble.Activate(Bot1.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Conjurer's Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Conjurer's Bauble.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Conjurer's Bauble; Conjurer's Bauble
+Bot1.Hand = Island; Memnite; Forest
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Shock

@@ -1,0 +1,36 @@
+# Choke (CR 502.3): Islands don't untap during their controllers' untap steps - the Choke player's own Island, the other
+# player's nonbasic Tundra (an Island by type) - and a Forest untaps.
+
+[Bot1 Deck]
+Island
+Choke
+Black Lotus
+Forest
+Island x20
+
+[Bot2 Deck]
+Tundra
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Choke.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+Bot2.Battlefield.Tundra.Activate(Ability: {U})
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = true
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Tundra.Tapped = true
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Tundra.Tapped = true

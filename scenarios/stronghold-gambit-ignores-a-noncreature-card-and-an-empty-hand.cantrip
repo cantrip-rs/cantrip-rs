@@ -1,0 +1,33 @@
+# Stronghold Gambit: Bot1 casts it with an empty hand, so it chooses and reveals nothing, and Bot2's Hill Giant, the only
+# creature card revealed, enters.
+
+[Bot1 Deck]
+Black Lotus
+Stronghold Gambit
+Mox Ruby
+Memnite x4
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stronghold Gambit.Cast
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Hill Giant)
+
+[Expect]
+Bot2.Battlefield = Hill Giant
+Bot2.Hand.Count = 6
+Stack.Count = 0

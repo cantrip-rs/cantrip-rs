@@ -2,19 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// The 2/1 black Spider creature token with reach and menace.
-static SPIDER: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(1),
-    keywords: Keywords::of(&[Keyword::Reach, Keyword::Menace]),
-    ..token!(Spider)
-};
-
 /// −3: "Create two 2/1 black Spider creature tokens with reach and menace." (CR 111.1.)
 fn create_two_spiders(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &SPIDER, 2)?;
+    tokens::create(g, item.controller, &tokens::SPIDER_2_1_REACH_MENACE, 2)?;
     Ok(())
 }
 
@@ -77,4 +67,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::LOLTH_SPIDER_QUEEN
 };
 
-pub static EXTRA: &[&CardDef] = &[&SPIDER, &EMBLEM];
+pub static EXTRA: &[&CardDef] = &[&tokens::SPIDER_2_1_REACH_MENACE, &EMBLEM];

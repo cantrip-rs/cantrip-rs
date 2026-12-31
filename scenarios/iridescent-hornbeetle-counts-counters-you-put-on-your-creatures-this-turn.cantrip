@@ -1,0 +1,127 @@
+# Iridescent Hornbeetle: on turn 3 Bot1 puts counters on Servant of the Scale as it enters, on Grizzly Bears before giving them to Bot2
+# with Harmless Offering, and on the Servant before a Shock kills it; its death puts 2 more on the Hill Giant Bot1 then controls
+# through Act of Treason: 5 counted. The one Bot1 put on the Giant while it was Bot2's, and the one Bot2 puts on the Hornbeetle, are
+# not. Five Insects (19 Moxen + Hornbeetle + 5), and on turn 5 no more.
+
+[Variant]
+Bot1: hand 30; maximum 60
+Bot2: hand 8; maximum 40
+
+[Bot1 Deck]
+Mox Emerald x13
+Mox Ruby x6
+Iridescent Hornbeetle
+Servant of the Scale
+Grizzly Bears
+Battlegrowth x3
+Harmless Offering
+Act of Treason
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby x4
+Mox Emerald
+Hill Giant
+Battlegrowth
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Battlefield.Mox Ruby#4.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#5.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Servant of the Scale)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#6.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Battlefield.Mox Ruby#5.Activate
+Bot1.Battlefield.Mox Emerald#7.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#6.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Servant of the Scale)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#8.Activate
+Bot1.Battlefield.Mox Emerald#9.Activate
+Bot1.Battlefield.Mox Emerald#10.Activate
+Bot1.Battlefield.Mox Emerald#11.Activate
+Bot1.Battlefield.Mox Emerald#12.Activate
+Bot1.Hand.Iridescent Hornbeetle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Battlegrowth.Cast(Bot1.Battlefield.Iridescent Hornbeetle)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 26
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 25

@@ -1,0 +1,50 @@
+# Primeval Titan (CR 701.23, 603.2): entering, it finds two lands, a nonbasic one too, tapped; a Grizzly Bears is no land.
+# Attacking next turn it searches again, finding one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Primeval Titan
+Island
+Island
+Island
+Island
+Island
+Forest
+Wasteland
+Plains
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primeval Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Forest; Wasteland)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Wasteland.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Attack(Primeval Titan)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Plains)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Primeval Titan.Keywords = Trample
+Bot2.Life = 14

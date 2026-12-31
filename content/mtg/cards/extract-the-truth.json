@@ -1,0 +1,6 @@
+{
+  "name": "Extract the Truth",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Target opponent reveals their hand. You may choose a creature, enchantment, or planeswalker card from it. That player discards that card.\n• Target opponent sacrifices an enchantment of their choice."
+}

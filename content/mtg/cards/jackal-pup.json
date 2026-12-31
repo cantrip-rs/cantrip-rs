@@ -1,0 +1,8 @@
+{
+  "name": "Jackal Pup",
+  "manaCost": "{R}",
+  "type": "Creature — Jackal",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature is dealt damage, it deals that much damage to you."
+}

@@ -1,0 +1,58 @@
+# Cannibalize's two creatures are Bot2's as it is cast; in response Bot1's Old Man of the Sea takes the Elvish Mystic. They
+# are no longer controlled by the same player, so both targets are illegal and the spell doesn't resolve (CR 608.2b): neither
+# is exiled and neither gets counters.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Old Man of the Sea
+Cannibalize
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Old Man of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cannibalize.Cast
+Bot1.Target(Elvish Mystic; Memnite)
+Bot1.Battlefield.Old Man of the Sea.Activate(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Graveyard = Cannibalize; Black Lotus
+Bot1.Battlefield.Elvish Mystic.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

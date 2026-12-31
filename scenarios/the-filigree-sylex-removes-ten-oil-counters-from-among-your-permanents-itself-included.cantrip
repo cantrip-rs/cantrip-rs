@@ -1,0 +1,61 @@
+# The Filigree Sylex's third ability (CR 118.3): with nine oil counters on Bot1's three Glistener Seers, Bot2's three don't
+# count. On turn 3 Bot1 adds the Sylex's own counter, taken with the nine, for 10 damage to Bot2's face.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Glistener Seer
+Glistener Seer
+Glistener Seer
+The Filigree Sylex
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Glistener Seer
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Glistener Seer.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Filigree Sylex.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.The Filigree Sylex.Activate(Ability: Remove ten; Cost: short)
+Bot1.Battlefield.The Filigree Sylex.Activate(Ability: Put an oil)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.The Filigree Sylex.Activate(Bot2; Ability: Remove ten)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10
+Bot1.Battlefield.Glistener Seer#1.Counters.Oil = (absent)
+Bot2.Battlefield.Glistener Seer.Counters.Oil = 3
+Bot1.Battlefield.The Filigree Sylex = (absent)

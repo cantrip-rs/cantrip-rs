@@ -1,0 +1,31 @@
+# Reef Shaman on Bot2's Taiga (Mountain Forest): the type chosen replaces both (CR 305.7) until end of turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Reef Shaman
+Island x20
+
+[Bot2 Deck]
+Taiga
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reef Shaman.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Taiga.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Reef Shaman.Activate(Bot2.Battlefield.Taiga)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+? Bot2.Battlefield.Taiga.Subtypes = Island
+? Bot1.Battlefield.Reef Shaman.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Taiga.Subtypes = Forest; Mountain
+Bot1.Battlefield.Reef Shaman.Power = 0
+Bot1.Battlefield.Reef Shaman.Toughness = 2
+Bot1.Battlefield.Reef Shaman.Subtypes = Merfolk; Shaman

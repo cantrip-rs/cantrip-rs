@@ -334,6 +334,10 @@ mod tests {
             "Champion an Elf \u{2014} When this permanent enters, sacrifice it unless you exile another Elf you control."
         );
         assert!(labels("Flying\nWhenever a Cat attacks, draw a card.").is_empty());
+        // An ellipsis ends no sentence (Captain America, First Avenger's flavor words, CR 207.2d); a period does.
+        let captain = "Throw ... \u{2014} {3}: Draw a card.\n... Catch \u{2014} At the beginning of combat on your turn, draw a card.";
+        assert_eq!(labels(captain).into_iter().map(|l| &captain[l]).collect::<Vec<_>>(), ["Throw ...", "... Catch"]);
+        assert!(labels("Draw a card. Catch \u{2014} Draw a card.").is_empty());
         // A card's own ability text running its modes together: an ability word, its modal instruction, then each mode's name
         // after the instruction, a semicolon (and "or") or a bullet; a mode's cost after its name is rules text.
         let goblin = change(Word::Subtype(Subtype::Goblin), Word::Subtype(Subtype::Elf));
@@ -422,6 +426,7 @@ mod tests {
             "Cloud's Limit Break | {3}{W} | rules text",
             "Dathon and Picard at El-Adrel | \u{2022} Shaka, When the Walls Fell | label",
             "Davros, Dalek Creator | At the beginning of your end step, create a 3/3 black Dalek artifact creature token with menace if an opponent lost 3 or more life this turn. Then each opponent who lost 3 or more life this turn faces a villainous choice | rules text",
+            "Dr. Eggman | At the beginning of your end step, draw a card. Then each opponent faces a villainous choice | rules text",
             "Dread Presence | Whenever a Swamp you control enters, choose one | rules text",
             "Fire Magic | {0} | rules text",
             "Fire Magic | {2} | rules text",
@@ -436,6 +441,7 @@ mod tests {
             "Ice Magic | {2} | rules text",
             "Ice Magic | {5}{U} | rules text",
             "Kastral, the Windcrested | Whenever one or more Birds you control deal combat damage to a player, choose one | rules text",
+            "Kenku Artificer | Homunculus Servant | label",
             "Lightning Crafter | Champion a Goblin or Shaman | rules text",
             "Lizard, Connors's Curse | Lizard Formula | label",
             "Midnight Crusader Shuttle | Whenever this Vehicle attacks, defending player faces a villainous choice | rules text",

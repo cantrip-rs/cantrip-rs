@@ -1,0 +1,8 @@
+{
+  "name": "Werewolf Pack Leader",
+  "manaCost": "{G}{G}",
+  "type": "Creature — Human Werewolf",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Pack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, draw a card.\n{3}{G}: Until end of turn, this creature has base power and toughness 5/3, gains trample, and is a Werewolf."
+}

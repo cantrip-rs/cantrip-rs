@@ -1,0 +1,49 @@
+# Aluren's cost takes the place of the mana cost alone (CR 118.9a, 118.9d, 107.3b, the rulings): Walking Ballista is cast with X 0
+# (it dies), and Kavu Titan's kicker is still paid with the second Lotus's mana. In Bot2's turn a mana value 4 Hill Giant has no
+# flash, and Den Protector can't be cast face down for its megamorph, an alternative cost of its own, but is cast free.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Aluren
+Black Lotus
+Kavu Titan
+Den Protector
+Walking Ballista
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Aluren)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Ballista.Cast(Ability: Without)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Walking Ballista; Show and Tell; Black Lotus
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kavu Titan.Cast(Kicked: 1; Ability: Without)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Hand.Hill Giant.Cast
+! Bot1.Hand.Den Protector.Cast(Ability: Megamorph)
+Bot1.Hand.Den Protector.Cast(Ability: Without)
+Bot1.Pass
+Bot2.Pass
+? Turn = 4
+
+[Expect]
+Bot1.Battlefield.Kavu Titan.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Den Protector.Power = 2

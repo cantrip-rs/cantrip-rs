@@ -1,0 +1,31 @@
+# Stronghold Gambit: a noncreature card revealed counts for nothing though its mana value is lower: Bot2 reveals Black Lotus
+# (0), and Bot1's Hill Giant (4), the only creature card, enters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Stronghold Gambit
+Grizzly Bears
+Hill Giant
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stronghold Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot2.Choose(Black Lotus)
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Mox Jet; Mox Ruby
+Bot2.Battlefield =
+Bot2.Revealed = Black Lotus
+Stack.Count = 0

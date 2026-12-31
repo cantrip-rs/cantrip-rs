@@ -29,7 +29,7 @@ fn choose_for(g: &mut dyn Game, you: PlayerId, source: ObjectId, opponent: Playe
         any_number: false,
         label: LABEL,
         slot_player: Some(opponent),
-        together: None,
+        together: None, obliged: None,
     };
     let Answer::Targets(chosen) = g.ask(you, ask)? else { return Ok(None) };
     Ok(chosen.first().copied())

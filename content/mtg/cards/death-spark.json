@@ -1,0 +1,6 @@
+{
+  "name": "Death Spark",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Death Spark deals 1 damage to any target.\nAt the beginning of your upkeep, if this card is in your graveyard with a creature card directly above it, you may pay {1}. If you do, return this card to your hand."
+}

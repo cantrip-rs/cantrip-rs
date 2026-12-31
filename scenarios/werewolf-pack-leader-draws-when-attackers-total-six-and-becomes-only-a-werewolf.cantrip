@@ -1,0 +1,75 @@
+# Werewolf Pack Leader: attacking alone (3 power) draws nothing; with a Hill Giant (total 6) it draws. Activated after Giant
+# Growth it is 8/6 (base 5/3, the pump still applying), trample, a Werewolf and no Human, until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Werewolf Pack Leader
+Hill Giant
+Giant Growth
+Forest
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Werewolf Pack Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Werewolf Pack Leader > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Werewolf Pack Leader > Bot2; Hill Giant > Bot2)
+? Stack.Count = 1
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Werewolf Pack Leader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Werewolf Pack Leader.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Werewolf Pack Leader.Power = 8
+? Bot1.Battlefield.Werewolf Pack Leader.Toughness = 6
+? Bot1.Battlefield.Werewolf Pack Leader.Keywords = Trample
+? Bot1.Battlefield.Werewolf Pack Leader.Subtypes = Werewolf
+[T10 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Werewolf Pack Leader.Power = 3
+Bot1.Battlefield.Werewolf Pack Leader.Keywords = (absent)
+Bot1.Battlefield.Werewolf Pack Leader.Subtypes = Human; Werewolf

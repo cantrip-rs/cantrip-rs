@@ -1,0 +1,48 @@
+# Rat Colony: "This creature gets +1/+0 for each other Rat you control." Bot1's two Colonies are each 3/1 (the other one, not itself);
+# Bot2's one Colony counts for no one else and is 2/1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Rat Colony
+Rat Colony
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Rat Colony
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Rat Colony.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Rat Colony.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Rat Colony.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rat Colony#1.Power = 3
+Bot1.Battlefield.Rat Colony#2.Power = 3
+Bot1.Battlefield.Rat Colony#1.Toughness = 1
+Bot2.Battlefield.Rat Colony.Power = 2

@@ -1,0 +1,42 @@
+# Helm of Obedience: X can't be 0. With X = 2 Bot2 mills two Islands and stops before the Memnite under them, so no creature
+# card was put there: the Helm stays, tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Helm of Obedience
+Mox Ruby
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Island x7
+Island x2
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Helm of Obedience.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Helm of Obedience.Activate(Bot2; X: 2)
+! Bot1.Battlefield.Helm of Obedience.Activate(Bot2; X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Helm of Obedience.Tapped = true
+Bot2.Graveyard = Island; Island
+Bot2.Library.Top = Memnite
+Bot2.Library.Count = 11

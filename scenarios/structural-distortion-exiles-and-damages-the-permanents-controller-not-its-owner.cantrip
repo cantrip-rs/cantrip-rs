@@ -1,0 +1,59 @@
+# Structural Distortion on Bot2's land deals Bot2 2 damage. On Bot1's Mox that Bot2 took with Steal Artifact, Bot2, its controller, is
+# dealt 2, and the card goes to exile.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Structural Distortion
+Structural Distortion
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Island
+Island
+Steal Artifact
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Mox Emerald)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Structural Distortion.Cast(Bot2.Battlefield.Island#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Structural Distortion.Cast(Bot2.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Exile.Count = 2
