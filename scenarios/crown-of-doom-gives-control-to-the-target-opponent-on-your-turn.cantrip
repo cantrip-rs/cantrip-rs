@@ -1,0 +1,55 @@
+# Crown of Doom {2}, "Target player other than this artifact's owner gains control of it. Activate only during your turn." Bot1
+# owns the Crown and controls it. On turn 7, Bot1 pays {2} to hand it to Bot2, so Bot2 controls it and Bot1 keeps four Mountains.
+# Bot2 has only its Memnite and no land in play.
+
+[Bot1 Deck]
+Crown of Doom
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Crown of Doom.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Crown of Doom.Activate(Target: Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Count = 4

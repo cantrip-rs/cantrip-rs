@@ -1,0 +1,52 @@
+# Crown of Doom's target is a player other than its owner (CR 115.1): Bot1, who owns it, and a creature are both refused, and with the
+# same mana the ability is activated on Bot2, who gets the Crown.
+[Bot1 Deck]
+Crown of Doom
+Mountain x20
+[Bot2 Deck]
+Memnite
+Forest x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Crown of Doom.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Crown of Doom.Activate(Target: Bot1)
+! Bot1.Battlefield.Crown of Doom.Activate(Target: Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Crown of Doom.Activate(Target: Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Count = 4
