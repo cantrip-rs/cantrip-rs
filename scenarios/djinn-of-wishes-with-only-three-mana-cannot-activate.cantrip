@@ -1,0 +1,55 @@
+# Djinn of Wishes: the ability costs {2}{U}{U}. On turn 3 Bot1 has only three mana (Mox Sapphire, Mox Pearl, Mox Jet; no land is
+# played on turn 1 or 3, so the Island stays in hand), so the activation is refused and no card is revealed, no counter is removed, and the library is untouched.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Djinn of Wishes
+Island
+Island
+Island
+Chromatic Lantern
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Djinn of Wishes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Djinn of Wishes.Activate(Mana: short)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Djinn of Wishes.Power = 4
+Bot1.Battlefield.Chromatic Lantern = (absent)
