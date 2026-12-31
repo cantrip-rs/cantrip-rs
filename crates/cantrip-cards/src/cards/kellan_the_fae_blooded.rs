@@ -12,19 +12,13 @@ fn birthright_boon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static BIRTHRIGHT_BOON: CardDef = CardDef { spell: spell(&[], birthright_boon), ..oracle::BIRTHRIGHT_BOON };
 
-/// "+1/+0 for each Aura and Equipment attached to Kellan" (CR 613.4c, layer 7c): counted as the layers are worked out, so it
-/// follows each attach and each Aura or Equipment that leaves. Each attached permanent counts once, judged on what the
-/// earlier layers made it.
-fn plus_one_per_attachment(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let n = attach::auras_and_equipment_attached_to(view, source) as i32;
-    chars.power = chars.power.map(|v| v + n);
-}
-
 pub static CARD: CardDef = CardDef {
+    // "Other creatures you control get +1/+0 for each Aura and Equipment attached to Kellan" (CR 613.4c, layer 7c): the shared
+    // count in `attach`, which Heavenly Blademaster's +1/+1 also uses.
     statics: &[static_ability(
         Layer::PtModify,
         statics::other_creatures_you_control,
-        plus_one_per_attachment,
+        attach::plus_pt_per_auras_and_equipment_attached_to::<1, 0>,
         "Other creatures you control get +1/+0 for each Aura and Equipment attached to Kellan.",
     )],
     adventure: Some(&BIRTHRIGHT_BOON),

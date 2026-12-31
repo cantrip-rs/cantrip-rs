@@ -335,31 +335,36 @@ pub(crate) fn move_and_unattach(cx: &mut Cx, moves: &[Moving], unattached: Vec<O
 }
 
 /// `attachments_ending` for the attachments that come off where they are (`Alongside::unattached`): those `told` doesn't tell of.
-/// An Equipment moved off a permanent that leaves with its owner (`Alongside::losing`) was on it as it left (`equipped_left`).
+/// An Equipment or Aura moved off a permanent that leaves with its owner (`Alongside::losing`) was on it as it left (`equipped_left`,
+/// `enchanted_left`).
 fn coming_off(cx: &Cx, with: &Alongside, told: &mut Vec<Event>) {
     for event in told.iter_mut() {
-        if let Event::Unattached { attachment, from, equipped_left } = event {
-            *equipped_left |= with.losing.contains(&cx.s().obj(*from).owner) && cx.chars(*attachment).has_subtype(Subtype::Equipment);
+        if let Event::Unattached { attachment, from, equipped_left, enchanted_left } = event {
+            let losing = with.losing.contains(&cx.s().obj(*from).owner);
+            *equipped_left |= losing && cx.chars(*attachment).has_subtype(Subtype::Equipment);
+            *enchanted_left |= losing && cx.chars(*attachment).has_subtype(Subtype::Aura);
         }
     }
     for &a in &with.unattached {
         if let Some(host) = Query::attached_to(cx, a)
             && !told.iter().any(|e| matches!(*e, Event::Unattached { attachment, .. } if attachment == a))
         {
-            told.push(Event::Unattached { attachment: a, from: host, equipped_left: false });
+            told.push(Event::Unattached { attachment: a, from: host, equipped_left: false, enchanted_left: false });
         }
     }
 }
 
 /// The attachments a departure ends (CR 701.3d), read before anything leaves: each permanent of `battlefield` attached to a
 /// permanent still there, where it or what it is attached to is `leaving` - an attachment leaving, and every one attached to
-/// something leaving. Each pair once, as `battlefield` holds each permanent once. An Equipment whose host leaves is told to
-/// have been on it as it left (`equipped_left`), its characteristics read here, before anything has: `q` is the game as it was then.
+/// something leaving. Each pair once, as `battlefield` holds each permanent once. An Equipment or Aura whose host leaves is told to
+/// have been on it as it left (`equipped_left`, `enchanted_left`), its characteristics read here, before anything has: `q` is the game as it was then.
 fn attachments_ending<'a>(q: &'a impl Query, battlefield: &'a [ObjectId], leaving: impl Fn(ObjectId) -> bool + 'a) -> impl Iterator<Item = Event> + 'a {
     battlefield.iter().filter_map(move |&a| {
         let host = q.obj(a).attached_to?;
-        (live(q.state(), host) && q.obj(host).zone.is(ZoneKind::Battlefield) && (leaving(a) || leaving(host)))
-            .then(|| Event::Unattached { attachment: a, from: host, equipped_left: leaving(host) && q.chars(a).has_subtype(Subtype::Equipment) })
+        (live(q.state(), host) && q.obj(host).zone.is(ZoneKind::Battlefield) && (leaving(a) || leaving(host))).then(|| {
+            let left_with = |kind| leaving(host) && q.chars(a).has_subtype(kind);
+            Event::Unattached { attachment: a, from: host, equipped_left: left_with(Subtype::Equipment), enchanted_left: left_with(Subtype::Aura) }
+        })
     })
 }
 
@@ -846,8 +851,10 @@ fn move_together_entering_moves(
         let moving = |id: &ObjectId| plans.iter().any(|p| p.m.id == *id);
         events.retain(|e| !matches!(e, Event::Unattached { attachment, from, .. } if !moving(attachment) && !moving(from) && !with.unattached.contains(attachment)));
         for event in &mut events {
-            if let Event::Unattached { from, equipped_left, .. } = event {
-                *equipped_left &= moving(from) || with.losing.contains(&cx.s().obj(*from).owner);
+            if let Event::Unattached { from, equipped_left, enchanted_left, .. } = event {
+                let left = moving(from) || with.losing.contains(&cx.s().obj(*from).owner);
+                *equipped_left &= left;
+                *enchanted_left &= left;
             }
         }
     }
@@ -1418,7 +1425,7 @@ fn attach_all_how(cx: &mut Cx, attaching: &[(ObjectId, ObjectId)], how: crate::a
     // Moving one off what it was on unattaches it from that first (CR 701.3d).
     let left: Vec<Event> = attaching.iter().filter_map(|&(attachment, _)| {
         let from = cx.s().obj(attachment).attached_to?;
-        (live(cx.s(), from) && cx.s().obj(from).zone.is(ZoneKind::Battlefield)).then_some(Event::Unattached { attachment, from, equipped_left: false })
+        (live(cx.s(), from) && cx.s().obj(from).zone.is(ZoneKind::Battlefield)).then_some(Event::Unattached { attachment, from, equipped_left: false, enchanted_left: false })
     }).collect();
     emit_together(cx, &left);
     for &(attachment, host) in &attaching {
@@ -1461,7 +1468,7 @@ pub fn attach_to_player(cx: &mut Cx, aura: ObjectId, player: PlayerId) -> bool {
         && live(cx.s(), old)
         && cx.s().obj(old).zone.is(ZoneKind::Battlefield)
     {
-        cx.emit(Event::Unattached { attachment: aura, from: old, equipped_left: false });
+        cx.emit(Event::Unattached { attachment: aura, from: old, equipped_left: false, enchanted_left: false });
     }
     cx.st().update_obj(aura, |o| (o.attached_to, o.attached_player) = (None, Some(player)));
     cx.st().give_new_timestamp(aura);
@@ -1507,7 +1514,7 @@ pub fn unattach(cx: &mut Cx, attachment: ObjectId) {
     // A host that has already left was unattached from as it left, and announced then. Announced before it happens: what
     // triggers on it looks back on the game as it was just before (CR 603.10c), still attached.
     if live(cx.s(), host) && cx.s().obj(host).zone.is(ZoneKind::Battlefield) {
-        cx.emit(Event::Unattached { attachment, from: host, equipped_left: false });
+        cx.emit(Event::Unattached { attachment, from: host, equipped_left: false, enchanted_left: false });
     }
     cx.st().update_obj(attachment, |o| (o.attached_to, o.bestowed) = (None, false));
     // The board changed after the event was announced: what "for as long as" durations (CR 611.2b) and control (CR 613.1b)

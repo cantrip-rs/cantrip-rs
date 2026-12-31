@@ -626,6 +626,9 @@ pub enum Event {
         /// kept here because records side by side cannot tell an Equipment that left with its creature from one that left
         /// just before it. `cantrip_mechanics::attach::equipment_last_attached_to` asks it.
         equipped_left: bool,
+        /// The same of an Aura (CR 303.4b): `from` left the battlefield in this same event, enchanted by `attachment`, an Aura
+        /// then. `cantrip_mechanics::attach::auras_and_equipment_last_attached_to` asks both.
+        enchanted_left: bool,
     },
     /// An Aura, Equipment or Fortification became attached to `to` (CR 701.3a, 301.5, 303.4): an object, or a player an
     /// Aura enchants. Raised wherever it really does - attached by an effect or an equip, reconfigure or bestow ability, moved
