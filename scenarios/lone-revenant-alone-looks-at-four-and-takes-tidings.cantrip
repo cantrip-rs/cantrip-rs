@@ -1,0 +1,48 @@
+# Lone Revenant: with no other creature, its combat damage to a player triggers. Bot1 casts it on turn 3 (Black Lotus blue, two
+# Islands) and attacks on turn 5. The top four cards are Tidings, Mountain, Plains and Swamp; Bot1 takes Tidings and bottoms the other
+# three. Bot2 takes 4 (20 -> 16). Library 11 - 2 draws - 4 looked at + 3 bottomed = 8.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Lone Revenant
+Island x4
+Island
+Island
+Tidings
+Mountain
+Plains
+Swamp
+Island x5
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Lone Revenant.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Attack(Lone Revenant > Bot2)
+! Bot1.Arrange(Tidings; Mountain | Plains; Swamp)
+! Bot1.Arrange( | Tidings; Mountain; Plains; Swamp)
+Bot1.Arrange(Tidings | Mountain; Plains; Swamp)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 8
+Bot1.Graveyard = Black Lotus
+Bot1.Revealed = (absent)
