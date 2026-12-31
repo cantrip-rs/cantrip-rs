@@ -1,0 +1,61 @@
+# "A planeswalker you control": Bot1 controls Ajani Resolute and Basri Ket, Bot2 Narset, Parter of Veils. As Settle the Score resolves Narset
+# is no choice; Ajani is, and gets the two loyalty counters.
+
+[Bot1 Deck]
+Gleemox x4
+Ajani Resolute
+Basri Ket
+Settle the Score
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Narset, Parter of Veils
+Savannah Lions
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Ajani Resolute.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+Bot1.Pass
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Basri Ket.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Settle the Score.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Narset, Parter of Veils)
+Bot1.Choose(Ajani Resolute)
+
+[Expect]
+Exile = Savannah Lions
+Bot1.Battlefield.Ajani Resolute.Counters.Loyalty = 4
+Bot1.Battlefield.Basri Ket.Counters.Loyalty = 3
+Bot2.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 5

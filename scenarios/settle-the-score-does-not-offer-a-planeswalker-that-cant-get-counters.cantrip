@@ -1,0 +1,65 @@
+# With Solemnity, counters can't be put on creatures, and on Bot1's turn Gideon Blackblade is one: he is no choice for the two loyalty counters
+# (CR 608.2d), which go on Basri Ket, chosen over
+# Ajani Resolute.
+
+[Bot1 Deck]
+Gleemox x4
+Gideon Blackblade
+Solemnity
+Settle the Score
+Basri Ket
+Ajani Resolute
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Gideon Blackblade.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Basri Ket.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Ajani Resolute.Cast
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Settle the Score.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Gideon Blackblade)
+Bot1.Choose(Basri Ket)
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Exile = Memnite
+Bot1.Battlefield.Basri Ket.Counters.Loyalty = 5
+Bot1.Battlefield.Gideon Blackblade.Counters.Loyalty = 4
