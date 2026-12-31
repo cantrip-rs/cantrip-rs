@@ -1,0 +1,46 @@
+# Stingerfling Spider's trigger is refused on Bot2's Memnite, which has no flying. Bot1 chooses one of Bot2's two Ornithopters, accepts the
+# "you may", and it is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Stingerfling Spider
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Stingerfling Spider.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Ornithopter; Memnite
+Stack.Count = 0
