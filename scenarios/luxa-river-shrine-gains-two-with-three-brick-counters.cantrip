@@ -1,0 +1,71 @@
+# Luxa River Shrine: each turn Bot1 pays {1} and taps the Shrine for "gain 1 life, put a brick counter" (turns 1, 3, 5): life 20 to 23 and
+# three brick counters. With two counters on turn 5 the "gain 2 life" ability is still refused. On turn 7 the Shrine has three counters, so its "{T}: You gain 2 life" ability is offered and gains 2 (23 to 25). The
+# counters stay (the ability does not remove them). Bot2 does nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Luxa River Shrine
+Forest x13
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Luxa River Shrine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Luxa River Shrine.Activate(Ability: gain 1 life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Luxa River Shrine.Activate(Ability: gain 1 life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Luxa River Shrine.Activate(Ability: gain 2 life)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Luxa River Shrine.Activate(Ability: gain 1 life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Luxa River Shrine.Activate(Ability: gain 2 life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+
+[Expect]
+Bot1.Battlefield.Luxa River Shrine.Counters.Brick = 3
+Bot1.Battlefield.Luxa River Shrine.Tapped = true
+Bot1.Life = 25

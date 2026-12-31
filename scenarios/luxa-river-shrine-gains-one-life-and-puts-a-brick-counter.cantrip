@@ -1,0 +1,44 @@
+# Luxa River Shrine ({3} artifact; "{1}, {T}: You gain 1 life. Put a brick counter on this artifact."). Turn 1: Bot1 casts four moxen, then pays
+# {3} for the Shrine with Emerald, Ruby and Pearl; Mox Jet pays the {1} for the ability. Bot1 gains 1 (20 to 21), the Shrine has one brick
+# counter and is tapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Luxa River Shrine
+Forest x13
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Luxa River Shrine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Luxa River Shrine.Activate(Ability: gain 1 life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Battlefield.Luxa River Shrine.Counters.Brick = 1
+Bot1.Battlefield.Luxa River Shrine.Tapped = true
+Bot1.Life = 21
