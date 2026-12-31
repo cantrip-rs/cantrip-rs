@@ -526,5 +526,9 @@ fn a_creature_that_attacks_an_opponent_with_the_most_life_is_asked_nothing_it_ca
     assert_eq!(hungry([20, 21], false, |g, id| under(g, id, P1, EffectKind::CantAttack)), None);
     let (most, home, on) = hungry([20, 21], false, |g, id| under(g, id, P1, EffectKind::LoseAllAbilities)).unwrap();
     assert_eq!((most, home, on.len()), (0, true, 3));
-    assert_eq!(hungry([40, 20], false, |g, _| g.state.update_player(P1, |p| p.put_path_add(10, 0, 0, 0, 0))), Some((1, false, vec![ON_P2])));
+    let poisoned = |g: &mut Game, _| {
+        let mut cx = crate::Cx { g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        crate::counters::put_on_player(&mut cx, P1, crate::counters::PlayerCounts { poison: 10, ..Default::default() }, P0);
+    };
+    assert_eq!(hungry([40, 20], false, poisoned), Some((1, false, vec![ON_P2])));
 }
