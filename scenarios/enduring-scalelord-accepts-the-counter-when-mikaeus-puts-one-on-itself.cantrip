@@ -1,0 +1,66 @@
+# Enduring Scalelord {4}{G}{W} 4/4 flying: "Whenever one or more +1/+1 counters are put on another creature you control, you may put a
+# +1/+1 counter on this creature" (CR 603.2, 122.6). Turn 1 Bot1 casts Mikaeus, the Lunarch for X = 2 with three Moxen, so Mikaeus is
+# not summoning sick on turn 3. On turn 3 Black Lotus (three green), Mox Pearl, Mox Jet and Mox Ruby pay six for the Scalelord. Then
+# Mikaeus taps to put a counter on itself: Mikaeus is another creature Bot1 controls, so the Scalelord's trigger fires and Bot1 accepts,
+# making the Scalelord 5/5 with one counter. Mikaeus has three counters and is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Enduring Scalelord
+Mikaeus, the Lunarch
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mikaeus, the Lunarch.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Enduring Scalelord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mikaeus, the Lunarch.Activate(Ability: Put a +1/+1 counter on Mikaeus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Enduring Scalelord.Power = 5
+Bot1.Battlefield.Enduring Scalelord.Toughness = 5
+Bot1.Battlefield.Enduring Scalelord.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mikaeus, the Lunarch.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Mikaeus, the Lunarch.Tapped = true
+Bot1.Battlefield.Enduring Scalelord.Keywords = Flying
