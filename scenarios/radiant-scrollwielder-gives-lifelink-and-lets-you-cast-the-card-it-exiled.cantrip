@@ -1,0 +1,55 @@
+# Radiant Scrollwielder: "Instant and sorcery spells you control have lifelink": Shock at Bot2 gains Bot1 2 life. In the upkeep of turn 3
+# Shock is exiled from the graveyard, and Bot1 casts it for its mana cost at itself: it gains and loses 2 at once (the ruling). The spell
+# is exiled as it resolves. Bot2's own Shock gains it nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Radiant Scrollwielder
+Mox Ruby
+Shock
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Radiant Scrollwielder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Bot2.Life = 18
+[T3 Bot1.Main1]
+? Exile = Shock
+? Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Shock.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Exile = Shock
+Bot1.Graveyard = Black Lotus
