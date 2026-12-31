@@ -457,7 +457,23 @@ pub fn equipment_last_attached_to(q: &dyn Query, permanent: ObjectId) -> Vec<Obj
     let unattached = q.history().select(EventQuery::kind(EventMask::UNATTACHED).object(permanent));
     unattached
         .filter_map(|r| match r.event {
-            Event::Unattached { attachment, from, equipped_left: true } if from == permanent => Some(attachment),
+            Event::Unattached { attachment, from, equipped_left: true, .. } if from == permanent => Some(attachment),
+            _ => None,
+        })
+        .collect()
+}
+
+/// `equipment_last_attached_to` of the Auras and Equipment attached to `permanent` (CR 301.5, 303.4, 608.2h), each once, whoever
+/// controls it (`Event::Unattached::enchanted_left` tells of the Auras). Wyleth, Soul of Steel and Animal Friend count them.
+pub fn auras_and_equipment_last_attached_to(q: &dyn Query, permanent: ObjectId) -> Vec<ObjectId> {
+    if is_live(q, permanent) {
+        let counts = |id: &ObjectId| q.chars(*id).has_subtype(Subtype::Aura) || q.chars(*id).has_subtype(Subtype::Equipment);
+        return attachments_of(q, permanent).filter(counts).collect();
+    }
+    let unattached = q.history().select(EventQuery::kind(EventMask::UNATTACHED).object(permanent));
+    unattached
+        .filter_map(|r| match r.event {
+            Event::Unattached { attachment, from, equipped_left, enchanted_left } if from == permanent && (equipped_left || enchanted_left) => Some(attachment),
             _ => None,
         })
         .collect()
@@ -486,6 +502,15 @@ pub fn auras_and_equipment_attached_to(view: &dyn LayerQuery, host: ObjectId) ->
         .iter()
         .filter(|&&id| view.state().obj(id).attached_to == Some(host) && (view.chars(id).has_subtype(Subtype::Aura) || view.chars(id).has_subtype(Subtype::Equipment)))
         .count()
+}
+
+/// "+P/+T for each Aura and Equipment attached to [this creature]" (CR 613.4c, layer 7c), as a `Layer::PtModify` static on the host: the
+/// count is `auras_and_equipment_attached_to`, worked out through the layers, so it follows each attach and each one that leaves. Kellan,
+/// the Fae-Blooded (+1/+0 to the others) and Heavenly Blademaster (+1/+1) print it.
+pub fn plus_pt_per_auras_and_equipment_attached_to<const P: i32, const T: i32>(view: &dyn LayerQuery, host: ObjectId, chars: &mut Chars) {
+    let n = auras_and_equipment_attached_to(view, host) as i32;
+    chars.power = chars.power.map(|v| v + P * n);
+    chars.toughness = chars.toughness.map(|v| v + T * n);
 }
 
 /// The Equipment attached to `host` (CR 301.5), counted as the layers are worked out: every permanent on the battlefield attached to it

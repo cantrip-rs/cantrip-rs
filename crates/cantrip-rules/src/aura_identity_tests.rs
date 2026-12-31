@@ -292,7 +292,7 @@ fn an_equipment_that_comes_off_as_its_host_leaves_was_on_it() {
         }
         assert!(g.state.last_known(h).expect("it left").modified, "the owner loses: {loses}");
         let told: Vec<Event> = g.log.iter().map(|r| r.event).filter(|event| matches!(event, Event::Unattached { .. })).collect();
-        assert_eq!(told, [Event::Unattached { attachment: e, from: h, equipped_left: true }]);
+        assert_eq!(told, [Event::Unattached { attachment: e, from: h, equipped_left: true, enchanted_left: false }]);
         assert!(g.state.obj(e).became.is_none() && g.state.obj(e).attached_to.is_none(), "it stays, unattached");
     }
 }
@@ -333,7 +333,7 @@ fn an_equipment_that_comes_off_as_something_else_dies_comes_off_with_it() {
         crate::settle::state_based_actions(&mut cx(&mut g)).unwrap();
         assert!(g.state.obj(other).became.is_some() && g.state.obj(h).became.is_none());
         let told: Vec<Event> = g.log.iter().map(|r| r.event).filter(|event| matches!(event, Event::Unattached { .. })).collect();
-        assert_eq!(told, [Event::Unattached { attachment: e, from: h, equipped_left: false }]);
+        assert_eq!(told, [Event::Unattached { attachment: e, from: h, equipped_left: false, enchanted_left: false }]);
         assert_eq!(cx(&mut g).attached_to(e), None);
         assert_eq!(cx(&mut g).last_attached_to(e), dies.then_some(h));
     }
