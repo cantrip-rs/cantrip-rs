@@ -1,0 +1,50 @@
+# Dawnglow Infusion ({X}{G/W}): Bot1 has three Mountains, exactly the three mana for X = 2 plus the hybrid cost, but no green or white.
+# The hybrid symbol can only be paid with {G} or {W}, so the cast is refused; the spell stays in hand and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Mountain x3
+Dawnglow Infusion
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+! Bot1.Hand.Dawnglow Infusion.Cast(X: 2; Mana: short)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Mountain; Mountain; Mountain
+Bot1.Hand = Dawnglow Infusion; Island; Island; Island; Island; Island
