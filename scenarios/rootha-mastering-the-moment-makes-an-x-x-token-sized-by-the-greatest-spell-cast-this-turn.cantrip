@@ -1,0 +1,79 @@
+# Rootha, Mastering the Moment {2}{U}{R} 3/4: "At the beginning of combat on your turn, if you've cast an instant or sorcery spell this
+# turn, create an X/X blue and red Elemental creature token with flying and haste, where X is the greatest mana value among instant and
+# sorcery spells you've cast this turn" (CR 603.4, 111.4, 202.3e). Rootha is cast on turn 7. On turn 9 Bot1 casts Cone of Cold (a sorcery,
+# mana value 4) and then Shock (an instant, mana value 1): X is 4, the greatest, not the 5 of their sum, not the 1 of the last spell cast.
+# The token is 4/4, blue and red, with flying and haste, made at the beginning of combat after both spells resolved.
+
+[Bot1 Deck]
+Island
+Mountain
+Island
+Mountain
+Rootha, Mastering the Moment
+Cone of Cold
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+5
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Rootha, Mastering the Moment.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Cone of Cold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Elemental Token.Power = 4
+Bot1.Battlefield.Elemental Token.Toughness = 4
+Bot1.Battlefield.Elemental Token.Colors = Blue; Red
+Bot1.Battlefield.Elemental Token.Keywords = Flying; Haste
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard.Count = 2
+Stack.Count = 0
