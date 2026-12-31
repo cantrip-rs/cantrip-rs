@@ -1,0 +1,64 @@
+# Willbreaker steals only when its controller targets an opponent's creature (CR 603.2): Bot2's Giant Growth on Bot2's own Memnite
+# does not trigger Willbreaker. Memnite stays with Bot2 and is 4/4 after the pump; Bot1 gets nothing.
+[Bot1 Deck]
+Willbreaker
+Island x20
+[Bot2 Deck]
+Memnite
+Giant Growth
+Forest x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Willbreaker.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+[Expect]
+Bot2.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 6

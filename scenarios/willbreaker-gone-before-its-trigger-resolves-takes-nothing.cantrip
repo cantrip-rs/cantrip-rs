@@ -1,0 +1,44 @@
+# Willbreaker: "gain control of that creature for as long as you control this creature." Bot2 answers the trigger by killing the
+# Willbreaker, so the duration has ended before it began and there is no control change at all (CR 611.2b). Giant Growth then
+# resolves on a Memnite that is still Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Willbreaker
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Willbreaker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Willbreaker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Giant Growth; Willbreaker; Black Lotus
+Bot2.Battlefield = Memnite; Mox Ruby
+Bot2.Battlefield.Memnite.Power = 4
