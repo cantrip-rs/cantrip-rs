@@ -1,0 +1,58 @@
+# Taste of Paradise: four Forests on T7 give exactly {3}{G}. Paying one {1}{G} more (Kicked: 1) is refused for short mana; casting with no
+# payments (Kicked: 0) gains 3 life, so Bot1 goes 20 to 23.
+
+[Bot1 Deck]
+Forest x4
+Taste of Paradise x1
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Taste of Paradise.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Taste of Paradise.Cast(Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot1.Graveyard = Taste of Paradise
