@@ -1,0 +1,67 @@
+# Zaffai, Thunder Conductor: a spell of mana value 5 or greater makes a 4/4 blue and red Elemental token (CR 111.2, 202.3), and a spell
+# of mana value below 10 deals no damage (CR 120.3). Turn 5: Fireball for X = 4 is mana value 5 (the edge). The scry looks at Island and
+# bottoms it, so the token and the scry both happen. The token is counted on the battlefield (6 + 1 = 7), and Bot2 takes 4 (16).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Island
+Zaffai, Thunder Conductor
+Fireball
+Mountain
+Forest
+Plains
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Zaffai, Thunder Conductor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fireball.Cast(X: 4)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Elemental Token.Power = 4
+Bot1.Battlefield.Elemental Token.Toughness = 4
+Bot1.Battlefield.Elemental Token.Colors = Blue; Red
+Bot1.Library.Top = Plains
+Stack.Count = 0
