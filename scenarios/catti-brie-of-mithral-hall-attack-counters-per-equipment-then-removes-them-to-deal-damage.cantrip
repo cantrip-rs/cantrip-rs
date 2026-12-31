@@ -1,0 +1,105 @@
+# Catti-brie of Mithral Hall (2/2): cast on turn 3; two Bonesplitters (+2/+0 each) attached on turn 5, so each attack puts one
+# +1/+1 counter per Equipment on it. Turn 5 it attacks unblocked (2 counters). Turn 7 it attacks again (4 counters), Grizzly Bears
+# blocks, and {1} plus removing all four counters deals 4 damage to the blocker: Bears dies. Before the activation it is 10/6
+# (2 base + 4 counters, +4/+0 from the Bonesplitters); after it, the counters are gone and it is 6/2. Bot2's Ornithopter, which isn't
+# blocking, and Catti-brie, which Bot1 controls, can't be the target. With no counters left the ability can still be activated in
+# response to itself, and that one deals no damage.
+
+[Bot1 Deck]
+Forest
+Plains
+Catti-brie of Mithral Hall
+Bonesplitter
+Bonesplitter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Catti-brie of Mithral Hall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bonesplitter#1.Activate(Catti-brie of Mithral Hall)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bonesplitter#2.Activate(Catti-brie of Mithral Hall)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Catti-brie of Mithral Hall)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Catti-brie of Mithral Hall)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Grizzly Bears > Catti-brie of Mithral Hall)
+? Bot1.Battlefield.Catti-brie of Mithral Hall.Toughness = 6
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Catti-brie of Mithral Hall.Activate(Ornithopter)
+! Bot1.Battlefield.Catti-brie of Mithral Hall.Activate(Catti-brie of Mithral Hall)
+Bot1.Battlefield.Catti-brie of Mithral Hall.Activate(Grizzly Bears)
+? Bot1.Battlefield.Catti-brie of Mithral Hall.Toughness = 2
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Catti-brie of Mithral Hall.Activate(Grizzly Bears)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Battlefield = Ornithopter; Forest; Forest
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Catti-brie of Mithral Hall.Toughness = 2
+Bot1.Battlefield.Catti-brie of Mithral Hall.Power = 6
+Bot1.Battlefield.Catti-brie of Mithral Hall.Keywords = FirstStrike; Reach
