@@ -1,0 +1,48 @@
+# Shifting Shadow on Bot2's Memnite: the ability is the creature's, so "your upkeep" and "your library" are Bot2's (CR 113.8). Nothing
+# happens at Bot1's upkeep on turn 5. Bot2's Memnite is destroyed at Bot2's upkeep on turn 4, and Bot2's own Grizzly Bears come, under
+# Bot2's control and with Bot1's Shifting Shadow attached. Bot1's Hill Giant stays on top of its library until it is drawn.
+
+[Bot1 Deck]
+Gleemox x3
+Shifting Shadow
+Island x3
+Island
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shifting Shadow.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Grizzly Bears
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Shifting Shadow.AttachedTo = Grizzly Bears
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Battlefield = Grizzly Bears
+Bot1.Battlefield.Shifting Shadow.AttachedTo = Grizzly Bears
+Bot1.Hand.Hill Giant.Power = 3
