@@ -85,6 +85,13 @@ pub fn less_if_a_creature_died_this_turn<const N: u32>(q: &dyn Query, _: ObjectI
     if crate::history::creatures_died_this_turn(q, None) > 0 { CostDelta::less(N) } else { CostDelta::NONE }
 }
 
+/// "This spell costs {N} less to cast if a creature is attacking you" (CR 601.2f, 118.7a, 508.1b): judged once, as the total cost is
+/// determined, for the player casting it. A creature attacking a planeswalker or a battle of theirs is not attacking them, and an
+/// attacker of their own attacking someone else is not either; generic mana only (CR 118.7a). Heroic Return and Red Alert! print it.
+pub fn less_if_a_creature_attacks_you<const N: u32>(q: &dyn Query, _: ObjectId, caster: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    if q.state().attackers.iter().any(|a| a.target == Target::Player(caster)) { CostDelta::less(N) } else { CostDelta::NONE }
+}
+
 /// "This spell costs {1} less to cast for each attacking creature" (CR 601.2f, 118.7a, 508.1k): counted as the cost is determined, the
 /// attackers of every player, generic mana only, and nothing outside combat. A creature that has died or left combat is no longer
 /// among `attackers` (CR 506.4). Ancient Stone Idol and Stone Idol Trap print it.
