@@ -1,0 +1,94 @@
+# Two Archmage Ascensions, each with six or more quest counters: either could replace Bot1's draw of turn 5 (CR 616.1). Declined, the
+# first leaves the draw to the second, which finds Divination; the draw is then gone, and the other has nothing left to replace (the
+# ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Archmage Ascension
+Archmage Ascension
+Ancestral Recall
+Island
+Flux Channeler
+Black Lotus
+Mox Jet
+Mox Pearl
+Ancestral Recall
+Mox Ruby
+Mox Emerald
+Forest
+Forest
+Divination
+Lightning Bolt
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Archmage Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Archmage Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Archmage Ascension#1.Counters.Quest = 1
+? Bot1.Battlefield.Archmage Ascension#2.Counters.Quest = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flux Channeler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension#1; Archmage Ascension#2)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension#1; Archmage Ascension#2)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension#1; Archmage Ascension#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension#1; Archmage Ascension#2)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension#1; Archmage Ascension#2)
+? Bot1.Battlefield.Archmage Ascension#1.Counters.Quest = 6
+? Bot1.Battlefield.Archmage Ascension#2.Counters.Quest = 6
+[T5 Bot1.Draw]
+Bot1.Decline
+Bot1.Accept
+Bot1.Search(Divination)
+? Bot1.Shuffles = 1
+? Bot1.Hand = Divination; Forest
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand = Divination; Forest
