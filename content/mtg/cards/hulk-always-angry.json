@@ -1,0 +1,11 @@
+{
+  "name": "Hulk, Always Angry",
+  "manaCost": "{5}{R}{R}",
+  "type": "Legendary Creature — Gamma Berserker Hero",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "Trample\nWhen Hulk enters, destroy all artifacts.\nHulk attacks each combat if able.",
+  "keywords": [
+    "Trample"
+  ]
+}
