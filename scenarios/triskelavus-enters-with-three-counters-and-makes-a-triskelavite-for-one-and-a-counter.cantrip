@@ -1,0 +1,57 @@
+# Triskelavus {7}: a 1/1 flying artifact creature that enters with three +1/+1 counters, so it is a 4/4 flyer (CR 614.1c).
+# {1}, Remove a +1/+1 counter: create a 1/1 colorless Triskelavite artifact creature token with flying. Bot1 casts it on turn 1
+# with Black Lotus (BBB) and four Moxen (4): exactly 7 mana. The Island played that turn pays the {1}. Triskelavus is then 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Triskelavus
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Triskelavus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Triskelavus.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Triskelavus.Types = Artifact; Creature
+Bot1.Battlefield.Triskelavite Token.Types = Artifact; Creature
+Bot1.Battlefield.Triskelavus.Power = 3
+Bot1.Battlefield.Triskelavus.Toughness = 3
+Bot1.Battlefield.Triskelavus.Keywords = Flying
+Bot1.Battlefield.Triskelavite Token.Power = 1
+Bot1.Battlefield.Triskelavite Token.Toughness = 1
+Bot1.Battlefield.Triskelavite Token.Keywords = Flying
