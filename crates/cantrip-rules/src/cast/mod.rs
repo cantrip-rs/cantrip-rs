@@ -463,6 +463,8 @@ pub(crate) fn cast(
     // Each instance paid, once, with how many times its cost was: a cost that may be paid any number of times (CR 702.56a)
     // is paid separately for each instance, which triggers on its own payments (CR 702.56b, `Event::PaidRepeatedly`).
     let mut paid_instances: Vec<(AbilityRef, ObjectId, u32)> = Vec::new();
+    // The {X}s of those payments: a cost equal to the spell's mana cost has the X announced for the spell (CR 107.3a, 107.3i).
+    let mut options_x: u32 = 0;
     for (option_index, (ability, giver, optional)) in cast_options(cx, spell).into_iter().enumerate() {
         let times = announce_cast_option(cx, player, spell, ability.card, &optional)?;
         // What each payment pays besides mana is scheduled with the other costs; a cost paid any number of times is mana
@@ -472,7 +474,9 @@ pub(crate) fn cast(
         }
         if times > 0 {
             // Each payment every symbol (`ManaCost::times`); one past what a count holds is taken back, never cheaper.
-            cost.mana = cost.mana.plus(&optional.cost.mana.times(times).ok_or(Stop::Cancel)?);
+            let payments = optional.cost.mana.times(times).ok_or(Stop::Cancel)?;
+            options_x += u32::from(payments.x);
+            cost.mana = cost.mana.plus(&payments);
             paid_instances.push((ability, giver, times));
         }
     }
@@ -578,7 +582,8 @@ pub(crate) fn cast(
     let mut kicks: u32 = 0;
     for kicker in [def.kicker.map(Some), Some(None)].into_iter().flatten() {
         // The {X}s announced: a kicker's with the rest, one X between them (CR 107.3), once it is kicked.
-        let x_symbols = u32::from(x_symbols) + if kicked_by_x { 0 } else { def.kicker.map_or(0, |k| u32::from(k.cost.x)) * kicks };
+        // So are those of the optional costs paid, where the spell announces X at all: otherwise it is 0 (CR 107.3b).
+        let x_symbols = u32::from(x_symbols) + if x_symbols > 0 { options_x } else { 0 } + if kicked_by_x { 0 } else { def.kicker.map_or(0, |k| u32::from(k.cost.x)) * kicks };
         if kicker.is_none() && !x_too && (kicked_by_x || x_symbols == 0) {
             continue;
         }

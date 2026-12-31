@@ -159,6 +159,21 @@ fn a_repeated_cost_equal_to_the_spells_mana_cost_is_that_cost_each_time() {
     }
 }
 
+/// The same with {X} in its mana cost (the shape of Blaze given replicate by Djinn Illuminatus).
+static ITS_OWN_X_COST: CardDef = CardDef { name: "Repeated Own X Cost Test Spell", cost: mana("{X}{1}"), ..ITS_OWN_COST };
+
+/// CR 107.3i: every {X} of an object has one value - with X 2, the spell and each payment of its mana cost take {2}{1}.
+#[test]
+fn a_repeated_cost_equal_to_a_mana_cost_with_x_has_the_x_of_the_spell() {
+    for (times, left) in [(0, 7), (1, 4), (2, 1)] {
+        let (mut g, spell) = kicker_game(&ITS_OWN_X_COST, 0, 10, &[]);
+        let life = g.state.player(YOU).life;
+        cast(&mut g, spell, &[times, 2]);
+        assert_eq!(g.state.player(YOU).life, life + times as i32);
+        assert_eq!(g.state.player(YOU).pool.get(Mana::C), left, "paid {times} times");
+    }
+}
+
 /// The same without a mana cost, castable for {2} from the hand all the same (an alternative cost, CR 118.6a).
 static NO_MANA_COST: CardDef = CardDef {
     name: "Repeated No Mana Cost Test Spell",
