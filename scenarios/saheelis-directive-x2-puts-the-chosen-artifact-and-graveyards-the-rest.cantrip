@@ -1,0 +1,42 @@
+# Saheeli's Directive with X = 2: the top two cards are Sol Ring (artifact, mana value 1, at most X) and Forest (not an artifact). Bot1
+# chooses Sol Ring; Forest is not eligible and goes to the graveyard with the Directive. Ornithopter, third in the library, is never
+# revealed. Paid with Black Lotus (RRR), Mox Jet and Mox Emerald (the two generic). Bot2's library is untouched. CR 701.20, 205.2a, 202.3e.
+
+[Bot1 Deck]
+Saheeli's Directive
+Black Lotus
+Mox Jet
+Mox Emerald
+Island
+Island
+Island
+Sol Ring
+Forest
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Saheeli's Directive.Cast(X: 2)
+Bot1.Pass
+Bot1.Choose(Sol Ring)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Emerald; Sol Ring
+Bot1.Graveyard = Saheeli's Directive; Forest; Black Lotus
+Bot1.Revealed.Count = 2
+Bot1.Library.Count = 11
+Bot1.Hand.Count = 3
+Bot2.Library.Count = 13
