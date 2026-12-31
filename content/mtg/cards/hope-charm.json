@@ -1,0 +1,6 @@
+{
+  "name": "Hope Charm",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Target creature gains first strike until end of turn.\n• Target player gains 2 life.\n• Destroy target Aura."
+}

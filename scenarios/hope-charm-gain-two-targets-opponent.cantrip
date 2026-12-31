@@ -1,0 +1,25 @@
+# Hope Charm, second mode ({W}, instant): target player gains 2 life. Bot1 pays {W} with its only Plains on turn 1 and targets
+# Bot2, which goes from 20 to 22. Bot1 stays at 20. Hope Charm goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Plains
+Hope Charm
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hope Charm.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 22
+Bot1.Graveyard = Hope Charm
