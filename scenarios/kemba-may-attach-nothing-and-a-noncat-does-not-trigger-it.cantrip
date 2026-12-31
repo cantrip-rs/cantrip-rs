@@ -1,0 +1,63 @@
+# Kemba, Kha Enduring: "up to one target" may be none, and a creature that is no Cat doesn't trigger it. Kemba's own trigger is
+# answered with no target, so the Bonesplitter stays unattached; a Memnite then enters without a trigger. An opponent's equipped
+# creature gets no +1/+1 from Kemba.
+
+[Bot1 Deck]
+Bonesplitter
+Mox Pearl
+Mox Jet
+Black Lotus
+Kemba, Kha Enduring
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Bonesplitter
+Mox Jet
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kemba, Kha Enduring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)
+Bot1.Battlefield.Kemba, Kha Enduring.Power = 2
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 1

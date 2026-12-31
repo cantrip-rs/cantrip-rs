@@ -1,0 +1,63 @@
+# March of Reckless Joy cast in Bot1's own turn 1 with X = 3, no red card exiled (Lightning Bolt stays in hand), so for {3}{R} in full,
+# and copied by Reverberate. The copy exiles Memnite, Ornithopter and Phyrexian Walker, then the March exiles Mountain, Grizzly
+# Bears and Tormod's Crypt: two groups, each with two cards of its own. One of each is played in turn 1. In turn 3, the end of
+# "your next turn" not yet reached, Ornithopter is the copy's second, which ends it for the Walker and not for
+# the March's cards: a cast of the Grizzly Bears can be begun, and is taken back for want of mana. The March's second is never
+# played, and by turn 5 it is too late (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+March of Reckless Joy
+Reverberate
+Lightning Bolt
+Island
+Island
+Memnite
+Ornithopter
+Phyrexian Walker
+Mountain
+Grizzly Bears
+Tormod's Crypt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.March of Reckless Joy.Cast(X: 3)
+Bot1.Choose()
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Reverberate.Cast(Stack.March of Reckless Joy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Ornithopter; Phyrexian Walker
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Ornithopter; Phyrexian Walker; Mountain; Grizzly Bears; Tormod's Crypt
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Phyrexian Walker.Cast
+Bot1.Exile.Grizzly Bears.Cast(Mana: short)
+Bot1.Cancel
+[T5 Bot1.Main1]
+! Bot1.Exile.Grizzly Bears.Cast
+! Bot1.Exile.Tormod's Crypt.Cast
+
+[Expect]
+Turn = 5
+Exile = Phyrexian Walker; Grizzly Bears; Tormod's Crypt
+Bot1.Battlefield = Mountain; Memnite; Ornithopter

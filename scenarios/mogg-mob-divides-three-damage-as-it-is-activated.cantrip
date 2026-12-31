@@ -1,0 +1,62 @@
+# Mogg Mob: "Sacrifice this creature: It deals 3 damage divided as you choose among one, two, or three targets." One to Bot2,
+# two to Bot2's Grizzly Bears, which dies. A second Mob divides one to Bot1's Memnite and two to Bot2; in response Bot1 casts
+# Unsummon on the Memnite: its share is lost, Bot2 takes two (the 2024-06-07 ruling, CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mogg Mob x2
+Memnite
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Mogg Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mogg Mob.Activate
+Bot1.Divide(Bot2: 1; Bot2.Battlefield.Grizzly Bears: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Mogg Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mogg Mob.Activate
+Bot1.Divide(Bot1.Battlefield.Memnite: 1; Bot2: 2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite = (absent)

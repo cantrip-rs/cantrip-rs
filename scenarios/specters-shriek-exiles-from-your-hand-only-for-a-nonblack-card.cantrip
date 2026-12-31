@@ -1,0 +1,43 @@
+# Specter's Shriek: Bot2's black Dark Ritual is exiled and Bot1 gives up nothing; then the colorless Memnite, which is
+# nonblack, is exiled and Bot1 exiles a card from hand. The land is refused both times (CR 701.20a, 701.13a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Specter's Shriek
+Specter's Shriek
+Lightning Bolt
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Dark Ritual
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Specter's Shriek.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Dark Ritual)
+? Exile = Dark Ritual
+? Bot1.Hand.Count = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Specter's Shriek.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Stack.Count = 0
+Exile = Dark Ritual; Lightning Bolt; Memnite
+Bot1.Hand.Count = 4

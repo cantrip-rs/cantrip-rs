@@ -1,0 +1,51 @@
+# Release to the Wind exiles Bot2's Ornithopter with Cubwarden mutated over it: both cards go to exile, and Bot2 may cast each of
+# them from there without paying its mana cost (CR 731.3c, 118.9).
+
+[Bot1 Deck]
+Black Lotus
+Release to the Wind
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Mox Pearl
+Cubwarden
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Cubwarden.Cast(Ornithopter; Ability: Mutate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Release to the Wind.Cast(Bot2.Battlefield.Cubwarden)
+Bot1.Pass
+Bot2.Pass
+? Exile = Cubwarden; Ornithopter
+[T4 Bot2.Main1]
+Bot2.Exile.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Exile.Cubwarden.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile =
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Cubwarden.Power = 3

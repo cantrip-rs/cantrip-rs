@@ -1,0 +1,6 @@
+{
+  "name": "Firemind's Foresight",
+  "manaCost": "{5}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Search your library for an instant card with mana value 3, reveal it, and put it into your hand. Then repeat this process for instant cards with mana values 2 and 1. Then shuffle."
+}

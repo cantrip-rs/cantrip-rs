@@ -1,0 +1,6 @@
+{
+  "name": "Calamity's Wake",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Exile all graveyards. Players can't cast noncreature spells this turn. Exile Calamity's Wake."
+}

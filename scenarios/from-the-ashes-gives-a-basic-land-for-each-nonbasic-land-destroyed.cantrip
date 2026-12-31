@@ -1,0 +1,69 @@
+# From the Ashes destroys every nonbasic land at once (CR 701.8a): Bot1 loses its Bayou but keeps the indestructible Darksteel
+# Citadel and its Mountain, so it searches for one basic land; Bot2 loses Tundra and Bayou and takes two. The lands come in
+# untapped and each player who searched shuffles once (CR 701.23h).
+
+[Bot1 Deck]
+Bayou
+Darksteel Citadel
+Mountain
+Mox Ruby
+Mox Jet
+Mox Sapphire
+From the Ashes
+Swamp
+Swamp
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Tundra
+Bayou
+Island
+Island x4
+Island
+Island
+Forest
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Bayou.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Darksteel Citadel.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Bayou.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.From the Ashes.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Swamp; Plains)
+Bot1.Search(Swamp)
+Bot2.Accept
+Bot2.Search(Forest; Plains)
+
+[Expect]
+Bot1.Battlefield.Darksteel Citadel.Tapped = false
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Bayou = (absent)
+Bot1.Battlefield.Swamp.Tapped = false
+Bot2.Battlefield.Tundra = (absent)
+Bot2.Battlefield.Bayou = (absent)
+Bot2.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Plains.Tapped = false
+Bot1.Searches = 1
+Bot2.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1
