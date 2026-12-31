@@ -1,0 +1,44 @@
+# Siona, Captain of the Pyleas: no Aura among the top seven cards, so Bot1 is not asked to reveal anything and no card goes to hand.
+# The seven cards go to the bottom at random; Bot1 keeps the three Islands it drew with its opening hand and no Human Soldier appears.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Siona, Captain of the Pyleas
+Island
+Island
+Island
+Lightning Bolt
+Ornithopter
+Mountain
+Swamp
+Mountain Goat
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siona, Captain of the Pyleas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token = (absent)
+Bot1.Battlefield.Siona, Captain of the Pyleas.Power = 2
+Bot1.Hand.Lightning Bolt = (absent)
+Bot1.Hand.Count = 3

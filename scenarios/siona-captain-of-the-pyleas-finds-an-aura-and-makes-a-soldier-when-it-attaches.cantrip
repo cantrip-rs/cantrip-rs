@@ -1,0 +1,54 @@
+# Siona, Captain of the Pyleas: its enters ability looks at the top seven cards; Bot1 takes Rancor (the only Aura among them) into hand
+# and the rest go to the bottom. Turn 3: Rancor is cast on Siona with the Forest, so an Aura you control becomes attached to a creature
+# you control, and one 1/1 white Human Soldier appears. Siona is 4/2 with Rancor (+2/+0).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Siona, Captain of the Pyleas
+Island
+Island
+Island
+Rancor
+Lightning Bolt
+Ornithopter
+Mountain
+Swamp
+Mountain Goat
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siona, Captain of the Pyleas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Rancor | Lightning Bolt; Ornithopter; Mountain; Swamp; Mountain Goat; Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Siona, Captain of the Pyleas)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token.Power = 1
+Bot1.Battlefield.Human Soldier Token.Toughness = 1
+Bot1.Battlefield.Human Soldier Token.Colors = White
+Bot1.Battlefield.Siona, Captain of the Pyleas.Power = 4
+Bot1.Hand.Rancor = (absent)
+Bot1.Revealed = Rancor
