@@ -1,0 +1,31 @@
+# Thoughtbound Primoc: with no Wizards on either side there is no unique leader (a tie at zero), so the intervening-if is false,
+# the upkeep trigger never goes on the stack, and the Primoc stays with Bot1 (CR 603.4).
+
+[Bot1 Deck]
+Thoughtbound Primoc
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Thoughtbound Primoc.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Thoughtbound Primoc.Power = 2
