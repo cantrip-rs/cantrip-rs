@@ -1,0 +1,46 @@
+# Bot2's two Bone Saws are attached to its Ornithopter; its Paradise Mantle is attached to nothing. Eaten by
+# Spiders destroys the Ornithopter and both Bone Saws. Paradise Mantle stays.
+
+[Bot1 Deck]
+Black Lotus
+Eaten by Spiders
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Ornithopter
+Bone Saw x2
+Paradise Mantle
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Paradise Mantle.Cast
+Bot2.Hand.Bone Saw.Cast
+Bot2.Hand.Bone Saw.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Bone Saw#1.Activate(Bot2.Battlefield.Ornithopter)
+Bot2.Battlefield.Bone Saw#2.Activate(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Bone Saw#1.AttachedTo = Ornithopter
+? Bot2.Battlefield.Bone Saw#2.AttachedTo = Ornithopter
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Eaten by Spiders.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Paradise Mantle; Mox Jet; Mox Pearl
+Bot2.Graveyard.Count = 3
