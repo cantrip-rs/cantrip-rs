@@ -1,0 +1,49 @@
+# Rise from the Grave needs a target creature card in a graveyard (CR 601.2c). Bot2's Entomb finds an Island, which is not a creature,
+# so the cast that targets it is refused, and the Island stays in Bot2's graveyard. The same cast at Grizzly Bears works in the other scenario.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Swamp
+Rise from the Grave
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Entomb
+Island x6
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot2.Search(Island)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Hand.Rise from the Grave.Cast(Bot2.Graveyard.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Entomb; Island
+Bot2.Battlefield = Swamp
