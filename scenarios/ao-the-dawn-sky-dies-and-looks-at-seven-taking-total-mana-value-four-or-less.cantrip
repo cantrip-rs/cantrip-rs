@@ -1,0 +1,76 @@
+# Ao, the Dawn Sky, dies and mode 1: Bot2 kills Ao with Doom Blade on turn 4. Bot1 looks at the top seven cards: Sol Ring (1),
+# Skullclamp (1), Ornithopter (0), Mox Emerald (0), Lightning Bolt (not a permanent), Island (a land), Juggernaut (4).
+# Bot1 may take nonland permanents whose mana values total 4 or less: Sol Ring + Juggernaut (5) is refused, Lightning Bolt and Island
+# are refused, and Juggernaut + Ornithopter + Mox Emerald (total 4) enter together. The rest go to the bottom, Sol Ring and Skullclamp
+# too.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Ao, the Dawn Sky
+Island
+Island
+Island
+Sol Ring
+Skullclamp
+Ornithopter
+Mox Emerald
+Lightning Bolt
+Island
+Juggernaut
+Island x13
+
+[Bot2 Deck]
+Swamp
+Doom Blade
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ao, the Dawn Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Ao, the Dawn Sky)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+! Bot1.Choose(Sol Ring; Juggernaut)
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Island)
+Bot1.Choose(Juggernaut; Ornithopter; Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Looked = Sol Ring; Skullclamp; Ornithopter; Mox Emerald; Lightning Bolt; Island; Juggernaut
+Bot1.Graveyard = Ao, the Dawn Sky
+Bot1.Battlefield = Plains; Mox Pearl; Mox Jet; Mox Ruby; Island; Juggernaut; Ornithopter; Mox Emerald
+Bot1.Battlefield.Juggernaut.Tapped = false
+Bot1.Library.Count = 17
+Bot2.Graveyard = Doom Blade
