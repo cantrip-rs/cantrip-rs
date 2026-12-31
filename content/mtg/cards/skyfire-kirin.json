@@ -1,0 +1,11 @@
+{
+  "name": "Skyfire Kirin",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Creature — Kirin Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast a Spirit or Arcane spell, you may gain control of target creature with that spell's mana value until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
