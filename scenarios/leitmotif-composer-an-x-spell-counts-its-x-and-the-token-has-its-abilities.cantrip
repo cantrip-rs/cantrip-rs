@@ -1,0 +1,75 @@
+# Leitmotif Composer: Fireball for X = 4 has mana value 5 on the stack (CR 202.3e), so it triggers the Composer on turn 3, and the trigger
+# makes its token though Bot2 has countered the Fireball in response (Scryfall rulings, 2026-03-20). The token is a 2/2 of the same name
+# with the same abilities (CR 707.2): on turn 5 "Creatures named Leitmotif Composer can't be blocked this turn" covers it, and each of
+# the two draws a card as it deals its damage.
+
+[Bot1 Deck]
+Black Lotus
+Leitmotif Composer
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Fireball
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Leitmotif Composer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fireball.Cast(X: 4)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Fireball)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Fireball; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leitmotif Composer#2.Power = 2
+? Bot1.Battlefield.Leitmotif Composer#2.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Leitmotif Composer#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Leitmotif Composer#1 > Bot2; Leitmotif Composer#2 > Bot2)
+! Bot2.Block(Memnite > Leitmotif Composer#2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 3

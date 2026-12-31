@@ -1,0 +1,83 @@
+# Leitmotif Composer {2}{U} 2/2, {2}{U}: "Creatures named Leitmotif Composer can't be blocked this turn" (CR 201.2a, 509.1b, 611.2c). On
+# turn 7 three Islands pay the ability exactly (CR 118.3): the pool is empty afterward and the fourth Island stays untapped. Bot2's Ornithopter
+# may not block Leitmotif, so 2 combat damage goes through (20 to 18) and "Whenever this creature deals combat damage to a player, draw a card"
+# draws Bot1 a card. On turn 9 the ability is not paid and the Ornithopter blocks: no damage, no draw, so the effect has ended.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Leitmotif Composer
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Leitmotif Composer.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Leitmotif Composer.Activate
+? Bot1.Mana = 
+? Bot1.Battlefield.Island#4.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Leitmotif Composer > Bot2)
+! Bot2.Block(Ornithopter > Leitmotif Composer)
+[T7 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Leitmotif Composer > Bot2)
+Bot2.Block(Ornithopter > Leitmotif Composer)
+[T9 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 6
+Stack.Count = 0

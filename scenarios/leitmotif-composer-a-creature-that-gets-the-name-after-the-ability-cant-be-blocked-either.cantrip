@@ -1,0 +1,58 @@
+# Leitmotif Composer: "Creatures named Leitmotif Composer can't be blocked this turn" changes no characteristic, so it applies to a creature
+# that has the name only later in the turn too (CR 611.2c). On turn 7 Bot1 activates the ability, then Mirrorweave makes Memnite a copy of
+# the Composer. Bot2's creature (a Composer itself by then) may block neither: 2 + 2 damage, and each draws a card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Black Lotus
+Leitmotif Composer
+Memnite
+Mirrorweave
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Leitmotif Composer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Leitmotif Composer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mirrorweave.Cast(Bot1.Battlefield.Leitmotif Composer)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Leitmotif Composer#1 > Bot2; Leitmotif Composer#2 > Bot2)
+! Bot2.Block(Leitmotif Composer > Leitmotif Composer#1)
+! Bot2.Block(Leitmotif Composer > Leitmotif Composer#2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 2
