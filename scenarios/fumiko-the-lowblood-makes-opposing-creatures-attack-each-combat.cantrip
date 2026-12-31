@@ -1,0 +1,70 @@
+# Creatures your opponents control attack each combat if able (Fumiko's static, CR 508.1d): on turn 8 a declaration with no attackers is
+# refused, and Bot2's Ornithopter attacks Bot1, which takes no damage (0 power). The Ornithopter stays tapped into turn 9.
+
+[Bot1 Deck]
+Fumiko the Lowblood
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fumiko the Lowblood.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Ornithopter > Bot1)
+[T8 Bot2.Main2]
+[T8 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Fumiko the Lowblood.Power = 3

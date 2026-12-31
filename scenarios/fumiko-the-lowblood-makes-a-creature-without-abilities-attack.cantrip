@@ -1,0 +1,46 @@
+# Fumiko the Lowblood's rule is about the creatures her controller's opponents control and gives them no ability (CR 508.1d, 613.11): Bot2's
+# Ornithopter, which has lost all abilities to Bot1's Lignify (CR 613.1f), must attack all the same.
+
+[Bot1 Deck]
+Fumiko the Lowblood
+Mountain x4
+Lignify
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fumiko the Lowblood.Cast
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lignify.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+[T10 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Ornithopter > Bot1)
+
+[Expect]
+Turn = 10
+Bot2.Battlefield.Ornithopter.Tapped = true
