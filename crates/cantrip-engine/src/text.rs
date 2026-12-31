@@ -422,6 +422,7 @@ mod tests {
             "Cloud's Limit Break | {3}{W} | rules text",
             "Dathon and Picard at El-Adrel | \u{2022} Shaka, When the Walls Fell | label",
             "Davros, Dalek Creator | At the beginning of your end step, create a 3/3 black Dalek artifact creature token with menace if an opponent lost 3 or more life this turn. Then each opponent who lost 3 or more life this turn faces a villainous choice | rules text",
+            "Dr. Eggman | At the beginning of your end step, draw a card. Then each opponent faces a villainous choice | rules text",
             "Dread Presence | Whenever a Swamp you control enters, choose one | rules text",
             "Fire Magic | {0} | rules text",
             "Fire Magic | {2} | rules text",
