@@ -1,0 +1,42 @@
+# Oracle's Vault: "{T}: Exile the top card of your library ... without paying its mana cost. Activate only if there are three or more
+# brick counters" (CR 602.5). On turn 3 the Vault has no brick counters and has not been tapped, so its tap ability is refused and
+# the top card of Bot1's library stays where it is (only the turn-3 draw leaves the library).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Oracle's Vault
+Island
+Island
+Island
+Memnite
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Oracle's Vault.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Oracle's Vault.Activate(Ability: without paying)
+
+[Expect]
+Bot1.Library.Count = 12

@@ -1,0 +1,74 @@
+# Oracle's Vault, free ability ("{T}: exile the top card ... you may play that card without paying its mana cost", three or more brick
+# counters, CR 602.5, 305.2): the same line as the three-brick scenario, with brick counters on turns 3, 5 and 7. On turn 9 the free
+# ability exiles the next card, an Island, and Bot1 (no land played since turn 3) plays it from exile. Battlefield: four Moxen, the
+# Vault, the turn-1 and turn-3 Islands and the exiled Island = 8. Library: 13 - 4 draws - 4 exiles = 5.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Oracle's Vault
+Island
+Island
+Island
+Memnite
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Oracle's Vault.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Oracle's Vault.Activate(Ability: {2})
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Oracle's Vault.Activate(Ability: {2})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Oracle's Vault.Activate(Ability: {2})
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Oracle's Vault.Activate(Ability: without paying)
+Bot1.Exile.Island.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 5
+Bot1.Battlefield.Count = 8

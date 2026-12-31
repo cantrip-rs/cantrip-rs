@@ -1,0 +1,43 @@
+# Oracle's Vault ({2}, {T}: exile the top card; until end of turn you may play it): cast on turn 1 for four Moxen. On turn 3 Bot1 draws
+# Memnite, then pays {2} and {T} with two Moxen and the Vault; the next card, an Island, is exiled. Bot1 has not played a land this turn,
+# so it plays the exiled Island from exile. Battlefield: four Moxen, the Vault and the Island.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Oracle's Vault
+Island
+Island
+Memnite
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Oracle's Vault.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Oracle's Vault.Activate(Ability: {2})
+Bot1.Exile.Island.Play
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 6
