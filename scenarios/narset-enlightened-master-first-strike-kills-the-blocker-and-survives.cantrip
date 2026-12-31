@@ -1,0 +1,71 @@
+# Narset, Enlightened Master has first strike (CR 702.7): blocked on turn 7 by Bot2's Tel-Jilad Wolf (2/2), Narset deals its 3 damage
+# first, the Wolf dies before it can strike, and Narset (toughness 2) takes no damage and survives. The four exiled cards are a
+# Memnite and three Islands, so no noncreature spell is offered and the attack deals no damage to Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Narset, Enlightened Master
+Island
+Mountain
+Plains
+Island
+Island
+Island
+Memnite
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Tel-Jilad Wolf
+Forest x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Narset, Enlightened Master.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Tel-Jilad Wolf.Cast
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Narset, Enlightened Master > Bot2)
+Bot2.Block(Tel-Jilad Wolf > Narset, Enlightened Master)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Tel-Jilad Wolf
+Bot1.Battlefield.Narset, Enlightened Master.Power = 3
+Exile.Count = 4

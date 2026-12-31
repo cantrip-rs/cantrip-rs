@@ -1,0 +1,53 @@
+# Narset, Enlightened Master: the attack exiles Lightning Bolt, Divination, Memnite and Plains, and lets Bot1 cast the noncreature spells
+# among them for the turn, each when its type may be cast. Divination, a sorcery, is refused in combat while the Bolt is cast at Bot2
+# (20 -> 17, and Narset's 3 -> 14); in the second main phase Divination is cast, the creature is refused, and the land can't be played.
+
+[Bot1 Deck]
+Gleemox x6
+Narset, Enlightened Master
+Island
+Lightning Bolt
+Divination
+Memnite
+Plains
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Narset, Enlightened Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Narset, Enlightened Master > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 4
+! Bot1.Exile.Divination.Cast
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Exile.Memnite.Cast
+! Bot1.Exile.Plains.Play
+Bot1.Exile.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Exile = Memnite; Plains
+Bot1.Hand.Count = 3

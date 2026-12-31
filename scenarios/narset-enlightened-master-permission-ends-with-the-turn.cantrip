@@ -1,0 +1,42 @@
+# Narset, Enlightened Master: "Until end of turn": the Lightning Bolt exiled on turn 3 is not cast then, and on turn 4 it can't be, though
+# an instant could be cast there. It stays in exile. Narset's combat damage alone takes Bot2 to 17.
+
+[Bot1 Deck]
+Gleemox x6
+Narset, Enlightened Master
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Narset, Enlightened Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Narset, Enlightened Master > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 4
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Exile = Lightning Bolt; Island; Island; Island

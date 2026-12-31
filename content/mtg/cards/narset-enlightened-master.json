@@ -1,0 +1,12 @@
+{
+  "name": "Narset, Enlightened Master",
+  "manaCost": "{3}{U}{R}{W}",
+  "type": "Legendary Creature — Human Monk",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "First strike, hexproof\nWhenever Narset attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs.",
+  "keywords": [
+    "FirstStrike",
+    "Hexproof"
+  ]
+}
