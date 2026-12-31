@@ -1,0 +1,56 @@
+# Kurbis, Harvest Celebrant enters with five counters (cast with X = 3). Bot1's Walking Ballista with X = 1 has one counter, and
+# the opponent's Shock is aimed at it on turn 4. Bot1 removes a counter from Kurbis to prevent all
+# damage that would be dealt this turn to the Ballista (CR 615.1, 122.1), so Shock deals none and the Ballista survives. Kurbis
+# itself is not a legal target of its own ability ("another"), and Mox Emerald is not a creature (CR 115.1).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Kurbis, Harvest Celebrant
+Walking Ballista
+Island x20
+
+[Bot2 Deck]
+Shock
+Mountain x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kurbis, Harvest Celebrant.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Walking Ballista)
+Bot2.Pass
+? Stack.Count = 1
+! Bot1.Battlefield.Kurbis, Harvest Celebrant.Activate(Target: Bot1.Battlefield.Kurbis, Harvest Celebrant)
+! Bot1.Battlefield.Kurbis, Harvest Celebrant.Activate(Target: Bot1.Battlefield.Mox Emerald)
+Bot1.Battlefield.Kurbis, Harvest Celebrant.Activate(Target: Bot1.Battlefield.Walking Ballista)
+? Bot1.Battlefield.Kurbis, Harvest Celebrant.Counters.PlusOnePlusOne = 4
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kurbis, Harvest Celebrant.Counters.PlusOnePlusOne = 4
+Bot2.Graveyard = Shock
