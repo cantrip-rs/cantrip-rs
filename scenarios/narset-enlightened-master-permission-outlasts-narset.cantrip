@@ -1,0 +1,59 @@
+# Narset, Enlightened Master: Giant Spider (2/4) blocks and kills Narset (3/2) after the attack trigger has resolved. The permission is not
+# Narset's to lose: in the second main phase Bot1 still casts the exiled Divination without paying, and draws two.
+
+[Bot1 Deck]
+Gleemox x6
+Narset, Enlightened Master
+Island
+Divination
+Island x12
+
+[Bot2 Deck]
+Gleemox x3
+Giant Spider
+Forest x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Narset, Enlightened Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Narset, Enlightened Master > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Giant Spider > Narset, Enlightened Master)
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Narset, Enlightened Master
+Bot1.Exile.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 3
+Exile.Count = 3
