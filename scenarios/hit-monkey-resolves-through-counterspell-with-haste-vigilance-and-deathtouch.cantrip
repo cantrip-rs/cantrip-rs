@@ -1,0 +1,68 @@
+# Hit-Monkey can't be countered (CR 101.2) though Counterspell may target it; it attacks the turn it came (haste) without tapping (vigilance), its
+# 3 damage destroys a 0/6 (deathtouch), it blocks a flier (reach), and the opponent can't target it (hexproof, CR 702.11b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Hit-Monkey
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Hover Barrier
+Counterspell
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Hover Barrier.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hit-Monkey.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Hit-Monkey)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hit-Monkey > Bot2)
+Bot2.Block(Hover Barrier > Hit-Monkey)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Hit-Monkey.Tapped = false
+? Bot2.Battlefield.Hover Barrier = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#2.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hit-Monkey)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Block(Hit-Monkey > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Hit-Monkey.Keywords = CantBeCountered; Deathtouch; Haste; Hexproof; Reach; Vigilance
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)
