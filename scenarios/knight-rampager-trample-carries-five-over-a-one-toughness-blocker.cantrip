@@ -1,0 +1,50 @@
+# Knight Rampager has trample (CR 702.19): on turn 3 its forced attack is blocked by Bot2's Memnite (1/1), so 1 damage is assigned to
+# the Memnite and the other 5 of its 6 power tramples over to Bot2 (20 -> 15). Without trample all 6 would go to the Memnite. The
+# Memnite is cast on turn 2 for no mana, and Knight Rampager is cast on turn 1 with five mana (Mountain plus four moxes).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Knight Rampager
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Knight Rampager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot2.Block(Memnite > Knight Rampager)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Knight Rampager.Power = 6

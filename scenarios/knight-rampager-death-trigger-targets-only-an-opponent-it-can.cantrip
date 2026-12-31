@@ -1,0 +1,55 @@
+# Knight Rampager: "target opponent chosen at random" is a target. Bot2 has hexproof from Leyline of Sanctity, so of the two opponents only
+# Bot3 can be chosen, and takes the 4 damage when two Lightning Bolts kill the Rampager.
+
+[Bot1 Deck]
+Gleemox x4
+Mountain
+Knight Rampager
+Lightning Bolt
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Gleemox x4
+Leyline of Sanctity
+Island x15
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Knight Rampager.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+Bot2.Hand.Leyline of Sanctity.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Knight Rampager)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Knight Rampager)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Leyline of Sanctity.Tapped = false
+Bot2.Life = 20
+Bot3.Life = 16

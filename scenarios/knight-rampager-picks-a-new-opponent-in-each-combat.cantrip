@@ -1,0 +1,71 @@
+# Knight Rampager in a game of three: each combat has its own choice at random, and its requirement ends with that combat. The rolls are
+# turn 1 Bot2 (the Rampager can't attack yet), turn 4 Bot2, turn 7 Bot3, and Bot2 for the combat Aggravated Assault adds to turn 7. There
+# attacking Bot3, whom the first combat of that turn demanded, is refused.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Knight Rampager
+Aggravated Assault
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+1; 1; 2; 1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Knight Rampager.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aggravated Assault.Cast
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack(Knight Rampager > Bot3)
+Bot1.Attack(Knight Rampager > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 14
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Knight Rampager > Bot2)
+Bot1.Attack(Knight Rampager > Bot3)
+[T7 Bot1.Main2]
+? Bot3.Life = 14
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Knight Rampager > Bot3)
+Bot1.Attack(Knight Rampager > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 8
+Bot3.Life = 14
