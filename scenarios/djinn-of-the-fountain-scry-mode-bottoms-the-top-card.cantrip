@@ -1,0 +1,56 @@
+# Djinn of the Fountain: Bot1 casts Lightning Bolt and chooses scry 1 (CR 701.22). The top card of Bot1's library is Ornithopter, which
+# Bot1 puts on the bottom, so Forest is the new top. The Djinn stays a 4/4 (no +1/+1 mode), and Bot2 takes 3 from the Bolt.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Djinn of the Fountain
+Lightning Bolt
+Mountain
+Island
+Ornithopter
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Djinn of the Fountain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Modes(Scry 1.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Library.Top = Forest
+? Bot1.Battlefield.Djinn of the Fountain.Power = 4
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Library.Top = Forest
+Bot1.Battlefield.Djinn of the Fountain.Power = 4
