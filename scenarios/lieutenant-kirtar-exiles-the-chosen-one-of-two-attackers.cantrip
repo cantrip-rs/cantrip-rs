@@ -1,0 +1,50 @@
+# Bot2 attacks with Grizzly Bears and Savannah Lions. Lieutenant Kirtar exiles the Lions; the Bears' 2 damage puts Bot1 at 18.
+
+[Bot1 Deck]
+Gleemox x5
+Lieutenant Kirtar
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Grizzly Bears
+Savannah Lions
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Lieutenant Kirtar.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears; Savannah Lions)
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Lieutenant Kirtar.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Savannah Lions
+Bot1.Graveyard = Lieutenant Kirtar
+Bot1.Life = 18
+Bot2.Battlefield.Grizzly Bears.Tapped = true

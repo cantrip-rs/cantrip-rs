@@ -1,0 +1,51 @@
+# Lieutenant Kirtar's ability exiles Bot2's attacking Grizzly Bears after Bot1 pays {1}{W} with two Plains and sacrifices Kirtar.
+# Bot1 is on the play: Black Lotus (white) pays for Kirtar on turn 3, leaving both Plains untapped for the ability on turn 4.
+# The Bears are exiled before blockers, so no damage is dealt and Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Plains
+Black Lotus
+Lieutenant Kirtar
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lieutenant Kirtar.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Lieutenant Kirtar.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Life = 20
+Bot1.Graveyard = Lieutenant Kirtar; Black Lotus
