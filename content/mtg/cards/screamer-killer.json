@@ -1,0 +1,11 @@
+{
+  "name": "Screamer-Killer",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Tyranid",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nBio-Plasmic Scream — Whenever you cast a creature spell with mana value 5 or greater, this creature deals 5 damage to any target.",
+  "keywords": [
+    "Trample"
+  ]
+}
