@@ -1,0 +1,69 @@
+# Aron, Benalia's Ruin: "{W}{B}, {T}, Sacrifice another creature: Put a +1/+1 counter on each creature you control." Bot1 casts Aron on
+# turn 1 (Mox Pearl, Plains, Mox Jet: {W}{W}{B}) beside two Ornithopters. On turn 3 it pays {W}{B}, taps Aron and sacrifices one
+# Ornithopter: Aron (3/3 to 4/4) and the other Ornithopter (0/2 to 1/3) each get a counter. Bot2's Ornithopter gets none.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Aron, Benalia's Ruin
+Ornithopter
+Ornithopter
+Plains
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aron, Benalia's Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Aron, Benalia's Ruin.Activate
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Aron, Benalia's Ruin.Power = 4
+Bot1.Battlefield.Aron, Benalia's Ruin.Toughness = 4
+Bot1.Battlefield.Aron, Benalia's Ruin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Aron, Benalia's Ruin.Tapped = true
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Ornithopter
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Aron, Benalia's Ruin.Keywords = Menace
