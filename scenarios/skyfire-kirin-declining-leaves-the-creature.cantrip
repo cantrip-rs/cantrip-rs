@@ -1,0 +1,40 @@
+# Skyfire Kirin says "you may": Bot1 casts Hana Kami, a Spirit of mana value 1, and the trigger targets Bot2's Llanowar Elves, but Bot1
+# declines, so the Elves stay with Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Skyfire Kirin
+Mox Emerald
+Hana Kami
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skyfire Kirin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hana Kami.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Emerald; Skyfire Kirin; Hana Kami
+Bot2.Battlefield = Forest; Llanowar Elves
