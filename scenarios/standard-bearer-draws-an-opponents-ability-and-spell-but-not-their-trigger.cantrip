@@ -1,0 +1,75 @@
+# "That player must choose at least one Flagbearer on the battlefield if able" (CR 601.2c, 602.2b): Bot1's Prodigal Sorcerer and Lightning
+# Bolt can be aimed at nothing but the Standard Bearer while it is there. A triggered ability is held to nothing (the 2016-06-08
+# ruling of Coalition Honor Guard): Flametongue Kavu's kills the Grizzly Bears beside it. With the Bearer gone the Bolt goes where it is aimed.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Prodigal Sorcerer
+Mox Ruby
+Flametongue Kavu
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Standard Bearer
+Grizzly Bears
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Standard Bearer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flametongue Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2.Battlefield.Standard Bearer)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Standard Bearer; Grizzly Bears; Black Lotus

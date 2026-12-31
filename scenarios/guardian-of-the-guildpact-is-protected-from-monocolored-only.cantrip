@@ -1,0 +1,77 @@
+# Guardian of the Guildpact ({3}{W}, 2/3): "Protection from monocolored" (CR 702.16a), from what is exactly one color (CR 105.2a).
+# Bot2's Grizzly Bears (green) can't block it (CR 702.16f), and Memnite, which has no color, can: its damage is dealt. Shock (red)
+# can't target it (702.16b), and Anger of the Gods (red) deals it none of its 3 damage (702.16e) while the Bears die of it.
+# Lightning Helix, red and white, is multicolored: it targets it and kills it.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Guardian of the Guildpact
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Grizzly Bears
+Memnite
+Shock
+Lightning Helix
+Anger of the Gods
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Guardian of the Guildpact.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Guardian of the Guildpact.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Guardian of the Guildpact.Types = Creature
+? Bot1.Battlefield.Guardian of the Guildpact.Subtypes = Spirit
+? Bot1.Battlefield.Guardian of the Guildpact.Power = 2
+? Bot1.Battlefield.Guardian of the Guildpact.Toughness = 3
+? Bot1.Battlefield.Guardian of the Guildpact.ProtectionFromMonocolored = true
+? Bot1.Battlefield.Guardian of the Guildpact.ProtectionFromMulticolored = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Guardian of the Guildpact > Bot2)
+! Bot2.Block(Grizzly Bears > Guardian of the Guildpact)
+Bot2.Block(Memnite > Guardian of the Guildpact)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Guardian of the Guildpact.Damage = 1
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Guardian of the Guildpact)
+Bot2.Hand.Anger of the Gods.Cast
+Bot2.Pass
+Bot1.Pass
+? Exile = Grizzly Bears
+? Bot1.Battlefield.Guardian of the Guildpact.Damage = 0
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Lightning Helix.Cast(Bot1.Battlefield.Guardian of the Guildpact)
+
+[Expect]
+Bot1.Graveyard = Guardian of the Guildpact; Black Lotus
+Bot2.Life = 23

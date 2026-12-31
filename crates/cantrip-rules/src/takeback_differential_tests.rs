@@ -355,14 +355,23 @@ fn taken_back(players: usize, moves: &[Move]) -> Board {
 
 /// Each of `all` taken back is the game with only what stays of it, which is asked once of each.
 fn the_same(players: usize, all: &[Vec<Move>]) {
-    let mut without = std::collections::HashMap::new();
+    // A concession stays, so what stays says whether there was one.
+    let conceded = |moves: &[Move]| moves.contains(&Move::Concede);
+    let kept = |moves: &[Move]| moves.iter().copied().filter(|m| m.stays()).collect::<Vec<Move>>();
+    let mut stay: Vec<Vec<Move>> = Vec::new();
     for moves in all {
-        let kept: Vec<Move> = moves.iter().copied().filter(|m| m.stays()).collect();
-        let conceded = moves.contains(&Move::Concede);
-        let is = taken_back(players, moves).says(conceded);
-        let ought = without.entry(kept.clone()).or_insert_with(|| without_the_cast(players, &kept).says(conceded));
-        line_by_line(&is, ought, &format!("after {moves:?}, of which {kept:?} stay"));
+        let kept = kept(moves);
+        assert_eq!(conceded(moves), conceded(&kept));
+        if !stay.contains(&kept) {
+            stay.push(kept);
+        }
     }
+    let without = crate::on_threads::each(&stay, |kept| without_the_cast(players, kept).says(conceded(kept)));
+    crate::on_threads::each(all, |moves| {
+        let kept = kept(moves);
+        let ought = &without[stay.iter().position(|k| *k == kept).expect("each was asked of")];
+        line_by_line(&taken_back(players, moves).says(conceded(moves)), ought, &format!("after {moves:?}, of which {kept:?} stay"));
+    });
 }
 
 fn line_by_line(is: &[String], ought: &[String], when: &str) {
@@ -448,14 +457,14 @@ fn taken_back_twice(moves: &[Move], inner: std::ops::Range<usize>) -> Board {
 fn an_action_taken_back_within_one_taken_back_leaves_only_what_stays() {
     let all: Vec<Vec<Move>> = orders(&THREE, 3).into_iter().filter(|o| o[1].stays()).collect();
     assert_eq!(all.len(), 54);
-    for moves in &all {
+    crate::on_threads::each(&all, |moves| {
         let kept: Vec<Move> = moves.iter().copied().filter(|m| m.stays()).collect();
         // No spell is being cast, so they are no part of anyone's action.
         let ought = without_the_cast(2, &kept).says(true);
         for inner in [0..2, 1..2] {
             assert_eq!(taken_back_twice(moves, inner.clone()).says(true), ought, "after {moves:?}, {inner:?} of them taken back first");
         }
-    }
+    });
 }
 
 /// What the rules settled as the inner one was taken back is there for what is done next: a Thrall of theirs, yours, had exiled

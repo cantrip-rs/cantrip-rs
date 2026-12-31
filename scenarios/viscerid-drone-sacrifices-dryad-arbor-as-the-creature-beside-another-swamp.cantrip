@@ -1,0 +1,35 @@
+# Viscerid Drone: Dryad Arbor, a creature and by Urborg a Swamp, is either half of "a creature and a Swamp" (CR 118.3): sacrificed
+# beside Urborg, which is no creature, it is the creature. It is one permanent and never both halves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Viscerid Drone
+Urborg, Tomb of Yawgmoth
+Dryad Arbor
+Island x20
+
+[Bot2 Deck]
+Dryad Arbor
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscerid Drone.Cast
+Bot1.Hand.Urborg, Tomb of Yawgmoth.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Viscerid Drone.Activate(Bot2.Battlefield.Dryad Arbor; Ability: #1)
+Bot1.Choose(Bot1.Battlefield.Dryad Arbor; Urborg, Tomb of Yawgmoth)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Viscerid Drone
+Bot2.Graveyard = Dryad Arbor

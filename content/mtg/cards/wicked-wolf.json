@@ -1,0 +1,8 @@
+{
+  "name": "Wicked Wolf",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Wolf",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, it fights up to one target creature you don't control.\nSacrifice a Food: Put a +1/+1 counter on this creature. It gains indestructible until end of turn. Tap it."
+}

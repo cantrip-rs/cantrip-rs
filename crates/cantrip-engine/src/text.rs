@@ -436,6 +436,7 @@ mod tests {
             "Ice Magic | {2} | rules text",
             "Ice Magic | {5}{U} | rules text",
             "Kastral, the Windcrested | Whenever one or more Birds you control deal combat damage to a player, choose one | rules text",
+            "Kenku Artificer | Homunculus Servant | label",
             "Lightning Crafter | Champion a Goblin or Shaman | rules text",
             "Lizard, Connors's Curse | Lizard Formula | label",
             "Midnight Crusader Shuttle | Whenever this Vehicle attacks, defending player faces a villainous choice | rules text",

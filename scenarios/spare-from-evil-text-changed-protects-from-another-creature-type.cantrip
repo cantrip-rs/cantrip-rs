@@ -1,0 +1,37 @@
+# Spare from Evil reads "Human" through its words (CR 612.2): Artificial Evolution changes it to Wizard on the stack, so the
+# protected creature has protection from non-Wizard creatures.
+
+[Bot1 Deck]
+Gleemox x3
+Memnite
+Spare from Evil
+Artificial Evolution
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Spare from Evil.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Spare from Evil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Wizard)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.ProtectionFromCreaturesWithout = Wizard

@@ -1,0 +1,16 @@
+# Soul Spike's ruling: with one other black card in hand it can't be cast for the alternative cost, so nothing pays for it.
+
+[Bot1 Deck]
+Soul Spike
+Doom Blade
+Pacifism
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+! Bot1.Hand.Soul Spike.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot2.Life = 20
