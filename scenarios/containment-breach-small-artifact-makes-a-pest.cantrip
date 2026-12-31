@@ -1,0 +1,55 @@
+# Containment Breach ({2}{G}, sorcery): "Destroy target artifact or enchantment. If its mana value is 2 or less, create a 1/1 black and green
+# Pest creature token with 'When this token dies, you gain 1 life.'" Bot1 destroys Bot2's Memnite (mana value 0). Memnite is destroyed and
+# Bot1 gets a Pest token. Bot1 keeps 20 life: the Pest has not died.
+
+[Bot1 Deck]
+Forest x3
+Containment Breach
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Containment Breach.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield = Forest; Forest; Forest; Pest Token
+Bot1.Graveyard = Containment Breach

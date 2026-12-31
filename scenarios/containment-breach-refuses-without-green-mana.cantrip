@@ -1,0 +1,53 @@
+# Containment Breach ({2}{G}): Bot1 taps exactly three Islands, which is three mana of the right total but no green. The {G} cannot be
+# paid, so the cast is refused. Bot2's Memnite stays on the battlefield and the Breach stays in Bot1's hand.
+
+[Bot1 Deck]
+Island x3
+Containment Breach
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+! Bot1.Hand.Containment Breach.Cast(Bot2.Battlefield.Memnite; Mana: short)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Island; Island; Island
+Bot1.Hand = Containment Breach; Island; Island; Island; Island; Island
