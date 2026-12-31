@@ -1,0 +1,64 @@
+# Soul Manipulation with both modes (CR 608.2b): Cremate exiles the Grizzly Bears card in response, so that target is illegal, and
+# the Hill Giant spell is countered all the same.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Buried Alive
+Soul Manipulation
+Swamp
+Island
+Island
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Hill Giant
+Cremate
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Ornithopter)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soul Manipulation.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Cremate.Cast(Bot1.Graveyard.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Grizzly Bears
+Bot2.Battlefield = Mountain; Mox Jet

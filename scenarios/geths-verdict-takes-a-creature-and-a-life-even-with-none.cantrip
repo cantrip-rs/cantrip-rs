@@ -1,0 +1,42 @@
+# Geth's Verdict (CR 701.21a, 119.3): Bot2 chooses which creature to sacrifice and loses 1 life. The second finds no creature
+# and Bot2 still loses 1 life (the ruling).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Geth's Verdict
+Geth's Verdict
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Geth's Verdict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+? Bot2.Life = 19
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Geth's Verdict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield =
+Bot2.Life = 18
+Bot1.Life = 20

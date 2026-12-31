@@ -1,0 +1,6 @@
+{
+  "name": "Tainted Indulgence",
+  "manaCost": "{U}{B}",
+  "type": "Instant",
+  "oracleText": "Draw two cards. Then discard a card unless there are five or more mana values among cards in your graveyard."
+}

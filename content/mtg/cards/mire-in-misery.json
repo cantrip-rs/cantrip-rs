@@ -1,0 +1,6 @@
+{
+  "name": "Mire in Misery",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each opponent sacrifices a creature or enchantment of their choice."
+}

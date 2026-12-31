@@ -1,0 +1,6 @@
+{
+  "name": "Hermetic Study",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has \"{T}: This creature deals 1 damage to any target.\""
+}

@@ -1,0 +1,57 @@
+# Leonin Lightscribe's magecraft gives the creatures Bot1 controls +1/+1 when Bot1 casts an instant (CR 603.2): not Bot2's
+# Grizzly Bears, not the Memnite that enters later that turn (CR 611.2c), and not after the turn ends.
+
+[Bot1 Deck]
+Leonin Lightscribe
+Raise the Alarm
+Mox Pearl
+Mox Ruby
+Mox Jet
+Memnite
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Leonin Lightscribe.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leonin Lightscribe.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Soldier Token#1.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Leonin Lightscribe.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Leonin Lightscribe.Power = 2
+Bot1.Battlefield.Leonin Lightscribe.Toughness = 2

@@ -1,0 +1,43 @@
+# Agonizing Remorse: "a nonland card from it or a card from their graveyard", and a land card in the graveyard may be taken (the
+# ruling). Bot2 discards its eighth card, a Forest, on turn 2. The first Remorse is refused an Island in the hand and yourself as
+# a target, and takes the Forest; the second takes the Memnite from the hand. Bot1 loses 1 life each time, Bot2 none.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Agonizing Remorse
+Agonizing Remorse
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Forest
+Island x12
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Agonizing Remorse.Cast(Bot1)
+Bot1.Hand.Agonizing Remorse.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Forest)
+? Bot1.Life = 19
+Bot1.Hand.Agonizing Remorse.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Exile = Forest; Memnite
+Bot2.Graveyard =
+Bot2.Hand.Count = 6
