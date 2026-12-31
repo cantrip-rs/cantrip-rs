@@ -1,0 +1,11 @@
+{
+  "name": "Towering Gibbon",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Ape",
+  "power": "*",
+  "toughness": 4,
+  "oracleText": "Reach\nTowering Gibbon's power is equal to the greatest mana value among creatures you control.",
+  "keywords": [
+    "Reach"
+  ]
+}

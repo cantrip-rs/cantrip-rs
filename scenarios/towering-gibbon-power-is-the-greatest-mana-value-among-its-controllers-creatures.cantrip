@@ -1,0 +1,78 @@
+# Towering Gibbon: its power is the greatest mana value among creatures its controller controls (CR 604.3). Alone that is its own 4
+# (toughness stays 4). Bot2's Craw Wurm (mana value 6) does not count, nor does Bot1's Gilded Lotus (mana value 5, no creature);
+# Bot1's Serra Angel (mana value 5) does. It has reach: it blocks Bot2's Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Black Lotus
+Mox Pearl
+Towering Gibbon
+Gilded Lotus
+Black Lotus
+Serra Angel
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Craw Wurm
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Towering Gibbon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Towering Gibbon.Power = 4
+? Bot1.Battlefield.Towering Gibbon.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Towering Gibbon.Power = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gilded Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Towering Gibbon.Power = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gilded Lotus.Activate(Color: White)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Towering Gibbon.Power = 5
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Towering Gibbon > Ornithopter)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Towering Gibbon.Power = 5
+Bot1.Battlefield.Towering Gibbon.Keywords = Reach
+Bot2.Graveyard = Ornithopter; Black Lotus; Black Lotus
