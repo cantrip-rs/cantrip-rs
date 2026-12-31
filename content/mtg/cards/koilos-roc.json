@@ -1,0 +1,12 @@
+{
+  "name": "Koilos Roc",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Bird",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
