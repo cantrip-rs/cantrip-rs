@@ -1,0 +1,13 @@
+{
+  "name": "Alela, Artful Provocateur",
+  "manaCost": "{1}{W}{U}{B}",
+  "type": "Legendary Creature — Faerie Warlock",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying, deathtouch, lifelink\nOther creatures you control with flying get +1/+0.\nWhenever you cast an artifact or enchantment spell, create a 1/1 blue Faerie creature token with flying.",
+  "keywords": [
+    "Flying",
+    "Deathtouch",
+    "Lifelink"
+  ]
+}
