@@ -35,6 +35,45 @@ pub const fn granted(cost: GrantedCost) -> GrantedWay {
     GrantedWay { text: "Escape", cost, kind: WayKind::Escape, ..GrantedWay::CAST }
 }
 
+const NAME: &str = "Escape";
+
+/// Escape as an effect gives it to a card (CR 613.1f), to list among the giving card's `delayed`. It changes no characteristic: it is
+/// what `given_way` looks for on a card.
+pub const GIVEN: AbilityDef = granted_static(Layer::Ability, changes_nothing, NAME);
+
+fn changes_nothing(_: &dyn LayerQuery, _: ObjectId, _: &mut Chars) {}
+
+/// Whether the object has an escape an effect gave it (`GIVEN`), among the abilities the layers leave it (CR 613.1f).
+fn has_been_given_it(q: &dyn Query, id: ObjectId) -> bool {
+    q.chars(id).abilities().filter(|r| r.is_delayed()).any(|r| {
+        matches!(q.card(r.card).delayed.get((r.index - AbilityRef::DELAYED) as usize), Some(AbilityDef::Static(s)) if s.text == NAME)
+    })
+}
+
+/// The cast a given escape allows its card's owner (CR 702.138a), to list first among the giving card's `lasting_ways`: "the escape cost
+/// is equal to its mana cost plus exile `EXILE` other cards from your graveyard", the mana cost that of the card as the spell it would be
+/// cast as (CR 601.3e). A card with no mana cost can't be cast so (CR 118.6).
+pub const fn given_way<const EXILE: u32>() -> GrantedWay {
+    granted(|q, asker, card, caster| {
+        if caster != asker.controller || q.obj(card).owner != caster || !has_been_given_it(q, card) {
+            return None;
+        }
+        let def = q.card(q.chars(card).card);
+        def.has_cost.then(|| cost(def.cost, EXILE))
+    })
+}
+
+/// "Target [card] in your graveyard gains escape until end of turn" (CR 702.138a, 611.2a): the target, if it is still legal, gets the
+/// card's `delayed` ability number `given` (`GIVEN`), and its owner may cast it by `given_way` while it has it. Confession Dial prints it.
+pub fn first_target_gains_it(g: &mut dyn Game, item: &StackItem, given: u8) {
+    let Some(card) = crate::targets::object(g, item, 0) else { return };
+    // One instruction: the ability and the leave to cast by it.
+    instruction(g, |g| {
+        g.add_effect(item.object, card, EffectKind::AddAbility(AbilityRef::delayed(item.ability.card, given)), Duration::EndOfTurn);
+        g.give_a_way_this_turn(item, item.controller, 0, false);
+    });
+}
+
 /// "Exile any number of other cards from your graveyard with N or more card types among them" (CR 702.138a, 205.2a), N its
 /// number: as many of the payer's graveyard, the source apart, as they choose as the cost is paid (CR 601.2h), each card's types
 /// read there; a choice with fewer types among it pays nothing, and the cast is taken back (CR 734.1). Card types, not

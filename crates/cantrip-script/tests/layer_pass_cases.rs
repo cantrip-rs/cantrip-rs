@@ -588,6 +588,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the basic Islands its controller controls, and the synthetic boards hold none; its scenario shows +1/+0 for each basic Island, and none for an opponent's Island or a nonbasic one",
     ),
     (
+        "Confession Dial (Escape)",
+        "the escape it gives a card changes no characteristic: the cast it allows looks for it on the card; its scenarios show that cast and its cost of three exiled cards",
+    ),
+    (
         "Ellywick Tumblestrum emblem",
         "its +2/+2 counts the differently named dungeons its controller has completed, and the synthetic boards have no history of any; its scenarios show +0/+0 with none, +2/+2 with one, and +4/+4 with one completed twice and another once",
     ),

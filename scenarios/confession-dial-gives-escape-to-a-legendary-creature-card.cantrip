@@ -1,0 +1,50 @@
+# Confession Dial: surveil 3 puts Isamaru, Island and Forest into the graveyard, and the Dial gives Isamaru escape. Its cost is {W} and three
+# other cards: with two there it can't be cast; with the Plains sacrificed to Zuran Orb it can. Only the three others stay in exile.
+
+[Bot1 Deck]
+Gleemox x4
+Confession Dial
+Zuran Orb
+Plains
+Isamaru, Hound of Konda
+Island
+Forest
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Confession Dial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Isamaru, Hound of Konda; Island; Forest)
+Bot1.Battlefield.Confession Dial.Activate(Bot1.Graveyard.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+! Bot1.Graveyard.Isamaru, Hound of Konda.Cast(Ability: Escape; Cost: short)
+Bot1.Battlefield.Zuran Orb.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Isamaru, Hound of Konda.Cast(Ability: Escape)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Exile.Count = 3
+Bot1.Graveyard =
+Bot1.Mana =

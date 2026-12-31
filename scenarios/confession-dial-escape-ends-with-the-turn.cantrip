@@ -1,0 +1,60 @@
+# Confession Dial refuses Grizzly Bears (not legendary) and Bot2's Isamaru. Bot1's own Isamaru gains escape on turn 3, with four other cards in
+# the graveyard; Bot1 doesn't cast it, and on turn 5 the escape is gone, though the mana and the cards are there.
+
+[Bot1 Deck]
+Gleemox x4
+Confession Dial
+Entomb
+Zuran Orb
+Island
+Forest
+Grizzly Bears
+Swamp x10
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Gleemox
+Entomb
+Island x20
+Isamaru, Hound of Konda
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Confession Dial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island; Forest; Grizzly Bears)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Isamaru, Hound of Konda)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Isamaru, Hound of Konda)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Confession Dial.Activate(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Battlefield.Confession Dial.Activate(Bot2.Graveyard.Isamaru, Hound of Konda)
+Bot1.Battlefield.Confession Dial.Activate(Bot1.Graveyard.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+! Bot1.Graveyard.Isamaru, Hound of Konda.Cast
+
+[Expect]
+Turn = 5
+Bot1.Graveyard.Count = 5
+Bot1.Mana = {W}
