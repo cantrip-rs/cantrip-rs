@@ -1,0 +1,6 @@
+{
+  "name": "Castigate",
+  "manaCost": "{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent reveals their hand. You choose a nonland card from it and exile that card."
+}

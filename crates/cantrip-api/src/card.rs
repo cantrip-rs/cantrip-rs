@@ -1281,7 +1281,7 @@ impl Cost {
         self.parts.iter().find(|p| [&BEHOLD, &BEHOLD_AND_EXILE, &BEHOLD_OF_A_TYPE].into_iter().any(|r| std::ptr::eq(p.rule, r)))
     }
 
-    /// The part of it that is craft's exile of its source and its materials (CR 702.167a, `PayPart::crafts`), where one is.
+    /// The part of it that is craft's exile of its materials (CR 702.167a, `PayPart::crafts`), where one is.
     pub fn crafts(&self) -> Option<crate::pay::PayPart> {
         self.parts.iter().find(crate::pay::PayPart::crafts)
     }
@@ -1449,6 +1449,22 @@ impl Cost {
             Some(both) => both,
             None => Cost { parts: self.parts.overflowing(), ..self },
         }
+    }
+
+    /// "Sacrifice this creature and another green creature", "Exile this card and two other cards ...": this cost, what is done to
+    /// its source, and `others`, the same done to objects chosen, as the one instruction the text writes: all of them leave at
+    /// once, one event, each seeing the others go (CR 603.2c, 603.10a). `others` names no object the source could be ("another",
+    /// "other"): the source is paid once (CR 118.3). Two instructions, "Sacrifice this, sacrifice a creature", are `and`'s, paid
+    /// one after the other in the order their payer chooses (CR 601.2h). Several objects named one by one
+    /// ("Sacrifice a Swamp and a Forest") are one part with a rule of the group (`sacrifice_together`).
+    pub const fn along_with(self, others: Cost) -> Cost {
+        let Some(mut part) = others.parts.only() else { panic!("one part is paid along with the source") };
+        let does = &part.rule.does;
+        assert!(matches!(does.act, crate::pay::Act::Remove) && matches!(does.what, crate::pay::What::Chosen), "objects chosen leave along with the source");
+        assert!(self.parts.any(crate::pay::What::Source, does.act, does.to), "the source leaves for where they do");
+        assert!(!does.discards(), "a discard says which of its cards a characteristic is asked of (`Game::discard_paying`)");
+        part.with_source = true;
+        self.and(Cost { parts: crate::pay::PayParts::of(part), ..others })
     }
 
     /// Whether it was joined with more than a cost holds (`and`, `PayParts::overflowed`): it can't be paid, and the payment
@@ -3126,8 +3142,9 @@ pub enum InsteadOfManaCost {
     LifeForManaValue,
     /// "The blitz cost is equal to its mana cost" (Henzie "Toolbox" Torre): the mana cost of the face cast, as an alternative cost
     /// (CR 118.9), its {X} announced as the mana cost's would be (CR 107.3a). No spell with no mana cost is cast for it (CR 118.6).
-    /// `cost_for` gives it; `mana` and `cost`, which know no spell, give none of it.
-    ItsManaCost,
+    /// With it goes what else the keyword has paid: nothing for blitz, the creature sacrificed for emerge (Herigast, Erupting Nullkite;
+    /// CR 702.119a). `cost_for` gives the whole; `mana` and `cost`, which know no spell, give only what goes with the mana cost.
+    ItsManaCost(Cost),
 }
 
 impl InsteadOfManaCost {
@@ -3137,10 +3154,9 @@ impl InsteadOfManaCost {
             InsteadOfManaCost::WithoutPaying
             | InsteadOfManaCost::Energy(_)
             | InsteadOfManaCost::LifeForManaValue
-            | InsteadOfManaCost::XIsManaValue
-            | InsteadOfManaCost::ItsManaCost => ManaCost::ZERO,
+            | InsteadOfManaCost::XIsManaValue => ManaCost::ZERO,
             InsteadOfManaCost::Mana(mana) => mana,
-            InsteadOfManaCost::Cost(cost) => cost.mana,
+            InsteadOfManaCost::Cost(cost) | InsteadOfManaCost::ItsManaCost(cost) => cost.mana,
         }
     }
 
@@ -3149,7 +3165,7 @@ impl InsteadOfManaCost {
     pub const fn cost(self) -> Cost {
         match self {
             InsteadOfManaCost::Energy(n) => Cost::pay_energy(n as u32),
-            InsteadOfManaCost::Cost(cost) => cost,
+            InsteadOfManaCost::Cost(cost) | InsteadOfManaCost::ItsManaCost(cost) => cost,
             other => Cost::mana(other.mana()),
         }
     }
@@ -3160,11 +3176,11 @@ impl InsteadOfManaCost {
     }
 
     /// The whole of what is paid rather than `mana_cost`, the mana cost of the face cast (CR 601.2f): its {X} defined as that
-    /// cost's mana value (`XIsManaValue`), or that cost itself (`ItsManaCost`).
+    /// cost's mana value (`XIsManaValue`), or that cost itself and what goes with it (`ItsManaCost`).
     pub fn cost_for(self, mana_cost: ManaCost) -> Cost {
         match self {
             InsteadOfManaCost::XIsManaValue => Cost::mana(ManaCost::defined_x(mana_cost.mana_value())),
-            InsteadOfManaCost::ItsManaCost => Cost::mana(mana_cost),
+            InsteadOfManaCost::ItsManaCost(and) => Cost { mana: mana_cost.plus(&and.mana), ..and },
             other => other.cost(),
         }
     }
@@ -3503,8 +3519,8 @@ pub type OpenSet = fn(&dyn Query, &Asker, Target, ObjectId) -> bool;
 /// What a `LastingRule` says of each permanent it applies to: the rules read of one object (`EffectKind`'s `CantBlock` and
 /// `DoesntUntap`, and "attacks each combat if able" as a requirement, not an ability), here of a set. "Blocks if able" (whichever attacker) joins it
 /// with the first printed card that says one of a set. Two are about cards outside the battlefield
-/// rather than permanents: "can't be played" and "revealed in a hand". Three are about players (`about_plays`):
-/// "can't cast spells" of a kind, "can't play lands" and "you choose how each player votes".
+/// rather than permanents: "can't be played" and "revealed in a hand". Four are about players (`about_plays`):
+/// "can't cast spells" of a kind, "can't play lands", "you choose how each player votes" and "can't search libraries".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LastingRuleKind {
     /// "Can't attack" (CR 508.1c): a resolved rule about an open set that takes the creature in, as Peace in Our Time's
@@ -3667,6 +3683,11 @@ pub enum LastingRuleKind {
     /// has left the game (CR 800.4a, 800.4g). It is about players alone (`about_plays`), so its set is asked of nothing;
     /// `cantrip_mechanics::vote` reads it as each vote is cast.
     YouChooseEachVote,
+    /// "[That player] can't search libraries" (CR 101.2, 701.23, 611.2c): the player the rule's words named (its `about`; every player,
+    /// the effect's controller too, for `Target::None`) may search no library, their own or another's, whatever has them search. It
+    /// is about the player, not about what a spell or ability may cause as `CardDef::cause_rules` is, so `Game::may_search` reads it whether
+    /// or not anything causes the search. It is about players alone (`about_plays`), so its set is asked of nothing. Shadow of Doubt.
+    CantSearch,
     /// "[You] may tap [these lands] for mana. Spend this mana only to cast spells" (CR 106.6, 106.12, 602.2, 605.1a): the player the
     /// rule's words named (its `about`) may activate the mana abilities with {T} in their cost of each land the set takes in,
     /// though another player controls it. They are the abilities' activator: they pay the costs, the mana is theirs, and it may be
@@ -3745,9 +3766,9 @@ impl LastingRuleKind {
     }
 
     /// Whether the rule is about what a player may do (CR 101.2), its set asked only of the spell or land a player would cast
-    /// or play, or of nothing (`YouChooseEachVote`): it says nothing of any object, so it is shown beside its player alone.
+    /// or play, or of nothing (`YouChooseEachVote`, `CantSearch`): it says nothing of any object, so it is shown beside its player alone.
     pub const fn about_plays(self) -> bool {
-        matches!(self, LastingRuleKind::CantBeCast | LastingRuleKind::CantBePlayedAsLand | LastingRuleKind::YouChooseEachVote)
+        matches!(self, LastingRuleKind::CantBeCast | LastingRuleKind::CantBePlayedAsLand | LastingRuleKind::YouChooseEachVote | LastingRuleKind::CantSearch)
     }
 }
 
@@ -4586,6 +4607,19 @@ pub type FaceUpBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// would be suspected.
 pub type SuspectBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that says what an opponent of its controller must choose as they choose targets as part of casting a spell or
+/// activating an ability they control (CR 601.2c, 602.2b): at least one permanent of those it is true for, "if able" ("that player
+/// must choose at least one Flagbearer on the battlefield if able", `cantrip_mechanics::targets::FLAGBEARERS_FIRST`). The core
+/// asks it of the whole announcement, over all its slots, and has as many such effects obeyed as can be
+/// (`cantrip_rules`' `target_demands`).
+#[derive(Clone, Copy)]
+pub struct TargetDemand {
+    /// Whether the permanent is one of them, judged as it is now.
+    pub among: fn(&dyn Query, &Asker, ObjectId) -> bool,
+    /// What it asks of the targets, as a caption puts it after the noun: "with at least one Flagbearer".
+    pub words: &'static str,
+}
+
 /// A static ability that says permanents can't transform (CR 101.2, 701.27): true for a permanent that can't, judged as it is
 /// now. "Can't" beats the instruction to transform it, day and night turning it over (CR 702.145c), and converting it (CR
 /// 701.28g); entering the battlefield transformed is no transformation (CR 712.11a) and is untouched. It is the source's
@@ -5065,6 +5099,18 @@ pub struct OpeningHandAction {
 /// source is the revealed card and its controller the player who revealed it (CR 603.7g), wherever the card is by then.
 pub type OpeningHandReveal = fn(&mut dyn Game, ObjectId, PlayerId);
 
+/// "Any time you could mulligan and this card is in your hand, you may [action]" (CR 103.5b): an action a player may take as they
+/// would declare whether they will take a mulligan, after which they still declare. The core asks before each declaration,
+/// again for the hand the action leaves; it is no mulligan, and changes neither how many the player has taken nor what they
+/// put on the bottom.
+#[derive(Clone, Copy)]
+pub struct MulliganTimeAction {
+    /// The question, in the card's words.
+    pub ask: &'static Question,
+    /// What it does, given the card and the player whose hand it is in.
+    pub act: fn(&mut dyn Game, ObjectId, PlayerId),
+}
+
 /// A player's starting deck, as a companion's condition reads it (CR 702.139b): their deck once any sideboard cards are set
 /// aside (CR 103.2a), before it is shuffled into their library.
 pub struct StartingDeck<'a> {
@@ -5353,7 +5399,9 @@ pub struct CardDef {
     /// `ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])`. A card in the command zone is controlled by no one, so
     /// the "you" its change reads (`Query::controller` of its source) is its owner (CR 108.4a, 109.5). Never asked for the
     /// spell it is on as that spell is cast: the card is on the stack by the time its total cost is determined (CR 601.2a,
-    /// 601.2f). Only the battlefield and the command zone (an emblem's are the command zone's whatever this says, CR 113.6p).
+    /// 601.2f). "As long as [this] is on the stack, spells that target it cost {2} more to cast" (Kaervek's Torch) is the stack
+    /// alone, where a spell and each copy of it has it. Only the battlefield, the command zone and the stack (an emblem's are
+    /// the command zone's whatever this says, CR 113.6p).
     /// The words are held to the declaration (`cantrip-cards/tests/functioning_zones_match_text.rs`).
     pub cost_changes_function_in: ZoneKinds,
     /// A spell's own cost changes (CR 601.2f): "this spell costs {1} less to cast for each ..." (affinity, Embercleave).
@@ -5417,6 +5465,8 @@ pub struct CardDef {
     pub opening_hand: Option<OpeningHandAction>,
     /// What revealing it from an opening hand does (CR 103.6b): the Chancellors, Sphinx of Foresight.
     pub opening_reveal: Option<OpeningHandReveal>,
+    /// What it may do from a hand any time its player could mulligan (CR 103.5b): Serum Powder.
+    pub mulligan_time: Option<MulliganTimeAction>,
     /// Its companion ability's condition (CR 702.139a), which functions outside the game: the core asks it before the game
     /// begins of the card in its owner's sideboard (CR 103.2b). None for a card without companion.
     pub companion: Option<CompanionCondition>,
@@ -5694,6 +5744,8 @@ pub struct CardDef {
     /// Its static abilities that say permanents can't become suspected (CR 701.60, 101.2), while it is on the battlefield
     /// with its abilities: Airtight Alibi's "enchanted creature ... can't become suspected". See `SuspectBan`.
     pub suspect_bans: &'static [SuspectBan],
+    /// What an opponent must choose among their targets if able (`TargetDemand`): Standard Bearer.
+    pub target_demands: &'static [TargetDemand],
     /// Its static abilities that say permanents can't transform (CR 101.2, 701.27), while it is on the battlefield with its
     /// abilities: Immerwolf's "non-Human Werewolves you control can't transform". See `TransformBan`.
     pub transform_bans: &'static [TransformBan],
@@ -5949,6 +6001,7 @@ impl CardDef {
         granted_miracles: &[],
         opening_hand: None,
         opening_reveal: None,
+        mulligan_time: None,
         companion: None,
         back: None,
         flip: None,
@@ -6031,6 +6084,7 @@ impl CardDef {
         regeneration_bans: &[],
         face_up_bans: &[],
         suspect_bans: &[],
+        target_demands: &[],
         transform_bans: &[],
         untap_bans: &[],
         untap_limits: &[],
@@ -6508,6 +6562,7 @@ rule_lists! {
         CantBecomeUntapped => |d| d.cant_become_untapped.len(),
         FaceUpBans => |d| d.face_up_bans.len(),
         SuspectBans => |d| d.suspect_bans.len(),
+        TargetDemands => |d| d.target_demands.len(),
         TransformBans => |d| d.transform_bans.len(),
         SacrificeBans => |d| d.sacrifice_bans.len(),
         RegenerationBans => |d| d.regeneration_bans.len(),
@@ -6707,8 +6762,9 @@ pub struct CardTable {
     pub statics_read: Vec<StaticReads>,
     /// What the mana abilities of a card do beside adding mana that a cost paid after them could hang on (`ManaChanges`).
     pub mana_changes: Vec<ManaChanges>,
-    /// Which cards have a mana ability that is activated from the hand (Elvish Spirit Guide's, CR 113.6, 605.1a).
-    pub hand_mana: Vec<bool>,
+    /// Which cards have a mana ability that is activated from the hand (Elvish Spirit Guide's, CR 113.6, 605.1a) or from a graveyard
+    /// (Jack-o'-Lantern's).
+    pub card_mana: Vec<bool>,
     /// Whether any card limits the spells cast each turn.
     pub any_cast_limit: bool,
     /// Which cards have block rules, blocker limits (CR 509.1b) or block capacities (CR 509.1a): the permanents whose static
@@ -6773,6 +6829,9 @@ pub struct CardTable {
     /// Which cards have cost changes or cost additions that function in the command zone (`CardDef::cost_changes_function_in`,
     /// CR 113.6b: eminence): the command zone is looked at for their sources, as the board is for `cost_changes`'.
     pub command_cost_changes: Vec<bool>,
+    /// Which cards have cost changes that function while they are spells on the stack (`CardDef::cost_changes_function_in`,
+    /// CR 113.6b: Kaervek's Torch): the spells there are looked at for their sources too.
+    pub stack_cost_changes: Vec<bool>,
     /// Which cards give spells convoke, delve, improvise or assist (`CardDef::grants_pay_with`): their sources are found on the board.
     pub pay_with_grants: Vec<bool>,
     /// Which cards forbid activating abilities (CR 602.5): their sources are found on the board, as cost changes' are.
@@ -7648,17 +7707,19 @@ impl CardTable {
             .collect();
         let statics_read: Vec<StaticReads> = cards.iter().map(|c| StaticReads::of(c)).collect();
         let mana_changes: Vec<ManaChanges> = cards.iter().map(|c| ManaChanges::of(c)).collect();
-        let hand_mana: Vec<bool> =
-            cards.iter().map(|c| c.abilities.iter().any(|a| matches!(a, AbilityDef::Activated(d) if d.from == ZoneKind::Hand && d.is_mana_ability()))).collect();
+        let card_mana: Vec<bool> = cards
+            .iter()
+            .map(|c| c.abilities.iter().any(|a| matches!(a, AbilityDef::Activated(d) if matches!(d.from, ZoneKind::Hand | ZoneKind::Graveyard) && d.is_mana_ability())))
+            .collect();
         let any_cast_limit = cards.iter().any(|c| c.cast_limit > 0);
         // Where a card's cost changes function (`CardDef::cost_changes_function_in`): the zones the engine looks for their
-        // sources in, the battlefield and the command zone (CR 113.6b: eminence); one said to function anywhere else would
-        // never be asked, so none is made.
+        // sources in, the battlefield, the command zone (CR 113.6b: eminence) and the stack (Kaervek's Torch); one said to
+        // function anywhere else would never be asked, so none is made.
         let changes_costs = |c: &CardDef| !c.cost_changes.is_empty() || !c.cost_additions.is_empty() || !c.cost_options.is_empty();
-        let cost_zones = ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Command]);
+        let cost_zones = ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Command, ZoneKind::Stack]);
         for c in cards.iter() {
             let zones = c.cost_changes_function_in;
-            assert!(zones.0 != 0 && zones.0 & !cost_zones.0 == 0, "{}: cost changes function on the battlefield or in the command zone", c.name);
+            assert!(zones.0 != 0 && zones.0 & !cost_zones.0 == 0, "{}: cost changes function on the battlefield, in the command zone or on the stack", c.name);
             assert!(
                 zones == crate::ability::ON_THE_BATTLEFIELD || changes_costs(c),
                 "{}: it says where cost changes function, and has none",
@@ -7669,6 +7730,8 @@ impl CardTable {
             cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Battlefield)).collect();
         let command_cost_changes: Vec<bool> =
             cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Command)).collect();
+        let stack_cost_changes: Vec<bool> =
+            cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Stack)).collect();
         let pay_with_grants: Vec<bool> = cards.iter().map(|c| !c.grants_pay_with.is_empty()).collect();
         let activation_rules: Vec<bool> = cards.iter().map(|c| !c.activation_rules.is_empty()).collect();
         let trigger_rules: Vec<bool> = cards.iter().map(|c| !c.trigger_rules.is_empty() || !c.additional_triggers.is_empty()).collect();
@@ -7836,7 +7899,7 @@ impl CardTable {
             mana_effect_sacrifices,
             statics_read,
             mana_changes,
-            hand_mana,
+            card_mana,
             any_cast_limit,
             block_rules,
             attack_rules,
@@ -7859,6 +7922,7 @@ impl CardTable {
             ability_grants,
             cost_changes,
             command_cost_changes,
+            stack_cost_changes,
             pay_with_grants,
             activation_rules,
             trigger_rules,

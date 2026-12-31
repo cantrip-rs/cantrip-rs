@@ -71,7 +71,7 @@ pub const fn granted(applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool
     SpellAlternative {
         text,
         applies,
-        cost: InsteadOfManaCost::ItsManaCost,
+        cost: InsteadOfManaCost::ItsManaCost(Cost::NONE),
         kind: WayKind::Blitz,
         gains: Some(HAS_HASTE_AND_DRAW),
         end_step_rider: Some(SACRIFICE),

@@ -1,0 +1,62 @@
+# Llanowar Augur: "Sacrifice this creature: Target creature gets +3/+3 and gains trample until end of turn. Activate only
+# during your upkeep." (CR 602.5b): refused in Bot1's main phase and in Bot2's upkeep; in Bot1's upkeep one Augur pumps Bot2's
+# Grizzly Bears and the other Bot1's Memnite, which are themselves again after the turn.
+
+[Bot1 Deck]
+Mox Emerald x2
+Llanowar Augur x2
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Augur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Augur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Battlefield.Llanowar Augur.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Battlefield.Llanowar Augur.Activate
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Llanowar Augur.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Llanowar Augur.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Step = Upkeep
+? Bot2.Battlefield.Grizzly Bears.Power = 5
+? Bot2.Battlefield.Grizzly Bears.Keywords = Trample
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Llanowar Augur = (absent)

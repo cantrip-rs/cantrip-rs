@@ -264,7 +264,7 @@ fn an_emblems_cost_changes_function_in_the_command_zone() {
 
 /// The card table refuses a zone the engine never looks in for cost changes, and the declaration on a card with none.
 #[test]
-#[should_panic(expected = "cost changes function on the battlefield or in the command zone")]
+#[should_panic(expected = "cost changes function on the battlefield, in the command zone or on the stack")]
 fn the_table_refuses_cost_changes_in_another_zone() {
     static GRAVEYARD: CardDef = CardDef { name: "Graveyard Cost Dragon", cost_changes_function_in: ZoneKinds::of(&[ZoneKind::Graveyard]), ..EMINENT };
     CardTable::new([&GRAVEYARD]);

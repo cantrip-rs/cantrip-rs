@@ -1,0 +1,30 @@
+# "Then draw that many cards": with three cards in the library Bot1 exiles seven, draws the three, and loses the game the next
+# time a player would receive priority (CR 104.3c), in the first turn. Still able to mulligan, it did: of the three cards drawn
+# again one goes on the bottom.
+
+[Opening]
+Chooser: Bot1
+
+[Bot1 Deck]
+Serum Powder
+Island x6
+Swamp x3
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.PlayFirst
+Bot1.Accept
+? Bot1.Hand = Swamp; Swamp; Swamp
+? Bot1.Library.Count = 0
+Bot1.Mulligan
+Bot2.Keep
+Bot1.Choose(Swamp)
+? Bot1.Hand.Count = 2
+? Bot1.Library.Count = 1
+Bot1.Keep
+
+[Expect]
+Bot1.LostTo = EmptyLibrary
+Exile = Island; Island; Island; Island; Island; Island; Serum Powder

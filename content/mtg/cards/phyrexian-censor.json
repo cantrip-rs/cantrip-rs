@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Censor",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Phyrexian Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Each player can't cast more than one non-Phyrexian spell each turn.\nNon-Phyrexian creatures enter tapped."
+}

@@ -37,7 +37,6 @@ Bot1.Modes(Eldrazi)
 Bot1.Modes(Bear)
 [T3 Bot1.Main1]
 Bot1.Battlefield.Emrakul's Evangel.Activate(X: 1)
-Bot1.Choose(Sacrifice 1 permanent)
 ! Bot1.Choose(Grizzly Bears)
 Bot1.Choose(Memnite)
 Bot1.Pass

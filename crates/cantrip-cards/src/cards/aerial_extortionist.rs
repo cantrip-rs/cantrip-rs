@@ -7,14 +7,7 @@ use cantrip_oracle as oracle;
 /// Extortionist. Of a merged permanent it is each card it became (CR 731.3c); an exiled token is no card (CR 111.7).
 fn exile_and_its_owner_may_cast_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
-    let exiled = g.exile_all(&[permanent]);
-    g.end_sentence();
-    for card in exiled {
-        if g.obj(card).zone.is(ZoneKind::Exile) && !g.obj(card).token {
-            let owner = g.obj(card).owner;
-            g.allow_play(card, owner, PlayGrant::CAST);
-        }
-    }
+    effects::exile_and_owners_may_play(g, &[permanent], PlayGrant::CAST);
     Ok(())
 }
 

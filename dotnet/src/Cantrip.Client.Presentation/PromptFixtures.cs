@@ -2293,13 +2293,13 @@ public static class PromptFixtures
                 return new MulliganPromptMessage { Player = Viewer, Mulligans = 0, Keeps = 7 };
 
             case "mulligan-again":
-                // A second hand of seven, of which keeping keeps six: the seventh goes on the bottom.
-                Opening(view, dealt: true);
+                // A second hand of seven, one of which has gone on the bottom already.
+                Opening(view, dealt: true, cards: 6);
                 return new MulliganPromptMessage { Player = Viewer, Mulligans = 1, Keeps = 6 };
 
             case "choose-put-on-bottom":
             {
-                // Kept after two mulligans: two of the seven go on the bottom, chosen in the hand. The rules ask, not
+                // A second mulligan taken: two of the seven go on the bottom, chosen in the hand. The rules ask, not
                 // a card, so there is no source to name.
                 List<ViewHandle> hand = Opening(view, dealt: true);
                 ChooseCardsPromptMessage bottom = Choose(CardChoicePurposeView.PutOnBottom, Viewer, hand, count: 2);
@@ -3085,11 +3085,11 @@ public static class PromptFixtures
 
     /// <summary>
     /// The table before the first turn: nothing in play, nobody hurt, and once <paramref name="dealt"/> a hand of seven —
-    /// the board's four and three more lands. Returns the hand.
+    /// the board's four and three more lands — or the first <paramref name="cards"/> of it. Returns the hand.
     /// </summary>
-    private static List<ViewHandle> Opening(PlayerView view, bool dealt)
+    private static List<ViewHandle> Opening(PlayerView view, bool dealt, int cards = 7)
     {
-        int[] hand = dealt ? [HandRitual, HandBrute, HandTwist, HandSwamp, FirstOpening, FirstOpening + 1, FirstOpening + 2] : [];
+        int[] hand = dealt ? [.. new[] { HandRitual, HandBrute, HandTwist, HandSwamp, FirstOpening, FirstOpening + 1, FirstOpening + 2 }.Take(cards)] : [];
 
         view.Turn = 0;
         view.Step = TurnStepView.Untap;
@@ -3101,6 +3101,7 @@ public static class PromptFixtures
             view.Objects.Add(InHand(FirstOpening, "Swamp", string.Empty, string.Empty, CardTypeView.Land, color: null));
             view.Objects.Add(InHand(FirstOpening + 1, "Swamp", string.Empty, string.Empty, CardTypeView.Land, color: null));
             view.Objects.Add(InHand(FirstOpening + 2, "Mountain", string.Empty, string.Empty, CardTypeView.Land, color: null));
+            view.Objects.RemoveAll(card => !hand.Contains(card.Handle.Value));
         }
 
         foreach (PlayerSummaryView player in view.Players)
@@ -4127,7 +4128,7 @@ public sealed class FixtureTransport : IGameTransport
         if (message is CheckSelectionMessage check
             && _prompts.FirstOrDefault(prompt => prompt.RequestId == check.RequestId)?.Prompt is ISelectionPrompt asked)
         {
-            _verdicts.Add(new SelectionVerdictMessage { RequestId = check.RequestId, Selected = check.Selected, Verdict = StandInVerdict(asked, check.Selected) });
+            _verdicts.Add(new SelectionVerdictMessage { RequestId = check.RequestId, Selected = check.Selected, Players = check.Players, Verdict = StandInVerdict(asked, [.. check.Selected, .. check.Players.Select(player => new ViewHandle(-player))]) });
         }
 
         if (message is CheckAttacksMessage attacks
@@ -4254,10 +4255,11 @@ public sealed class FixtureTransport : IGameTransport
     {
         ArgumentNullException.ThrowIfNull(asked);
         ArgumentNullException.ThrowIfNull(selected);
-        bool among = selected.Distinct().Count() == selected.Count && selected.All(asked.Verdict.Addable.Contains);
+        bool among = selected.Distinct().Count() == selected.Count && selected.All(asked.Verdict.MayAdd);
         int n = selected.Count;
         bool room = asked.CountKind == CountKindView.AnyNumber || n < asked.Count;
         List<ViewHandle> addable = room ? [.. asked.Verdict.Addable.Where(card => !selected.Contains(card))] : [];
+        List<int> players = room ? [.. asked.Verdict.AddablePlayers.Where(player => !selected.Contains(new ViewHandle(-player)))] : [];
         bool complete = among && asked.CountKind switch
         {
             CountKindView.Exactly => n == asked.Count,
@@ -4273,7 +4275,7 @@ public sealed class FixtureTransport : IGameTransport
             complete &= n >= cards.Minimum && Sum(cards.Powers) >= cards.MinimumPower && Sum(cards.ManaValues) >= cards.MinimumManaValue;
         }
 
-        return new SelectionVerdictView { Complete = complete, Addable = addable };
+        return new SelectionVerdictView { Complete = complete, Addable = addable, AddablePlayers = players };
     }
 
     public IReadOnlyList<ServerMessage> Receive()

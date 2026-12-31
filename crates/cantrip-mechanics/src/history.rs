@@ -519,6 +519,14 @@ pub fn land_entered_under_control_this_turn(history: History<'_>, player: Player
     history.entered().any(|e| e.controller == player && e.is(CardType::Land))
 }
 
+/// "If a planeswalker entered the battlefield under your control this turn" (CR 603.4, 603.6a) as the intervening "if" of a
+/// triggered ability: a permanent that was a planeswalker, under the asker's controller, as it entered (the controller and card
+/// types `Event::Entered` holds), whatever it is, whoever controls it or wherever it is now, and whether or not the ability's
+/// source was on the battlefield then (the Oaths' rulings). Oath of Chandra and Oath of Liliana print it.
+pub fn planeswalker_entered_under_your_control_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    q.history().entered().any(|e| e.controller == asker.controller && e.is(CardType::Planeswalker))
+}
+
 /// "Celebration" (CR 207.2c, ability word with no rules meaning of its own): two or more nonland permanents entered the battlefield
 /// under `player`'s control this turn (CR 603.6a), each judged as it entered (the controller and card types `Event::Entered`
 /// holds), tokens included, whatever has happened to it since: one that has since died or been stolen

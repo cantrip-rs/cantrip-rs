@@ -1,0 +1,51 @@
+# Silhana Ledgewalker: hexproof, and "can't be blocked except by creatures with flying". Bot2's Lightning Bolt can't target it.
+# It attacks on turn 3: Bot2's Giant Spider has reach, not flying (the ruling), and can't block it; the Ornithopter, flying, does.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Silhana Ledgewalker
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Black Lotus
+Mox Ruby
+Giant Spider
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Silhana Ledgewalker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Silhana Ledgewalker)
+[T3 Bot1.Main1]
+Bot1.Attack(Silhana Ledgewalker > Bot2)
+! Bot2.Block(Giant Spider > Silhana Ledgewalker)
+Bot2.Block(Ornithopter > Silhana Ledgewalker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Silhana Ledgewalker.Damage = 0
+Bot1.Battlefield.Silhana Ledgewalker.Keywords = Hexproof
+Bot2.Battlefield.Ornithopter.Damage = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Bequeathal",
+  "manaCost": "{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen enchanted creature dies, you draw two cards."
+}

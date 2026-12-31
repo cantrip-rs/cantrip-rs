@@ -1,0 +1,36 @@
+# Mirrorshell Crab channel (CR 118.12a, 701.6): it counters an activated ability. Bot2 has no mana to pay {3}, so Prodigal
+# Sorcerer's damage never happens; the Crab is in the graveyard as a cost.
+
+[Bot1 Deck]
+Black Lotus
+Mirrorshell Crab
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Target: Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Mirrorshell Crab.Activate(Target: Stack.Prodigal Sorcerer)
+? Bot1.Graveyard.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Stack.Count = 0

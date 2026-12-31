@@ -1,0 +1,36 @@
+# Kenku Artificer reads "Homunculus" from its own text (CR 612, 400.7a): Artificial Evolution changes the creature spell's
+# Homunculus to Goblin, so the artifact becomes a 0/0 Goblin artifact creature.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Kenku Artificer
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Kenku Artificer.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Kenku Artificer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Homunculus)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+
+[Expect]
+Bot1.Battlefield.Mox Sapphire.Subtypes = Goblin
+Bot1.Battlefield.Mox Sapphire.Power = 3

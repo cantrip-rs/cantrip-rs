@@ -225,7 +225,8 @@ internal static class TacticsBoard
                 {
                     RequestId = check.RequestId,
                     Selected = check.Selected,
-                    Verdict = Cantrip.Client.Presentation.FixtureTransport.StandInVerdict(prompt, check.Selected),
+                    Players = check.Players,
+                    Verdict = Cantrip.Client.Presentation.FixtureTransport.StandInVerdict(prompt, [.. check.Selected, .. check.Players.Select(player => new ViewHandle(-player))]),
                 });
             }
 

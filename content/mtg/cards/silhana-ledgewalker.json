@@ -1,0 +1,11 @@
+{
+  "name": "Silhana Ledgewalker",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nThis creature can't be blocked except by creatures with flying.",
+  "keywords": [
+    "Hexproof"
+  ]
+}

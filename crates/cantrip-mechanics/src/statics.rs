@@ -1761,7 +1761,8 @@ pub fn spells_you_cast(_: &dyn Query, asker: &Asker, _: ObjectId, caster: Player
 
 /// "You may cast creature spells as though they had flash" (CR 702.8a, 601.3) as a `CardDef::flash_rules` entry: each creature spell
 /// the source's controller casts, from whatever zone, judged as the card that would be cast; a noncreature spell is not affected and
-/// no opponent's spell is. Prophet of Kruphix and Vivien, Champion of the Wilds print it.
+/// no opponent's spell is. Prophet of Kruphix and Vivien, Champion of the Wilds print it, and "each creature spell you cast" has
+/// emerge by it, as a `SpellAlternative::applies` (Herigast, Erupting Nullkite).
 pub fn creature_spells_you_cast(q: &dyn Query, asker: &Asker, card: ObjectId, caster: PlayerId) -> bool {
     caster == asker.controller && q.chars(card).is(CardType::Creature)
 }

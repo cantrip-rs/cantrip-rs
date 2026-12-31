@@ -1,0 +1,39 @@
+# "Any time you could mulligan": having used one Serum Powder, Bot1 is still at its declaration (CR 103.5b), and uses the one it
+# drew. The fourteen cards of both hands are exiled, and nothing goes on the bottom: it has taken no mulligan. Of the third hand
+# the Leyline begins the game on the battlefield (CR 103.6a). Bot2 keeps, its own Powder still in its library.
+
+[Opening]
+Chooser: Bot1
+
+[Bot1 Deck]
+Serum Powder
+Leyline of Sanctity
+Island x5
+Swamp x6
+Serum Powder
+Leyline of Sanctity
+Forest x12
+
+[Bot2 Deck]
+Plains x7
+Serum Powder
+Plains x12
+
+[Actions]
+Bot1.PlayFirst
+Bot1.Accept
+? Bot1.Hand = Serum Powder; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot1.Accept
+? Bot1.Hand = Forest; Forest; Forest; Forest; Forest; Forest; Leyline of Sanctity
+Bot1.Keep
+Bot2.Keep
+Bot1.Accept
+[T1 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Leyline of Sanctity
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 6
+Bot1.Shuffles = 0
+Exile = Island; Island; Island; Island; Island; Leyline of Sanctity; Serum Powder; Serum Powder; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot2.Hand.Count = 7

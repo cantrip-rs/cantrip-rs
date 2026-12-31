@@ -18,11 +18,11 @@ use crate::mana::spending::{self, Spending};
 use crate::mana::yields::{effect_productions_as, producible_types};
 use crate::pay::mana::{ability_payment, restriction_from, spell_payment};
 use crate::pay::offer::{
-    can_pay_other_as, imposed_any, imposed_payable, Judged, life_by_payment, mana_ability_payable, takes_a_permanent,
+    imposed_any, imposed_payable, Judged, life_by_payment, mana_ability_payable, takes_a_permanent,
 };
 use crate::pay::bans::{life_fixed, life_restricted, payable_life_for};
 use crate::pay::offer::{pays_permanents, source_counter_x_cost};
-use crate::pay::window::{ManaWindow, UnderWay};
+use crate::pay::window::{card_mana_abilities, ManaWindow, UnderWay};
 use crate::special::{granted_special_actions, SPECIAL_ACTION_LIMIT};
 
 /// Whether `player` could pay `total`, a declaration's total cost to attack (CR 508.1h-j), with `a`, what they have to pay
@@ -214,8 +214,8 @@ pub(crate) struct More {
     pub(super) symbol_budget: SymbolBudget,
     /// The mana abilities that each turn one mana into one other, as often as there is mana to pay them (`Filter`).
     filters: Vec<Filter>,
-    /// The cards in their hand some mana ability of which is counted (Elvish Spirit Guide's "Exile this card from your hand"), and those
-    /// of it or of a graveyard that another's takes (`Repeat::Card`): one of them being cast, or whose own ability is being
+    /// The cards in their hand or graveyard some mana ability of which is counted (Elvish Spirit Guide's "Exile this card from your
+    /// hand"), and those of either that another's takes (`Repeat::Card`): one of them being cast, or whose own ability is being
     /// activated, makes no mana for that (`Available::apart_from`).
     cards: Vec<ObjectId>,
 }
@@ -503,13 +503,13 @@ impl Available {
                     && !cx.permanents_of(player).into_iter().any(|of| any(of, |def| def.cost.parts.chooses_permanents_to(pay::Act::Tap))))
     }
 
-    /// The cards in their hand that make some of it (`More::cards`).
+    /// The cards in their hand and graveyard that make some of it (`More::cards`).
     fn cards(&self) -> &[ObjectId] {
         self.more.as_ref().map_or(&[], |m| &m.cards)
     }
 
-    /// It without the mana of `card`, a card in the player's hand being cast or whose own ability is being activated (CR 601.2a,
-    /// 602.2a: it has left the hand, or is to pay for that, before any mana ability is activated): `None` where it makes none, or
+    /// It without the mana of `card`, a card in the player's hand or graveyard being cast or whose own ability is being activated (CR
+    /// 601.2a, 602.2a: it has left that zone, or is to pay for that, before any mana ability is activated): `None` where it makes none, or
     /// where a permanent is left out already (`skip`).
     pub(crate) fn apart_from(&self, cx: &Cx, player: PlayerId, card: ObjectId) -> Option<Available> {
         if self.skip != ObjectId::NONE || !self.cards().contains(&card) {
@@ -1554,9 +1554,10 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
             kept.extend_from_slice(&alternatives);
         }
     }
-    // The mana abilities of the cards in their hand (CR 113.6, 605.1a: Elvish Spirit Guide's "Exile this card from your hand"): a
-    // source each, as a permanent is, whose one use takes the card. None for a card played with the mana of lands alone.
-    let mut cards = if viewer == player && !lands_only { hand_sources(cx, player, skip, window, &changers, &forbidders, &under_way, &mut too_many) } else { Vec::new() };
+    // The mana abilities of the cards in their hand, for one who knows them, and in their graveyard (CR 113.6, 605.1a: Elvish Spirit
+    // Guide's "Exile this card from your hand", Jack-o'-Lantern's from the graveyard): a source each, as a permanent is, whose one
+    // use takes the card. None for a card played with the mana of lands alone.
+    let mut cards = if lands_only { Vec::new() } else { card_sources(cx, player, viewer == player, skip, window, &changers, &forbidders, &under_way, &mut too_many) };
     if card_takers {
         // A mana ability that draws or mills may bring a card for one of these to take (Millikin's for Molt Tender): which, nobody knows.
         too_many |= moves_unknown_cards(cx, player);
@@ -1814,63 +1815,36 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
     available
 }
 
-/// The mana abilities `player` could activate of cards in their hand (CR 113.6, 605.1a: Elvish Spirit Guide's), as the menu of
-/// mana abilities offers them (`mana_ability_options_as`), but for one whose mana they may be short of, which is judged with the
-/// rest of it: each card with its alternatives, one of which is made as its cost takes the card. `unknown` is set where one
-/// makes mana its text doesn't state, or has a cost announced as it is paid, as a permanent's does. Nothing but a look at the
-/// cards of the hand where none has one.
+/// The mana abilities `player` could activate of cards in their hand (where `hand`) and their graveyard (CR 113.6, 605.1a: Elvish
+/// Spirit Guide's, Jack-o'-Lantern's), as the menu of mana abilities offers them (`mana_ability_options_as`), but for one whose
+/// mana they may be short of, which is judged with the rest of it: each card with its alternatives, one of which is made as its
+/// cost takes the card. `unknown` is set where one makes mana its text doesn't state, or has a cost announced as it is paid, as a
+/// permanent's does.
 #[allow(clippy::too_many_arguments)]
-fn hand_sources(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaWindow, changers: &[ObjectId], forbidders: &[ObjectId], under_way: &UnderWay, unknown: &mut bool) -> Vec<unsure::Uses> {
-    let mut sources = Vec::new();
-    for &id in cx.s().zone(Zone::hand(player)) {
-        let card = cx.s().obj(id).card;
-        if !cx.cards().hand_mana[card.0 as usize] || skip == Some(id) {
-            continue;
+fn card_sources(cx: &Cx, player: PlayerId, hand: bool, skip: Option<ObjectId>, window: ManaWindow, changers: &[ObjectId], forbidders: &[ObjectId], under_way: &UnderWay, unknown: &mut bool) -> Vec<unsure::Uses> {
+    let mut sources: Vec<unsure::Uses> = Vec::new();
+    card_mana_abilities(cx, player, hand, skip, window, changers, forbidders, under_way, Judged::Nested, |id, chars, index, ability, def, cost| {
+        let k = u32::from(def.adds_any);
+        *unknown |= def.mana.is_some() || def.adds.0.iter().all(|&n| n == 0) && k == 0 || cost.mana.has_phyrexian() || cost.mana.twobrid != [0; 5] || !changers.is_empty() && !cost.mana.is_zero();
+        let each = Alternative {
+            snow: chars.supertypes.snow,
+            fixed: def.adds.0,
+            k,
+            types: if k > 0 { any_types(cx, id, player, def, None, ability, index) } else { 0 },
+            combination: k > 1 && !def.any_color,
+            restriction: def.restricted.filter(|r| r.limits()).map(|r| restriction_from(cx, id, r, None)),
+            cost: ManaCost { x: 0, ..cost.mana },
+            source: ability_payment(cx, id, chars, false, CostSymbols::of(&cost.mana)),
+            tapped: false,
+            taps: None,
+            ..Alternative::tapping(Tap::Bends)
+        };
+        match sources.last_mut().filter(|uses| uses.id == id) {
+            Some(uses) if uses.own.contains(&each) => {}
+            Some(uses) => uses.own.push(each),
+            None => sources.push(unsure::Uses { own: vec![each], ..unsure::Uses::of(id) }),
         }
-        let chars = cx.chars(id);
-        let mut alternatives: Vec<Alternative> = Vec::new();
-        for (index, ability) in cx.card(card).abilities.iter().enumerate() {
-            let AbilityDef::Activated(def) = ability else { continue };
-            let ability = AbilityRef { card, index: index as u8 };
-            if !def.is_mana_ability()
-                || !window.allows(def)
-                || def.from != ZoneKind::Hand
-                || static_rules::activation_barred(cx, forbidders, player, id, def)
-                || !under_way.abilities.is_empty() && under_way.bars(cx, id, &chars, index, ability, def)
-            {
-                continue;
-            }
-            let cost = mana_activation_cost(cx, changers, player, Costed::Ability(id, ability, None), def);
-            if !can_pay_other_as(cx, &cost_asker(cx, player, id, &chars, index, ability, None, def, &cost), &cost, Judged::Nested, Some(CostFor::ManaAbility))
-                || def.condition.is_some_and(|condition| {
-                    !condition(cx, &Asker::ability(id, player, AbilityInstance { ability, acquisition: instance_nth(cx, id, &chars, index) }, None))
-                })
-            {
-                continue;
-            }
-            let k = u32::from(def.adds_any);
-            *unknown |= def.mana.is_some() || def.adds.0.iter().all(|&n| n == 0) && k == 0 || cost.mana.has_phyrexian() || cost.mana.twobrid != [0; 5] || !changers.is_empty() && !cost.mana.is_zero();
-            let each = Alternative {
-                snow: chars.supertypes.snow,
-                fixed: def.adds.0,
-                k,
-                types: if k > 0 { any_types(cx, id, player, def, None, ability, index) } else { 0 },
-                combination: k > 1 && !def.any_color,
-                restriction: def.restricted.filter(|r| r.limits()).map(|r| restriction_from(cx, id, r, None)),
-                cost: ManaCost { x: 0, ..cost.mana },
-                source: ability_payment(cx, id, &chars, false, CostSymbols::of(&cost.mana)),
-                tapped: false,
-                taps: None,
-                ..Alternative::tapping(Tap::Bends)
-            };
-            if !alternatives.contains(&each) {
-                alternatives.push(each);
-            }
-        }
-        if !alternatives.is_empty() {
-            sources.push(unsure::Uses { own: alternatives, ..unsure::Uses::of(id) });
-        }
-    }
+    });
     sources
 }
 
