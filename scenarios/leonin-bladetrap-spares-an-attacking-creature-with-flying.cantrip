@@ -1,0 +1,45 @@
+# Leonin Bladetrap activated while Storm Crow (1/2 flying) attacks: the Crow has flying, so it is not dealt the 2 damage and survives.
+# Nothing blocks it (Bot2 has no creatures), so it deals 1 to Bot2 (20 to 19). The Bladetrap is in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Leonin Bladetrap
+Storm Crow
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Storm Crow.Cast
+Bot1.Hand.Leonin Bladetrap.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Storm Crow > Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Leonin Bladetrap.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Leonin Bladetrap
+Bot1.Battlefield.Storm Crow.Power = 1
+Bot2.Life = 19
