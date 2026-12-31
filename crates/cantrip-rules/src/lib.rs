@@ -40,6 +40,9 @@ mod delayed_capture_tests;
 mod rebound_hand_tests;
 mod takeback;
 mod required;
+mod restart;
+#[cfg(test)]
+mod restart_tests;
 mod speculate;
 #[cfg(test)]
 mod speculate_tests;
@@ -643,7 +646,7 @@ pub use advice::{activation_alternative, activation_costs, cast_face_of, cast_to
 pub use permissions::{exile_cast_texts, permission_taken};
 pub use special::{mana_special_action, own_special_actions, own_special_action_cost, OwnSpecialAction, revealed_companion, special_action_costs};
 pub use validate::{as_asked, check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, target_verdict, first_obliged_answer, first_choices, attack_targets};
-pub use turn::eligible_companions;
+pub use turn::{eligible_companions, REVEAL_COMPANION};
 pub use layers::{ApplyContract, apply_contract_check, chars, control_order, live, summoning_sick};
 
 /// The text a run reads where it is not the resolving ability's (`Game::effect_words`): its source, its words, and the number
@@ -654,8 +657,13 @@ pub(crate) type EffectText = (ObjectId, Words, u32, Option<PlayerId>);
 pub struct Game {
     pub state: GameState,
     /// The event history (`cantrip_api::history`): every event since the game began, in order, with its serial,
-    /// turn, step and cause. Cut back only with the journal, when a run is redone.
+    /// turn, step and cause. Cut back only with the journal, when a run is redone. A game that was restarted (CR 728) is another
+    /// game, whose history begins there: this is all the rules and the cards ever read, so no question of the past reaches further.
     pub log: Vec<Record>,
+    /// The events of the games that ended as this one was restarted, end to end, each game's serials its own: what the game-log tree
+    /// and those who watch a game (the host, a seat's knowledge) go through on their way here, and no rule reads. As many as
+    /// `GameState::began` says. Empty, and nothing allocated, in a game that never was restarted.
+    pub past: Vec<Record>,
     /// The game log as the search tree, and the node the working state is at (`tree`).
     pub tree: tree::Tree,
     pub at: tree::NodeId,
@@ -912,6 +920,7 @@ impl Clone for Game {
         Game {
             state: self.state.clone_with_journal(),
             log: self.log.clone(),
+            past: self.past.clone(),
             tree: self.tree.clone(),
             at: self.at,
             cards: self.cards,
@@ -935,6 +944,7 @@ impl Game {
         Game {
             state: self.state.clone(),
             log: self.log.clone(),
+            past: self.past.clone(),
             tree: tree::Tree::new(),
             at: tree::NodeId::ROOT,
             cards: self.cards,
@@ -1169,7 +1179,7 @@ impl Game {
             t.priority = chooser;
         });
 
-        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
+        let mut game = Game { state, log: Vec::new(), past: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
         // CR 103.2b: the companion chosen as the deck was built is revealed once the starting player is known, if the starting
         // deck - the library as dealt - fulfils its condition; one that doesn't is a sideboard card, and nothing is said of it.
         for (p, id) in companions {
@@ -1266,7 +1276,7 @@ impl Game {
                 return;
             }
             // RX-1: a game as long as the engine records is a draw, between two frames, so that no frame is left half done.
-            if self.log.len() >= self.max_events {
+            if self.recorded() >= self.max_events {
                 let mut cx = Cx { g: self, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
                 ops::end_game(&mut cx, Outcome::Draw);
                 cx.record(Event::GameDrawn { reason: DrawReason::EventLimit });
@@ -1299,6 +1309,7 @@ impl Game {
             // for another position it is none.
             self.declaring.clear();
             self.one_event = OneEvent::NONE;
+            let began = self.state.began;
             let (flow, asked_at) = {
                 let mut cx = Cx { g: self, frame: at, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
                 let flow = match kind {
@@ -1320,7 +1331,9 @@ impl Game {
                         cx.g.check = StateCheck { depth: 1, resolving, due: carried, open: false, done: carried, judged: false, replacement_callback: false, unsettled: false };
                         let flow = resolve::resolve(&mut cx);
                         let check = std::mem::replace(&mut cx.g.check, StateCheck::NONE);
-                        if check.due {
+                        // What changed before the resolution restarted the game (CR 728) is no matter for the state triggers of a game
+                        // that is over; the new one's opening comes first.
+                        if check.due && cx.s().began == began {
                             match flow {
                                 Ok(_) => settle::state_triggers_now(&mut cx),
                                 // A staged run stopped at its question keeps what it did (`Game::ask_then`): the change is
@@ -1404,8 +1417,8 @@ impl Game {
                         assert!(probe == before, "a rollback did not restore the state: some write was not journalled");
                     }
                     // A staged run that stopped with nothing to ask (a cost a player who left would have paid, CR 800.4f)
-                    // goes on at its next stage.
-                    if self.state.agenda.get(at).is_some_and(|f| f.staged && f.pending.is_none()) {
+                    // goes on at its next stage. One that restarted the game (CR 728) waits for the new one's opening.
+                    if self.state.agenda.get(at).is_some_and(|f| f.staged && f.pending.is_none()) || self.state.began != began {
                         continue;
                     }
                     return;
@@ -1460,7 +1473,7 @@ impl Game {
             (here, &self.log[..0])
         } else {
             let log_mark = self.state.agenda[at].log_mark as usize;
-            ((here.0, log_mark), &self.log[log_mark..])
+            ((here.0, self.past.len() + log_mark), &self.log[log_mark..])
         };
         let child = self.tree.add(self.at, (request, player, answer.clone()), child_start, displaced);
 
@@ -1503,7 +1516,7 @@ impl Game {
             // its length and that tail are what can change; copying the whole history at every answer made a long
             // game quadratic (a 256-round loop to a draw took a minute).
             let from = self.tree.start(child).1;
-            let (state, len, tail) = (self.state.clone(), self.log.len(), self.log[from.min(self.log.len())..].to_vec());
+            let (state, len, tail) = (self.state.clone(), self.recorded(), self.recorded_from(from));
             // The journal as the answer wrote it, from where the child began: coming back down journals each write's
             // undo entry again from the entry that redoes it (`GameState::step_forward`), and the journal made again
             // must undo to the same states as the one written, entry by entry.
@@ -1511,10 +1524,10 @@ impl Game {
             let mut written = self.state.clone_with_journal_from(child_mark);
             let parent = self.tree.parent(child).expect("a parent");
             self.goto(parent);
-            assert_eq!(self.log.len(), here.1, "going back up to the node the answer was given at did not restore its history");
+            assert_eq!(self.recorded(), here.1, "going back up to the node the answer was given at did not restore its history");
             self.goto(child);
             assert!(
-                self.state == state && self.log.len() == len && self.log[from.min(len)..] == tail[..],
+                self.state == state && self.recorded() == len && self.recorded_from(from) == tail,
                 "moving through the game tree did not restore the position"
             );
             let mut redone = self.state.clone_with_journal_from(child_mark);
@@ -1539,9 +1552,47 @@ impl Game {
         self.verify && (self.state.objects.len() <= VERIFY_EVERY_ONE_UP_TO || tick % VERIFY_STRIDE == 0)
     }
 
-    /// Where the working state's path ends now: the journal mark and the history's length.
+    /// Where the working state's path ends now: the journal mark and how many events have been recorded.
     fn marks(&self) -> (Mark, usize) {
-        (self.state.mark(), self.log.len())
+        (self.state.mark(), self.recorded())
+    }
+
+    /// How many events have been recorded, those of the games before a restart included (`past`): a place on the game-log tree's
+    /// path, or in what one who watches the game has been told.
+    pub fn recorded(&self) -> usize {
+        self.past.len() + self.log.len()
+    }
+
+    /// The event at the place `at` (`recorded`), whichever game it is of.
+    pub fn recorded_at(&self, at: usize) -> Option<&Record> {
+        self.past.get(at).or_else(|| self.log.get(at.checked_sub(self.past.len())?))
+    }
+
+    /// The events from the place `from` (`recorded`) on, whichever game they are of.
+    pub fn recorded_from(&self, from: usize) -> Vec<Record> {
+        let (past, log) = (&self.past[from.min(self.past.len())..], &self.log[from.saturating_sub(self.past.len()).min(self.log.len())..]);
+        [past, log].concat()
+    }
+
+    /// Takes the events from the place `from` (`recorded`) on off the history.
+    fn split_history(&mut self, from: usize) -> Vec<Record> {
+        if from >= self.past.len() {
+            return self.log.split_off(from - self.past.len());
+        }
+        let mut events = self.past.split_off(from);
+        events.append(&mut self.log);
+        events
+    }
+
+    /// Parts the history between the present game and those before it as the state says it is parted (`GameState::began`), after the
+    /// game-log tree has moved the two across a restart.
+    fn part_history(&mut self) {
+        let began = self.state.began.records as usize;
+        if self.past.len() == began {
+            return;
+        }
+        self.past.append(&mut self.log);
+        self.log = self.past.split_off(began);
     }
 
     /// Moves the working state to `target` through the tree (`tree`): undoes up to the common ancestor and redoes down
@@ -1558,15 +1609,18 @@ impl Game {
         for &node in from[shared..].iter().rev() {
             let (mark, events_from) = self.tree.start(node);
             let redos = self.state.step_back(mark);
-            let events = self.log.split_off(events_from);
+            let events = self.split_history(events_from);
             self.log.extend_from_slice(self.tree.displaced(node));
+            self.part_history();
             self.tree.put_away(node, redos, events);
         }
         for &node in &to[shared..] {
             let (redos, events) = self.tree.take_back(node);
             self.state.step_forward(redos);
-            self.log.truncate(self.tree.start(node).1);
+            // What the node's run threw away was recorded since that run began, so in the game it began in.
+            self.log.truncate(self.tree.start(node).1 - self.past.len());
             self.log.extend(events);
+            self.part_history();
         }
         self.at = target;
         // Searches that waited where the game was are none of the position it is at now.
@@ -1684,8 +1738,8 @@ impl Game {
         let floor = Mark(waiting.unwrap_or(self.state.mark().0));
         let state = self.state.clone_with_journal_from(floor);
         let root = self.tree.next();
-        let tree = tree::Tree::rooted(root, (state.mark(), self.log.len()));
-        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
+        let tree = tree::Tree::rooted(root, (state.mark(), self.recorded()));
+        Game { state, log: self.log.clone(), past: self.past.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
     }
 
     /// Gives the game's generator another seed (`GameState::reseed`): a fork for search that must not shuffle or roll
@@ -5268,6 +5322,11 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn end_the_combat_phase(&mut self) -> Result<(), Suspend> {
         turn::end_the_combat_phase(self).map_err(|_| Suspend)
+    }
+
+    fn restart_then(&mut self, next: u16, left_in_exile: &[ObjectId]) -> Suspend {
+        restart::restart(self, next, left_in_exile);
+        Suspend
     }
 
     fn lose_game(&mut self, player: PlayerId) {

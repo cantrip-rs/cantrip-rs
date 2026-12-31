@@ -105,6 +105,9 @@ impl GameState {
             commander: _,
             outside_supply: _,
             minimum_deck_size: _,
+            // Of the game: no mana ability restarts one.
+            began: _,
+            ended: _,
             // No part of the position: derived from it, a count of the game's, or set only for the length of a question.
             loop_index: _,
             next_request: _,

@@ -5699,6 +5699,18 @@ impl Player {
         }
     }
 
+    /// This player as they begin the game this one is restarted as (CR 728.1): with the starting life total and hand sizes they
+    /// began this one with (CR 103.4, 103.5), and nothing else. A player who has left stays out of it.
+    pub fn restarting(&self) -> Player {
+        Player {
+            starting_hand_size: self.starting_hand_size,
+            maximum_hand_size: self.maximum_hand_size,
+            manual_mana: self.manual_mana,
+            lost: self.lost,
+            ..Player::starting(self.starting_life)
+        }
+    }
+
     /// Poison counters (CR 122.1f).
     pub fn poison(&self) -> u32 {
         self.poison

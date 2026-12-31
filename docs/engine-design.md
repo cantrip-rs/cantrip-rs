@@ -2668,6 +2668,42 @@ words besides; nothing bounds what it keeps but `MAX_GAME_EVENTS`. The fingerpri
 object's row hash is kept from one priority to the next while the row is the same (`loops::row`). A normal game pays a
 fingerprint per priority with something on the stack but the first two of each run, and a count per read of the history.
 
+### A restarted game
+
+One card restarts the game (CR 728, Karn Liberated). `Game::restart_then(next, left_in_exile)` is called by a resolving spell or ability
+written in stages, as `ask_then` is: the game ends with nobody having won, lost or drawn it, the opening of a new one runs (`turn::opening`, the
+one every game has), and the resolution goes on at stage `next` just before the first untap step (728.4), its frame having waited under the
+opening's. What it triggers then waits for the first upkeep as any trigger does.
+
+"No actions taken in the restarted game apply to the new game" is decided in two places and nowhere else:
+
+- **The state: `GameState::restart`.** The new game is `GameState::new`, not the old state cleaned up, so a field added later is
+  reset without anyone thinking of it. What does pass over is named in one list, `keep_across_games`: what was fixed at the deal, the arenas
+  that only grow and are read by index (the old objects' rows and last-known information, so that no id is used twice and the ability
+  that is resolving can still name its source), the generator, the counters that must not repeat, and the journal. Of each player,
+  `Player::restarting` keeps how they start a game. `GameState::began` says where the game began: how many events and how many objects there
+  were before it, and which seats had left and so are not in it (`players_at_start`, `opponents_ever`).
+- **The history: `Game::log`.** The ended game's events move to `Game::past`, and the log begins again at serial 0. Everything that asks about
+  the past reads the log, so no card, count, "this turn" or once-each-game limit has to know that there was a restart. `past` is
+  for what goes through a game rather than asks about it: the game-log tree, the host's telling of events, a seat's knowledge. They
+  count places in both together (`Game::recorded`, `recorded_at`, `recorded_from`).
+
+It is one journal entry, `Undo::Restarted`, which holds the other game and trades places with it, so rolling back, `Game::goto` and a
+search's fork go through a restart as through any write; `goto` then parts the events between `past` and `log` where `began` says. A game that
+was never restarted has an empty `past`, and asks for nothing more than its length.
+
+`cantrip-rules/src/restart.rs` does what the rules say of the cards. Each card of a player still in the game, wherever it is - phased out, face
+down, under another player's control, a component of a merged permanent, brought in from outside the game (728.2) - is a new object in its
+owner's library, a commander in the command zone, an Attraction in its deck; a card outside the game stays there; tokens, copies, emblems (but those
+a variant's players begin with) and dungeons are gone. New ids go by card, not by where each was, so that they say nothing. A card left
+in exile (728.5) is a new object there with the old one's `ExileLink`, which is how `exiled_with` finds it at the later stage. The companion is chosen
+anew (CR 103.2b), since the deck may have changed: each player whose deck allows one is asked (`turn::REVEAL_COMPANION`), where a first
+game's choice was made as the deck was built.
+
+Outside the rules: to a table it is the same game of the match (`GameRestartedEvent`, docs/host-protocol.md). A seat's `Knowledge` forgets every
+hidden card and which card is which, keeping only what it has seen each opponent's deck hold, and a search's worlds deal the new
+game's cards alone (`worlds::roots`, from `began.objects`).
+
 ### Payments as parts
 
 **The owner's decisions.** These stand over everything below.

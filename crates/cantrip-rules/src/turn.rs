@@ -28,6 +28,15 @@ const REVEAL_FROM_OPENING_HAND: Question = Question::new(
     "Keep it hidden",
 );
 
+/// What a player with a companion their deck allows is asked as a restarted game begins (CR 103.2b, 728.1).
+pub const REVEAL_COMPANION: Question = Question::new(
+    "RevealCompanion",
+    "Reveal {source} as your companion?",
+    "It stays outside the game either way. If you do, everyone sees it, and you may put it into your hand later",
+    "Reveal it",
+    "Don't reveal it",
+);
+
 /// Shuffles a zone with the state's own generator (Fisher-Yates).
 pub fn shuffle(state: &mut GameState, zone: Zone) {
     let mut cards: Vec<ObjectId> = state.zone(zone).to_vec();
@@ -543,14 +552,15 @@ fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
 /// The mulligans of `taken` that count (CR 103.5c): in a multiplayer game the first is free, putting no card on the
 /// bottom and not counting toward the number a player may take. That is how many cards the last of them put on the bottom.
 fn counted_mulligans(s: &GameState, taken: u8) -> u8 {
-    if s.players.len() >= 3 { taken.saturating_sub(1) } else { taken }
+    if s.players_at_start() >= 3 { taken.saturating_sub(1) } else { taken }
 }
 
 /// The start of the game (CR 103): who goes first, the opening hands, mulligans.
 pub fn opening(cx: &mut Cx) -> R<Flow> {
     // A scenario's fixed deal has dealt and kept the hands already, and goes straight to the opening-hand actions.
     let dealt = cx.s().seats().all(|p| cx.s().player(p).kept);
-    if !dealt {
+    // Nor is it chosen who starts a restarted game (CR 728.1a, `restart`).
+    if !dealt && !cx.s().restarted() {
         let chooser = cx.s().turn.starting;
         let candidates: Vec<PlayerId> = cx.s().seats().collect();
         if let Answer::Player(first) =
@@ -564,7 +574,7 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
     let order: Vec<PlayerId> = cx.s().apnap().collect();
-    reveal_companions(cx, &order);
+    reveal_companions(cx, &order)?;
     if !dealt {
         // CR 103.5: each player draws their starting hand size, seven unless a variant says otherwise.
         for &p in &order {
@@ -717,8 +727,24 @@ fn reveal_from_opening_hand(cx: &mut Cx, p: PlayerId) -> R<()> {
 /// companion they chose as their deck was built, if their starting deck fulfils its condition (`Game::new` judged it as the
 /// deck was dealt). The card stays outside the game, revealed (`Player::companion`). Nothing is asked: the choice was made at
 /// deck building, so no question - or its absence - says anything of a player's sideboard.
-fn reveal_companions(cx: &mut Cx, order: &[PlayerId]) {
+///
+/// As a restarted game begins the choice is made anew (CR 728.1): a card brought into the game before is in the deck now, so another
+/// card's condition may be the one the deck fulfils, or none. Each player with such a card is asked of each until they reveal one,
+/// and only they know that they are asked (`cantrip_host::session`, `asked_in_secret`).
+fn reveal_companions(cx: &mut Cx, order: &[PlayerId]) -> R<()> {
     for &p in order {
+        if cx.s().restarted() && !cx.s().player(p).lost {
+            for card in eligible_companions(cx, p) {
+                match cx.ask_rule(p, RequestKind::May { source: card, purpose: Purpose::Ask(&REVEAL_COMPANION) })? {
+                    Some(Answer::Yes) => {
+                        cx.st().update_player(p, |pl| pl.companion_to_reveal = Some(card));
+                        break;
+                    }
+                    Some(_) => {}
+                    None => break,
+                }
+            }
+        }
         let Some(card) = cx.s().player(p).companion_to_reveal else { continue };
         cx.st().update_player(p, |pl| pl.companion_to_reveal = None);
         // A player who has left reveals nothing (CR 800.4a).
@@ -728,6 +754,7 @@ fn reveal_companions(cx: &mut Cx, order: &[PlayerId]) {
         cx.st().update_player(p, |pl| pl.companion = Some(card));
         cx.record(Event::Revealed { player: p, card });
     }
+    Ok(())
 }
 
 /// The cards with companion `player` owns outside the game whose condition their starting deck - their library and hand, before
@@ -756,7 +783,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
     let active = turn.active;
     if turn.step() != Step::Untap {
         // CR 103.8a skips the first draw STEP, including its triggers and priority, not just its draw action.
-        let first_draw = turn.step() == Step::Draw && turn.number == 1 && active == turn.starting && cx.s().players.len() == 2 && !turn.phase_additional;
+        let first_draw = turn.step() == Step::Draw && turn.number == 1 && active == turn.starting && cx.s().players_at_start() == 2 && !turn.phase_additional;
         // That is the game's rule and no effect: it leaves no choice, and uses up no effect that would skip the step.
         if first_draw || (matches!(turn.step(), Step::Upkeep | Step::Draw) && skip_step(cx, active, turn.step())?) {
             return Ok(Flow::Done);

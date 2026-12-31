@@ -2352,6 +2352,16 @@ pub trait Game: Query {
     /// cleanup step when it is ended during one. Abilities that trigger from here on go on the stack in that cleanup step,
     /// and players then get priority, with another cleanup step after it (725.1f, 514.3a).
     fn end_the_turn(&mut self) -> Result<(), Suspend>;
+    /// "Restart the game, leaving in exile [`left_in_exile`]" (CR 728), from a resolving spell or ability written in stages, as
+    /// `ask_then` is: this game ends, nobody winning, losing or drawing it, and every player still in it starts a new one, the
+    /// controller of the spell or ability first (728.1a). The resolution goes on at stage `next` once the new game's hands are
+    /// kept and its opening-hand actions taken, just before the first turn's untap step (728.4).
+    ///
+    /// Nothing of this game reaches the new one: no effect, counter, designation, emblem or waiting ability, no object, no turn
+    /// and no event of its history. Each player's cards are their deck again, wherever they were and whoever brought them into
+    /// the game (728.2). Of a card left in exile (728.5) there is a new object there, exiled with what the old one was
+    /// (`Query::exiled_with`), which is how the stages after find it.
+    fn restart_then(&mut self, next: u16, left_in_exile: &[ObjectId]) -> Suspend;
     /// "End the combat phase" (CR 725.2), from a resolving spell or ability, if the game is in a combat phase (nothing
     /// happens outside one, 725.2g): triggered abilities waiting to be put on the stack cease to exist (725.2a); every object
     /// on the stack is exiled, the resolving one included (725.2b), so the spell or ability that ends the phase does not go

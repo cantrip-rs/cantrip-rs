@@ -1272,6 +1272,8 @@ impl<'s> Run<'s> {
                 continue;
             }
 
+            // A game restarted (CR 728) counts its turns again.
+            self.since = self.since.min(self.turn().max(1));
             self.fail_if_stuck()?;
 
             if let Some(ScriptStep::Wait(w)) = self.current()
@@ -1281,9 +1283,9 @@ impl<'s> Run<'s> {
                 // A line written under a step header waits from the step's beginning (or the latest answer, if later): what
                 // happened before it is no part of the window of a refusal written there.
                 if let Some(began) = self.game.log.iter().rposition(|r| matches!(r.event, Event::StepBegan { .. }))
-                    && began >= self.before.log
+                    && self.game.past.len() + began >= self.before.log
                 {
-                    self.before = Window { log: began, header: true, ..self.window() };
+                    self.before = Window { log: self.game.past.len() + began, header: true, ..self.window() };
                 }
                 self.next();
                 continue;
@@ -3606,7 +3608,7 @@ impl<'s> Run<'s> {
     /// The game as it stands, as a refusal's window opens at it.
     fn window(&self) -> Window {
         Window {
-            log: self.game.log.len(),
+            log: self.game.recorded(),
             stack: self.game.state.stack.iter().map(|i| i.serial).collect(),
             header: false,
             questions: self.questions,
@@ -3637,7 +3639,7 @@ impl<'s> Run<'s> {
             return true;
         }
         let triggers = matches!(verb, ScriptVerb::Modes | ScriptVerb::Target);
-        let records = self.game.log.get(window.log..).unwrap_or(&[]);
+        let records = self.game.recorded_from(window.log);
         // A declaration of attackers with banding among them, where the attacking player announces bands (CR 702.22c).
         let bands = verb == ScriptVerb::Choose
             && records.iter().any(|r| matches!(r.event, Event::Attacks { attacker, .. } if self.game.chars(attacker).keywords.has(Keyword::Banding)));
@@ -3697,7 +3699,7 @@ impl<'s> Run<'s> {
             return None;
         }
         let mana_ability = |ability: AbilityRef| matches!(g.cards.ability(ability), AbilityDef::Activated(d) if d.is_mana_ability());
-        let records = g.log.get(window.log..).unwrap_or(&[]);
+        let records = g.recorded_from(window.log);
         let point = records.iter().enumerate().any(|(at, r)| {
             match r.cause {
                 Cause::Spell(_) => return true,

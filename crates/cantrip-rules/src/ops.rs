@@ -9642,6 +9642,13 @@ pub fn end_game(cx: &mut Cx, outcome: Outcome) {
     cx.st().set_outcome(outcome);
 }
 
+/// Every face-down permanent and face-down spell is revealed to all players by its owner, as a game that is restarted ends (CR
+/// 708.9, 728.1): every seat may look at it from then on, though it is about to cease to exist.
+pub(crate) fn reveal_face_down(cx: &mut Cx) {
+    let revealed = face_down_to_reveal(cx, |_| true);
+    reveal_before_ceasing(cx, revealed);
+}
+
 /// The face-down permanents (phased out too) and face-down spells (CR 708.9) that `which` takes, each with its owner, who
 /// reveals it.
 fn face_down_to_reveal(cx: &Cx, which: impl Fn(&Obj) -> bool) -> Vec<(PlayerId, ObjectId)> {

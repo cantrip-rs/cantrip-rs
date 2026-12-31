@@ -514,7 +514,8 @@ impl StateDump {
                 }
             }
             // How they lost (CR 104.3), from the history: absent for a player who has not, or who left another way.
-            if let Some(reason) = game.log.iter().find_map(|r| match r.event {
+            // One who had left a game that was restarted (CR 728) lost that one.
+            if let Some(reason) = game.past.iter().chain(&game.log).find_map(|r| match r.event {
                 Event::GameLost { player, reason, .. } if player == p => Some(reason),
                 _ => None,
             }) {

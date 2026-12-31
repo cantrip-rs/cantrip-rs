@@ -856,6 +856,9 @@ pub enum Event {
     GameLost { player: PlayerId, reason: LossReason, had: Option<Had> },
     /// The game ended in a draw (CR 104.4), and why.
     GameDrawn { reason: DrawReason },
+    /// The game was restarted by a spell or ability `player` controlled (CR 728.1), who starts the new one: the last event of the
+    /// game that ended, which nobody won, lost or drew. No event of the new game's history, which begins after it.
+    GameRestarted { player: PlayerId },
     /// A hidden card was named by a question `player` was asked (the cards looked at by a scry or surveil, a library
     /// searched, an opponent's hand chosen from): from then on `player` knows what it is. Recorded only, as the answer
     /// is replayed, so the history says who has seen which hidden card.
@@ -1244,7 +1247,7 @@ impl Event {
             Event::CumulativeUpkeep { permanent, .. } | Event::EchoPaid { permanent, .. } => permanent == object,
             Event::Crewed { creature, vehicle, .. } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::PlayerCountersRemoved { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::VotingFinished { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
+            Event::LifeChange { .. } | Event::PlayerCountersRemoved { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::VotingFinished { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::GameRestarted { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
         }
     }
 }
@@ -1457,7 +1460,7 @@ impl EventMask {
             Event::Done { .. } => EventMask::DONE,
             Event::TurnEnded { .. } => EventMask::TURN_ENDED,
             Event::TurnBegan { .. } => EventMask::TURN_BEGAN,
-            Event::GameLost { .. } | Event::GameDrawn { .. } => EventMask::GAME_OVER,
+            Event::GameLost { .. } | Event::GameDrawn { .. } | Event::GameRestarted { .. } => EventMask::GAME_OVER,
             Event::ManaSpent { .. } | Event::SpentOnX { .. } => EventMask::MANA_SPENT,
             Event::Convoked { .. } => EventMask::CONVOKED,
             Event::Entered { .. } => EventMask::ENTERED,

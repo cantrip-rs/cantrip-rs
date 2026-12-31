@@ -242,6 +242,11 @@ what it shuffles instead - the cards on top before it end at the bottom - and `K
 put on top as it is shuffled in stays on top (a token Chaos Warp shuffles into a library, over the card it reveals). The
 draws or the library then show where the cards are. Once they are used up shuffles are random again.
 
+A game that is restarted (CR 728) shuffles each player's deck, in turn order from the player who starts it: `Keep` for one leaves the
+old library as it lay on top, so the new opening hand is its next seven cards, with the rest of that player's cards under it (hand,
+battlefield, graveyard, exile). The answers of the new game's opening are given with `BotN.Keep` and `BotN.Mulligan`, and its turns are
+numbered from 1 again: write a `Keep` line after the ability, then the new game's step headers.
+
 ## Starting life: `[Life]`
 
 A scenario that needs a player near death says so instead of playing the life away: a `[Life]` section gives a starting life
