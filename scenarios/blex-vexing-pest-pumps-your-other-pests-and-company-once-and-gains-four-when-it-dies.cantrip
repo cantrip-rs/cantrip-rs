@@ -1,0 +1,71 @@
+# Blex: Bot1's other Pests, Bats, Insects, Snakes and Spiders get +1/+1, a changeling Universal Automaton (all of them) only once;
+# Blex itself, Bot1's Grizzly Bears and Bot2's Snake (Coiled Tinviper) get nothing. When Blex dies Bot1 gains 4.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Black Lotus
+Blex, Vexing Pest
+Universal Automaton
+Grizzly Bears
+Terminate
+Island x14
+
+[Bot2 Deck]
+Gleemox x3
+Coiled Tinviper
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Blex, Vexing Pest.Cast(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Coiled Tinviper.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Universal Automaton.Power = 2
+? Bot1.Battlefield.Universal Automaton.Toughness = 2
+? Bot1.Battlefield.Blex, Vexing Pest.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Coiled Tinviper.Power = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Terminate.Cast(Blex, Vexing Pest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Universal Automaton.Power = 1

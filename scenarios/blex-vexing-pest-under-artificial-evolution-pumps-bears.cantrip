@@ -1,0 +1,40 @@
+# Artificial Evolution changes Snake to Bear on Blex (CR 612.2): Bot1's Grizzly Bears gets +1/+1.
+
+[Bot1 Deck]
+Gleemox x4
+Blex, Vexing Pest
+Grizzly Bears
+Artificial Evolution
+Island x14
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Blex, Vexing Pest.Cast(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Blex, Vexing Pest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Snake)
+Bot1.Modes(Bear)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
