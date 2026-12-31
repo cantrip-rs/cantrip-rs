@@ -1,0 +1,11 @@
+{
+  "name": "Isareth the Awakener",
+  "manaCost": "{1}{B}{B}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Deathtouch\nWhenever Isareth attacks, you may pay {X}. When you do, return target creature card with mana value X from your graveyard to the battlefield with a corpse counter on it. If that creature would leave the battlefield, exile it instead of putting it anywhere else.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
