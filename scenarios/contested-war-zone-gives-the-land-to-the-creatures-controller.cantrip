@@ -1,0 +1,40 @@
+# Contested War Zone: "Whenever a creature deals combat damage to you, that creature's controller gains control of this land." Bot1
+# plays the land on turn 1. Bot2's Memnite (1/1, no mana cost) hits Bot1 for 1 on turn 4 (20 -> 19), so Bot2 gains control of the land.
+
+[Bot1 Deck]
+Contested War Zone
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Contested War Zone.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Count = 1
+Bot2.Battlefield.Count = 2

@@ -1,0 +1,41 @@
+# Contested War Zone: "{T}: Add {C}." Bot1 plays the land on turn 1 and Mountains on turns 3 and 5. On turn 5 the land's colorless mana
+# and two Mountains pay for Crown of Doom ({3}), so the land ends tapped and Crown of Doom is on the battlefield.
+
+[Bot1 Deck]
+Contested War Zone
+Crown of Doom
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Contested War Zone.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Crown of Doom.Cast
+Bot1.Battlefield.Contested War Zone.Activate(Ability: Add)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Contested War Zone.Tapped = true
+Bot1.Battlefield.Crown of Doom.Tapped = false
