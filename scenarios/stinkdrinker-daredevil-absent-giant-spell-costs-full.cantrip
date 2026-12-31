@@ -1,0 +1,38 @@
+# Without Stinkdrinker Daredevil on the battlefield, Thundercloud Shaman costs its full {3}{R}{R}. Black Lotus (3) and Mox Ruby
+# (1) make four mana on turn 1, which is refused for the Shaman (the refusal line). Then a Mountain makes the fifth and the
+# Shaman is cast at full cost (the positive control); no Stinkdrinker is on the battlefield to discount it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Island x2
+Thundercloud Shaman
+Stinkdrinker Daredevil
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Thundercloud Shaman.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thundercloud Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Mountain; Thundercloud Shaman
+Bot1.Battlefield.Thundercloud Shaman.Power = 4
+Bot1.Battlefield.Thundercloud Shaman.Toughness = 4
+Bot1.Hand.Count = 3
