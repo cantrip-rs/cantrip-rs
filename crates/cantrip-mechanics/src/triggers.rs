@@ -5012,6 +5012,14 @@ pub fn spirit_or_arcane_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event)
     }
 }
 
+/// `spirit_or_arcane_spell_you_cast` about that spell, for "that spell's mana value" (CR 603.2, 202.3): the Kirins of Saviors of
+/// Kamigawa print it (Cloudhoof, Skyfire).
+pub fn spirit_or_arcane_spell_you_cast_about_it(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    spirit_or_arcane_spell_you_cast(q, me, event)?;
+    let Event::SpellCast { spell, .. } = event else { return None };
+    Fired::about(Target::Object(*spell))
+}
+
 /// "Whenever you cast a noncreature or [subtype] spell" (CR 603.2, 601.2i), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): one
 /// cast event triggers once, whether the spell is noncreature, of the subtype or both, judged on the spell as it is on the
 /// stack, the subtype read through the words of the source's text (CR 612). Firespitter Whelp (Dragons), Harnesser of Storms
