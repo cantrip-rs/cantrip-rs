@@ -386,7 +386,9 @@ fn oracle_abilities(text: &str) -> Vec<String> {
         for sentence in part.split(". ") {
             let s = sentence.trim();
             let s = match s.find(" - ") {
-                Some(at) if s[..at].split(' ').count() <= 4 => s[at + 3..].trim(),
+                // An ability word or flavor word before the dash ("Curse of the Walking Pox", five words), never a trigger's
+                // own words ("whenever you attack, choose one -").
+                Some(at) if s[..at].split(' ').count() <= 5 && !s.starts_with("when") && !s.starts_with("at ") => s[at + 3..].trim(),
                 _ => s,
             };
             if s.starts_with("when ") || s.starts_with("whenever ") || s.starts_with("at ") {
