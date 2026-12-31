@@ -1,0 +1,34 @@
+# A token exiled by Release to the Wind ceases to exist and can't be cast (the ruling, CR 111.7).
+
+[Bot1 Deck]
+Black Lotus
+Release to the Wind
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Raise the Alarm
+Plains x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Raise the Alarm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Release to the Wind.Cast(Bot2.Battlefield.Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot2.Battlefield.Soldier Token.Power = 1
+Bot2.Battlefield = Soldier Token
