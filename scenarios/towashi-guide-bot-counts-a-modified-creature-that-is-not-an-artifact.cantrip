@@ -1,0 +1,48 @@
+# Towashi's draw ability costs {1} less for each modified creature (CR 601.2f, 700.9). Savannah Lions is not an artifact and is the only
+# creature when Towashi enters on turn 1, so Towashi's counter goes on it and makes it modified. On turn 3 the draw costs {3}: Bot1 has two
+# mana (Forest and Mox Pearl), so the draw is refused for want of mana. The Island makes the draw
+# payable; the hand holds 3 after the draw.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Black Lotus
+Savannah Lions
+Towashi Guide-Bot
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Towashi Guide-Bot.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Towashi Guide-Bot.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Towashi Guide-Bot.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Savannah Lions.Power = 3
