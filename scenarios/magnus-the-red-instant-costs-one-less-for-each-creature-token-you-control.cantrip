@@ -1,0 +1,54 @@
+# Magnus the Red: "Instant and sorcery spells you cast cost {1} less to cast for each creature token you control." Quick Study ({2}{U},
+# instant). Turn 3: after one hit Bot1 has one Spawn token, so Quick Study costs {1}{U}, and Mox Sapphire plus Mox Ruby pay it
+# exactly (the pool is empty after). Turn 5: after a second hit there are two Spawn tokens, so Quick Study costs {U} and Mox Sapphire
+# alone pays it. Bot2 life 20 -> 16 -> 12 (Magnus unblocked both times).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Magnus the Red
+Quick Study
+Quick Study
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magnus the Red.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Magnus the Red > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Quick Study.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Magnus the Red > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quick Study.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Spawn Token#1.Power = 3
+Bot1.Battlefield.Spawn Token#2.Power = 3
+Bot1.Battlefield.Magnus the Red.Power = 4
