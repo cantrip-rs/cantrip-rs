@@ -1,0 +1,55 @@
+# Manaform Hellkite (CR 603.2, 601.2h, 107.3a, 603.7): "Whenever you cast a noncreature spell, create an X/X red Dragon Illusion creature
+# token with flying and haste, where X is the amount of mana spent to cast that spell. Exile that token at the beginning of the next end
+# step." Bot1 casts the Hellkite on turn 1 for four (Black Lotus (Red) and Mox Ruby), then Lightning Bolt paid with one Mountain: a 1/1 Illusion
+# with flying and haste that is gone on turn 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Manaform Hellkite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Manaform Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Dragon Illusion Token.Power = 1
+? Bot1.Battlefield.Dragon Illusion Token.Toughness = 1
+? Bot1.Battlefield.Dragon Illusion Token.Colors = Red
+? Bot1.Battlefield.Dragon Illusion Token.Keywords = Flying; Haste
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Dragon Illusion Token = (absent)
+? Bot1.Battlefield.Manaform Hellkite.Power = 4
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Manaform Hellkite; Mountain
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Life = 20
+Bot2.Life = 17
