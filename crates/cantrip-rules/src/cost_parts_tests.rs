@@ -244,6 +244,14 @@ static TAP_BATCH_WATCHER: CardDef = CardDef {
     name: "Cost Test Tap Batch Watcher", types: TypeSet::of(&[CardType::Enchantment]),
     abilities: &[triggered(when(EventMask::TAPPED, tap_batch_match), gain_three, "Whenever one or more permanents become tapped, gain 3 life.").once_per_batch()], ..CardDef::BLANK
 };
+fn is_enchantment(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Enchantment)
+}
+static SPELL_WITH_CONVOKE_AND_SACRIFICED_ENCHANTMENT: CardDef = CardDef {
+    name: "Cost Test Convoke And Sacrificed Enchantment", types: TypeSet::of(&[CardType::Sorcery]), has_cost: true,
+    cost: ManaCost { generic: 1, ..ManaCost::ZERO }, pay_with: PayWith { convoke: true, ..PayWith::NONE },
+    spell: spell(&[], gain_three), additional_cost: Some(Cost::sacrifice(1, is_enchantment)), ..CardDef::BLANK
+};
 static SPELL_WITH_SNOW_MANA_AND_LIFE: CardDef = CardDef {
     name: "Cost Test Snow Mana And Life", types: TypeSet::of(&[CardType::Sorcery]), has_cost: true,
     cost: mana("{U}{S}"), spell: spell(&[], gain_three), additional_cost: Some(life(3)), ..CardDef::BLANK
@@ -1116,6 +1124,31 @@ static CRAFT_WATCHING_ARTIFACTS: CardDef = CardDef {
     ],
     ..CardDef::BLANK
 };
+fn another_artifact(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    id != asker.source && q.chars(id).is(CardType::Artifact)
+}
+static SACRIFICED_ALONG_WITH_ANOTHER: CardDef = CardDef {
+    name: "Cost Test Sacrificed Along With Another", types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        ability(SACRIFICE_THIS.along_with(sacrifice(1, another_artifact)), gain_three, "Sacrifice this artifact and another artifact: gain 3 life."),
+        triggered(when(EventMask::ZONE_CHANGE, another_artifact_left), gain_three, "Whenever another artifact leaves the battlefield, gain 3 life."),
+    ],
+    ..CardDef::BLANK
+};
+fn its_controller_lost_life(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::LifeChange { player, delta, .. } if delta < 0 && player == q.obj(source).controller => Fired::PLAIN,
+        _ => None,
+    }
+}
+static ABILITY_WITH_LIFE_AND_SACRIFICE_WATCHING_LIFE: CardDef = CardDef {
+    name: "Cost Test Life And Sacrifice Watching Life", types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        ability(life(2).and(SACRIFICE_THIS), gain_three, "Pay 2 life, sacrifice this: gain 3 life."),
+        triggered(when(EventMask::LIFE_CHANGE, its_controller_lost_life), gain_three, "Whenever you lose life, gain 3 life."),
+    ],
+    ..CardDef::BLANK
+};
 fn exile_watchers(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
     g.add_mana(asker.controller, Mana::C, 1);
     let moves: Vec<(ObjectId, Zone)> =
@@ -1131,7 +1164,7 @@ static EXILING_MANA: CardDef = CardDef {
 
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FIFTEEN, &FIFTEEN_WITH_MANA, &CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &DISCARD_CHOOSE_AND_BEHOLD_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_VARIABLE_TAPPING, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_FOUR_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_REMOVING_COUNTERS_AMONG, &ABILITY_REMOVING_COUNTERS_WITH_MANA, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_DISCARDING_MANA_VALUE_X, &MEASURE_X_2, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &SPELL_WITH_OVERFULL_OPTIONAL, &SPELL_WITH_OVERFULL_COST, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &CRAFT_WATCHING_ARTIFACTS, &EXILING_MANA, &ABILITY_EXILING_X_WITH_MANA, &ABILITY_EXILING_X_PAYING_X, &CREATURE_SACRIFICED_FOR_MANA, &EXILE_X_MANA_TAX, &MANA_WITH_TWO_CHOSEN_PARTS, &ABILITY_SACRIFICING_AND_DISCARDING, &ABILITY_TAPPING_AN_ARTIFACT_AND_SACRIFICING, &TRINKET, &STEEL_BEAR, &ABILITY_SACRIFICING_X_MEASURED, &ABILITY_SACRIFICING_X_MEASURED_WITH_MANA, &CREATURE_COPIED_FOR_MANA, &BANS_MANA_VALUE_3_SACRIFICES])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FIFTEEN, &FIFTEEN_WITH_MANA, &CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &DISCARD_CHOOSE_AND_BEHOLD_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_VARIABLE_TAPPING, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_FOUR_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_REMOVING_COUNTERS_AMONG, &ABILITY_REMOVING_COUNTERS_WITH_MANA, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_DISCARDING_MANA_VALUE_X, &MEASURE_X_2, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &SPELL_WITH_OVERFULL_OPTIONAL, &SPELL_WITH_OVERFULL_COST, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &SPELL_WITH_CONVOKE_AND_SACRIFICED_ENCHANTMENT, &CRAFT_WATCHING_ARTIFACTS, &SACRIFICED_ALONG_WITH_ANOTHER, &ABILITY_WITH_LIFE_AND_SACRIFICE_WATCHING_LIFE, &EXILING_MANA, &ABILITY_EXILING_X_WITH_MANA, &ABILITY_EXILING_X_PAYING_X, &CREATURE_SACRIFICED_FOR_MANA, &EXILE_X_MANA_TAX, &MANA_WITH_TWO_CHOSEN_PARTS, &ABILITY_SACRIFICING_AND_DISCARDING, &ABILITY_TAPPING_AN_ARTIFACT_AND_SACRIFICING, &TRINKET, &STEEL_BEAR, &ABILITY_SACRIFICING_X_MEASURED, &ABILITY_SACRIFICING_X_MEASURED_WITH_MANA, &CREATURE_COPIED_FOR_MANA, &BANS_MANA_VALUE_3_SACRIFICES])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -2139,22 +2172,103 @@ fn craft_can_be_paid_before_life() {
     assert_eq!(paid, vec![source, material]);
 }
 
-/// Craft exiles its source and its materials in one move (CR 702.167a, 601.2h): the source's "whenever another artifact leaves
-/// the battlefield" looks back on the material that left with it (CR 603.10a).
+/// Craft's "exile this permanent" and "exile [materials]" are two costs (CR 702.167a), paid in the order the payer chooses (CR
+/// 601.2h): the source's "whenever another artifact leaves the battlefield" sees the material that went before it, and not one that
+/// goes after it.
 #[test]
-fn craft_exiles_its_source_with_its_materials_at_once() {
+fn craft_exiles_its_source_and_its_materials_in_the_order_its_payer_chooses() {
+    for materials_first in [true, false] {
+        let mut g = game();
+        let source = put(&mut g, &CRAFT_WATCHING_ARTIFACTS, Zone::BATTLEFIELD);
+        let material = put(&mut g, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, Zone::BATTLEFIELD);
+        let r = next(&mut g);
+        let ability = option_of(&g, &r, source).expect("the craft ability is offered");
+        answer(&mut g, &r, Answer::Act(Action::of(&ability)));
+        let r = next(&mut g);
+        assert!(matches!(r.kind, RequestKind::ChooseCostPayment { .. }), "the order is asked: {:?}", r.kind);
+        let r = pay_first(&mut g, r, |choices| choices.iter().position(|c| c.label.contains("craft materials") == materials_first));
+        assert!(matches!(r.kind, RequestKind::ChooseCards { purpose: Purpose::Craft, .. }), "the materials are asked: {:?}", r.kind);
+        answer(&mut g, &r, Answer::Cards(vec![material]));
+        next(&mut g);
+        assert!(g.state.obj(source).became.is_some() && g.state.obj(material).became.is_some(), "both were exiled");
+        assert_eq!(watcher_triggered(&g, source), materials_first, "materials first: {materials_first}");
+    }
+}
+
+/// "Sacrifice this artifact and an artifact" is one event (CR 603.2c, 701.21a): the source sees the other leave with it (CR 603.10a),
+/// with no order to ask. It is itself never the other one: with no other artifact the activation is taken back (CR 118.3, 734.1).
+#[test]
+fn a_source_sacrificed_along_with_another_sees_it_leave() {
     let mut g = game();
-    let source = put(&mut g, &CRAFT_WATCHING_ARTIFACTS, Zone::BATTLEFIELD);
-    let material = put(&mut g, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, Zone::BATTLEFIELD);
+    let source = put(&mut g, &SACRIFICED_ALONG_WITH_ANOTHER, Zone::BATTLEFIELD);
     let r = next(&mut g);
-    let ability = option_of(&g, &r, source).expect("the craft ability is offered");
+    if let Some(ability) = option_of(&g, &r, source) {
+        answer(&mut g, &r, Answer::Act(Action::of(&ability)));
+        next(&mut g);
+    }
+    assert!(g.state.stack.is_empty() && g.state.obj(source).became.is_none(), "one permanent is not both");
+    let mut g = game();
+    let source = put(&mut g, &SACRIFICED_ALONG_WITH_ANOTHER, Zone::BATTLEFIELD);
+    let other = put(&mut g, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, Zone::BATTLEFIELD);
+    let r = next(&mut g);
+    let ability = option_of(&g, &r, source).expect("the ability is offered");
     answer(&mut g, &r, Answer::Act(Action::of(&ability)));
     let r = next(&mut g);
-    assert!(matches!(r.kind, RequestKind::ChooseCards { purpose: Purpose::Craft, .. }), "the materials are asked: {:?}", r.kind);
-    answer(&mut g, &r, Answer::Cards(vec![material]));
+    let RequestKind::ChooseCards { cards, .. } = &r.kind else { panic!("the other artifact is asked: {:?}", r.kind) };
+    assert_eq!(cards, &vec![other], "the source is not offered as the other");
+    answer(&mut g, &r, Answer::Cards(vec![other]));
     next(&mut g);
-    assert!(g.state.obj(source).became.is_some() && g.state.obj(material).became.is_some(), "both were exiled");
-    assert!(watcher_triggered(&g, source), "the source left with the material, and looks back on it");
+    assert!(g.state.obj(source).became.is_some() && g.state.obj(other).became.is_some(), "both were sacrificed");
+    assert!(watcher_triggered(&g, source), "the source left with the other, and looks back on it");
+    let serial = g.state.stack.iter().find(|i| i.kind == StackKind::Activated).expect("the activation is on the stack").serial;
+    assert_eq!(g.history().ability_cost_objects(serial, CostPart(0)).collect::<Vec<_>>(), vec![source]);
+    assert_eq!(g.history().ability_cost_objects(serial, CostPart(1)).collect::<Vec<_>>(), vec![other]);
+}
+
+/// A permanent sacrificed sees life paid before it, and not life paid after it (CR 601.2h, 603.2): the payer orders the two.
+#[test]
+fn life_is_paid_before_or_after_what_would_see_it_goes() {
+    for life_first in [true, false] {
+        let mut g = game();
+        let source = put(&mut g, &ABILITY_WITH_LIFE_AND_SACRIFICE_WATCHING_LIFE, Zone::BATTLEFIELD);
+        let r = next(&mut g);
+        let ability = option_of(&g, &r, source).expect("the ability is offered");
+        answer(&mut g, &r, Answer::Act(Action::of(&ability)));
+        let r = next(&mut g);
+        assert!(matches!(r.kind, RequestKind::ChooseCostPayment { .. }), "the order is asked: {:?}", r.kind);
+        pay_first(&mut g, r, |choices| choices.iter().position(|c| (c.kind == CostPaymentKind::Life) == life_first));
+        assert_eq!(g.state.player(YOU).life, 18);
+        assert_eq!(watcher_triggered(&g, source), life_first, "life first: {life_first}");
+    }
+}
+
+/// A permanent that watches what becomes tapped sees a creature tapped to convoke only while it is there (CR 601.2h, 603.2): the
+/// payer orders the mana and its sacrifice.
+#[test]
+fn a_creature_convokes_before_or_after_what_would_see_it_tapped_goes() {
+    for mana_first in [true, false] {
+        let mut g = game();
+        let spell = put(&mut g, &SPELL_WITH_CONVOKE_AND_SACRIFICED_ENCHANTMENT, Zone::hand(YOU));
+        let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+        let watcher = put(&mut g, &TAP_BATCH_WATCHER, Zone::BATTLEFIELD);
+        let r = next(&mut g);
+        let cast = option_of(&g, &r, spell).expect("the spell is offered");
+        answer(&mut g, &r, Answer::Act(Action::of(&cast)));
+        let r = next(&mut g);
+        assert!(matches!(r.kind, RequestKind::ChooseCostPayment { .. }), "the order is asked: {:?}", r.kind);
+        let mut r = pay_first(&mut g, r, |choices| choices.iter().position(|c| (c.kind == CostPaymentKind::Mana) == mana_first));
+        loop {
+            let reply = match &r.kind {
+                RequestKind::ChooseCards { .. } => Answer::Cards(vec![watcher]),
+                RequestKind::PayCosts { options, .. } => Answer::Act(Action::of(options.iter().find(|o| o.kind == ActionKind::TapToPay && o.source == Some(bear)).expect("the Bear may convoke"))),
+                _ => break,
+            };
+            answer(&mut g, &r, reply);
+            r = next(&mut g);
+        }
+        assert!(g.state.obj(bear).tapped && g.state.obj(watcher).became.is_some(), "both were paid");
+        assert_eq!(watcher_triggered(&g, watcher), mana_first, "mana first: {mana_first}");
+    }
 }
 
 /// "Craft with artifact" takes exactly one (CR 702.167a): of two artifacts, one is an answer and both are not.
@@ -2168,6 +2282,8 @@ fn craft_with_one_material_takes_exactly_one() {
     let ability = option_of(&g, &r, source).expect("the craft ability is offered");
     answer(&mut g, &r, Answer::Act(Action::of(&ability)));
     let r = next(&mut g);
+    // The source watches artifacts leave: the order is asked first.
+    let r = pay_first(&mut g, r, |choices| choices.iter().position(|c| c.label.contains("craft materials")));
     assert!(matches!(r.kind, RequestKind::ChooseCards { purpose: Purpose::Craft, .. }), "the materials are asked: {:?}", r.kind);
     assert!(crate::validate::check(&g, &r, &Answer::Cards(vec![first, second])).is_err(), "two materials are not one");
     assert!(crate::validate::check(&g, &r, &Answer::Cards(vec![second])).is_ok(), "one is");

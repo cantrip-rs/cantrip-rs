@@ -1,0 +1,72 @@
+# Whirlwind Denial in a game of three, cast on Bot3's turn: Bot3 decides first, then Bot2 (turn order from the active
+# player, CR 101.4) knowing Bot3's choice (CR 101.4b), and nothing is countered until both have (the ruling:
+# all at once). Abrupt Decay can't be countered, so it resolves though Bot2 does not pay.
+
+[Bot1 Deck]
+Gleemox x3
+Whirlwind Denial
+Memnite
+Island x2
+Island x8
+
+[Bot2 Deck]
+Gleemox x3
+Abrupt Decay
+Island x3
+Island x8
+
+[Bot3 Deck]
+Gleemox x3
+Shock
+Island x3
+Island x8
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Hand.Shock.Cast(Bot1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Abrupt Decay.Cast(Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Whirlwind Denial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Decline
+? Stack.Count = 3
+? Bot3.Chose = Declined
+Bot2.Decline
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Memnite; Whirlwind Denial
+Bot3.Graveyard = Shock
+Bot2.Graveyard = Abrupt Decay

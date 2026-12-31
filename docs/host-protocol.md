@@ -72,6 +72,15 @@ and then which of its miracle abilities with, says what they drew. To every othe
   that seat still thinking about what it was asked before: the others keep the view they were last sent and hear nothing until
   it is answered. Not if another seat sees the card drawn (a revealed hand), where there is nothing to hide.
 
+Whether to use a card that may be used any time its player could mulligan (CR 103.5b, Serum Powder) is asked as they come to
+declare, and is hidden the same way: to every other seat and the public it is that declaration (`poses_as_declaration`), and
+the declaration that follows it is told to nobody.
+
+Whether to reveal a card of an opening hand, or to begin the game with it on the battlefield (CR 103.6: the Chancellors, the
+Leylines; `asked_of_opening_hand`), is held as the second kind above is, where the seat asked gave the last answer: the others are
+not told even that it kept its hand until it has answered. Asked after another seat's answer it is a pause between the last hand
+kept and the first turn, which nothing explains (`docs/known-issues.md`, KI-419).
+
 A step that asks or follows such a question names in `"Silent"` the seats for which it changes nothing, `[2]`, and its
 `Public` part says `"Silent":true` for the public; absent otherwise. The server sends those nothing of the step
 (`GameSession.Publish`, `InPersonRelay`), not even the view again, since a message more is a question more. Their clocks say
@@ -250,9 +259,13 @@ request, so a client reacts only to the error of its own check. Version 203.
 different mana values", "with mana value 3 or less") and its `Verdict` on none chosen over the object candidates; a rule that
 keeps a running total of mana value still sends `MaximumTotalManaValue` and `ManaValues` beside them, display alone. Every
 other selection of the objects among the targets picked is checked as a choice of cards is - `CheckSelectionMessage` with
-their handles, answered with `SelectionVerdictMessage` - a player among the targets being no card to the rule.
-`GameClient.Answer` settles a `TargetsChosenAnswer` to such a prompt with the host before it sends it, the players chosen
-kept as they are. `Verdict` is null for a slot that asks nothing of its targets together. Version 210.
+their handles, answered with `SelectionVerdictMessage` - and with the players among them named by seat in `Players`, those that
+may be added being the verdict's `AddablePlayers`: a player is no card to a rule of the targets together, but is one of the
+targets. A prompt whose targets an effect demands something of (CR 601.2c: "that player must choose at least one Flagbearer on
+the battlefield if able") carries what it asks in `Words` ("with at least one Flagbearer") and its `Verdict` the same way, and so does
+a `ChooseDividedTargetsPromptMessage`, whose targets are then checked without their shares. `GameClient.Answer` settles a
+`TargetsChosenAnswer` or a `TargetsDividedAnswer` to such a prompt with the host before it sends it. `Verdict` is null for a slot
+that asks nothing of its targets together. Version 210; the players, the demands and the divided targets, 282.
 
 **Checking a declaration of attackers.** A declaration of attackers (`DeclareAttackersPromptMessage`) is judged the same way, by
 the engine's one validator (`AttackRules::judge`, `crates/cantrip-state/src/attacks.rs`): each attacker eligible and attacking
@@ -494,7 +507,7 @@ of the Unknowable). The pool chips read "kicked spells", "instants, sorceries & 
 abilities", "not spells" and "colorless spells & abilities". Version 281.
 
 **Mana for spells you don't own** (CR 106.6, 108.3). `SpellsYouDontOwn` (72) is mana only for casting a spell another player owns, from
-whatever zone it is cast (Thieving Varmint). The pool chip reads "spells you don't own". Version 284.
+whatever zone it is cast (Thieving Varmint). The pool chip reads "spells you don't own". Version 283.
 
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
@@ -821,7 +834,7 @@ Protocol 281 adds the mana spend filters `KickedSpells` (66), `InstantOrSorceryS
 `PowerUpAbilities` (69), `NotSpells` (70) and `ColorlessSpellsOrAnyAbility` (71; CR 106.6), for Elfhame Druid, Volshe Tideturner, Pillar
 of the Paruns, Quinjet Technician, Thran Turbine and Sage of the Unknowable. Prior filter values are unchanged.
 
-Protocol 284 adds the mana spend filter `SpellsYouDontOwn` (72; CR 106.6, 108.3), for Thieving Varmint. Prior filter values are
+Protocol 283 adds the mana spend filter `SpellsYouDontOwn` (72; CR 106.6, 108.3), for Thieving Varmint. Prior filter values are
 unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),

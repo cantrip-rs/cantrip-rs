@@ -398,6 +398,19 @@ and Secret Tunnel's rulings). Every part is downward-closed
 keep the choice legal. The client keeps a total's running total in the caption (`Tally`), shows the rule's words, and offers
 only the candidates the host's verdict on those picked says may be added.
 
+"While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player
+must choose at least one Flagbearer on the battlefield if able" (CR 601.2c, 602.2b) is `CardDef::target_demands`: which
+permanents one must be chosen of. It binds the whole announcement, not a slot, so `target_demands::Announcement` lays out every
+slot of the item on the stack - its modes', a divided one's, each opponent's, each spliced card's - and searches them: an announcement
+is acceptable if no other with as many targets in each slot (the numbers are announced first) obeys more such effects, the most
+that can be being obeyed (`acceptable`, the one place that says so). As `targets::choose_slots` and `ask_divided` reach a slot,
+`narrow` leaves it the candidates some acceptable announcement has beside what was chosen, and a question for several targets
+carries what is asked and what the slots before it chose (`Obliged`), by which the validator (`target_verdict`) says of any part of a choice whether it
+is an answer and what may be added. A filter that read the earlier slots' choices is told by `Given::reads_earlier`, so only slots that
+do are searched target by target. A target announced with the action is narrowed as the action is offered (`narrow_options`), and asked for after the
+splicing instead where a spliced card could be what obeys (`wait_for_splice`). A triggered ability's targets, a copy's new ones and changed ones (CR
+115.7) go other ways and are never held to it. With no such ability on the battlefield all of it is one look at the layers' sources.
+
 "Target [thing] of an opponent's choice" (CR 601.7, 602.3) is `TargetSpec::of_an_opponents_choice`: the slot is never
 announced with the action (`targets_with_action`), and as `targets::choose_slots` reaches it the controller's opponent is
 asked it - the one the controller picks where there are several (CR 601.7a, 602.3a, `opponent_choosing`), who cannot take
@@ -556,7 +569,7 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   "protection from [color]" (`CardDef::protection`, White Knight) and a basic landwalk (`Keyword::Islandwalk` ...,
   702.14: Bog Wraith's swampwalk to Magical Hack's plainswalk); an ability another permanent grants reads the word through
   its source's text instead (Lord of Atlantis's islandwalk). Protection (702.16) is a set of qualities on `Chars`: colors,
-  colorless, card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons),
+  numbers of colors (`protection_color_counts`: colorless, monocolored, multicolored), card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons),
   creatures without a type (`protection_creatures_without`: Harbinger of Spring's non-Spirit creatures), mana values
   (`protection_mana_values`, a `ManaValueSet`: Mistmeadow Skulk's 3 or greater), players, colored spells and everything; `Chars::protected_from_by` judges a
   source against them for targeting, damage, blocking and attaching, reading the source's mana value (a closure, worked out only
@@ -2822,6 +2835,16 @@ artifact (CR 118.3). A permanent chosen before the mana (emerge's, offering's or
 judged again once it is paid (the step's `objects`, each still one its part may take): one a mana ability sacrificed or tapped meanwhile can't pay the cost,
 and the cast or activation is taken back (CR 734.1), never paid with less.
 
+One instruction is one part and one event, however many objects it names ("whenever one or more ..." sees it once, CR 603.2c, and
+what leaves together sees each other go, CR 603.10a). "Sacrifice a creature and a Swamp" is one choice of two with a rule of the
+group (`sacrifice_together`); "sacrifice this creature and another green creature" is `SACRIFICE_THIS.along_with(..)`: the source's
+part and the part of the others (`PayPart::with_source`) stay two in the cost, for its offer and its receipts, and are one step of
+the payment. Two instructions ("Sacrifice a creature, Discard a card", craft's two exiles) are two parts and two events. The order
+of two steps is the payer's where it could matter (`order_matters`): where one changes what the other may be paid with, or where
+what triggers on the other hangs on a permanent the one takes away (`sees`). Sacrificed before the life is paid, or before another
+permanent becomes tapped for the {T} or for convoke, a permanent doesn't see it, and one that makes such an ability trigger again
+(CR 603.2d) doubles nothing. A sacrifice paid before the source's own {T} never takes the source (`leaves_the_source`).
+
 What is chosen later is paid with what there is by then. Every cast or activation is offered whatever it costs; one whose cost
 can't be paid with what is there, where the mana abilities of its payment could change what the cost hangs on
 (`payable_by_then`, `unsure::may_change_by_then`), is not guessed unpayable but unsure, and the payment, which chooses what the
@@ -2872,7 +2895,7 @@ scenario's `[Auto Mana]`) and by an action the seat takes with priority that say
 client's setting with each action), written in that action's run, so that the game-log tree, every replay of the run and a
 take-back carry it as they carry the action; it then holds for every payment of the seat's until another action says
 otherwise, a cost to attack or block and a cast an effect makes included. A window is asked only where a mana ability can
-be activated in it, one that works from the hand included (Simian Spirit Guide's), and closes by itself where none can;
+be activated in it, one that works from the hand or the graveyard included (Simian Spirit Guide's), and closes by itself where none can;
 the owner ruled on 2026-12-06 that asking only when a mana ability is available, hand included, is not treated as a leak
 of the hand. An "unless pays" payment (`RequestKind::UnlessPays`) offers its mana abilities beside `PayCost`, the
 payer paying when they are done.
@@ -3484,7 +3507,8 @@ owner's graveyard only, CR 702.34a) and each `Label::AlternativeCost` that appli
 per offer, and only once something could be cast.
 A keyword with an alternative cost that a permanent gives to spells wherever they are cast from is one too, `kind` naming the
 keyword: Amazing Spider-Man's web-slinging, and "each creature spell you cast with mana value 4 or greater has blitz. The blitz
-cost is equal to its mana cost" (Henzie "Toolbox" Torre, `blitz::granted`). That cost is announced as the mana cost is, its {X}
+cost is equal to its mana cost" (Henzie "Toolbox" Torre, `blitz::granted`; Herigast, Erupting Nullkite's emerge, `emerge::granted`, whose `ItsManaCost` holds the
+sacrifice that goes with it). That cost is announced as the mana cost is, its {X}
 too, so the card is offered where some X would give it the mana value, and the cast is taken back when the one announced doesn't
 (CR 601.4, 202.3e). What the keyword does to the spell comes of the giver's `delayed` abilities, as a `GrantedWay`'s does: `gains`
 (haste and the draw) is given as the spell is cast and stays with the permanent whatever becomes of the giver (CR 611.3d);
@@ -3595,13 +3619,13 @@ permanent at once remove each other.
 
 ### Craft
 
-Craft with [materials] [cost] (CR 702.167a) is an activated ability whose cost exiles its source and its materials
-(`craft::cost`: "exile this" and a part of `craft::EXACTLY`, `OR_MORE` or a card's own, `PayPart::crafts`): `count`
+Craft with [materials] [cost] (CR 702.167a) is an activated ability whose cost exiles its source, and its materials
+(`craft::cost`: "exile this", and a part of `craft::EXACTLY`, `OR_MORE` or a card's own, `PayPart::crafts`): `count`
 objects, or `count` or more, from among the permanents the activator controls and the cards in their graveyard, the
 source apart, each passing the materials' filter, which reads where the object is (a type alone is a permanent or a card
 of that type, CR 702.167b). They are chosen as the part is paid, a choice of cards (`ChooseCards`, `Purpose::Craft`),
-and exiled together with the source in one move, the source first, so the history holds the source's exile and then the
-materials' just before the activation; the cost's "exile this" is left to that part. The ability is
+and exiled in one move. The source's exile is another cost, so another event, before or after it as the payer chooses where
+it could matter (CR 601.2h, `order_matters`). The ability is
 `cantrip_mechanics::craft`'s: it returns the card the cost exiled transformed under its owner's
 control (CR 712.11a; a token, or a card that was only a copy of a craft card, stays where it is). Before it moves, the
 materials, the part's receipts, are linked to the craft card in exile as exiled with it
@@ -3704,7 +3728,8 @@ counters are none (CR 118.3): a loyalty ability's (CR 606.4), "put a page counte
 (CR 701.68a) go through the replacements with `effect` false (`counters::How::Cost`), as does the lore counter a player puts on each
 Saga as their precombat main phase begins (CR 715.3c, a turn-based action). So Doubling Season doubles a planeswalker's entering
 loyalty and not its +1, and Innkeeper's Talent doubles both. A cost that would put counters a static ability forbids (CR 101.2,
-`CardDef::counter_bans`: Solemnity, Melira) can't be paid (CR 118.3, Solemnity's ruling): such a loyalty ability, counter cost or
+`CardDef::counter_bans`: Solemnity, Melira), or a resolved effect on the object (`EffectKind::CantHaveCounters`, and for a player
+`PlayerCantGetCounters`: Suncleanser, both read in `static_rules::counters_banned` and `player_counters_banned`), can't be paid (CR 118.3, Solemnity's ruling): such a loyalty ability, counter cost or
 blight is not offered. Whether damage's -1/-1 counters (infect, CR 120.3d) are an effect's has no ruling; they are put as one.
 
 Read ahead (CR 702.155, `Keyword::ReadAhead`) is a core keyword, since it changes how a Saga enters and when its chapters
@@ -4277,9 +4302,12 @@ the other's mana: where the helper's could take a permanent, the caster's cost i
 pay is judged as the caster may be told it (CR 400.2): a face-down permanent of theirs that a mana ability could take leaves it
 unknown, whatever its card is.
 
-The mana abilities of the cards in a player's hand (Elvish Spirit Guide) are sources as permanents are (`hand_sources`), each
-used once, and not for that card itself being cast, which has left the hand (CR 601.2a). Another player's are told to nobody
-(CR 400.2): where one could pay with assist, each card of their hand counts as a mana, whatever it is (`assist_could_pay`).
+The mana abilities of the cards in a player's hand (Elvish Spirit Guide) and graveyard (Jack-o'-Lantern) are sources as permanents
+are (`card_sources`, over `card_mana_abilities`, which the menu of mana abilities reads too), each used once, and not for that card
+itself being cast, which has left its zone (CR 601.2a). Those of another player's hand are told to nobody (CR 400.2): where one
+could pay with assist, each card of their hand counts as a mana, whatever it is (`assist_could_pay`); a graveyard is public. No
+seat pays with one by itself: the engine's automatic payment spends the pool alone, and the AI player's (`cantrip_ai::pay`) leaves a
+card in a graveyard out of the sources it picks from.
 
 A mana ability whose whole cost is one permanent taken (`Repeat::Take`: sacrificed to Ashnod's Altar, exiled for Food Chain) is
 activated once for each there is. Each permanent is one source with its own uses and those of the abilities that could take it, each
@@ -5572,6 +5600,14 @@ delayed ability that triggers any number of times for as long as its subject sta
 "Claim the prize!" (CR 702.159b) is `attractions::claim_the_prize`, which records `Event::PrizeClaimed` once the prize is done.
 
 ### Actions with an opening hand
+
+Mulligans are taken as CR 103.5 has it (`turn::opening`): the players who haven't kept declare in turn order, then every hand to be
+replaced is shuffled away and drawn again, then each of those players in turn order puts their cards on the bottom
+(`mulligan_to_the_bottom`), and the next round begins. Before a player declares they may do what a card in their hand lets them
+"any time [they] could mulligan" (CR 103.5b): `CardDef::mulligan_time` is its question and what it does, asked as a "you may" of that card
+(`act_before_declaring`), again for the hand it leaves. That the question is asked says what the hand holds, so the host shows it to
+the other seats as the declaration that follows it (`poses_as_declaration`). The questions of an opening hand below say as much, and
+the host holds them where it can (`asked_of_opening_hand`, `docs/host-protocol.md`).
 
 After the mulligans and before the first turn, each player in turn order takes the actions their opening hand allows (CR
 103.6; `turn::opening`). `CardDef::opening_hand` is a card that may begin the game on the battlefield (CR 103.6a: the

@@ -5,34 +5,61 @@
 
 use cantrip_api::*;
 
+/// Every cost `card` prints, with what it is the cost of.
+fn printed_costs(card: &CardDef) -> Vec<(&'static str, Cost)> {
+    let mut costs: Vec<(&str, Cost)> = Vec::new();
+    for ability in card.abilities.iter().chain(card.delayed) {
+        match ability {
+            AbilityDef::Activated(a) => {
+                costs.push((a.text, a.cost));
+                costs.extend(a.cost_choice.iter().map(|c| (c.text, c.cost)));
+            }
+            AbilityDef::Triggered(t) => costs.extend(t.cast_option.map(|o| ("cast option", o.cost))),
+            _ => {}
+        }
+    }
+    costs.extend(card.ways.iter().flat_map(|w| [(w.text, w.cost), (w.text, w.turn_up)]));
+    costs.extend(card.additional_cost.map(|c| ("additional cost", c)));
+    costs.extend(card.additional_choice.iter().map(|c| (c.text, c.cost)));
+    costs.extend(card.optional_cost.map(|o| ("optional cost", o.cost)));
+    costs.extend(card.kicker.and_then(|k| k.extra).map(|c| ("kicker", c)));
+    costs.extend(card.modal.and_then(|m| m.escalate).map(|c| ("escalate", c)));
+    costs.extend(card.splice.map(|s| ("splice", s.cost)));
+    for way in card.granted_ways.iter().chain(card.lasting_ways) {
+        costs.push((way.text, way.additional));
+        costs.extend(way.additional_choice.iter().map(|c| (c.text, c.cost)));
+    }
+    costs.extend(card.exile_casts.iter().map(|c| (c.text, c.additional)));
+    costs
+}
+
+/// "Sacrifice a creature and a Swamp" is one instruction, and one event (CR 603.2c): one part with a rule of the group
+/// (`sacrifice_together`), or one paid along with the source (`Cost::along_with`). Two parts of one cost that take objects to the
+/// same place are two instructions, paid one after the other (CR 601.2h), and only a text that writes the verb twice has them:
+/// craft's "Exile this permanent, Exile [materials]" (CR 702.167a).
+#[test]
+fn objects_one_instruction_takes_are_taken_by_one_part() {
+    let table = CardTable::new(cantrip_cards::all());
+    let mut found = Vec::new();
+    for card in table.cards.iter() {
+        for (what, cost) in printed_costs(card) {
+            let taking: Vec<pay::PayPart> = cost.parts.iter().filter(|p| p.rule.does.act == pay::Act::Remove && !p.with_source && !p.crafts()).collect();
+            let sourced = |p: &pay::PayPart| cost.parts.iter().any(|o| cost.parts.source_with(&o).is_some_and(|at| cost.parts.iter().nth(at) == Some(*p)));
+            let twice = taking.iter().enumerate().any(|(i, a)| taking[i + 1..].iter().any(|b| a.rule.does.to == b.rule.does.to && a.rule.does.from.meets(b.rule.does.from) && !sourced(a) && !sourced(b)));
+            if twice {
+                found.push(format!("{}: {what}", card.name));
+            }
+        }
+    }
+    assert!(found.is_empty(), "two parts take objects to one place: {found:#?}");
+}
+
 #[test]
 fn every_printed_cost_holds_all_its_parts() {
     let table = CardTable::new(cantrip_cards::all());
     let mut wrong = Vec::new();
     for card in table.cards.iter() {
-        let mut costs: Vec<(&str, Cost)> = Vec::new();
-        for ability in card.abilities.iter().chain(card.delayed) {
-            match ability {
-                AbilityDef::Activated(a) => {
-                    costs.push((a.text, a.cost));
-                    costs.extend(a.cost_choice.iter().map(|c| (c.text, c.cost)));
-                }
-                AbilityDef::Triggered(t) => costs.extend(t.cast_option.map(|o| ("cast option", o.cost))),
-                _ => {}
-            }
-        }
-        costs.extend(card.ways.iter().flat_map(|w| [(w.text, w.cost), (w.text, w.turn_up)]));
-        costs.extend(card.additional_cost.map(|c| ("additional cost", c)));
-        costs.extend(card.additional_choice.iter().map(|c| (c.text, c.cost)));
-        costs.extend(card.optional_cost.map(|o| ("optional cost", o.cost)));
-        costs.extend(card.kicker.and_then(|k| k.extra).map(|c| ("kicker", c)));
-        costs.extend(card.modal.and_then(|m| m.escalate).map(|c| ("escalate", c)));
-        costs.extend(card.splice.map(|s| ("splice", s.cost)));
-        for way in card.granted_ways.iter().chain(card.lasting_ways) {
-            costs.push((way.text, way.additional));
-            costs.extend(way.additional_choice.iter().map(|c| (c.text, c.cost)));
-        }
-        costs.extend(card.exile_casts.iter().map(|c| (c.text, c.additional)));
+        let costs = printed_costs(card);
         for (what, cost) in costs {
             if cost.overflowed() {
                 wrong.push(format!("{}: {what}", card.name));

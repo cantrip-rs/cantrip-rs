@@ -1468,6 +1468,8 @@ pub struct SelectionVerdictView {
     /// In a prompt's first verdict, for a question that takes one card at most: the `addable` cards that are, picked alone, an
     /// answer. A client may send such a pick at once, without asking the host (`Check`); empty otherwise.
     pub complete_alone: Vec<ViewHandle>,
+    /// For a choice of targets (CR 601.2c): the players, by seat, that may be added.
+    pub addable_players: Vec<i32>,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -1902,6 +1904,12 @@ pub struct ChooseDividedTargetsPrompt {
     /// "Distribute up to that many": the shares may add up to less than `total` (CR 601.2d).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub up_to: bool,
+    /// What an effect asks of the targets together, as `ChooseTargetPrompt::words` (CR 601.2c: "with at least one Flagbearer").
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub words: Vec<String>,
+    /// With `words`: the verdict on no target chosen, as `ChooseTargetPrompt::verdict`; every other choice of them is checked.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verdict: Option<SelectionVerdictView>,
 }
 
 /// Remove `Total` counters, of any kinds, from among permanents (CR 122.1): as part of a cost (CR 118.3), "remove three
@@ -2369,7 +2377,7 @@ impl PromptPayload {
                 } else if let Some(verdict) = &p.verdict {
                     // A rule of the targets together: the first that may be picked, as many as it takes; one asking more of
                     // them together is settled by asking the host as they are picked (`Check`).
-                    p.candidates.iter().filter(|c| c.player != 0 || verdict.addable.contains(&c.object)).take(p.count.max(0) as usize).cloned().collect()
+                    p.candidates.iter().filter(|c| if c.player != 0 { verdict.addable_players.contains(&c.player) } else { verdict.addable.contains(&c.object) }).take(p.count.max(0) as usize).cloned().collect()
                 } else {
                     p.candidates.iter().take(p.count.max(0) as usize).cloned().collect()
                 },
@@ -2859,7 +2867,7 @@ mod tests {
             cards: vec![ViewHandle(3), ViewHandle(4), ViewHandle(5)],
             count: 2,
             count_kind: CountKindView::UpTo,
-            verdict: SelectionVerdictView { complete: true, addable: vec![ViewHandle(3), ViewHandle(4), ViewHandle(5)], complete_alone: vec![] },
+            verdict: SelectionVerdictView { complete: true, addable: vec![ViewHandle(3), ViewHandle(4), ViewHandle(5)], ..Default::default() },
             mana_values: vec![3, 2, 1],
             maximum_total_mana_value: Some(4),
             ..Default::default()

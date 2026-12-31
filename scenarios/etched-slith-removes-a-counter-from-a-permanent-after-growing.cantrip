@@ -1,0 +1,58 @@
+# Etched Slith: "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it. When you do, you may
+# remove a counter from another target permanent or opponent." The Slith itself is no target; Arcbound Worker loses its
+# counter and dies. Menace: Grizzly Bears alone can't block.
+
+[Bot1 Deck]
+Gleemox x3
+Etched Slith
+Island x3
+Island x8
+
+[Bot2 Deck]
+Gleemox x3
+Arcbound Worker
+Grizzly Bears
+Island x2
+Island x8
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Etched Slith.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Etched Slith > Bot2)
+! Bot2.Block(Grizzly Bears > Etched Slith)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Etched Slith)
+Bot1.Target(Arcbound Worker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Etched Slith.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Arcbound Worker

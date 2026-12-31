@@ -1087,6 +1087,9 @@ public sealed partial class MainPage
                 ? $"{slot}{_pickedTargets.Count} of {count} chosen"
                 : $"{slot}{_pickedTargets.Count} of {prompt.Count} chosen, from {count}");
 
+        // Where the targets are judged together, the host says whether those picked are an answer.
+        bool answer = prompt.Verdict is null || Judged(client, prompt, _pickedTargets)?.Complete == true;
+
         if (prompt.Optional)
         {
             AddButton(
@@ -1097,6 +1100,7 @@ public sealed partial class MainPage
                     var picked => $"Done with {picked} {nouns}",
                 },
                 () => SendTargets(client),
+                enabled: answer,
                 primary: true);
         }
         else if (prompt.Minimum > 0)
@@ -1105,7 +1109,7 @@ public sealed partial class MainPage
             AddButton(
                 _pickedTargets.Count == 1 ? $"Done with 1 {noun}" : $"Done with {_pickedTargets.Count} {nouns}",
                 () => SendTargets(client),
-                enabled: _pickedTargets.Count >= prompt.Minimum,
+                enabled: answer && _pickedTargets.Count >= prompt.Minimum,
                 primary: true);
         }
 
@@ -1144,7 +1148,7 @@ public sealed partial class MainPage
 
         Prompt(
             $"Divide {(prompt.UpTo ? "up to " : string.Empty)}{prompt.Total} for {source}",
-            $"{prompt.Text}  ·  {assigned} of {prompt.Total} assigned, among {targeted} target{(targeted == 1 ? string.Empty : "s")}{(prompt.MaxTargets > 0 ? $" (up to {prompt.MaxTargets})" : string.Empty)}{(prompt.Optional ? "  ·  or no target at all" : string.Empty)}  ·  click a card to add one, or use its − and +");
+            $"{prompt.Text}  ·  {assigned} of {prompt.Total} assigned, among {targeted} target{(targeted == 1 ? string.Empty : "s")}{(prompt.MaxTargets > 0 ? $" (up to {prompt.MaxTargets})" : string.Empty)}{(prompt.Optional ? "  ·  or no target at all" : string.Empty)}{(prompt.Words.Count > 0 ? $"  ·  {string.Join(", ", prompt.Words)}" : string.Empty)}  ·  click a card to add one, or use its − and +");
 
         bool none = prompt.Optional && assigned == 0;
 
@@ -1162,7 +1166,8 @@ public sealed partial class MainPage
                         }),
                 ],
             }),
-            enabled: none || (assigned == prompt.Total || prompt.UpTo && assigned > 0) && (prompt.MaxTargets == 0 || targeted <= prompt.MaxTargets),
+            enabled: none || (assigned == prompt.Total || prompt.UpTo && assigned > 0) && (prompt.MaxTargets == 0 || targeted <= prompt.MaxTargets)
+                && (prompt.Verdict is null || Judged(client, prompt, _selection.DividedOrder)?.Complete == true),
             primary: true).Tooltip = (none ? "Choose no target" : "Lock in the division") + Suffix(PassKey);
 
         if (assigned > 0)
@@ -1182,7 +1187,7 @@ public sealed partial class MainPage
             {
                 int seat = candidate.Player;
                 int playerShare = _selection.DividedPlayerShares.GetValueOrDefault(seat);
-                bool room = playerShare > 0 || prompt.MaxTargets == 0 || targeted < prompt.MaxTargets;
+                bool room = MayTakeShare(client, prompt, candidate, playerShare);
                 string playerName = seat == client.Seat ? "you" : NameOf(client, seat);
                 DockButton less = Step("−", playerShare > 0, () => _selection.SetDividedShare(candidate, playerShare - 1));
                 DockButton more = Step("+", assigned < prompt.Total && room, () => _selection.SetDividedShare(candidate, playerShare + 1));
@@ -1208,7 +1213,7 @@ public sealed partial class MainPage
                 continue;
             }
 
-            bool canAddTarget = share > 0 || prompt.MaxTargets == 0 || targeted < prompt.MaxTargets;
+            bool canAddTarget = MayTakeShare(client, prompt, candidate, share);
 
             _buttons.Children.Add(Stepper(
                 6,
@@ -1693,9 +1698,6 @@ public sealed partial class MainPage
     /// <summary>Keep the opening hand or take a mulligan (CR 103.5); the hand itself is in the hand row below.</summary>
     private void FillMulligan(GameClient client, MulliganPromptMessage prompt)
     {
-        int hand = client.Zone(ZoneKindView.Hand, client.Seat).Count;
-        int bottom = Math.Max(0, hand - prompt.Keeps);
-
         Prompt(
             prompt.Mulligans switch
             {
@@ -1703,9 +1705,7 @@ public sealed partial class MainPage
                 1 => "Your hand after a mulligan",
                 _ => $"Your hand after {prompt.Mulligans} mulligans",
             },
-            bottom == 0
-                ? "Keep it, or shuffle it away for a new hand"
-                : $"Keeping it puts {(bottom == 1 ? "a card" : $"{bottom} cards")} of your choice on the bottom of your library");
+            "Keep it, or shuffle it away for a new hand");
 
         AddButton($"Keep {prompt.Keeps}", () => Send(client, new MayChosenAnswer { Accept = false }), primary: true);
         AddButton("Mulligan", () => Send(client, new MayChosenAnswer { Accept = true }));

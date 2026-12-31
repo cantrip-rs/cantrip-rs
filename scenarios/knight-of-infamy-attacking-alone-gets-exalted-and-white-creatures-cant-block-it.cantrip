@@ -1,0 +1,40 @@
+# Knight of Infamy attacks alone: exalted makes it 3/2. Protection from white: Savannah Lions can't block it and Swords to
+# Plowshares can't target it, so Bot2 takes 3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Knight of Infamy
+Island x17
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Swords to Plowshares
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Knight of Infamy.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Knight of Infamy)
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Knight of Infamy > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight of Infamy.Power = 3
+? Bot1.Battlefield.Knight of Infamy.Toughness = 2
+! Bot2.Block(Savannah Lions > Knight of Infamy)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Knight of Infamy.Subtypes = Human; Knight
