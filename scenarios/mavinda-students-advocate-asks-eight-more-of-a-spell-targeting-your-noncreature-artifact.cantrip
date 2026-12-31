@@ -1,0 +1,54 @@
+# "If that spell doesn't target a creature you control": Shatter aimed at Bot1's own Mox Jet costs {8} more, more than there is; at
+# Phyrexian Walker, an artifact creature, it costs {1}{R}.
+
+[Bot1 Deck]
+Black Lotus
+Mavinda, Students' Advocate
+Phyrexian Walker
+Mox Ruby
+Mox Jet
+Shatter
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mavinda, Students' Advocate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mavinda, Students' Advocate.Keywords = Flying
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mavinda, Students' Advocate.Activate(Bot1.Graveyard.Shatter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Shatter.Cast(Bot1.Battlefield.Mox Jet; Looks: payable)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Graveyard.Shatter.Cast(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Shatter
+Bot1.Graveyard = Phyrexian Walker; Black Lotus

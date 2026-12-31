@@ -1,0 +1,81 @@
+# Mavinda, Students' Advocate: a Shock cast from the graveyard by its permission costs {R} aimed at a creature of your own, {8}{R} at an
+# opponent's creature, and is exiled either way. The ability is activated once each turn; a card it did not target may not
+# be cast, and the permission ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mavinda, Students' Advocate
+Phyrexian Walker
+Mox Ruby
+Shock
+Shock
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mavinda, Students' Advocate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Shock.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Battlefield.Mavinda, Students' Advocate.Activate(Bot1.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mavinda, Students' Advocate.Activate(Bot1.Graveyard.Shock)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Shock.Cast(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock
+? Bot1.Battlefield.Phyrexian Walker.Damage = 2
+! Bot1.Graveyard.Shock.Cast(Bot1.Battlefield.Phyrexian Walker)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mavinda, Students' Advocate.Activate(Bot1.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Graveyard.Shock.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Battlefield.Mavinda, Students' Advocate.Activate(Bot1.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Shock.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Battlefield =
+Exile = Shock; Shock
