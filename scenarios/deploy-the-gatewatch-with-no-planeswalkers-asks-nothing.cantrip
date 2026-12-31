@@ -1,0 +1,40 @@
+# Deploy the Gatewatch looks at a top seven with no planeswalker in it: nothing is put onto the battlefield, no choice is
+# asked, and all seven go to the bottom in a random order, so the library stays at seven.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Deploy the Gatewatch
+Island
+Island
+Mountain
+Forest
+Swamp
+Plains
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deploy the Gatewatch.Cast
+[Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Island; Island
+Bot1.Library.Count = 9

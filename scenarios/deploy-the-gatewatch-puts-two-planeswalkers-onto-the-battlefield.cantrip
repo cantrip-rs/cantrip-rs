@@ -1,0 +1,47 @@
+# Deploy the Gatewatch looks at the top seven: Bot1 puts Garruk Relentless and Jace the Mind Sculptor onto the battlefield and
+# the other four planeswalkers and the Mountain go to the bottom under the three Islands, so the library goes from 10 to 8.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Deploy the Gatewatch
+Island
+Island
+Domri, Chaos Bringer
+Chandra, Torch of Defiance
+Garruk Relentless
+Jace, the Mind Sculptor
+Nissa, Who Shakes the World
+Elspeth Conquers Death
+Mountain
+Island
+Island
+Island
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deploy the Gatewatch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Garruk Relentless; Jace, the Mind Sculptor)
+[Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Sapphire; Garruk Relentless; Jace, the Mind Sculptor
+Bot1.Battlefield.Garruk Relentless.Tapped = false
+Bot1.Battlefield.Jace, the Mind Sculptor.Tapped = false
+Bot1.Library.Count = 8
+Bot1.Library = Island; Island; Island; Elspeth Conquers Death; Mountain; Domri, Chaos Bringer; Nissa, Who Shakes the World; Chandra, Torch of Defiance
