@@ -1,0 +1,33 @@
+# Pointed Discussion {2}{B}: Black Lotus made {U}{U}{U}, so the cost has three mana but no black, and the cast is
+# refused with the blue mana still in the pool. Nothing is drawn, no life is lost and no Blood token is created.
+
+[Bot1 Deck]
+Pointed Discussion
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Mountain
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Pointed Discussion.Cast(Mana: short)
+? Bot1.Mana = {U}{U}{U}
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Island
+Bot1.Hand = Pointed Discussion; Island; Island; Island; Island
+Bot1.Library.Count = 17
+? Stack.Count = 0
