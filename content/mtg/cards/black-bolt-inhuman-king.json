@@ -1,0 +1,11 @@
+{
+  "name": "Black Bolt, Inhuman King",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Inhuman Noble Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast a noncreature spell, Black Bolt gets +2/+2 until end of turn.\nLethal Voice — Whenever Black Bolt becomes the target of a spell or ability an opponent controls, destroy target nonland permanent that player controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
