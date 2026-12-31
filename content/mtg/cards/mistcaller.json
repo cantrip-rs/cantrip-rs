@@ -1,0 +1,8 @@
+{
+  "name": "Mistcaller",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Until end of turn, if a nontoken creature would enter and it wasn't cast, exile it instead."
+}

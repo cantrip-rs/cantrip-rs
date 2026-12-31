@@ -1,0 +1,60 @@
+# Bot2's Mistcaller is sacrificed in answer to Reanimate: Memnite, put onto the battlefield, is exiled instead. Ornithopter, cast, and
+# the Goblin tokens enter, and on the next turn the effect is over.
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Shock
+Mox Jet
+Reanimate
+Ornithopter
+Black Lotus
+Dragon Fodder
+Reanimate
+Island x15
+
+[Bot2 Deck]
+Mox Sapphire
+Mistcaller
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mistcaller.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mistcaller.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Goblin Token; Goblin Token; Mox Jet; Mox Ruby; Ornithopter
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Mistcaller)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Memnite
+Bot1.Battlefield = Goblin Token; Goblin Token; Mistcaller; Mox Jet; Mox Ruby; Ornithopter
+Bot1.Life = 19
