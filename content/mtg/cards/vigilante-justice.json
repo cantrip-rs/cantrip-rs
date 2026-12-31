@@ -1,0 +1,6 @@
+{
+  "name": "Vigilante Justice",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a Human you control enters, this enchantment deals 1 damage to any target."
+}
