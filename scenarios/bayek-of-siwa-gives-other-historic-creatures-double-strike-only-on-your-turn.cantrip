@@ -1,0 +1,65 @@
+# Bayek of Siwa: "During your turn, other historic creatures you control have double strike" (CR 700.6). Isamaru (legendary) and
+# Memnite (artifact) have it on Bot1's turn, Muck Rats (not historic) and Bot2's Isamaru do not, and on Bot2's turn none do.
+
+[Bot1 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Mox Jet
+Muck Rats
+Memnite
+Black Lotus
+Mox Sapphire
+Bayek of Siwa
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Muck Rats.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bayek of Siwa.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = DoubleStrike
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+? Bot1.Battlefield.Muck Rats.Keywords = (absent)
+? Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Battlefield.Bayek of Siwa.Keywords = Disguise; DoubleStrike
