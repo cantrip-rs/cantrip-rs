@@ -1,0 +1,64 @@
+# Djinn Illuminatus: "Each instant and sorcery spell you cast has replicate. The replicate cost is equal to its mana cost." (CR 702.56a).
+# {R} and two green can't pay for Shock and two replicates; {R}{R}{R} do. The Shock at Bot2 has two copies, the first aimed at Bot2's
+# Memnite and the second at Bot1.
+
+[Bot1 Deck]
+Black Lotus x2
+Gleemox
+Djinn Illuminatus
+Gleemox x2
+Shock
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Djinn Illuminatus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Shock.Cast(Bot2; X: 2)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Life = 18
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Shock; Black Lotus; Black Lotus
