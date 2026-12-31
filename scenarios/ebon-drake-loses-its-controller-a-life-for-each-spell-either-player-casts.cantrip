@@ -1,0 +1,36 @@
+# Ebon Drake: whenever either player casts a spell, its controller loses 1 life (the ruling), and it flies (CR 702.9b): a ground creature cannot block it.
+
+[Bot1 Deck]
+Black Lotus
+Ebon Drake
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ebon Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ebon Drake > Bot2)
+! Bot2.Block(Memnite > Ebon Drake)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 17
+Bot1.Battlefield.Ebon Drake.Keywords = Flying
