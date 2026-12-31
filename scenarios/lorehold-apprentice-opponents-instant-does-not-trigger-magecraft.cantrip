@@ -1,0 +1,43 @@
+# Lorehold Apprentice's magecraft is "whenever you cast" (CR 603.2): on turn 7 Bot2 casts Opt with Bot1's Voiceless Spirit on the
+# battlefield, untapped since turn 5. Nothing triggers, and later that turn the Spirit has no ability to activate.
+[Bot1 Deck]
+Lorehold Apprentice
+Voiceless Spirit
+Plains
+Mountain
+Plains
+Island x20
+[Bot2 Deck]
+Opt
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lorehold Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Voiceless Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island |)
+? Stack.Count = 0
+! Bot1.Battlefield.Voiceless Spirit.Activate
+[Expect]
+Bot2.Life = 20

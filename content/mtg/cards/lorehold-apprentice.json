@@ -1,0 +1,8 @@
+{
+  "name": "Lorehold Apprentice",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, until end of turn, Spirit creatures you control gain \"{T}: This creature deals 1 damage to each opponent.\""
+}
