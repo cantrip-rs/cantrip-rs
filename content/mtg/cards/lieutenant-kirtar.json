@@ -1,0 +1,11 @@
+{
+  "name": "Lieutenant Kirtar",
+  "manaCost": "{1}{W}{W}",
+  "type": "Legendary Creature — Bird Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{1}{W}, Sacrifice Lieutenant Kirtar: Exile target attacking creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
