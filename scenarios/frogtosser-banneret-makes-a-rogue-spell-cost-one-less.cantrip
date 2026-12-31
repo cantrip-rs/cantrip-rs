@@ -1,0 +1,28 @@
+# "Goblin spells and Rogue spells you cast cost {1} less to cast": Invisible Stalker ({1}{U}), a Human Rogue, costs {U}.
+
+[Bot1 Deck]
+Gleemox x3
+Frogtosser Banneret
+Invisible Stalker
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Frogtosser Banneret.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Invisible Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Invisible Stalker.Power = 1
+Bot1.Mana =

@@ -1,0 +1,33 @@
+# Without Frogtosser Banneret on the battlefield, Goblin Warchief costs {1}{R}{R} (three mana): Bot1 with only two red mana is refused,
+# and with Black Lotus red mana added the cast resolves and Frogtosser stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Frogtosser Banneret
+Goblin Warchief
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Goblin Warchief.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Warchief.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Frogtosser Banneret; Swamp; Island
+Bot1.Battlefield.Goblin Warchief.Power = 2
