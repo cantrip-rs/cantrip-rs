@@ -1,0 +1,80 @@
+# Measure of Wickedness: "Whenever another card is put into your graveyard from anywhere, target opponent gains control of this
+# enchantment." Its own end-step sacrifice belongs to its controller, so Bot1 casts Measure on turn 9 (not turn 7, which would
+# sacrifice it at that turn's end step). Bot1 then casts Dark Ritual, which goes to Bot1's graveyard; that puts another card into it,
+# so Bot2, the only opponent, gains control of Measure. Bot1 keeps its five Swamps and is not made to sacrifice at its end step.
+# Bot2 sacrifices Measure at its turn-10 end step (Bot2 loses 8, to 12); the sacrificed card goes to its owner's graveyard, Bot1's.
+
+[Bot1 Deck]
+Measure of Wickedness
+Dark Ritual
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Measure of Wickedness.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Dark Ritual;
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot2.Battlefield = Swamp; Swamp; Swamp
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 2
+Bot1.Life = 20
