@@ -1,0 +1,48 @@
+# Arcane Adaptation makes Dearly Departed a Human, so when Reanimate returns it from Bot1's graveyard it is a Human creature entering
+# under Bot1's control, and its own ability, which functions in the graveyard it comes from, applies to it (CR 614.4, 614.12). Humility
+# takes the abilities of creatures on the battlefield, not of the card in the graveyard: the 1/1 enters with a +1/+1 counter.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Pearl
+Arcane Adaptation
+Humility
+Entomb
+Reanimate
+Dearly Departed
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Humility.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Dearly Departed)
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Dearly Departed)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Life = 14
+Bot1.Battlefield.Dearly Departed.Subtypes = Human; Spirit
+Bot1.Battlefield.Dearly Departed.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Dearly Departed.Power = 2
+Bot1.Battlefield.Dearly Departed.Toughness = 2

@@ -1,0 +1,50 @@
+# Yixlid Jailer takes the abilities of cards in graveyards, Dearly Departed's with them: Elite Vanguard, a Human, enters with no counter.
+# Nor does Dearly Departed itself, a Human by Arcane Adaptation, as Reanimate returns it: the ability it has on the battlefield again
+# functions in a graveyard only, and there it had none (CR 614.4).
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Arcane Adaptation
+Yixlid Jailer
+Entomb
+Reanimate
+Elite Vanguard
+Plains
+Dearly Departed
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Dearly Departed)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Dearly Departed)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Yixlid Jailer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Battlefield.Elite Vanguard.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Dearly Departed.Power = 5
+Bot1.Battlefield.Dearly Departed.Counters.PlusOnePlusOne = (absent)
