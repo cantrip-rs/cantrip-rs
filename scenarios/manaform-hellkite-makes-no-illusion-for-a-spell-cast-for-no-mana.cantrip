@@ -1,0 +1,51 @@
+# Manaform Hellkite: X is the mana spent, zero here. Mox Pearl is cast for no mana, so the trigger makes a 0/0 Dragon Illusion, which dies
+# at once (CR 704.5f): no Illusion is on the battlefield after the Pearl resolves.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mountain
+Manaform Hellkite
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Manaform Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Dragon Illusion Token = (absent)
+
+[Expect]
+Bot1.Battlefield.Manaform Hellkite.Power = 4
+Bot1.Battlefield.Count = 6
+Bot1.Life = 20
+Bot2.Life = 20
