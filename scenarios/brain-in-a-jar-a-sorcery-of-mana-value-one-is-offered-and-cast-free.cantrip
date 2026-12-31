@@ -1,0 +1,44 @@
+# Brain in a Jar: the free cast takes an instant OR a sorcery (CR 608.2g, 118.9). Turn 1 puts one counter, so a mana value 1 spell is
+# offered. Boltwave is a sorcery with mana value 1 and no target: it is cast for nothing and deals 3 damage to Bot2 (20 to 17). Quick Study
+# (mana value 3) is refused.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Brain in a Jar
+Boltwave
+Quick Study
+Deliberate
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brain in a Jar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Brain in a Jar.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Quick Study)
+Bot1.Choose(Boltwave)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Boltwave
+Bot2.Life = 17
+Bot1.Battlefield.Brain in a Jar.Counters.Charge = 1
+Stack.Count = 0
