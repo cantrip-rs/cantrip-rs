@@ -1,0 +1,73 @@
+# Altar of the Goyf: "Lhurgoyf creatures you control have trample." Bot1 casts the Altar on turn one (Black Lotus, Mox Pearl, Plains) and on
+# turn three Tarmogoyf (Forest and Plains). The sacrificed Lotus is the one card type in the graveyards, so Tarmogoyf is 1/2 and the Altar's
+# attack trigger makes it 2/3 when it attacks alone on turn five. Bot2's Memnite (1/1) blocks it: with trample Tarmogoyf assigns 1 to Memnite
+# and 1 to Bot2, so Bot2 goes from 20 to 19 (CR 702.19b). Memnite dies, so after combat a creature card is in the graveyard too: Tarmogoyf's
+# base is 2 and the attack pump (fixed at resolution, X = 1) leaves it at 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Altar of the Goyf
+Tarmogoyf
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Altar of the Goyf.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Tarmogoyf.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Tarmogoyf.Power = 1
+Bot1.Attack(Tarmogoyf > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Tarmogoyf.Power = 3
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
