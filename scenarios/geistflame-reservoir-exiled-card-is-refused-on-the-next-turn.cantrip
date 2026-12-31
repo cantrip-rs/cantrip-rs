@@ -1,0 +1,64 @@
+# Geistflame Reservoir exiles Lightning Bolt on turn 5 and Bot1 does not cast it that turn. "This turn" has ended by turn 7 (CR 514.2), so the
+# refusal holds: Bot1 has all its lands untapped and could pay {R} (KI-133: the pool is empty, the card is not playable). Bolt stays in exile,
+# Bot2 stays at 20, and no counter is put on the artifact (no instant was cast).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Sapphire
+Geistflame Reservoir
+Island
+Island
+Plains
+Plains
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Geistflame Reservoir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Geistflame Reservoir.Activate(Ability: Exile the top)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Life = 20
+Bot1.Battlefield.Geistflame Reservoir.Counters.Charge = (absent)
+Stack.Count = 0

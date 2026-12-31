@@ -1,0 +1,66 @@
+# Geistflame Reservoir: {1}{R}, {T}: Exile the top card of your library. You may play that card this turn (CR 602.2, 305.1). Turn 5 exiles
+# Lightning Bolt (the top card after two draws) and Bot1 casts it that turn from exile (CR 601.2a), which is a cast of an instant, so it puts a
+# charge counter on the artifact (CR 603.2). Bot2 takes 3 (20 - 3 = 17). The library's top is then the next Island, and exile is empty.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Sapphire
+Geistflame Reservoir
+Island
+Island
+Plains
+Plains
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Geistflame Reservoir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Geistflame Reservoir.Activate(Ability: Exile the top)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geistflame Reservoir.Counters.Charge = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 0
+Bot1.Library.Top = Island
+Bot1.Battlefield.Geistflame Reservoir.Counters.Charge = 1
+Stack.Count = 0
