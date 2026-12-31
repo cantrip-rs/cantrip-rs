@@ -1,0 +1,11 @@
+{
+  "name": "Thunderwolf Cavalry",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Astartes Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "First strike\nCrushing Teeth — Whenever this creature deals combat damage to a player, put a +1/+1 counter on each other creature you control.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
