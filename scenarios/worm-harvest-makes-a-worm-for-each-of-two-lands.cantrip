@@ -1,0 +1,34 @@
+# Faithless Looting puts two Islands into Bot1's graveyard beside itself and Black Lotus: two lands, two Worms (CR 608.2h).
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Faithless Looting
+Worm Harvest
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1; Island#2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Worm Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Worm Token#2.Power = 1
+Bot1.Battlefield.Worm Token#3 = (absent)
