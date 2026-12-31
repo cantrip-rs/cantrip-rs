@@ -1,0 +1,6 @@
+{
+  "name": "Tooth and Claw",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice two creatures: Create a 3/1 red Beast creature token named Carnivore."
+}
