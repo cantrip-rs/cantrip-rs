@@ -499,6 +499,8 @@ pub enum ManaSpendFilterView {
     /// Spells with one of the subtypes named beside it or spells that have freerunning: Brotherhood Headquarters' mana that may be
     /// spent only to cast spells too (Piracy).
     SubtypeSpellsOrFreerunningSpells,
+    /// Only to cast spells with devoid, never another colorless one (CR 106.6, 702.114a; Corrupted Crossroads).
+    DevoidSpells,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

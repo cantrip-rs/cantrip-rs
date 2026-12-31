@@ -857,6 +857,7 @@ public sealed partial class MainPage
             ManaSpendFilterView.KickedSpells => "Spend this mana only to cast kicked spells.",
             ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells => "Spend this mana only to cast an instant or sorcery spell or a kicked spell.",
             ManaSpendFilterView.MulticoloredSpells => "Spend this mana only to cast a multicolored spell.",
+            ManaSpendFilterView.DevoidSpells => "Spend this mana only to cast a spell with devoid.",
             ManaSpendFilterView.PowerUpAbilities => "Spend this mana only to activate power-up abilities.",
             ManaSpendFilterView.NotSpells => "This mana can't be spent to cast spells.",
             ManaSpendFilterView.ColorlessSpellsOrAnyAbility => "Spend this mana only to cast a colorless spell or to activate an ability.",

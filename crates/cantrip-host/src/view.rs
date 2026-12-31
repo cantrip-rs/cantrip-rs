@@ -253,6 +253,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         r if r == ManaRestriction::SPELLS_FROM_YOUR_GRAVEYARD => ManaSpendFilterView::SpellsFromYourGraveyard,
         ManaRestriction::FlashbackSpellsFromGraveyards => ManaSpendFilterView::FlashbackSpellsFromGraveyards,
         ManaRestriction::KickedSpells => ManaSpendFilterView::KickedSpells,
+        ManaRestriction::DevoidSpells => ManaSpendFilterView::DevoidSpells,
         ManaRestriction::MulticoloredSpells => ManaSpendFilterView::MulticoloredSpells,
         ManaRestriction::PowerUpAbilities => ManaSpendFilterView::PowerUpAbilities,
         ManaRestriction::NotSpells => ManaSpendFilterView::NotSpells,
@@ -502,7 +503,7 @@ pub fn hexproof_from_text(qualities: HexproofFrom) -> String {
 }
 
 /// The keywords as a card's text words them, for the ones an effect gave an object or took from it.
-const KEYWORD_WORDS: [(Keyword, &str); 93] = [
+const KEYWORD_WORDS: [(Keyword, &str); 94] = [
     (Keyword::Flying, "Flying"),
     (Keyword::Haste, "Haste"),
     (Keyword::Vigilance, "Vigilance"),
@@ -596,6 +597,7 @@ const KEYWORD_WORDS: [(Keyword, &str); 93] = [
     (Keyword::MayAssignDamageAsThoughUnblocked, "You may have this creature assign its combat damage as though it weren't blocked."),
     (Keyword::Suspend, "Suspend"),
     (Keyword::Rebound, "Rebound"),
+    (Keyword::Devoid, "Devoid"),
 ];
 
 /// A rules line without its parenthesized reminder text, trimmed.

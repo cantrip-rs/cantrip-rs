@@ -1253,6 +1253,19 @@ impl CdaExclusions {
     pub fn union(self, other: Self) -> Self {
         Self(self.0 | other.0)
     }
+
+    /// The keywords that define an excluded characteristic, and so are not copied: changeling, which defines creature types (CR
+    /// 702.73a), and devoid, which defines colors (CR 702.114a).
+    pub fn keywords(self) -> Keywords {
+        let mut keywords = Keywords::NONE;
+        if self.contains(Self::TYPES) {
+            keywords = keywords.with(Keyword::Changeling);
+        }
+        if self.contains(Self::COLOR) {
+            keywords = keywords.with(Keyword::Devoid);
+        }
+        keywords
+    }
 }
 
 /// The texts the exceptions of a copy's values add, each instance once (`Copiable::extra_texts`). A walk of a few slots kept
@@ -1520,9 +1533,7 @@ impl Copiable {
             }
         }
         self.set_cda_bits(bits);
-        if excluded.contains(CdaExclusions::TYPES) {
-            self.extra_keywords.0 &= !Keywords::of(&[Keyword::Changeling]).0;
-        }
+        self.extra_keywords.0 &= !excluded.keywords().0;
         self
     }
 
@@ -4462,6 +4473,9 @@ pub enum ManaRestriction {
     /// its caster announced they would pay (CR 601.2b) - on any part of its total cost, not only the kicker's - never on the same
     /// spell unkicked, nor for another optional cost paid. Elfhame Druid; as a part of a union, Volshe Tideturner's.
     KickedSpells,
+    /// "Spend this mana only to cast a spell with devoid" (CR 106.6, 702.114a): only on casting a spell that has the ability as it is
+    /// on the stack (`Keyword::Devoid`) - never another colorless spell. Corrupted Crossroads.
+    DevoidSpells,
     /// "Spend this mana only to cast a multicolored spell" (CR 106.6, 105.2b): only on casting a spell of two or more colors as it is
     /// on the stack (CR 601.2a, 601.2g) - its colors the layers' (CR 105.3, 613.1e), a hybrid symbol's both (CR 202.2d) - never a
     /// colorless or monocolored one, nor an ability. Pillar of the Paruns.
@@ -4823,7 +4837,8 @@ pub enum ManaPayment {
     /// `freerunning`: whether it has freerunning (CR 702.173a), its own or given it, whether or not that cost could be paid now and
     /// whatever cost it is cast for; worked out only where some mana at hand reads it (`ManaRestriction::reads_freerunning`), and
     /// false otherwise.
-    Spell { types: TypeSet, subtypes: SubtypeSet, colors: ColorSet, legendary: bool, mana_value: u32, x: bool, from: ZoneKind, own_card: bool, commander: bool, card: ObjectId, flashback: bool, face_down: bool, kicked: bool, freerunning: bool, symbols: CostSymbols },
+    /// `devoid`: whether it has devoid (`Keyword::Devoid`); for the advice, worked out with its subtypes and colors.
+    Spell { types: TypeSet, subtypes: SubtypeSet, colors: ColorSet, legendary: bool, mana_value: u32, x: bool, from: ZoneKind, own_card: bool, commander: bool, card: ObjectId, flashback: bool, face_down: bool, kicked: bool, freerunning: bool, devoid: bool, symbols: CostSymbols },
     /// Activating an ability whose source has these card types, subtypes and colors as it is activated (CR 602.2b, 605.3a):
     /// all always filled, from the source's characteristics. `on_battlefield`: whether the source is a permanent (CR
     /// 109.2), not a card in a hand, a graveyard or exile.
@@ -5000,7 +5015,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 56] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 57] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::Colorless, "ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts"),
@@ -5036,6 +5051,7 @@ impl ManaRestriction {
         (ManaRestriction::SPELLS_FROM_YOUR_GRAVEYARD, "SpellsFromYourGraveyard"),
         (ManaRestriction::FlashbackSpellsFromGraveyards, "FlashbackSpellsFromGraveyards"),
         (ManaRestriction::KickedSpells, "KickedSpells"),
+        (ManaRestriction::DevoidSpells, "DevoidSpells"),
         (ManaRestriction::MulticoloredSpells, "MulticoloredSpells"),
         (ManaRestriction::PowerUpAbilities, "PowerUpAbilities"),
         (ManaRestriction::NotSpells, "NotSpells"),
@@ -5123,6 +5139,7 @@ impl ManaRestriction {
             | ManaRestriction::SpellsFromYour(_)
             | ManaRestriction::FlashbackSpellsFromGraveyards
             | ManaRestriction::KickedSpells
+            | ManaRestriction::DevoidSpells
             | ManaRestriction::MulticoloredSpells
             | ManaRestriction::Card(_)
             | ManaRestriction::OnlySpellsGainsHaste
@@ -5152,6 +5169,7 @@ impl ManaRestriction {
             | (ManaRestriction::ColoredSpellsWithoutX, ManaRestriction::ColoredSpellsWithoutX)
             | (ManaRestriction::FlashbackSpellsFromGraveyards, ManaRestriction::FlashbackSpellsFromGraveyards)
             | (ManaRestriction::KickedSpells, ManaRestriction::KickedSpells)
+            | (ManaRestriction::DevoidSpells, ManaRestriction::DevoidSpells)
             | (ManaRestriction::MulticoloredSpells, ManaRestriction::MulticoloredSpells)
             | (ManaRestriction::PowerUpAbilities, ManaRestriction::PowerUpAbilities)
             | (ManaRestriction::NotSpells, ManaRestriction::NotSpells)
@@ -5253,7 +5271,8 @@ impl ManaRestriction {
 
     /// Whether it limits mana by the subtypes of the spell it pays for - and with them, where it says so, its colors
     /// (`SubtypeSpells::colorless`) - or by its colors alone (`ColorlessSpells`, `MulticoloredSpells`, `Colorless`, as itself or as a part of a union), or does
-    /// something only to a spell of some subtypes (`SubtypeGainsHaste`), which only then need working out.
+    /// something only to a spell of some subtypes (`SubtypeGainsHaste`), which only then need working out; `DevoidSpells` with them,
+    /// which asks for the ability that defines a spell's colors.
     pub fn reads_subtypes_or_colors(self) -> bool {
         match self {
             ManaRestriction::Subtypes(_)
@@ -5263,6 +5282,7 @@ impl ManaRestriction {
             | ManaRestriction::MonocoloredSpells(_)
             | ManaRestriction::ColoredSpellsWithoutX
             | ManaRestriction::MulticoloredSpells
+            | ManaRestriction::DevoidSpells
             | ManaRestriction::Colorless
             | ManaRestriction::OnlySpellsColorless => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_subtypes_or_colors()),
@@ -5272,8 +5292,8 @@ impl ManaRestriction {
 
     /// Whether it limits mana by the colors of the spell it pays for (CR 105.2c): "colorless [subtype] spells"
     /// (`SubtypeSpells::colorless`), "colorless spells" (`ColorlessSpells`, `Colorless`), monocolored ones of a color
-    /// (`MonocoloredSpells`), multicolored ones (`MulticoloredSpells`) or those that have one (`ColoredSpellsWithoutX`), as itself or as
-    /// a part of a union. Only then does a spell's color need working out.
+    /// (`MonocoloredSpells`), multicolored ones (`MulticoloredSpells`) or those that have one (`ColoredSpellsWithoutX`), or by whether
+    /// it has devoid (`DevoidSpells`, CR 702.114a), as itself or as a part of a union. Only then does a spell's color need working out.
     pub fn reads_colors(self) -> bool {
         match self {
             ManaRestriction::Subtypes(s) => s.colorless,
@@ -5282,6 +5302,7 @@ impl ManaRestriction {
             | ManaRestriction::OnlySpellsColorless
             | ManaRestriction::MonocoloredSpells(_)
             | ManaRestriction::ColoredSpellsWithoutX
+            | ManaRestriction::DevoidSpells
             | ManaRestriction::MulticoloredSpells => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_colors()),
             _ => false,
@@ -5395,6 +5416,7 @@ impl ManaRestriction {
             (ManaRestriction::ClassLevels, ManaPayment::Ability { class_level, .. }) => class_level,
             (ManaRestriction::PowerUpAbilities, ManaPayment::Ability { power_up, .. }) => power_up,
             (ManaRestriction::KickedSpells, ManaPayment::Spell { kicked, .. }) => kicked,
+            (ManaRestriction::DevoidSpells, ManaPayment::Spell { devoid, .. }) => devoid,
             (ManaRestriction::MulticoloredSpells, ManaPayment::Spell { colors, .. }) => colors.iter().count() >= 2,
             // "Can't be spent to cast spells": everything else.
             (ManaRestriction::NotSpells, payment) => !matches!(payment, ManaPayment::Spell { .. }),
@@ -6183,7 +6205,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false, freerunning: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let ability = ManaPayment::Ability { source: TypeSet::NONE, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE };
@@ -6216,7 +6238,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false, freerunning: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE.or_x(x_cost),
         };
         let ability = |x_cost| ManaPayment::Ability { source: TypeSet::NONE, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE.or_x(x_cost) };
@@ -6243,7 +6265,7 @@ mod tests {
         let none = CostSymbols::NONE;
         let with_c = CostSymbols { x: false, colorless: true };
         let blue = ColorSet::of(Color::Blue);
-        let spell = |colors, symbols| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, symbols };
+        let spell = |colors, symbols| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols };
         let ability = |colors, on_battlefield, symbols| ManaPayment::Ability { source: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors, on_battlefield, equip: false, class_level: false, power_up: false, symbols };
         assert!(r.may_pay(&spell(ColorSet::NONE, none)) && r.may_pay(&spell(blue, with_c)));
         assert!(!r.may_pay(&spell(blue, none)) && !r.may_pay(&spell(blue, CostSymbols::X)));
@@ -6343,7 +6365,7 @@ mod tests {
                 for from in [ZoneKind::Hand, ZoneKind::Exile] {
                     for bit in [false, true] {
                         spells.push(ManaPayment::Spell { types: TypeSet::of(types), subtypes, colors, legendary: bit, mana_value: if bit { 5 } else { 2 }, x: bit,
-                            from, own_card: true, commander: bit, card: if bit { ObjectId(7) } else { ObjectId::NONE }, flashback: bit, face_down: bit, kicked: bit, freerunning: bit, symbols: CostSymbols { x: bit, colorless: bit } });
+                            from, own_card: true, commander: bit, card: if bit { ObjectId(7) } else { ObjectId::NONE }, flashback: bit, face_down: bit, kicked: bit, freerunning: bit, devoid: bit, symbols: CostSymbols { x: bit, colorless: bit } });
                     }
                 }
             }
@@ -6384,7 +6406,7 @@ mod tests {
     fn mana_for_a_subtype_or_freerunning_pays_for_either() {
         let r = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Assassin).or_freerunning_spells().or_abilities());
         let assassin = SubtypeSet::of(&[Subtype::Assassin]);
-        let spell = |subtypes, freerunning| ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning, symbols: CostSymbols::NONE };
+        let spell = |subtypes, freerunning| ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning, devoid: false, symbols: CostSymbols::NONE };
         let ability = |subtypes, on_battlefield| ManaPayment::Ability { source: TypeSet::of(&[CardType::Creature]), subtypes, colors: ColorSet::NONE, on_battlefield, equip: true, class_level: false, power_up: false, symbols: CostSymbols::NONE };
         assert!(r.may_pay(&spell(assassin, false)) && r.may_pay(&spell(SubtypeSet::NONE, true)) && !r.may_pay(&spell(SubtypeSet::NONE, false)));
         assert!(r.may_pay(&ability(assassin, true)) && r.may_pay(&ability(assassin, false)) && !r.may_pay(&ability(SubtypeSet::NONE, true)));
@@ -6398,6 +6420,25 @@ mod tests {
         assert_eq!(r.name(), "AssassinSpellsOrFreerunningSpellsOrAbilities");
     }
 
+    /// "Spend this mana only to cast a spell with devoid" (CR 106.6, 702.114a; Corrupted Crossroads): a spell with the ability, never
+    /// one that is only colorless, and nothing else.
+    #[test]
+    fn mana_for_devoid_spells_pays_for_the_ability_and_not_for_colorlessness() {
+        let spell = |colors, devoid| ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid, symbols: CostSymbols { x: false, colorless: true } };
+        let r = ManaRestriction::DevoidSpells;
+        // One with devoid an effect gave a color has it still (CR 105.3).
+        assert!(r.may_pay(&spell(ColorSet::NONE, true)) && r.may_pay(&spell(ColorSet::of(Color::Green), true)));
+        assert!(!r.may_pay(&spell(ColorSet::NONE, false)) && !r.may_pay(&spell(ColorSet::of(Color::Green), false)));
+        let ability = ManaPayment::Ability { source: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE };
+        for other in [ability, ManaPayment::OTHER, ManaPayment::UnlockDoor, ManaPayment::TurnFaceUp { creature: true, morph_or_manifested: true, symbols: CostSymbols::NONE }] {
+            assert!(!r.may_pay(&other), "{other:?}");
+        }
+        assert!(r.is_known() && r.limits() && r.effects() == 0 && r.reads_subtypes_or_colors() && r.reads_colors());
+        assert_eq!(r.only_to_cast_spells(), r);
+        assert_eq!(ManaRestriction::parse([r.name().as_str()].into_iter()), Some(r));
+        assert_eq!(std::mem::size_of::<ManaPayment>(), 96);
+    }
+
     /// "Spend this mana only to cast instant, sorcery, Demon, and Spirit spells" (Séance Board) and "... a creature spell of the chosen
     /// type or a legendary creature spell" (The Ringhart Crest; CR 106.6): the second kind is whatever its subtypes, so with no type
     /// chosen it still is paid for; no ability is.
@@ -6405,7 +6446,7 @@ mod tests {
     fn mana_for_subtypes_or_other_kinds_of_spells_pays_for_either() {
         let spell = |types: &[CardType], subtypes: &[Subtype], legendary| ManaPayment::Spell {
             types: TypeSet::of(types), subtypes: SubtypeSet::of(subtypes), colors: ColorSet::NONE, legendary, mana_value: 2, x: false,
-            from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, symbols: CostSymbols::NONE,
+            from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE,
         };
         let board = ManaRestriction::Subtypes(SubtypeSpells::of_any(&[Subtype::Demon, Subtype::Spirit]).or_spells(SpellKinds::INSTANT_OR_SORCERY));
         let crest = |chosen: &[Subtype]| {
@@ -6457,7 +6498,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false, freerunning: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let creature = TypeSet::of(&[CardType::Creature]);
@@ -6493,7 +6534,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false, freerunning: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let creature = TypeSet::of(&[CardType::Creature]);
@@ -6537,7 +6578,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false, freerunning: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let restriction = ManaRestriction::SubtypeGainsHaste(SubtypeSet::of(&[Subtype::Dragon]));
@@ -6576,7 +6617,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false, freerunning: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let restriction = ManaRestriction::YourCommander;
@@ -6615,7 +6656,7 @@ mod tests {
             card,
             flashback: false,
             face_down: false,
-            kicked: false, freerunning: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let restriction = ManaRestriction::Card(ObjectId(7));
@@ -6656,7 +6697,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false, freerunning: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         for subtype in [Subtype::Dragon, Subtype::Omen, Subtype::Elf] {
@@ -6673,7 +6714,7 @@ mod tests {
     fn equipment_spells_or_equip_abilities() {
         let restriction = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Equipment).or_equip_abilities());
         let artifact = TypeSet::of(&[CardType::Artifact]);
-        let spell = |subtypes| ManaPayment::Spell { types: artifact, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, symbols: CostSymbols::NONE };
+        let spell = |subtypes| ManaPayment::Spell { types: artifact, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let ability = |subtypes, equip| ManaPayment::Ability { source: artifact, subtypes, colors: ColorSet::NONE, on_battlefield: true, equip, class_level: false, power_up: false, symbols: CostSymbols::NONE };
         let equipment = SubtypeSet::of(&[Subtype::Equipment]);
         assert!(restriction.may_pay(&spell(equipment)));
@@ -6694,7 +6735,7 @@ mod tests {
     fn room_spells_and_unlocking_doors() {
         let restriction = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors());
         let enchantment = TypeSet::of(&[CardType::Enchantment]);
-        let spell = |subtypes| ManaPayment::Spell { types: enchantment, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, symbols: CostSymbols::NONE };
+        let spell = |subtypes| ManaPayment::Spell { types: enchantment, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let room = SubtypeSet::of(&[Subtype::Room]);
         assert!(restriction.may_pay(&spell(room)));
         assert!(!restriction.may_pay(&spell(SubtypeSet::NONE)), "an enchantment that is no Room");
@@ -6713,7 +6754,7 @@ mod tests {
     #[test]
     fn instant_or_sorcery_spells_and_class_levels() {
         let restriction = ManaRestriction::INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS;
-        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, symbols: CostSymbols::NONE };
+        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let enchantment = TypeSet::of(&[CardType::Enchantment]);
         let ability = |class_level| ManaPayment::Ability { source: enchantment, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level, power_up: false, symbols: CostSymbols::NONE };
         for paid in [spell(TypeSet::of(&[CardType::Instant])), spell(TypeSet::of(&[CardType::Sorcery])), ability(true)] {
@@ -6738,7 +6779,7 @@ mod tests {
         let creature = TypeSet::of(&[CardType::Creature]);
         let eldrazi = SubtypeSet::of(&[Subtype::Eldrazi]);
         let green = ColorSet::of(Color::Green);
-        let spell = |subtypes, colors| ManaPayment::Spell { types: creature, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, symbols: CostSymbols::NONE };
+        let spell = |subtypes, colors| ManaPayment::Spell { types: creature, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let ability = |subtypes, colors, on_battlefield| ManaPayment::Ability { source: creature, subtypes, colors, on_battlefield, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE };
         assert!(restriction.may_pay(&spell(eldrazi, ColorSet::NONE)), "a colorless Eldrazi spell");
         assert!(!restriction.may_pay(&spell(eldrazi, green)), "a colored Eldrazi spell");
@@ -6770,7 +6811,7 @@ mod tests {
         let restriction = ManaRestriction::COLORLESS_SPELLS;
         let artifact = TypeSet::of(&[CardType::Artifact]);
         let creature = TypeSet::of(&[CardType::Creature]);
-        let spell = |types, subtypes, colors, face_down| ManaPayment::Spell { types, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down, kicked: false, freerunning: false, symbols: CostSymbols::NONE };
+        let spell = |types, subtypes, colors, face_down| ManaPayment::Spell { types, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let none = ColorSet::NONE;
         assert!(restriction.may_pay(&spell(artifact, SubtypeSet::NONE, none, false)), "a colorless artifact spell");
         assert!(restriction.may_pay(&spell(creature, SubtypeSet::of(&[Subtype::Eldrazi]), none, false)), "a colorless Eldrazi spell");
@@ -6799,7 +6840,7 @@ mod tests {
     #[test]
     fn monocolored_spells_of_a_color() {
         let green = ManaRestriction::MonocoloredSpells(Some(Color::Green));
-        let spell = |card, colors| ManaPayment::Spell { types: TypeSet::of(&[card]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, symbols: CostSymbols::NONE };
+        let spell = |card, colors| ManaPayment::Spell { types: TypeSet::of(&[card]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let only = ColorSet::of(Color::Green);
         assert!(green.may_pay(&spell(CardType::Creature, only)) && green.may_pay(&spell(CardType::Artifact, only)));
         for colors in [ColorSet::NONE, ColorSet::of(Color::White), only.with(Color::White)] {
@@ -6820,7 +6861,7 @@ mod tests {
     #[test]
     fn colored_spells_without_x() {
         let nest = ManaRestriction::ColoredSpellsWithoutX;
-        let spell = |colors, x, in_total| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, kicked: false, freerunning: false, face_down: false, symbols: CostSymbols::NONE.or_x(in_total) };
+        let spell = |colors, x, in_total| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, kicked: false, freerunning: false, devoid: false, face_down: false, symbols: CostSymbols::NONE.or_x(in_total) };
         let red = ColorSet::of(Color::Red);
         assert!(nest.may_pay(&spell(red, false, false)) && nest.may_pay(&spell(red.with(Color::White), false, false)));
         assert!(nest.may_pay(&spell(red, false, true)), "an {{X}} of another cost");
@@ -6852,7 +6893,7 @@ mod tests {
             commander,
             card: ObjectId::NONE,
             flashback: false, face_down,
-            kicked: false, freerunning: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE.or_x(x_cost),
         };
         for types in [
@@ -6900,7 +6941,7 @@ mod tests {
     /// another player's (CR 109.5, 400.3: Sen Triplets) or from any other zone; only the first pays for what is no spell.
     #[test]
     fn your_hand_is_the_payers_own_and_only_one_of_the_two_pays_for_abilities() {
-        let spell = |from, own_card| ManaPayment::Spell { types: TypeSet::of(&[CardType::Artifact]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, symbols: CostSymbols::NONE };
+        let spell = |from, own_card| ManaPayment::Spell { types: TypeSet::of(&[CardType::Artifact]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let ability = ManaPayment::Ability { source: TypeSet::of(&[CardType::Artifact]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE };
         for (restriction, not_spells) in [(ManaRestriction::NOT_SPELLS_FROM_HAND, true), (ManaRestriction::SPELLS_NOT_FROM_HAND, false)] {
             assert!(!restriction.may_pay(&spell(ZoneKind::Hand, true)));
@@ -6933,6 +6974,7 @@ mod tests {
             face_down: false,
             kicked,
             freerunning: false,
+            devoid: false,
             symbols: CostSymbols { x: false, colorless: true },
         };
         let ability = |colors, power_up| ManaPayment::Ability {
@@ -6984,7 +7026,7 @@ mod tests {
     /// spells with flashback from a graveyard" (Altar of the Lost; CR 106.6, 702.34a) what the card has, not whose graveyard it is.
     #[test]
     fn mana_for_spells_from_your_graveyard_and_for_flashback_from_any() {
-        let spell = |from, own_card, flashback| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback, face_down: false, kicked: false, freerunning: false, symbols: CostSymbols::NONE };
+        let spell = |from, own_card, flashback| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let (creeper, altar) = (ManaRestriction::SPELLS_FROM_YOUR_GRAVEYARD, ManaRestriction::FlashbackSpellsFromGraveyards);
         for own_card in [true, false] {
             for flashback in [true, false] {
@@ -7008,7 +7050,7 @@ mod tests {
     #[test]
     fn artifact_or_creature_spells() {
         let restriction = ManaRestriction::ARTIFACT_OR_CREATURE_SPELLS;
-        let spell = |types: &[CardType]| ManaPayment::Spell { types: TypeSet::of(types), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, symbols: CostSymbols::NONE };
+        let spell = |types: &[CardType]| ManaPayment::Spell { types: TypeSet::of(types), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         for types in [&[CardType::Artifact][..], &[CardType::Creature], &[CardType::Artifact, CardType::Creature], &[CardType::Enchantment, CardType::Creature]] {
             assert!(restriction.may_pay(&spell(types)), "{types:?}");
         }
@@ -7033,7 +7075,7 @@ mod tests {
         let artifact = TypeSet::of(&[CardType::Artifact]);
         let elemental = || SubtypeSet::of(&[Subtype::Elemental]);
         let ability = |source, subtypes, on_battlefield| ManaPayment::Ability { source, subtypes, colors: ColorSet::NONE, on_battlefield, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE };
-        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, symbols: CostSymbols::NONE };
+        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let castle = ManaRestriction::CREATURE_SPELLS_OR_ABILITIES_OF_CREATURES;
         assert!(castle.may_pay(&spell(creature)));
         assert!(!castle.may_pay(&spell(artifact)));

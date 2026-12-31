@@ -5198,6 +5198,9 @@ pub struct CardDef {
     /// It prints riot (CR 702.136a): a keyword ability, part of its copiable values and lost as keywords are. What the layers
     /// grant is an instance more each (`Chars::riot`, CR 702.136b).
     pub riot: bool,
+    /// It prints devoid (CR 702.114a), which the oracle build reads from its text: whether an object of the card has devoid is a
+    /// keyword of its characteristics (`Keyword::Devoid`, from `printed_keywords`), which an effect can take from it.
+    pub devoid: bool,
     /// Its printed "hexproof from [quality]" abilities (CR 702.11d): a keyword ability, so it is part of its copiable values
     /// and is lost as keywords are (CR 702.11e). A color word in it is a word of its text (CR 612.2): a text-changing effect
     /// changes the color.
@@ -5932,6 +5935,7 @@ impl CardDef {
         keywords: Keywords::NONE,
         toxic: 0,
         riot: false,
+        devoid: false,
         hexproof_from: HexproofFrom::NONE,
         protection: ColorSet::NONE,
         pay_with: PayWith::NONE,
@@ -6139,7 +6143,12 @@ impl CardDef {
         gift: None,
     };
 
+    /// Its colors (CR 105.2, 202.2): none with devoid (CR 702.114a), else those its color indicator or its text defines, else its
+    /// mana cost's.
     pub fn colors(&self) -> ColorSet {
+        if self.devoid {
+            return ColorSet::NONE;
+        }
         self.colors.unwrap_or_else(|| self.cost.colors())
     }
 
@@ -6198,7 +6207,7 @@ impl CardDef {
             (self.replacements.iter().any(|r| r.kind != ReplacementKind::Damage), "replacement effects other than of damage"),
             (!self.preventions.is_empty(), "prevention effects"),
             (self.enters.is_some() || self.enters_as_copy.is_some() || self.enters_under.is_some(), "an enters rule"),
-            (self.keywords != Keywords::NONE, "keywords"),
+            (self.keywords != Keywords::NONE || self.devoid, "keywords"),
             (self.abilities.iter().any(|a| matches!(a, AbilityDef::Triggered(t) if t.functions != crate::ability::ON_THE_BATTLEFIELD)), "a triggered ability that functions outside the battlefield"),
             (self.abilities.iter().any(|a| matches!(a, AbilityDef::Static(_))), "a static ability in its abilities"),
             (self.cast_limit > 0, "a cast limit"),
@@ -6327,7 +6336,7 @@ impl CardDef {
     /// The keywords the card prints: those it lists, morph or disguise where it prints a way of that keyword (CR 702.37a,
     /// 702.168a; `WayKind::Morph`, `Megamorph`, `Disguise`), which the way holds the cost of, and suspend where it prints one
     /// (CR 702.62a; `suspend`, which holds its number and cost),
-    /// and rebound where it prints that (CR 702.88a; `rebound`). What the layers start an object of this card from (CR 613.1f
+    /// rebound where it prints that (CR 702.88a; `rebound`), and devoid (CR 702.114a; `devoid`). What the layers start an object of this card from (CR 613.1f
     /// takes them as it takes any ability).
     pub fn printed_keywords(&self) -> Keywords {
         let mut keywords = self.keywords;
@@ -6336,6 +6345,9 @@ impl CardDef {
         }
         if self.rebound {
             keywords = keywords.with(Keyword::Rebound);
+        }
+        if self.devoid {
+            keywords = keywords.with(Keyword::Devoid);
         }
         for way in self.ways {
             if way.kind.morph() {

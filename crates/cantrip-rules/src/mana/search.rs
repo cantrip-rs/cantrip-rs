@@ -1279,6 +1279,7 @@ mod tests {
         face_down: false,
         kicked: false,
         freerunning: false,
+        devoid: false,
         symbols: CostSymbols::NONE,
     };
 

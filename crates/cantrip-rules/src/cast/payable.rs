@@ -907,7 +907,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
 /// which the payment judges again on the stack. Its subtypes are the face's, a changeling face's every creature type
 /// (CR 702.73a), and for the whole card those effects give it where it is. They and its colors are only worked out when some
 /// mana at hand is restricted by subtype or by color (`ManaRestriction::reads_subtypes_or_colors`: "colorless spells",
-/// CR 105.2c); otherwise no mana at hand reads them. A face's colors, which only the layers say (`layers::chars_as_face`),
+/// CR 105.2c; "a spell with devoid", CR 702.114a, which is worked out with them); otherwise no mana at hand reads them. A face's colors, which only the layers say (`layers::chars_as_face`),
 /// are worked out only when some mana at hand reads colors (`ManaRestriction::reads_colors`), and are empty otherwise.
 ///
 /// Its mana value is its own with X as `announced` (`mana_value_at`); `x`, whether its mana cost has {X} in it. `symbols`,
@@ -940,7 +940,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, caster: PlayerId, card: 
     let commander = cx.s().obj(card).commander && own_card;
     let flashback = from == ZoneKind::Graveyard && (cx.casting_for(card, WayKind::Flashback) || has_flashback(cx, card));
     if !a.reads_subtypes_or_colors() {
-        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, freerunning: false, symbols };
+        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, freerunning: false, devoid: false, symbols };
     }
     let mut subtypes = def.subtypes;
     // Those of the spell it would be on the stack, where they could be other than the card's where it is (`SpellsAsCast`):
@@ -950,10 +950,11 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, caster: PlayerId, card: 
     let itself = std::ptr::eq(def, whole);
     let face = if itself { None } else { face_of(cx, card, def) };
     let as_spell = spell_chars(cx, card, face);
-    let colors = match as_spell {
+    // Whether it has devoid (CR 702.114a) is read the same way.
+    let (colors, keywords) = match as_spell {
         Some(spell) => {
             subtypes = subtypes.union(spell.subtypes);
-            spell.colors
+            (spell.colors, spell.keywords)
         }
         None => {
             let _face_up = layers::judged_face_up(cx.s(), card);
@@ -961,13 +962,16 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, caster: PlayerId, card: 
                 None if itself => {
                     let chars = cx.chars(card);
                     subtypes = subtypes.union(chars.subtypes);
-                    chars.colors
+                    (chars.colors, chars.keywords)
                 }
                 // Worked out through the layers only where some mana at hand reads them (`ManaRestriction::reads_colors`):
                 // where none does, mana limited by subtype alone (Cavern of Souls's) asks only the face's subtypes.
-                Some(face) if a.reads_colors() => layers::chars_as_face(cx.cards(), cx.s(), &cx.g.log, card, face).colors,
-                Some(_) => ColorSet::NONE,
-                None => def.colors(),
+                Some(face) if a.reads_colors() => {
+                    let chars = layers::chars_as_face(cx.cards(), cx.s(), &cx.g.log, card, face);
+                    (chars.colors, chars.keywords)
+                }
+                Some(_) => (ColorSet::NONE, Keywords::NONE),
+                None => (def.colors(), def.printed_keywords()),
             }
         }
     };
@@ -978,7 +982,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, caster: PlayerId, card: 
         let _face_up = layers::judged_face_up(cx.s(), card);
         spell_has_given_alternative(cx, cx.cards(), card, face, caster, as_spell, Some(WayKind::Freerunning))
     });
-    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, freerunning, symbols }
+    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, kicked: false, freerunning, devoid: keywords.has(Keyword::Devoid), symbols }
 }
 
 /// The mana value the spell `def` (the card `card`) has with X announced as `x`, or as the least it may be (CR 202.3e): the

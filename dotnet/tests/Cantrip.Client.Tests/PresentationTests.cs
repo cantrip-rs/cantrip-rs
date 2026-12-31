@@ -757,6 +757,7 @@ public sealed class PromptPresentationTests
         Assert.Equal("kicked spells", Caption(ManaSpendFilterView.KickedSpells));
         Assert.Equal("instants, sorceries & kicked spells", Caption(ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells));
         Assert.Equal("multicolored spells", Caption(ManaSpendFilterView.MulticoloredSpells));
+        Assert.Equal("devoid spells", Caption(ManaSpendFilterView.DevoidSpells));
         Assert.Equal("power-up abilities", Caption(ManaSpendFilterView.PowerUpAbilities));
         // Thran Turbine's: what it can't pay, not what it can.
         Assert.Equal("not spells", Caption(ManaSpendFilterView.NotSpells));

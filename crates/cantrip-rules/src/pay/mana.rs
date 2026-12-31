@@ -901,7 +901,7 @@ impl SpellReads {
 /// Casting `spell`, a spell on the stack, as it is there (CR 601.2g): its card types, supertypes, mana value with X as
 /// announced (CR 202.3e: 0 for a copy with no mana cost or of a back face, CR 707.9b, 202.3b, and for a face-down spell,
 /// CR 708.4; the cast half's alone, CR 709.3b), whether its mana cost has {X} and the zone it was cast from (CR 601.2a), its
-/// colors (CR 105.2: a face-down spell's none, CR 708.2); its subtypes, and whether it has freerunning (as its controller's
+/// colors (CR 105.2: a face-down spell's none, CR 708.2) and whether it has devoid; its subtypes, and whether it has freerunning (as its controller's
 /// spell, whoever pays), only where some mana at hand `reads` them; `symbols`, whether its total cost contains {X} or {C} (CR
 /// 601.2f), as the cast determined it.
 pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, reads: SpellReads, symbols: CostSymbols) -> ManaPayment {
@@ -923,6 +923,7 @@ pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, reads: Sp
         face_down: cx.s().obj(spell).face_down,
         kicked: is_kicked(cx, spell, cx.s().obj(spell).kicked),
         freerunning: reads.freerunning && spell_has_way(cx, spell, WayKind::Freerunning),
+        devoid: chars.keywords.has(Keyword::Devoid),
         symbols,
     }
 }

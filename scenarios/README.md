@@ -892,7 +892,9 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Battlefield.<Name>.Colors` (computed, sorted: `Green; White`), absent when it is colorless
 - `BotN.Battlefield.<Name>.Counters.PlusOnePlusOne` (or `.Lifelink`, any `CounterKind`), for a permanent that has
   counters of that kind
-- `BotN.Battlefield.<Name>.Keywords` (`Indestructible; Lifelink`, sorted), computed keywords, absent when it has none
+- `BotN.Battlefield.<Name>.Keywords` (`Indestructible; Lifelink`, sorted), computed keywords, absent when it has none; devoid is `.Devoid`
+- `BotN.Battlefield.<Name>.Devoid` (`true`) while it has devoid (CR 702.114a), absent otherwise - which its missing `.Colors` doesn't
+  say: another ability can make it colorless, and it stays colorless when it loses all abilities
 - `BotN.Battlefield.<Name>.Toxic` (`3`), its total toxic value (CR 702.164b), printed and granted, absent when it has none
 - `BotN.Battlefield.<Name>.Riot` (`2`), its instances of riot (CR 702.136b), printed and granted, absent when it has none
 - `BotN.Battlefield.<Name>.HexproofFrom` (`Black; White`, `Monocolored`, sorted), the qualities of its "hexproof from"

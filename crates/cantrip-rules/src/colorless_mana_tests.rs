@@ -213,6 +213,7 @@ fn mana_for_colorless_things_pays_colorless_spells_abilities_of_colorless_perman
         face_down: false,
         kicked: false,
         freerunning: false,
+        devoid: false,
         symbols,
     };
     let ability = |colors, on_battlefield, symbols| ManaPayment::Ability {

@@ -147,6 +147,7 @@ fn mana_that_shelters_instants_and_sorceries_pays_for_anything() {
         face_down: false,
         kicked: false,
         freerunning: false,
+        devoid: false,
         symbols: CostSymbols::NONE,
     };
     let ability = ManaPayment::Ability {

@@ -625,6 +625,8 @@ public enum ManaSpendFilterView
     /// may be spent only to cast spells too (Piracy).
     /// </summary>
     SubtypeSpellsOrFreerunningSpells = 73,
+    /// <summary>Only to cast spells with devoid, never another colorless one (CR 106.6, 702.114a): Corrupted Crossroads'.</summary>
+    DevoidSpells = 74,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

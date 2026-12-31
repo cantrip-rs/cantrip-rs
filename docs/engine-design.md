@@ -4170,7 +4170,8 @@ spells from your hand", Mm'menon's "only to cast a spell from anywhere other tha
 `FlashbackSpellsFromGraveyards` only for casting a spell whose card had flashback in the graveyard it was cast from
 (`ManaPayment::Spell::flashback`, read as the cast begins: Altar of the Lost),
 `KickedSpells` only for casting a spell a printed kicker was paid for (`ManaPayment::Spell::kicked`, CR 702.33d: Elfhame Druid; `Obj::kicked`
-counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `MulticoloredSpells` only for one of two or more
+counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `DevoidSpells` only for a spell with devoid (`Keyword::Devoid` of its
+characteristics, from the card's text by `CardDef::devoid`; never its lack of colors: Corrupted Crossroads), `MulticoloredSpells` only for one of two or more
 colors (CR 105.2b: Pillar of the Paruns), `PowerUpAbilities` only for a power-up ability (`ActivatedDef::power_up`: Quinjet Technician),
 `NotSpells` for anything but casting a spell (Thran Turbine),
 `Subtypes(SubtypeSpells)` only for casting a spell with one of up to two subtypes, a creature spell where it says so,
