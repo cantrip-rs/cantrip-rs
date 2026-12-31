@@ -1,0 +1,40 @@
+# Grisly Ritual {5}{B}: one Black Lotus makes only three mana, so the cast is refused with the mana still in the pool. Memnite
+# stays on the battlefield, nothing is destroyed and no Blood token is made.
+
+[Bot1 Deck]
+Grisly Ritual
+Black Lotus
+Swamp
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Grisly Ritual.Cast(Mana: short)
+? Bot1.Mana = {B}{B}{B}
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Swamp
+Bot1.Graveyard = Black Lotus
+Bot2.Battlefield = Memnite; Plains
+? Stack.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Grisly Ritual",
+  "manaCost": "{5}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature or planeswalker. Create two Blood tokens. (They're artifacts with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")"
+}
