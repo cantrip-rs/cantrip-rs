@@ -1,0 +1,40 @@
+# Stone Retrieval Unit {4} 2/3: "When this creature enters, create a tapped Powerstone token." Black Lotus (UUU) and an Island (U) pay
+# the four mana exactly. The Powerstone from the enters trigger is tapped; the Unit is the only creature.
+
+[Bot1 Deck]
+Stone Retrieval Unit
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Stone Retrieval Unit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Island; Island; Stone Retrieval Unit; Powerstone Token
+Bot1.Battlefield.Powerstone Token.Tapped = true
+? Stack.Count = 0
