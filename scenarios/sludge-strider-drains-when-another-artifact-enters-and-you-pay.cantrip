@@ -1,0 +1,72 @@
+# Sludge Strider: "Whenever another artifact you control enters or leaves the battlefield, you may pay {1}. If you do, target player loses 1 life
+# and you gain 1 life." Two players. Sludge Strider (artifact creature, {1}{W}{U}{B}) is cast on T9 with four of five lands; its own entry
+# makes no trigger, since it is not "another" artifact. Then Bot1 casts a Memnite (an artifact, cost {0}): the trigger targets Bot2, and
+# Bot1 pays {1} from its one untapped Swamp. Bot2 ends at 19; Bot1 gains 1, to 21.
+
+[Bot1 Deck]
+Plains x2
+Island x2
+Memnite x2
+Sludge Strider x1
+Swamp x6
+
+[Bot2 Deck]
+Lightning Bolt x1
+Mountain x2
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Sludge Strider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Sludge Strider.Power = 3
