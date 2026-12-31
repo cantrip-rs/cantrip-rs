@@ -1,0 +1,8 @@
+{
+  "name": "Marshdrinker Giant",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Giant Warrior",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, destroy target Island or Swamp an opponent controls."
+}
