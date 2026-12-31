@@ -1,0 +1,8 @@
+{
+  "name": "Doomed Artisan",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Artificer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sculptures you control can't attack or block.\nAt the beginning of your end step, create a colorless Sculpture artifact creature token with \"This token's power and toughness are each equal to the number of Sculptures you control.\""
+}

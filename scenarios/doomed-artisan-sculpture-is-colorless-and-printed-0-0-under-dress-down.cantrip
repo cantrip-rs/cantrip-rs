@@ -1,0 +1,66 @@
+# Doomed Artisan, Sculpture token (CR 111.4, 604.3, 613.4): the token is colorless, and its power and toughness are each equal to the
+# number of Sculptures you control. Turn 1 Bot1 casts Doomed Artisan with Plains and two moxes; its end step makes one Sculpture (1/1).
+# Turn 3 Dive Down gives the Sculpture +0/+3 until end of turn, then Dress Down ("Creatures lose all abilities", layer 6) takes its
+# characteristic-defining power and toughness away: it is printed 0/0 (CR 208.2a), so it is 0/3 and lives. Colors stay (absent).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Doomed Artisan
+Dive Down
+Dress Down
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Doomed Artisan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sculpture Token.Power = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dive Down.Cast(Sculpture Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sculpture Token.Power = 0
+Bot1.Battlefield.Sculpture Token.Toughness = 3
+Bot1.Battlefield.Sculpture Token.Colors = (absent)
+Bot1.Battlefield.Dress Down.Types = Enchantment
