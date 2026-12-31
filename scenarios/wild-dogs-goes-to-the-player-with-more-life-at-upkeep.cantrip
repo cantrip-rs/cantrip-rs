@@ -1,0 +1,41 @@
+# Wild Dogs: at the beginning of its controller's upkeep, if one player has more life than each other player, that player gains
+# control of it (CR 603.4 intervening if, CR 611.2a indefinite). Bot2's Llanowar Elves hits Bot1 on turn 4, so Bot2 has 20 and Bot1
+# 19; on Bot1's turn 5 upkeep Bot2 gains control of the Dogs.
+
+[Bot1 Deck]
+Wild Dogs
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Wild Dogs.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Attack(Llanowar Elves > Bot1)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Battlefield.Wild Dogs.Power = 2
