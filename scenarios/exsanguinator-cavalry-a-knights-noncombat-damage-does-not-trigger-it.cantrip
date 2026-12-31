@@ -1,0 +1,60 @@
+# Exsanguinator Cavalry's trigger is for COMBAT damage (CR 510.2, 603.2). Bot1 also has Syr Konrad, the Grim, a 5/4 Human Knight. On turn 3
+# its "{1}{B}: Each player mills a card" puts Bot2's Memnite, a creature card, into the graveyard, so Syr Konrad deals 1 damage to Bot2
+# (20 -> 19): a Knight's damage to a player, but not combat damage, so there is no Blood token and no counter. The same Knight's 5 combat
+# damage later in the turn (19 -> 14) does make a Blood token and puts a +1/+1 counter on it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Exsanguinator Cavalry
+Syr Konrad, the Grim
+Swamp x20
+
+[Bot2 Deck]
+Island x8
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Exsanguinator Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Syr Konrad, the Grim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Syr Konrad, the Grim.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+? Bot1.Battlefield = Exsanguinator Cavalry; Syr Konrad, the Grim; Mox Jet; Swamp
+? Bot1.Battlefield.Syr Konrad, the Grim.Power = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Syr Konrad, the Grim > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Exsanguinator Cavalry; Syr Konrad, the Grim; Mox Jet; Swamp; Blood Token
+Bot1.Battlefield.Syr Konrad, the Grim.Power = 6
+Bot1.Battlefield.Exsanguinator Cavalry.Power = 2

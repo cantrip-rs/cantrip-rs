@@ -1,0 +1,42 @@
+# Exsanguinator Cavalry has menace (CR 702.111b): Bot2's one Memnite may not block it alone. On turn 3 the block is refused and
+# the Cavalry's 2 damage goes to Bot2 (20 -> 18), which is a combat-damage hit by a Knight, so the Cavalry grows to 3/4 and
+# Bot1 gets a Blood token.
+
+[Bot1 Deck]
+Black Lotus
+Exsanguinator Cavalry
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Exsanguinator Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Exsanguinator Cavalry > Bot2)
+! Bot2.Block(Memnite > Exsanguinator Cavalry)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield = Exsanguinator Cavalry; Blood Token
+Bot1.Battlefield.Exsanguinator Cavalry.Power = 3
+Bot2.Battlefield = Memnite; Island

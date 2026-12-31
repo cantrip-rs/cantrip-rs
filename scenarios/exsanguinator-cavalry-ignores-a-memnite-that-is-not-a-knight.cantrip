@@ -1,0 +1,45 @@
+# Exsanguinator Cavalry's trigger needs "a Knight you control" (CR 603.2, 205.3m): Bot1's Memnite is a Construct, not a Knight, so
+# when both attack on turn 3 and Bot2 has no creature, only the Cavalry's hit makes a Blood token and grows it. The Memnite's
+# 1 damage goes through with no counter and no Blood token (Bot2 20 -> 17), and the Cavalry's lifelink gains Bot1 2 (20 -> 22).
+
+[Bot1 Deck]
+Black Lotus
+Exsanguinator Cavalry
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Exsanguinator Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Exsanguinator Cavalry > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 17
+Bot1.Battlefield = Exsanguinator Cavalry; Memnite; Blood Token
+Bot1.Battlefield.Exsanguinator Cavalry.Power = 3
+Bot1.Battlefield.Exsanguinator Cavalry.Toughness = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
