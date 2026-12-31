@@ -1,0 +1,41 @@
+# Fallaji Excavation {3}{G}{G} sorcery: "Create three tapped Powerstone tokens. You gain 3 life." Black Lotus (GGG) and two Forests
+# (GG) pay five mana on turn 3. Bot1 goes 20 to 23, and the three Powerstones are all tapped.
+
+[Bot1 Deck]
+Fallaji Excavation
+Black Lotus
+Forest
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Fallaji Excavation.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield = Forest; Forest; Powerstone Token; Powerstone Token; Powerstone Token
+Bot1.Battlefield.Powerstone Token#1.Tapped = true
+Bot1.Battlefield.Powerstone Token#2.Tapped = true
+Bot1.Battlefield.Powerstone Token#3.Tapped = true
+? Stack.Count = 0
