@@ -1,0 +1,53 @@
+# Quintorius, Loremaster: Lightning Bolt cast on turn 1 is in Bot1's graveyard. Quintorius is cast on turn 5 with Gleemox for R and W and
+# three Islands for the generic mana, and at the beginning of Bot1's end step its trigger exiles the Bolt, the only noncreature nonland
+# card in Bot1's graveyard (targets chosen automatically), and creates a 3/2 red and white Spirit token. The Bolt is exiled with
+# Quintorius (CR 607.2a), and Bot1 has seven permanents: two Gleemox, three Islands, Quintorius and the Spirit.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Lightning Bolt
+Island
+Island
+Quintorius, Loremaster
+Island
+Island
+Island
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Quintorius, Loremaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Exile = Lightning Bolt
+? Bot1.Battlefield.Count = 7
+? Bot1.Battlefield.Spirit Token.Power = 3
+? Bot2.Life = 17
+? Bot1.Battlefield.Quintorius, Loremaster.Keywords = Vigilance

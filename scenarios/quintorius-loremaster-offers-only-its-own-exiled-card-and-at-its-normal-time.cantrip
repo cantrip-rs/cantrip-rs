@@ -1,0 +1,68 @@
+# Quintorius, Loremaster's second ability targets only a card exiled with it: the Lava Spike its end-step trigger exiled, and not the
+# Lightning Bolt that Bot2's Cremate exiled. Activated on Bot2's turn it gives leave to cast the Spike, but not a new time to do it: a
+# sorcery can't be cast on another player's turn, and the Spike stays in exile. The Spirit is spent.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Lava Spike
+Lightning Bolt
+Quintorius, Loremaster
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Cremate
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Cremate.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Exile = Lightning Bolt
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Quintorius, Loremaster.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Spirit Token.Power = 3
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+! Bot1.Battlefield.Quintorius, Loremaster.Activate(Bot1.Exile.Lightning Bolt)
+Bot1.Battlefield.Quintorius, Loremaster.Activate(Bot1.Exile.Lava Spike)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+! Bot1.Exile.Lava Spike.Cast(Bot2)
+[Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot2.Life = 14
+Exile.Count = 2
+Bot1.Battlefield.Spirit Token = (absent)
