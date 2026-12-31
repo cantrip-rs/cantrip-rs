@@ -1,0 +1,29 @@
+# Midnight Haunting costs {2}{W} (CR 117.1): with only two Plains on turn 3 the cast is refused (Mana: short), no Spirit
+# tokens are made, and the two mana stays in the pool with the card still in hand.
+
+[Bot1 Deck]
+Midnight Haunting
+Plains x6
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Midnight Haunting.Cast(Mana: short)
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Midnight Haunting.Power = (absent)
+Bot1.Battlefield.Spirit Token = (absent)
+Bot1.Battlefield.Count = 2
