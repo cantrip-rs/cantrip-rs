@@ -1,0 +1,53 @@
+# Brain in a Jar: the number is the charge counters on it when the spell is chosen (Scryfall ruling, 2016-04-08). Turn 1 puts one counter:
+# Opt is offered and declined, so it stays in hand. Turn 3 puts a second: the number is 2, so Opt (1) and Quick Study (3) are refused and
+# Borne Upon a Wind (mana value 2, an instant with no target) is cast for nothing and draws a card (CR 118.9, 608.2g, 121.1).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Brain in a Jar
+Opt
+Borne Upon a Wind
+Quick Study
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brain in a Jar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Brain in a Jar.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Quick Study)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Brain in a Jar.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Opt)
+! Bot1.Choose(Quick Study)
+Bot1.Choose(Borne Upon a Wind)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Borne Upon a Wind
+Bot1.Battlefield.Brain in a Jar.Counters.Charge = 2
+Stack.Count = 0

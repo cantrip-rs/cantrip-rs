@@ -1,0 +1,47 @@
+# Brain in a Jar: under Solemnity no charge counter is put on it, so the number of charge counters on it is 0, and a spell with mana
+# value 0 may be cast: Ancestral Vision, which has no mana cost (CR 202.3a), is cast for nothing and draws three cards. Opt (mana value 1)
+# is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Mox Ruby
+Brain in a Jar
+Solemnity
+Ancestral Vision
+Opt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain in a Jar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Brain in a Jar.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Opt)
+Bot1.Choose(Ancestral Vision)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Brain in a Jar.Counters.Charge = (absent)
+Bot1.Graveyard = Ancestral Vision; Black Lotus
+Bot1.Hand.Count = 4

@@ -1,0 +1,56 @@
+# Brain in a Jar: if it leaves the battlefield before its first ability resolves, the number is the counters it had as it left, and no new
+# one is put on it (Scryfall ruling, 2016-04-08; CR 608.2h). It has one charge counter from turn 1 as Bot2 destroys it with Disenchant
+# in response on turn 3: Borne Upon a Wind (mana value 2) is refused and Opt (mana value 1) is cast for nothing.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Brain in a Jar
+Opt
+Borne Upon a Wind
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brain in a Jar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Brain in a Jar.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Battlefield.Brain in a Jar.Counters.Charge = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Brain in a Jar.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Brain in a Jar)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Brain in a Jar
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Borne Upon a Wind)
+Bot1.Choose(Opt)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Opt; Brain in a Jar

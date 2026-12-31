@@ -1,0 +1,58 @@
+# Brain in a Jar: "{3}, {T}, Remove X charge counters from this artifact: Scry X." (CR 118.3, 107.3a, 701.22a). Turn 1 puts one counter and
+# the free-cast offer is declined. Turn 3 (Brain untapped, no Put that turn): Island is played and Scry 1 is paid with {3}, removing the one
+# counter; X = 2, more than the counters there, is refused. Scry 1 looks at Forest: it goes to the bottom, so Plains is the new top card.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Brain in a Jar
+Opt
+Quick Study
+Deliberate
+Island
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brain in a Jar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Brain in a Jar.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Brain in a Jar.Activate(Ability: Scry)
+! Bot1.PayCost(X: 2)
+Bot1.PayCost(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Forest)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Brain in a Jar.Counters.Charge = (absent)
+Bot1.Battlefield.Brain in a Jar.Tapped = true
+Bot1.Library.Top = Plains
+Stack.Count = 0

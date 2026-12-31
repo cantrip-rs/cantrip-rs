@@ -1,0 +1,48 @@
+# Brain in a Jar: "{1}, {T}: Put a charge counter on this artifact, then you may cast an instant or sorcery spell with mana value equal to the
+# number of charge counters on this artifact from your hand without paying its mana cost." (CR 122.1, 118.9, 608.2g). Turn 1: Mox Sapphire
+# and Mox Ruby pay the {2}; Island pays the {1}. The counter makes the number 1, so Opt (mana value 1) is offered and cast for nothing;
+# Quick Study (3) and Deliberate (2) are refused. Bot2's Opt stays in Bot2's hand: the spell is cast only from Bot1's hand.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Brain in a Jar
+Opt
+Quick Study
+Deliberate
+Island x20
+
+[Bot2 Deck]
+Opt
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brain in a Jar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Brain in a Jar.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Quick Study)
+! Bot1.Choose(Deliberate)
+Bot1.Choose(Opt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Opt
+Bot1.Battlefield.Brain in a Jar.Counters.Charge = 1
+Bot1.Battlefield.Brain in a Jar.Tapped = true
+Bot1.Hand.Count = 3
+Stack.Count = 0
