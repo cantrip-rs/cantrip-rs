@@ -1,0 +1,36 @@
+# Essence Symbiote: only a mutating creature sets it off. Grizzly Bears cast for its printed {1}{G} on turn 3 enters, and
+# Bot1 stays on 20 life.
+# Black Lotus pays {1}{G} for the Symbiote on turn 1 with the Forest untapped; two Forests on turn 3 pay {1}{G} for the Bears.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Essence Symbiote
+Grizzly Bears
+Forest
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Essence Symbiote.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Grizzly Bears.Power = 2

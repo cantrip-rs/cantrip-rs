@@ -1,0 +1,40 @@
+# Essence Symbiote: "Whenever a creature you control mutates, put a +1/+1 counter on that creature and you gain 2 life."
+# Gemrazer is cast for its mutate cost onto Essence Symbiote (a non-Human creature Bot1 owns): Bot1 goes from 20 to 22.
+# Black Lotus pays {1}{G} for the Symbiote on turn 1 with the Forest untapped; three Forests on turn 5 pay {1}{G}{G}.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Essence Symbiote
+Gemrazer
+Forest
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Essence Symbiote.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gemrazer.Cast(Essence Symbiote; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Gemrazer.Power = 5
