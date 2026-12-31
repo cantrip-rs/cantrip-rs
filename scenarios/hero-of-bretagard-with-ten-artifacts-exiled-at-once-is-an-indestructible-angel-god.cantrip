@@ -1,0 +1,54 @@
+# Hero of Bretagard: Merciless Eviction exiles Bot1's ten Moxes at once: one trigger and "that many", ten, +1/+1 counters (CR 603.2c). With
+# ten it has flying and is an Angel, and has indestructible and is a God, beside its other types (CR 205.1b).
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Hero of Bretagard
+Merciless Eviction
+Mox Pearl x5
+Mox Jet x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hero of Bretagard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Merciless Eviction.Cast
+Bot1.Modes(Exile all artifacts.)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hero of Bretagard
+Bot1.Battlefield.Hero of Bretagard.Counters.PlusOnePlusOne = 10
+Bot1.Battlefield.Hero of Bretagard.Power = 11
+Bot1.Battlefield.Hero of Bretagard.Toughness = 11
+Bot1.Battlefield.Hero of Bretagard.Keywords = Flying; Indestructible
+Bot1.Battlefield.Hero of Bretagard.Subtypes = Angel; God; Human; Warrior
