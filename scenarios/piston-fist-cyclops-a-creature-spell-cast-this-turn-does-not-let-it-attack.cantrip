@@ -1,0 +1,40 @@
+# Piston-Fist Cyclops: a creature spell is neither an instant nor a sorcery, so Memnite cast this turn does not let the Cyclops attack.
+# The other Memnite, on the battlefield since turn 1, can attack, so the declare-attackers step is offered.
+[Bot1 Deck]
+Piston-Fist Cyclops
+Memnite
+Memnite
+Mountain
+Mountain
+Island x2
+Island x20
+[Bot2 Deck]
+Island x7
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Piston-Fist Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Piston-Fist Cyclops > Bot2)
+Bot1.Attack(Memnite#1 > Bot2)
+[T7 Bot1.Main2]
+[Expect]
+Bot2.Life = 19

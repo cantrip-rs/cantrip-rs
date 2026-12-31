@@ -1,0 +1,11 @@
+{
+  "name": "Piston-Fist Cyclops",
+  "manaCost": "{1}{U/R}{U/R}",
+  "type": "Creature — Cyclops",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Defender\nAs long as you've cast an instant or sorcery spell this turn, this creature can attack as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}
