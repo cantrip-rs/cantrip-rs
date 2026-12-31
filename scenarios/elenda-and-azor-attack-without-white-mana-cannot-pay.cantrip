@@ -1,0 +1,80 @@
+# Elenda and Azor (CR 107.3f, 118.3, 500.4): the attack payment {X}{W}{U}{B} needs a white mana. On turn 3 Mox Pearl, the only white
+# source, taps in main phase 1, and its mana empties at the end of that phase, so Bot1 has no white when Elenda attacks. The question
+# is still put to Bot1, but Sapphire, Island and Jet make {U}{U}{B} in the pool and no white, so the payment cannot be finished
+# (`! PayCost(Mana: short)`): a white-to-blue substitution would finish it. Bot1 declines, so Bot1 keeps 20 life and no Vampire
+# Knight appears. Bot2 goes 20 -> 14.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Elenda and Azor
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Elenda and Azor.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elenda and Azor > Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost(Mana: short)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Vampire Knight Token = (absent)
+Bot2.Life = 14

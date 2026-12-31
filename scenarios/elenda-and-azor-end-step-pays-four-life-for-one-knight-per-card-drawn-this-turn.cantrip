@@ -1,0 +1,73 @@
+# Elenda and Azor: at Bot1's turn 3 end step, after the turn 3 draw and the two cards drawn by the attack payment, Bot1 has drawn three
+# cards this turn (CR 608.2h), so paying 4 life (20 -> 16) makes three 1/1 black Vampire Knight tokens with lifelink. Bot2 goes 20 -> 14.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Elenda and Azor
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Elenda and Azor.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elenda and Azor > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost(X: 2)
+? Bot1.Hand.Count = 3
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16
+? Bot1.Battlefield.Vampire Knight Token#1.Power = 1
+? Bot1.Battlefield.Vampire Knight Token#1.Toughness = 1
+? Bot1.Battlefield.Vampire Knight Token#1.Colors = Black
+? Bot1.Battlefield.Vampire Knight Token#1.Keywords = Lifelink
+? Bot1.Battlefield.Vampire Knight Token#3.Keywords = Lifelink
+? Bot2.Life = 14
