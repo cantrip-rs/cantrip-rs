@@ -1,0 +1,35 @@
+# Clever Lumimancer: the opponent's Opt does not give it +2/+2, so it stays 0/1.
+[Bot1 Deck]
+Clever Lumimancer
+Opt
+Plains
+Island x4
+Island x20
+[Bot2 Deck]
+Opt
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Clever Lumimancer.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Opt.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island |)
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Clever Lumimancer.Power = 0
+Bot1.Battlefield.Clever Lumimancer.Toughness = 1

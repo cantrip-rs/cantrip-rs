@@ -1,0 +1,41 @@
+# Clever Lumimancer ({W} 0/1): your Opt gives +2/+2 until end of turn; it is 2/3 that turn and back to 0/1 the next turn.
+[Bot1 Deck]
+Clever Lumimancer
+Opt
+Plains
+Island x4
+Island x20
+[Bot2 Deck]
+Opt
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Clever Lumimancer.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+? Stack.Count = 0
+? Bot1.Battlefield.Clever Lumimancer.Power = 2
+? Bot1.Battlefield.Clever Lumimancer.Toughness = 3
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Clever Lumimancer.Power = 0
+Bot1.Battlefield.Clever Lumimancer.Toughness = 1
