@@ -1,0 +1,25 @@
+# Stone Retrieval Unit {4}: with one Island (one mana) and nothing else the cast is refused. The Unit stays in hand and no
+# Powerstone is created.
+
+[Bot1 Deck]
+Stone Retrieval Unit
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Stone Retrieval Unit.Cast(Mana: short)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Hand = Stone Retrieval Unit; Black Lotus; Island; Island; Island; Island
+? Stack.Count = 0
