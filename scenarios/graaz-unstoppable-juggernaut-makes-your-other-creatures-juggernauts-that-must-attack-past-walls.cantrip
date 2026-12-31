@@ -1,0 +1,60 @@
+# Graaz, Unstoppable Juggernaut enters on turn 3: Bot1's Memnite becomes a 5/3 Construct Juggernaut, Bot2's stays 1/1 (CR 613.1d,
+# 613.4b). Graaz can't attack yet, but Memnite, a Juggernaut now, can, so it must (CR 508.1d). Bot2's Wall of Wood can't block it
+# and its Memnite can (CR 509.1b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Graaz, Unstoppable Juggernaut
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Memnite
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Graaz, Unstoppable Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Juggernaut
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Subtypes = Construct
+? Bot1.Battlefield.Graaz, Unstoppable Juggernaut.Power = 7
+? Bot1.Battlefield.Graaz, Unstoppable Juggernaut.Toughness = 5
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Wall of Wood > Memnite)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Memnite.Damage = 1

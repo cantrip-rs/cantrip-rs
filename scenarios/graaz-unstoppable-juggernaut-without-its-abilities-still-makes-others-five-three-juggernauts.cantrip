@@ -1,0 +1,59 @@
+# The ruling: if Graaz loses its abilities, Juggernauts you control needn't attack and can be blocked by Walls, but your other creatures are
+# still 5/3 Juggernauts: that effect began in layer 4, before the abilities went in layer 6 (CR 613.6). Bot2's Oko makes Graaz an Elk.
+[Bot1 Deck]
+Black Lotus x2
+Gleemox x2
+Memnite
+Graaz, Unstoppable Juggernaut
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Oko, Thief of Crowns
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Graaz, Unstoppable Juggernaut.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Oko, Thief of Crowns.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Oko, Thief of Crowns.Activate(Bot1.Battlefield.Graaz, Unstoppable Juggernaut; Ability: Elk)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Graaz, Unstoppable Juggernaut.Power = 3
+? Bot1.Battlefield.Graaz, Unstoppable Juggernaut.Subtypes = Elk
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Juggernaut
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Wall of Wood > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Wall of Wood
