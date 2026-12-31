@@ -1,0 +1,57 @@
+# Moonstone Eulogist has flying: Bot2's Memnite cannot block it. On turn 5 the Eulogist attacks, the Memnite block is refused, and
+# the Eulogist hits for 4: Bot2 goes 20 to 16 and keeps its Memnite.
+[Bot1 Deck]
+Moonstone Eulogist
+Black Lotus
+Black Lotus
+Swamp x2
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Moonstone Eulogist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Moonstone Eulogist > Bot2)
+! Bot2.Block(Memnite > Moonstone Eulogist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Moonstone Eulogist.Power = 4
+? Stack.Count = 0
