@@ -1,0 +1,43 @@
+# Bot1 names Ajani: Jace Beleren has no hexproof and Bot2's Lightning Bolt takes his three loyalty counters, a creature or none.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Memnite
+Jace Beleren
+Deification
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deification.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ajani)
+? Bot1.Battlefield.Jace Beleren.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jace Beleren)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Deification; Memnite; Mox Pearl; Plains
