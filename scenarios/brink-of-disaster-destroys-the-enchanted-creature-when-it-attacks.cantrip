@@ -1,0 +1,48 @@
+# Brink of Disaster: "When enchanted permanent becomes tapped, destroy it." Bot1's Brink ({2}{B}{B}, paid by Mox Jet, Swamp, Mox Ruby and
+# Mox Pearl) enchants Bot1's own Memnite (1/1). On turn 3 Memnite attacks, becomes tapped, and the trigger destroys it; Brink goes to the
+# graveyard after it. Bot2 has no creatures, so nothing blocks and the Memnite never reaches a battle.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Brink of Disaster
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brink of Disaster.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brink of Disaster.AttachedTo = Memnite
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Jet; Swamp
+Bot1.Graveyard = Brink of Disaster; Memnite
+Stack.Count = 0

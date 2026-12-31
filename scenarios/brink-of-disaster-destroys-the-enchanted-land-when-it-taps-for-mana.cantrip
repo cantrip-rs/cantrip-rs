@@ -1,0 +1,50 @@
+# Brink of Disaster enchants Bot1's first Swamp (Swamp#1), which stays untapped while Brink is paid from Mox Jet, Mox Ruby, Mox Pearl and
+# the second Swamp (Swamp#2). Tapping Swamp#1 for mana makes it a permanent that became tapped, so the trigger destroys it and the
+# Swamp goes to the graveyard, with Brink after it (CR 603.2c, 701.8a).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Brink of Disaster
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Brink of Disaster.Cast(Bot1.Battlefield.Swamp#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brink of Disaster.AttachedTo = Swamp
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Island
+Bot1.Battlefield = Swamp; Mox Pearl; Mox Ruby; Mox Jet
+Bot1.Graveyard = Brink of Disaster; Swamp
+Stack.Count = 0
