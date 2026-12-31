@@ -1,0 +1,46 @@
+# Ojutai's Command ({2}{W}{U}, choose two): modes 2 (gain 4 life) and 4 (draw a card). Four mana needs four lands, so on turn 5
+# (three lands) the cast is refused (Mana: short). On turn 7 Bot1 casts it with Plains x2 and Island x2: life 20 to 24, and the hand
+# goes from six cards to six (cast one, draw one).
+
+[Bot1 Deck]
+Plains
+Island
+Plains
+Island
+Ojutai's Command
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Ojutai's Command.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ojutai's Command.Cast
+Bot1.Modes(2; 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Hand.Count = 6
