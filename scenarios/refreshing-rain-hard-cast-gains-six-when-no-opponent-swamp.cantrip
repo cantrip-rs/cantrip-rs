@@ -1,0 +1,36 @@
+# Refreshing Rain: "If an opponent controls a Swamp and you control a Forest, you may cast this spell without paying its mana cost." Bot1
+# controls three Forests and a Swamp of its own, Bot2 no Swamp: the free way is refused. Bot1 pays {3}{G} with the four lands and gains
+# 6 life (20 to 26).
+
+[Bot1 Deck]
+Forest x3
+Swamp
+Refreshing Rain x1
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Refreshing Rain.Cast(Bot1; Ability: Without paying)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Refreshing Rain.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Turn = 7
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 26
+Bot2.Life = 20
+Bot1.Battlefield.Swamp.Tapped = true

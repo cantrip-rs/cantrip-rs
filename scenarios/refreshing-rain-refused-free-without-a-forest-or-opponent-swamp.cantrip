@@ -1,0 +1,44 @@
+# Refreshing Rain: the free way needs a Forest that Bot1 controls and a Swamp an opponent controls. Bot2 has a Swamp (T2), but Bot1 controls only
+# Plains (T1, T3, T5), so the "Without paying" way is refused. Nothing is cast and both players stay at 20.
+
+[Bot1 Deck]
+Plains x3
+Refreshing Rain x1
+Island x10
+
+[Bot2 Deck]
+Swamp x1
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Refreshing Rain.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
