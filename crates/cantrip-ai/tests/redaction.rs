@@ -131,6 +131,7 @@ fn deal(case: &Case, variant: Option<(PlayerId, InfoMode, u64)>) -> Game {
         basic_lands_outside: case.basic_lands_outside.clone(),
         companions: Vec::new(),
         commander: false,
+        brawl: false,
         commanders: Vec::new(),
         minimum_deck_size: 60,
         // Another generator for B: a shuffle the seat cannot see comes out otherwise.

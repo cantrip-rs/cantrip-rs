@@ -524,10 +524,10 @@ fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
 }
 
 /// The start of the game (CR 103): who goes first, the opening hands, mulligans.
-/// The mulligans of `taken` that count (CR 103.5c): in a multiplayer game the first is free, putting no card on the
+/// The mulligans of `taken` that count (CR 103.5c, 903.12g): in a multiplayer or Brawl game the first is free, putting no card on the
 /// bottom and not counting toward the number a player may take. That is the number of cards put on the bottom on keeping.
 pub fn counted_mulligans(s: &GameState, taken: u8) -> u8 {
-    if s.players.len() >= 3 { taken.saturating_sub(1) } else { taken }
+    if s.players.len() >= 3 || s.brawl { taken.saturating_sub(1) } else { taken }
 }
 
 pub fn opening(cx: &mut Cx) -> R<Flow> {

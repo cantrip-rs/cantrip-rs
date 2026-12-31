@@ -103,6 +103,7 @@ impl GameState {
             unsettled: _,
             // Fixed at the deal.
             commander: _,
+            brawl: _,
             outside_supply: _,
             minimum_deck_size: _,
             // No part of the position: derived from it, a count of the game's, or set only for the length of a question.

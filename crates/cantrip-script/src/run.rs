@@ -373,6 +373,7 @@ impl<'s> Run<'s> {
             basic_lands_outside: &script.basic_lands_outside,
             minimum_deck_size: script.minimum_deck_size.unwrap_or(Outside::default().minimum_deck_size),
             commander: script.commander,
+            brawl: false,
             commanders: &commanders,
             variant: &script.variant,
         };

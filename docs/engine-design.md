@@ -6078,8 +6078,10 @@ separately per commander and victim (903.10a); prevention and loss-prevention re
 Ordinary outside-game selectors return no cards in Commander (903.11); the companion special action keeps its explicit
 rules permission, and starting-deck companion conditions include designated commanders (702.139b).
 
-This API supplies ordinary Commander gameplay and Commander Draft's identical gameplay rules (903.13g), not the
-Brawl options. Deck construction is not engine-enforced. Pregame chosen-color commanders (903.4b) and meld cards are
+This API supplies ordinary Commander gameplay and Commander Draft's identical gameplay rules (903.13g). `Setup::brawl`
+(903.12) makes it a Brawl game: 25 life, or 30 with three or more players, a free first mulligan whatever the number of
+players (`turn::counted_mulligans`) and no loss to commander damage. No host protocol or scenario sets it yet. Deck
+construction is not engine-enforced. Pregame chosen-color commanders (903.4b) and meld cards are
 not currently implemented in the card registry and require their own rules/card support before they can be dealt;
 this change does not invent a color choice or meld behavior for them.
 

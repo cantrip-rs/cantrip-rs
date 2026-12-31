@@ -338,6 +338,7 @@ impl Session {
             companions,
             commanders,
             commander: deal.commander,
+            brawl: false,
             minimum_deck_size: deal.minimum_deck_size,
             seed: deal.seed,
             shuffle: deal.shuffle,

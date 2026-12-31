@@ -59,6 +59,8 @@ pub struct DealSpec {
     #[serde(default)]
     pub commander: bool,
     #[serde(default)]
+    pub brawl: bool,
+    #[serde(default)]
     pub commanders: Vec<Vec<String>>,
     pub shuffle: bool,
     /// The seat (from 0) that chooses who goes first, where one does.
@@ -236,6 +238,7 @@ impl Trace {
                     basic_lands_outside: &d.basic_lands_outside,
                     minimum_deck_size: d.minimum_deck_size,
                     commander: d.commander,
+                    brawl: d.brawl,
                     commanders: &d.commanders,
                     variant: &[],
                     // A table's seats say whether they have auto-mana with their actions (`Step::manual_mana`).

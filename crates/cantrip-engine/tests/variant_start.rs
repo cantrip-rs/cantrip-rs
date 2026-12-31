@@ -63,6 +63,31 @@ fn a_multiplayer_first_mulligan_is_free_with_any_starting_hand() {
 }
 
 #[test]
+fn a_brawl_game_starts_at_25_or_30_life_with_a_free_first_mulligan() {
+    let forest = card("Forest").expect("Forest");
+    let leader = card("Grizzly Bears").expect("Grizzly Bears");
+    for (seats, life) in [(2, 25), (3, 30)] {
+        let setup = Setup {
+            decks: vec![vec![forest; 59]; seats],
+            commanders: vec![vec![leader]; seats],
+            brawl: true,
+            seed: 3,
+            shuffle: true,
+            ..Setup::default()
+        };
+        let mut game = Game::new(cards(), &setup);
+        game.run();
+        assert!(game.state.commander, "Brawl is a Commander game (CR 903.12a)");
+        for seat in 0..seats {
+            let player = game.state.player(PlayerId(seat as u8));
+            assert_eq!((player.life, player.starting_life), (life, life), "{seats} players (CR 903.12f)");
+        }
+        // CR 903.12g: the first of the mulligans doesn't count, so a hand of seven allows eight, two players or more.
+        assert_eq!(mulligan_all(&mut game), (8, 0), "{seats} players");
+    }
+}
+
+#[test]
 fn a_variant_starting_hand_is_drawn_and_its_maximum_kept() {
     let forest = card("Forest").expect("Forest");
     let setup = Setup {

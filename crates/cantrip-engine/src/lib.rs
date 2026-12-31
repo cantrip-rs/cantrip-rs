@@ -138,6 +138,8 @@ pub struct Outside<'a> {
     pub basic_lands_outside: &'a [String],
     pub minimum_deck_size: u32,
     pub commander: bool,
+    /// Whether the game is a Brawl game (`Setup::brawl`, CR 903.12), a Commander game with its own life total and mulligan.
+    pub brawl: bool,
     pub commanders: &'a [Vec<String>],
     /// What a variant sets of each seat's start (`Setup::variant`), by seat.
     pub variant: &'a [SeatVariantNames],
@@ -148,7 +150,7 @@ pub struct Outside<'a> {
 /// Nothing outside the game, in a Freeform game: no minimum deck size, as no format names one.
 impl Default for Outside<'_> {
     fn default() -> Self {
-        Outside { sideboards: &[], companions: &[], basic_lands_outside: &[], minimum_deck_size: 0, commander: false, commanders: &[], variant: &[], manual_mana: &[] }
+        Outside { sideboards: &[], companions: &[], basic_lands_outside: &[], minimum_deck_size: 0, commander: false, brawl: false, commanders: &[], variant: &[], manual_mana: &[] }
     }
 }
 
@@ -195,6 +197,7 @@ pub fn deal_on(
         companions: outside.companions.iter().map(|c| c.as_ref().map(id).transpose()).collect::<Result<_, _>>()?,
         minimum_deck_size: outside.minimum_deck_size,
         commander: outside.commander,
+        brawl: outside.brawl,
         commanders: outside.commanders.iter().map(|d| ids(d)).collect::<Result<_, _>>()?,
         seed,
         shuffle,
