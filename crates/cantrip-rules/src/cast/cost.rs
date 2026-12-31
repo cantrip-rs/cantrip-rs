@@ -1680,6 +1680,17 @@ pub(crate) fn mana_more(cx: &Cx, asker: Asker, paid: Option<CostFor>, cost: &Cos
     each
 }
 
+/// Whether a part of `cost`, that of the ability `asker` is, may take now an object that sets the total the ability divides
+/// (`PayRule::divides`) to something: a total of nothing gives no target its share (CR 601.2d).
+pub(crate) fn can_set_division(cx: &Cx, asker: Asker, cost: &Cost) -> bool {
+    cost.parts.iter().any(|part| {
+        let Some(divides) = part.rule.divides else { return false };
+        let paying = pay::Payment::of(asker, None, &part, &[]);
+        let take = crate::pay::bans::takes(cx, Some(CostFor::Ability), &paying, part.rule);
+        take.rule.among.unwrap_or(take.from).into_iter().any(|c| divides(cx, &paying, &[c]) > 0)
+    })
+}
+
 /// Whether a part of `cost` takes mana of each type off the total (`PayRule::less_mana`).
 pub(crate) fn lessens_mana(cost: &Cost) -> bool {
     cost.parts.lessening().any(|(_, p)| p.rule.less_mana.is_some())

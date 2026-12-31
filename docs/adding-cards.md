@@ -700,7 +700,9 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   `PlayRule::LibraryTop` (Bolas's Citadel).
 - **A total divided among targets** is `.divide(Divide { total, reads })` on an ability (`CardDef.divide` for a spell), its first slot's
   targets and their shares one question, and `counters_divided` or `damage_divided` as it resolves (CR 601.2d, 608.2b). A trigger's
-  "distribute up to that many" is `.divide_up_to(..)`: the shares may add up to less (Lathiel, the Bounteous Dawn).
+  "distribute up to that many" is `.divide_up_to(..)`: the shares may add up to less (Lathiel, the Bounteous Dawn). Where what an activation cost
+  takes sets the total ("damage equal to that Equipment's mana value divided": Captain America), the cost's `PayRule::divides` gives it and
+  the total is `TargetSpec::COUNTED`: what pays is chosen before the division, and paid after it (CR 601.5).
 
 ## Rules bricks added with the second wave of cards
 

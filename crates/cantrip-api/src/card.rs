@@ -2690,7 +2690,8 @@ pub struct ExtraCost {
 /// asked for together with each target's share, in one question. The slot's `max` is how many targets it may have.
 #[derive(Clone, Copy)]
 pub struct Divide {
-    /// The total to divide, or `TargetSpec::COUNTED` for the X announced.
+    /// The total to divide, or `TargetSpec::COUNTED` for the X announced, or for what its activation cost takes where that sets it
+    /// (`pay::PayRule::divides`).
     pub total: u32,
     /// The total where it is neither of those, worked out as the division is announced (CR 601.2d), from the X announced
     /// ("if X is 6 or more, twice X damage divided instead": Shatterskull Smashing) or from the game ("damage equal to its
@@ -2701,7 +2702,7 @@ pub struct Divide {
 }
 
 impl Divide {
-    /// The total to divide with `x` announced, for what `asker` names.
+    /// The total to divide with `x` announced, or set by its cost, for what `asker` names.
     pub fn total_for(&self, q: &dyn crate::Query, asker: &Asker, x: u32) -> u32 {
         match self.reads {
             Some(reads) => reads(q, asker, x),
