@@ -1,0 +1,91 @@
+# Phantom Nishoba (7/7 trample) attacks on turn 9 and Bot2's Grizzly Bears block. The Nishoba assigns 2 damage as lethal to the Bears
+# and 5 to Bot2, so it deals 7 damage and Bot1 gains 7 (CR 120.1). The Bears' 2 damage to it is prevented and removes a counter: 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Phantom Nishoba
+Forest
+Forest
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Lightning Bolt
+Forest
+Forest
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Phantom Nishoba.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Phantom Nishoba > Bot2)
+Bot2.Block(Grizzly Bears > Phantom Nishoba)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phantom Nishoba.Counters.PlusOnePlusOne = 6
+Bot1.Life = 27
+Bot2.Life = 15
+Bot2.Battlefield.Grizzly Bears = (absent)

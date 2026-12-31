@@ -1,0 +1,11 @@
+{
+  "name": "Phantom Nishoba",
+  "manaCost": "{5}{G}{W}",
+  "type": "Creature — Cat Beast Spirit",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Trample\nThis creature enters with seven +1/+1 counters on it.\nWhenever this creature deals damage, you gain that much life.\nIf damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}
