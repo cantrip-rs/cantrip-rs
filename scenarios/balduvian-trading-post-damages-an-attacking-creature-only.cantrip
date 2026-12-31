@@ -1,0 +1,36 @@
+# "{1}, {T}: This land deals 1 damage to target attacking creature": an attacking Phyrexian Walker (0/3) is dealt 1;
+# Memnite, which stayed at home, can't be targeted.
+
+[Bot1 Deck]
+Mountain
+Balduvian Trading Post
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Balduvian Trading Post.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Balduvian Trading Post.Activate(Memnite; Ability: damage)
+Bot1.Battlefield.Balduvian Trading Post.Activate(Phyrexian Walker; Ability: damage)
+Bot1.Pass
+Bot2.Pass
+? Turn = 4
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+
+[Expect]
+Bot1.Battlefield.Balduvian Trading Post.Tapped = true

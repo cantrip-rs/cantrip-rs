@@ -1,0 +1,5 @@
+{
+  "name": "Balduvian Trading Post",
+  "type": "Land",
+  "oracleText": "If this land would enter, sacrifice an untapped Mountain instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add {C}{R}.\n{1}, {T}: This land deals 1 damage to target attacking creature."
+}
