@@ -1,0 +1,46 @@
+# Vedalken Shackles: "for as long as this artifact remains tapped." Bot1 untaps it with Voltaic Key while its ability is on the stack, so
+# the duration has ended before it began and control never changes (CR 611.2b).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Mox Pearl
+Vedalken Shackles
+Voltaic Key
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vedalken Shackles.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Voltaic Key.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Vedalken Shackles.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Voltaic Key.Activate(Bot1.Battlefield.Vedalken Shackles)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Vedalken Shackles.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Vedalken Shackles.Tapped = false
