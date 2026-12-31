@@ -1,0 +1,36 @@
+# Manifold Insights, three players, with one nonland card among the ten: Bot2 chooses Serra Angel and Bot3 has nothing to choose. The Angel
+# goes to Bot1's hand beside the three Forests and the Island of its turn-1 draw, and the nine lands to the bottom (12 -> 11).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Manifold Insights
+Forest x3
+Island x4
+Serra Angel
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island#1.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Manifold Insights.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Serra Angel)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Forest; Forest; Forest; Island; Serra Angel
+Bot1.Library.Count = 11

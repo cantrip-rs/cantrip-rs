@@ -1,0 +1,47 @@
+# Manifold Insights: same deck as the tenth-card scenario. Bot2 takes Serra Angel; the nine others (Savannah, the Islands, Grizzly Bears) go to the
+# bottom in random order, so the top of the library is now Lightning Bolt (eleventh card). Bot1's turn-three draw is Lightning Bolt: hand =
+# three Forests, Serra Angel and Lightning Bolt = 5. Library 13 -> 12 -> 11 after the draw.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Manifold Insights
+Forest
+Forest
+Forest
+Savannah
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Serra Angel
+Lightning Bolt
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Manifold Insights.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Serra Angel)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Hand = Forest; Forest; Forest; Serra Angel; Lightning Bolt
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 1

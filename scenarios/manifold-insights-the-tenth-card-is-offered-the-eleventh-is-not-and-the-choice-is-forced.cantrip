@@ -1,0 +1,49 @@
+# Manifold Insights: the top ten are Savannah (a land: not offered), seven Islands, Grizzly Bears (ninth) and Serra Angel (tenth). Lightning Bolt
+# is the eleventh card and is not revealed. Insights is paid by Island + Mox Sapphire + Mox Pearl. Bot2 must choose exactly one card, so
+# choosing none is refused; Savannah and Lightning Bolt are refused; Bot2 takes Serra Angel. Hand: three Forests + Serra Angel = 4.
+# Library: 13 -> 12 (the nine others go to the bottom). Insights itself is in the graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Manifold Insights
+Forest
+Forest
+Forest
+Savannah
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Serra Angel
+Lightning Bolt
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Manifold Insights.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose()
+! Bot2.Choose(Savannah)
+! Bot2.Choose(Lightning Bolt)
+Bot2.Choose(Serra Angel)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 1
