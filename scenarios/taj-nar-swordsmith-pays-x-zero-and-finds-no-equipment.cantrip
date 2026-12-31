@@ -1,0 +1,60 @@
+# Taj-Nar Swordsmith, X = 0: paying {X} with 0 is still paying, so the search runs for an Equipment card with mana value 0 or less. Bot1's
+# library holds only Equipment of mana value 1 and up (Bonesplitter, Swiftfoot Boots, Sword of Fire and Ice), so the search finds
+# nothing, Bot1 gets no Equipment, and the library is still shuffled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Taj-Nar Swordsmith
+Island
+Island
+Bonesplitter
+Swiftfoot Boots
+Sword of Fire and Ice
+Island x10
+
+[Bot2 Deck]
+Swiftfoot Boots
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Taj-Nar Swordsmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 0)
+! Bot1.Search(Bonesplitter)
+Bot1.Search()
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Taj-Nar Swordsmith.Power = 2
+Bot1.Battlefield.Bonesplitter = (absent)
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 13

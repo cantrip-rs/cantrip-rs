@@ -1,0 +1,58 @@
+# Taj-Nar Swordsmith, the other answer to "you may pay {X}": same setup as the paying scenario (five moxen on turn 1, Swordsmith cast on
+# turn 3 with four of them), but Bot1 declines. Nothing is paid, nothing is searched, and Bonesplitter stays in the library.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Taj-Nar Swordsmith
+Island
+Island
+Bonesplitter
+Swiftfoot Boots
+Sword of Fire and Ice
+Island x10
+
+[Bot2 Deck]
+Swiftfoot Boots
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Taj-Nar Swordsmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Taj-Nar Swordsmith.Power = 2
+Bot1.Battlefield.Taj-Nar Swordsmith.Toughness = 3
+Bot1.Battlefield.Bonesplitter = (absent)
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 13
