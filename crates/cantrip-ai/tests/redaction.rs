@@ -1514,6 +1514,18 @@ fn overlapping_face_down_roles_are_matched_without_losing_deck_cards() {
     }
 }
 
+/// What `check` gives of each of `cases`, on eight threads. Each has the same cases whatever the machine, as what the engine checks
+/// of itself goes by what its thread has worked out before; a case that panics fails the test with its own message.
+fn on_threads<T: Sync, R: Send>(cases: &[T], check: impl Fn(&T) -> R + Sync) -> Vec<R> {
+    const THREADS: usize = 8;
+    let check = &check;
+    std::thread::scope(|scope| {
+        let threads: Vec<_> = (0..THREADS).map(|n| scope.spawn(move || cases.iter().skip(n).step_by(THREADS).map(check).collect::<Vec<R>>())).collect();
+        let ended: Vec<_> = threads.into_iter().map(|thread| thread.join()).collect();
+        ended.into_iter().flat_map(|results| results.unwrap_or_else(|panic| std::panic::resume_unwind(panic))).collect()
+    })
+}
+
 /// Every mutate scenario, and the games above, at every node of their games: a world dealt for either seat, in Decklist
 /// mode, holds each player's registered deck exactly - every card of every zone, and every component of a merged permanent
 /// (CR 731.2), counted once. A merged card counted twice or not at all (a mutating spell is in no zone once it merged, CR
@@ -1551,19 +1563,21 @@ fn worlds_hold_every_card_of_a_merged_permanent_once() {
         }
         out
     };
-    let mut paths: Vec<PathBuf> = std::fs::read_dir(root().join("scenarios"))
+    let all: Vec<PathBuf> = std::fs::read_dir(root().join("scenarios"))
         .expect("scenarios")
         .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.extension().is_some_and(|x| x == "cantrip") && std::fs::read_to_string(p).is_ok_and(|t| t.contains("Ability: Mutate")))
+        .filter(|p| p.extension().is_some_and(|x| x == "cantrip"))
         .collect();
+    let mutates = |p: &PathBuf| std::fs::read_to_string(p).is_ok_and(|t| t.contains("Ability: Mutate")).then(|| p.clone());
+    let mut paths: Vec<PathBuf> = on_threads(&all, mutates).into_iter().flatten().collect();
     paths.sort();
     assert!(paths.len() >= 10, "the mutate scenarios: {paths:?}");
     let mut games: Vec<(String, GameScript)> = paths.iter().map(|p| (p.display().to_string(), GameScript::load(p).expect("parses"))).collect();
     for (name, text) in [("merged leave", MERGED_LEAVE.to_string()), ("merged phasing", MERGED_PHASING.to_string()), ("under a morph", mutated_under_a_morph())] {
         games.push((name.to_string(), GameScript::parse(&text, name).expect("parses")));
     }
-    let mut worlds = 0;
-    for (name, script) in &games {
+    let worlds = on_threads(&games, |(name, script)| {
+        let mut worlds = 0;
         let mut game = cantrip_script::run(script).map_err(|f| f.report).unwrap_or_else(|r| panic!("{name}: {r}")).game;
         game.verify = true;
         for node in game.tree.path(game.at) {
@@ -1580,7 +1594,10 @@ fn worlds_hold_every_card_of_a_merged_permanent_once() {
                 worlds += 1;
             }
         }
-    }
+        worlds
+    });
+    let worlds: usize = worlds.into_iter().sum();
+    println!("{worlds} worlds of {} games", games.len());
     assert!(worlds > 100, "{worlds} worlds");
 }
 

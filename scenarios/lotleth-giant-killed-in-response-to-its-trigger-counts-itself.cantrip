@@ -1,0 +1,57 @@
+# The creature cards are counted as the ability resolves (CR 608.2h): Murder kills the Giant with its trigger on the stack, so
+# Memnite, Grizzly Bears and the Giant itself make 3.
+[Bot1 Deck]
+Faithless Looting
+Mox Ruby
+Mox Jet
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Grizzly Bears
+Lotleth Giant
+Murder
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lotleth Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Lotleth Giant
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Lotleth Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Lotleth Giant = (absent)

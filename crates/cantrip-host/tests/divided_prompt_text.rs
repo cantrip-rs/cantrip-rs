@@ -129,7 +129,7 @@ fn a_divided_trigger_says_its_text_before_it_is_on_the_stack() {
     let r = g.pending().cloned().expect("the division");
     let RequestKind::ChooseDividedTargets { trigger: Some((ability, _)), .. } = r.kind.clone() else { panic!("the trigger is carried: {:?}", r.kind) };
     let goblins = Words::NONE.changed(Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin));
-    let changed = Request { kind: match r.kind { RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional, .. } => RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional, trigger: Some((ability, goblins)) }, k => k }, ..r };
+    let changed = Request { kind: match r.kind { RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional, .. } => RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional, trigger: Some((ability, goblins)), obliged: None }, k => k }, ..r };
     let PromptPayload::ChooseDividedTargetsPromptMessage(p) = prompt(&g, &changed, &mut HandleSpace::new()).expect("a prompt").0 else { panic!("division") };
     assert_eq!(p.text, "When this creature enters, it deals 3 damage divided as you choose among one or two target Goblins.");
 }

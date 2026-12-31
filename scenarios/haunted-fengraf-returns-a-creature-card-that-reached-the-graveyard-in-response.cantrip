@@ -1,0 +1,47 @@
+# No target: Bot1 activates with no creature card in its graveyard, then kills its own Grizzly Bears in response, and the
+# Bears is returned as the ability resolves (CR 608.2c). Bot2's creature card stays where it is.
+[Bot1 Deck]
+Haunted Fengraf
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Grizzly Bears
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Haunted Fengraf.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Haunted Fengraf.Activate(Ability: random)
+? Bot1.Mana =
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island
+Bot1.Graveyard = Lightning Bolt; Haunted Fengraf; Black Lotus
+Bot2.Graveyard = Memnite

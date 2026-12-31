@@ -1,0 +1,29 @@
+# Shatter Assumptions, the second mode: Bot2 discards Lightning Helix and Terminate, each of two colors, and keeps the
+# one-colored Lightning Bolt, the colorless Memnite and the Islands.
+
+[Bot1 Deck]
+Black Lotus
+Shatter Assumptions
+Island x18
+
+[Bot2 Deck]
+Memnite
+Terminate
+Island
+Lightning Bolt
+Lightning Helix
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shatter Assumptions.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand = Island; Island; Island; Lightning Bolt; Memnite
+Bot2.Graveyard.Count = 2

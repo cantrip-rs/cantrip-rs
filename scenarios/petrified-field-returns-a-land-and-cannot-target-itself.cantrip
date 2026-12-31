@@ -1,0 +1,36 @@
+# Petrified Field: it taps for {C}; with no land card in the graveyard the second ability has no target, itself being still on
+# the battlefield as targets are chosen (CR 601.2c, 601.2h). After a Strip Mine is used on Bot2's Forest it can return Strip
+# Mine, not Bot2's land.
+
+[Bot1 Deck]
+Petrified Field
+Strip Mine
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Petrified Field.Play
+! Bot1.Battlefield.Petrified Field.Activate(Ability: Return)
+Bot1.Battlefield.Petrified Field.Activate(Ability: Add)
+? Bot1.Mana = {C}
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Target: Bot2.Battlefield.Forest; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Petrified Field.Activate(Target: Bot2.Graveyard.Forest; Ability: Return)
+Bot1.Battlefield.Petrified Field.Activate(Target: Bot1.Graveyard.Strip Mine; Ability: Return)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Exile =
+Bot2.Graveyard = Forest
+Bot1.Graveyard = Petrified Field

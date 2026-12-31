@@ -1,0 +1,38 @@
+# Sand Scout (CR 603.4, 701.23): Bot2 has an Island and Bot1 none as it enters, so Bot1 searches for a Desert card, which
+# enters tapped, and shuffles. A Plains is no Desert card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Sand Scout
+Plains x4
+Plains
+Desert
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sand Scout.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains)
+Bot1.Search(Desert)
+
+[Expect]
+Bot1.Battlefield.Desert.Tapped = true
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

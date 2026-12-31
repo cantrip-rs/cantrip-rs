@@ -52,7 +52,7 @@ fn itself(_: &dyn LayerQuery, source: ObjectId, id: ObjectId, _: &Chars) -> bool
 }
 
 fn from_colorless(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protection_colorless = true;
+    chars.protection_color_counts = ColorCounts::COLORLESS;
 }
 
 static PRO_COLORLESS: CardDef = creature(

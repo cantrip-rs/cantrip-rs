@@ -188,6 +188,20 @@ pub(crate) fn own_specs(cards: &CardTable, state: &GameState, item: &StackItem) 
     }
 }
 
+/// How the first target slot of `item`, a spell or an activated ability, divides a total among its targets as they are chosen (CR
+/// 601.2d, `targets::announce_divided`), if it does. The slots of a modal one's modes divide none.
+pub(crate) fn divide_of(cards: &CardTable, state: &GameState, item: &StackItem) -> Option<Divide> {
+    if modal_of(cards, state, item).is_some() {
+        None
+    } else if item.kind == StackKind::Spell {
+        cards.get(face(cards, state, item.object)).divide
+    } else if let AbilityDef::Activated(ability) = cards.ability(item.ability) {
+        ability.divide
+    } else {
+        None
+    }
+}
+
 /// `specs`, a spell's own, followed by those of the cards spliced onto it, in the order they were spliced (CR 702.47d, 601.2c):
 /// numbered on from the spell's own, as `StackItem::spec_of` records them.
 fn with_spliced(cards: &CardTable, state: &GameState, item: &StackItem, specs: &mut Cow<'static, [TargetSpec]>) {
@@ -428,7 +442,7 @@ fn legal_alone(cards: &'static CardTable, state: &GameState, events: &[Record], 
     let earlier = if item.target_count > 1 { &targets[..slot] } else { &[][..] };
     // An ability's targets are judged by its own text, as it was put on the stack (CR 113.7a, `StackItem::words`).
     let text = item_text(item);
-    let given = Given { q: &q, earlier, subject: item.subject, slot_player, gift: false, x: announced_x(item), data: judged_data(state, events, item), text, chosen: item.chosen, members: item.members };
+    let given = Given { q: &q, earlier, reads_earlier: Default::default(), subject: item.subject, slot_player, gift: false, x: announced_x(item), data: judged_data(state, events, item), text, chosen: item.chosen, members: item.members };
     ((spec.filter)(&given, &asker, target) && layers::can_target(cards, state, events, &asker, target)).then_some(spec)
 }
 
@@ -460,7 +474,7 @@ pub fn item_text(item: &StackItem) -> Option<(ObjectId, Words)> {
 /// `q` reading `item`'s source's words as `item`'s own text has them (`item_text`): what the rule of its targets together is
 /// judged with as they are changed or chosen anew (CR 115.7, 601.2c).
 pub fn as_item<'a>(q: &'a dyn Query, item: &StackItem) -> Given<'a> {
-    Given { q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text: item_text(item), chosen: item.chosen, members: item.members }
+    Given { q, earlier: &[], reads_earlier: Default::default(), subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text: item_text(item), chosen: item.chosen, members: item.members }
 }
 
 /// What `item` carried, as its targets are judged (`Query::event_data`): a triggered ability's event's (`StackItem::data`); for
@@ -497,6 +511,8 @@ pub struct Given<'a> {
     pub earlier: &'a [Target],
     /// The subject of the event the ability triggered on.
     pub subject: Target,
+    /// Whether `earlier` was read (`Query::chosen_targets`), so that the answer may turn on what the earlier slots chose.
+    pub reads_earlier: std::cell::Cell<bool>,
     /// The opponent the slot is for, when it is one of a `TargetSpec::EACH_OPPONENT`.
     pub slot_player: Option<PlayerId>,
     /// The targets are judged as if the spell's gift were promised (`Query::gift_assumed`).
@@ -517,7 +533,7 @@ pub struct Given<'a> {
 impl<'a> Given<'a> {
     /// `q`, reading `text`'s words of its source (`Given::text`), and saying nothing else.
     pub(crate) fn worded(q: &'a dyn Query, text: Option<(ObjectId, Words)>) -> Given<'a> {
-        Given { q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() }
+        Given { q, earlier: &[], reads_earlier: Default::default(), subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() }
     }
 }
 
@@ -655,6 +671,7 @@ impl Query for Given<'_> {
     }
 
     fn chosen_targets(&self) -> &[Target] {
+        self.reads_earlier.set(true);
         self.earlier
     }
 

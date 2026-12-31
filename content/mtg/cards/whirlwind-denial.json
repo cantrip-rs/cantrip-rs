@@ -1,0 +1,6 @@
+{
+  "name": "Whirlwind Denial",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "For each spell and ability your opponents control, counter it unless its controller pays {4}."
+}

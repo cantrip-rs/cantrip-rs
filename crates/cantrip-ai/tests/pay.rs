@@ -649,3 +649,59 @@ Bot2.Pass
     assert!(cast_choosing(&mut game, "Battle Screech", None), "Battle Screech was not paid for");
     assert!(tapped(&game, "Savannah Lions") && tapped(&game, "Bird Token"), "the white creatures were tapped for it");
 }
+
+/// Jack-o'-Lantern's mana ability in the graveyard ("{1}, Exile this card from your graveyard: Add one mana of any color") is offered
+/// while Shock is paid for, and the autotapper never spends the card by itself: it taps the Mountain where there is one, and gives the
+/// cast up where only the Lantern has red.
+#[test]
+fn a_mana_ability_in_the_graveyard_is_not_spent_by_the_autotapper() {
+    for (land, pays) in [("Mountain", true), ("Plains", false)] {
+        let mut game = played(
+            &format!(
+                "\
+[Bot1 Deck]
+Jack-o'-Lantern
+Thoughtseize
+Swamp
+{land}
+Shock
+Swamp x15
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Jack-o'-Lantern)
+[T3 Bot1.Main1]
+Bot1.Hand.{land}.Play
+"
+            ),
+            "a_mana_ability_in_the_graveyard_is_not_spent_by_the_autotapper",
+        );
+        act(&mut game, ActionKind::CastSpell, "Shock", None);
+        let mut lantern_offered = false;
+        for _ in 0..20 {
+            let request = game.pending().cloned().expect("a request");
+            let answer = match &request.kind {
+                RequestKind::PayCosts { options, .. } => {
+                    lantern_offered |= options.iter().any(|o| o.source.is_some_and(|s| game.name(s) == "Jack-o'-Lantern"));
+                    pay::pay(&game, &request, None).unwrap_or(Answer::Act(Action::of(options.iter().find(|o| o.kind == ActionKind::CancelCasting).expect("may be given up"))))
+                }
+                _ => break,
+            };
+            if let Answer::Act(a) = &answer {
+                assert!(a.source.is_none_or(|s| game.name(s) != "Jack-o'-Lantern"), "{land}");
+            }
+            game.answer(request.id, request.player, answer).expect("the payment is taken");
+        }
+        assert!(lantern_offered, "{land}");
+        assert_eq!(game.state.stack.len(), usize::from(pays), "{land}");
+        assert_eq!(on_battlefield(&game, "Swamp"), 1);
+        assert!(game.state.zone(Zone::graveyard(PlayerId(0))).iter().any(|&id| game.name(id) == "Jack-o'-Lantern"), "{land}");
+    }
+}

@@ -1,0 +1,32 @@
+# Reckless Abandon: "As an additional cost to cast this spell, sacrifice a creature. Reckless Abandon deals 4 damage to
+# any target." With no creature it can't be cast (the ruling). With two, the one Bot1 names is sacrificed.
+
+[Bot1 Deck]
+Gleemox
+Reckless Abandon
+Memnite
+Ornithopter
+Island x3
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+! Bot1.Hand.Reckless Abandon.Cast(Bot2; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Reckless Abandon.Cast(Bot2)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Reckless Abandon; Memnite
+Bot1.Battlefield = Gleemox; Ornithopter

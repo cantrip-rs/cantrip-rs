@@ -1,0 +1,64 @@
+# Munitions Expert counts Goblins as its ability resolves: Bot2 Bolts the Raging Goblin in response, so Hill Giant takes 1
+# (the Expert itself), not 2. On a later turn Bot1 declines the "you may", and nothing more is dealt.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Raging Goblin
+Munitions Expert
+Munitions Expert
+Island x14
+
+[Bot2 Deck]
+Hill Giant
+Black Lotus
+Black Lotus
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Munitions Expert#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot2.Battlefield.Hill Giant.Damage = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Munitions Expert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Raging Goblin

@@ -1,0 +1,11 @@
+{
+  "name": "Munitions Expert",
+  "manaCost": "{B}{R}",
+  "type": "Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flash\nWhen this creature enters, you may have it deal damage to target creature or planeswalker equal to the number of Goblins you control.",
+  "keywords": [
+    "Flash"
+  ]
+}

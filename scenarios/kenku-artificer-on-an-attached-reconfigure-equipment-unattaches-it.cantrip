@@ -1,0 +1,57 @@
+# Kenku Artificer's ruling: an attached Equipment becomes unattached, one with reconfigure too. Lion Sash, no creature while it
+# is attached to Memnite (CR 702.151b), is a legal target; the later effect makes it a creature, so it comes off (CR 704.5p).
+# Its Cat type is replaced and its base 1/1 is 0/0 under the three counters (CR 205.1b, 613.4b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Memnite
+Lion Sash
+Kenku Artificer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lion Sash.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lion Sash.Activate(Target: Bot1.Battlefield.Memnite; Ability: Attach)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lion Sash.AttachedTo = Memnite
+? Bot1.Battlefield.Lion Sash.Types = Artifact
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kenku Artificer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Lion Sash)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lion Sash.AttachedTo = (absent)
+Bot1.Battlefield.Lion Sash.Types = Artifact; Creature
+Bot1.Battlefield.Lion Sash.Subtypes = Equipment; Homunculus
+Bot1.Battlefield.Lion Sash.Power = 3
+Bot1.Battlefield.Lion Sash.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1

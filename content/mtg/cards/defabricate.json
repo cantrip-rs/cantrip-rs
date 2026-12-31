@@ -1,0 +1,6 @@
+{
+  "name": "Defabricate",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Counter target artifact or enchantment spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.\n• Counter target activated or triggered ability."
+}

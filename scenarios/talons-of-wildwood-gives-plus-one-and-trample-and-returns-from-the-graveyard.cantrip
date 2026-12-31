@@ -1,0 +1,44 @@
+# Talons of Wildwood gives Grizzly Bears +1/+1 and trample. Lightning Bolt kills the Bears, the Aura goes to the graveyard,
+# and {2}{G} returns it to Bot1's hand.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Grizzly Bears
+Talons of Wildwood
+Lightning Bolt
+Black Lotus
+Black Lotus
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Talons of Wildwood.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Graveyard.Talons of Wildwood.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Talons of Wildwood.Colors = Green
+Bot1.Graveyard = Black Lotus; Grizzly Bears; Lightning Bolt; Black Lotus; Black Lotus

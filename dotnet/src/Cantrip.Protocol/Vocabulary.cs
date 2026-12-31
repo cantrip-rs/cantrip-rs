@@ -302,7 +302,7 @@ public enum CardChoicePurposeView
     /// <summary>Reveal cards from hand and add their text to the spell being cast, in the chosen order (CR 702.47).</summary>
     Splice = 18,
 
-    /// <summary>Put on the bottom of the chooser's library: the cards put back for the mulligans taken, once a hand is kept (CR 103.5).</summary>
+    /// <summary>Put on the bottom of the chooser's library: the cards a mulligan puts back as it is taken (CR 103.5).</summary>
     PutOnBottom = 19,
 
     /// <summary>Attach the chosen Auras or Equipment to a permanent as an effect resolves (CR 701.3a).</summary>
