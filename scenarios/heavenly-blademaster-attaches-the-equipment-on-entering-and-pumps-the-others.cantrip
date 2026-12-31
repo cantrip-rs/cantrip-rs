@@ -1,0 +1,80 @@
+# Heavenly Blademaster ({5}{W}, 3/6) enters on turn 7 while Bonesplitter (Equipment, +2/+0) and Holy Strength (Aura, +1/+2) are attached
+# to Grizzly Bears. Bot1 chooses both, and both move to the Blademaster, which is 6/8 and isn't pumped by its own count. The Bears lose
+# both bonuses and get +1/+1 for each of the two: 4/4 (CR 701.3a, 613.4c). Bot2's Leonin Scimitar can't be chosen.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest
+Bonesplitter
+Grizzly Bears
+Plains
+Holy Strength
+Heavenly Blademaster
+Plains x10
+
+[Bot2 Deck]
+Mox Emerald
+Leonin Scimitar
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Leonin Scimitar.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Heavenly Blademaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Leonin Scimitar)
+Bot1.Choose(Bonesplitter; Holy Strength)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Bonesplitter.AttachedTo = Heavenly Blademaster
+Bot1.Battlefield.Holy Strength.AttachedTo = Heavenly Blademaster
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Heavenly Blademaster.Power = 6
+Bot1.Battlefield.Heavenly Blademaster.Toughness = 8
+Bot1.Battlefield.Heavenly Blademaster.Keywords = DoubleStrike; Flying
