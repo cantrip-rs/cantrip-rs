@@ -1,0 +1,8 @@
+{
+  "name": "Nadir Kraken",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Kraken",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you draw a card, you may pay {1}. If you do, put a +1/+1 counter on this creature and create a 1/1 blue Tentacle creature token."
+}

@@ -1,0 +1,38 @@
+# Nadir Kraken: "you may pay {1}". Same turns as the paying scenario, but Bot1 declines when Bot1's draw step's trigger asks:
+# the Kraken stays a 2/3 and no token comes. Bot1's battlefield is the two Moxes, the Island and the Kraken, and nothing else.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Nadir Kraken
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nadir Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Island; Nadir Kraken
+Bot1.Battlefield.Nadir Kraken.Power = 2
+Bot1.Battlefield.Nadir Kraken.Toughness = 3
