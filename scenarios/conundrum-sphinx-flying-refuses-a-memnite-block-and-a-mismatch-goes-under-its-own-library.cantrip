@@ -1,0 +1,49 @@
+# Conundrum Sphinx (flying 4/4): Bot2's Memnite (no flying) cannot block it, so the Sphinx connects for 4 (20 -> 16). Bot2 names Forest and
+# reveals Mountain: a mismatch, so the Mountain goes to the bottom of Bot2's own library and Plains is the new top. The attacker's
+# owner-library mismatch is the one that would move the Mountain to Bot1's library if the helper took the wrong player.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Conundrum Sphinx
+Island x4
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x6
+Swamp
+Mountain
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Conundrum Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Conundrum Sphinx > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Lightning Bolt)
+Bot2.Name(Forest)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Conundrum Sphinx)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 12
+Bot2.Library.Top = Plains
+Bot2.Battlefield = Memnite
