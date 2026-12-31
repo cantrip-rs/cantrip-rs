@@ -27,7 +27,7 @@ public sealed class SelectionSettlingTests
             Sent.Add(message);
             if (message is CheckSelectionMessage check)
             {
-                Inbound.Enqueue(new SelectionVerdictMessage { RequestId = check.RequestId, Selected = check.Selected, Verdict = rule(check.Selected) });
+                Inbound.Enqueue(new SelectionVerdictMessage { RequestId = check.RequestId, Selected = check.Selected, Players = check.Players, Verdict = rule([.. check.Selected, .. check.Players.Select(player => new ViewHandle(-player))]) });
             }
         }
 
@@ -350,7 +350,7 @@ public sealed class SelectionSettlingTests
         static bool Clash(ViewHandle a, ViewHandle b) => (a.Value, b.Value) is (1, 2) or (2, 1);
         bool valid = picked.Select((card, i) => picked.Take(i).All(other => !Clash(card, other))).All(ok => ok);
         List<ViewHandle> addable = [.. new[] { H(1), H(2), H(3) }.Where(card => !picked.Contains(card) && picked.All(other => !Clash(card, other)))];
-        return new SelectionVerdictView { Complete = valid, Addable = addable };
+        return new SelectionVerdictView { Complete = valid, Addable = addable, AddablePlayers = picked.Contains(Seat(2).Pick) ? [] : [2] };
     }
 
     private static TargetMessage Seat(int seat) => new() { Player = seat };
@@ -386,6 +386,84 @@ public sealed class SelectionSettlingTests
         var sent = Assert.IsType<TargetsChosenAnswer>(transport.Sent.OfType<AnswerMessage>().Last().Answer);
         Assert.Equal([(2, 0), (0, 1)], sent.Targets.Select(target => (target.Player, target.Object.Value)));
         Assert.Contains(transport.Sent.OfType<CheckSelectionMessage>(), check => check.Selected.SequenceEqual([H(1), H(2)]));
+    }
+
+    /// <summary>
+    /// "Any two targets" of player 2 and objects 1 to 3 where an effect says one must be object 3 if able (CR 601.2c): a first
+    /// pick other than it leaves only it to add.
+    /// </summary>
+    private static SelectionVerdictView TwoWithTheThird(IReadOnlyList<ViewHandle> picked)
+    {
+        ViewHandle[] all = [Seat(2).Pick, H(1), H(2), H(3)];
+        List<ViewHandle> open = picked.Count switch
+        {
+            0 => [.. all],
+            1 => [.. all.Where(pick => !picked.Contains(pick) && (picked.Contains(H(3)) || pick == H(3)))],
+            _ => [],
+        };
+        return new SelectionVerdictView
+        {
+            Complete = picked.Count == 2 && picked.Contains(H(3)),
+            Addable = [.. open.Where(pick => pick.Value > 0)],
+            AddablePlayers = [.. open.Where(pick => pick.Value < 0).Select(pick => -pick.Value)],
+        };
+    }
+
+    [Fact]
+    public void Targets_an_effect_demands_something_of_are_mended_into_ones_that_obey_it_players_among_them()
+    {
+        var transport = new Judging(TwoWithTheThird);
+        var client = new GameClient(transport);
+        transport.Inbound.Enqueue(new PromptMessage
+        {
+            RequestId = 9,
+            Prompt = new ChooseTargetPromptMessage
+            {
+                Player = 1,
+                Candidates = [Seat(2), Object(1), Object(2), Object(3)],
+                Count = 2,
+                Words = ["with at least one Flagbearer"],
+                Verdict = TwoWithTheThird([]),
+            },
+        });
+        client.Pump();
+        client.Answer(new TargetsChosenAnswer { Targets = [Seat(2), Object(1)] });
+        for (int i = 0; i < 10 && client.IsSettling; i++) client.Pump();
+
+        var sent = Assert.IsType<TargetsChosenAnswer>(transport.Sent.OfType<AnswerMessage>().Single().Answer);
+        Assert.Equal([(2, 0), (0, 3)], sent.Targets.Select(target => (target.Player, target.Object.Value)));
+        Assert.Contains(transport.Sent.OfType<CheckSelectionMessage>(), check => check.Players.SequenceEqual([2]) && check.Selected.SequenceEqual([H(1)]));
+    }
+
+    [Fact]
+    public void A_mended_division_keeps_its_targets_shares_and_the_whole_total()
+    {
+        var transport = new Judging(TwoWithTheThird);
+        var client = new GameClient(transport);
+        transport.Inbound.Enqueue(new PromptMessage
+        {
+            RequestId = 9,
+            Prompt = new ChooseDividedTargetsPromptMessage
+            {
+                Player = 1,
+                Candidates = [Seat(2), Object(1), Object(2), Object(3)],
+                Total = 5,
+                MaxTargets = 2,
+                Words = ["with at least one Flagbearer"],
+                Verdict = TwoWithTheThird([]),
+            },
+        });
+        client.Pump();
+        client.Answer(new TargetsDividedAnswer
+        {
+            Shares = [new() { Target = Seat(2), Amount = 2 }, new() { Target = Object(1), Amount = 3 }],
+        });
+        for (int i = 0; i < 10 && client.IsSettling; i++) client.Pump();
+
+        var sent = Assert.IsType<TargetsDividedAnswer>(transport.Sent.OfType<AnswerMessage>().Single().Answer);
+
+        // The refused creature's 3 are left: one to the creature that takes its place, the rest to the first target.
+        Assert.Equal(["p2:4", "3:1"], sent.Shares.Select(share => (share.Target.IsPlayer ? $"p{share.Target.Player}" : $"{share.Target.Object.Value}") + $":{share.Amount}"));
     }
 
     [Fact]

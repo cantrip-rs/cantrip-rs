@@ -1,5 +1,5 @@
 # CR 103.5c makes the first mulligan free only in a multiplayer game. In a duel each mulligan counts: Bot1 mulligans
-# twice and, keeping, puts two cards on the bottom of its library. Each deck is a single card over and over, so the
+# twice, putting one card on the bottom of its library as it takes the first and two as it takes the second. Each deck is a single card over and over, so the
 # shuffles cannot change what is expected.
 
 [Opening]
@@ -15,9 +15,12 @@ Forest x20
 Bot1.PlayFirst
 Bot1.Mulligan
 Bot2.Keep
+Bot1.Choose(Island)
+? Bot1.Hand.Count = 6
 Bot1.Mulligan
-Bot1.Keep
 Bot1.Choose(Island; Island)
+? Bot1.Hand.Count = 5
+Bot1.Keep
 [T1 Bot1.Main1]
 
 [Expect]

@@ -1,0 +1,48 @@
+# Shape Anew on Bot2's Ornithopter finds Memnite. "That player puts that card onto the battlefield": Bot2 is who put a nontoken
+# creature onto the battlefield, so Overburden has Bot2 return a land to hand, not Bot1, who cast the spell.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Island
+Overburden
+Shape Anew
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Island x6
+Memnite
+Island x11
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Overburden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shape Anew.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Forest; Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Overburden
+Bot2.Battlefield = Memnite
+Stack.Count = 0

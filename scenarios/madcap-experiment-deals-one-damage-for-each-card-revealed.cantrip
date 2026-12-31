@@ -1,0 +1,32 @@
+# Madcap Experiment: Island, Forest and Sol Ring are revealed, the Ring enters and it counts: 3 damage. The other two go to the
+# bottom.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Madcap Experiment
+Island x4
+Island
+Forest
+Sol Ring
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Madcap Experiment.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Sol Ring
+Bot1.Life = 17
+Bot1.Library.Count = 10

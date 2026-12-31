@@ -1,0 +1,6 @@
+{
+  "name": "Unmask",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "You may exile a black card from your hand rather than pay this spell's mana cost.\nTarget player reveals their hand. You choose a nonland card from it. That player discards that card."
+}

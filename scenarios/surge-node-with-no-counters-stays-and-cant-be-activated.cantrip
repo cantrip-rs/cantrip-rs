@@ -1,0 +1,38 @@
+# Surge Node's ruling: run out of charge counters (here removed by Vampire Hexmage) it stays on the battlefield, and its
+# ability, whose cost removes one, can't be activated.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Surge Node
+Vampire Hexmage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Surge Node.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Target: Bot1.Battlefield.Surge Node)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Surge Node.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Surge Node.Counters.Charge = (absent)
+Bot1.Battlefield.Mox Sapphire.Tapped = false

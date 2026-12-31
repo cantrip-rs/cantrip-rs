@@ -38,7 +38,8 @@ Bot1.Hand.Swamp.Play
 [T5 Bot1.Main1]
 Bot1.Hand.Bayou.Play
 Bot1.Graveyard.Jarad, Golgari Lich Lord.Activate
-Bot1.Choose(Cost: 1)
+! Bot1.Choose(Swamp#1; Swamp#2)
+Bot1.Choose(Bayou; Swamp#1)
 Bot1.Pass
 Bot2.Pass
 

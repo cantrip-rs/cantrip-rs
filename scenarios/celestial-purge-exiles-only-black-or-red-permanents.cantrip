@@ -1,0 +1,67 @@
+# Celestial Purge: "Exile target black or red permanent." On turn 3 Bot1 exiles Bot2's black Walking Corpse, having first been
+# refused the green Grizzly Bears and the colorless Swamp (the ruling: a land is not black). On turn 5 a second Purge exiles
+# Bot1's own red Goblin Raiders.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Celestial Purge
+Celestial Purge
+Mons's Goblin Raiders
+Plains x2
+Plains x10
+
+[Bot2 Deck]
+Swamp
+Mox Emerald x2
+Mox Jet
+Walking Corpse
+Grizzly Bears
+Mountain
+Mountain x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Celestial Purge.Cast(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Hand.Celestial Purge.Cast(Bot2.Battlefield.Swamp)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Celestial Purge.Cast(Bot2.Battlefield.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Walking Corpse = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Celestial Purge.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mons's Goblin Raiders; Walking Corpse
+Bot2.Battlefield.Grizzly Bears.Power = 2

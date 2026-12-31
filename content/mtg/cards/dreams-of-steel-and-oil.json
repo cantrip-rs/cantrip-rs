@@ -1,0 +1,6 @@
+{
+  "name": "Dreams of Steel and Oil",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent reveals their hand. You choose an artifact or creature card from it, then choose an artifact or creature card from their graveyard. Exile the chosen cards."
+}

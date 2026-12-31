@@ -1,0 +1,6 @@
+{
+  "name": "Lantern of Insight",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "Players play with the top card of their libraries revealed.\n{T}, Sacrifice this artifact: Target player shuffles."
+}

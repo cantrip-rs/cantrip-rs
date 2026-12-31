@@ -1,0 +1,85 @@
+# Wrath of the Skies (CR 107.14, 701.8): X is 1, and Bot1 pays it and the {E} it already had (from a Die Young that paid
+# none) - 3 energy. Mana value 3 and less is destroyed - both players' creatures and artifacts, the enchantment Wild
+# Growth - and the mana value 4 Hill Giant, the mana value 3 planeswalker Jace Beleren and the lands stay.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Die Young
+Wrath of the Skies
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Gray Ogre
+Hill Giant
+Ornithopter
+Forest
+Wild Growth
+Black Lotus
+Jace Beleren
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wild Growth.Cast(Forest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Die Young.Cast(Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+? Bot1.Energy = 2
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Wrath of the Skies.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+
+[Expect]
+Bot1.Energy = 0
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 3
+Bot2.Battlefield.Wild Growth = (absent)
+Bot2.Battlefield.Gray Ogre = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Mox Pearl = (absent)
+Bot1.Battlefield.Mox Jet = (absent)
+Bot2.Battlefield.Forest.Tapped = true

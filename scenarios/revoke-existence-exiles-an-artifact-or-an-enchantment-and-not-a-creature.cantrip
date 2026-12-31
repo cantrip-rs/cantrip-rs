@@ -1,0 +1,61 @@
+# "Exile target artifact or enchantment.": Bot2's Rest in Peace and Bot1's own Mox Pearl; Llanowar Elves is refused. A
+# sorcery: the targets are taken in Bot1's main phase.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Revoke Existence
+Revoke Existence
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Rest in Peace
+Llanowar Elves
+Mox Emerald
+Plains
+Plains x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Rest in Peace.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+! Bot1.Hand.Revoke Existence.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Revoke Existence.Cast(Bot2.Battlefield.Rest in Peace)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Revoke Existence.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Rest in Peace = (absent)
+Bot1.Battlefield.Mox Pearl = (absent)
+Bot1.Graveyard = Revoke Existence; Revoke Existence

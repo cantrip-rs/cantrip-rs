@@ -1,0 +1,43 @@
+# A split card's half is a card name (CR 709.4a): Bot1 names Fire with Meddling Mage. Bot2 may not cast Fire of its Fire // Ice,
+# and casts Ice, which is not the chosen name (CR 709.3a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Meddling Mage
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Fire // Ice
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meddling Mage.Cast
+Bot1.Name(Fire)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Fire // Ice.Cast(Ability: Fire)
+Bot2.Hand.Fire // Ice.Cast(Bot1.Battlefield.Meddling Mage; Ability: Ice)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Fire // Ice

@@ -1,0 +1,50 @@
+# Browser
+# Serum Powder: "Any time you could mulligan and this card is in your hand, you may exile all the cards from your hand, then
+# draw that many cards. (You can do this in addition to taking mulligans.)" Bot1 declines at its first declaration and
+# mulligans; taking it ends with one card, the Swamp, on the bottom (CR 103.5). Declaring again (CR 103.5b), after Bot2 has kept,
+# it uses the Powder: the six cards left are exiled, face up, and six drawn. It then mulligans all the same: that is its second, so
+# two of the seven it draws go on the bottom, not three, and the exiled cards are not shuffled back (the 2017-11-17 rulings).
+# The shuffles leave the library in order, so the hand shuffled in is the hand drawn, and the next card with it.
+
+[Opening]
+Chooser: Bot1
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Serum Powder
+Swamp
+Island x5
+Forest x6
+Mountain x9
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.PlayFirst
+Bot1.Decline
+Bot1.Mulligan
+Bot2.Keep
+Bot1.Choose(Swamp)
+? Bot1.Hand.Count = 6
+? Exile.Count = 0
+Bot1.Accept
+? Exile = Island; Island; Island; Island; Island; Serum Powder
+? Bot1.Hand = Forest; Forest; Forest; Forest; Forest; Forest
+? Bot1.Library.Count = 10
+? Bot1.Shuffles = 1
+Bot1.Mulligan
+Bot1.Choose(Forest; Forest)
+Bot1.Keep
+[T1 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest; Mountain
+Bot1.Library = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Swamp; Forest; Forest
+Exile = Island; Island; Island; Island; Island; Serum Powder
+Bot1.Shuffles = 2
+Bot2.Hand.Count = 7
+Bot2.Shuffles = 0

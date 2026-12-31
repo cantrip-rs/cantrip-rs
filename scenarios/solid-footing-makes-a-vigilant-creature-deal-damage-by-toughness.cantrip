@@ -1,0 +1,43 @@
+# Maned Serval (1/4, vigilance) with two Solid Footings is 3/6 and deals 6, its toughness; its power stays 3 (the ruling).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Maned Serval
+Solid Footing
+Solid Footing
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Maned Serval.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Solid Footing.Cast(Bot1.Battlefield.Maned Serval)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Solid Footing.Cast(Bot1.Battlefield.Maned Serval)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maned Serval.Power = 3
+Bot1.Attack(Maned Serval > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Maned Serval.Toughness = 6

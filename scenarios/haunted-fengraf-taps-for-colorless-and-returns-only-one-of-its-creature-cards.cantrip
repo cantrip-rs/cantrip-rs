@@ -1,0 +1,45 @@
+# Fengraf's {C} casts Sol Ring; later, with Memnite and Grizzly Bears among the graveyard's cards, one of the two creature
+# cards returns and the other and the noncreature ones stay.
+[Bot1 Deck]
+Haunted Fengraf
+Sol Ring
+Mox Ruby
+Black Lotus
+Faithless Looting
+Memnite
+Grizzly Bears
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Haunted Fengraf.Play
+Bot1.Battlefield.Haunted Fengraf.Activate(Ability: Add)
+? Bot1.Mana = {C}
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Haunted Fengraf.Activate(Ability: random)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 4

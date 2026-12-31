@@ -1,0 +1,45 @@
+# Magus of the Order: "Sacrifice this creature and another green creature" is one sacrifice of two creatures (CR 701.21a, 603.2c):
+# Vengeful Townsfolk's "whenever one or more other creatures you control die" triggers once, for one counter.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Magus of the Order
+Vengeful Townsfolk
+Llanowar Elves
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Magus of the Order.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vengeful Townsfolk.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Magus of the Order.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Choose(Llanowar Elves)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Vengeful Townsfolk.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Llanowar Elves; Magus of the Order; Black Lotus; Black Lotus

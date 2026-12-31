@@ -1,0 +1,54 @@
+# Apostle's Blessing: "({W/P} can be paid with either {W} or 2 life.) Target artifact or creature you control gains protection from
+# artifacts or from the color of your choice until end of turn." Bot1 pays {1} and 2 life in response to Bot2's Lightning Bolt on
+# Bot1's Grizzly Bears, chooses red on resolution (the ruling), and the Bolt fizzles. Bot2's Memnite is not a target.
+
+[Bot1 Deck]
+Mox Emerald x2
+Grizzly Bears
+Apostle's Blessing
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+! Bot1.Hand.Apostle's Blessing.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Apostle's Blessing.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Colors(Red)
+? Bot1.Battlefield.Grizzly Bears.ProtectionFrom = Red
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Damage = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Grizzly Bears.ProtectionFrom = (absent)

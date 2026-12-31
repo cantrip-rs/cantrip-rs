@@ -1,0 +1,8 @@
+{
+  "name": "Meddling Mage",
+  "manaCost": "{W}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "As this creature enters, choose a nonland card name.\nSpells with the chosen name can't be cast."
+}

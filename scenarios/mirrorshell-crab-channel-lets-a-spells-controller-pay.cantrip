@@ -1,0 +1,38 @@
+# Mirrorshell Crab channel against a spell: Bot2 pays the {3}, so the Lightning Bolt resolves.
+
+[Bot1 Deck]
+Black Lotus
+Mirrorshell Crab
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Mirrorshell Crab.Activate(Target: Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt; Black Lotus

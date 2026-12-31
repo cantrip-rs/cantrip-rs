@@ -1,0 +1,8 @@
+{
+  "name": "Fallaji Archaeologist",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Scout",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "When this creature enters, mill three cards. You may put a noncreature, nonland card from among the cards milled this way into your hand. If you don't, put a +1/+1 counter on this creature. (To mill a card, put the top card of your library into your graveyard.)"
+}

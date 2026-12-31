@@ -1,0 +1,32 @@
+# Goblin Guide attacking a player with no cards in their library reveals nothing, and they don't lose for it: nothing was drawn
+# (CR 704.5b). Bot2's deck is the seven cards of its hand and the one it draws on turn 2.
+
+[Bot1 Deck]
+Mox Ruby
+Goblin Guide
+Island x20
+
+[Bot2 Deck]
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Goblin Guide > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Bot2.Library.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Goblin Guide.Power = 2
+Bot1.Battlefield.Goblin Guide.Toughness = 2
+Bot1.Battlefield.Goblin Guide.Subtypes = Goblin; Scout

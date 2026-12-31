@@ -1,0 +1,59 @@
+# Declining to reveal Elite Vanguard with no Soldier on the battlefield, the Beachhead enters tapped. With Vanguard on the
+# battlefield the second enters untapped though nothing is revealed. Its {5}, {T} gives Bot1's Soldiers +1/+1 until end of turn,
+# not Bot2's Vanguard; its {T} makes {W}, which casts the second Vanguard.
+
+[Bot1 Deck]
+Fortified Beachhead
+Elite Vanguard
+Elite Vanguard
+Fortified Beachhead
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Memnite
+Island x20
+
+[Bot2 Deck]
+Elite Vanguard
+Plains x20
+
+[Actions]
+Bot1.Hand.Fortified Beachhead.Play
+Bot1.Decline
+? Bot1.Battlefield.Fortified Beachhead.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fortified Beachhead.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Fortified Beachhead.Play
+Bot1.Decline
+? Bot1.Battlefield.Fortified Beachhead#2.Tapped = false
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Fortified Beachhead#2.Activate(Ability: Soldiers)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elite Vanguard.Power = 3
+? Bot1.Battlefield.Elite Vanguard.Toughness = 2
+? Bot2.Battlefield.Elite Vanguard.Power = 2
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Battlefield.Elite Vanguard.Toughness = 1

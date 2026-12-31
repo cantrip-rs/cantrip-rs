@@ -1,0 +1,37 @@
+# Fallaji Archaeologist: mills Sol Ring, Island and Memnite. Only Sol Ring is noncreature, nonland; it is taken into hand, and
+# so no +1/+1 counter.
+
+[Bot1 Deck]
+Black Lotus
+Fallaji Archaeologist
+Island x5
+Sol Ring
+Island
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fallaji Archaeologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Island)
+Bot1.Choose(Sol Ring)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Sol Ring
+Bot1.Battlefield.Fallaji Archaeologist.Power = 0
+Bot1.Battlefield.Fallaji Archaeologist.Toughness = 3
+Bot1.Battlefield.Fallaji Archaeologist.Subtypes = Human; Scout
+Bot1.Battlefield.Fallaji Archaeologist.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 10

@@ -1,0 +1,42 @@
+# CR 118.8, 608.2h, 202.3: Bot1 sacrifices Grizzly Bears (mana value 2) rather than the Mox Jet, gains 2 life as it last
+# existed on the battlefield and draws the two Forests. A land can't be sacrificed for it.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Reckoner's Bargain
+Island x2
+Forest
+Forest
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reckoner's Bargain.Cast
+! Bot1.Choose(Swamp)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield = Mox Emerald; Mox Jet; Swamp
+Bot1.Hand = Forest; Forest; Island; Island; Island
+Bot1.Graveyard = Reckoner's Bargain; Grizzly Bears

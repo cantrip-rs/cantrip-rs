@@ -1,0 +1,60 @@
+# Soulless Jailer: "Permanent cards in graveyards can't enter the battlefield" - Reanimate on Memnite resolves and the card
+# stays in the graveyard. "Players can't cast noncreature spells from graveyards or exile" - Think Twice's flashback is refused
+# with its mana there, though the same card was cast from the hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Memnite
+Soulless Jailer
+Lightning Bolt
+Think Twice
+Island
+Reanimate
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soulless Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Think Twice.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Soulless Jailer.Power = 0
+Bot1.Battlefield.Soulless Jailer.Toughness = 4
+Bot1.Battlefield.Soulless Jailer.Subtypes = Golem; Phyrexian
+Bot1.Battlefield.Soulless Jailer.Types = Artifact; Creature
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard.Count = 4
+Bot1.Life = 20
+Stack.Count = 0

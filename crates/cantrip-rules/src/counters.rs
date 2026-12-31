@@ -1041,23 +1041,28 @@ mod tests {
     #[test]
     fn only_the_put_path_puts_counters() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-        let mut offenders = Vec::new();
+        let mut sources = Vec::new();
         let mut stack = vec![root.clone()];
         while let Some(dir) = stack.pop() {
             for entry in std::fs::read_dir(&dir).unwrap() {
-                let path = entry.unwrap().path();
-                if path.is_dir() {
+                let entry = entry.unwrap();
+                let (path, kind) = (entry.path(), entry.file_type().unwrap());
+                // The listing says which it is, without asking the disk of each of the 25,000 card files; but for a link.
+                if kind.is_dir() || kind.is_symlink() && path.is_dir() {
                     stack.push(path);
                 } else if path.extension().is_some_and(|e| e == "rs") {
-                    let text = std::fs::read_to_string(&path).unwrap();
-                    let normal = path.to_string_lossy().replace('\\', "/");
-                    let allowed = normal.ends_with("cantrip-rules/src/counters.rs") || normal.ends_with("cantrip-state/src/object.rs");
-                    if !allowed && text.contains(concat!("put_path", "_add")) {
-                        offenders.push(normal);
-                    }
+                    sources.push(path);
                 }
             }
         }
+        // On threads, as the disk is what is waited for.
+        let offends = crate::on_threads::each(&sources, |path| {
+            let text = std::fs::read_to_string(path).unwrap();
+            let normal = path.to_string_lossy().replace('\\', "/");
+            let allowed = normal.ends_with("cantrip-rules/src/counters.rs") || normal.ends_with("cantrip-state/src/object.rs");
+            (!allowed && text.contains(concat!("put_path", "_add"))).then_some(normal)
+        });
+        let offenders: Vec<String> = offends.into_iter().flatten().collect();
         assert!(offenders.is_empty(), "counters put outside the put path (crates/cantrip-rules/src/counters.rs): {offenders:?}");
     }
 }

@@ -1,0 +1,5 @@
+{
+  "name": "Fortified Beachhead",
+  "type": "Land",
+  "oracleText": "As this land enters, you may reveal a Soldier card from your hand. This land enters tapped unless you revealed a Soldier card this way or you control a Soldier.\n{T}: Add {W} or {U}.\n{5}, {T}: Soldiers you control get +1/+1 until end of turn."
+}

@@ -1,0 +1,76 @@
+# Karn's Sylex: "enters tapped"; "{X}, {T}, Exile Karn's Sylex: Destroy each nonland permanent with mana value X or less.
+# Activate only as a sorcery." It enters tapped, so on turn 1 it can't be activated. On turn 5 it can't be activated in the
+# upkeep (sorcery speed); in the main phase X = 2 destroys Ornithopter (0), every Gleemox (0), Grizzly Bears (2) and
+# the tokens, not Hill Giant (4) or Forest.
+
+[Bot1 Deck]
+Gleemox x3
+Karn's Sylex
+Ornithopter
+Forest
+Island
+Island x8
+
+[Bot2 Deck]
+Gleemox x4
+Grizzly Bears
+Hill Giant
+Raise the Alarm
+Island x8
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Karn's Sylex.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Karn's Sylex.Tapped = true
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Raise the Alarm.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Karn's Sylex.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Karn's Sylex.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Hill Giant
+Bot1.Battlefield = Forest
+Exile = Karn's Sylex
+Stack.Count = 0

@@ -1064,7 +1064,8 @@ pub fn sacrificed_creatures_power(q: &dyn Query, spell: ObjectId) -> i32 {
 }
 
 /// "The sacrificed creature's mana value" (CR 601.2h, 608.2h, 202.3): the mana value of the creature paid for the spell's own first
-/// printed additional cost, as it last existed. A copy uses the original spell's cost object. Sacrifice and Burnt Offering print it.
+/// printed additional cost, as it last existed. A copy uses the original spell's cost object. Sacrifice and Burnt Offering print it, and Reckoner's Bargain
+/// reads its sacrificed artifact or creature with it.
 pub fn sacrificed_creatures_mana_value(q: &dyn Query, spell: ObjectId) -> u32 {
     q.history().spell_cost_objects(spell, CostOrigin::PrintedAdditional, CostPart(0))
         .next().map_or(0, |creature| q.mana_value(creature))
