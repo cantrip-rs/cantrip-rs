@@ -1,0 +1,50 @@
+# Forger's Foundry: the mana value of a spell on the stack counts the X chosen for it (CR 202.3e). Braingeyser ({X}{U}{U}) with X = 1 has mana
+# value 3 and triggers on turn 3; the second one, with X = 2, has mana value 4 and does not on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Forger's Foundry
+Braingeyser
+Braingeyser
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Forger's Foundry.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forger's Foundry.Activate(Ability: #1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Braingeyser.Cast(Bot2; X: 1)
+Bot1.Pass
+? Stack = Forger's Foundry; Braingeyser
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forger's Foundry.Activate(Ability: #1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Braingeyser.Cast(Bot2; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+? Stack = Braingeyser
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Braingeyser
+Bot1.Graveyard = Braingeyser; Black Lotus

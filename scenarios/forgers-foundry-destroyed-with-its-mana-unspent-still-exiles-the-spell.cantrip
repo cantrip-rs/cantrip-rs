@@ -1,0 +1,52 @@
+# Forger's Foundry: the ability belongs to the mana (CR 603.7a), not to the artifact. On turn 3 Bot1 taps the Foundry, and Bot2 destroys it with
+# Disenchant while the {U} is still in the pool. Ancestral Recall cast with that {U} still triggers and may be exiled.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Forger's Foundry
+Ancestral Recall
+Memnite
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Forger's Foundry.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forger's Foundry.Activate(Ability: #1)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Forger's Foundry)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Forger's Foundry = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Exile = Ancestral Recall
+Bot1.Graveyard = Forger's Foundry; Black Lotus

@@ -1,0 +1,55 @@
+# Forger's Foundry triggers only when ITS mana is spent on an INSTANT OR SORCERY spell with mana value 3 OR LESS. Not for Ancestral Recall paid
+# with Mox Sapphire (turn 1), not for Concentrate, mana value 4 (turn 3), and not for Grizzly Bears (turn 5), both paid in part with its mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Island
+Forger's Foundry
+Ancestral Recall
+Concentrate
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Forger's Foundry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot2)
+? Stack = Ancestral Recall
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forger's Foundry.Activate(Ability: #1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Concentrate.Cast
+? Bot1.Mana =
+? Stack = Concentrate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forger's Foundry.Activate(Ability: #1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+? Stack = Grizzly Bears
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Concentrate; Ancestral Recall; Black Lotus
