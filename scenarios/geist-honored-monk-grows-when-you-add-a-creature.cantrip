@@ -1,0 +1,45 @@
+# Geist-Honored Monk tracks the count as it changes: after Bot1 casts Memnite (cost 0) on turn 1 the Monk is 4/4 (Monk, two Spirits, Memnite).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Geist-Honored Monk
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Geist-Honored Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geist-Honored Monk.Power = 3
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geist-Honored Monk.Power = 4
+? Bot1.Battlefield.Geist-Honored Monk.Toughness = 4
+
+[Expect]
+Bot1.Battlefield = Geist-Honored Monk; Mox Jet; Mox Pearl; Spirit Token; Spirit Token; Memnite
+Bot1.Life = 20
+Bot2.Life = 20

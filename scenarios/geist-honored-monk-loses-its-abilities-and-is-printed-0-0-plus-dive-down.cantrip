@@ -1,0 +1,65 @@
+# Geist-Honored Monk (CR 613.4, 604.3, 613.1f): "power and toughness are each equal to the number of creatures you control" is a
+# characteristic-defining ability; under Dress Down ("Creatures lose all abilities", layer 6) it is gone, and the Monk is printed 0/0
+# (CR 208.2a). Turn 3 Bot1 casts the Monk (two Spirits come with it: three creatures, 3/3). Turn 5 Dive Down gives it +0/+3 until end
+# of turn, then Dress Down resolves: the Monk is 0/3, not 0/0 (it would die), and the 1/1 Spirits lose flying but stay 1/1.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Geist-Honored Monk
+Dive Down
+Dress Down
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Geist-Honored Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dive Down.Cast(Geist-Honored Monk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geist-Honored Monk.Power = 0
+? Bot1.Battlefield.Geist-Honored Monk.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Geist-Honored Monk.Power = 0
+Bot1.Battlefield.Geist-Honored Monk.Toughness = 3

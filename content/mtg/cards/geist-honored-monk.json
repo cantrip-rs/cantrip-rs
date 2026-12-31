@@ -1,0 +1,11 @@
+{
+  "name": "Geist-Honored Monk",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Human Monk",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Vigilance\nGeist-Honored Monk's power and toughness are each equal to the number of creatures you control.\nWhen this creature enters, create two 1/1 white Spirit creature tokens with flying.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
