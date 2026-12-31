@@ -1,0 +1,6 @@
+{
+  "name": "Entangler",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature can block any number of creatures."
+}
