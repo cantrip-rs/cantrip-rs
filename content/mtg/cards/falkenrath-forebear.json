@@ -1,0 +1,11 @@
+{
+  "name": "Falkenrath Forebear",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature can't block.\nWhenever this creature deals combat damage to a player, create a Blood token.\n{B}, Sacrifice two Blood tokens: Return this card from your graveyard to the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}
