@@ -1,0 +1,64 @@
+# Dazzling Sphinx: a flier, so Bot2's Memnite cannot block it. Turn 1: four Moxes and an Island pay for the Sphinx ({3}{U}{U}: Mox
+# Sapphire and the Island make the blue). Turn 3: the Sphinx hits Bot2 for 4 (16). Bot2's library starts Island, Lightning Bolt,
+# Island x5 (Grizzly Bears was drawn on Bot2's turn 2): the Island is exiled and put back on the bottom, the Bolt is cast free by
+# Bot1 at Bot2 for 3 (13), and the Bolt goes to Bot2's graveyard. Bot2's library: 7 after its turn-2 draw, 5 after the exile, 6 after the bottoming.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Island
+Dazzling Sphinx
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Grizzly Bears
+Island
+Lightning Bolt
+Island x5
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dazzling Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Dazzling Sphinx > Bot2)
+! Bot2.Block(Memnite > Dazzling Sphinx)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot2.Graveyard = Lightning Bolt
+Bot2.Library.Count = 6
+Stack.Count = 0
