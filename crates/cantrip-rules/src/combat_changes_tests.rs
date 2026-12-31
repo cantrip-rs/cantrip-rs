@@ -75,7 +75,7 @@ fn update_attackers(g: &mut Game, update: impl FnOnce(&mut [Attacker])) {
 }
 fn edges(g: &Game) -> Vec<(ObjectId, ObjectId, bool)> {
     g.log.iter().filter_map(|r| match r.event {
-        Event::Blocks { blocker, attacker, declared } => Some((blocker, attacker, declared)), _ => None,
+        Event::Blocks { blocker, attacker, declared, .. } => Some((blocker, attacker, declared)), _ => None,
     }).collect()
 }
 fn damage(g: &mut Game) {

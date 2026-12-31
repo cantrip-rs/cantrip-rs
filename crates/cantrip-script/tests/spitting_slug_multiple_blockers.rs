@@ -60,7 +60,7 @@ Bot1.Life = 20
 "#, "slug-multiblock").unwrap();
     let game = run_on(&script, cards).unwrap_or_else(|failure| panic!("{}", failure.report)).game;
     let blocks: Vec<_> = game.history().all().iter().filter_map(|r| match r.event {
-        Event::Blocks { blocker, attacker, declared } if game.name(blocker) == "Spitting Slug" => Some((attacker, declared)),
+        Event::Blocks { blocker, attacker, declared, .. } if game.name(blocker) == "Spitting Slug" => Some((attacker, declared)),
         _ => None,
     }).collect();
     assert_eq!(blocks.len(), 2, "both attacker relationships were recorded");

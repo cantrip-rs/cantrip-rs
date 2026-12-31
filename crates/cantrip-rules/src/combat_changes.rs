@@ -56,6 +56,11 @@ pub(crate) fn enter_blocking(cx: &mut Cx, entered: &[(ObjectId, Option<ObjectId>
     if blockers != cx.s().blockers { cx.st().set_blockers(blockers); }
 }
 
+/// The event of `blocker` blocking `attacker` (CR 509.1g), with the colors each has as it is made.
+pub(crate) fn block_event(cx: &Cx, blocker: ObjectId, attacker: ObjectId, declared: bool) -> Event {
+    Event::Blocks { blocker, attacker, declared, blocker_colors: cx.chars(blocker).colors, attacker_colors: cx.chars(attacker).colors }
+}
+
 pub(crate) fn change_blocks(cx: &mut Cx, removed: &[ObjectId], ending: &[(ObjectId, ObjectId)], starting: &[(ObjectId, ObjectId)]) {
     if removed.is_empty() && ending.is_empty() && starting.is_empty() { return; }
     let before = cx.s().blocks.clone();
@@ -85,7 +90,7 @@ pub(crate) fn change_blocks(cx: &mut Cx, removed: &[ObjectId], ending: &[(Object
             // An end/add pair is unchanged unless the creature actually left combat. Jarkeld preserves a shared
             // blocker; Sorrow's Path removes and reassigns it, producing fresh blocking events.
             if removed.contains(&blocker) || !before.iter().any(|b| b.blocker == blocker && b.attacker == attacker) {
-                events.push(Event::Blocks { blocker, attacker, declared: first });
+                events.push(block_event(cx, blocker, attacker, first));
             }
             let a = attackers.iter_mut().find(|a| a.id == attacker).unwrap();
             if !a.blocked {

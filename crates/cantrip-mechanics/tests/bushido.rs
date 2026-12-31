@@ -104,7 +104,7 @@ fn resolve(b: &mut Board, ability: AbilityRef) -> (Option<i32>, Option<i32>) {
 fn each_bushido_instance_triggers_once_for_a_block_and_once_for_becoming_blocked() {
     let b = board();
     let [bear, other, _] = b.bears;
-    let blocks = |blocker, attacker, declared| Event::Blocks { blocker, attacker, declared };
+    let blocks = |blocker, attacker, declared| Event::Blocks { blocker, attacker, declared, blocker_colors: ColorSet::NONE, attacker_colors: ColorSet::NONE };
     assert_eq!(triggered_by(&b, &blocks(b.samurai, bear, true)), 2);
     assert_eq!(triggered_by(&b, &blocks(b.samurai, other, false)), 0);
     assert_eq!(triggered_by(&b, &Event::BecameBlocked { attacker: b.samurai }), 2);

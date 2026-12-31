@@ -156,7 +156,7 @@ fn a_creature_blocking_a_band_blocks_each_member() {
         .all()
         .iter()
         .filter_map(|r| match r.event {
-            Event::Blocks { blocker, attacker, declared } => Some((game.name(blocker), game.name(attacker), declared)),
+            Event::Blocks { blocker, attacker, declared, .. } => Some((game.name(blocker), game.name(attacker), declared)),
             _ => None,
         })
         .collect();

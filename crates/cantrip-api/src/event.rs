@@ -504,7 +504,9 @@ pub enum Event {
     /// block come as `declared: false`. "Whenever this creature blocks" (CR 509.3a) reads the declared one alone, triggering
     /// once however many it blocks; "whenever it blocks a creature" (CR 509.3b) and "becomes blocked by a creature" (CR 509.3d)
     /// read each. An effect changing the attacker of an already-blocking creature emits `declared: false`.
-    Blocks { blocker: ObjectId, attacker: ObjectId, declared: bool },
+    /// `blocker_colors` and `attacker_colors` are each one's colors as the block was made, which "blocked or was blocked by a blue
+    /// creature this turn" (Sea Troll) asks of it whatever it has become and wherever it has gone since (CR 608.2i).
+    Blocks { blocker: ObjectId, attacker: ObjectId, declared: bool, blocker_colors: ColorSet, attacker_colors: ColorSet },
     /// A creature entered the battlefield blocking this attacker (CR 509.4): one event for each attacker it blocks, as the
     /// members of a band it blocks too (CR 702.22h). "Such creatures are 'blocking' but, for the purposes of trigger events
     /// and effects, they never 'blocked'", so nothing about a creature blocking reads it; "becomes blocked by a creature"

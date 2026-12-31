@@ -629,7 +629,7 @@ fn blocking_two_creatures_produces_one_blocks_and_two_blocks_a_creature_events()
         g.run();
     }
     assert_eq!(g.state.stack.len(), 2, "the unqualified block trigger and the second, Goblin-specific trigger both fire");
-    let events: Vec<_> = g.log.iter().filter_map(|r| match r.event { Event::Blocks { blocker, attacker, declared } if blocker == ids[2] => Some((attacker, declared)), _ => None }).collect();
+    let events: Vec<_> = g.log.iter().filter_map(|r| match r.event { Event::Blocks { blocker, attacker, declared, .. } if blocker == ids[2] => Some((attacker, declared)), _ => None }).collect();
     assert_eq!(events, vec![(ids[0], true), (ids[1], false)]);
 }
 

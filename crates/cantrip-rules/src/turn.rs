@@ -2463,7 +2463,7 @@ fn make_blocks(cx: &mut Cx, defender: PlayerId, blocks: Vec<(ObjectId, ObjectId)
             // unqualified "blocks" trigger is once for the whole declaration, not once per attacked creature.
             if list.iter().any(|b: &Block| b.blocker == blocker && b.attacker == attacker) { continue; }
             let first = !list.iter().any(|b: &Block| b.blocker == blocker);
-            events.push(Event::Blocks { blocker, attacker, declared: first });
+            events.push(crate::combat_changes::block_event(cx, blocker, attacker, first));
             list.push(Block { blocker, attacker, first_strike: false });
             if let Some(a) = attackers.iter_mut().find(|a| a.id == attacker) {
                 if !a.blocked {
