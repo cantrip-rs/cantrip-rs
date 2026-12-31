@@ -1,0 +1,42 @@
+# Conundrum Sphinx: Bot1 names Forest and reveals Lightning Bolt (mismatch: to the bottom, so it stays in the library); Bot2 names
+# Island and reveals an Island (match: to hand). Bot1 keeps its hand at 5 (the turn-3 draw only); Bot2's library drops to 11.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Conundrum Sphinx
+Island x4
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x7
+Forest
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Conundrum Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Conundrum Sphinx > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Forest)
+Bot2.Name(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Revealed = Lightning Bolt
+Bot2.Life = 16
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 13
+Bot2.Library.Count = 11
