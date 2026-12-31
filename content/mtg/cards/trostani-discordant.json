@@ -1,0 +1,8 @@
+{
+  "name": "Trostani Discordant",
+  "manaCost": "{3}{G}{W}",
+  "type": "Legendary Creature — Dryad",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Other creatures you control get +1/+1.\nWhen Trostani enters, create two 1/1 white Soldier creature tokens with lifelink.\nAt the beginning of your end step, each player gains control of all creatures they own."
+}
