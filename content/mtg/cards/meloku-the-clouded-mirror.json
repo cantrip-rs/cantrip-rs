@@ -1,0 +1,11 @@
+{
+  "name": "Meloku the Clouded Mirror",
+  "manaCost": "{4}{U}",
+  "type": "Legendary Creature — Moonfolk Wizard",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\n{1}, Return a land you control to its owner's hand: Create a 1/1 blue Illusion creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
