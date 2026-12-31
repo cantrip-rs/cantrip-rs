@@ -1,0 +1,50 @@
+# Licia, Sanguine Tribune: with 6 life gained this turn, more than her {5} of generic mana, she still costs {R}{W}{B} (the
+# ruling of 2017-08-25). Two Healing Salves gain the 6; the last three Gleemox pay exactly {R}, {W} and {B}, and the pool is
+# empty.
+
+[Bot1 Deck]
+Healing Salve
+Healing Salve
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Licia, Sanguine Tribune
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 26
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Licia, Sanguine Tribune.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Licia, Sanguine Tribune.Power = 4
+Bot1.Mana =

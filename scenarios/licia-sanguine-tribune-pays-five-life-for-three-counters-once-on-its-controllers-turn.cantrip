@@ -1,0 +1,67 @@
+# Licia, Sanguine Tribune is cast on turn 3 (after Healing Salve, 23 life). Bot1 pays 5 life for three +1/+1 counters, and a second
+# activation that turn is refused (once each turn, CR 602.5b). On turn 4 it cannot be activated during Bot2's turn (activate only
+# during your turn). On turn 5 Bot1 pays again: 6 counters, 4/4 becomes 10/10, and life goes 23, 18, 13 (CR 118.3, 122.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Plains
+Licia, Sanguine Tribune
+Healing Salve
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Licia, Sanguine Tribune.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Battlefield.Licia, Sanguine Tribune.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Battlefield.Licia, Sanguine Tribune.Counters.PlusOnePlusOne = 3
+! Bot1.Battlefield.Licia, Sanguine Tribune.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Licia, Sanguine Tribune.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Licia, Sanguine Tribune.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 13
+
+[Expect]
+Bot1.Battlefield.Licia, Sanguine Tribune.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Licia, Sanguine Tribune.Power = 10
+Bot1.Battlefield.Licia, Sanguine Tribune.Toughness = 10
+Bot1.Life = 13

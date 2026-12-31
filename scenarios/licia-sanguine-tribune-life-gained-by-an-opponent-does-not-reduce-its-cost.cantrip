@@ -1,0 +1,46 @@
+# Bot2 gains 3 life on its own turn 2 with Healing Salve. That life is not life Bot1 gained this turn, so on turn 3 Licia still costs
+# {5}{R}{W}{B} = 8 (CR 601.2f): Bot1 has seven mana (five Moxes, Plains, Island) and the cast is refused. Only "you gained" counts.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Plains
+Licia, Sanguine Tribune
+Island x20
+
+[Bot2 Deck]
+Plains
+Healing Salve
+Plains x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 23
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Licia, Sanguine Tribune.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Licia, Sanguine Tribune = (absent)
+Bot2.Life = 23
+Bot1.Life = 20
