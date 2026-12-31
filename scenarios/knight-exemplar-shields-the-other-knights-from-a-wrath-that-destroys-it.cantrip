@@ -1,0 +1,62 @@
+# Knight Exemplar (CR 613.1f, 613.4c, 702.12): other Knight creatures Bot1 controls get +1/+1 and indestructible; Bot2's White Knight and
+# Bot1's Memnite get nothing, nor the Exemplar itself. Wrath of God destroys them all at once: only the Exemplar's own death is not stopped,
+# the White Knight it shielded survives (the ruling).
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Knight Exemplar
+Memnite
+White Knight
+Plains
+Plains
+Wrath of God
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+White Knight
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Knight Exemplar.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.White Knight.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.White Knight.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.White Knight.Power = 3
+? Bot1.Battlefield.White Knight.Toughness = 3
+? Bot1.Battlefield.White Knight.Keywords = FirstStrike; Indestructible
+? Bot1.Battlefield.Knight Exemplar.Power = 2
+? Bot1.Battlefield.Knight Exemplar.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.White Knight.Power = 2
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.White Knight.Power = 2
+Bot1.Battlefield.White Knight.Keywords = FirstStrike
+Bot1.Battlefield.Knight Exemplar = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.White Knight = (absent)
