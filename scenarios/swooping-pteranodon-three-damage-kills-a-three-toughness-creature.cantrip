@@ -1,0 +1,77 @@
+# Swooping Pteranodon with a three-toughness target: its trigger takes Bot2's Beast-Kin Ranger (3/3) until end of turn, and the Ranger
+# attacks Bot2 for 3. At the beginning of the end step a land deals 3 damage to the Ranger, which dies; two would leave it alive.
+
+[Bot1 Deck]
+Swooping Pteranodon
+Black Lotus
+Plains
+Island
+Swamp
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Beast-Kin Ranger
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Beast-Kin Ranger.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Swooping Pteranodon.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beast-Kin Ranger.Power = 3
+Bot1.Attack(Beast-Kin Ranger > Bot2)
+[T9 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Swooping Pteranodon.Power = 3

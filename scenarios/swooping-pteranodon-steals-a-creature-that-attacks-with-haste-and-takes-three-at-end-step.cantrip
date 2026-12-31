@@ -1,0 +1,76 @@
+# Swooping Pteranodon: Bot1 casts it on turn 9 (Black Lotus for red, Plains for white, the rest generic). It enters, its own
+# trigger takes Bot2's Memnite (the only creature Bot2 has) until end of turn and untaps it; Memnite gains flying and haste, so it
+# attacks Bot2 for 1 (Bot2 to 19). At the beginning of the end step a land deals 3 damage to Memnite, which dies to Bot2's graveyard.
+# Bot2's graveyard holds three cleanup discards (turns 4, 6, 8: Bot2 draws to eight and keeps seven) before Memnite, so it reads 4.
+
+[Bot1 Deck]
+Swooping Pteranodon
+Black Lotus
+Plains
+Island
+Swamp
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Swooping Pteranodon.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Count = 0
+? Bot1.Battlefield.Memnite.Keywords = Flying; Haste
+Bot1.Attack(Memnite > Bot2)
+? Bot2.Graveyard.Count = 3
+[T9 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Swooping Pteranodon.Power = 3
+Bot1.Battlefield.Swooping Pteranodon.Keywords = Flying; Haste

@@ -1,0 +1,44 @@
+# Swooping Pteranodon also triggers for "another Dinosaur you control with flying". Bot1's Ornithopter flies but is no Dinosaur, so
+# nothing triggers; Pteron Ghost is a Dinosaur with flying, and as it enters Bot1 takes Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Swooping Pteranodon
+Ornithopter
+Pteron Ghost
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swooping Pteranodon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pteron Ghost.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Swooping Pteranodon; Ornithopter; Pteron Ghost; Memnite
+Bot1.Battlefield.Memnite.Keywords = Flying; Haste
+Bot2.Battlefield.Count = 0
