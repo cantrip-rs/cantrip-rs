@@ -1,0 +1,31 @@
+# Merfolk Windrobber ({U}, 1/1 flying): cast on turn 1 with Island. On turn 2 Bot2 draws Forest and plays a Mountain, so Lightning Bolt is the
+# top card of its library. On turn 3 the Windrobber hits Bot2 unblocked for 1, and Bot2 mills one card: Lightning Bolt goes to its graveyard
+# and Bot2 is at 19.
+
+[Bot1 Deck]
+Island
+Merfolk Windrobber
+Island x20
+
+[Bot2 Deck]
+Mountain x7
+Forest
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Merfolk Windrobber.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Lightning Bolt

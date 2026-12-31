@@ -1,0 +1,84 @@
+# Merfolk Windrobber: it attacks Bot2 on each of turns 3, 5, ..., 17 (eight hits), so eight cards are milled from Bot2's library into its
+# graveyard. Each player plays a land on each own turn so that no hand is over seven and nothing is discarded. With eight cards in Bot2's
+# graveyard, an opponent has eight or more, and the sacrifice ability is activated on turn 17: Bot1 sacrifices the Windrobber (it goes to
+# Bot1's graveyard) and draws a card.
+
+[Bot1 Deck]
+Island
+Merfolk Windrobber
+Island x20
+
+[Bot2 Deck]
+Mountain x7
+Forest
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Merfolk Windrobber.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+[T7 Bot1.Main2]
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+[T9 Bot1.Main2]
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+[T11 Bot1.Main2]
+[T12 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+[T13 Bot1.Main2]
+[T14 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T15 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+[T15 Bot1.Main2]
+[T16 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T17 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T17 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+[T17 Bot1.Main2]
+Bot1.Battlefield.Merfolk Windrobber.Activate
+
+[Expect]
+Bot2.Graveyard.Count = 8
+Bot1.Graveyard = Merfolk Windrobber

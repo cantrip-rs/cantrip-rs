@@ -1,0 +1,31 @@
+# Merfolk Windrobber: after its turn-3 hit Bot2's graveyard holds one card (Lightning Bolt), fewer than eight, so the sacrifice ability,
+# which draws a card, cannot be activated: the action is refused and the Windrobber stays on the battlefield.
+
+[Bot1 Deck]
+Island
+Merfolk Windrobber
+Island x20
+
+[Bot2 Deck]
+Mountain x7
+Forest
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Merfolk Windrobber.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Windrobber > Bot2)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Merfolk Windrobber.Activate
+
+[Expect]
+Bot1.Battlefield.Merfolk Windrobber.Power = 1
+Bot2.Graveyard.Count = 1
