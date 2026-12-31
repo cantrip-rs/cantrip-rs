@@ -1,0 +1,35 @@
+# Falkenrath Celebrants {4}{R}: "When this creature enters, create two Blood tokens." Black Lotus gives three red, two Mountains
+# give two more: five mana exactly, so the pool is empty after the cast. Once the creature and its trigger have resolved
+# the battlefield holds two Mountains, the Celebrants and two Blood tokens: five permanents. One token, or three, would fail.
+
+[Bot1 Deck]
+Falkenrath Celebrants
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Falkenrath Celebrants.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Falkenrath Celebrants; Blood Token; Blood Token; Mountain; Mountain
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Blood Token#1.Tapped = false
+Bot1.Battlefield.Blood Token#2.Tapped = false
+? Stack.Count = 0

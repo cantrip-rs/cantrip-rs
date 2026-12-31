@@ -1,0 +1,33 @@
+# Falkenrath Celebrants: the two Blood tokens are not made by the spell. Once the creature has resolved, the enters trigger is on
+# the stack (CR 603.3) and no token exists yet: three permanents (two Mountains and the Celebrants). Passing resolves the trigger
+# and both tokens come at once, so the count goes to five.
+
+[Bot1 Deck]
+Falkenrath Celebrants
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Falkenrath Celebrants.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+? Stack.Count = 0
