@@ -1,0 +1,11 @@
+{
+  "name": "Drogskol Captain",
+  "manaCost": "{1}{W}{U}",
+  "type": "Creature — Spirit Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nOther Spirit creatures you control get +1/+1 and have hexproof. (They can't be the targets of spells or abilities your opponents control.)",
+  "keywords": [
+    "Flying"
+  ]
+}

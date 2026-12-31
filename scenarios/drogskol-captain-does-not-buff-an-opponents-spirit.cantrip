@@ -1,0 +1,35 @@
+# Drogskol Captain: "Other Spirit creatures you control". Bot2's Spectral Shepherd (a Spirit) enters on turn 2 under Bot2's control,
+# so Bot1's Captain does not give it +1/+1 or hexproof: it stays 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Drogskol Captain
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Spectral Shepherd
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Drogskol Captain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Spectral Shepherd.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+? Bot2.Battlefield.Spectral Shepherd.Power = 2
+? Bot2.Battlefield.Spectral Shepherd.Toughness = 2
+? Bot2.Battlefield.Spectral Shepherd.Keywords = Flying
+? Bot1.Battlefield.Count = 1
