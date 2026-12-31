@@ -1,0 +1,55 @@
+# Gorma, the Gullet: "Nontoken creatures you control enter with an additional +1/+1 counter". Bot1's Ornithopter dies on turn 3,
+# and Double Major copies Bot1's Memnite spell. The copy becomes a token as it resolves (CR 707.10f) and gets no counter; the
+# Memnite card gets one.
+
+[Bot1 Deck]
+Gorma, the Gullet
+Ornithopter
+Shock
+Double Major
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Gorma, the Gullet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Double Major.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = 1
