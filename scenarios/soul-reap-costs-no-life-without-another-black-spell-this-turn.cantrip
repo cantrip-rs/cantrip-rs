@@ -1,0 +1,33 @@
+# Soul Reap: the 3 life are lost only "if you've cast another black spell this turn". Bot1's Dark Ritual was cast on turn 1, and on turn 3
+# Bot1 casts a colorless Ornithopter and Soul Reap itself, which is not "another" spell: Memnite is destroyed and Bot2 stays at 20.
+[Bot1 Deck]
+Soul Reap
+Dark Ritual
+Ornithopter
+Swamp x17
+[Bot2 Deck]
+Memnite
+Forest x19
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Soul Reap.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot2.Life = 20
+Bot1.Life = 20
