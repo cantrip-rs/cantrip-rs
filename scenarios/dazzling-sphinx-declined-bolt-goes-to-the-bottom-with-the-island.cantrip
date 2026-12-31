@@ -1,0 +1,62 @@
+# Dazzling Sphinx, same turns as the casting scenario, but Bot1 declines the "may": the Lightning Bolt is not cast, so it goes to
+# the bottom of Bot2's library with the Island. Bot2 is at 16 (only the Sphinx's 4 combat damage), its graveyard is empty, and its
+# library is back to 7 cards (the turn-2 draw, both put on the bottom).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Island
+Dazzling Sphinx
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Grizzly Bears
+Island
+Lightning Bolt
+Island x5
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dazzling Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Dazzling Sphinx > Bot2)
+! Bot2.Block(Memnite > Dazzling Sphinx)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard =
+Bot2.Library.Count = 7
+Stack.Count = 0
