@@ -1,0 +1,59 @@
+# Pentavus: "{1}, Sacrifice a Pentavite: Put a +1/+1 counter on this creature" (CR 701.21a, 602.2). Before any Pentavite exists the
+# ability is refused: the Pentavus is an artifact creature, but not a Pentavite (CR 205.3m), so it cannot be the sacrifice. After
+# the token is made, one {1} from Sol Ring pays the sacrifice, and the Pentavus gains a counter and exactly one mana is spent.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Sol Ring
+Pentavus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pentavus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Pentavus.Activate(Ability: Sacrifice; Cost: short)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Pentavus.Activate(Ability: Remove)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Pentavus.Activate(Ability: Sacrifice)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Pentavite Token.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+? Stack.Count = 0
+? Bot1.Battlefield.Pentavus.Counters.PlusOnePlusOne = 5
+? Bot1.Battlefield.Count = 6
+
+[Expect]
+Bot1.Battlefield.Pentavus.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Pentavus.Power = 5
+Bot1.Battlefield.Pentavus.Toughness = 5
+Bot1.Battlefield.Count = 6

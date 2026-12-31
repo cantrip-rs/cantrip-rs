@@ -1,0 +1,49 @@
+# Pentavus under Artificial Evolution, Pentavite changed to Soldier (CR 612.2): its first ability makes a 1/1 Soldier, and its
+# second sacrifices a Soldier, so the token it just made pays for the counter.
+
+[Bot1 Deck]
+Pentavus
+Black Lotus
+Black Lotus
+Artificial Evolution
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Pentavus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Pentavus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pentavite)
+Bot1.Modes(Soldier)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Pentavus.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token.Subtypes = Soldier
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Pentavus.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Soldier Token = (absent)
+Bot1.Battlefield.Pentavus.Counters.PlusOnePlusOne = 5
