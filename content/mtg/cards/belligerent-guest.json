@@ -1,0 +1,11 @@
+{
+  "name": "Belligerent Guest",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever this creature deals combat damage to a player, create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
+  "keywords": [
+    "Trample"
+  ]
+}
