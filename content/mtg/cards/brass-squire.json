@@ -1,0 +1,8 @@
+{
+  "name": "Brass Squire",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Myr",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Attach target Equipment you control to target creature you control."
+}
