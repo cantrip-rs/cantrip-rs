@@ -1105,13 +1105,30 @@ pub fn any_mana_spenders(cx: &Cx) -> Vec<RuleText> {
     sources(cx, &[RuleList::SpendAnyMana, RuleList::SpendAsThough]).collect()
 }
 
+/// For each type of mana (as `Mana` orders them), the other types a unit of it may be spent as though it were (CR 609.4b), a bit for
+/// each `Mana`; and last, at `SNOW`, the types a unit from a snow source may be, whatever its own (Draugr Necromancer).
+pub type AsThough = [u8; 7];
+
+/// The place in `AsThough` of what mana from a snow source may be spent as though it were.
+pub const SNOW: usize = 6;
+
+/// Each type spent as itself alone.
+pub const AS_ITSELF: AsThough = [0; 7];
+
 /// For each type of mana (as `Mana` orders them), the other types the `spenders` (from `any_mana_spenders`) let a unit of
 /// it be spent on the payment `spending` as though it were (CR 609.4b, `CardDef::spend_as_though`: Sunglasses of Urza's white as
 /// though red, Quicksilver Elemental's blue as though each color for its own abilities), a bit for each `Mana`. One that satisfies another applies with it (CR 609.4a): white as though red, and
 /// red as though green, let white be spent as though green. `own` is what a resolved effect lets be spent for this payment
 /// (`activating_as_though`), and applies with them. All zero where no such rule applies - and never asked then.
-pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], spending: &SpendingAsked, own: [u8; 6]) -> [u8; 6] {
+pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], spending: &SpendingAsked, own: AsThough) -> AsThough {
     let mut extra = own;
+    for e in &q.state().effects {
+        if let EffectKind::SpendAsAnyColor(mana) = e.kind
+            && e.controller == spending.player
+        {
+            extra[mana as usize] |= any_other_color(mana);
+        }
+    }
     for t in spenders {
         for (k, rule) in t.def.spend_as_though.iter().enumerate() {
             let asker = t.asker(q, RuleList::SpendAsThough, k);
@@ -1138,12 +1155,23 @@ pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], spending: &Spending
     }
 }
 
+/// The colors a unit of `mana` is spent as though it were, where it may be spent as though it were mana of any color (CR 609.4b).
+fn any_other_color(mana: Mana) -> u8 {
+    0b1_1111 & !(1 << mana as u8)
+}
+
+/// Whether anything may let mana be spent as though it were of another type for a payment whatever it is for: a permanent's rule, of
+/// the `spenders` (from `any_mana_spenders`), or a resolved effect (`EffectKind::SpendAsAnyColor`). `spend_as_though` is asked only then.
+pub fn may_spend_as_though(cx: &Cx, spenders: &[RuleText]) -> bool {
+    !spenders.is_empty() || cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::SpendAsAnyColor(_)))
+}
+
 /// For each type of mana, the other types a resolved effect lets `player` spend it as though it were to activate the ability
 /// `instance` of `source` (CR 609.4b, `EffectKind::SpendAsAnyColorToActivate`): any color, for an ability that effect's
 /// instruction gave `source`, also one it lost and has again (`GameState::effect_named`). All zero for every other, as in nearly
 /// every game.
-pub fn activating_as_though(cx: &Cx, player: PlayerId, source: ObjectId, instance: AbilityInstance) -> [u8; 6] {
-    let mut extra = [0u8; 6];
+pub fn activating_as_though(cx: &Cx, player: PlayerId, source: ObjectId, instance: AbilityInstance) -> AsThough {
+    let mut extra = AS_ITSELF;
     let acquired = instance.acquisition.acquired;
     if acquired.by != AcquiredBy::Grant {
         return extra;
@@ -1153,20 +1181,41 @@ pub fn activating_as_though(cx: &Cx, player: PlayerId, source: ObjectId, instanc
             && acquired.source == ObjectId::NONE
             && gained == cx.s().effect_named(source, acquired).stamp
         {
-            extra[mana as usize] |= 0b1_1111 & !(1 << mana as u8);
+            extra[mana as usize] |= any_other_color(mana);
         }
     }
     extra
 }
 
-/// {C} spent as though it were mana of any color (CR 609.4b), as `spend_as_though` says it.
-pub const COLORLESS_AS_ANY_COLOR: [u8; 6] = [0, 0, 0, 0, 0, 0b0001_1111];
+/// The mana a permission to cast one spell lets be spent on that spell as though it were mana of any color (CR 609.4b), where it says
+/// so of some mana only: a bit for each such mana, kept to a byte because `Available` holds one.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct AnyColorFrom(u8);
 
-/// `as_though`, with colorless mana spent as though it were mana of any color where `lets` says so: a permission to cast one spell
-/// that says it of that spell (`CastTerms::colorless_as_any_color`). Colorless mana then stands for each color, whatever that color
-/// may stand for in turn (CR 609.4a), so nothing more follows from the two together.
-pub fn colorless_as_any_color(as_though: [u8; 6], lets: bool) -> [u8; 6] {
-    if lets { std::array::from_fn(|m| as_though[m] | COLORLESS_AS_ANY_COLOR[m]) } else { as_though }
+impl AnyColorFrom {
+    /// Colorless mana (`CastTerms::colorless_as_any_color`: Abstruse Appropriation).
+    pub const COLORLESS: AnyColorFrom = AnyColorFrom(1);
+    /// Mana from a snow source, of any type (`CastTerms::snow_as_any_color`: Draugr Necromancer).
+    pub const SNOW: AnyColorFrom = AnyColorFrom(2);
+
+    /// What the permission `terms` come from says (CR 609.4b).
+    pub fn of(terms: &CastTerms) -> AnyColorFrom {
+        let said = |says: bool, mana: AnyColorFrom| if says { mana.0 } else { 0 };
+        AnyColorFrom(said(terms.colorless_as_any_color, Self::COLORLESS) | said(terms.snow_as_any_color, Self::SNOW))
+    }
+
+    fn names(self, mana: AnyColorFrom) -> bool {
+        self.0 & mana.0 != 0
+    }
+}
+
+/// `as_though`, with the mana `from` names spent as though it were mana of any color. It then stands for each color, whatever that
+/// color may stand for in turn (CR 609.4a), so nothing more follows from the two together.
+pub fn as_any_color(mut as_though: AsThough, from: AnyColorFrom) -> AsThough {
+    for (at, lets) in [(Mana::C as usize, from.names(AnyColorFrom::COLORLESS)), (SNOW, from.names(AnyColorFrom::SNOW))] {
+        if lets { as_though[at] |= 0b0001_1111; }
+    }
+    as_though
 }
 
 /// What the `spenders` (from `any_mana_spenders`) let the payment `spending` be made with, as though the mana spent were of

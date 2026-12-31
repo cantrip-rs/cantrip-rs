@@ -40,6 +40,7 @@ pub static CARD: CardDef = CardDef {
         additional: Cost::NONE,
         any_type: false,
         any_color: true,
+        snow_as_any_color: false,
         lands: true,
         life_for_mana_value: false,
         instead: None,

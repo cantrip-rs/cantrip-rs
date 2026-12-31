@@ -552,7 +552,7 @@ fn activate_mana_worded(
     let before = mana_held_everywhere(cx);
     // A permanent tapped for mana produces it as one event a replacement effect may change (CR 106.12b): where one could, the
     // mana the effect adds is held, not added, and proposed whole once the effect is done.
-    let replaceable = def.cost.taps() && !adds_nothing && crate::replace::mana_may_be_replaced(cx);
+    let replaceable = def.cost.taps() && !adds_nothing && crate::replace::mana_may_be_replaced(cx).of(true);
     let mut replaced = None;
     // The mana it produces carries its delayed ability (`Adds::when_spent`), whatever replacement effects make of it.
     let rider = if def.mana_rider.is_some() && !adds_nothing { cx.s().new_mana_rider() } else { 0 };
@@ -582,7 +582,8 @@ fn activate_mana_worded(
                     let Answer::Modes(chosen) = cx.ask_core(player, request, true)? else { return Err(Stop::Cancel) };
                     def.adds = bundles[chosen[0] as usize];
                 }
-                add_listed(cx, player, &def, if colorless { Some(Mana::C) } else { color.map(Color::mana) });
+                let chosen = if colorless { Some(Mana::C) } else { color.map(Color::mana) };
+                cx.acting_as(player, |cx| add_listed(cx, player, &def, chosen));
                 Ok(())
             }
         };
@@ -607,9 +608,12 @@ fn activate_mana_worded(
             if replaceable {
                 replaced = Some(produce(cx, player, source, &held));
             } else if own_restriction.is_some() {
-                // Re-added as the effect added it, the ability's "when that mana is spent" rider with it (`Adds::when_spent`).
-                for h in &held {
-                    crate::takeback::add_mana(cx, h.to, h.mana, h.amount, source, h.restriction, h.lasts, h.kinds);
+                // Re-added as the effect added it, the ability's "when that mana is spent" rider with it (`Adds::when_spent`), and
+                // now met by the effects on what any ability adds (CR 614.1a).
+                for h in held {
+                    for h in crate::replace::added_mana(cx, h, source, Some(player)) {
+                        crate::takeback::add_mana(cx, h.to, h.mana, h.amount, source, h.restriction, h.lasts, h.kinds);
+                    }
                 }
             }
         }
@@ -696,7 +700,7 @@ fn produce(cx: &mut Cx, player: PlayerId, source: ObjectId, held: &[crate::Produ
         for h in held.iter().filter(|h| (h.to, h.restriction, h.lasts, h.kinds) == (to, restriction, lasts, kinds)) {
             mana.0[h.mana as usize] += h.amount;
         }
-        let result = crate::replace::mana_production(cx, ManaProduction { permanent: source, player, to, mana, restriction, lasts });
+        let result = crate::replace::mana_production(cx, ManaProduction { permanent: source, player, to, mana, restriction, lasts, tapped: true });
         for m in Mana::ALL {
             let n = result.mana.get(m);
             if n > 0 {
@@ -1023,7 +1027,7 @@ fn spent_on_what_is_owed(cx: &Cx, player: PlayerId, pool: &[ManaGroup], due: &Ma
     };
     let helps = |id: ObjectId, cost: &Cost, made: &[u32; 6], restriction: Option<ManaRestriction>| {
         let each = |made: &[u32; 6]| helps(made, restriction) || !waiting.is_empty() && triggered_helps(id, cost, made);
-        match (replaceable && cost.taps()).then(|| replaced_yields(cx, id, player, *made, 0, 0, None)).flatten() {
+        match replaceable.of(cost.taps()).then(|| replaced_yields(cx, id, player, *made, 0, 0, None, cost.taps())).flatten() {
             Some(out) => out.iter().any(|o| each(&o.mana.0)),
             None => each(made),
         }

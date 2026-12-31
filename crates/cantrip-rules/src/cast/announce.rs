@@ -1064,9 +1064,10 @@ pub(crate) fn x_mana_as_paid(cx: &Cx, source: ObjectId, helpers: &Helpers, cost:
 pub(super) fn x_spent_as_the_text_says(cx: &Cx, player: PlayerId, spell: ObjectId, helpers: &Helpers, from: usize) -> bool {
     let types = x_mana(helpers.x_mana, || cantrip_api::words(cx.cards(), cx.s(), spell)).types;
     let how = spend_any_now(cx, player, spell, helpers);
+    // The event doesn't tell whether the unit came from a snow source: it is taken to have, where that lets it pay (Draugr Necromancer).
     let on_cost = if helpers.mana_cost.x > 0 { stands_for(helpers.mana_cost_any) } else { 0 };
     cx.g.log[from.min(cx.g.log.len())..].iter().all(|r| match r.event {
-        Event::SpentOnX { on, cast: true, mana, .. } if on == spell => (how.types(1 << mana as u8) | on_cost) & types != 0,
+        Event::SpentOnX { on, cast: true, mana, .. } if on == spell => (how.types(1 << mana as u8, true) | on_cost) & types != 0,
         _ => true,
     })
 }

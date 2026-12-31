@@ -1847,9 +1847,9 @@ impl ReplacementDef {
         ReplacementDef { optional: Some(question), ..self }
     }
 
-    /// It functions only while its card is in a graveyard, on its owner's draws (CR 702.52a: dredge).
+    /// It functions only while its card is in a graveyard, on its owner's draws (CR 702.52a: dredge) or learning (Retriever Phoenix).
     pub const fn in_graveyard(self) -> ReplacementDef {
-        assert!(matches!(self.kind, ReplacementKind::Draw), "an ability of a card in a graveyard replaces only draws");
+        assert!(matches!(self.kind, ReplacementKind::Draw | ReplacementKind::Learn), "an ability of a card in a graveyard replaces only its owner's draws and learning");
         ReplacementDef { in_graveyard: true, ..self }
     }
 
@@ -1862,7 +1862,7 @@ impl ReplacementDef {
 
 /// A replacement effect a resolving spell or ability makes for a while (CR 611.2), about the object it was made for.
 pub const fn granted_replacement(kind: ReplacementKind, applies: GrantedApplies, apply: GrantedApply, hint: &'static str) -> GrantedReplacementDef {
-    GrantedReplacementDef { hint, show_captured_value: false, kind, applies, apply, then: None, turns_face_up: false, damage: None, optional: None, once: false, counted: false, becomes: false, whose_control: false, text: "" }
+    GrantedReplacementDef { hint, show_captured_value: false, kind, applies, apply, then: None, turns_face_up: false, damage: None, optional: None, once: false, counted: false, any_mana: false, becomes: false, whose_control: false, text: "" }
 }
 
 impl GrantedReplacementDef {
@@ -1927,6 +1927,13 @@ impl GrantedReplacementDef {
             "under whose control an object enters or a token is created, changed and nothing more"
         );
         GrantedReplacementDef { whose_control: true, ..self }
+    }
+
+    /// "Spells and abilities you control that would add [mana] instead add ..." (CR 106.4): it applies to mana however it is added
+    /// (`GrantedReplacementDef::any_mana`).
+    pub const fn of_any_mana(self) -> GrantedReplacementDef {
+        assert!(matches!(self.kind, ReplacementKind::ManaProduction), "it is about mana");
+        GrantedReplacementDef { any_mana: true, ..self }
     }
 
     /// The effect's words as its card's Oracle text prints them (`GrantedReplacementDef::text`): "If a creature dealt damage

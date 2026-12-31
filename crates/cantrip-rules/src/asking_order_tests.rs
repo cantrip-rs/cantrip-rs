@@ -37,6 +37,40 @@ fn mills_one_more(_: &dyn Query, _: &Asker, p: &mut Proposal) {
         m.count += 1;
     }
 }
+fn scries(_: &dyn Query, _: &Asker, p: &Proposal) -> bool {
+    matches!(p, Proposal::Scry(_))
+}
+fn scries_twice_as_many(_: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::Scry(s) = p {
+        s.count *= 2;
+    }
+}
+fn scries_one_more(_: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::Scry(s) = p {
+        s.count += 1;
+    }
+}
+fn loses_loyalty(_: &dyn Query, _: &Asker, p: &Proposal) -> bool {
+    matches!(p, Proposal::LoyaltyLoss(_))
+}
+fn loses_half(_: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::LoyaltyLoss(l) = p {
+        l.amount /= 2;
+    }
+}
+fn loses_one_less(_: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::LoyaltyLoss(l) = p {
+        l.amount -= 1;
+    }
+}
+fn would_learn_yourself(_: &dyn Query, asker: &Asker, p: &Proposal) -> bool {
+    matches!(p, Proposal::Learn(l) if l.player == asker.controller)
+}
+fn learns_nothing(_: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::Learn(l) = p {
+        l.replaced = true;
+    }
+}
 fn would_be_binned(_: &dyn Query, _: &Asker, p: &Proposal) -> bool {
     matches!(p, Proposal::ZoneChange(z) if z.to.is(ZoneKind::Graveyard))
 }
@@ -98,6 +132,8 @@ static ONE: CardDef = CardDef {
     replacements: &[
         replacement(ReplacementKind::Damage, damage, twice_the_damage, "twice the damage"),
         replacement(ReplacementKind::Mill, mills, mills_twice, "twice as many"),
+        replacement(ReplacementKind::Scry, scries, scries_twice_as_many, "scry twice as many"),
+        replacement(ReplacementKind::LoyaltyLoss, loses_loyalty, loses_half, "half of them"),
         replacement(ReplacementKind::ZoneChange, would_be_binned, exiled, "exiled"),
     ],
     ..CardDef::BLANK
@@ -108,8 +144,17 @@ static OTHER: CardDef = CardDef {
     replacements: &[
         replacement(ReplacementKind::Damage, damage, one_more_damage, "one more damage"),
         replacement(ReplacementKind::Mill, mills, mills_one_more, "one more"),
+        replacement(ReplacementKind::Scry, scries, scries_one_more, "scry one more"),
+        replacement(ReplacementKind::LoyaltyLoss, loses_loyalty, loses_one_less, "one less"),
         replacement(ReplacementKind::ZoneChange, would_be_binned, to_hand, "to hand"),
     ],
+    ..CardDef::BLANK
+};
+/// A card whose owner may do nothing instead of learning while it is in their graveyard.
+static UNLEARNED: CardDef = CardDef {
+    name: "Asking order unlearned",
+    types: TypeSet::of(&[CardType::Creature]),
+    replacements: &[replacement(ReplacementKind::Learn, would_learn_yourself, learns_nothing, "nothing instead of learning").optional(&MAY).in_graveyard()],
     ..CardDef::BLANK
 };
 /// Moves what would be dealt to THIRD to the active player.
@@ -135,7 +180,7 @@ static NAME: CardDef = CardDef { name: "Asking order name", enters: Some(names_a
 static LEGEND: CardDef = CardDef { name: "Asking order legend", supertypes: Supertypes { basic: false, legendary: true, snow: false, world: false }, ..CREATURE };
 
 fn game(effects: &[&'static CardDef]) -> RulesGame {
-    let cards = Box::leak(Box::new(CardTable::new([&CREATURE, &ONE, &OTHER, &LASTING, &SECOND_STEP, &FIRST_STEP, &COLOR, &TYPE, &NAME, &LEGEND, &AWAY])));
+    let cards = Box::leak(Box::new(CardTable::new([&CREATURE, &ONE, &OTHER, &LASTING, &SECOND_STEP, &FIRST_STEP, &COLOR, &TYPE, &NAME, &LEGEND, &AWAY, &UNLEARNED])));
     let deck = vec![cards.id_of(&CREATURE); 20];
     let mut game = RulesGame::new(cards, &crate::Setup { decks: vec![deck; 3], ..Default::default() });
     game.state.update_turn(|t| {
@@ -313,6 +358,55 @@ fn players_milling_together_order_their_effects_in_turn_order() {
     let (counts, cards) = asked.split_at(counts);
     assert_eq!(players(counts), IN_TURN);
     assert!(players(cards).is_sorted_by_key(|p| IN_TURN.iter().position(|q| q == p)), "{cards:?}");
+}
+
+/// `count` of `event` once every question of it is answered with the first thing offered, the player each was asked of, and whether
+/// the first effect offered was `ONE`'s.
+fn number(game: &RulesGame, event: impl Fn(&mut Cx) -> u32) -> (u32, Vec<PlayerId>, bool) {
+    let result = std::cell::Cell::new(0);
+    let asked = questions(game, |cx| result.set(event(cx)));
+    let one = asked.first().is_some_and(|r| match &r.kind {
+        RequestKind::ChooseReplacement { sources, .. } => game.state.obj(sources[0]).card == game.cards.id_of(&ONE),
+        other => panic!("{other:?}"),
+    });
+    (result.get(), players(&asked), one)
+}
+
+/// CR 616.1, 614.5: the player who would scry orders the effects on the number, and each applies once.
+#[test]
+fn the_scrying_player_orders_the_effects_on_how_many_cards() {
+    let both = game(&[&ONE, &OTHER]);
+    let (count, asked, one) = number(&both, |cx| replace::scry_count(cx, ACTIVE, 2));
+    assert_eq!((count, asked), (if one { 5 } else { 6 }, vec![ACTIVE]));
+    assert_eq!(number(&game(&[&OTHER, &OTHER]), |cx| replace::scry_count(cx, THIRD, 2)).0, 4);
+    assert_eq!(number(&game(&[]), |cx| replace::scry_count(cx, THIRD, 2)), (2, vec![], false));
+}
+
+/// CR 616.1: the planeswalker's controller, not its owner, orders the effects on the loyalty counters damage removes; damage that
+/// removes none asks nothing.
+#[test]
+fn a_planeswalkers_controller_orders_the_effects_on_the_loyalty_it_loses() {
+    let mut game = game(&[&ONE, &OTHER]);
+    let walker = put(&mut game, &CREATURE, FIRST, Zone::BATTLEFIELD);
+    game.state.update_obj(walker, |o| o.controller = THIRD);
+    let (lost, asked, one) = number(&game, |cx| replace::loyalty_loss(cx, walker, 5));
+    assert_eq!((lost, asked), (if one { 1 } else { 2 }, vec![THIRD]));
+    assert_eq!(number(&game, |cx| replace::loyalty_loss(cx, walker, 0)), (0, vec![], false));
+}
+
+/// CR 113.6, 614.6: a card in a graveyard replaces its owner's learning alone, if they choose so, and one on the battlefield nobody's.
+#[test]
+fn a_card_in_a_graveyard_may_replace_its_owners_learning() {
+    let learned = |zone: Zone, player: PlayerId| {
+        let mut game = game(&[]);
+        put(&mut game, &UNLEARNED, ACTIVE, zone);
+        let replaced = std::cell::Cell::new(false);
+        let asked = questions(&game, |cx| replaced.set(replace::would_learn(cx, player)));
+        (replaced.get(), players(&asked))
+    };
+    assert_eq!(learned(Zone::graveyard(ACTIVE), ACTIVE), (true, vec![ACTIVE]));
+    assert_eq!(learned(Zone::graveyard(ACTIVE), THIRD), (false, vec![]));
+    assert_eq!(learned(Zone::BATTLEFIELD, ACTIVE), (false, vec![]));
 }
 
 /// A player makes every choice of how theirs enters before the next: the active player's is of the second step, the other

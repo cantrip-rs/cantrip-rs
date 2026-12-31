@@ -78,7 +78,7 @@ impl Route {
     fn exile_cast(c: &Given<ExileCast>) -> Route {
         Route {
             by: Some(c.grant),
-            terms: PlayGrant { any_type: c.what.any_type, any_color: c.what.any_color, life_for_mana_value: c.what.life_for_mana_value, instead: c.what.instead, ..PlayGrant::CAST },
+            terms: PlayGrant { any_type: c.what.any_type, any_color: c.what.any_color, snow_as_any_color: c.what.snow_as_any_color, life_for_mana_value: c.what.life_for_mana_value, instead: c.what.instead, ..PlayGrant::CAST },
             additional: &c.what.additional,
             allows: Allows::Exile(c.asker(), c.what),
             ..Route::RULES
@@ -1015,8 +1015,10 @@ impl Way {
             any_type: route.terms.any_type,
             any_color: route.terms.any_color,
             colorless_as_any_color: route.terms.colorless_as_any_color,
+            snow_as_any_color: route.terms.snow_as_any_color,
             more: u32::from(route.terms.more),
             reduced: u32::from(route.terms.less) + affinity,
+            cost_change: route.terms.cost_change,
             // A flashback a permission gives (Snapcaster Mage, CR 702.34a).
             flashback: route.terms.flashback,
             // A harmonize a permission gives (Songcrafter Mage, CR 702.180a).
@@ -1472,7 +1474,7 @@ pub(crate) mod tests {
     pub(crate) static EXILER: CardDef = CardDef {
         name: "Alternative Test Exiler",
         types: TypeSet::of(&[CardType::Enchantment]),
-        exile_casts: &[ExileCast { text: "Cast from exile", from: ZoneKind::Exile, allows: any_card, additional: Cost::NONE, any_type: false, any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],
+        exile_casts: &[ExileCast { text: "Cast from exile", from: ZoneKind::Exile, allows: any_card, additional: Cost::NONE, any_type: false, any_color: false, snow_as_any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],
         ..CardDef::BLANK
     };
     /// "You may cast spells from the top of your library" (CR 601.3).

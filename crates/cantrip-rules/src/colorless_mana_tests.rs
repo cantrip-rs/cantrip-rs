@@ -1,5 +1,5 @@
 //! Colorless mana and mana limited by {C}, over test cards: "you may spend colorless mana as though it were mana of any color to
-//! cast that spell" (CR 609.4b, `PlayGrant::colorless_as_any_color`), "spend this mana only to cast a colorless spell, activate an
+//! cast that spell" (CR 609.4b, `PlayGrant::colorless_as_any_color`), and mana from snow sources so (`snow_as_any_color`), "spend this mana only to cast a colorless spell, activate an
 //! ability of a colorless permanent, or pay a cost that contains {C}" (CR 106.6, `ManaRestriction::Colorless`); and a modal
 //! triggered ability that chooses both modes when its spell was kicked (CR 603.3c, `ModalDef::when_paid`).
 
@@ -54,6 +54,25 @@ static BLEACHER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// A sorcery for {C}.
+static VOID: CardDef = CardDef {
+    name: "Colorless Mana Test Void",
+    cost: mana("{C}"),
+    ..WHITE_RED
+};
+
+fn two_more(_: &dyn Query, _: ObjectId, _: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    CostDelta::more(2)
+}
+/// Whose effect lets a card be cast for {2} more.
+static DEARER: CardDef = CardDef {
+    name: "Colorless Mana Test Dearer",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Artifact]),
+    lasting_cost_changes: &[LastingCostChange { text: "", change: two_more, next: None }],
+    ..CardDef::BLANK
+};
+
 fn cast_this(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::SpellCast { spell, .. } if *spell == source => Fired::PLAIN,
@@ -77,7 +96,7 @@ static KICKED: CardDef = CardDef {
 
 /// Your precombat main phase with priority, `card` in `zone`, and this mana in your pool.
 fn game(card: &'static CardDef, zone: Zone, pool: [u32; 6]) -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&LAND, &WHITE_RED, &KICKED, &WELL_FOR_WHITE, &WELL_FOR_ANY, &BLEACHER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&LAND, &WHITE_RED, &KICKED, &WELL_FOR_WHITE, &WELL_FOR_ANY, &BLEACHER, &VOID, &DEARER])));
     let deck = || vec![table.id_of(&LAND); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -183,6 +202,50 @@ fn colorless_mana_pays_no_colored_cost_of_a_mana_ability_activated_for_the_spell
     assert!(!looks_payable_with(&BLEACHER, [0, 1, 0, 0, 0, 0]), "one doesn't");
     assert!(!looks_payable_with_all(&[&BLEACHER, &WELL_FOR_WHITE], [0, 1, 0, 0, 0, 0]), "blue mana made colorless doesn't pay the ability's {{W}}");
     assert!(looks_payable_with_all(&[&BLEACHER, &WELL_FOR_ANY], [0, 1, 0, 0, 0, 0]), "it pays the ability's {{1}}");
+}
+
+/// Whether `card` in exile is cast by the permission `grant` makes from the card table, with `pool` and with `snow` mana from a snow
+/// source; first whether it looked payable, which the cast has to bear out.
+fn cast_with_snow(card: &'static CardDef, grant: impl Fn(&CardTable) -> PlayGrant, pool: [u32; 6], snow: [u32; 6]) -> bool {
+    let (mut g, card) = game(card, Zone::exile(YOU), pool);
+    for (mana, n) in Mana::ALL.into_iter().zip(snow).filter(|&(_, n)| n > 0) {
+        g.state.add_mana(YOU, mana, n, ObjectId::NONE, None, ManaLasts::Step, true);
+    }
+    let grant = grant(g.cards);
+    g.state.permission_push(PlayPermission { what: Playable::Card(card), player: YOU, grant, by: Grant::new(card, AbilityRef::default()), turn: 0, timestamp: 0 });
+    let r = next(&mut g);
+    let RequestKind::Priority { options } = &r.kind else { panic!("priority first, got {:?}", r.kind) };
+    let option = options.iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(card));
+    let looked = option.is_some_and(|o| looks_payable(&Advice::new(&g), YOU, o));
+    let done = cast(&mut g, card, false).0;
+    assert_eq!(looked, done, "what looked payable");
+    done
+}
+
+/// CR 609.4b, 107.4h: mana of any type from a snow source pays {W}{R}, other mana doesn't, and no permission that doesn't say so lets
+/// it; a color is not colorless (CR 105.1), so snow mana of a color pays no {C}.
+#[test]
+fn snow_mana_pays_colored_symbols_of_the_spell_the_permission_is_for() {
+    const NO: [u32; 6] = [0; 6];
+    let snow = |_: &CardTable| PlayGrant { snow_as_any_color: true, ..PlayGrant::CAST };
+    assert!(cast_with_snow(&WHITE_RED, snow, NO, [0, 2, 0, 0, 0, 0]));
+    assert!(cast_with_snow(&WHITE_RED, snow, NO, [0, 1, 0, 0, 0, 1]));
+    assert!(cast_with_snow(&WHITE_RED, snow, [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0]), "the red mana as itself");
+    assert!(!cast_with_snow(&WHITE_RED, snow, [0, 1, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0]), "one of the two is from no snow source");
+    assert!(!cast_with_snow(&WHITE_RED, |_: &CardTable| PlayGrant::CAST, NO, [0, 2, 0, 0, 0, 0]), "a plain permission says nothing of mana");
+    assert!(!cast_with_snow(&VOID, snow, NO, [0, 1, 0, 0, 0, 0]));
+    assert!(cast_with_snow(&VOID, snow, NO, [0, 0, 0, 0, 0, 1]));
+}
+
+/// CR 601.2f: a change of the cost the permission itself makes, one of its card's `lasting_cost_changes`, is part of the total, and so
+/// is what the same permission takes off.
+#[test]
+fn a_permission_changes_the_cost_of_the_spell_cast_by_it() {
+    let dearer = |less: u8| move |table: &CardTable| PlayGrant { cost_change: Some((table.id_of(&DEARER), 0)), less, ..PlayGrant::CAST };
+    assert!(cast_with_snow(&WHITE_RED, dearer(0), [1, 0, 0, 3, 0, 0], [0; 6]));
+    assert!(!cast_with_snow(&WHITE_RED, dearer(0), [1, 0, 0, 2, 0, 0], [0; 6]));
+    assert!(cast_with_snow(&WHITE_RED, dearer(1), [1, 0, 0, 2, 0, 0], [0; 6]));
+    assert!(!cast_with_snow(&WHITE_RED, dearer(1), [1, 0, 0, 1, 0, 0], [0; 6]));
 }
 
 /// The same card in the hand, which no permission is needed for, is not paid with colorless mana.

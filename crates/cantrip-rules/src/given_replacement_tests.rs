@@ -328,7 +328,7 @@ fn a_given_replacement_replaces_any_kind_of_event() {
     assert_eq!(g.state.player(YOU).life, life - 6);
     let mut mana = ManaPool::default();
     mana.0[Mana::G as usize] = 1;
-    let production = ManaProduction { permanent: lister, player: YOU, to: YOU, mana, restriction: None, lasts: ManaLasts::Step };
+    let production = ManaProduction { permanent: lister, player: YOU, to: YOU, mana, restriction: None, lasts: ManaLasts::Step, tapped: true };
     assert_eq!(crate::replace::mana_production(&mut cx(&mut g), production).mana.0[Mana::G as usize], 2);
     let outcomes = crate::replace::mana_outcomes(&cx(&mut g), production);
     assert_eq!(outcomes.iter().map(|m| m.mana.0[Mana::G as usize]).collect::<Vec<_>>(), [2], "what it could make agrees (CR 106.7)");

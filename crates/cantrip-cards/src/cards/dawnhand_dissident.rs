@@ -43,6 +43,7 @@ pub static CARD: CardDef = CardDef {
         additional: remove_counters_among(3, targets::filters::creature),
         any_type: false,
         any_color: false,
+        snow_as_any_color: false,
         lands: false,
         life_for_mana_value: false,
         instead: None,

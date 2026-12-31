@@ -1828,7 +1828,8 @@ draws from an empty library under it end after the first (#3452). Once the game 
 an instruction's own included (`ops::draw_cards`): Laboratory Maniac's win instead of the first of 2^X ends them; the rest of
 the run under way goes on as before, making nothing more of a game that is over. A "you may ... instead" (`ReplacementDef::optional`, dredge, Abundance) asks its question as it would apply, and
 declined leaves the event to the others. Dredge functions in its owner's graveyard (`ReplacementDef::in_graveyard`), the one
-kind of replacement a card there has, printed on it or given it (`AbilityDef::Replacement`). A resolved "the next time you would draw a card" is a granted replacement that is used
+kind of replacement a card there has, printed on it or given it (`AbilityDef::Replacement`), beside one of its owner's learning
+(Retriever Phoenix; both looked for by `replace::graveyard_replaces`). A resolved "the next time you would draw a card" is a granted replacement that is used
 up as it applies (`GrantedReplacementDef::once`). A question a `then` asks (which card to discard) suspends a run that cannot
 stop there; the run is wound back to where the question was asked (`Cx::asked_at`), so the question names objects that exist.
 What such a run does after its question, with a default answer no one gave, is thrown away however it ends, so it makes no
@@ -1886,10 +1887,17 @@ An effect that offers one of several ways to do the event ("you may instead crea
 lists them in `ReplacementDef::alternatives` (`tokens_replaced_by_one_of`), each an `apply` of its own: the affected player says whether
 it applies, if it is optional, and then picks the way by the card's `labels`. It is one effect with one opportunity (CR 614.5).
 
+Three more events are met the same way, each where it is about to happen. An instruction to scry (CR 701.22a) is
+`Proposal::Scry { player, count }`: "scry X plus one instead" (Kenessos, Priest of Thassa) changes the number before any card is
+looked at (`replace::scry_count`). A player learning (CR 701.48a) is `Proposal::Learn`: an effect that does something else instead
+sets `replaced` and does it in its `then` (`replace::would_learn`: Retriever Phoenix, from its owner's graveyard). The loyalty counters
+one event's damage removes from a planeswalker (CR 120.3c) are `Proposal::LoyaltyLoss`, a result of damage already dealt, so an effect
+on it prevents none of that damage (`replace::loyalty_loss`: Deification, which leaves the last counter).
+
 What an effect does besides reshaping the event is its `then`, and **when that is run is decided in one place, from the kind of
 event alone** (`ReplacementKind::more_done`); no card says it, and there is one way for a card to say what it does. A draw is one at
-a time, what replaced one completed before the next (CR 121.2, 614.11a), and a connive, an explore and a proliferate are each one
-action replaced whole: their `then` is run as the effect applies, before what the effect leaves of the action. What is done instead
+a time, what replaced one completed before the next (CR 121.2, 614.11a), and a connive, an explore, a proliferate and a learning are
+each one action replaced whole: their `then` is run as the effect applies, before what the effect leaves of the action. What is done instead
 of damage is a part of the one damage event (CR 614.6; Dralnu, Lich Lord's ruling: what is sacrificed instead is sacrificed at the
 time the rest of the damage is dealt, and its own abilities don't trigger on it): each `then` is run once all of the damage is formed
 (`replace::with_the_event`), and `ops::happen_at_once` - `Game::together`'s own procedure - makes what they returned happen with the
@@ -4467,7 +4475,11 @@ activated abilities of target artifact ... You may spend blue mana as though it 
 Grell Philosopher): `Game::gains_activated_abilities_of` gives the abilities as one instruction, each an `EffectKind::AddAbility`, and
 an `EffectKind::SpendAsAnyColorToActivate` beside them that names their timestamp, which an ability given so carries
 (`Acquired::stamp`). The payment of an activation joins what that allows its ability (`static_rules::activating_as_though`) to the
-relation above, and so does the advice (`Available::for_activation`); an ability no effect gave asks nothing.
+relation above, and so does the advice (`Available::for_activation`); an ability no effect gave asks nothing. "You may spend white mana
+as though it were mana of any color" for the turn (False Dawn) is `EffectKind::SpendAsAnyColor`, which joins the relation for every
+payment its controller makes. A permission to cast one spell may say it of colorless mana or of mana from snow sources alone
+(`CastTerms::{colorless_as_any_color, snow_as_any_color}`, read as one `static_rules::AnyColorFrom`): snow mana has a place of its own
+in the relation (`static_rules::SNOW`), because a unit's being snow is not its type (CR 107.4h; Draugr Necromancer).
 
 Which mana pays which symbol is one relation, `mana::spending::pays(unit, symbol, how)` (#3334): a unit (`ManaGroup`: its
 type, snow source, restriction) pays a `Symbol` (a type, a hybrid pair, X's part only some mana may pay, the rest of the
@@ -4536,7 +4548,7 @@ triggers only where something in the game could have one (`settle::mana_tap_watc
 
 Replacement effects on that mana (CR 106.12b: Damping Sphere's "produces {C} instead of any other type and amount", Mana
 Reflection's "twice as much of that mana", Contamination's {B}) are `ReplacementKind::ManaProduction` effects over a
-`Proposal::ManaProduction { permanent, player, to, mana, restriction, lasting }` (`player` the tapper, `to` whose pool): while one could apply
+`Proposal::ManaProduction { permanent, player, to, mana, restriction, lasts, tapped }` (`player` the tapper, `to` whose pool): while one could apply
 (`replace::mana_may_be_replaced`, a permanent whose card has one - `CardTable::mana_replaces` - or a lasting granted one), the
 mana the ability's effect adds is held (`Cx::producing`) rather than added, proposed whole once the effect is done
 (`pay::window::produce`, `replace::mana_production`), ordered by the player who tapped it (CR 616.1), each effect once (CR 614.5),
@@ -4550,6 +4562,12 @@ it produced some mana (CR 106.12a); one that asks (`cantrip_mechanics::mana::add
 a type of `Label::ManaType`, "Choose which type of mana to add") suspends the activation, which runs again with the
 answer. "One mana of any type that land produced" reads `produced`: Lavaleaper, Mana Flare, and Heartbeat of Spring,
 Dictate of Karametra, Zendikar Resurgent, Mirari's Wake and Vorinclex, Voice of Hunger as written.
+
+An effect may replace mana however it is added, not only what a permanent tapped for mana produces: "until end of turn, spells and
+abilities you control that would add colored mana instead add that much white mana" (False Dawn) is a granted replacement built
+`GrantedReplacementDef::of_any_mana`. Mana a resolving spell adds, or an ability without {T} in its cost, is then the same event with
+`tapped` false, `permanent` its source and `player` its controller (`replace::added_mana`, from `Cx::add_mana_with`), and only effects
+on any mana apply to it; mana of a permanent tapped for mana goes through `mana_production` as before, once, and meets both.
 
 Cards read a permanent's mana capabilities with `Query::producible_types` (CR 106.7), which returns colors and whether
 colorless is possible. It ignores activation costs and spending restrictions and reads conditional effects on an advice

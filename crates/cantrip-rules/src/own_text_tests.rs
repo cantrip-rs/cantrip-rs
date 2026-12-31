@@ -237,6 +237,7 @@ fn the_outcomes_of_a_production_are_judged_by_the_text_now() {
         mana: ManaPool::default(),
         restriction: None,
         lasts: ManaLasts::default(),
+        tapped: true,
     };
     crate::replace::mana_outcomes(&cx, production);
     assert_eq!(seen("applies"), Some(Subtype::Elf), "whether an effect applies");
@@ -253,7 +254,7 @@ fn the_types_a_production_could_be_are_offered_by_the_text_now() {
     let mut cx = own(&mut g, frame);
     let mut green = ManaPool::default();
     green.0[Mana::G as usize] = 1;
-    let production = ManaProduction { permanent: id, player: YOU, to: YOU, mana: green, restriction: None, lasts: ManaLasts::default() };
+    let production = ManaProduction { permanent: id, player: YOU, to: YOU, mana: green, restriction: None, lasts: ManaLasts::default(), tapped: true };
     let mut black = ManaPool::default();
     black.0[Mana::B as usize] = 1;
     let outcomes = crate::replace::mana_outcomes(&cx, production);

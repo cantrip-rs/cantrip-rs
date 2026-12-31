@@ -36,7 +36,7 @@ pub static BACK: CardDef = CardDef {
         allows: once_during_each_of_your_turns,
         additional: Cost::NONE,
         any_type: false,
-        any_color: false,
+        any_color: false, snow_as_any_color: false,
         lands: true,
         life_for_mana_value: false,
         instead: Some(ManaCost::ZERO),

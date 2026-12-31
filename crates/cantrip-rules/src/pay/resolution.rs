@@ -239,7 +239,7 @@ fn pay_during_resolution_inner(
         let spenders = static_rules::any_mana_spenders(cx);
         let asked = SpendingAsked { player: payer, source: Some(source), purpose: SpendingFor::Other };
         let any = static_rules::lets_spend_any_mana(cx, &spenders, &asked);
-        let as_though = if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, &asked, [0; 6]) };
+        let as_though = if !static_rules::may_spend_as_though(cx, &spenders) { static_rules::AS_ITSELF } else { static_rules::spend_as_though(cx, &spenders, &asked, static_rules::AS_ITSELF) };
         let how = spending(cx, payer, source, purpose, any, as_though);
         let viewed = how.viewed();
         let pool = spendable(cx, payer, &how);

@@ -127,6 +127,7 @@ static PALEONTOLOGIST: CardDef = CardDef {
         additional: Cost::NONE,
         any_type: false,
         any_color: false,
+        snow_as_any_color: false,
         lands: false,
         life_for_mana_value: false,
         instead: None,

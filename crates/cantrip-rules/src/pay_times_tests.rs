@@ -47,9 +47,38 @@ static HATCH: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "You may pay {G} up to three times. When you do, target player whose seat number is that many loses 1 life": a target the count
+/// decides, the shape of "target creature card with mana value X" on "you may pay {X}" (Isareth the Awakener).
+static COUNTED_TARGET: CardDef = CardDef {
+    name: "Times Test Counted Target",
+    types: TypeSet::of(&[CardType::Sorcery]),
+    spell: spell(&[], |g, item| {
+        let paid = g.may_pay_times(g.item_asker(item, item.controller), item.object, mana("{G}"), 3, &ASK)?;
+        let this = g.card_id(&COUNTED_TARGET);
+        g.reflexive_trigger_counted(item.object, item.controller, AbilityRef::delayed(this, 0), Target::None, paid);
+        Ok(())
+    }),
+    delayed: &[delayed_trigger(
+        |g, item| {
+            if let Some(player) = g.state().target(item, 0).player() {
+                g.lose_life(player, 1);
+            }
+            Ok(())
+        },
+        "When you do, target player whose seat number is that many loses 1 life.",
+    )
+    .targets(&[target(|q, _, t| matches!(t, Target::Player(p) if u32::from(p.0) == q.event_data()[0]))])],
+    ..CardDef::BLANK
+};
+
 /// Your precombat main phase with priority, the Hatch in your hand and `green` {G} in your pool.
 fn game(green: u32) -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &HATCH])));
+    game_with(&HATCH, green)
+}
+
+/// `game` with `card` in your hand instead of the Hatch.
+fn game_with(card: &'static CardDef, green: u32) -> (Game, ObjectId) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, card])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -61,7 +90,7 @@ fn game(green: u32) -> (Game, ObjectId) {
         t.set_step(Step::PrecombatMain);
     });
     g.state.frame_push(Frame::new(FrameKind::Priority));
-    let hatch = g.state.push_obj(Obj::new(g.cards.id_of(&HATCH), YOU, Zone::hand(YOU)));
+    let hatch = g.state.push_obj(Obj::new(g.cards.id_of(card), YOU, Zone::hand(YOU)));
     g.state.zone_push(Zone::hand(YOU), hatch);
     g.state.add_mana(YOU, Mana::G, green, hatch, None, ManaLasts::Step, false);
     (g, hatch)
@@ -196,6 +225,27 @@ fn paying_three_times_may_choose_every_mode() {
     answer(&mut g, &r, Answer::Modes(vec![0, 1, 2]));
     next(&mut g);
     assert_eq!(g.state.stack.len(), 1);
+}
+
+/// The filter of a counted reflexive ability's targets reads the count (CR 603.12, 603.3d): paid once, the only legal target is the
+/// player in seat 1; paid twice, no player is and the ability is removed from the stack.
+#[test]
+fn the_filter_of_a_counted_reflexive_abilitys_targets_reads_the_count() {
+    let them = PlayerId(1);
+    for (paid, on_the_stack, lost) in [(1, 1, 1), (2, 0, 0)] {
+        let (mut g, spell) = game_with(&COUNTED_TARGET, 3);
+        let (yours, theirs) = (g.state.player(YOU).life, g.state.player(them).life);
+        let r = to_payment(&mut g, spell);
+        let r = pay_times(&mut g, r, paid);
+        assert_eq!(g.state.stack.len(), on_the_stack, "paid {paid} times");
+        if on_the_stack == 1 {
+            answer(&mut g, &r, Answer::Pass);
+            let r = next(&mut g);
+            answer(&mut g, &r, Answer::Pass);
+            next(&mut g);
+        }
+        assert_eq!((g.state.player(YOU).life, g.state.player(them).life), (yours, theirs - lost), "paid {paid} times");
+    }
 }
 
 /// Whether the pool pays a cost whose symbols may be paid more than one way (CR 118.13): a {2/G} paid twice over by {2}{2},

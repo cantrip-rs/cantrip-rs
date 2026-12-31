@@ -3275,6 +3275,10 @@ pub struct ExileCast {
     /// symbol of what a cast by it costs, and a {C} symbol still takes colorless mana (`ManaCost::paid_with_any_color`), as a
     /// play permission's `PlayGrant::any_color` pays. Tibalt, Cosmic Impostor's emblem.
     pub any_color: bool,
+    /// "And you may spend mana from snow sources as though it were mana of any color to cast those spells" (CR 609.4b): mana whose
+    /// source was snow as it was made (CR 107.4h), of any type, pays a colored symbol of what a cast by it costs; other mana is spent as
+    /// itself. Draugr Necromancer.
+    pub snow_as_any_color: bool,
     /// "You may play" rather than "cast" (CR 305.1): a land card it allows may be played from exile (or, for a card's own permission with `from` the graveyard, from
     /// there), as one of the player's land plays, at the time the rules let them play a land. The Temporal Anchor, Nightveil
     /// Specter, Valgavoth, Terror Eater; Oscorp Industries' mayhem from the graveyard.

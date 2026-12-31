@@ -10,6 +10,7 @@ use crate::mana::available::{
 use crate::mana::spending::{self, GENERIC, Spending, Symbol};
 use crate::pay::mana::{convoked, convoked_ways, pool_announcements_pay, symbols_paid_with_life};
 use crate::pay::window::ManaWindow;
+use crate::static_rules::{AnyColorFrom, AS_ITSELF, AsThough};
 
 impl Available {
     /// Whether some of its restricted mana is limited by the spell's subtypes or colors.
@@ -132,7 +133,7 @@ impl Available {
             any: AnyMana::No,
             spenders: Vec::new(),
             as_though,
-            colorless_casts: false,
+            for_cast: AnyColorFrom::default(),
             linked: self.linked.clone(),
             complex: Vec::new(),
             spent: Vec::new(),
@@ -247,7 +248,7 @@ impl Available {
         }
         // A type the player may spend as though it were a named one is asked for too (CR 609.4b).
         let for_cost = self.as_though_for(payment);
-        let as_though = for_cost != [0; 6];
+        let as_though = for_cost != AS_ITSELF;
         if as_though {
             named |= named_as_though(&for_cost, named);
         }
@@ -407,7 +408,7 @@ impl Available {
             any: self.any,
             spenders: Vec::new(),
             as_though: self.as_though,
-            colorless_casts: self.colorless_casts,
+            for_cast: self.for_cast,
             linked: self.linked.clone(),
             complex: Vec::new(),
             spent: Vec::new(),
@@ -485,7 +486,7 @@ impl Available {
     fn covers_with(&self, cost: &ManaCost, fixed: [u32; 6]) -> bool {
         // A hybrid symbol may be paid by either of two types: which mana pays which symbol is found as a flow (a symbol paid
         // greedily may take the mana another needed - Leyline of the Guildpact off a Forest, Plains, Island and Mountain).
-        if cost.snow > 0 || !self.snow.is_empty() || !cost.hybrid.is_empty() || self.as_though != [0; 6] {
+        if cost.snow > 0 || !self.snow.is_empty() || !cost.hybrid.is_empty() || self.as_though != AS_ITSELF {
             let mut supply: Vec<Supply> = (0..6).map(|m| Supply { snow: false, stage: 0, types: 1 << m, restriction: None, n: fixed[m] }).collect();
             supply.extend(self.flex.iter().enumerate().filter(|&(_, &n)| n > 0).map(|(types, &n)| Supply { snow: false, stage: 0, types: types as u8, restriction: None, n }));
             supply.extend_from_slice(&self.snow);
@@ -587,9 +588,10 @@ struct Search<'a> {
     costed: Vec<ManaPayment>,
     /// The abilities that turn mana into other mana (`Filter`), and what mana may be spent as though it were (CR 609.4b).
     filters: &'a [Filter],
-    as_though: [u8; 6],
-    /// The same for the cost alone, with what the permission a spell is cast by says of colorless mana (`Available::as_though_for`).
-    for_cost: [u8; 6],
+    as_though: AsThough,
+    /// The same for the cost alone, with what the permission a spell is cast by says of colorless mana and of mana from a snow source
+    /// (`Available::as_though_for`).
+    for_cost: AsThough,
     /// Whether all the mana pays for the cost and for each activation alike (`Available::unrestricted`), by its own type.
     unrestricted: bool,
     /// For each set of types, the types a mana of which is one of them or may be turned into one (`turned`): what `within` and
@@ -927,15 +929,16 @@ impl Search<'_> {
         // What each unit may be turned into first by the abilities that do only that (`Filter`), activated whenever it is there.
         let turned: Vec<[u8; 2]> =
             if self.filters.is_empty() { Vec::new() } else { supply.iter().map(|s| turned(self.filters, &Spending::as_though(self.as_though), s)).collect() };
-        // The cost is paid as `for_cost` says, by a unit turned into colorless mana too; an activation's own cost is not.
+        // The cost is paid as `for_cost` says, by a unit turned into colorless mana or by a snow source too; an activation's own cost
+        // is not.
         let paid = Spending::as_though(self.for_cost).for_payment(self.payment.copied());
-        let colorless = |types: u8| if types & 1 << Mana::C as u8 != 0 { types | self.for_cost[Mana::C as usize] } else { types };
+        let for_cost = |made: [u8; 2]| [paid.types(made[0], false), paid.types(made[1], true)];
         // X's part that only some mana may pay (CR 107.3, 601.2h): paid in one of the shapes it could be (`x_shapes`).
         demand.retain(|d| d.n > 0);
         let activations = demand.len();
         let as_cost = self.for_cost != self.as_though;
         let turns = |i: usize, d: &Demand| {
-            turned.get(i).is_some_and(|&made| d.takes_turned(&supply[i], if as_cost && d.stage == u32::MAX { made.map(colorless) } else { made }))
+            turned.get(i).is_some_and(|&made| d.takes_turned(&supply[i], if as_cost && d.stage == u32::MAX { for_cost(made) } else { made }))
         };
         let flows = |demand: &[Demand]| transport_flow_by(&supply, demand, false, &|i, d| d.takes(&supply[i]) || turns(i, d)).is_some();
         let mut asked = false;
@@ -1051,7 +1054,7 @@ impl Demand {
 /// path, asked only while such an ability is in force.
 #[cold]
 #[inline(never)]
-fn named_as_though(as_though: &[u8; 6], named: u8) -> u8 {
+fn named_as_though(as_though: &AsThough, named: u8) -> u8 {
     (0..6).filter(|&m| as_though[m] & named != 0).fold(0u8, |t, m| t | 1 << m)
 }
 

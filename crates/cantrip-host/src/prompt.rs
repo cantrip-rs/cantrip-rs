@@ -1755,6 +1755,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 } else if modes.len() > 1 && modes.iter().all(|m| matches!(m, Label::DieResult { cost: None, .. })) {
                     // One of the results of several dice, which the card uses in different ways: Valiant Endeavor.
                     format!("{}: choose one result", game.name(*source))
+                } else if matches!(modes.first(), Some(Label::IgnoredRoll { .. })) {
+                    format!("{}: choose a roll to ignore", game.name(*source))
                 } else if matches!(modes.first(), Some(Label::DieResult { .. })) {
                     "Choose the result of the roll".into()
                 } else if matches!(modes.first(), Some(Label::TargetSlot(..))) {

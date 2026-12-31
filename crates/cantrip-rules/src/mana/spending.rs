@@ -5,6 +5,8 @@
 use cantrip_api::*;
 use cantrip_state::ManaPart;
 
+use crate::static_rules::{AS_ITSELF, AsThough, SNOW};
+
 /// A symbol of a cost as one unit of mana pays it (CR 107.4): a colored symbol or {C}, one mana of that type (CR 107.4b-c); a
 /// hybrid symbol, one of either type (CR 107.4e); X's part where only some mana may pay it ("Spend only black mana on X", CR
 /// 107.3, 601.2h); the rest of the generic mana, any mana (CR 107.4b) but what can't pay generic costs (`GENERIC`); a symbol any mana
@@ -78,15 +80,15 @@ impl ManaGroup {
 /// How a payment may spend mana, built once for it (and again where what it reads may have changed, CR 611.3a): what it is for,
 /// which restricted mana must allow (CR 106.6), and what mana may be spent as though it were - of any color or any type for the
 /// whole cost (`AnyMana`: Mycosynth Lattice, a permission to cast a spell), or of one type as another for every payment
-/// (`as_though`: Sunglasses of Urza's white as though red), CR 609.4b.
+/// (`as_though`: Sunglasses of Urza's white as though red; mana from a snow source, Draugr Necromancer), CR 609.4b.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Spending {
     /// What the mana pays for (CR 106.6): `None` where no restricted mana is judged - the player has none, or the question is of
     /// unrestricted mana alone.
     payment: Option<ManaPayment>,
     any: AnyMana,
-    /// For each type, the other types a unit of it may be spent as though it were.
-    as_though: [u8; 6],
+    /// For each type, the other types a unit of it may be spent as though it were, and those a unit from a snow source may.
+    as_though: AsThough,
     /// Whether some unit pays a symbol of a type not its own (`any` or `as_though`): only then is a unit's type widened.
     wide: bool,
     /// Whether some mana of the payer's can't pay generic costs (`ManaRestriction::pays_generic`), so that which unit pays which symbol
@@ -96,10 +98,10 @@ pub(crate) struct Spending {
 
 impl Spending {
     /// Unrestricted mana, each unit as its own type.
-    pub(crate) const PLAIN: Spending = Spending { payment: None, any: AnyMana::No, as_though: [0; 6], wide: false, apart: false };
+    pub(crate) const PLAIN: Spending = Spending { payment: None, any: AnyMana::No, as_though: AS_ITSELF, wide: false, apart: false };
 
-    pub(crate) fn new(payment: Option<ManaPayment>, any: AnyMana, as_though: [u8; 6]) -> Spending {
-        Spending { payment, any, as_though, wide: any != AnyMana::No || as_though != [0; 6], apart: false }
+    pub(crate) fn new(payment: Option<ManaPayment>, any: AnyMana, as_though: AsThough) -> Spending {
+        Spending { payment, any, as_though, wide: any != AnyMana::No || as_though != AS_ITSELF, apart: false }
     }
 
     /// The same, `apart` whether some of the payer's mana can't pay generic costs.
@@ -124,7 +126,7 @@ impl Spending {
     }
 
     /// For unrestricted mana alone, a type spent as though it were another as `as_though` says.
-    pub(crate) fn as_though(as_though: [u8; 6]) -> Spending {
+    pub(crate) fn as_though(as_though: AsThough) -> Spending {
         Spending::new(None, AnyMana::No, as_though)
     }
 
@@ -133,20 +135,31 @@ impl Spending {
         self.any
     }
 
-    /// For each type, the other types the payer may choose to spend a unit of it as though it were (`ActionOption::spend_as`).
-    pub(crate) fn as_though_of(&self) -> &[u8; 6] {
+    /// What each type, and mana from a snow source, may be spent as though it were (`AsThough`).
+    pub(crate) fn as_though_of(&self) -> &AsThough {
         &self.as_though
+    }
+
+    /// The other types the payer may choose to spend a unit of `unit` as though it were (`ActionOption::spend_as`).
+    pub(crate) fn as_others(&self, unit: &ManaGroup) -> u8 {
+        let types = self.as_though[unit.mana as usize] | if unit.snow { self.as_though[SNOW] } else { 0 };
+        types & !(1 << unit.mana as u8)
+    }
+
+    /// Whether what a unit may be spent as depends on whether its source is snow.
+    pub(crate) fn reads_snow(&self) -> bool {
+        self.as_though[SNOW] != 0
     }
 
     /// Whether some type may be spent as though it were another, unit by unit (`as_though`): such mana is matched as a flow.
     pub(crate) fn spends_as_though(&self) -> bool {
-        self.as_though != [0; 6]
+        self.as_though != AS_ITSELF
     }
 
     /// The same, a unit spent as itself: no type spent as though it were another, though mana of any color or type still is
     /// (that is how the whole cost is paid, never a choice for a unit).
     pub(crate) fn as_itself(&self) -> Spending {
-        Spending::new(self.payment, self.any, [0; 6]).telling_apart(self.apart)
+        Spending::new(self.payment, self.any, AS_ITSELF).telling_apart(self.apart)
     }
 
     /// What matches the mana to what is left of a cost once it is viewed as such a payment asks for it (`view`): every symbol
@@ -168,17 +181,19 @@ impl Spending {
         restriction.is_none_or(|r| matches!(r, ManaRestriction::NotGeneric) || self.payment.as_ref().is_some_and(|p| r.may_pay(p)))
     }
 
-    /// The types of symbol a unit that may be one of `types` (a bit for each `Mana`) may pay: its own, those it may be spent as
-    /// though it were (`as_though`), and any color or type where the whole cost may be paid so (`any`). Any higher bit is kept.
+    /// The types of symbol a unit that may be one of `types` (a bit for each `Mana`), from a snow source where `snow`, may pay: its
+    /// own, those it may be spent as though it were (`as_though`), and any color or type where the whole cost may be paid so (`any`).
+    /// Any higher bit is kept.
     #[inline]
-    pub(crate) fn types(&self, types: u8) -> u8 {
-        if self.wide { self.widened(types) } else { types }
+    pub(crate) fn types(&self, types: u8, snow: bool) -> u8 {
+        if self.wide { self.widened(types, snow) } else { types }
     }
 
     #[cold]
     #[inline(never)]
-    fn widened(&self, types: u8) -> u8 {
-        (0..6).filter(|&m| types & (1 << m) != 0).fold(types | stands_for(self.any), |t, m| t | self.as_though[m])
+    fn widened(&self, types: u8, snow: bool) -> u8 {
+        let by_source = if snow && types & 0b0011_1111 != 0 { self.as_though[SNOW] } else { 0 };
+        (0..6).filter(|&m| types & (1 << m) != 0).fold(types | stands_for(self.any) | by_source, |t, m| t | self.as_though[m])
     }
 
     /// The cost as such a payment asks for it: each symbol any unit pays (mana of any color or type, `AnyMana::view`) is paid as
@@ -210,7 +225,7 @@ pub(crate) fn pays(unit: &ManaGroup, symbol: Symbol, how: &Spending) -> bool {
 /// some choice of it pays.
 #[inline]
 pub(crate) fn takes(how: &Spending, types: u8, snow: bool, restriction: Option<ManaRestriction>, asks: u8, asks_snow: bool) -> bool {
-    (!asks_snow || snow) && how.types(types) & asks != 0 && how.admits(restriction) && (asks & GENERIC == 0 || restriction.is_none_or(ManaRestriction::pays_generic))
+    (!asks_snow || snow) && how.types(types, snow) & asks != 0 && how.admits(restriction) && (asks & GENERIC == 0 || restriction.is_none_or(ManaRestriction::pays_generic))
 }
 
 /// Whether `cost` has a symbol mana that can't pay generic costs might pay (CR 106.6, `ManaRestriction::pays_generic`): any but generic
@@ -236,6 +251,7 @@ pub(crate) fn pays_only_as(unit: &ManaGroup, owed: &ManaCost, spent_as: Mana) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::static_rules::{AnyColorFrom, as_any_color};
 
     fn unit(mana: Mana) -> ManaGroup {
         ManaGroup { mana, snow: false, restriction: None, from: None, n: 1 }
@@ -259,16 +275,16 @@ mod tests {
         let creatures = ManaGroup { restriction: Some(ManaRestriction::CREATURE_SPELLS), ..unit(Mana::G) };
         assert!(!pays(&creatures, Symbol::Generic, &plain));
         assert!(!pays(&creatures, Symbol::Generic, &Spending::of(Some(ManaPayment::Other { symbols: CostSymbols::NONE }))));
-        let mut white_as_red = [0u8; 6];
+        let mut white_as_red = AS_ITSELF;
         white_as_red[Mana::W as usize] = 1 << Mana::R as u8;
         let sunglasses = Spending::as_though(white_as_red);
         assert!(pays(&unit(Mana::W), Symbol::Type(Mana::R), &sunglasses));
         assert!(!pays(&unit(Mana::U), Symbol::Type(Mana::R), &sunglasses));
         assert!(!pays(&unit(Mana::W), Symbol::Type(Mana::R), &sunglasses.as_itself()));
-        let lattice = Spending::new(None, AnyMana::Color, [0; 6]);
+        let lattice = Spending::new(None, AnyMana::Color, AS_ITSELF);
         assert!(pays(&unit(Mana::C), Symbol::Type(Mana::U), &lattice));
         assert!(!pays(&unit(Mana::R), Symbol::Type(Mana::C), &lattice));
-        assert!(pays(&unit(Mana::R), Symbol::Type(Mana::C), &Spending::new(None, AnyMana::Type, [0; 6])));
+        assert!(pays(&unit(Mana::R), Symbol::Type(Mana::C), &Spending::new(None, AnyMana::Type, AS_ITSELF)));
     }
 
     /// CR 106.6, 107.4b, 107.4h, 609.4b: mana that can't be spent to pay generic mana costs pays a colored symbol, {C} and a hybrid one as
@@ -284,7 +300,7 @@ mod tests {
             assert!(!pays(&ManaGroup { snow: true, ..green }, Symbol::Snow, &how) && pays(&ManaGroup { snow: true, ..unit(Mana::G) }, Symbol::Snow, &how));
             assert!(!pays(&green, Symbol::Generic, &how) && !pays(&green, Symbol::X(XMana::only(Mana::G)), &how) && !pays(&green, Symbol::Type(Mana::R), &how));
         }
-        let lattice = Spending::new(payment, AnyMana::Color, [0; 6]);
+        let lattice = Spending::new(payment, AnyMana::Color, AS_ITSELF);
         assert!(pays(&green, Symbol::Type(Mana::R), &lattice) && !pays(&green, Symbol::Generic, &lattice));
         // {1}{R}{G} viewed as mana of any color pays it: three generic, two of them symbols.
         let view = AnyMana::Color.view(&mana("{1}{R}{G}"));
@@ -308,10 +324,26 @@ mod tests {
         assert!(pays_only_as(&white, &x, Mana::R));
         assert!(!pays_only_as(&white, &ManaCost::ZERO.plus_x(2, XMana::either(Mana::W, Mana::R)), Mana::R));
         // A unit's widening reaches every type each of its types may be spent as (`Spending::types`), and only those.
-        let mut white_as_red = [0u8; 6];
+        let mut white_as_red = AS_ITSELF;
         white_as_red[Mana::W as usize] = 1 << Mana::R as u8;
         let how = Spending::as_though(white_as_red);
-        assert_eq!(how.types(1 << Mana::W as u8), 1 << Mana::W as u8 | 1 << Mana::R as u8);
-        assert_eq!(how.types(1 << Mana::U as u8), 1 << Mana::U as u8);
+        assert_eq!(how.types(1 << Mana::W as u8, false), 1 << Mana::W as u8 | 1 << Mana::R as u8);
+        assert_eq!(how.types(1 << Mana::U as u8, false), 1 << Mana::U as u8);
+    }
+
+    #[test]
+    fn mana_from_a_snow_source_may_be_spent_as_though_it_were_any_color_and_other_mana_may_not() {
+        // CR 609.4b, 107.4h: "mana from snow sources as though it were mana of any color" (Draugr Necromancer) - colorless mana too,
+        // which still pays no other type's {C}: a color is no colorless mana (CR 105.1, 106.1b).
+        let snowy = Spending::as_though(as_any_color(AS_ITSELF, AnyColorFrom::SNOW));
+        assert!(snowy.reads_snow() && snowy.by_flow() && !Spending::PLAIN.reads_snow());
+        for mana in [Mana::U, Mana::C] {
+            let from_snow = ManaGroup { snow: true, ..unit(mana) };
+            assert!(pays(&from_snow, Symbol::Type(Mana::R), &snowy) && !pays(&unit(mana), Symbol::Type(Mana::R), &snowy), "{mana:?}");
+            assert_eq!(snowy.as_others(&from_snow), 0b0001_1111 & !(1 << mana as u8), "every color but its own");
+            assert_eq!(snowy.as_others(&unit(mana)), 0);
+        }
+        assert!(!pays(&ManaGroup { snow: true, ..unit(Mana::U) }, Symbol::Type(Mana::C), &snowy));
+        assert!(!pays(&ManaGroup { snow: true, ..unit(Mana::U) }, Symbol::Type(Mana::R), &snowy.as_itself()));
     }
 }

@@ -67,6 +67,30 @@ fn one_of_the_types_produced(g: &mut dyn cantrip_api::Game, item: &StackItem) ->
     Ok(())
 }
 
+/// "Spells and abilities you control that would add colored mana instead add that much white mana."
+fn you_would_add_color(_: &dyn Query, asker: &Asker, _: ObjectId, p: &Proposal) -> bool {
+    matches!(p, Proposal::ManaProduction(m) if m.player == asker.controller && m.mana.0[..5].iter().any(|&n| n > 0))
+}
+fn white_instead(_: &dyn Query, _: &Asker, _: ObjectId, p: &mut Proposal) {
+    if let Proposal::ManaProduction(m) = p {
+        let colored = m.mana.0[..5].iter().sum();
+        m.mana = ManaPool([colored, 0, 0, 0, 0, m.mana.0[5]]);
+    }
+}
+static DAWN: CardDef = CardDef {
+    name: "Mana Replacement Dawn",
+    types: TypeSet::of(&[CardType::Sorcery]),
+    granted_replacements: &[granted_replacement(ReplacementKind::ManaProduction, you_would_add_color, white_instead, "adds that much white mana instead").of_any_mana()],
+    ..CardDef::BLANK
+};
+/// "Sacrifice this artifact: Add {G}. Spend this mana only to pay cumulative upkeep costs.": it taps nothing for mana.
+static EMBER: CardDef = CardDef {
+    name: "Mana Replacement Ember",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::G).only_for(ManaRestriction::CumulativeUpkeep), "Sacrifice this artifact: Add {G}. Spend this mana only to pay cumulative upkeep costs.")],
+    ..CardDef::BLANK
+};
+
 static FILLER: CardDef = CardDef { name: "Mana Replacement Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 static SPHERE: CardDef = CardDef {
     name: "Mana Replacement Sphere",
@@ -205,7 +229,7 @@ static OUTPUT_CHOICE: CardDef = CardDef {
 
 fn game() -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
-        &FILLER, &SPHERE, &REFLECTION, &CONTAMINATION, &FLARE, &TOMB, &GROVE, &TOWER, &ROCK, &SEARCHLIGHT, &LOTUS, &RUINS, &OUTPUT_CHOICE, &CHOICE, &RESTRICTED_CHOICE, &CREATURE_CHOICE, &OUTLET,
+        &FILLER, &SPHERE, &REFLECTION, &CONTAMINATION, &FLARE, &TOMB, &GROVE, &TOWER, &ROCK, &SEARCHLIGHT, &LOTUS, &RUINS, &OUTPUT_CHOICE, &CHOICE, &RESTRICTED_CHOICE, &CREATURE_CHOICE, &OUTLET, &DAWN, &EMBER,
     ])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -348,6 +372,67 @@ fn a_triggered_additional_mana_sees_the_replaced_mana_and_is_not_replaced() {
         _ => None,
     });
     assert_eq!(history.collect::<Vec<_>>(), vec![ManaTally([0, 0, 1, 0, 0, 0])], "the tap is recorded with the mana it produced");
+}
+
+/// `DAWN`'s effect of yours, until end of turn.
+fn dawn(g: &mut Game) {
+    let card = g.cards.id_of(&DAWN);
+    let rule = EffectKind::ReplacementRule { card, index: 0, value: 0, player: Some(YOU) };
+    let source = put(g, &FILLER);
+    cantrip_api::Game::add_player_effect(&mut cx(g), YOU, source, rule, Duration::EndOfTurn);
+}
+
+/// CR 106.4, 614.1a: an effect on the mana spells and abilities would add (`GrantedReplacementDef::of_any_mana`) replaces what a spell of
+/// its player adds, restriction and all, and what their permanents tapped for mana and their other mana abilities produce, but not what
+/// another player's spell adds to their pool; one about a permanent tapped for mana (CR 106.12b) says nothing of a spell's mana.
+#[test]
+fn an_effect_on_any_mana_meets_what_a_spell_or_ability_adds_however_it_does() {
+    let added = |by: PlayerId, with_dawn: bool| {
+        let mut g = game();
+        put(&mut g, &REFLECTION);
+        if with_dawn {
+            dawn(&mut g);
+        }
+        let spell = put(&mut g, &FILLER);
+        let mut run = cx(&mut g);
+        run.mana_source = Some(spell);
+        run.doer = Some(by);
+        cantrip_api::Game::add_mana(&mut run, YOU, Mana::B, 3);
+        cantrip_api::Game::add_mana(&mut run, YOU, Mana::C, 1);
+        cantrip_api::Game::add_restricted_mana(&mut run, YOU, Mana::R, 1, ManaRestriction::CumulativeUpkeep);
+        (g.state.player(YOU).pool, g.state.restricted_of(YOU).collect::<Vec<_>>())
+    };
+    let limited = |m| vec![(ManaRestriction::CumulativeUpkeep, pool(&[(m, 1)]))];
+    let own = (pool(&[(Mana::B, 3), (Mana::C, 1)]), limited(Mana::R));
+    assert_eq!(added(YOU, false), own);
+    assert_eq!(added(YOU, true), (pool(&[(Mana::W, 3), (Mana::C, 1)]), limited(Mana::W)));
+    assert_eq!(added(PlayerId(1), true), own);
+
+    let mut g = game();
+    put(&mut g, &REFLECTION);
+    dawn(&mut g);
+    let grove = put(&mut g, &GROVE);
+    let ember = put(&mut g, &EMBER);
+    let reflection = g.state.battlefield()[0];
+    assert_eq!(tap(&mut g, grove, None, &[reflection]), (pool(&[(Mana::W, 2)]), 1));
+    tap(&mut g, ember, None, &[]);
+    assert_eq!(g.state.restricted_of(YOU).collect::<Vec<_>>(), limited(Mana::W), "not doubled: nothing was tapped for it");
+}
+
+/// CR 609.4b: "you may spend white mana as though it were mana of any color" (`EffectKind::SpendAsAnyColor`) is its controller's alone,
+/// and of white mana alone.
+#[test]
+fn an_effect_lets_its_controller_spend_one_type_of_mana_as_any_color() {
+    let red = ManaCost { symbols: [0, 0, 0, 1, 0, 0], ..ManaCost::ZERO };
+    for (whose, mana, pays) in [(Some(YOU), Mana::W, true), (Some(YOU), Mana::U, false), (Some(PlayerId(1)), Mana::W, false), (None, Mana::W, false)] {
+        let mut g = game();
+        let spell = put(&mut g, &FILLER);
+        g.state.add_mana(YOU, mana, 1, ObjectId::NONE, None, ManaLasts::Step, false);
+        if let Some(player) = whose {
+            cantrip_api::Game::add_player_effect(&mut cx(&mut g), player, ObjectId::NONE, EffectKind::SpendAsAnyColor(Mana::W), Duration::EndOfTurn);
+        }
+        assert_eq!(can_afford(&cx(&mut g), YOU, spell, &red), pays, "{whose:?} {mana:?}");
+    }
 }
 
 /// What the player has to pay with (`available`) is judged through the same effects: two Tombs under the Sphere pay {2} and
@@ -618,7 +703,7 @@ fn grouped_replacement_applicability_is_source_based_at_every_amount() {
     let def = &OUTPUT_CHOICE.replacements[0];
     for amount in [1, 2, 7] {
         let make = |permanent| Proposal::ManaProduction(ManaProduction {
-            permanent, player: YOU, to: YOU, mana: pool(&[(Mana::C, amount)]), restriction: None, lasts: ManaLasts::Step,
+            permanent, player: YOU, to: YOU, mana: pool(&[(Mana::C, amount)]), restriction: None, lasts: ManaLasts::Step, tapped: true,
         });
         assert!(def.applies_to(&cx(&mut g), &asker, &make(land)));
         assert!(!def.applies_to(&cx(&mut g), &asker, &make(artifact)));

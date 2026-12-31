@@ -2575,6 +2575,10 @@ pub enum EffectKind {
     /// permanent's static ability (`static_rules::mana_kept`). About the player, not its `affected` object, which is only the
     /// source. The Last Agni Kai's "until end of turn, you don't lose unspent red mana".
     ManaKept(Mana),
+    /// "You may spend [white] mana as though it were mana of any color" (CR 609.4b), for as long as the effect lasts: the effect's
+    /// controller's mana of that type, on every payment (`static_rules::spend_as_though`), as `CardDef::spend_as_though` lets it be for
+    /// a permanent's static ability. About the player, not its `affected` object, which is only the source. False Dawn's.
+    SpendAsAnyColor(Mana),
     /// "You may cast [spells of these types] as though they had flash" (CR 307.5, 702.8): the effect's controller may
     /// cast them whenever they could cast an instant. Outlives its `affected` object, the source.
     CastAsThoughFlash(TypeSet),
@@ -2822,6 +2826,11 @@ pub enum EffectKind {
     /// Biomancer's Familiar): about its `affected` object, and used up by the next time it adapts, whether or not it had any
     /// (`Game::begin_to_adapt`). It puts on and takes off no counter itself.
     AdaptsAsThoughNoCounters,
+    /// "The next time target player would roll one or more dice this turn, instead they roll that many dice plus one and you choose
+    /// one of those rolls to ignore" (CR 614.1a, 706.6): about the player named, not its `affected` object, which is only the source,
+    /// and used up by that player's next roll. The effect's controller chooses, once every die has been seen. It is in the core as
+    /// `CardDef::dice_rules` is, because the dice are rolled there. Bamboozling Beeble prints it.
+    NextRollOneMoreAndIgnoreOne(PlayerId),
     /// "The next spell you cast this turn can't be countered" (CR 611.2c, 601.2, 701.5a; Mistrise Village): a rule about the
     /// effect's controller that reaches a spell that does not exist yet, so it outlives its `affected` object, which is only the
     /// source. It marks the next spell that player casts, as it is cast and before anyone has priority, and is used up by it.
@@ -2988,6 +2997,7 @@ impl EffectKind {
                 | EffectKind::PlayerProtectionFromPlayer(_)
                 | EffectKind::PlayerProtection(_)
                 | EffectKind::ManaKept(_)
+                | EffectKind::SpendAsAnyColor(_)
                 | EffectKind::CastAsThoughFlash(_)
                 | EffectKind::NextSpellAsThoughFlash(_)
                 | EffectKind::SpendAsAnyColorToActivate { .. }
@@ -3017,6 +3027,7 @@ impl EffectKind {
                 | EffectKind::PlayerPlayRule(_)
                 | EffectKind::PlayerSpecialAction { .. }
                 | EffectKind::NextSpellCantBeCountered
+                | EffectKind::NextRollOneMoreAndIgnoreOne(_)
                 | EffectKind::ManaCostRuleForOneSpell { .. }
                 | EffectKind::SkipNext { .. }
                 | EffectKind::SkipNextTurn(_)
@@ -3349,6 +3360,9 @@ pub struct PlayGrant {
     /// Colorless mana may be spent as though it were mana of any color to cast it (CR 609.4b): one {C} pays a colored symbol, or a
     /// hybrid one, of its cost, which is not changed, and colored mana is spent as itself. Abstruse Appropriation's.
     pub colorless_as_any_color: bool,
+    /// Mana from a snow source, whatever its type, may be spent as though it were mana of any color to cast it (CR 609.4b, 107.4h). The
+    /// permission `ExileCast::snow_as_any_color` gives: Draugr Necromancer's.
+    pub snow_as_any_color: bool,
     /// Generic mana added to what casting it costs (CR 601.2f): Elite Spellbinder's "costs {2} more to cast".
     pub more: u8,
     /// Generic mana taken off what casting it costs (CR 601.2f, 118.7a): Urianger Augurelt's "spells you cast this way cost {2}
@@ -3395,6 +3409,10 @@ pub struct PlayGrant {
     /// waterbending {X} rather than paying its mana cost" (Hama, the Bloodbender). It is the alternative cost (CR 118.9),
     /// paid as a waterbend cost is, an untapped artifact or creature tapped for each of its generic mana and no other.
     pub waterbend: bool,
+    /// What the effect says of the total cost of a spell cast by it (CR 601.2f), read as the total is determined: the
+    /// `lasting_cost_changes` entry of the card that made it. "If that spell doesn't target a creature you control, it costs
+    /// {8} more to cast this way" (Mavinda, Students' Advocate).
+    pub cost_change: Option<(CardId, u8)>,
     /// The cost it is cast for is a foretell cost (CR 702.143a), and which.
     pub foretell: Foretell,
     /// "You may play one of those cards", "you may cast a spell from among those cards" (CR 601.3, 611.2a): the cards one
@@ -3571,7 +3589,7 @@ impl PlayGrant {
     /// "It becomes plotted" (CR 702.170a, 702.170d): its owner may cast it without paying its mana cost, as a sorcery, on a later turn.
     pub const PLOT: PlayGrant = PlayGrant { instead: Some(ManaCost::ZERO), later_turns: true, sorcery_speed: true, ..PlayGrant::CAST };
     /// "You may cast it": for as long as it stays where it is, for its mana cost.
-    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, colorless_as_any_color: false, more: 0, less: 0, affinity_for_artifacts: false, later_turns: false, flashback: false, harmonize: false, gained: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, one_of: None, spells: SpellsAllowed::Any };
+    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, colorless_as_any_color: false, snow_as_any_color: false, more: 0, less: 0, affinity_for_artifacts: false, later_turns: false, flashback: false, harmonize: false, gained: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, one_of: None, spells: SpellsAllowed::Any, cost_change: None };
 
     /// Whether it is an ability its card was given: flashback or harmonize (CR 702.34a, 702.180a), or one its text says it gains.
     pub fn is_an_ability(&self) -> bool {

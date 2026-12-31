@@ -21,7 +21,7 @@ use crate::cast::announce::{
 use crate::cast::as_cast::{back_face_of, cast_face, mutating_face_of, WithWords};
 use crate::cast::cost::{
     add_extra_totals, apply_cost_changes_before_least, at_least, cast_way_costs, cost_additions, cost_change_sources, cost_options,
-    granted_way_cost, kicker_total, lasting_changes, WayCosts, x_total,
+    CastDelta, granted_way_cost, kicker_total, lasting_changes, PermissionChange, WayCosts, x_total,
 };
 use crate::cast::payable::{pay_with, pay_with_grantors};
 use crate::cast::ways::{
@@ -200,13 +200,14 @@ pub(crate) fn cast(
     by: CastBy,
     resolving: bool,
 ) -> R<()> {
-    let CastTerms { instead, any_type, any_color, colorless_as_any_color, exile_instead, flashback, harmonize, life, discard: _, energy: _, waterbend: bent, more, reduced, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
+    let CastTerms { instead, any_type, any_color, colorless_as_any_color: _, snow_as_any_color: _, exile_instead, flashback, harmonize, life, discard: _, energy: _, waterbend: bent, more, reduced, cost_change, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
     // An {X} the cost paid instead defines (`ManaCost::x_defined`, CR 107.3c: Hama, the Bloodbender's "where X is its mana
     // value"), or the alternative cost another object gives does (Kentaro, the Smiling Cat's), is announced by no one: the cast
     // pays the generic mana it comes to, and the total contains {X} (below).
     let instead_x = instead.is_some_and(|c| c.x_defined) || by.defines_x();
     let instead = instead.map(ManaCost::comes_to);
     let any = AnyMana::of(any_type, any_color);
+    let any_color_from = static_rules::AnyColorFrom::of(&terms);
     // CR 406.3a: a card exiled face down is turned face up just before it is announced.
     ops::turn_up_to_play(cx, card);
     let printed = cx.s().obj(card).card;
@@ -324,13 +325,12 @@ pub(crate) fn cast(
         o.controller = player;
         o.cast_from = Some(from);
     });
-    cx.g.casting = Some(crate::Casting { player, spell, colorless_as_any_color });
+    cx.g.casting = Some(crate::Casting { player, spell, any_color_from });
     let changes = cx.g.cast_changes.get_mut();
     changes.clear();
-    // What the permission it is cast by takes off the total (CR 601.2f): one of the spell's cost changes from here on.
-    if reduced > 0 {
-        changes.push((spell, CostDelta::less(reduced)));
-    }
+    // What the permission it is cast by does to the total (CR 601.2f): the spell's cost changes from here on.
+    let by_permission = PermissionChange { less: reduced, rule: cost_change };
+    changes.extend(by_permission.each().map(|change| (spell, change)));
     cx.g.cast_for.set(Some(crate::CastFor { spell, kind, cost: way_cost.mana, had_flashback }));
     // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8), and its X bounded where that one is.
     let flash_owed = flash_needed && other_flash.is_empty();
@@ -489,7 +489,7 @@ pub(crate) fn cast(
         extra = add_extra_totals(extra, option.cost).ok_or(Stop::Cancel)?;
         cost.mana = cost.mana.plus(&option.cost.mana);
         options_added.push((CostOrigin::Imposed(asker.source), option.cost, Some(asker)));
-        cx.g.cast_changes.get_mut().push((spell, option.change));
+        cx.g.cast_changes.get_mut().push((spell, CastDelta::Of(option.change)));
     }
 
     // CR 601.2b: what the parts that take something off the total take is chosen as their costs are, before X and any target
@@ -501,7 +501,7 @@ pub(crate) fn cast(
         || modes_after_costs
         || def.cost_of_targets.is_some()
         || !splice::onto(cx, player, spell, announced_costs(&cost, &extra_parts, &options_paid)).is_empty();
-    let targeted = !specs.is_empty() && (!cost_change_sources(cx).is_empty() || def.changes_its_cost() || lasting_changes(cx));
+    let targeted = !specs.is_empty() && (!cost_change_sources(cx).is_empty() || def.changes_its_cost() || cost_change.is_some() || lasting_changes(cx));
     let mut lessened: Vec<Lessened> = Vec::new();
     {
         let way_cost = cost;
@@ -526,7 +526,7 @@ pub(crate) fn cast(
     // others wherever the total is worked out from here on, as it is announced and as it is determined (CR 601.2f).
     let off_mana = lessened.iter().fold(ManaCost::ZERO, |sum, l| sum.plus(&l.off_mana(cx, player, spell)));
     if !off_mana.is_zero() {
-        cx.g.cast_changes.get_mut().push((spell, CostDelta::less_mana(off_mana)));
+        cx.g.cast_changes.get_mut().push((spell, CastDelta::Of(CostDelta::less_mana(off_mana))));
     }
     // The permanent such a part taps for the cost (harmonize's creature), which makes no mana for it (CR 601.2h): one at most, as
     // harmonize taps up to one (CR 702.180a).
@@ -1029,7 +1029,7 @@ pub(crate) fn cast(
         // A permanent's (or an emblem's) permission to cast cards in exile is a static ability (CR 604.1): what it lets be spent
         // is asked again as the mana is (`spend_any_now`). The card's own (CR 113.6e) is the spell's, and an effect's lasts.
         // Its controller is kept with it: usually the caster, but not where it lets each player cast (Ian Malcolm, Chaotician).
-        any_by: by.by.filter(|g| any != AnyMana::No && g.object != card && g.ability.as_exile_cast().is_some())
+        any_by: by.by.filter(|g| (any != AnyMana::No || any_color_from != Default::default()) && g.object != card && g.ability.as_exile_cast().is_some())
             .map(|g| (g, named_exile_cast(&*cx, cx.cards(), g).map_or(player, |c| c.controller))),
         // Less the symbols announced to be paid with life, where some were (`announce_symbol_life`).
         mana_cost: if mana_cost_any == AnyMana::No {

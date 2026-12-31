@@ -143,6 +143,7 @@ fn mana_probe(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         mana: ManaPool([1, 2, 0, 0, 3, 4]),
         restriction: Some(ManaRestriction::Spells(TypeSet::of(&[CardType::Creature]))),
         lasts: ManaLasts::Turn,
+        tapped: true,
     };
     let mut proposal = Proposal::ManaProduction(original);
     mana::produce_instead::<{ Mana::C as u8 }>(g, &g.item_asker(item, YOU), &mut proposal);

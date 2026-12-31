@@ -7210,6 +7210,14 @@ impl DamageBatch {
                 counters.prepare_next(cx, player, counters::How::Effect);
             }
         }
+        // The loyalty counters all of the event's damage to a planeswalker would remove (CR 120.3c), never more than it has.
+        for place in 0..self.dealt.len() {
+            let DamageRecipient { object, loyalty, .. } = self.dealt[place];
+            if loyalty > 0 && live(cx.s(), object) && cx.s().obj(object).zone.is(ZoneKind::Battlefield) {
+                let has = cx.s().obj(object).counters(CounterKind::Loyalty).max(0) as u32;
+                self.dealt[place].loyalty = replace::loyalty_loss(cx, object, loyalty.min(has));
+            }
+        }
         // A concession may have changed a recipient or a prohibition. Judge all of them against the same state, before any of the
         // original life, counter or marked-damage results applies.
         let mut changes = changes.into_iter().map(|(player, delta)| (player, delta, 0)).collect(); // no result of damage is life paid

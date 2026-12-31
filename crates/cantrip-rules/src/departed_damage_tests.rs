@@ -84,6 +84,7 @@ static ONCE_REDIRECT: CardDef = CardDef {
         optional: None,
         once: true,
         counted: false,
+        any_mana: false,
         becomes: false,
         whose_control: false,
         text: "",
