@@ -5047,11 +5047,15 @@ abilities ends it, and it outlives its source. `LastingRule` also captures its c
 `AttackingDoesntCauseTap` (CR 508.1f) is read as a declaration taps its attackers, of each of them before any is tapped, beside
 vigilance (CR 702.20b) but no ability: Johan's "attacking doesn't cause creatures you control to tap this combat if Johan is
 untapped", whose set asks whether Johan is still the untapped permanent it was.
-Two kinds are about what the player named may do (`LastingRuleKind::about_plays`), and so are shown beside that player and on no
+Four kinds are about what players may do (`LastingRuleKind::about_plays`), and so are shown beside that player and on no
 object. `CantBeCast` (CR 101.2, 601.3e) is read by `static_rules::spell_bans` beside the static `CardDef::spell_rules`, its set
 asked of the spell as it would be cast, face and face-down form included: Ranger-Captain of Eos's and Hope of Ghirapur's
 "can't cast noncreature spells". `CantBePlayedAsLand` (CR 305.1) is read as a land play is offered (`static_rules::land_play_barred`),
 of the face that would be played, so a modal double-faced card is still cast: Pardic Miner's "can't play lands".
+`YouChooseEachVote` and `CantSearch` are about players alone, their set asked of nothing. `CantSearch` (CR 101.2, 701.23) is read by
+`Game::may_search` beside the static `CardDef::cause_rules`, so every search, "you may search" question and search under way follows
+it: Shadow of Doubt's "players can't search libraries this turn". It bars the searcher whatever causes the search, where a
+`cause_rules` entry is asked who does.
 `AtMostOneBlocks` (CR 509.1b) is about its whole set at once and so on no one object: as blocks are declared, `static_rules::combat_groups`
 makes one group of the eligible blockers its set takes in, at most one of which may block, beside the static group rules (Mirri,
 Weatherlight Duelist's "each opponent can't block with more than one creature this combat", one rule for each opponent).
