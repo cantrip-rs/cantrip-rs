@@ -1,0 +1,11 @@
+{
+  "name": "Moira and Teshar",
+  "manaCost": "{3}{W}{B}",
+  "type": "Legendary Creature — Phyrexian Spirit Bird",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever you cast a historic spell, return target nonland permanent card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else. (Artifacts, legendaries, and Sagas are historic.)",
+  "keywords": [
+    "Flying"
+  ]
+}
