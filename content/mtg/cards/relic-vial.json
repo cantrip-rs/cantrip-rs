@@ -1,0 +1,6 @@
+{
+  "name": "Relic Vial",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}, Sacrifice a creature: Draw a card.\nAs long as you control a Cleric, this artifact has \"Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.\""
+}
