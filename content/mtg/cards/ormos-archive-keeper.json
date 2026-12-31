@@ -1,0 +1,11 @@
+{
+  "name": "Ormos, Archive Keeper",
+  "manaCost": "{4}{U}{U}",
+  "type": "Legendary Creature — Sphinx",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nIf you would draw a card while your library has no cards in it, instead put five +1/+1 counters on Ormos.\n{1}{U}{U}, Discard three cards with different names: Draw five cards.",
+  "keywords": [
+    "Flying"
+  ]
+}
