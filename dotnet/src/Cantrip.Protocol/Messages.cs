@@ -1596,6 +1596,13 @@ public sealed class SelectionVerdictView
     /// </summary>
     [Key(2)]
     public List<ViewHandle> CompleteAlone { get; set; } = [];
+
+    /// <summary>For a choice of targets, the players, by seat, that may be added beside <see cref="Addable"/>'s objects.</summary>
+    [Key(3)]
+    public List<int> AddablePlayers { get; set; } = [];
+
+    /// <summary>Whether <paramref name="pick"/> may be added, a player among targets named as <see cref="TargetMessage.Pick"/> names them.</summary>
+    public bool MayAdd(ViewHandle pick) => pick.Value < 0 ? AddablePlayers.Contains(-pick.Value) : Addable.Contains(pick);
 }
 
 /// <summary>
@@ -1603,7 +1610,8 @@ public sealed class SelectionVerdictView
 /// has picked so far, asked as the selection changes, answered with a <see cref="SelectionVerdictMessage"/>. Nothing in the
 /// game moves; the answer itself is still checked when it is given. For a <see cref="ChooseCardsPromptMessage"/>, a
 /// <see cref="SearchLibraryPromptMessage"/>, or a <see cref="ChooseTargetPromptMessage"/> with a
-/// <see cref="ChooseTargetPromptMessage.Verdict"/> (its object targets picked so far) only.
+/// <see cref="ChooseTargetPromptMessage.Verdict"/> or a <see cref="ChooseDividedTargetsPromptMessage"/> with one (its targets
+/// picked so far) only.
 /// </summary>
 [MessagePackObject]
 public sealed class CheckSelectionMessage : ClientMessage
@@ -1615,7 +1623,11 @@ public sealed class CheckSelectionMessage : ClientMessage
     [Key(1)]
     public List<ViewHandle> Selected { get; set; } = [];
 
-    public override string Describe() => $"check {RequestId}: {Selected.Count} picked";
+    /// <summary>For a choice of targets, the players among those picked, by seat.</summary>
+    [Key(2)]
+    public List<int> Players { get; set; } = [];
+
+    public override string Describe() => $"check {RequestId}: {Selected.Count + Players.Count} picked";
 }
 
 /// <summary>
@@ -1634,6 +1646,10 @@ public sealed class SelectionVerdictMessage : ServerMessage
 
     [Key(2)]
     public SelectionVerdictView Verdict { get; set; } = new();
+
+    /// <summary>The players of the selection, as they were asked.</summary>
+    [Key(3)]
+    public List<int> Players { get; set; } = [];
 
     public override string Describe() => $"verdict {RequestId}: {(Verdict.Complete ? "complete" : "incomplete")}, {Verdict.Addable.Count} addable";
 }
@@ -1817,9 +1833,9 @@ public sealed class ChooseTargetPromptMessage : PromptPayload, ISelectionPrompt
 
     /// <summary>
     /// For a slot whose targets together are judged ("any number of target creature cards that each have a different mana
-    /// value X or less", CR 601.2c): the rule's verdict on none chosen - whether that is an answer, and which object
-    /// candidates may be picked first. Every other selection of the objects among the targets is asked of the host
-    /// (<see cref="CheckSelectionMessage"/>) as for a choice of cards, and <c>GameClient.Answer</c> settles an answer with it.
+    /// value X or less", or where an effect says what must be among them, "at least one Flagbearer", CR 601.2c): the verdict on
+    /// none chosen - whether that is an answer, and which candidates may be picked first. Every other selection of targets is
+    /// asked of the host (<see cref="CheckSelectionMessage"/>) as for a choice of cards, and <c>GameClient.Answer</c> settles an answer with it.
     /// Null for a slot that asks nothing of its targets together.
     /// </summary>
     [Key(14)]
@@ -1838,8 +1854,8 @@ public sealed class ChooseTargetPromptMessage : PromptPayload, ISelectionPrompt
     [Key(16)]
     public CopyOfView CopyOf { get; set; }
 
-    /// <summary>The object candidates, in order: what the rule of the targets together judges (a player is no card to it).</summary>
-    IReadOnlyList<ViewHandle> ISelectionPrompt.Candidates => [.. Candidates.Where(candidate => !candidate.IsPlayer).Select(candidate => candidate.Object)];
+    /// <summary>The candidates, in order, a player as <see cref="TargetMessage.Pick"/> names them.</summary>
+    IReadOnlyList<ViewHandle> ISelectionPrompt.Candidates => [.. Candidates.Select(candidate => candidate.Pick)];
 
     CountKindView ISelectionPrompt.CountKind =>
         AnyNumber ? CountKindView.AnyNumber : Optional || Minimum > 0 ? CountKindView.UpTo : CountKindView.Exactly;
@@ -1875,7 +1891,7 @@ public sealed class ChooseTargetPromptMessage : PromptPayload, ISelectionPrompt
                 : MaximumTotalManaValue is { } most
                     ? TotalManaValue.FirstFitting(Candidates, ManaValues, Count, most)
                 : Verdict is { } verdict
-                    ? [.. Candidates.Where(candidate => candidate.IsPlayer || verdict.Addable.Contains(candidate.Object)).Take(Count)]
+                    ? [.. Candidates.Where(candidate => verdict.MayAdd(candidate.Pick)).Take(Count)]
                     : [.. Candidates.Take(Count)],
         };
 }
@@ -1890,7 +1906,7 @@ public sealed class ChooseTargetPromptMessage : PromptPayload, ISelectionPrompt
 /// </para>
 /// </summary>
 [MessagePackObject]
-public sealed class ChooseDividedTargetsPromptMessage : PromptPayload
+public sealed class ChooseDividedTargetsPromptMessage : PromptPayload, ISelectionPrompt
 {
     [Key(0)]
     public int Player { get; set; }
@@ -1930,6 +1946,55 @@ public sealed class ChooseDividedTargetsPromptMessage : PromptPayload
     /// </summary>
     [Key(8)]
     public bool UpTo { get; set; }
+
+    /// <summary>What an effect asks of the targets together, as <see cref="ChooseTargetPromptMessage.Words"/>; empty when nothing does.</summary>
+    [Key(9)]
+    public List<string> Words { get; set; } = [];
+
+    /// <summary>
+    /// Where an effect says what must be among the targets (CR 601.2c), the verdict on none chosen, as
+    /// <see cref="ChooseTargetPromptMessage.Verdict"/>; which of them together are an answer is asked of the host. Null otherwise.
+    /// </summary>
+    [Key(10)]
+    public SelectionVerdictView? Verdict { get; set; }
+
+    IReadOnlyList<ViewHandle> ISelectionPrompt.Candidates => [.. Candidates.Select(candidate => candidate.Pick)];
+
+    int ISelectionPrompt.Count => MaxTargets > 0 ? Math.Min(MaxTargets, Total) : Total;
+
+    CountKindView ISelectionPrompt.CountKind => CountKindView.UpTo;
+
+    SelectionVerdictView ISelectionPrompt.Verdict => Verdict ?? new SelectionVerdictView { Complete = true };
+
+    bool ISelectionPrompt.Judged => Verdict is not null;
+
+    /// <summary>
+    /// The division <paramref name="shares"/> with <paramref name="picks"/> for its targets instead (a player as
+    /// <see cref="TargetMessage.Pick"/> names them): each keeps its share and a new one gets one, what is then over or missing
+    /// taken from the largest or given to the first.
+    /// </summary>
+    public TargetsDividedAnswer Among(IReadOnlyList<ViewHandle> picks, IReadOnlyList<TargetShareMessage> shares)
+    {
+        ArgumentNullException.ThrowIfNull(picks);
+        ArgumentNullException.ThrowIfNull(shares);
+        List<TargetShareMessage> divided =
+        [
+            .. picks.Select(pick => new TargetShareMessage
+            {
+                Target = TargetMessage.Of(pick),
+                Amount = shares.FirstOrDefault(share => share.Target.Pick == pick)?.Amount ?? 1,
+            }),
+        ];
+        if (divided.Count == 0) return new TargetsDividedAnswer();
+        int total = UpTo ? Math.Min(Total, divided.Sum(share => share.Amount)) : Total;
+        divided[0].Amount += Math.Max(0, total - divided.Sum(share => share.Amount));
+        for (int over = divided.Sum(share => share.Amount) - total; over > 0; over--)
+        {
+            divided.MaxBy(share => share.Amount)!.Amount--;
+        }
+
+        return new TargetsDividedAnswer { Shares = divided };
+    }
 
     /// <summary>The whole total on the first candidate, or nothing when there is no total to divide.</summary>
     public override AnswerPayload Default() => new TargetsDividedAnswer
@@ -3214,6 +3279,16 @@ public sealed class TargetMessage
 
     [IgnoreMember]
     public bool IsPlayer => Player != 0;
+
+    /// <summary>
+    /// The target as a choice judged together picks it (<see cref="ISelectionPrompt"/>): its object's handle, or for a player
+    /// their seat below zero, which no handle is. Only ever within a client: the wire names a player by seat.
+    /// </summary>
+    [IgnoreMember]
+    public ViewHandle Pick => IsPlayer ? new ViewHandle(-Player) : Object;
+
+    /// <summary>The target <paramref name="pick"/> names (<see cref="Pick"/>).</summary>
+    public static TargetMessage Of(ViewHandle pick) => pick.Value < 0 ? new() { Player = -pick.Value } : new() { Object = pick };
 }
 
 /// <summary>The active player must discard down to their maximum hand size (CR 514.1).</summary>

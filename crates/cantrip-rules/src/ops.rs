@@ -5946,7 +5946,7 @@ fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: Pl
                     let replacing = Retargeting { index: index as u32, current, copy: copy.then_some(item.kind) };
                     let ask = RequestKind::ChooseTarget { replacing: Some(replacing), label, slot_player, source: asked_about,
                         purpose: Purpose::Targets, candidates, optional: true, least: 0, count: 1,
-                        any_number: false, together: None, ability };
+                        any_number: false, together: None, ability, obliged: None };
                     match cx.ask_anew(chooser, ask, false)? {
                         Some(Answer::Targets(chosen)) => targets[index] = chosen.first().copied().unwrap_or(current),
                         Some(_) => {}
@@ -6132,7 +6132,7 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget)
                     optional: false,
                     least: 1,
                     count: 1,
-                    any_number: false,
+                    any_number: false, obliged: None,
                 };
                 match cx.ask_anew(chooser, ask, false)? {
                     None => continue 'anew,
@@ -6236,7 +6236,7 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
                 optional: false,
                 least: 1,
                 count: 1,
-                any_number: false,
+                any_number: false, obliged: None,
             };
             match cx.ask_anew(chooser, ask, false)? {
                 // What can be changed is worked out again, as in `change_target`.
@@ -8446,7 +8446,7 @@ pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
         candidates,
         optional: true,
             least: 0,
-        any_number: true,
+        any_number: true, obliged: None,
     };
     let Answer::Targets(chosen) = cx.ask_core(player, ask, false)? else {
         cx.emit(Event::Proliferated { player });
@@ -8907,7 +8907,7 @@ pub(crate) fn choose_entering_combat(cx: &mut Cx, id: ObjectId, controller: Play
                 optional: false,
                 least: 1,
                 count: 1,
-                any_number: false,
+                any_number: false, obliged: None,
             };
             match cx.ask_rule(controller, ask) {
                 Ok(Some(Answer::Targets(t))) => Some(t.first().copied().unwrap_or(first)),

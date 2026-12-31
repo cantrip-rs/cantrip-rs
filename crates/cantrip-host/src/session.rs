@@ -638,6 +638,10 @@ impl Session {
     /// handles, which it leaves as they are: what an AI seat falls back to.
     pub fn default_payload(&self) -> Option<AnswerPayload> {
         let request = self.pending()?;
+        // Targets an effect demands something of (CR 601.2c) are found by the rules: the prompt alone doesn't tell.
+        if let Some(answer) = first_obliged_answer(&self.game, &request) {
+            return Some(self.payload(&answer, &request).0);
+        }
         let mut scratch = self.handles[request.player.index()].clone();
         prompt(&self.game, &request, &mut scratch).ok().map(|(p, _)| p.default_answer())
     }
@@ -991,7 +995,10 @@ impl Session {
     /// collecting evidence or crafting), says of the cards `selected` so far, as the seat's handles name them: whether they are
     /// an answer (`Complete`) and which further cards may be added (`Addable`). The client asks it as its player picks; the
     /// game does not move, and the answer itself is still checked when it is given.
-    pub fn check(&mut self, request_id: u32, seat_number: i32, selected: &[ViewHandle]) -> Result<Value, Rejection> {
+    ///
+    /// A choice of targets judged together (CR 601.2c) is asked so too, the targets that are players among them named by seat
+    /// in `players`, and those that may be added in `AddablePlayers`.
+    pub fn check(&mut self, request_id: u32, seat_number: i32, selected: &[ViewHandle], players: &[i32]) -> Result<Value, Rejection> {
         let Some(request) = self.pending().filter(|r| r.id == request_id) else {
             return Err(Rejection::new("StaleReply", format!("request {request_id} is not outstanding")));
         };
@@ -999,6 +1006,17 @@ impl Session {
             return Err(Rejection::new("NotYourTurnToAnswer", format!("request {request_id} belongs to seat {}", seat(answering(&self.game, &request)))));
         }
         let space = &mut self.handles[answering(&self.game, &request).index()];
+        if matches!(request.kind, RequestKind::ChooseTarget { .. } | RequestKind::ChooseDividedTargets { .. }) {
+            let named = players.iter().map(|&p| TargetMessage::player(p)).chain(selected.iter().map(|&h| TargetMessage::object(h)));
+            let targets = named
+                .map(|t| crate::answer::target(space, &self.game, &t))
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|_| Rejection::new("UnknownHandle", "a target names nothing this seat can see".to_string()))?;
+            return match crate::prompt::target_verdict_of(&self.game, &request, &targets, space) {
+                Some(verdict) => Ok(json!({ "Complete": verdict.complete, "Addable": verdict.addable, "AddablePlayers": verdict.addable_players })),
+                None => Err(Rejection::new("IllegalAnswer", format!("request {request_id} judges no targets together"))),
+            };
+        }
         let mut ids = Vec::with_capacity(selected.len());
         for &h in selected {
             match space.object(h) {

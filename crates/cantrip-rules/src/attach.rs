@@ -315,7 +315,7 @@ pub(crate) fn choose_among_hosts(cx: &mut Cx, aura: ObjectId, controller: Player
                 optional: false,
                 least: 1,
                 count: 1,
-                any_number: false,
+                any_number: false, obliged: None,
             };
             match cx.ask_told(controller, ask)? {
                 Answer::Targets(t) if t.len() == 1 => HostChoice::Host(t[0]),

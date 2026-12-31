@@ -4579,6 +4579,19 @@ pub type FaceUpBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// would be suspected.
 pub type SuspectBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that says what an opponent of its controller must choose as they choose targets as part of casting a spell or
+/// activating an ability they control (CR 601.2c, 602.2b): at least one permanent of those it is true for, "if able" ("that player
+/// must choose at least one Flagbearer on the battlefield if able", `cantrip_mechanics::targets::FLAGBEARERS_FIRST`). The core
+/// asks it of the whole announcement, over all its slots, and has as many such effects obeyed as can be
+/// (`cantrip_rules`' `target_demands`).
+#[derive(Clone, Copy)]
+pub struct TargetDemand {
+    /// Whether the permanent is one of them, judged as it is now.
+    pub among: fn(&dyn Query, &Asker, ObjectId) -> bool,
+    /// What it asks of the targets, as a caption puts it after the noun: "with at least one Flagbearer".
+    pub words: &'static str,
+}
+
 /// A static ability that says permanents can't transform (CR 101.2, 701.27): true for a permanent that can't, judged as it is
 /// now. "Can't" beats the instruction to transform it, day and night turning it over (CR 702.145c), and converting it (CR
 /// 701.28g); entering the battlefield transformed is no transformation (CR 712.11a) and is untouched. It is the source's
@@ -5703,6 +5716,8 @@ pub struct CardDef {
     /// Its static abilities that say permanents can't become suspected (CR 701.60, 101.2), while it is on the battlefield
     /// with its abilities: Airtight Alibi's "enchanted creature ... can't become suspected". See `SuspectBan`.
     pub suspect_bans: &'static [SuspectBan],
+    /// What an opponent must choose among their targets if able (`TargetDemand`): Standard Bearer.
+    pub target_demands: &'static [TargetDemand],
     /// Its static abilities that say permanents can't transform (CR 101.2, 701.27), while it is on the battlefield with its
     /// abilities: Immerwolf's "non-Human Werewolves you control can't transform". See `TransformBan`.
     pub transform_bans: &'static [TransformBan],
@@ -6041,6 +6056,7 @@ impl CardDef {
         regeneration_bans: &[],
         face_up_bans: &[],
         suspect_bans: &[],
+        target_demands: &[],
         transform_bans: &[],
         untap_bans: &[],
         untap_limits: &[],
@@ -6518,6 +6534,7 @@ rule_lists! {
         CantBecomeUntapped => |d| d.cant_become_untapped.len(),
         FaceUpBans => |d| d.face_up_bans.len(),
         SuspectBans => |d| d.suspect_bans.len(),
+        TargetDemands => |d| d.target_demands.len(),
         TransformBans => |d| d.transform_bans.len(),
         SacrificeBans => |d| d.sacrifice_bans.len(),
         RegenerationBans => |d| d.regeneration_bans.len(),

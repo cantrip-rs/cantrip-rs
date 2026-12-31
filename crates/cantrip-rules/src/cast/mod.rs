@@ -48,7 +48,7 @@ use crate::permissions::{
 };
 use crate::resolve::announced_x;
 use crate::targets::{
-    announce_divided, choose_slots, mode_specs, optional_cost_paid, set_item_targets, targets_with_way,
+    announce_divided, choose_slots, choose_slots_after, mode_specs, optional_cost_paid, set_item_targets, targets_with_way,
 };
 
 /// "The next spell you cast this turn can't be countered" (CR 611.2c, 601.2, 701.5a): each such effect of `player` marks
@@ -231,7 +231,7 @@ pub(crate) fn cast(
     // The card's own id where it is cast as itself; a face's is looked up.
     let face = if std::ptr::eq(def, whole) { printed } else { cx.card_id(def) };
     // Whether its target was announced with the action, judged in the position it was offered in.
-    let with_the_cast = targets_with_way(cx, printed, def, way);
+    let with_the_cast = targets_with_way(cx, player, printed, def, way);
     // The cost of the way it is cast by and what every cast by it owes besides (CR 601.2b-f, 118.8, 118.9), as the menu row
     // reckons them (`cast_way_costs`): what is paid rather than the mana cost, and the life paid with it.
     let Some(WayCosts { instead, life, cost: way_cost, extra: owed }) =
@@ -855,16 +855,14 @@ pub(crate) fn cast(
         for spliced in spliced {
             let specs = cx.card(spliced).spell.map_or(&[][..], |s| s.targets);
             if !specs.is_empty() {
-                let (chosen, chosen_of) = choose_slots(cx, player, spell, None, specs, counted, optional_cost_paid(&item), announced_x(&item), None)?;
-                of.extend(chosen_of.iter().map(|&s| next + s));
+                let (chosen, chosen_of) = choose_slots_after(cx, player, spell, None, specs, counted, optional_cost_paid(&item), announced_x(&item), None, &[], next)?;
+                of.extend(chosen_of);
                 all.extend(chosen);
+                set_item_targets(cx, &all, &of);
             }
             next += specs.len() as u8;
         }
-        if all.len() != targets.len() {
-            targets = all;
-            set_item_targets(cx, &targets, &of);
-        }
+        targets = all;
     }
 
     // CR 601.2c: each target becomes the target of this spell's own stack item now, and what triggers on that triggers at this

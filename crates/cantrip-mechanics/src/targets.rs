@@ -1707,6 +1707,15 @@ fn planeswalker_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> b
 
 /// "Target planeswalker you control" (CR 115.1, 109.5). Equip planeswalker (Luxior, Giada's Gift) and Compel Brutality print it.
 pub const PLANESWALKER_YOU_CONTROL: TargetSpec = target(planeswalker_you_control_filter);
+fn a_flagbearer(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Flagbearer))
+}
+
+/// "While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player
+/// must choose at least one Flagbearer on the battlefield if able" (CR 601.2c, 602.2b): any player's Flagbearer will do, the one that
+/// says so or another. Standard Bearer and Coalition Honor Guard print it.
+pub const FLAGBEARERS_FIRST: TargetDemand = TargetDemand { among: a_flagbearer, words: "with at least one Flagbearer" };
+
 /// "Target artifact or creature you control" (CR 115.1, 205.2a). Concerted Care, Oko, Thief of Crowns (the permanent it exchanges),
 /// Ozolith, the Shattered Spire and Three Steps Ahead print it.
 pub const ARTIFACT_OR_CREATURE_YOU_CONTROL: TargetSpec = target(artifact_or_creature_you_control_filter);

@@ -1177,6 +1177,9 @@ public sealed class Decisions
             prompt.ForPlayer == 0 ? "an opponent" : GameText.Seat(client, prompt.ForPlayer),
             StringComparison.Ordinal);
 
+    /// <summary>What is asked of the targets together ("with different mana values", "with at least one Flagbearer").</summary>
+    private static string Together(List<string> words) => words.Count == 0 ? string.Empty : $" Choose targets {string.Join(", ", words)}.";
+
     private AnswerPayload Target(GameClient client, ChooseTargetPromptMessage prompt)
     {
         if (prompt.Candidates.Count == 0)
@@ -1218,7 +1221,7 @@ public sealed class Decisions
                 prompt.Candidates,
                 prompt.Count,
                 least: prompt.Optional ? 0 : prompt.Minimum > 0 ? prompt.Minimum : prompt.Count,
-                what: $"{GameText.Named(client, prompt.Ability)} {what}" + (prompt.Text.Length > 0 ? $": {Slot(client, prompt)}." : ".") + total);
+                what: $"{GameText.Named(client, prompt.Ability)} {what}" + (prompt.Text.Length > 0 ? $": {Slot(client, prompt)}." : ".") + (total.Length > 0 ? total : Together(prompt.Words)));
 
         if (prompt.MaximumTotalManaValue is { } most)
         {
@@ -1256,7 +1259,7 @@ public sealed class Decisions
             prompt.Candidates,
             most,
             least: prompt.Optional ? 0 : 1,
-            what: $"{GameText.Named(client, prompt.Ability)} divides {prompt.Total} among its targets: \"{prompt.Text}\".");
+            what: $"{GameText.Named(client, prompt.Ability)} divides {prompt.Total} among its targets: \"{prompt.Text}\"." + Together(prompt.Words));
 
         if (chosen.Count == 0)
         {

@@ -4128,7 +4128,7 @@ public sealed class FixtureTransport : IGameTransport
         if (message is CheckSelectionMessage check
             && _prompts.FirstOrDefault(prompt => prompt.RequestId == check.RequestId)?.Prompt is ISelectionPrompt asked)
         {
-            _verdicts.Add(new SelectionVerdictMessage { RequestId = check.RequestId, Selected = check.Selected, Verdict = StandInVerdict(asked, check.Selected) });
+            _verdicts.Add(new SelectionVerdictMessage { RequestId = check.RequestId, Selected = check.Selected, Players = check.Players, Verdict = StandInVerdict(asked, [.. check.Selected, .. check.Players.Select(player => new ViewHandle(-player))]) });
         }
 
         if (message is CheckAttacksMessage attacks
@@ -4255,10 +4255,11 @@ public sealed class FixtureTransport : IGameTransport
     {
         ArgumentNullException.ThrowIfNull(asked);
         ArgumentNullException.ThrowIfNull(selected);
-        bool among = selected.Distinct().Count() == selected.Count && selected.All(asked.Verdict.Addable.Contains);
+        bool among = selected.Distinct().Count() == selected.Count && selected.All(asked.Verdict.MayAdd);
         int n = selected.Count;
         bool room = asked.CountKind == CountKindView.AnyNumber || n < asked.Count;
         List<ViewHandle> addable = room ? [.. asked.Verdict.Addable.Where(card => !selected.Contains(card))] : [];
+        List<int> players = room ? [.. asked.Verdict.AddablePlayers.Where(player => !selected.Contains(new ViewHandle(-player)))] : [];
         bool complete = among && asked.CountKind switch
         {
             CountKindView.Exactly => n == asked.Count,
@@ -4274,7 +4275,7 @@ public sealed class FixtureTransport : IGameTransport
             complete &= n >= cards.Minimum && Sum(cards.Powers) >= cards.MinimumPower && Sum(cards.ManaValues) >= cards.MinimumManaValue;
         }
 
-        return new SelectionVerdictView { Complete = complete, Addable = addable };
+        return new SelectionVerdictView { Complete = complete, Addable = addable, AddablePlayers = players };
     }
 
     public IReadOnlyList<ServerMessage> Receive()

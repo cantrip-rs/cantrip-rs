@@ -13,6 +13,7 @@ mod mana;
 mod pay;
 mod permissions;
 mod special;
+mod target_demands;
 mod targets;
 mod x_rules;
 #[cfg(test)]
@@ -637,7 +638,7 @@ use cantrip_state::{Frame, FrameKind, Mark, Rng, SecretChoice};
 pub use advice::{activation_alternative, activation_costs, cast_face_of, cast_total, describe, lasting_way_text, granted_cast_cost, life_for_cast, option_costs, OptionCosts, Advice, looks_payable, looks_payable_with_mana_to_spare, advice_copies, sacrifices_for_reduction, most_affordable_x, replaced_mana_yields, worked_out_mana_yields, options_with_mana_to_spare, payment_mana_options_with_mana_to_spare, spend_as_though_now};
 pub use permissions::{exile_cast_texts, permission_taken};
 pub use special::{mana_special_action, own_special_actions, own_special_action_cost, OwnSpecialAction, revealed_companion, special_action_costs};
-pub use validate::{as_asked, check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, first_choices, attack_targets};
+pub use validate::{as_asked, check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, target_verdict, first_obliged_answer, first_choices, attack_targets};
 pub use turn::eligible_companions;
 pub use layers::{ApplyContract, apply_contract_check, chars, control_order, live, summoning_sick};
 
@@ -6367,6 +6368,9 @@ mod non_target_attachment_tests;
 
 #[cfg(test)]
 mod attach_as_though_tests;
+
+#[cfg(test)]
+mod target_demands_tests;
 
 #[cfg(test)]
 mod copy_retarget_tests;

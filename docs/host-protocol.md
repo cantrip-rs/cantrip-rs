@@ -259,9 +259,13 @@ request, so a client reacts only to the error of its own check. Version 203.
 different mana values", "with mana value 3 or less") and its `Verdict` on none chosen over the object candidates; a rule that
 keeps a running total of mana value still sends `MaximumTotalManaValue` and `ManaValues` beside them, display alone. Every
 other selection of the objects among the targets picked is checked as a choice of cards is - `CheckSelectionMessage` with
-their handles, answered with `SelectionVerdictMessage` - a player among the targets being no card to the rule.
-`GameClient.Answer` settles a `TargetsChosenAnswer` to such a prompt with the host before it sends it, the players chosen
-kept as they are. `Verdict` is null for a slot that asks nothing of its targets together. Version 210.
+their handles, answered with `SelectionVerdictMessage` - and with the players among them named by seat in `Players`, those that
+may be added being the verdict's `AddablePlayers`: a player is no card to a rule of the targets together, but is one of the
+targets. A prompt whose targets an effect demands something of (CR 601.2c: "that player must choose at least one Flagbearer on
+the battlefield if able") carries what it asks in `Words` ("with at least one Flagbearer") and its `Verdict` the same way, and so does
+a `ChooseDividedTargetsPromptMessage`, whose targets are then checked without their shares. `GameClient.Answer` settles a
+`TargetsChosenAnswer` or a `TargetsDividedAnswer` to such a prompt with the host before it sends it. `Verdict` is null for a slot
+that asks nothing of its targets together. Version 210; the players, the demands and the divided targets, 282.
 
 **Checking a declaration of attackers.** A declaration of attackers (`DeclareAttackersPromptMessage`) is judged the same way, by
 the engine's one validator (`AttackRules::judge`, `crates/cantrip-state/src/attacks.rs`): each attacker eligible and attacking

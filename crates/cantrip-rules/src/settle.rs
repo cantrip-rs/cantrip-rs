@@ -689,7 +689,7 @@ fn choose_trigger_targets_after(
             // slot has a legal choice for, and its filter asks about them, as for a spell (`targets::opponent_choosing`).
             let slot_player = if spec.opponent_chooses {
                 let decided = crate::targets::decide_opponent_choosing(cx, &asker, *opponent, false, "chooses its targets", &|cx, p| {
-                    let own = crate::resolve::Given { q: cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
+                    let own = crate::resolve::Given { q: cx, earlier: &[], reads_earlier: Default::default(), subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
                     let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates_for(cx, Some(p)));
                     crate::targets::enough_together(&own, &asker, &together, &candidates, spec.bounds(counted).0)
                 })?;
@@ -716,7 +716,7 @@ fn choose_trigger_targets_after(
                     })
                 });
             }
-            let own = crate::resolve::Given { q: &*cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
+            let own = crate::resolve::Given { q: &*cx, earlier: &[], reads_earlier: Default::default(), subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
             let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates);
             let (least, most) = spec.bounds(counted);
             if !crate::targets::enough_together(&own, &asker, &together, &candidates, least) {
@@ -774,7 +774,7 @@ fn choose_trigger_targets_after(
                 count,
                 // "Any number of targets" (CR 115.1d) is said so, not as "up to" the candidates there are.
                 any_number: spec.is_any_number(),
-                together,
+                together, obliged: None,
             };
             // Its label reads in the words of the text it is put on the stack with (`Request::words`).
             if let Answer::Targets(chosen) = cx.ask_core_in(chooser, ask, false, text.map(|(_, words)| words))? {
@@ -2168,11 +2168,11 @@ fn that_mana_spent(cx: &Cx, rider: u32, event: &Event) -> u32 {
 /// the `event_subject` (CR 603.7c), and so does a "when [event]" one (`WhenEvent`) made about a player.
 pub(crate) fn delayed_fires(q: &dyn Query, d: &cantrip_state::Delayed, t: &TriggeredDef, asker: &Asker, event: &Event) -> Option<Fired> {
     let about = if d.when == DelayedWhen::ThisTurn || d.watched_player().is_some() { d.subject } else { Target::None };
-    let own = crate::resolve::Given { q, earlier: &[], subject: about, slot_player: None, gift: false, x: None, data: [u32::MAX; 2],
+    let own = crate::resolve::Given { q, earlier: &[], reads_earlier: Default::default(), subject: about, slot_player: None, gift: false, x: None, data: [u32::MAX; 2],
         text: d.words.map(|w| (d.watched(), w)), chosen: d.chosen, members: d.members };
     if d.when.watching() {
         let source_asker = Asker { source: d.source, ..*asker };
-        let source_text = crate::resolve::Given { text: d.words.map(|w| (d.source, w)), ..own };
+        let source_text = crate::resolve::Given { text: d.words.map(|w| (d.source, w)), reads_earlier: Default::default(), ..own };
         if t.only_if.is_some_and(|c| !c(&source_text, &source_asker))
             || t.condition.is_some_and(|c| !c(&source_text, &source_asker)) { return None; }
         t.condition_matches(&own, asker, event)
@@ -2300,6 +2300,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                     let asker = Asker { asks: Asking::Ability(AbilityInstance::new(d.ability, d.acquired)), source: d.watched(), controller: d.controller, by: delayed_link(cx, &d) };
                     // Its text is the one that created it (`Delayed::words`, CR 603.7, 113.7a), its source's now notwithstanding.
                     let given = crate::resolve::Given {
+                        reads_earlier: Default::default(),
                         q: &*cx,
                         earlier: &[],
                         subject: Target::None,

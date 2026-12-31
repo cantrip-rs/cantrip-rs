@@ -609,6 +609,17 @@ pub struct Retargeting {
     pub copy: Option<StackKind>,
 }
 
+/// An effect says what must be among the targets a player chooses ("while an opponent is choosing targets ... that player must choose
+/// at least one Flagbearer on the battlefield if able", CR 601.2c), and the question's targets can matter to it: which sets of
+/// them are answers is the core's to judge (`cantrip_rules::target_verdict`), over the whole announcement.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct Obliged {
+    /// What is demanded, as a caption puts it after the noun: "with at least one Flagbearer".
+    pub words: &'static str,
+    /// The targets each slot before this one chose, an "up to" that chose nothing none.
+    pub chosen: Vec<Vec<Target>>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum RequestKind {
     /// Choose which currently payable operation of a cost to pay next (CR 601.2h).
@@ -745,6 +756,9 @@ pub enum RequestKind {
         /// question not about something on the stack - nor for a copy whose targets are chosen as it is made (CR 707.10c),
         /// which is on no stack yet: `replacing`'s `copy` and the question's `label` say the targets are the copy's.
         ability: Option<u32>,
+        /// What else the targets chosen here must be, for the spell or activated ability being announced (`Obliged`). None for nearly
+        /// every question. A question for one target is under none: its candidates are those it may be.
+        obliged: Option<Box<Obliged>>,
     },
     /// One or more of these labelled options (a pile, a mode), by index.
     /// `count` to `at_most` of them when `at_most` is more than `count` (zero `count` is "up to"). `affordable` is
@@ -800,8 +814,9 @@ pub enum RequestKind {
     ///
     /// `trigger` is the triggered ability that divides, with the words its text has as it is put on the stack (CR 603.3,
     /// 113.7a), for a request that asks before the ability is on the stack (CR 603.3d): what a client reads to say what is
-    /// divided. None for a spell or an activated ability, which is on the stack as it is announced (CR 601.2a, 602.2a).
-    ChooseDividedTargets { source: ObjectId, candidates: Vec<Target>, total: u32, up_to: bool, max_targets: u32, optional: bool, trigger: Option<(AbilityRef, Words)> },
+    /// divided. None for a spell or an activated ability, which is on the stack as it is announced (CR 601.2a, 602.2a). `obliged` is as
+    /// for `ChooseTarget`.
+    ChooseDividedTargets { source: ObjectId, candidates: Vec<Target>, total: u32, up_to: bool, max_targets: u32, optional: bool, trigger: Option<(AbilityRef, Words)>, obliged: Option<Box<Obliged>> },
     /// Declare attackers (CR 508.1): any of `eligible`, each at one of `players`; `requirements` are the requirements on
     /// the declaration (CR 508.1d), counted and judged by `AttackRules::judge`.
     /// Who attacks what (CR 508.1): each attacker names a player, a planeswalker a defending player controls, or a battle a defending player protects (`battles`,
@@ -2424,7 +2439,7 @@ mod size_tests {
         let search = |rule: Selection| RequestKind::SearchLibrary { source, library: Vec::new(), rule: Box::new(rule), destination: SearchDestination::Hand, zones: ZoneKinds::NONE };
         let target = |label: &'static str, replacing: Option<Retargeting>| RequestKind::ChooseTarget {
             source, purpose: Purpose::Targets, candidates: Vec::new(), optional: false, least: 1, count: 1, any_number: false,
-            label, slot_player: None, together: None, replacing, ability: None,
+            label, slot_player: None, together: None, replacing, ability: None, obliged: None,
         };
         let any = Selection::new(Count::UpTo(1));
         assert_eq!(choose(any.clone().called("Elf"), Purpose::Choose).worded_by(), Some(source));

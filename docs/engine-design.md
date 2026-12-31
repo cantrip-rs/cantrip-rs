@@ -398,6 +398,19 @@ and Secret Tunnel's rulings). Every part is downward-closed
 keep the choice legal. The client keeps a total's running total in the caption (`Tally`), shows the rule's words, and offers
 only the candidates the host's verdict on those picked says may be added.
 
+"While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player
+must choose at least one Flagbearer on the battlefield if able" (CR 601.2c, 602.2b) is `CardDef::target_demands`: which
+permanents one must be chosen of. It binds the whole announcement, not a slot, so `target_demands::Announcement` lays out every
+slot of the item on the stack - its modes', a divided one's, each opponent's, each spliced card's - and searches them: an announcement
+is acceptable if no other with as many targets in each slot (the numbers are announced first) obeys more such effects, the most
+that can be being obeyed (`acceptable`, the one place that says so). As `targets::choose_slots` and `ask_divided` reach a slot,
+`narrow` leaves it the candidates some acceptable announcement has beside what was chosen, and a question for several targets
+carries what is asked and what the slots before it chose (`Obliged`), by which the validator (`target_verdict`) says of any part of a choice whether it
+is an answer and what may be added. A filter that read the earlier slots' choices is told by `Given::reads_earlier`, so only slots that
+do are searched target by target. A target announced with the action is narrowed as the action is offered (`narrow_options`), and asked for after the
+splicing instead where a spliced card could be what obeys (`wait_for_splice`). A triggered ability's targets, a copy's new ones and changed ones (CR
+115.7) go other ways and are never held to it. With no such ability on the battlefield all of it is one look at the layers' sources.
+
 "Target [thing] of an opponent's choice" (CR 601.7, 602.3) is `TargetSpec::of_an_opponents_choice`: the slot is never
 announced with the action (`targets_with_action`), and as `targets::choose_slots` reaches it the controller's opponent is
 asked it - the one the controller picks where there are several (CR 601.7a, 602.3a, `opponent_choosing`), who cannot take
