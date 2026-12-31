@@ -1,0 +1,56 @@
+# Nalfeshnee: Bonecrusher Giant's Stomp is cast from hand (no trigger), then the Giant from exile. It is copied, the copy a token
+# with haste that is sacrificed at the next end step; the original Giant stays.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Black Lotus
+Nalfeshnee
+Bonecrusher Giant
+Island x14
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Nalfeshnee.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Bonecrusher Giant.Cast(Ability: Stomp; Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Exile.Bonecrusher Giant.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bonecrusher Giant#1.Token = true
+? Bot1.Battlefield.Bonecrusher Giant#1.Keywords = Haste
+? Bot1.Battlefield.Bonecrusher Giant#2.Keywords = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Bonecrusher Giant.Token = (absent)
+Bot1.Battlefield.Bonecrusher Giant#2 = (absent)

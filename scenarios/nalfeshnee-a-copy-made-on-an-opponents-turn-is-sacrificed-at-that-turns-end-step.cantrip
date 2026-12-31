@@ -1,0 +1,57 @@
+# Nalfeshnee: Brazen Borrower, on an adventure since turn 3, is cast from exile with flash on Bot2's turn. "The end step" is any
+# player's: the token copy is sacrificed at the end of Bot2's turn, and the original stays.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Black Lotus
+Nalfeshnee
+Brazen Borrower
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Nalfeshnee.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Brazen Borrower.Cast(Memnite; Ability: Adventure)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Exile.Brazen Borrower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brazen Borrower#1.Token = true
+? Bot1.Battlefield.Brazen Borrower#2.Token = (absent)
+[T7 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Brazen Borrower.Token = (absent)
