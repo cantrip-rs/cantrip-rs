@@ -2159,6 +2159,9 @@ among those cards"), judged of the spell the card would be cast as - the face, a
 The spells it casts may cost less generic mana (`PlayGrant::less`, CR 601.2f, 118.7a: Urianger Augurelt's "spells you cast this way cost
 {2} less to cast"): an effect of its own among the spell's cost changes (`Game::cast_changes`), of that permission's casts alone. So is the
 affinity for artifacts one gives the spell (`PlayGrant::affinity_for_artifacts`, CR 702.41a-b: Chiss-Goria, Forge Tyrant).
+"You may play one of those cards" and "up to two of those cards" (March of Reckless Joy) are a permission for each card, which name
+their group and how many of it may still be played (`PlayGrant::among`): a play by one of them takes one off for the group
+(`GameState::permission_group_played`, undone with the journal as the cast is), and the last ends the rest.
 One ability may give two permissions for one card on terms that differ, told apart by `Grant::nth`: Nahiri, Forged in Fury's "you may play
 that card" and "you may cast Equipment spells this way without paying their mana costs" are two ways to cast an Equipment card.
 A spell cast by a permission may be paid for with life equal to its mana value rather than its mana cost

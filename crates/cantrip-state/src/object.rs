@@ -4,6 +4,8 @@
 mod carry;
 mod counters;
 
+use std::num::NonZeroU32;
+
 use crate::vocab::*;
 use counters::Counters;
 
@@ -3397,14 +3399,44 @@ pub struct PlayGrant {
     pub waterbend: bool,
     /// The cost it is cast for is a foretell cost (CR 702.143a), and which.
     pub foretell: Foretell,
-    /// "You may play one of those cards", "you may cast a spell from among those cards" (CR 601.3, 611.2a): the cards one
-    /// instruction names, in any zone, each with a permission of its own that names the first of them here, an object no other
-    /// group has (CR 400.7). The first card played by one of the group's permissions ends them all; a card of the group played by
-    /// something else ends only its own, as it moves. None where nothing limits how many are played. "[A card] exiled with
-    /// [this]", which reaches cards exiled later, is `Playable::ExiledWith`.
-    pub one_of: Option<ObjectId>,
+    /// "You may play one of those cards", "you may cast a spell from among those cards", "you may play up to two of those cards"
+    /// (CR 601.3, 611.2a): the cards one instruction names, in any zone, each with a permission of its own that names their group
+    /// here, and how many of them may still be played by it (`Among`). None where nothing limits how many are played. "[A card]
+    /// exiled with [this]", which reaches cards exiled later, is `Playable::ExiledWith`.
+    pub among: Option<Among>,
     /// Which spells it lets the card be cast as (CR 601.3e): any, or those of some quality.
     pub spells: SpellsAllowed,
+}
+
+/// The group a permission for some of several cards belongs to (`PlayGrant::among`), the same in each permission of the group. A card
+/// played by one of them takes one off what is left for all, and the last ends them all (`use_up_permission`); a card of the group
+/// played by something else ends only its own, as it moves.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Among {
+    /// The first of the cards: an object no other group has (CR 400.7), which tells the group from every other.
+    pub first: ObjectId,
+    /// How many of the cards may still be played. Never 0: the last one played ends the group. (So an `Option<Among>` takes the
+    /// eight bytes an `Option<ObjectId>` does.)
+    pub left: NonZeroU32,
+}
+
+const _: () = assert!(size_of::<Option<Among>>() == size_of::<Option<ObjectId>>());
+
+impl Among {
+    /// "One of those cards": the group whose first card is `first`.
+    pub const fn one(first: ObjectId) -> Among {
+        Among { first, left: NonZeroU32::MIN }
+    }
+
+    /// "Up to two of those cards" (March of Reckless Joy).
+    pub const fn up_to_two(first: ObjectId) -> Among {
+        Among { first, left: NonZeroU32::MIN.saturating_add(1) }
+    }
+
+    /// The group once one more of its cards has been played, none where that was the last.
+    pub fn one_played(self) -> Option<Among> {
+        NonZeroU32::new(self.left.get() - 1).map(|left| Among { left, ..self })
+    }
 }
 
 /// The spells a permission lets a card be cast as, judged on the spell that would be cast - the face of it (CR 709.3a, 712.6a, 716.3a), face
@@ -3571,7 +3603,7 @@ impl PlayGrant {
     /// "It becomes plotted" (CR 702.170a, 702.170d): its owner may cast it without paying its mana cost, as a sorcery, on a later turn.
     pub const PLOT: PlayGrant = PlayGrant { instead: Some(ManaCost::ZERO), later_turns: true, sorcery_speed: true, ..PlayGrant::CAST };
     /// "You may cast it": for as long as it stays where it is, for its mana cost.
-    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, colorless_as_any_color: false, more: 0, less: 0, affinity_for_artifacts: false, later_turns: false, flashback: false, harmonize: false, gained: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, one_of: None, spells: SpellsAllowed::Any };
+    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, colorless_as_any_color: false, more: 0, less: 0, affinity_for_artifacts: false, later_turns: false, flashback: false, harmonize: false, gained: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, among: None, spells: SpellsAllowed::Any };
 
     /// Whether it is an ability its card was given: flashback or harmonize (CR 702.34a, 702.180a), or one its text says it gains.
     pub fn is_an_ability(&self) -> bool {
