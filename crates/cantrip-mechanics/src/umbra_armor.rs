@@ -56,3 +56,35 @@ pub const UMBRA_ARMOR: ReplacementDef = replacement(
 )
 .then(heal_it_and_destroy_this)
 .by_rule();
+
+fn applies_while_you_control_it(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    applies(q, asker, proposal) && matches!(proposal, Proposal::ZoneChange(z) if q.controller(z.object) == asker.controller)
+}
+
+/// "As long as another player controls enchanted creature, ... Otherwise, this Aura has umbra armor": `UMBRA_ARMOR`, which the Aura
+/// has only while its own controller controls what it enchants. Dog Umbra prints it.
+pub const UMBRA_ARMOR_ON_YOUR_CREATURE: ReplacementDef = ReplacementDef { applies: applies_while_you_control_it, ..UMBRA_ARMOR };
+
+/// "Sacrifice this Aura and that land gains indestructible until end of turn": the Aura's controller sacrifices it, even one that is
+/// indestructible, where umbra armor has it destroyed; the damage marked on the land stays.
+fn sacrifice_this_and_it_gains_indestructible(g: &mut dyn Game, asker: &Asker, parts: &[Replaced]) -> Vec<Together> {
+    instruction(g, |g| {
+        for part in parts {
+            if let Proposal::ZoneChange(z) = part.before {
+                crate::effects::gain_indestructible_until_end_of_turn(g, asker.source, z.object);
+            }
+        }
+    });
+    vec![Together::Sacrifice { player: asker.controller, permanent: asker.source }]
+}
+
+/// "If enchanted land would be destroyed, instead sacrifice this Aura and that land gains indestructible until end of turn" (CR
+/// 614.1a): as umbra armor, it replaces a destruction, by an effect or by lethal damage (CR 704.5g-h), and no sacrifice (the
+/// rulings). Crackling Emergence and Harmonious Emergence print it.
+pub const SACRIFICED_FOR_INDESTRUCTIBLE: ReplacementDef = replacement(
+    ReplacementKind::ZoneChange,
+    applies,
+    not_destroyed,
+    "this Aura is sacrificed instead and the enchanted land gains indestructible until end of turn",
+)
+.then(sacrifice_this_and_it_gains_indestructible);

@@ -150,6 +150,33 @@ pub fn enters_if_you_sacrifice_two_untapped_lands(g: &mut dyn Game, entering: &m
     Ok(())
 }
 
+/// "If this land would enter, sacrifice a [land type] instead. If you do, put this land onto the battlefield. If you don't, put it
+/// into its owner's graveyard." (CR 614.1a, 614.12a): no "may", so a player who controls one sacrifices one, choosing only which
+/// (CR 701.21a), before the land moves and whatever puts it onto the battlefield (the rulings of 2004-10-04); the land itself
+/// isn't there yet, so it can't be the one. "If you don't" is a player with none to sacrifice (CR 101.3). `LAND` is a `sub(..)`
+/// number, read through the land's text (CR 612.2). Lake of the Dead (Swamp), Heart of Yavimaya (Forest) and Kjeldoran Outpost
+/// (Plains) print it.
+pub fn enters_if_you_sacrifice_a<const LAND: u16>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    enters_if_you_sacrifice_a_land(g, entering, targets::filters::land_type::<LAND>)
+}
+
+/// "If this land would enter, sacrifice an untapped [land type] instead. ...": `enters_if_you_sacrifice_a` of the untapped ones only.
+/// Soldevi Excavations (Island) and Balduvian Trading Post (Mountain) print it.
+pub fn enters_if_you_sacrifice_an_untapped<const LAND: u16>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    enters_if_you_sacrifice_a_land(g, entering, |q, asker, id| !q.obj(id).tapped && targets::filters::land_type::<LAND>(q, asker, id))
+}
+
+/// The two above: one of the permanents `which` names is sacrificed, or the land goes to its owner's graveyard.
+fn enters_if_you_sacrifice_a_land(g: &mut dyn Game, entering: &mut Entering, which: fn(&dyn Query, &Asker, ObjectId) -> bool) -> Result<(), Suspend> {
+    let player = entering.controller;
+    let asker = g.enters_asker(entering, player);
+    let lands = g.permanents_of(player).into_iter().filter(|&id| which(&*g, &asker, id)).collect();
+    if crate::sacrifice_one_of(g, player, entering.object, 1, lands)?.is_empty() {
+        entering.instead = Some(Zone::graveyard(g.obj(entering.object).owner));
+    }
+    Ok(())
+}
+
 /// "This land enters tapped. As it enters, choose a color." (CR 614.1c-d, 614.12a): both as it enters, the color kept on the
 /// permanent (CR 607.2d). Sunken Citadel and Valgavoth's Lair print it.
 pub fn enters_tapped_choosing_a_color(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {

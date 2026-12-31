@@ -1006,6 +1006,12 @@ pub fn have_vigilance_trample_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: 
     chars.keywords = chars.keywords.with(Keyword::Vigilance).with(Keyword::Trample).with(Keyword::Haste);
 }
 
+/// "... has vigilance and haste" (CR 702.20, 702.10, layer 6) as a static ability's `StaticDef::apply`: both in the one layer-6 effect.
+/// Harmonious Emergence prints it.
+pub fn have_vigilance_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Vigilance).with(Keyword::Haste);
+}
+
 /// "... has flying, menace and haste" (CR 702.9, 702.111, 702.10, layer 6). K'Vort-Class Raider's 4+ striation prints
 /// it.
 pub fn have_flying_menace_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {

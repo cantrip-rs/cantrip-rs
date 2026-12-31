@@ -400,6 +400,33 @@ pub fn exile_it_with_this_as_it_resolves(g: &mut dyn Game, item: &StackItem) -> 
     Ok(())
 }
 
+/// "If a creature would enter and it wasn't cast" (CR 614.1a, 614.12), as a granted replacement's `applies`: anything that would
+/// exist on the battlefield as a creature, a token included (CR 111.1), but the permanent a spell that was cast becomes (CR 608.3a),
+/// from whatever zone and for whatever cost it was cast. A spell that was cast becomes a permanent only as it resolves
+/// (`ZoneReason::Resolve`): a card a counterspell puts onto the battlefield from the stack did not enter so. The token a
+/// copy of a creature spell becomes was not cast, unless the copy itself was (CR 707.10, 707.12).
+/// Hallowed Moonlight prints it.
+pub fn uncast_creature_would_enter(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &Proposal) -> bool {
+    let Proposal::ZoneChange(z) = proposal else { return false };
+    z.to.is(ZoneKind::Battlefield)
+        && q.chars(z.object).is(CardType::Creature)
+        && (z.reason != ZoneReason::Resolve || q.obj(z.object).token && crate::history::cast_of(q, z.object).is_none())
+}
+
+/// "If a nontoken creature would enter and it wasn't cast": `uncast_creature_would_enter` of a creature that is no token.
+/// Mistcaller prints it for a turn, and Containment Priest for as long as it is on the battlefield.
+pub fn uncast_nontoken_creature_would_enter(q: &dyn Query, asker: &Asker, object: ObjectId, proposal: &Proposal) -> bool {
+    uncast_creature_would_enter(q, asker, object, proposal) && matches!(proposal, Proposal::ZoneChange(z) if !q.obj(z.object).token)
+}
+
+/// "Exile it instead" of something that would enter, as the `apply` beside the two above: it goes to its owner's exile zone,
+/// whoever would have controlled it.
+pub fn exiled_instead_of_entering(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        z.to = Zone::exile(q.obj(z.object).owner);
+    }
+}
+
 /// "If a card would be put into an opponent's graveyard from anywhere" (CR 614.1a, 400.3): a card, not a token or a copy of a
 /// spell (CR 108.2), going to the graveyard of a player who is an opponent of the effect's controller, from any zone - a
 /// spell resolving or countered, a creature dying, a discard, a mill. "An opponent's graveyard" is the destination's owner,
@@ -426,6 +453,12 @@ pub fn card_or_token_to_your_graveyard(q: &dyn Query, asker: &Asker, proposal: &
 /// permission's source has left. Maestros Ascendancy and Jaya Ballard's emblem print it.
 pub fn cast_spell_would_go_to_your_graveyard(_: &dyn Query, asker: &Asker, affected: ObjectId, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::ZoneChange(z) if z.object == affected && z.is_card && z.from.is(ZoneKind::Stack) && z.to == Zone::graveyard(asker.controller))
+}
+
+/// "If a card would be put into your graveyard from anywhere" (CR 614.1a, 111.1): a card, so not a token, headed for the graveyard of the
+/// effect's controller. Yawgmoth's Agenda and Forbidden Crypt print it, each exiling the card instead (`exile_instead_apply`).
+pub fn card_would_be_put_into_your_graveyard(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.is_card && z.to == Zone::graveyard(asker.controller))
 }
 
 /// "If a nontoken creature an opponent controls would die" (CR 614.1a, 700.4, 111.1): `opponents_creature_would_die`, of a
@@ -631,6 +664,29 @@ pub const fn permanents_enter_tapped<const WHICH: u8>(hint: &'static str) -> Rep
 fn you_would_gain_life(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::LifeChange(l) if l.player == asker.controller && l.amount > 0)
 }
+
+/// "... draw that many cards instead" (CR 614.6): none of the life is gained.
+fn no_life_is_gained(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::LifeChange(l) = proposal {
+        l.amount = 0;
+    }
+}
+
+/// "... draw that many cards instead" (CR 121.2, 614.1a): as many as the life each gain would have been, as the effects applied before it
+/// left it (CR 616.1f).
+fn draw_that_many_cards(g: &mut dyn Game, asker: &Asker, gains: &[Replaced]) -> Vec<Together> {
+    for gain in gains {
+        if let Proposal::LifeChange(l) = gain.before {
+            g.draw(asker.controller, l.amount.unsigned_abs());
+        }
+    }
+    Vec::new()
+}
+
+/// "If you would gain life, draw that many cards instead." (CR 614.1a, 119.10): a permanent's whole replacement effect. Lich and Nefarious
+/// Lich print it.
+pub const DRAW_INSTEAD_OF_GAINING_LIFE: ReplacementDef =
+    replacement(ReplacementKind::LifeChange, you_would_gain_life, no_life_is_gained, "If you would gain life, draw that many cards instead.").then(draw_that_many_cards);
 
 /// "... twice that much life instead": the change of life, a gain or a loss, is twice as much. Bloodletter of Aclazotz and Selenia's
 /// Curse print it of a loss.
@@ -1003,6 +1059,25 @@ pub fn a_spell_would_deal_damage(q: &dyn Query, _: &Asker, proposal: &Proposal) 
 /// and Angrath's Marauders print it.
 pub fn source_you_control_would_deal_damage(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::Damage(d) if q.controller(d.source) == asker.controller)
+}
+
+/// "If a source would deal damage to an opponent or a permanent an opponent controls" (CR 614.1a, 120.3): any source's damage, an
+/// opponent's own included (the rulings), once it is divided or assigned among its recipients. Damage already prevented to nothing is
+/// no damage (CR 615.6). Gisela, Blade of Goldnight prints it, and Rem Karolus, Stalwart Slayer of a spell.
+pub fn damage_to_an_opponent_or_their_permanent(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    let Proposal::Damage(d) = proposal else { return false };
+    let dealt_to = d.target.player().or_else(|| d.target.object().map(|id| q.controller(id)));
+    d.amount > 0 && dealt_to.is_some_and(|player| q.state().opponents(asker.controller).any(|opponent| opponent == player))
+}
+
+/// "If another red source you control would deal damage to a permanent or player" (CR 614.1a, 609.7): a red source of any kind, combat
+/// damage or not, but not the permanent itself. Damage prevented to nothing is no damage to add to (CR 615.6). Jaya, Venerated
+/// Firemage and Embermaw Hellion print it.
+pub fn another_red_source_you_control_would_deal_damage(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    source_you_control_would_deal_damage(q, asker, proposal)
+        && matches!(proposal, Proposal::Damage(d) if d.amount > 0
+            && d.source != asker.source
+            && q.damage_source_chars(d.source).colors.has(q.words(asker.source).color(Color::Red)))
 }
 
 /// "If a creature you control would deal damage to a permanent or player" (CR 614.1a, 120.3): as `source_you_control_would_deal_damage`,

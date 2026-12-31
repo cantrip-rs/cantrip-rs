@@ -300,6 +300,23 @@ pub fn watch_for_the_next<const ABILITY: u8>(g: &mut dyn Game, item: &StackItem)
     Ok(())
 }
 
+/// "Put target creature card from a graveyard onto the battlefield under your control. It gains haste. Exile it at the beginning of
+/// the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else." (CR 603.7c, 614.1a, 400.7): the
+/// delayed exile (the card's delayed ability 0, `exile_subject`) and the replacement belong to the effect, not to abilities of the
+/// creature, and end with that object. The target gone (CR 608.2b), or the card not on the battlefield afterwards, nothing more
+/// happens. Whip of Erebos and Gruesome Encore print it.
+pub fn return_first_target_with_haste_until_the_next_end_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let returned = g.put_onto_battlefield(card, item.controller, false)?;
+    if !g.is_on_battlefield(returned) {
+        return Ok(());
+    }
+    crate::effects::gain_haste(g, item.object, returned);
+    g.exile_on_leave(returned);
+    at_next_end_step(g, item, 0, Target::Object(returned));
+    Ok(())
+}
+
 /// `at_next_end_step_about` for "at the beginning of your next end step" (CR 603.7): the first end step of the ability's
 /// controller's turn that has not begun yet, which is this turn's when the ability resolves before it. Dragonhawk, Fate's
 /// Tempest uses it for the cards it exiled.
