@@ -228,7 +228,7 @@ pub fn one_card_to_a_slot(choice: &Choice, slots: usize, fits: impl Fn(ObjectId,
 
 /// A largest set of the candidates that fill slots as `one_card_to_a_slot` judges it: the sets that can be matched to the slots
 /// form a matroid, so taking each candidate in turn while the cards so far still fill slots is exact.
-fn largest_one_card_to_a_slot(choice: &Choice, slots: usize, fits: impl Fn(ObjectId, usize) -> bool) -> Vec<ObjectId> {
+pub fn largest_one_card_to_a_slot(choice: &Choice, slots: usize, fits: impl Fn(ObjectId, usize) -> bool) -> Vec<ObjectId> {
     let mut chosen: Vec<ObjectId> = Vec::new();
     for &card in choice.candidates {
         chosen.push(card);

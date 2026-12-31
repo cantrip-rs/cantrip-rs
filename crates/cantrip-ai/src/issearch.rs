@@ -511,8 +511,9 @@ pub fn search(
     let network = || net::answer(game, request, knowledge, mode, table, evaluator, config.choice);
     let (obs, index) = observe_indexed(game, knowledge, seat, mode).ok_or_else(|| EvalError("no observation of the request".into()))?;
     let answering = Answering::new(game, request, &obs, &index);
-    // A waiting run that drew on the generator would draw otherwise in every world (`search::random_before`).
-    if !matches!(forward(Machine::new(&answering.ask, &[])), Forward::Decide(_)) || crate::search::random_before(game) {
+    // A waiting run that drew on the generator would draw otherwise in every world (`search::random_before`), and one that asked
+    // another seat about its hand would ask otherwise (`search::asked_of_anothers_hand`).
+    if !matches!(forward(Machine::new(&answering.ask, &[])), Forward::Decide(_)) || crate::search::random_before(game) || crate::search::asked_of_anothers_hand(game, request.player) {
         return network().map(|d| (d, Searched::default()));
     }
     let root_turn = game.state.turn.number;

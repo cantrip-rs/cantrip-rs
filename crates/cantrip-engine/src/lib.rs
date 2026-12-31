@@ -9,7 +9,7 @@ pub mod visibility;
 pub mod text;
 
 pub use cantrip_api::*;
-pub use cantrip_rules::{mana_special_action, own_special_actions, own_special_action_cost, OwnSpecialAction, Game, Rejected, Setup, SeatVariant, activation_alternative, activation_costs, counted_mulligans, eligible_companions, revealed_companion, ApplyContract, apply_contract_check, cast_face_of, cast_total, exile_cast_texts, permission_taken, granted_cast_cost, life_for_cast, option_costs, OptionCosts, Advice, looks_payable, looks_payable_with_mana_to_spare, advice_copies, chars, as_asked, check_answer, attack_targets, describe, lasting_way_text, distribution_problem, first_choices, selection_verdict, live, name_problem, nameable, default_name, summoning_sick, special_action_costs, sacrifices_for_reduction, most_affordable_x, replaced_mana_yields, worked_out_mana_yields, options_with_mana_to_spare, payment_mana_options_with_mana_to_spare, spend_as_though_now};
+pub use cantrip_rules::{mana_special_action, own_special_actions, own_special_action_cost, OwnSpecialAction, Game, Rejected, Setup, SeatVariant, activation_alternative, activation_costs, eligible_companions, revealed_companion, ApplyContract, apply_contract_check, cast_face_of, cast_total, exile_cast_texts, permission_taken, granted_cast_cost, life_for_cast, option_costs, OptionCosts, Advice, looks_payable, looks_payable_with_mana_to_spare, advice_copies, chars, as_asked, check_answer, attack_targets, describe, lasting_way_text, distribution_problem, first_choices, selection_verdict, target_verdict, first_obliged_answer, live, name_problem, nameable, default_name, summoning_sick, special_action_costs, sacrifices_for_reduction, most_affordable_x, replaced_mana_yields, worked_out_mana_yields, options_with_mana_to_spare, payment_mana_options_with_mana_to_spare, spend_as_though_now};
 pub use cantrip_rules::tree;
 
 /// The simplest legal distribution of looked-at cards (the C# `CardDistribution.Greedy`): each destination's
@@ -639,7 +639,7 @@ mod tests {
         for def in &cards().cards {
             for ability in def.abilities.iter().chain(def.delayed.iter()) {
                 if let AbilityDef::Activated(a) = ability {
-                    assert!(a.cost.crafts().is_none() || a.cost.exiles_self(), "{}: craft exiles its source with its materials", def.name);
+                    assert!(a.cost.crafts().is_none() || a.cost.exiles_self(), "{}: craft exiles its source and its materials", def.name);
                 }
             }
             let spell_costs = def.ways.iter().map(|w| w.cost).chain(def.additional_cost).chain(def.optional_cost.map(|o| o.cost)).chain(def.splice.map(|s| s.cost));

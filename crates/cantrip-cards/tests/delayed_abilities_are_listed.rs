@@ -10,7 +10,7 @@
 
 use cantrip_api::*;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// `source` with comments blanked, so a reference in a comment is not read as code.
 fn without_comments(source: &str) -> String {
@@ -61,14 +61,19 @@ fn faces(card: &'static CardDef, into: &mut Vec<&'static CardDef>) {
 #[test]
 fn every_delayed_ability_a_card_names_is_listed() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/cards");
-    let mut stems: Vec<(String, String)> = fs::read_dir(&dir)
+    let paths: Vec<PathBuf> = fs::read_dir(&dir)
         .unwrap()
         .flatten()
         .map(|e| e.path())
         .filter(|p| p.extension().is_some_and(|x| x == "rs") && p.file_stem().is_some_and(|s| s != "mod"))
-        .map(|p| (p.file_stem().unwrap().to_string_lossy().to_string(), fs::read_to_string(&p).unwrap()))
-        .filter(|(_, text)| text.contains("pub static CARD:"))
         .collect();
+    let read = |p: &PathBuf| (p.file_stem().unwrap().to_string_lossy().to_string(), fs::read_to_string(p).unwrap());
+    // Some 25,000 files, on threads: the disk is what is waited for.
+    let mut stems: Vec<(String, String)> = std::thread::scope(|scope| {
+        let threads: Vec<_> = paths.chunks(paths.len() / 8 + 1).map(|some| scope.spawn(move || some.iter().map(read).collect::<Vec<_>>())).collect();
+        threads.into_iter().flat_map(|thread| thread.join().unwrap()).collect()
+    });
+    stems.retain(|(_, text)| text.contains("pub static CARD:"));
     stems.sort();
     let files = cantrip_cards::files();
     assert_eq!(stems.len(), files.len(), "the card files and the registry's files disagree");

@@ -1,0 +1,74 @@
+# Herigast, Erupting Nullkite: "Emerge {6}{R}{R}" (CR 702.119a) from Grizzly Bears, mana value 2, costs {4}{R}{R}. "When you cast this
+# spell, you may exile your hand. If you do, draw three cards": Bot1's two cards go, Bot2's hand stays. "Each creature spell you cast
+# has emerge. The emerge cost is equal to its mana cost": Shivan Dragon ({4}{R}{R}) is cast by sacrificing Herigast itself (ruling
+# 2024-06-07), mana value 9, for {R}{R}: only generic mana is taken off (ruling 2025-01-24).
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Black Lotus
+Grizzly Bears
+Herigast, Erupting Nullkite
+Swamp
+Memnite
+Mox Ruby
+Shivan Dragon
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Herigast, Erupting Nullkite.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Herigast, Erupting Nullkite.Cast(Ability: Emerge {6}{R}{R})
+Bot1.Choose(Grizzly Bears)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Memnite; Swamp
+? Bot1.Hand = Mountain; Mox Ruby; Shivan Dragon
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herigast, Erupting Nullkite.Keywords = Flying
+? Bot1.Battlefield.Herigast, Erupting Nullkite.Types = Creature
+? Bot1.Battlefield.Herigast, Erupting Nullkite.Subtypes = Dragon; Eldrazi
+? Bot1.Battlefield.Herigast, Erupting Nullkite.Supertypes = Legendary
+? Bot1.Battlefield.Herigast, Erupting Nullkite.Power = 6
+? Bot1.Battlefield.Herigast, Erupting Nullkite.Toughness = 6
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Shivan Dragon.Cast(Ability: its mana cost; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shivan Dragon.Cast(Ability: its mana cost)
+Bot1.Choose(Herigast, Erupting Nullkite)
+? Bot1.Mana =
+? Bot1.Battlefield.Herigast, Erupting Nullkite = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Ruby; Shivan Dragon
+Bot1.Graveyard = Herigast, Erupting Nullkite; Grizzly Bears; Black Lotus; Black Lotus

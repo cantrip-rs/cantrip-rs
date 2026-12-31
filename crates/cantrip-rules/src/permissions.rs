@@ -1209,7 +1209,7 @@ pub(crate) fn alternatives_for(
         };
         let applies = |q: &dyn Query, asker: &Asker, card: ObjectId| (given.what.applies)(q, asker, card, player);
         // An X still to be announced for a cost that is the mana cost may be what gives the spell the quality (CR 601.4).
-        let x_to_come = matches!(given.what.cost, InsteadOfManaCost::ItsManaCost) && !q.obj(card).zone.is(ZoneKind::Stack);
+        let x_to_come = matches!(given.what.cost, InsteadOfManaCost::ItsManaCost(_)) && !q.obj(card).zone.is(ZoneKind::Stack);
         if if x_to_come { allowed_with_some_x(reads, &given.asker(), applies, card) } else { applies(reads, &given.asker(), card) } {
             applying.push(*given);
         }

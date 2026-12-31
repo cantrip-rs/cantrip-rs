@@ -41,9 +41,8 @@ Bot1.Modes(Island)
 [T5 Bot1.Main1]
 Bot1.Hand.Snow-Covered Island.Play
 Bot1.Battlefield.Viscerid Drone.Activate(Ability: #1; Target: Viscerid Drone)
-Bot1.Choose(Memnite)
 ! Bot1.Choose(Snow-Covered Swamp)
-Bot1.Choose(Island)
+Bot1.Choose(Memnite; Island)
 
 [T5 Bot1.Main2]
 

@@ -1,0 +1,8 @@
+{
+  "name": "Stillmoon Cavalier",
+  "manaCost": "{1}{W/B}{W/B}",
+  "type": "Creature — Zombie Knight",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Protection from white and from black\n{W/B}: This creature gains flying until end of turn.\n{W/B}: This creature gains first strike until end of turn.\n{W/B}{W/B}: This creature gets +1/+0 until end of turn."
+}
