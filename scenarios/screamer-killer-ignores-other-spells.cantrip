@@ -1,0 +1,68 @@
+# Screamer-Killer triggers only for a creature spell of mana value 5 or greater that its controller casts. Bot1's Hill Giant (mana value 4),
+# Bot1's Price of Knowledge (mana value 7, an enchantment) and Bot2's Ancient Carp (mana value 5) are each alone on the stack. Bot2 is at 13
+# because Price of Knowledge dealt 7 to it in its upkeep.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Screamer-Killer
+Hill Giant
+Price of Knowledge
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ancient Carp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Screamer-Killer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hill Giant.Cast
+? Stack.Count = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Price of Knowledge.Cast
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ancient Carp.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 13
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Ancient Carp.Power = 2
+Bot1.Battlefield.Screamer-Killer.Keywords = Trample
