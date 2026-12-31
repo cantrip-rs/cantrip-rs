@@ -1,0 +1,53 @@
+# Silverquill Pledgemage: Bot2's Opt on T6 is not Bot1's spell, so Magecraft does not trigger and the 3/1 has no keyword on T7.
+# On T7 it attacks with no keyword and Bot2 has no flier to block it; the attack goes through for 3 (Bot2 at 17).
+[Bot1 Deck]
+Silverquill Pledgemage
+Plains x3
+Island x20
+[Bot2 Deck]
+Opt
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Silverquill Pledgemage.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Opt.Cast
+Bot2.Battlefield.Island#1.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island |)
+? Stack.Count = 0
+? Bot1.Battlefield.Silverquill Pledgemage.Keywords = (absent)
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Silverquill Pledgemage > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Silverquill Pledgemage.Keywords = (absent)
