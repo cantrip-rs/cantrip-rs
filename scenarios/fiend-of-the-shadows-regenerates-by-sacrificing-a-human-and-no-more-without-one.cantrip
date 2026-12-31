@@ -1,0 +1,42 @@
+# Fiend of the Shadows "Sacrifice a Human: Regenerate this creature." (CR 701.19a, 118.3): Bot2's Lightning Bolt would destroy the Fiend,
+# so Bot1 sacrifices Zulaport Cutthroat (the only Human) in response, and the Fiend survives tapped. With no Human left the ability is refused.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Zulaport Cutthroat
+Fiend of the Shadows
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Zulaport Cutthroat.Cast
+Bot1.Hand.Fiend of the Shadows.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fiend of the Shadows)
+Bot1.Battlefield.Fiend of the Shadows.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot1.Graveyard.Zulaport Cutthroat.Power = 1
+? Bot1.Battlefield.Fiend of the Shadows.Tapped = true
+! Bot1.Battlefield.Fiend of the Shadows.Activate(Cost: short)
+? Stack.Count = 0

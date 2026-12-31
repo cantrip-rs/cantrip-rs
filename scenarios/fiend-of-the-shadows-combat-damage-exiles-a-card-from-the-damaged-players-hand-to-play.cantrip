@@ -1,0 +1,45 @@
+# Fiend of the Shadows (CR 510.2, 406.3, 400.7): on turn 3 the flying Fiend hits Bot2, which chooses Memnite from its hand to exile. Bot1,
+# the Fiend's controller, may then play it: Memnite (cost {0}) comes onto Bot1's battlefield. Bot2 is at 17.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fiend of the Shadows
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fiend of the Shadows.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Fiend of the Shadows > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Memnite.Power = 1
+? Stack.Count = 0
+? Bot1.Battlefield.Fiend of the Shadows.Keywords = Flying
