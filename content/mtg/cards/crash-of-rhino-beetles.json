@@ -1,0 +1,11 @@
+{
+  "name": "Crash of Rhino Beetles",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Insect",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nThis creature gets +10/+10 as long as you control ten or more lands.",
+  "keywords": [
+    "Trample"
+  ]
+}
