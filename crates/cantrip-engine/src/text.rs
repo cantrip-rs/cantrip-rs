@@ -334,6 +334,10 @@ mod tests {
             "Champion an Elf \u{2014} When this permanent enters, sacrifice it unless you exile another Elf you control."
         );
         assert!(labels("Flying\nWhenever a Cat attacks, draw a card.").is_empty());
+        // An ellipsis ends no sentence (Captain America, First Avenger's flavor words, CR 207.2d); a period does.
+        let captain = "Throw ... \u{2014} {3}: Draw a card.\n... Catch \u{2014} At the beginning of combat on your turn, draw a card.";
+        assert_eq!(labels(captain).into_iter().map(|l| &captain[l]).collect::<Vec<_>>(), ["Throw ...", "... Catch"]);
+        assert!(labels("Draw a card. Catch \u{2014} Draw a card.").is_empty());
         // A card's own ability text running its modes together: an ability word, its modal instruction, then each mode's name
         // after the instruction, a semicolon (and "or") or a bullet; a mode's cost after its name is rules text.
         let goblin = change(Word::Subtype(Subtype::Goblin), Word::Subtype(Subtype::Elf));
