@@ -1,0 +1,44 @@
+# Noyan Dar, Roil Shaper: "that land becomes a 0/0 Elemental creature with haste that's still a land" keeps every card type and subtype the
+# land had (CR 205.1b), and names no color. Dryad Arbor, a green 1/1 Forest Dryad land creature and the only land, gets three +1/+1
+# counters as Bot1 casts Shock: it is a green 3/3 Forest Dryad Elemental with haste.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Noyan Dar, Roil Shaper
+Dryad Arbor
+Mox Ruby
+Shock
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Noyan Dar, Roil Shaper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Elemental; Forest
+Bot1.Battlefield.Dryad Arbor.Colors = Green
+Bot1.Battlefield.Dryad Arbor.Keywords = Haste
+Bot1.Battlefield.Dryad Arbor.Power = 3
+Bot1.Battlefield.Dryad Arbor.Toughness = 3
