@@ -1,0 +1,8 @@
+{
+  "name": "Raff, Weatherlight Stalwart",
+  "manaCost": "{W}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an instant or sorcery spell, you may tap two untapped creatures you control. If you do, draw a card.\n{3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn."
+}

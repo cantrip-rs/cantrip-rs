@@ -1,0 +1,41 @@
+# Raff, Weatherlight Stalwart: "you may tap two untapped creatures you control. If you do, draw a card." Raff is the only creature Bot1
+# controls as Lightning Bolt is cast on turn 5, so Bot1 can't accept, Raff stays untapped, and no card is drawn.
+
+[Bot1 Deck]
+Plains
+Island
+Raff, Weatherlight Stalwart
+Lightning Bolt
+Mountain
+Island
+Plains
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Raff, Weatherlight Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Raff, Weatherlight Stalwart.Tapped = false
+Bot1.Hand = Island; Plains; Mountain; Mountain

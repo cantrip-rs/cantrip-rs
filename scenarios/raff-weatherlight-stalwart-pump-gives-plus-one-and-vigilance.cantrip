@@ -1,0 +1,70 @@
+# Raff, Weatherlight Stalwart's {3}{W}{W} gives creatures you control +1/+1 and vigilance until end of turn. On turn 9 Bot1 has exactly five
+# lands (two Plains for WW, three others) and spends all of them: Memnite becomes 2/2 with vigilance and Raff 2/4. Declining the
+# trigger on turn 5 leaves the Bolt cast without a draw, so the Plains and Island used here come from the draws in order.
+
+[Bot1 Deck]
+Plains
+Island
+Memnite
+Raff, Weatherlight Stalwart
+Lightning Bolt
+Mountain
+Island
+Plains
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Raff, Weatherlight Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Raff, Weatherlight Stalwart.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = Vigilance
+Bot1.Battlefield.Raff, Weatherlight Stalwart.Power = 2
+Bot1.Battlefield.Raff, Weatherlight Stalwart.Toughness = 4

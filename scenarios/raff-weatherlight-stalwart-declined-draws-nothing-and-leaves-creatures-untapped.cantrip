@@ -1,0 +1,50 @@
+# Raff, Weatherlight Stalwart's "you may tap two" is optional: on turn 5 Bot1 casts Lightning Bolt and declines Raff's trigger. Nothing is
+# tapped and no card is drawn (hand stays at 3), and the Bolt still resolves (20 -> 17).
+
+[Bot1 Deck]
+Plains
+Island
+Memnite
+Raff, Weatherlight Stalwart
+Lightning Bolt
+Mountain
+Island
+Plains
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Raff, Weatherlight Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Raff, Weatherlight Stalwart.Tapped = false
+Bot1.Hand.Count = 3
