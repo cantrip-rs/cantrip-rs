@@ -1,0 +1,32 @@
+# Break Down ({2}{G}, instant): with a Forest and one Plains Bot1 has two mana, one short of {2}{G}. The cast is refused, Bot2's
+# Mox Ruby stays on the battlefield, and Bot1 makes no Junk token.
+
+[Bot1 Deck]
+Forest
+Plains
+Break Down
+Plains x30
+
+[Bot2 Deck]
+Mox Ruby
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Break Down.Cast(Bot2.Battlefield.Mox Ruby; Mana: short)
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard.Count = 0

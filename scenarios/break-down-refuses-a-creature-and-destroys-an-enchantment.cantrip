@@ -1,0 +1,53 @@
+# Break Down ({2}{G}, instant): "Destroy target artifact or enchantment. Create a Junk token." Bot2 has Savannah Lions, neither an artifact nor
+# an enchantment, and Sylvan Library, an enchantment. With the mana ready the Lions are refused as a target (CR 115.1) and the Library is
+# destroyed; Bot1 makes one untapped Junk token.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Break Down
+Island x17
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Mox Emerald
+Mox Pearl
+Sylvan Library
+Swamp x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sylvan Library.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Break Down.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Hand.Break Down.Cast(Bot2.Battlefield.Sylvan Library)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Plains; Savannah Lions; Mox Emerald; Mox Pearl
+Bot2.Graveyard = Sylvan Library
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Junk Token
+Bot1.Battlefield.Junk Token.Tapped = false
+Bot1.Graveyard = Break Down
