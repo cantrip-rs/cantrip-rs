@@ -1,0 +1,63 @@
+# Carrion Grub enters on turn 7 with no creature card in Bot1's graveyard. Its mill four takes four Islands, so it is 0/5: the +X is
+# 0 when no creature card is there. Only the four milled Islands are in the graveyard (CR 613.4c, 208.1).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Carrion Grub
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Island
+Island
+Island
+Island
+Swamp x10
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Carrion Grub.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Carrion Grub.Power = 0
+Bot1.Battlefield.Carrion Grub.Toughness = 5
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 10

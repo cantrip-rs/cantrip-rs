@@ -1,0 +1,93 @@
+# Carrion Grub mills four on turn 7: two Llanowar Elves (power 1 each) and two Islands. Its power is the greatest power among creature
+# cards in its controller's graveyard, 1, not their sum 2. On turn 8 Bot2's Hill Giant (power 3) is cast, and on turn 9 Doom Blade kills
+# it; the Giant in Bot2's graveyard does not count, so the Grub stays 1/5 (CR 613.4c, 208.1).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Carrion Grub
+Doom Blade
+Swamp
+Swamp
+Swamp
+Swamp
+Llanowar Elves
+Llanowar Elves
+Island
+Island
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Hill Giant
+Mountain x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Carrion Grub.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Carrion Grub.Power = 1
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Carrion Grub.Power = 1
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Doom Blade.Cast(Bot2.Battlefield.Hill Giant)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Carrion Grub.Power = 1
+Bot1.Battlefield.Carrion Grub.Toughness = 5
+Bot1.Graveyard.Count = 5
+Bot2.Battlefield.Hill Giant = (absent)
