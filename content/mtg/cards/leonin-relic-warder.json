@@ -1,0 +1,8 @@
+{
+  "name": "Leonin Relic-Warder",
+  "manaCost": "{W}{W}",
+  "type": "Creature — Cat Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may exile target artifact or enchantment.\nWhen this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control."
+}
