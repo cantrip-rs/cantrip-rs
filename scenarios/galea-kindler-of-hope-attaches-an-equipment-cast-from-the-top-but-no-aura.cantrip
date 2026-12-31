@@ -1,0 +1,73 @@
+# Galea, Kindler of Hope: on turn 3 Bonesplitter is on top of Bot1's library and is cast from there, so it gains "When this
+# Equipment enters, attach it to target creature you control": Bot2's Ornithopter can't be the target, and Memnite is chosen
+# over Galea. Then Rancor is on top: Bot1 casts it, and nothing triggers for an Aura. Grizzly Bears, next on top, is neither an Aura nor an
+# Equipment and can't be cast, with {G}{G} there to pay for it. Only Bot1 may look at the top card of Bot1's library.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Galea, Kindler of Hope
+Island
+Island
+Bonesplitter
+Rancor
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Galea, Kindler of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Galea, Kindler of Hope.Keywords = Vigilance
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Library.Bonesplitter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Memnite
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Library.Rancor.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Library.Grizzly Bears.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.MayLookAtLibraryTop = true
+Bot2.MayLookAtLibraryTop = (absent)
+Bot1.Battlefield.Bonesplitter.AttachedTo = Memnite
+Bot1.Battlefield.Rancor.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Galea, Kindler of Hope.Power = 4
+Bot1.Library.Count = 21
