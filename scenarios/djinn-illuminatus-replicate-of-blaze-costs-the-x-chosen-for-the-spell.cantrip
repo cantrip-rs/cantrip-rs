@@ -1,0 +1,50 @@
+# Djinn Illuminatus and Blaze ({X}{R}), the ruling of 2006-02-01: the X of the replicate cost is the X chosen for the spell. With X = 1 Blaze
+# and one replicate cost {1}{R} each, all four of Bot1's mana, and the copy has the same X: Bot2 loses 1 twice.
+
+[Bot1 Deck]
+Black Lotus x2
+Gleemox
+Djinn Illuminatus
+Gleemox x2
+Blaze
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Djinn Illuminatus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Blaze.Cast(Bot2; Kicked: 1; X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 18
