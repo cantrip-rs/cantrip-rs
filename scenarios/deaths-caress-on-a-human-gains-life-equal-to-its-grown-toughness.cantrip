@@ -1,0 +1,49 @@
+# Death's Caress on Bot2's Black Knight, a Human 2/2. Bot2 answers with Giant Growth, so the Knight has toughness 5 when it is destroyed and
+# Bot1 gains 5 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Death's Caress
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Black Knight
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death's Caress.Cast(Bot2.Battlefield.Black Knight)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Black Knight)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Black Knight.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot2.Graveyard = Black Knight; Giant Growth; Black Lotus
