@@ -1,0 +1,54 @@
+# The enchanted Forest is a green 4/5 Spirit with vigilance and haste: it attacks and can still be tapped for mana. Five damage would
+# destroy it, and the Aura is sacrificed instead.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Ruby
+Harmonious Emergence
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Lava Axe
+Shock x2
+Lightning Bolt
+Mox Ruby
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Harmonious Emergence.Cast(Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Types = Land; Creature
+? Bot1.Battlefield.Forest.Subtypes = Forest; Spirit
+? Bot1.Battlefield.Forest.Colors = Green
+? Bot1.Battlefield.Forest.Keywords = Haste; Vigilance
+? Bot1.Battlefield.Forest.Power = 4
+? Bot1.Battlefield.Forest.Toughness = 5
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Forest)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Forest.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Forest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Forest)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Forest; Mox Ruby
+? Bot1.Battlefield.Forest.Keywords = Indestructible
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Harmonious Emergence; Black Lotus
