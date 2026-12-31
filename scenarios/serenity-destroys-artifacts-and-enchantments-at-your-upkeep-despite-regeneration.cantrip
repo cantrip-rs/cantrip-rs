@@ -1,0 +1,51 @@
+# Serenity destroys all artifacts and enchantments at its controller's upkeep, itself and both players' among them, and
+# they can't be regenerated: Welding Jar's shield doesn't save Memnite. Creatures that are neither, and lands, stay. It
+# does nothing at Bot2's upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Serenity
+Welding Jar
+Memnite
+Savannah Lions
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Bad Moon
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serenity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Welding Jar.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Bad Moon.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Bad Moon.Types = Enchantment
+? Bot1.Battlefield.Serenity.Types = Enchantment
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Welding Jar.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Savannah Lions
+Bot2.Battlefield =
+Bot1.Graveyard.Count = 5

@@ -1,0 +1,46 @@
+# CR 103.5, 800.4a: in a game of three Bot3 uses its Serum Powder and then takes its second mulligan, as Bot1 takes its own. Bot3
+# concedes as it is asked which card goes on the bottom: its cards leave with it, the exiled hand among them. Bot1, next in turn
+# order, still puts one card of its new hand on the bottom, and then declares again.
+
+[Opening]
+Chooser: Bot2
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Bot1 Deck]
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Serum Powder
+Mountain x29
+
+[Actions]
+Bot2.PlayFirst
+Bot2.Keep
+Bot3.Decline
+Bot3.Mulligan
+Bot1.Mulligan
+Bot3.Accept
+? Exile.Count = 7
+Bot3.Mulligan
+Bot1.Mulligan
+Bot3.Concede
+? Exile.Count = 0
+Bot1.Choose(Island)
+? Bot1.Hand.Count = 6
+Bot1.Keep
+[T1 Bot2.Main1]
+
+[Expect]
+Bot3.LostTo = Conceded
+Bot3.Hand.Count = 0
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 14
+Bot2.Hand.Count = 8

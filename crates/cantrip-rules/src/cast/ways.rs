@@ -258,7 +258,7 @@ impl<'a> Ways<'a> {
         };
         let mut applying = alternatives_for(self.cx, self.cx.cards(), all, self.player, card, face, whole, spell);
         // A cost that is the mana cost of a card that has none can't be paid (CR 118.6).
-        applying.retain(|a| (face.has_cost || !matches!(a.what.cost, InsteadOfManaCost::ItsManaCost)) && self.keeps_x(face, a.what.cost.cost_for(face.cost).mana.x));
+        applying.retain(|a| (face.has_cost || !matches!(a.what.cost, InsteadOfManaCost::ItsManaCost(_))) && self.keeps_x(face, a.what.cost.cost_for(face.cost).mana.x));
         applying
     }
 

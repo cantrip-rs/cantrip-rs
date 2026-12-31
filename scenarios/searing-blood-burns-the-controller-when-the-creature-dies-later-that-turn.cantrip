@@ -1,0 +1,52 @@
+# Searing Blood on Grizzly Bears: Healing Salve prevents its damage, so the Bears survive; Doom Blade destroys them later
+# the same turn and their controller, Bot2, takes 3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Searing Blood
+Black Lotus
+Doom Blade
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mox Pearl
+Healing Salve
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Searing Blood.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+? Bot2.Life = 20
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Doom Blade.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20

@@ -1,0 +1,59 @@
+# Browser
+# "At least one Flagbearer" (CR 601.2c) where the targets are picked one after another on the page: Dual Shot's Grizzly Bears are picked
+# first and the Coalition Honor Guard beside them, and of Forked Bolt's 2 damage the player's share comes before the Guard's.
+# Both questions say what is asked of the targets, and no division is locked in before there is one.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Dual Shot
+Forked Bolt
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Coalition Honor Guard
+Grizzly Bears
+Black Lotus
+Plains x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Coalition Honor Guard.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dual Shot.Cast
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears; Bot2.Battlefield.Coalition Honor Guard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Forked Bolt.Cast
+? Client.Bot1.Button.Divide.Enabled = false
+Bot1.Divide(Bot2: 1; Bot2.Battlefield.Coalition Honor Guard: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Coalition Honor Guard.Damage = 2
+Bot2.Battlefield.Grizzly Bears.Damage = 1

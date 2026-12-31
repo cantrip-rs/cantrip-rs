@@ -1,6 +1,7 @@
 # Glass-Cast Heart's last ability sacrifices itself and thirteen Blood tokens. With Anointed Procession and Parallel Lives each
 # Vampire attack makes four: after three attacks there are twelve and it can't be activated; the fourth makes sixteen, so it
-# can, three Blood remain, Bot2 loses 13 and Bot1 gains 13.
+# can, three Blood remain, Bot2 loses 13 and Bot1 gains 13. The fourteen are one sacrifice (CR 701.21a, 603.2c): Nefarious Imp's
+# "whenever one or more permanents you control leave the battlefield" triggers once.
 
 [Bot1 Deck]
 Black Lotus x3
@@ -10,7 +11,9 @@ Vampire of the Dire Moon
 Anointed Procession
 Swamp
 Parallel Lives
-Swamp x20
+Swamp
+Nefarious Imp
+Swamp x18
 
 [Bot2 Deck]
 Island x25
@@ -47,6 +50,11 @@ Bot1.Attack(Vampire of the Dire Moon > Bot2)
 Bot1.Hand.Swamp.Play
 [T7 Bot1.DeclareAttackers]
 Bot1.Attack(Vampire of the Dire Moon > Bot2)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Nefarious Imp.Cast
 [T9 Bot1.DeclareAttackers]
 Bot1.Attack(Vampire of the Dire Moon > Bot2)
 [T11 Bot1.Main1]
@@ -62,6 +70,10 @@ Bot2.Pass
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Swamp.Activate
 Bot1.Battlefield.Glass-Cast Heart.Activate(Ability: Sacrifice)
+Bot1.Choose(Blood Token#1; Blood Token#2; Blood Token#3; Blood Token#4; Blood Token#5; Blood Token#6; Blood Token#7; Blood Token#8; Blood Token#9; Blood Token#10; Blood Token#11; Blood Token#12; Blood Token#13)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
 Bot1.Pass
 Bot2.Pass
 

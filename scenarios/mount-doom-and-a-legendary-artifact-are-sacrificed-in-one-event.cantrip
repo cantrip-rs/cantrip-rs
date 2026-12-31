@@ -1,0 +1,37 @@
+# Mount Doom: "Sacrifice Mount Doom and a legendary artifact" is one sacrifice of two permanents (CR 701.21a, 603.2c): Nefarious
+# Imp's "whenever one or more permanents you control leave the battlefield" triggers once.
+
+[Bot1 Deck]
+Mount Doom
+Black Lotus x3
+Nefarious Imp
+Mox Amber
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mount Doom.Play
+Bot1.Hand.Mox Amber.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nefarious Imp.Cast(Spend: B, B)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mount Doom.Activate(Ability: Choose up to two)
+Bot1.Choose(Mox Amber)
+? Stack.Count = 2
+? Bot1.Battlefield = Mox Ruby; Nefarious Imp
+
+[Expect]
+Bot1.Graveyard.Count = 5

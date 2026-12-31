@@ -1,0 +1,33 @@
+# Bot1 targets itself, names Shock and exiles none of the two it could: nothing is exiled and nothing is drawn.
+
+[Bot1 Deck]
+Gleemox x3
+Lost Legacy
+Shock
+Island x2
+Shock
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Lost Legacy.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Shock)
+Bot1.Search()
+
+[Expect]
+Exile =
+Bot1.Hand = Shock; Island; Island
+Bot1.Library.Count = 9

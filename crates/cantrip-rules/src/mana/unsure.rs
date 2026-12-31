@@ -64,7 +64,7 @@ pub(crate) fn pays_from_graveyard(def: &ActivatedDef, cost: &Cost) -> bool {
         .any(|p| p.parts.iter().any(|part| part.rule.does.from.meets(pay::Zones::GRAVEYARD)))
 }
 
-/// What a card in the player's hand could be used for: its own mana abilities, and taken once by another's.
+/// What a card in the player's hand or graveyard could be used for: its own mana abilities, and taken once by another's.
 #[derive(Clone)]
 pub(crate) struct Uses {
     pub(crate) id: ObjectId,
@@ -305,7 +305,7 @@ impl Could {
                 could.untold |= reads.cards && (made.cards || moves_cards(def)) || counts_counters(def, reads);
             }
         }
-        could.untold |= reads.cards && cx.s().zone(Zone::hand(player)).iter().any(|&id| cards.hand_mana[cx.s().obj(id).card.0 as usize]);
+        could.untold |= reads.cards && [Zone::hand(player), Zone::graveyard(player)].into_iter().flat_map(|zone| cx.s().zone(zone)).any(|&id| cards.card_mana[cx.s().obj(id).card.0 as usize]);
         could.takes = takes;
         could.take = takes && (reads.board || gives);
         could.free = takes && may_free(cx, player, player, None, &Taking { outlet: true, unmet: some_unmet(cx, player), ..Default::default() });

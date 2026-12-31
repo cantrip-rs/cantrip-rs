@@ -16,7 +16,7 @@ use std::time::Duration;
 use cantrip_ai::TractEvaluator;
 use cantrip_ai::record::table;
 use cantrip_ai_host::{AiHost, Loaded, Sink};
-use cantrip_host::protocol::AnswerPayload;
+use cantrip_host::protocol::{AnswerPayload, MayChosenAnswer};
 use cantrip_host::session::{Deal, Session};
 use serde_json::{Value, json};
 
@@ -395,7 +395,12 @@ fn a_searched_answer_carries_its_search_and_the_table_takes_it() {
                 "{result}"
             );
         }
-        let answer: AnswerPayload = serde_json::from_value(r["Answer"].clone()).unwrap();
+        // The tiny network mulligans every hand, down to none (CR 103.5): the hands are kept, so there is a game to search.
+        let answer: AnswerPayload = if request["Prompt"]["$type"] == json!("MulliganPromptMessage") {
+            AnswerPayload::MayChosenAnswer(MayChosenAnswer { accept: false })
+        } else {
+            serde_json::from_value(r["Answer"].clone()).unwrap()
+        };
         step = table.answer(id, seat, &answer).unwrap_or_else(|e| {
             panic!(
                 "the table refused the searched answer {answer:?}: {} {}",

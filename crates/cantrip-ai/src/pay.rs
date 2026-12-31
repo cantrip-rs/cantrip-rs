@@ -791,9 +791,23 @@ fn fed(game: &Game, options: &[ActionOption], total: &ManaCost, action: &Action)
         .map_or(Fed::Never, |(_, action, _)| Fed::First(action))
 }
 
+/// Whether the option's source is a card in a graveyard.
+fn in_graveyard(game: &Game, option: &ActionOption) -> bool {
+    option.source.is_some_and(|id| game.state.obj(id).zone.is(ZoneKind::Graveyard))
+}
+
 /// The mana ability to activate next towards `owed`, what the pool leaves of `total`: the one `choose_tap` picks, with what
 /// it takes to pay for it first (`fed`). `None` if none gets the payment further.
+///
+/// A mana ability of a card in a graveyard (Jack-o'-Lantern's) is never one of them: the autotapper doesn't spend the card by itself.
 fn tap(game: &Game, options: &[ActionOption], total: &ManaCost, owed: &ManaCost) -> Option<Action> {
+    let mut kept: Vec<ActionOption> = Vec::new();
+    let options = if options.iter().any(|o| in_graveyard(game, o)) {
+        kept.extend(options.iter().filter(|o| !in_graveyard(game, o)).cloned());
+        &kept
+    } else {
+        options
+    };
     let mut action = choose_tap(game, options, owed)?;
     let mut rest: Vec<ActionOption> = Vec::new();
     loop {
@@ -981,7 +995,8 @@ pub fn step(game: &Game, request: &Request) -> Option<Answer> {
     const COLORS: [Color; 5] = [Color::White, Color::Blue, Color::Black, Color::Red, Color::Green];
     // One that costs mana and gets the payment no further would be taken again without end (`fed`): only after the others.
     let mut abilities: Vec<&ActionOption> = options.iter().filter(|o| crate::atomic::is_mana_ability(game, o)).collect();
-    abilities.sort_by_cached_key(|o| matches!(fed(game, options, total, &Action::of(o)), Fed::Never));
+    // And one that spends a card of the graveyard after those, which `pay` leaves out (`tap`).
+    abilities.sort_by_cached_key(|o| (matches!(fed(game, options, total, &Action::of(o)), Fed::Never), in_graveyard(game, o)));
     abilities.into_iter().find_map(|o| {
         let mut colors: Vec<Option<Color>> = COLORS.iter().filter(|&&c| o.color_choices.has(c)).map(|&c| Some(c)).collect();
         colors.sort_by_key(|c| c.is_none_or(|c| !pays(owed, Mana::ALL[c as usize])));

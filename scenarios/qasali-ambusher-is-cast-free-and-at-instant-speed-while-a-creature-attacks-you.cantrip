@@ -1,0 +1,47 @@
+# One Savannah is both Forest and Plains (the ruling). Not while nothing attacks; with Bot2's Bears attacking, Bot1 casts the
+# Ambusher for nothing in the declare attackers step and blocks with it.
+[Bot1 Deck]
+Savannah
+Qasali Ambusher
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Savannah.Play
+! Bot1.Hand.Qasali Ambusher.Cast(Ability: Without)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Hand.Qasali Ambusher.Cast(Ability: Without)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Block(Qasali Ambusher > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Qasali Ambusher.Keywords = Reach
+Bot2.Graveyard = Grizzly Bears

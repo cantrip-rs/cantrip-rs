@@ -1,0 +1,8 @@
+{
+  "name": "Granger Guildmage",
+  "manaCost": "{G}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{R}, {T}: This creature deals 1 damage to any target and 1 damage to you.\n{W}, {T}: Target creature gains first strike until end of turn."
+}
