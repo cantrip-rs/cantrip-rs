@@ -1,0 +1,59 @@
+# Academy Elite: "enters with X +1/+1 counters, where X is the number of instant and sorcery cards in all graveyards". Bot2 casts
+# Divination (sorcery) on turn 2 with Black Lotus, so Bot2's graveyard holds one instant or sorcery card and one artifact (Black Lotus,
+# sacrificed for mana). Bot1 casts Academy Elite on turn 3 with its three Moxen and an Island, and it enters with exactly one counter.
+# The artifact in the opponent's graveyard does not count.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Academy Elite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Divination
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Academy Elite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Academy Elite.Power = 1
+Bot1.Battlefield.Academy Elite.Toughness = 1
+Bot1.Battlefield.Academy Elite.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Divination; Black Lotus
