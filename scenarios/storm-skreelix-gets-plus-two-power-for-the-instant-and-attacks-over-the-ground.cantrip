@@ -1,0 +1,86 @@
+# Storm Skreelix (Flying 2/4): Bot1 casts Opt on T11 (paid by one Island), so Skreelix is 4/4 that turn and attacks in the air; Bot2's Memnite
+# cannot block a flier, so the refused block lets 4 through (Bot2 at 16). On T13 with no instant Skreelix is back to 2 power and attacks for 2 (Bot2 at 14).
+[Bot1 Deck]
+Storm Skreelix
+Island
+Island
+Island
+Mountain
+Mountain
+Opt
+Island x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Storm Skreelix.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Island#1.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+? Stack.Count = 0
+? Bot1.Battlefield.Storm Skreelix.Power = 4
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Storm Skreelix > Bot2)
+! Bot2.Block(Memnite > Storm Skreelix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.DeclareAttackers]
+Bot1.Attack(Storm Skreelix > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Storm Skreelix.Power = 2
