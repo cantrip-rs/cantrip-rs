@@ -1,0 +1,51 @@
+# Thundercloud Shaman with no other Giant: it counts only itself, so its enter trigger deals one damage to Bot2's Grizzly Bears
+# (2/2), which survives. Had every creature been counted, or the Shaman's damage been dealt to the Shaman's own side, the
+# Bears would have died or the Shaman would show damage. Turn 3 pays {3}{R}{R} with a Lotus, Mountain and Mox Ruby.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Thundercloud Shaman
+Island x2
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Island x4
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thundercloud Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Thundercloud Shaman.Power = 4
+Bot1.Battlefield.Thundercloud Shaman.Toughness = 4
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Graveyard = Black Lotus

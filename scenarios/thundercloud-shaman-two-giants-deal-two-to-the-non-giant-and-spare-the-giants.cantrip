@@ -1,0 +1,57 @@
+# Thundercloud Shaman, {3}{R}{R}: its enter trigger counts the Giants Bot1 controls as it resolves, Hill Giant and the Shaman
+# itself, two. Bot2's Grizzly Bears (2/2, not a Giant) takes two and dies; Bot1's Hill Giant and the Shaman, both Giants, are
+# not dealt damage. Turn 3 pays {3}{R}{R} with a Lotus, Mountain and Mox Ruby.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Hill Giant
+Thundercloud Shaman
+Mountain
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Island x4
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thundercloud Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Thundercloud Shaman.Power = 4
+Bot1.Battlefield.Thundercloud Shaman.Toughness = 4
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Hill Giant.Toughness = 3
+Bot2.Battlefield = Forest
+Bot2.Graveyard = Grizzly Bears; Black Lotus
