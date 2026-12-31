@@ -1,0 +1,8 @@
+{
+  "name": "Marshal of Zhalfir",
+  "manaCost": "{W}{U}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Knights you control get +1/+1.\n{W}{U}, {T}: Tap another target creature."
+}

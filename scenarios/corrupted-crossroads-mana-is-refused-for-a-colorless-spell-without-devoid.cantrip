@@ -1,0 +1,36 @@
+# Corrupted Crossroads: "The mana produced by the last ability can't be spent on a colorless spell unless that spell specifically has the
+# devoid ability" (the ruling of 2016-01-22). Ghostfire ({2}{R}) says "Ghostfire is colorless" and has no devoid: with {W}{B} beside
+# the Crossroads' {R} it can't be paid for. The same mana casts Kozilek's Sentinel ({1}{R}), which has devoid.
+
+[Bot1 Deck]
+Corrupted Crossroads
+Mox Jet
+Mox Pearl
+Ghostfire
+Kozilek's Sentinel
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Corrupted Crossroads.Play
+Bot1.Battlefield.Corrupted Crossroads.Activate(Ability: Add one mana of any color; Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Hand.Ghostfire.Colors =
+! Bot1.Hand.Ghostfire.Cast(Bot2; Mana: short)
+Bot1.Hand.Kozilek's Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Ghostfire; Island; Island
+Bot2.Life = 20
+Bot1.Battlefield.Kozilek's Sentinel.Devoid = true

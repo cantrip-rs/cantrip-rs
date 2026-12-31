@@ -1,0 +1,6 @@
+{
+  "name": "Sigil of Distinction",
+  "manaCost": "{X}",
+  "type": "Artifact — Equipment",
+  "oracleText": "This Equipment enters with X charge counters on it.\nEquipped creature gets +1/+1 for each charge counter on this Equipment.\nEquip—Remove a charge counter from this Equipment."
+}

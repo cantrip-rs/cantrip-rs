@@ -1,0 +1,95 @@
+# In a game of three Bot1, whose own life is the highest, reanimates Galactus, whose trigger exiles Bot1's own Mox Jet. On turn 4
+# Bot2 has the most life of Bot1's opponents: staying home and attacking Bot3 are refused (CR 508.1d). The 12 damage ties them at 18,
+# and on turn 7 attacking Bot3 will do. Bot2's Silver Surfer all this time is not one Bot1 controls. On turn 10 Bot1's Clone copies
+# it, a creature of that name (CR 201.2a, 707.2), and Galactus may stay home though Bot2 has the most life. Memnite can't block a flier.
+
+[Life]
+Bot1: 60
+Bot2: 30
+Bot3: 18
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Entomb
+Reanimate
+Clone
+Island
+Island x10
+Galactus, Devourer of Worlds
+Island x10
+
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Pearl
+Silver Surfer, Galactus's Herald
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Galactus, Devourer of Worlds)
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Galactus, Devourer of Worlds)
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+[T1 Bot1.Main2]
+? Exile = Mox Jet
+? Bot1.Life = 50
+? Bot1.Battlefield.Galactus, Devourer of Worlds.Keywords = Flying; Indestructible; Trample
+? Bot1.Battlefield.Galactus, Devourer of Worlds.Power = 12
+? Bot1.Battlefield.Galactus, Devourer of Worlds.Toughness = 12
+? Bot1.Battlefield.Galactus, Devourer of Worlds.Supertypes = Legendary
+? Bot1.Battlefield.Galactus, Devourer of Worlds.Types = Creature
+? Bot1.Battlefield.Galactus, Devourer of Worlds.Subtypes = Alien; Elder
+? Bot1.Battlefield.Galactus, Devourer of Worlds.ManaValue = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Silver Surfer, Galactus's Herald.Cast
+Bot2.Decline
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Attack()
+! Bot1.Attack(Galactus, Devourer of Worlds > Bot3)
+Bot1.Attack(Galactus, Devourer of Worlds > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Attack()
+Bot1.Attack(Galactus, Devourer of Worlds > Bot3)
+! Bot3.Block(Memnite > Galactus, Devourer of Worlds)
+[T7 Bot1.Main2]
+? Bot3.Life = 6
+[T10 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Silver Surfer, Galactus's Herald)
+Bot1.Decline
+Bot1.Attack()
+[T10 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 6
+Bot1.Battlefield.Galactus, Devourer of Worlds.Tapped = False

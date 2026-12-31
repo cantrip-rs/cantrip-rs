@@ -2,7 +2,7 @@
 //! words in square brackets kept out may be targeted by the spell cast that way and by no other, from the announcement (CR 601.2c)
 //! to the check as it resolves (CR 608.2b), and by a copy of it (CR 707.10).
 
-use crate::cast::ways::cost_labels;
+use crate::cast::ways::face_cost_labels;
 use crate::{Cx, Game, Setup, ops};
 use cantrip_api::*;
 use cantrip_state::{Frame, FrameKind};
@@ -211,7 +211,7 @@ fn an_effect_that_casts_the_card_offers_the_way_whose_targets_are_there() {
         for owner in [(theirs, THEM), (yours, YOU)].iter().filter(|(there, _)| *there).map(|&(_, owner)| owner) {
             put(&mut g, &BEAST, owner, Zone::BATTLEFIELD);
         }
-        let labels = cost_labels(&mut resolving(&mut g), card, YOU, 0);
+        let labels = face_cost_labels(&mut resolving(&mut g), card, YOU, 0);
         assert_eq!(labels.len(), costs, "an opponent's creature: {theirs}, yours: {yours}: {labels:?}");
     }
 }

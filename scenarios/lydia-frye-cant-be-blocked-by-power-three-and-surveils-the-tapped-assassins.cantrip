@@ -1,0 +1,68 @@
+# Lydia Frye: "can't be blocked by creatures with power 3 or greater" refuses Trained Armodon (3/3) and lets Willow Elf (1/1)
+# block. At her end step she and one attacking Hired Poisoner are tapped Assassins, the other Poisoner is not: surveil 2.
+# Bot2's tapped Assassin is not one "you control".
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Emerald
+Lydia Frye
+Hired Poisoner
+Hired Poisoner
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Trained Armodon
+Willow Elf
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Lydia Frye.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Willow Elf.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Lydia Frye > Bot2; Hired Poisoner#1 > Bot2)
+! Bot2.Block(Trained Armodon > Lydia Frye)
+Bot2.Block(Willow Elf > Lydia Frye)
+[T3 Bot1.End]
+Bot1.Arrange(| Island; Island)
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Willow Elf; Black Lotus

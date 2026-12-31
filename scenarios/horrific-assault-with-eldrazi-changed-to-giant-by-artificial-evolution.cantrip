@@ -1,0 +1,64 @@
+# Horrific Assault: with its "Eldrazi" changed to "Giant" by Artificial Evolution (CR 612.2), Bot1's Hill Giant makes it gain 3 as
+# the Giant deals 3 to Bot2's Grizzly Bears.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Ruby x4
+Mox Emerald
+Mox Sapphire
+Hill Giant
+Horrific Assault
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mox Emerald x2
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Horrific Assault.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Horrific Assault)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Eldrazi)
+Bot1.Modes(Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Battlefield.Grizzly Bears = (absent)

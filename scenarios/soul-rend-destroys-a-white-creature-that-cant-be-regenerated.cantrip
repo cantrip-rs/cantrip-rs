@@ -1,0 +1,79 @@
+# Soul Rend destroys a white creature despite its Regeneration shield (CR 701.19c), then on a green creature does nothing to
+# it; each time Bot1 draws at the next turn's upkeep (CR 603.7).
+
+[Bot1 Deck]
+Soul Rend
+Soul Rend
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Savannah Lions
+Regeneration
+Grizzly Bears
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Forest
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Regeneration.Cast(Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Regeneration.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Rend#1.Cast(Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Regeneration; Savannah Lions
+? Bot1.Hand.Count = 6
+[T6 Bot2.Main1]
+? Bot1.Hand.Count = 7
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Rend.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Graveyard = Regeneration; Savannah Lions
+Bot1.Graveyard = Soul Rend; Soul Rend
+Bot1.Hand.Count = 8

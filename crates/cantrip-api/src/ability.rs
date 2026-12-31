@@ -1973,6 +1973,13 @@ pub fn has_flashback(q: &dyn crate::Query, card: ObjectId) -> bool {
     own && !q.lost_all_abilities(card) || q.has_given_flashback(card)
 }
 
+/// "A card with [keyword]", "a spell that has [keyword]", of a keyword that is a way to cast the card (`WayDef::kind`: freerunning, CR
+/// 702.173a): the object has the ability itself, read from what it is now - none for a face-down one, a spell's the face it is cast
+/// as - and hasn't lost it (Yixlid Jailer, CR 613.1f), whether or not the way's `condition` would let its cost be paid now.
+pub fn has_way_of_its_own(q: &dyn crate::Query, id: ObjectId, kind: WayKind) -> bool {
+    q.card(q.chars(id).card).ways.iter().any(|way| way.kind == kind) && !q.lost_all_abilities(id)
+}
+
 /// What casting a card face down costs by morph, megamorph or disguise: {3} rather than its mana cost (CR 702.37a, 702.168a).
 pub const FACE_DOWN_CAST_COST: ManaCost = generic(3);
 

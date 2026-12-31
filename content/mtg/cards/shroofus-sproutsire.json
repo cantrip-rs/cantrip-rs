@@ -1,0 +1,11 @@
+{
+  "name": "Shroofus Sproutsire",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Saproling",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Trample\nWhenever a Saproling you control deals combat damage to a player, create that many 1/1 green Saproling creature tokens.",
+  "keywords": [
+    "Trample"
+  ]
+}

@@ -1,0 +1,63 @@
+# Valiant Knight: other Knights Bot1 controls get +1/+1; its ability gives the Knights Bot1 controls, itself among them, double strike
+# until end of turn (CR 611.2c, 514.2) - not Memnite, not Bot2's White Knight.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Valiant Knight
+White Knight
+Memnite
+Sol Ring
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+White Knight
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Valiant Knight.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.White Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.White Knight.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Valiant Knight.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Valiant Knight.Keywords = DoubleStrike
+? Bot1.Battlefield.White Knight.Keywords = DoubleStrike; FirstStrike
+? Bot1.Battlefield.White Knight.Power = 3
+? Bot1.Battlefield.Valiant Knight.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.White Knight.Keywords = FirstStrike
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Valiant Knight.Keywords = (absent)
+Bot1.Battlefield.White Knight.Keywords = FirstStrike

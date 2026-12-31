@@ -1,0 +1,46 @@
+# Pile On: the target is indestructible (CR 702.12b), so it stays, and Bot1 still surveils 2 (CR 608.2c). Paid with four lands-free
+# mana: Black Lotus and a Mox Jet, no creature convoking.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Pile On
+Island x4
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Darksteel Myr
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pile On.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Swamp; Island)
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Tapped = false
+Bot2.Graveyard = Black Lotus
+Bot1.Graveyard.Count = 4
+Bot1.Mana =

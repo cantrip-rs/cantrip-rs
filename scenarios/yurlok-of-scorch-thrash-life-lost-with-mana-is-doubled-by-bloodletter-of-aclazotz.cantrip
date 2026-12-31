@@ -1,0 +1,49 @@
+# Yurlok of Scorch Thrash beside Bloodletter of Aclazotz ("If an opponent would lose life during your turn, they lose twice that much
+# life instead"): the life lost with unspent mana is a loss of life like any other (CR 119.3, 614.1a). Bot1 and Bot2 each lose
+# {B}{R}{G} on Bot1's turn: Bot1 3 life, Bot2 6.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Yurlok of Scorch Thrash
+Black Lotus
+Swamp
+Bloodletter of Aclazotz
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yurlok of Scorch Thrash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bloodletter of Aclazotz.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Yurlok of Scorch Thrash.Activate
+[T3 Bot1.BeginCombat]
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot2.Life = 14

@@ -1,0 +1,8 @@
+{
+  "name": "Kinsbaile Cavalier",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Kithkin Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Knight creatures you control have double strike."
+}

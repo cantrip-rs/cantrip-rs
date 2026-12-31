@@ -1,0 +1,48 @@
+# Sinister Strength on Llanowar Elves (green, 1/1): it is 4/2 and black only, so Doom Blade ("nonblack creature") can't target it
+# while it can target Bot2's Memnite.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Black Lotus
+Llanowar Elves
+Sinister Strength
+Doom Blade
+Mox Emerald
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sinister Strength.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Colors = Black
+? Bot1.Battlefield.Llanowar Elves.Power = 4
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+[T5 Bot1.Main1]
+! Bot1.Hand.Doom Blade.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Hand.Doom Blade.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield =
+Bot2.Graveyard.Memnite.Colors =
+Bot1.Battlefield.Llanowar Elves.Colors = Black

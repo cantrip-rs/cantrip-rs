@@ -1,0 +1,72 @@
+# Yurlok of Scorch Thrash beside what keeps mana from being lost. Bot1's Horizon Stone turns the mana Bot1 would lose colorless, so
+# Bot1 loses no life for it (CR 614.6), on turn 1 or 3, while Bot2 loses its {B}{R}{G} and 3 life. On turn 4 Bot2's Upwelling keeps
+# all players' mana: Bot2's {U}{U}{U} is still there on turn 5, and no life was lost.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Yurlok of Scorch Thrash
+Black Lotus x2
+Horizon Stone
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Emerald
+Upwelling
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yurlok of Scorch Thrash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Horizon Stone.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+[T3 Bot1.Main1]
+? Bot1.Mana = {C}
+? Bot1.Life = 20
+Bot1.Battlefield.Yurlok of Scorch Thrash.Activate
+? Bot1.Mana = {B}{R}{G}
+[T3 Bot1.BeginCombat]
+? Bot1.Mana = {C}{C}{C}
+? Bot1.Life = 20
+? Bot2.Mana =
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Upwelling.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Mana = {U}{U}{U}

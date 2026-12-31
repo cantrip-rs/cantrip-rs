@@ -1,0 +1,38 @@
+# Eidolon of Rhetoric (CR 101.2): the Eidolon was Bot1's spell for the turn, so a Mox after it is refused; Bot2 gets one spell
+# on that turn and no second one, and both may cast again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Eidolon of Rhetoric
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eidolon of Rhetoric.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+
+[Expect]
+Bot1.Battlefield = Eidolon of Rhetoric; Mox Ruby
+Bot1.Life = 17

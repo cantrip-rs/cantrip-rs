@@ -1,0 +1,11 @@
+{
+  "name": "Feather, the Redeemed",
+  "manaCost": "{R}{W}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cast an instant or sorcery spell that targets a creature you control, exile that card instead of putting it into your graveyard as it resolves. If you do, return it to your hand at the beginning of the next end step.",
+  "keywords": [
+    "Flying"
+  ]
+}

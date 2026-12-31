@@ -392,6 +392,7 @@ default declines, so a scenario that does not care about such a card need say no
 | `Bot1.Hand.Hogaak, Arisen Necropolis.Cast(Convoke: Llanowar Elves, Ornithopter; Delve: 2)` | what pays a cost instead of mana (CR 601.2h): `Convoke:` taps the named creatures (and improvise's artifacts), one per question in the order given (CR 702.51a), each name read as a target's is: `Goblin Token#2` is the second Goblin Token its controller has on the battlefield, numbered in the order the dump lists them (`Bot1.Battlefield.Goblin Token#2.Tapped`), and a bare name the first of that name the payment offers; a name the payment may not tap - an index past the permanents of that name, or one already tapped - fails the line, saying what it may tap (a name with a comma in it, `Eirdu, Carrier of Dawn`, is written as it is: a piece that names nothing offered is joined to the pieces after it until it does). `Delve:` exiles that many graveyard cards, the first offered each time (CR 702.66a). `Sacrifice:` and `Tap:` read `#n` the same way |
 | `Bot1.Graveyard.Unholy Annex // Ritual Chamber.Cast(Ability: Unholy Annex: Once during each of your turns)` | a cast a permanent grants (Serra Paragon, Lurrus, Underworld Breach) of a card with more than one face is offered once per face (a Room's two doors, an Adventure) and judged on that face, so its text reads `Face name: the way's text`; name the face first |
 | `Bot1.Hand.Daze.Cast(Duress; Ability: Return)` | cast for an alternative cost by part of its text, as its Adventure with `Ability: Adventure`, or as one half of a split card with `Ability: Death`; without `Ability:`, the mana cost — which a split card, never cast as itself, does not offer |
+| `Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Once each turn; By: As Foretold#2)` | whose permission or alternative cost it is, where several permanents give the same (each As Foretold's "once each turn" is its own, CR 113.2c): the permanent that gives it, named as a target is (the one whose cost is paid, where another's permission lets it be cast); without `By:`, the first offered. Also for a land play, on `Modes(..)` for the cost chosen as an effect resolves, and in a refused cast or land play, which fails where nothing has that name |
 | `Bot1.Battlefield.Black Lotus.Activate(Color: Blue)` | mana of any one color |
 | `Bot1.Battlefield.Urza, Lord High Artificer.Activate(Ability: Add; Tap: Sol Ring)` | choose the untapped permanent paying a mana ability's tap cost; a cost of several (Supportive Parents' two creatures) repeats the key: `Tap: Supportive Parents; Tap: Ornithopter` |
 | `Bot1.Channel.Activate` | an action an effect lets the player take at a later time (CR 116.2c: Channel's "pay 1 life", any time they could activate a mana ability, CR 117.1d; `Bot1.Guardian Angel.Activate`, paying {1}), or a mana ability the player has of their own (CR 611.2a), named by the card that gave it and no zone: it has no source, so it is offered wherever that card has gone |
@@ -558,7 +559,7 @@ right after a cast or activation of that card that announces nothing at all - a 
 can only be 0 (CR 107.3b: `Bot1.Exile.Walking Ballista.Cast` then `! Bot1.Exile.Walking Ballista.Cast(X: 1)`), a spell with
 no kicker or replicate to announce, an ability with no {X} - it holds at the player's next priority, that cast or activation still the one under
 way and not taken back (`Bot1.Cancel`): the way to show a number is not asked for, since an `X:` on the cast line itself fails
-there (see Actions). It must name that same cast - the card, its zone, its copy number and its `Ability:`, as the cast line does.
+there (see Actions). It must name that same cast - the card, its zone, its copy number, its `Ability:` and its `By:`, as the cast line does.
 Written anywhere else, or naming another cast, it is an ordinary refusal of the action (the `X:` is only part of the line).
 
 A block, `! Bot2.Block(Blocker > Attacker)`, is checked the next time that player declares blockers, and fails if
@@ -892,7 +893,9 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Battlefield.<Name>.Colors` (computed, sorted: `Green; White`), absent when it is colorless
 - `BotN.Battlefield.<Name>.Counters.PlusOnePlusOne` (or `.Lifelink`, any `CounterKind`), for a permanent that has
   counters of that kind
-- `BotN.Battlefield.<Name>.Keywords` (`Indestructible; Lifelink`, sorted), computed keywords, absent when it has none
+- `BotN.Battlefield.<Name>.Keywords` (`Indestructible; Lifelink`, sorted), computed keywords, absent when it has none; devoid is `.Devoid`
+- `BotN.Battlefield.<Name>.Devoid` (`true`) while it has devoid (CR 702.114a), absent otherwise - which its missing `.Colors` doesn't
+  say: another ability can make it colorless, and it stays colorless when it loses all abilities
 - `BotN.Battlefield.<Name>.Toxic` (`3`), its total toxic value (CR 702.164b), printed and granted, absent when it has none
 - `BotN.Battlefield.<Name>.Riot` (`2`), its instances of riot (CR 702.136b), printed and granted, absent when it has none
 - `BotN.Battlefield.<Name>.HexproofFrom` (`Black; White`, `Monocolored`, sorted), the qualities of its "hexproof from"

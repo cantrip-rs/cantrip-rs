@@ -1,0 +1,6 @@
+{
+  "name": "Wedding Invitation",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, draw a card.\n{T}, Sacrifice this artifact: Target creature can't be blocked this turn. If it's a Vampire, it also gains lifelink until end of turn."
+}

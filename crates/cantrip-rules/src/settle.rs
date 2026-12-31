@@ -2846,9 +2846,9 @@ pub(crate) fn expire_step_deadlines(cx: &mut Cx, step: Step) {
             }
         }
     }
-    let expires = |p: &cantrip_state::PlayPermission| p.player == active && match p.grant.expiry {
-        Expiry::UntilYourNextEndStep => step == Step::End,
-        Expiry::UntilYourNextStep(s) => s == step,
+    let expires = |p: &cantrip_state::PlayPermission| match p.grant.expiry {
+        Expiry::UntilNextEndStepOf(player) => player == active && step == Step::End,
+        Expiry::UntilYourNextStep(s) => p.player == active && s == step,
         _ => false,
     };
     if cx.s().permissions.iter().any(expires) { cx.st().permissions_retain(|p| !expires(p)); }

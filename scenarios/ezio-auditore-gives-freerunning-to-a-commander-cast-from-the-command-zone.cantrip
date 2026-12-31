@@ -1,0 +1,68 @@
+# Ezio Auditore da Firenze: the freerunning he gives is there wherever the Assassin spell is cast from. Desmond Miles, Bot1's commander, connects and
+# is then destroyed; cast again from the command zone it costs {B}{B} and the commander tax of {2} (CR 118.9d, 903.8).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Desmond Miles
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Ezio Auditore da Firenze
+Lightning Bolt
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Command.Desmond Miles.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ezio Auditore da Firenze.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Desmond Miles > Bot2)
+Bot1.Arrange(Island; Island |)
+[T3 Bot1.Main2]
+? Bot2.Life = 38
+Bot1.Hand.Lightning Bolt.Cast(Desmond Miles)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Command.Desmond Miles.Cast(Ability: Freerunning)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Desmond Miles.Power = 2
+Bot1.Commander.Desmond Miles.CastCount = 2

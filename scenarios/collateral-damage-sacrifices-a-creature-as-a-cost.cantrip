@@ -1,0 +1,33 @@
+# Collateral Damage: with no creature its cost can't be paid. With Memnite and Grizzly Bears it sacrifices the one chosen and deals
+# exactly 3 to any target.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Collateral Damage
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+! Bot1.Hand.Collateral Damage.Cast(Cost: short)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Collateral Damage.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Choose(Grizzly Bears)
+? Bot1.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Mox Ruby; Memnite

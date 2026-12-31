@@ -8,7 +8,7 @@ use crate::mana::available::{
     turned, turned_into, Untold,
 };
 use crate::mana::spending::{self, GENERIC, Spending, Symbol};
-use crate::pay::mana::{convoked, convoked_ways, pool_announcements_pay, symbols_paid_with_life};
+use crate::pay::mana::{convoked, convoked_ways, pool_announcements_pay, SpellReads, symbols_paid_with_life};
 use crate::pay::window::ManaWindow;
 
 impl Available {
@@ -16,6 +16,11 @@ impl Available {
     pub(crate) fn reads_subtypes_or_colors(&self) -> bool {
         self.restricted.iter().any(|(r, ..)| r.reads_subtypes_or_colors())
             || self.choosing().any(|a| a.restriction.is_some_and(|r| r.reads_subtypes_or_colors()))
+    }
+
+    /// What of a spell some of its restricted mana is limited by (`SpellReads`).
+    pub(crate) fn spell_reads(&self) -> SpellReads {
+        SpellReads::of(self.restricted.iter().map(|&(r, ..)| r).chain(self.choosing().filter_map(|a| a.restriction)))
     }
 
     /// The least mana value of a spell that each kind of its mana limited by mana value may pay for (CR 106.6). The kinds its
@@ -1273,6 +1278,8 @@ mod tests {
         flashback: false,
         face_down: false,
         kicked: false,
+        freerunning: false,
+        devoid: false,
         symbols: CostSymbols::NONE,
     };
 

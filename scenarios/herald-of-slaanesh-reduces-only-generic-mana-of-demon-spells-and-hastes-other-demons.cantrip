@@ -1,0 +1,35 @@
+# With Herald of Slaanesh out, a {1}{B}{B} Demon costs {B}{B}, not {B} (generic only), and a {1}{B} Demon costs {B}. The other
+# Demon has haste; Herald itself does not (CR 613.1f).
+
+[Bot1 Deck]
+Black Lotus
+Herald of Slaanesh
+Mox Jet
+Thraxodemon
+Master of the Feast
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Herald of Slaanesh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Master of the Feast.Cast(Mana: short)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thraxodemon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thraxodemon.Keywords = Haste
+Bot1.Battlefield.Herald of Slaanesh.Keywords = (absent)

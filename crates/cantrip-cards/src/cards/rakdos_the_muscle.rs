@@ -10,7 +10,7 @@ use cantrip_oracle as oracle;
 /// among them may be the turn's land drop, and it ends as the controller's next end step begins.
 fn exile_and_play(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = item.target(0).player() else { return Ok(()) };
-    let grant = PlayGrant { lands: true, any_type: true, expiry: Expiry::UntilYourNextEndStep, ..PlayGrant::CAST };
+    let grant = PlayGrant { lands: true, any_type: true, expiry: Expiry::UntilNextEndStepOf(item.controller), ..PlayGrant::CAST };
     exile_top_may_play(g, player, item.data[0] as usize, item.controller, grant);
     Ok(())
 }
