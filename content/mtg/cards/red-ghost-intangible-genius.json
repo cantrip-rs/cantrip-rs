@@ -1,0 +1,11 @@
+{
+  "name": "Red Ghost, Intangible Genius",
+  "manaCost": "{2}{U}{R}",
+  "type": "Legendary Creature — Human Scientist Villain",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Ward {2}\nRed Ghost can't be blocked.\nWhenever you draw your second card each turn, create a 3/3 red Ape Villain creature token with haste.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}

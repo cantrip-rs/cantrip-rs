@@ -1,0 +1,62 @@
+# Red Ghost, Intangible Genius, "Ward {2}": Bot2 casts Lightning Bolt #1 with Mox Ruby #1 and keeps two spare mana (Mountain, Mox Ruby #2).
+# The ward costs {2}, so Bot2 pays both and the Bolt resolves: 3 damage kills the 2/3 Red Ghost. No mana is left, so a second Bolt is
+# refused. (A ward of 1 would leave one red mana, and the second Bolt would be castable.)
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Red Ghost, Intangible Genius
+Curate
+Island
+Lightning Bolt
+Counterspell
+Mana Leak
+Island x11
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Red Ghost, Intangible Genius.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby#1.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1.Battlefield.Red Ghost, Intangible Genius)
+Bot2.PayCost
+! Bot2.Hand.Lightning Bolt.Cast(Bot1; Mana: short)
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Red Ghost, Intangible Genius
+Bot2.Graveyard = Lightning Bolt
