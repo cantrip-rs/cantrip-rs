@@ -1,0 +1,11 @@
+{
+  "name": "Caller of the Claw",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, create a 2/2 green Bear creature token for each nontoken creature put into your graveyard from the battlefield this turn.",
+  "keywords": [
+    "Flash"
+  ]
+}
