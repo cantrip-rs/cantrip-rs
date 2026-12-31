@@ -1,0 +1,43 @@
+# Horned Stoneseeker: "When this creature enters, create a tapped Powerstone token" (CR 603.6a, 111.10h). Bot2's Cut Down (total power and
+# toughness 4, at most 5) destroys it on turn 4, and "When this creature leaves the battlefield, sacrifice a Powerstone" (CR 603.10a)
+# makes Bot1 sacrifice its only Powerstone (CR 701.21a), so no Powerstone is left.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Horned Stoneseeker
+Island x20
+
+[Bot2 Deck]
+Swamp
+Cut Down
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Horned Stoneseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Powerstone Token.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Cut Down.Cast(Bot1.Battlefield.Horned Stoneseeker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Horned Stoneseeker
+Bot1.Battlefield = Mountain; Mountain
+Bot2.Graveyard = Cut Down
+Bot2.Battlefield = Swamp

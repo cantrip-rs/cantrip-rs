@@ -1,0 +1,44 @@
+# Horned Stoneseeker: "When this creature leaves the battlefield, sacrifice a Powerstone" (CR 603.6c). Bot2's Unsummon returns it
+# to Bot1's hand on turn 4 (CR 400.7), which is leaving the battlefield by other means than dying, so the trigger still
+# makes Bot1 sacrifice its only Powerstone (CR 701.21a) and the card is back in hand, not in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Horned Stoneseeker
+Island x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Horned Stoneseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Powerstone Token.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Horned Stoneseeker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain
+Bot1.Hand = Horned Stoneseeker; Island; Island; Island; Island; Island
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Unsummon
+Bot2.Battlefield = Island; Island
