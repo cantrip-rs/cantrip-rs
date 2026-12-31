@@ -1,0 +1,12 @@
+{
+  "name": "Thrun, the Last Troll",
+  "manaCost": "{2}{G}{G}",
+  "type": "Legendary Creature — Troll Shaman",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This spell can't be countered.\nHexproof (This creature can't be the target of spells or abilities your opponents control.)\n{1}{G}: Regenerate Thrun.",
+  "keywords": [
+    "Hexproof",
+    "CantBeCountered"
+  ]
+}
