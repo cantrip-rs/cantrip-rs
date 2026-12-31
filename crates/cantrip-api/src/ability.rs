@@ -1847,9 +1847,13 @@ impl ReplacementDef {
         ReplacementDef { optional: Some(question), ..self }
     }
 
-    /// It functions only while its card is in a graveyard, on its owner's draws (CR 702.52a: dredge).
+    /// It functions only while its card is in a graveyard, "you" being its owner (CR 113.6b): on that player's draws (CR 702.52a:
+    /// dredge), or on what moves to the battlefield (Dearly Departed).
     pub const fn in_graveyard(self) -> ReplacementDef {
-        assert!(matches!(self.kind, ReplacementKind::Draw), "an ability of a card in a graveyard replaces only draws");
+        assert!(
+            matches!(self.kind, ReplacementKind::Draw | ReplacementKind::ZoneChange),
+            "an ability of a card in a graveyard replaces only draws and moves to the battlefield"
+        );
         ReplacementDef { in_graveyard: true, ..self }
     }
 

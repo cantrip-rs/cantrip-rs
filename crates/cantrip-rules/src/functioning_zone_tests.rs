@@ -128,3 +128,49 @@ fn a_graveyard_ability_does_not_trigger_from_the_battlefield() {
     assert!(triggered_of(&cx, on_battlefield).is_empty());
     assert!(triggered_of(&cx, in_hand).is_empty());
 }
+
+fn a_permanent_enters_under_you(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.to.is(ZoneKind::Battlefield) && z.controller == asker.controller)
+}
+
+fn one_more_counter(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        z.counters[CounterKind::PlusOne as usize] += 1;
+    }
+}
+
+/// "As long as this card is in your graveyard, each creature you control enters with an additional +1/+1 counter on it."
+static HELPER: CardDef = CardDef {
+    name: "Functioning Helper",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    replacements: &[
+        replacement(ReplacementKind::ZoneChange, a_permanent_enters_under_you, one_more_counter, "enters with an additional +1/+1 counter").in_graveyard()
+    ],
+    ..CardDef::BLANK
+};
+
+/// The +1/+1 counters a Caster of the first player's enters with under `controller`, while each of `helpers` is a Helper of the first
+/// player's in that zone.
+fn counters_on_a_creature_entering(helpers: &[Zone], controller: PlayerId) -> i32 {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CASTER, &HELPER])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    for &zone in helpers {
+        put(&mut game, table, &HELPER, zone);
+    }
+    let card = put(&mut game, table, &CASTER, Zone::hand(PlayerId(0)));
+    let mut cx = cx(&mut game);
+    let entered = cantrip_api::Game::put_onto_battlefield(&mut cx, card, controller, false).unwrap();
+    cx.s().obj(entered).counters(CounterKind::PlusOne)
+}
+
+/// A replacement effect that functions only while its card is in a graveyard (CR 113.6b, `ReplacementDef::in_graveyard`) changes how a
+/// permanent enters from there and from no other zone, for its owner alone.
+#[test]
+fn a_graveyard_replacement_of_a_move_functions_only_in_its_owners_graveyard() {
+    let you = PlayerId(0);
+    assert_eq!(counters_on_a_creature_entering(&[Zone::graveyard(you)], you), 1);
+    assert_eq!(counters_on_a_creature_entering(&[Zone::BATTLEFIELD, Zone::hand(you), Zone::exile(you), Zone::STACK], you), 0);
+    assert_eq!(counters_on_a_creature_entering(&[Zone::graveyard(you)], PlayerId(1)), 0);
+}

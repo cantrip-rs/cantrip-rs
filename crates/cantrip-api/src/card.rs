@@ -6723,6 +6723,9 @@ pub struct CardTable {
     /// (`grants_absorb`), and whether any does: events look for sources only when one might be.
     pub replaces: Vec<bool>,
     pub any_replaces: bool,
+    /// Whether any card has a replacement effect of moves to the battlefield that functions while the card is in a graveyard
+    /// (`ReplacementDef::in_graveyard`: Dearly Departed): a move looks through the graveyards only where one does.
+    pub graveyard_replaces_moves: bool,
     /// Which cards have a replacement effect of a static ability on mana a permanent tapped for mana produces (CR 106.12b,
     /// `ReplacementKind::ManaProduction`): a tap for mana proposes its mana, and its yield is predicted through them, only
     /// while one of these is on the battlefield.
@@ -7659,6 +7662,8 @@ impl CardTable {
         let replaces: Vec<bool> =
             cards.iter().zip(&grants_absorb).map(|(c, &absorb)| !c.replacements.is_empty() || !c.preventions.is_empty() || absorb).collect();
         let any_replaces = replaces.iter().any(|&r| r);
+        let graveyard_replaces_moves =
+            cards.iter().any(|c| c.replacements.iter().any(|r| r.in_graveyard && r.kind == ReplacementKind::ZoneChange));
         let mana_replaces: Vec<bool> =
             cards.iter().map(|c| c.replacements.iter().any(|r| r.kind == ReplacementKind::ManaProduction)).collect();
         let holds_mana_back: Vec<bool> = cards.iter().map(|c| could_hold_mana_back(c)).collect();
@@ -7878,6 +7883,7 @@ impl CardTable {
             mana_added,
             replaces,
             any_replaces,
+            graveyard_replaces_moves,
             mana_replaces,
             holds_mana_back,
             changes_moves,

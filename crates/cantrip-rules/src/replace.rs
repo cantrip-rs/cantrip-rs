@@ -726,6 +726,24 @@ pub(crate) fn possible(cx: &Cx, subject: Option<ObjectId>) -> bool {
     }
     subject.is_some_and(|id| cards.replaces[source_card(cx, id).0 as usize])
         || cx.s().battlefield().iter().copied().chain(emblems(cx)).any(|id| cards.texts(cx.s(), cx.s().obj(id)).any(|c| cards.replaces[c.0 as usize]))
+        || cards.graveyard_replaces_moves && every_player(cx).any(|player| graveyard_replaces_moves(cx, player))
+}
+
+/// Every player of the game, in seat order.
+fn every_player(cx: &Cx) -> impl Iterator<Item = PlayerId> + use<> {
+    (0..cx.s().players.len()).map(|i| PlayerId(i as u8))
+}
+
+/// Whether a card in `player`'s graveyard has an ability that replaces moves to the battlefield from there (CR 113.6b: Dearly
+/// Departed).
+fn graveyard_replaces_moves(cx: &Cx, player: PlayerId) -> bool {
+    let cards = cx.cards();
+    cards.graveyard_replaces_moves
+        && cx.s().graveyard_cards(player).any(|id| {
+            let card = card_of(cx, id);
+            cards.replaces[card.0 as usize]
+                && cards.get(card).replacements.iter().any(|r| r.in_graveyard && r.kind == ReplacementKind::ZoneChange)
+        })
 }
 
 /// The emblems in the command zone, whose replacement and prevention effects function there (CR 113.6p, 114.4) as a permanent's
@@ -751,7 +769,7 @@ fn graveyard_replaces_draws(cx: &Cx, player: PlayerId) -> bool {
     cards.any_replaces
         && cx.s().graveyard_cards(player).any(|id| {
             let card = card_of(cx, id);
-            cards.replaces[card.0 as usize] && cards.get(card).replacements.iter().any(|r| r.in_graveyard)
+            cards.replaces[card.0 as usize] && cards.get(card).replacements.iter().any(|r| r.in_graveyard && r.kind == ReplacementKind::Draw)
         })
         || crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD) && cx.s().graveyard_cards(player).next().is_some()
 }
@@ -1281,6 +1299,16 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     {
         for id in cx.s().graveyard_cards(d.player) {
             consider(id, At::Graveyard);
+        }
+    }
+    // Every graveyard whose cards replace moves to the battlefield (CR 113.6b: Dearly Departed).
+    if let Proposal::ZoneChange(z) = proposal
+        && z.to.is(ZoneKind::Battlefield)
+    {
+        for player in every_player(cx).filter(|&player| graveyard_replaces_moves(cx, player)) {
+            for id in cx.s().graveyard_cards(player) {
+                consider(id, At::Graveyard);
+            }
         }
     }
     // The replacement effects spells and abilities made, still lasting (CR 611.2): one about an object ends with it.
