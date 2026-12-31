@@ -17,6 +17,8 @@ mod target_demands;
 mod targets;
 mod x_rules;
 #[cfg(test)]
+mod on_threads;
+#[cfg(test)]
 mod computed_x_tests;
 #[cfg(test)]
 mod cant_have_tests;

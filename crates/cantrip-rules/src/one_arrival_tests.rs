@@ -5,7 +5,7 @@
 //! Every field of the rows is compared, so a fact given to a permanent on one way and not on another is found without this file
 //! knowing of it.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
@@ -19,6 +19,8 @@ const OPPONENT: PlayerId = PlayerId(1);
 thread_local! {
     /// What each permanent that arrived was judged to be just before it did, while it is asked for.
     static JUDGED: RefCell<Option<Vec<Seen>>> = const { RefCell::new(None) };
+    /// Whether this thread checks cards whose panics are told of with what else is wrong (`check_card`).
+    static QUIET: Cell<bool> = const { Cell::new(false) };
 }
 
 /// Judges the permanent `entering` describes just before it arrives (`arrive`).
@@ -339,70 +341,91 @@ fn has_an_enters_rule(def: &CardDef) -> bool {
         || def.replacements.iter().any(|r| r.kind == ReplacementKind::ZoneChange)
 }
 
+/// What came of one card.
+#[derive(Default)]
+struct Found {
+    /// How many permanents it was on the ways it entered.
+    compared: usize,
+    wrong: Vec<String>,
+    left_out: BTreeMap<String, Vec<&'static str>>,
+}
+
+/// `card` enters on every way, however it is cast and whatever is declined.
+fn check_card(card: CardId) -> Found {
+    QUIET.set(true);
+    let def = table().get(card);
+    let mut found = Found::default();
+    for (cast, declines) in
+        [(Cast::Plainly, false), (Cast::Plainly, true), (Cast::WithEverything, false), (Cast::WithEverything, true), (Cast::FaceDown, false)]
+    {
+        let mut entered = Vec::new();
+        for way in ways(card, cast, declines) {
+            match way {
+                Ok(way) => entered.push(way),
+                // Mox Diamond, its discard declined; an Aura with nothing to enchant.
+                Err(why) if why == STAYED => found.left_out.entry(why).or_default().push(def.name),
+                Err(why) => found.wrong.push(format!("{}: {why}", def.name)),
+            }
+        }
+        for way in &entered {
+            found.compared += 1;
+            if way.judged != way.there {
+                found.wrong.push(format!("{}: {} was judged otherwise: {:?}", def.name, way.name, way.judged.differs(&way.there)));
+            }
+        }
+        for (i, b) in entered.iter().enumerate() {
+            for a in &entered[..i] {
+                let mut differ = Vec::new();
+                // Its own text may tell a token from a card: in its characteristics ("nontoken creatures you control have
+                // ...") or in whether it triggers ("whenever one or more tokens you control enter"). Whatever else the
+                // permanent is, or was told of it, is the same for such a card as for any other.
+                let told_apart = a.token != b.token && def.text.to_lowercase().contains("token");
+                if told_apart && (a.there != b.there || a.told != b.told) {
+                    found.left_out.entry("what its text tells a token from a card in".into()).or_default().push(def.name);
+                }
+                let (chars, row) = (a.there.chars != b.there.chars, a.there.row != b.there.row || a.there.mana_value != b.there.mana_value);
+                if row || (chars && !told_apart) {
+                    differ.push(format!("{}: {} and {} differ: {:?}", def.name, a.name, b.name, a.there.differs(&b.there)));
+                }
+                // The types it is recorded to have entered with are of its characteristics (Ashaya's nontoken creatures are lands).
+                let told = |way: &Way| {
+                    let told = way.told.iter().filter(|t| !(told_apart && t.starts_with("Triggered")));
+                    told.map(|t| if told_apart && t.starts_with("it entered under") { t.split(" as ").next().unwrap_or(t) } else { t }.to_string()).collect::<Vec<_>>()
+                };
+                if told(a) != told(b) {
+                    differ.push(format!("{}: of {} and {} were told {:?} and {:?}", def.name, a.name, b.name, a.told, b.told));
+                }
+                found.wrong.append(&mut differ);
+            }
+        }
+    }
+    found
+}
+
 #[test]
 fn every_card_enters_as_one_permanent_however_it_comes_and_is_judged_as_it() {
     let table = table();
     // A card that panics is told of with the others below; a test failing beside this one still says why.
-    let (here, loud) = (std::thread::current().id(), std::sync::Arc::new(std::panic::take_hook()));
+    let loud = std::sync::Arc::new(std::panic::take_hook());
     let others = loud.clone();
     std::panic::set_hook(Box::new(move |panic| {
-        if std::thread::current().id() != here {
+        if !QUIET.get() {
             others(panic);
         }
     }));
-    let (mut cards, mut with_a_rule, mut compared, mut wrong) = (0, 0, 0, Vec::new());
+    let entering = |i: &usize| table.cards[*i].oracle && table.card_named[*i] && !instant_or_sorcery(table.cards[*i]);
+    let cards: Vec<CardId> = (0..table.cards.len()).filter(entering).map(|i| CardId(i as u16)).collect();
+    let with_a_rule = cards.iter().filter(|&&card| has_an_enters_rule(table.get(card))).count();
+    let (mut compared, mut wrong) = (0, Vec::new());
     let mut left_out: BTreeMap<String, Vec<&str>> = BTreeMap::new();
-    for (i, def) in table.cards.iter().enumerate() {
-        if !def.oracle || !table.card_named[i] || instant_or_sorcery(def) {
-            continue;
-        }
-        cards += 1;
-        with_a_rule += usize::from(has_an_enters_rule(def));
-        for (cast, declines) in
-            [(Cast::Plainly, false), (Cast::Plainly, true), (Cast::WithEverything, false), (Cast::WithEverything, true), (Cast::FaceDown, false)]
-        {
-            let mut entered = Vec::new();
-            for way in ways(CardId(i as u16), cast, declines) {
-                match way {
-                    Ok(way) => entered.push(way),
-                    // Mox Diamond, its discard declined; an Aura with nothing to enchant.
-                    Err(why) if why == STAYED => left_out.entry(why).or_default().push(def.name),
-                    Err(why) => wrong.push(format!("{}: {why}", def.name)),
-                }
-            }
-            for way in &entered {
-                compared += 1;
-                if way.judged != way.there {
-                    wrong.push(format!("{}: {} was judged otherwise: {:?}", def.name, way.name, way.judged.differs(&way.there)));
-                }
-            }
-            for (i, b) in entered.iter().enumerate() {
-                for a in &entered[..i] {
-                    let mut differ = Vec::new();
-                    // Its own text may tell a token from a card: in its characteristics ("nontoken creatures you control have
-                    // ...") or in whether it triggers ("whenever one or more tokens you control enter"). Whatever else the
-                    // permanent is, or was told of it, is the same for such a card as for any other.
-                    let told_apart = a.token != b.token && def.text.to_lowercase().contains("token");
-                    if told_apart && (a.there != b.there || a.told != b.told) {
-                        left_out.entry("what its text tells a token from a card in".into()).or_default().push(def.name);
-                    }
-                    let (chars, row) = (a.there.chars != b.there.chars, a.there.row != b.there.row || a.there.mana_value != b.there.mana_value);
-                    if row || (chars && !told_apart) {
-                        differ.push(format!("{}: {} and {} differ: {:?}", def.name, a.name, b.name, a.there.differs(&b.there)));
-                    }
-                    // The types it is recorded to have entered with are of its characteristics (Ashaya's nontoken creatures are lands).
-                    let told = |way: &Way| {
-                        let told = way.told.iter().filter(|t| !(told_apart && t.starts_with("Triggered")));
-                        told.map(|t| if told_apart && t.starts_with("it entered under") { t.split(" as ").next().unwrap_or(t) } else { t }.to_string()).collect::<Vec<_>>()
-                    };
-                    if told(a) != told(b) {
-                        differ.push(format!("{}: of {} and {} were told {:?} and {:?}", def.name, a.name, b.name, a.told, b.told));
-                    }
-                    wrong.append(&mut differ);
-                }
-            }
+    for found in crate::on_threads::each(&cards, |&card| check_card(card)) {
+        compared += found.compared;
+        wrong.extend(found.wrong);
+        for (why, names) in found.left_out {
+            left_out.entry(why).or_default().extend(names);
         }
     }
+    let cards = cards.len();
     std::panic::set_hook(Box::new(move |panic| loud(panic)));
     for (why, names) in &mut left_out {
         names.dedup();
