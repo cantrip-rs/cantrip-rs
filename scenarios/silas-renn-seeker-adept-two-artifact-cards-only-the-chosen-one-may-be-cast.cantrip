@@ -1,0 +1,41 @@
+# Silas Renn: Bot1's graveyard holds Black Lotus, Lotus Petal and Lightning Bolt. The Bolt, no artifact card, is refused as the target; Bot1
+# chooses the Petal, which it may cast in the second main phase, while the Lotus is refused.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Lightning Bolt
+Mox Sapphire
+Silas Renn, Seeker Adept
+Island x15
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Silas Renn, Seeker Adept.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Silas Renn, Seeker Adept > Bot2)
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Lotus Petal)
+[T3 Bot1.Main2]
+! Bot1.Graveyard.Black Lotus.Cast
+Bot1.Graveyard.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Battlefield = Mox Sapphire; Silas Renn, Seeker Adept; Lotus Petal
