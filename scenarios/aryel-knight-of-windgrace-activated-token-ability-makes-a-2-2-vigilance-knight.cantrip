@@ -1,0 +1,49 @@
+# Aryel, Knight of Windgrace ({2}{W}{B}): "{2}{W}, {T}: Create a 2/2 white Knight creature token with vigilance." Bot1 casts Aryel on turn 1 with Black Lotus (three white) and a Swamp (black). On turn 5, with three lands, the ability costs exactly {2}{W} and makes one 2/2 white Knight token with vigilance (CR 111.1, 111.4, 602.2, 702.20). The pool is empty afterwards, and Aryel is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Aryel, Knight of Windgrace
+Plains
+Plains
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Aryel, Knight of Windgrace.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Aryel, Knight of Windgrace.Activate(Ability: {2}{W})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight Token.Power = 2
+? Bot1.Battlefield.Knight Token.Toughness = 2
+? Bot1.Battlefield.Knight Token.Colors.Count = 1
+? Bot1.Battlefield.Aryel, Knight of Windgrace.Tapped = true
+? Bot1.Battlefield.Aryel, Knight of Windgrace.Keywords = Vigilance
