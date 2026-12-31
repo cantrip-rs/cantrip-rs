@@ -1,0 +1,42 @@
+# Priest of the Blessed Graf in a game of three: "X is the number of opponents who control more lands than you". Bot2 and Bot3 each play
+# an Island and Bot1 plays none, so X is 2 at Bot1's end step on turn 4: two Spirits, one for each such opponent.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Priest of the Blessed Graf
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Priest of the Blessed Graf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Spirit Token#3 = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Priest of the Blessed Graf",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "At the beginning of your end step, create X 1/1 white Spirit creature tokens with flying, where X is the number of opponents who control more lands than you."
+}

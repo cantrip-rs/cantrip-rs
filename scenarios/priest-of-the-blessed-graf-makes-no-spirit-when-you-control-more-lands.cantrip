@@ -1,0 +1,48 @@
+# Priest of the Blessed Graf: X counts only opponents who control MORE lands than you. Bot1 plays an Island on turn 1 (one land, Bot2
+# none), so X is 0 at turn 1's end step. Bot2 plays an Island on turn 2 (equal, 1 each); Bot1 plays a second Island on turn 3 (2 to 1),
+# so at turn 3's end step X is 0 again and no Spirit is made.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Priest of the Blessed Graf
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Priest of the Blessed Graf.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire; Mox Jet; Priest of the Blessed Graf; Island
+Bot1.Battlefield.Spirit Token = (absent)
