@@ -1,0 +1,42 @@
+# Mire Blight enchants Bot2's Phyrexian Walker#1. Bot1's Shock hits the other Walker (#2, 0/3) for 2: it is dealt damage but not
+# enchanted, so nothing triggers and it survives with 2 damage marked, while the enchanted Walker stays with the Aura on it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mire Blight
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mire Blight.Cast(Bot2.Battlefield.Phyrexian Walker#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Phyrexian Walker#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker#2.Damage = 2
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Phyrexian Walker#2.Damage = 2
+Bot1.Battlefield.Mire Blight.AttachedTo = Phyrexian Walker
+Bot2.Graveyard.Count = 0
+Stack.Count = 0
