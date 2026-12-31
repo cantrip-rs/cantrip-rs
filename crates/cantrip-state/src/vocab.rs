@@ -224,6 +224,34 @@ impl ColorSet {
     }
 }
 
+/// A set of numbers of colors an object can be (CR 105.2), a bit for each from none to five: what "protection from colorless",
+/// "from monocolored" and "from multicolored" are protection from (CR 702.16a).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
+pub struct ColorCounts(pub u8);
+
+impl ColorCounts {
+    pub const NONE: ColorCounts = ColorCounts(0);
+    /// No color (CR 105.2c).
+    pub const COLORLESS: ColorCounts = ColorCounts(0b00_0001);
+    /// Exactly one of the five colors (CR 105.2a).
+    pub const MONOCOLORED: ColorCounts = ColorCounts(0b00_0010);
+    /// Two or more of the five colors (CR 105.2b).
+    pub const MULTICOLORED: ColorCounts = ColorCounts(0b11_1100);
+
+    /// Whether an object of `colors` is one of these numbers of colors.
+    pub const fn has(self, colors: ColorSet) -> bool {
+        self.0 >> colors.0.count_ones() & 1 != 0
+    }
+
+    pub const fn union(self, other: ColorCounts) -> ColorCounts {
+        ColorCounts(self.0 | other.0)
+    }
+
+    pub const fn is_empty(self) -> bool {
+        self.0 == 0
+    }
+}
+
 /// A set of mana values (CR 202.3): what "protection from mana value 3 or greater", "from each mana value of the chosen
 /// quality", "from each mana value other than the chosen number" and "from each mana value among [permanents]" are protection
 /// from (CR 702.16a). One bit is each value from 0 to 61; the last two bits are every even value from 62 on and every odd one, so

@@ -1,4 +1,4 @@
-# CR 103.5c: in a multiplayer game only the first mulligan is free. In a game of three Bot1 mulligans twice and, keeping,
+# CR 103.5c: in a multiplayer game only the first mulligan is free. In a game of three Bot1 mulligans twice and
 # puts one card - not two - on the bottom of its library. Each deck is a single card over and over, so the shuffles
 # cannot change what is expected.
 
@@ -19,9 +19,11 @@ Bot1.PlayFirst
 Bot1.Mulligan
 Bot2.Keep
 Bot3.Keep
+? Bot1.Hand.Count = 7
 Bot1.Mulligan
-Bot1.Keep
 Bot1.Choose(Island)
+? Bot1.Hand.Count = 6
+Bot1.Keep
 [T1 Bot1.Main1]
 
 [Expect]

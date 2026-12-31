@@ -1,0 +1,26 @@
+# Specter's Shriek: the choice is a "may"; choosing nothing exiles nothing of either player's.
+
+[Bot1 Deck]
+Mox Jet
+Specter's Shriek
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Specter's Shriek.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7

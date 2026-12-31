@@ -1,0 +1,8 @@
+{
+  "name": "Knight of Infamy",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Protection from white (This creature can't be blocked, targeted, dealt damage, or enchanted by anything white.)\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)"
+}

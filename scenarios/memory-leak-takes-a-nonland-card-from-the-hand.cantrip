@@ -1,0 +1,32 @@
+# Memory Leak (CR 701.13a): the card chosen may be the one in Bot2's hand, the Memnite, leaving the Lightning Bolt in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Memory Leak
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Memory Leak.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Exile = Memnite
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand.Count = 5

@@ -162,7 +162,7 @@ fn it_outlives_the_object_and_never_covers_what_the_object_exiles_once_it_has_re
     assert!(!land_playable(&mut cx, YOU, second));
 }
 
-/// "You may play one of those cards" (`PlayGrant::one_of`; CR 611.2a), over cards in a graveyard: playing one ends the
+/// "You may play one of those cards" (`PlayGrant::among`; CR 611.2a), over cards in a graveyard: playing one ends the
 /// permission for the rest of its group, and leaves another group's, another player's and the card's own second permission alone.
 /// Playing one by something else ends nothing but what its move ends.
 #[test]
@@ -170,7 +170,7 @@ fn one_of_those_cards_is_used_up_by_the_first_played() {
     let Table { mut game, turtle, lands, spell, .. } = table();
     in_main_phase(&mut game);
     let mut cx = cx(&mut game);
-    let group = |first: ObjectId| PlayGrant { lands: true, expiry: Expiry::EndOfTurn, one_of: Some(first), ..PlayGrant::CAST };
+    let group = |first: ObjectId| PlayGrant { lands: true, expiry: Expiry::EndOfTurn, among: Some(Among::one(first)), ..PlayGrant::CAST };
     for card in [lands[0], spell] {
         cantrip_api::Game::allow_play(&mut cx, card, YOU, group(lands[0]));
         cantrip_api::Game::allow_play(&mut cx, card, THEM, group(lands[0]));
@@ -186,6 +186,52 @@ fn one_of_those_cards_is_used_up_by_the_first_played() {
     assert!(!castable(&cx, YOU, spell), "one of them has been played");
     assert!(castable(&cx, YOU, lands[1]), "another group");
     assert!(castable(&cx, THEM, spell), "another player's");
+}
+
+/// "You may play up to two of those cards" (`Among::up_to_two`): the first card played leaves the rest of its group playable, the
+/// second ends them, and another group's, another player's and a card played by something else take nothing off. Undone and done
+/// again with the journal, the count is what it was.
+#[test]
+fn up_to_two_of_those_cards_are_used_up_by_the_second_played() {
+    let Table { mut game, turtle, other, lands, spell } = table();
+    in_main_phase(&mut game);
+    let mut cx = cx(&mut game);
+    let group = |first: ObjectId| PlayGrant { lands: true, expiry: Expiry::EndOfTurn, among: Some(Among::up_to_two(first)), ..PlayGrant::CAST };
+    // Two groups of one ability (it resolved twice), and one of the other player's for the same cards.
+    for card in [lands[0], spell, turtle] {
+        cantrip_api::Game::allow_play(&mut cx, card, YOU, group(lands[0]));
+        cantrip_api::Game::allow_play(&mut cx, card, THEM, group(lands[0]));
+    }
+    for card in [lands[1], other] {
+        cantrip_api::Game::allow_play(&mut cx, card, YOU, group(lands[1]));
+    }
+    let left = |cx: &Cx, card: ObjectId, player: PlayerId| permissions_for(cx, card, player).next().map_or(0, |p| p.grant.among.unwrap().left.get());
+    let play = |cx: &mut Cx, card: ObjectId| {
+        let by = permissions_for(cx, card, YOU).next().map(|p| p.by);
+        assert!(by.is_some());
+        crate::permissions::use_up_permission(cx, card, YOU, by);
+        ops::move_to(cx, card, Zone::graveyard(YOU));
+        cx.st().permissions_retain(|p| p.what != Playable::Card(card));
+    };
+    // By something else: no play of the group's.
+    crate::permissions::use_up_permission(&mut cx, lands[0], YOU, Some(Grant::new(other, AbilityRef::default())));
+    crate::permissions::use_up_permission(&mut cx, lands[0], YOU, None);
+    assert_eq!(left(&cx, spell, YOU), 2);
+    let before = cx.s().permissions.clone();
+    let mark = cx.s().mark();
+    play(&mut cx, lands[0]);
+    assert_eq!((left(&cx, spell, YOU), left(&cx, turtle, YOU)), (1, 1));
+    assert_eq!((left(&cx, lands[1], YOU), left(&cx, spell, THEM)), (2, 2), "another group, another player's");
+    let after = cx.s().permissions.clone();
+    let redo = cx.st().step_back(mark);
+    assert_eq!(cx.s().permissions, before);
+    cx.st().step_forward(redo);
+    assert_eq!(cx.s().permissions, after);
+    play(&mut cx, spell);
+    assert!(!castable(&cx, YOU, turtle), "two of them have been played");
+    assert_eq!((left(&cx, lands[1], YOU), left(&cx, other, YOU), left(&cx, turtle, THEM)), (2, 2, 2));
+    play(&mut cx, other);
+    assert_eq!(left(&cx, lands[1], YOU), 1);
 }
 
 #[test]

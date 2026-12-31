@@ -1,0 +1,6 @@
+{
+  "name": "Inkling Summoning",
+  "manaCost": "{1}{W/B}{W/B}",
+  "type": "Sorcery — Lesson",
+  "oracleText": "Create a 2/1 white and black Inkling creature token with flying."
+}

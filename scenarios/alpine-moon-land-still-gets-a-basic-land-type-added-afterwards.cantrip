@@ -1,0 +1,33 @@
+# Alpine Moon naming Tundra, then Urborg: the Tundra, stripped of its types, is made a Swamp by the later effect. The
+# Swamp's intrinsic "{T}: Add {B}" (CR 305.6) is no layer 6 addition, so "loses all abilities" takes it (CR 613.1d, 613.1f;
+# compare the 2016-07-13 ruling of Imprisoned in the Moon): the land has only Alpine Moon's ability.
+
+[Bot1 Deck]
+Mox Ruby
+Alpine Moon
+Urborg, Tomb of Yawgmoth
+Island x17
+
+[Bot2 Deck]
+Tundra
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alpine Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Tundra)
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Urborg, Tomb of Yawgmoth.Play
+? Bot2.Battlefield.Tundra.Subtypes = Swamp
+Bot1.Pass
+! Bot2.Battlefield.Tundra.Activate(Ability: {B})
+Bot2.Battlefield.Tundra.Activate(Color: Green)
+? Bot2.Mana = {G}
+
+[Expect]
+Bot2.Battlefield.Tundra.Subtypes = Swamp

@@ -1,0 +1,35 @@
+# Sandstone Bridge: "This land enters tapped. When this land enters, target creature gets +1/+1 and gains vigilance until
+# end of turn. {T}: Add {W}." Memnite of two creatures is targeted. The boost ends with the turn, and on turn 3 the Bridge
+# has untapped and makes white mana.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Sandstone Bridge
+Island x4
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Sandstone Bridge.Play
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sandstone Bridge.Tapped = true
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sandstone Bridge.Activate
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0

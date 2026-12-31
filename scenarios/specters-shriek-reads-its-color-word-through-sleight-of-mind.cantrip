@@ -1,0 +1,36 @@
+# Sleight of Mind turns Specter's Shriek's "nonblack" into "nonred" (CR 612.1): the exiled black Dark Ritual is now nonred, so
+# Bot1 exiles a card from hand too.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Specter's Shriek
+Sleight of Mind
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Dark Ritual
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Specter's Shriek.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Specter's Shriek)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dark Ritual)
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Stack.Count = 0
+Exile = Dark Ritual; Lightning Bolt

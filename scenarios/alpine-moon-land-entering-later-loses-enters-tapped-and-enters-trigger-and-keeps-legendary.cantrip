@@ -1,0 +1,44 @@
+# Temple of Mystery named by Alpine Moon enters untapped and doesn't scry (the 2018-07-13 rulings): it lost those abilities
+# before they apply. Karakas, named by a second Alpine Moon, stays legendary and loses its ability to return a creature.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Alpine Moon
+Alpine Moon
+Island x16
+
+[Bot2 Deck]
+Temple of Mystery
+Karakas
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alpine Moon#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Temple of Mystery)
+[T2 Bot2.Main1]
+Bot2.Hand.Temple of Mystery.Play
+? Stack.Count = 0
+? Bot2.Battlefield.Temple of Mystery.Tapped = false
+Bot2.Battlefield.Temple of Mystery.Activate(Color: Red)
+? Bot2.Mana = {R}
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Alpine Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Karakas)
+[T4 Bot2.Main1]
+Bot2.Hand.Karakas.Play
+? Bot2.Battlefield.Karakas.Supertypes = Legendary
+! Bot2.Battlefield.Karakas.Activate(Ability: Return)
+Bot2.Battlefield.Karakas.Activate(Color: Black)
+? Bot2.Mana = {B}
+
+[Expect]
+Bot2.Battlefield = Karakas; Temple of Mystery

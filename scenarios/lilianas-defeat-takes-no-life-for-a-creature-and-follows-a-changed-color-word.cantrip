@@ -1,0 +1,52 @@
+# A black creature is destroyed with no life lost. The second Defeat, its "black" changed to "green" by Sleight of Mind on the
+# stack (CR 612), finds its black target illegal and does nothing.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Sapphire
+Liliana's Defeat
+Liliana's Defeat
+Typhoid Rats
+Typhoid Rats
+Sleight of Mind
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Liliana's Defeat.Cast(Bot1.Battlefield.Typhoid Rats#1)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Liliana's Defeat.Cast(Bot1.Battlefield.Typhoid Rats)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Liliana's Defeat)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Typhoid Rats.Power = 1
+Bot1.Battlefield.Count = 4

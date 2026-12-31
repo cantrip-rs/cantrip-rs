@@ -1,0 +1,69 @@
+# Each player controls a Coalition Honor Guard, and any player's Flagbearer may be targeted (the 2016-06-08 rulings): Bot1's Lightning Bolt
+# may be aimed at Bot1's own. Bot2's Twincast can target no Flagbearer, and the new target of the copy it makes doesn't have to be one
+# (CR 707.10c): Bot1 takes 3. Of the targets Forked Bolt divides its damage among, at least one is a Flagbearer.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Coalition Honor Guard
+Lightning Bolt
+Forked Bolt
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Coalition Honor Guard
+Twincast
+Mox Sapphire
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Coalition Honor Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Coalition Honor Guard.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Coalition Honor Guard)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Twincast.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Forked Bolt.Cast
+! Bot1.Divide(Bot2: 2)
+Bot1.Divide(Bot2: 1; Bot2.Battlefield.Coalition Honor Guard: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 19
+Bot1.Battlefield.Coalition Honor Guard.Damage = 3
+Bot2.Battlefield.Coalition Honor Guard.Damage = 1

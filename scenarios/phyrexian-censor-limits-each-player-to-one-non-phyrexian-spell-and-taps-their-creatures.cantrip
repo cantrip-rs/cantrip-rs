@@ -1,0 +1,57 @@
+# Phyrexian Censor: each player can't cast more than one non-Phyrexian spell each turn, and non-Phyrexian creatures enter
+# tapped. Bot1's Memnite is cast before the Censor is there, and counts (the ruling): the Ornithopter is refused after it, while
+# Woodland Changeling, a Phyrexian too, is cast and enters untapped, as the Censor itself does. On turn 2 Bot2 casts one
+# non-Phyrexian spell, entering tapped, and no second. On turn 3 Bot1 may cast the Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Memnite
+Phyrexian Censor
+Ornithopter
+Woodland Changeling
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phyrexian Censor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ornithopter.Cast
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Phyrexian Censor.Tapped = false
+? Bot1.Battlefield.Woodland Changeling.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Ornithopter.Cast
+? Bot2.Battlefield.Memnite.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true

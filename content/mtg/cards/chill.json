@@ -1,0 +1,6 @@
+{
+  "name": "Chill",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Red spells cost {2} more to cast."
+}

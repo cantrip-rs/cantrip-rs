@@ -1,0 +1,58 @@
+# Chill under Sleight of Mind (CR 612.2): its "red" reads "green", so Giant Growth now costs {2}{G} and Lightning Bolt {R}.
+
+[Bot1 Deck]
+Black Lotus
+Chill
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Black Lotus
+Grizzly Bears
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Chill.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Chill)
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+! Bot2.Hand.Giant Growth.Cast(Grizzly Bears; Mana: short)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Bot2.Mana = {G}
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17

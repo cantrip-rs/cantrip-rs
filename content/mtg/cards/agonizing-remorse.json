@@ -1,0 +1,6 @@
+{
+  "name": "Agonizing Remorse",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent reveals their hand. You choose a nonland card from it or a card from their graveyard. Exile that card. You lose 1 life."
+}
