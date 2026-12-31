@@ -1,0 +1,92 @@
+# Furygale Flocking costs {8}{R}{R} with no instant or sorcery in Bot1's graveyard (ten mana: three Black Lotus for nine, one Mountain for one).
+# Resolving it makes two 3/3 blue and red Elemental tokens with flying for each of the two opponents. Each pair attacks its
+# opponent this turn (CR 508.1d) and has haste (CR 611.2a), so all four attack on turn 7, six damage to each opponent.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain
+Mountain
+Mountain
+Furygale Flocking
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Furygale Flocking.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Elemental Token#1 > Bot2; Elemental Token#2 > Bot2; Elemental Token#3 > Bot3; Elemental Token#4 > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 14
+Bot3.Life = 14
+Bot1.Battlefield.Elemental Token#1.Token = true
+Bot1.Battlefield.Elemental Token#1.Colors = Blue; Red
