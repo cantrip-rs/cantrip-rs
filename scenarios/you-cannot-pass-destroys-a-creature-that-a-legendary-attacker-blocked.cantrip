@@ -1,0 +1,50 @@
+# You Cannot Pass! (CR 601.2c): destroy target creature that blocked or was blocked by a legendary creature this turn. Bot1 attacks with Tivadar of Thorn
+# (legendary, first strike, 2 power); Bot2's Phyrexian Walker (0/3) blocks it. Tivadar's 2 damage would not kill the Walker, so only the spell can. Bot1 casts
+# You Cannot Pass! on the Walker during the declare blockers step, before damage. The Walker dies and Tivadar takes no damage.
+
+[Bot1 Deck]
+Tivadar of Thorn
+Plains
+Plains
+Plains
+Swamp
+You Cannot Pass!
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tivadar of Thorn.Cast
+Bot1.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Tivadar of Thorn > Bot2)
+Bot2.Block(Phyrexian Walker > Tivadar of Thorn)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.You Cannot Pass!.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker; Island; Island
+Bot2.Battlefield.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Tivadar of Thorn.Power = 2
+Stack.Count = 0

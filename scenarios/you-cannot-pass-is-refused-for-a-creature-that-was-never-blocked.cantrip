@@ -1,0 +1,44 @@
+# Bot1's legendary Tivadar of Thorn attacks and Bot2's Memnite does not block. You Cannot Pass! is refused on the Memnite, and Tivadar's 2
+# damage brings Bot2 to 18.
+
+[Bot1 Deck]
+Tivadar of Thorn
+Plains
+Plains
+Plains
+Swamp
+You Cannot Pass!
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tivadar of Thorn.Cast
+Bot1.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Tivadar of Thorn > Bot2)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.You Cannot Pass!.Cast(Bot2.Battlefield.Memnite)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Life = 18
+Stack.Count = 0

@@ -1,0 +1,42 @@
+# Bot2's Phyrexian Walker (0/3) attacks and Bot1's legendary Tivadar of Thorn blocks it. You Cannot Pass! is refused on Tivadar, whose block
+# was of a nonlegendary creature, and destroys the Walker, which was blocked by a legendary one, before combat damage.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Tivadar of Thorn
+You Cannot Pass!
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Tivadar of Thorn.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+Bot1.Block(Tivadar of Thorn > Phyrexian Walker)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.You Cannot Pass!.Cast(Bot1.Battlefield.Tivadar of Thorn)
+Bot1.Hand.You Cannot Pass!.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Tivadar of Thorn.Power = 2
+Bot2.Graveyard = Phyrexian Walker
+Stack.Count = 0

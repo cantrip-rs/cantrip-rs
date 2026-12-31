@@ -1,0 +1,6 @@
+{
+  "name": "You Cannot Pass!",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature that blocked or was blocked by a legendary creature this turn."
+}
