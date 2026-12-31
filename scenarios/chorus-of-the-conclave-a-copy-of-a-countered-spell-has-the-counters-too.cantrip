@@ -1,0 +1,74 @@
+# Bot1 pays {2} more for Ornithopter, and Bot2 counters it while Donal, Herald of Wings's ability is on the stack. The spell is copied
+# as it last was there (CR 707.10, 608.2h), what was paid for it too (CR 118.8), so the 1/1 Spirit token enters with two counters.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus x3
+Chorus of the Conclave
+Mox Sapphire
+Donal, Herald of Wings
+Mox Ruby
+Mox Jet
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Counterspell
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chorus of the Conclave.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Donal, Herald of Wings.Cast(Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast(Kicked: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Ornithopter.Power = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Token = true
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Battlefield.Ornithopter#2 = (absent)

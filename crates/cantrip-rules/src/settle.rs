@@ -573,7 +573,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
     // happens, `ops::end_lapsed_durations` as the counter comes off); this is the backstop for any other path.
     let state = cx.s();
     let applies = |e: &cantrip_state::ContinuousEffect| {
-        (live(state, e.affected) || e.kind.outlives(e.affected)) && !ops::source_departed(state, e) && e.duration.holds_for(state.obj(e.affected))
+        (live(state, e.affected) || e.kind.outlives(e.affected) || ops::may_yet_be_copied(cx, e)) && !ops::source_departed(state, e) && e.duration.holds_for(state.obj(e.affected))
     };
     if state.effects.iter().any(|e| !applies(e)) {
         let alive: Vec<bool> = state.effects.iter().map(applies).collect();

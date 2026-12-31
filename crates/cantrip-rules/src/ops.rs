@@ -5826,15 +5826,25 @@ fn put_spell_copy(cx: &mut Cx, mut item: StackItem, spell: ObjectId, copier: Pla
     Ok(Some(copy))
 }
 
+/// Whether `e` is the replacement effect a spell has from what was paid for it as an additional cost of any amount of mana a permanent
+/// offers (`CostOption::any_number`).
+fn is_amount_paid(cards: &CardTable, e: &ContinuousEffect) -> bool {
+    matches!(e.kind, EffectKind::Replacement { card, index, .. } if cards.get(card).cost_options.iter().any(|option| option.any_number == Some(index)))
+}
+
+/// Whether `e` is what was paid for a spell (`is_amount_paid`) that has left the stack while something still on it could copy that spell
+/// as it last was there (CR 707.10, 608.2h): Donal, Herald of Wings's ability, the spell countered in response. It applies to
+/// nothing meanwhile (CR 400.7), and is kept for the copy to read (`copy_amounts_paid`).
+pub(crate) fn may_yet_be_copied(cx: &Cx, e: &ContinuousEffect) -> bool {
+    !cx.s().stack.is_empty() && is_amount_paid(cx.cards(), e) && cx.s().left_stack(e.affected).is_some()
+}
+
 /// What was paid for `spell` as an additional cost of any amount of mana a permanent offers (`CostOption::any_number`) counts as
 /// paid for its copy (CR 118.8, 707.10: a copy copies the decisions about additional costs), so the replacement effect that came
 /// of it applies to the copy too, with the same number.
 fn copy_amounts_paid(cx: &mut Cx, spell: ObjectId, copy: ObjectId, copier: PlayerId) {
-    let paid = |e: &&ContinuousEffect| match e.kind {
-        EffectKind::Replacement { card, index, .. } => e.affected == spell && cx.card(card).cost_options.iter().any(|option| option.any_number == Some(index)),
-        _ => false,
-    };
-    let amounts: Vec<ContinuousEffect> = cx.s().effects.iter().filter(paid).copied().collect();
+    let cards = cx.cards();
+    let amounts: Vec<ContinuousEffect> = cx.s().effects.iter().filter(|e| e.affected == spell && is_amount_paid(cards, e)).copied().collect();
     for effect in amounts {
         let timestamp = cx.st().timestamp();
         cx.st().effect_push(ContinuousEffect { affected: copy, controller: copier, timestamp, ..effect });
