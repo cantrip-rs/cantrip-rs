@@ -1,0 +1,60 @@
+# Pyroclasm kills two Goblin tokens, a Dryad Arbor and a Memnite. The tokens are not exiled; the Dryad Arbor is, but it is a land and
+# can't be cast or played (ruling), though Bot1 has played no land this turn. The Memnite is cast.
+
+[Bot1 Deck]
+Draugr Necromancer
+Black Lotus
+Mox Jet
+Mox Ruby
+Pyroclasm
+Island x10
+
+[Bot2 Deck]
+Dryad Arbor
+Mox Jet
+Mox Ruby
+Dragon Fodder
+Memnite
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Draugr Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mox Jet; Mox Ruby
+? Exile = Dryad Arbor; Memnite
+? Bot2.Exile.Dryad Arbor.Counters.Ice = 1
+! Bot1.Exile.Dryad Arbor.Play
+! Bot1.Exile.Dryad Arbor.Cast
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Dryad Arbor
+
+[Expect]
+Exile = Dryad Arbor

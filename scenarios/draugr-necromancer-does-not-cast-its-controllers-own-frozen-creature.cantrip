@@ -1,0 +1,69 @@
+# Bot2 takes Bot1's Memnite, a creature an opponent then controls: it is exiled with an ice counter as Bot2's Ornithopter is, but
+# Bot1 may cast only the one an opponent owns (ruling).
+
+[Bot1 Deck]
+Draugr Necromancer
+Black Lotus
+Mountain
+Mox Ruby
+Lightning Bolt
+Memnite
+Shock
+Island x8
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Act of Treason
+Ornithopter
+Mountain x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Draugr Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot1.Exile.Memnite.Counters.Ice = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Ornithopter
+! Bot1.Exile.Memnite.Cast
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+
+[Expect]
+Exile = Memnite

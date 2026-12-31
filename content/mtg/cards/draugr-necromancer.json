@@ -1,0 +1,8 @@
+{
+  "name": "Draugr Necromancer",
+  "manaCost": "{3}{B}",
+  "type": "Snow Creature — Zombie Cleric",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "If a nontoken creature an opponent controls would die, exile that card with an ice counter on it instead.\nYou may cast spells from among cards in exile your opponents own with ice counters on them, and you may spend mana from snow sources as though it were mana of any color to cast those spells."
+}

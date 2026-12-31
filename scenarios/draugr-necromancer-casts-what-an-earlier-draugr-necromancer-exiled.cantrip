@@ -1,0 +1,60 @@
+# The Draugr that froze the Memnite is exiled by Swords to Plowshares, with no ice counter. Without one Bot1 can't cast the Memnite;
+# with a second Draugr Necromancer they can (ruling).
+
+[Bot1 Deck]
+Draugr Necromancer x2
+Black Lotus x2
+Mox Jet
+Mox Ruby
+Shock
+Island x8
+
+[Bot2 Deck]
+Plains
+Memnite
+Swords to Plowshares
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Draugr Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Draugr Necromancer)
+Bot2.Pass
+Bot1.Pass
+? Exile = Draugr Necromancer; Memnite
+? Bot1.Exile.Draugr Necromancer.Counters.Ice = (absent)
+[T3 Bot1.Main1]
+! Bot1.Exile.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Draugr Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Draugr Necromancer
+? Bot1.Battlefield = Draugr Necromancer; Memnite; Mox Jet; Mox Ruby
+
+[Expect]
+Exile = Draugr Necromancer
