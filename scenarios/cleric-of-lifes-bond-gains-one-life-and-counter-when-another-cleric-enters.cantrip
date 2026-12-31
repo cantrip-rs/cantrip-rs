@@ -1,0 +1,51 @@
+# Cleric of Life's Bond ({W}{B} 2/2): "Whenever another Cleric you control enters, you gain 1 life." and "Whenever you gain life for the
+# first time each turn, put a +1/+1 counter on this creature." T3: Bot1 casts Cleric A. T5: Bot1 casts Cleric B; A's trigger gains 1 (21), and
+# the first gain of the turn puts a counter on each Cleric on the battlefield, A and B both become 3/3.
+
+[Bot1 Deck]
+Plains x2
+Swamp x2
+Cleric of Life's Bond x2
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cleric of Life's Bond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cleric of Life's Bond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Cleric of Life's Bond#1.Power = 3
+Bot1.Battlefield.Cleric of Life's Bond#2.Power = 3
