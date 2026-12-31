@@ -1,0 +1,67 @@
+# Trostani's Summoner (CR 603.1, 111.1): "When this creature enters, create a 2/2 white Knight creature token with vigilance, a 3/3 green
+# Centaur creature token, and a 4/4 green Rhino creature token with trample." Bot1 casts four Moxen and plays a Plains on turn 1, draws
+# the Summoner on turn 3 (playing a Forest), then on turn 5 pays {5}{G}{W} from four Moxen, two Plains and a Forest. The Summoner enters
+# as a 1/1 and its trigger makes exactly the three named tokens, each with its printed size, colour and keyword.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Plains
+Forest
+Plains
+Trostani's Summoner
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trostani's Summoner.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 11
+? Bot1.Battlefield.Trostani's Summoner.Power = 1
+? Bot1.Battlefield.Trostani's Summoner.Toughness = 1
+? Bot1.Battlefield.Knight Token.Power = 2
+? Bot1.Battlefield.Knight Token.Toughness = 2
+? Bot1.Battlefield.Knight Token.Colors = White
+? Bot1.Battlefield.Knight Token.Keywords = Vigilance
+? Bot1.Battlefield.Knight Token.Token = true
+? Bot1.Battlefield.Centaur Token.Power = 3
+? Bot1.Battlefield.Centaur Token.Toughness = 3
+? Bot1.Battlefield.Centaur Token.Colors = Green
+? Bot1.Battlefield.Rhino Token.Power = 4
+? Bot1.Battlefield.Rhino Token.Toughness = 4
+? Bot1.Battlefield.Rhino Token.Colors = Green
+? Bot1.Battlefield.Rhino Token.Keywords = Trample
+? Bot2.Battlefield.Count = 0
