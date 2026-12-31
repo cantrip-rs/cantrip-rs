@@ -1,0 +1,46 @@
+# Guilty Conscience, Bot1's, on Bot2's Giant Spider: the Spider attacks Bot1 for 2, and the Aura deals 2 to it.
+
+[Bot1 Deck]
+Black Lotus
+Guilty Conscience
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Giant Spider
+Island x17
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Guilty Conscience.Cast(Giant Spider)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Giant Spider > Bot1)
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Giant Spider.Damage = 2
+Bot1.Battlefield = Guilty Conscience
