@@ -1,0 +1,48 @@
+# Sunrise Sovereign: "Other Giant creatures you control get +2/+2 and have trample." Turn 1 Bot1 pays {5}{R} with two Black Lotuses and
+# casts Sunrise; on turn 3 Hill Giant (a Giant) comes in and is 5/5, while Sunrise itself is not pumped by its own ability.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sunrise Sovereign
+Mox Ruby
+Mox Sapphire
+Hill Giant
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Sunrise Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Sunrise Sovereign.Power = 5
+Bot1.Battlefield.Hill Giant.Power = 5
+Bot1.Battlefield.Hill Giant.Toughness = 5

@@ -1,0 +1,45 @@
+# "Other Giant creatures you control get +2/+2 and have trample": Hill Giant (3/3) attacks as a 5/5, Bot2's Memnite blocks it, and four damage
+# tramples over.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Sunrise Sovereign
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Sunrise Sovereign.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T5 Bot1.Attackers]
+Bot1.Attack(Hill Giant > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.AssignDamage(Hill Giant > Memnite: 1; Hill Giant > Bot2: 4)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Memnite = (absent)
