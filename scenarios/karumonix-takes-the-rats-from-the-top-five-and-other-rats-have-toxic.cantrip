@@ -1,0 +1,55 @@
+# Karumonix, the Rat King: the enters trigger looks at five and takes the Rats (Muck Rats and Rat Colony), not an Island. "Other
+# Rats you control have toxic 1": Muck Rats and Karumonix connect and Bot2 gets one poison counter from each, not two from
+# Karumonix; Bot2's Rat has no toxic.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Karumonix, the Rat King
+Muck Rats
+Island x4
+Muck Rats
+Island
+Rat Colony
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Muck Rats
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Muck Rats.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Muck Rats.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Karumonix, the Rat King.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Muck Rats; Rat Colony)
+? Bot1.Hand.Count = 6
+? Bot2.Battlefield.Muck Rats.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Muck Rats > Bot2; Karumonix, the Rat King > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 2
+Bot2.Life = 16
