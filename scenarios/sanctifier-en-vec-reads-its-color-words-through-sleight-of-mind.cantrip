@@ -1,0 +1,53 @@
+# With "red" changed to "blue" (CR 612.2) red Shock goes to the graveyard, and black Dark Ritual, blue Ancestral Recall and blue Sleight of
+# Mind itself, which leaves the stack after its effect, are exiled.
+
+[Bot1 Deck]
+Black Lotus
+Sanctifier en-Vec
+Mox Sapphire
+Sleight of Mind
+Shock
+Ancestral Recall
+Mox Ruby
+Dark Ritual
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanctifier en-Vec.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Sanctifier en-Vec)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Shock; Black Lotus
+? Exile = Sleight of Mind
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Ancestral Recall; Dark Ritual; Sleight of Mind
+Bot1.Battlefield.Sanctifier en-Vec.ProtectionFrom = Black; Blue
