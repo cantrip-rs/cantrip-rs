@@ -1,0 +1,78 @@
+# Revoke Demise: "This spell costs {2} less to cast if it targets a creature card with mana value 3 or less. Return target creature card
+# from your graveyard to the battlefield. You gain 2 life." Two players. Bot1 casts Academy Drake (mana value 3, {2}{U}, a 2/2 flier) on
+# T5 with Swamp, Island and Swamp; Bot2 Lightning Bolts it on T6. On T7 Bot1 has four lands: the reduced cost {2}{B} is three mana and is
+# paid, with no mana left over. The full cost {4}{B} is five, which four lands cannot pay. Drake returns as a 2/2 and Bot1 gains 2, to 22.
+
+[Bot1 Deck]
+Academy Drake
+Revoke Demise
+Island
+Swamp x5
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt x2
+Mountain x5
+Island x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Academy Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Academy Drake)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Revoke Demise.Cast(Bot1.Graveyard.Academy Drake)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Academy Drake.Power = 2
+Bot1.Graveyard = Revoke Demise

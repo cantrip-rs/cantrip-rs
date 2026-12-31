@@ -1,0 +1,6 @@
+{
+  "name": "Revoke Demise",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {2} less to cast if it targets a creature card with mana value 3 or less.\nReturn target creature card from your graveyard to the battlefield. You gain 2 life."
+}
