@@ -6744,3 +6744,45 @@ pub fn token_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Opt
         _ => None,
     }
 }
+
+/// The opponent of `you` that `dealt` is damage to, dealt by a Pirate `you` controlled as it dealt it (CR 120.3, 109.2): damage,
+/// combat or not, from a permanent - a spell or a card in another zone is no "Pirate you control" - and to a player, not a
+/// permanent. A Pirate that has phased out since, asked again as the ability resolves, still dealt it (CR 702.26d). The word
+/// Pirate is read through `source`'s text (CR 612.2).
+fn opponent_a_pirate_of_yours_damaged(q: &dyn Query, source: ObjectId, you: PlayerId, dealt: &cantrip_api::history::DamageDealt) -> Option<PlayerId> {
+    match dealt.target {
+        Target::Player(p)
+            if dealt.amount > 0
+                && p != you
+                && dealt.controller == you
+                && matches!(q.obj(dealt.source).zone.kind(), ZoneKind::Battlefield | ZoneKind::PhasedOut)
+                && dealt.chars(q).has_subtype(q.words(source).subtype(Subtype::Pirate)) =>
+        {
+            Some(p)
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever one or more Pirates you control deal damage to your opponents" (CR 603.2c), for a `.sums_per_subject()` trigger:
+/// the game records each Pirate's damage to each player as an event of its own, so all dealt at once make one trigger, counting
+/// them in `data[0]`, with `data[1]` the place in the history where they begin (the events are recorded after the triggers are
+/// found). `opponents_your_pirates_damaged` reads it back. Malcolm, Keen-Eyed Navigator and Breeches, Brazen Plunderer print it.
+pub fn pirates_you_control_deal_damage_to_opponents(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    opponent_a_pirate_of_yours_damaged(q, me.source, me.controller, &cantrip_api::history::DamageDealt::of(event)?)?;
+    Some(Fired { subject: Target::None, data: [1, q.history().head()] })
+}
+
+/// "Each opponent dealt damage" or "those opponents" of `pirates_you_control_deal_damage_to_opponents` (CR 603.2c, 608.2h): each
+/// once, however many of the Pirates hit that player, and only by the damage that triggered this, not what has been dealt since.
+pub fn opponents_your_pirates_damaged(q: &dyn Query, item: &StackItem) -> Vec<PlayerId> {
+    let [hits, first] = item.data;
+    let mut damaged: Vec<PlayerId> = Vec::new();
+    let dealt = q.history().all().iter().skip(first as usize).filter_map(|r| cantrip_api::history::DamageDealt::of(&r.event));
+    for p in dealt.filter_map(|d| opponent_a_pirate_of_yours_damaged(q, item.object, item.controller, &d)).take(hits as usize) {
+        if !damaged.contains(&p) {
+            damaged.push(p);
+        }
+    }
+    damaged
+}
