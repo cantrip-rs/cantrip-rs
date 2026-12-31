@@ -1,0 +1,40 @@
+# "You may exile a creature card": Bot1 takes none as Durnan attacks on turn 3, and Hill Giant goes to the bottom with the other three.
+
+[Bot1 Deck]
+Gleemox x6
+Durnan of the Yawning Portal
+Mountain
+Hill Giant
+Plains
+Island
+Forest
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Durnan of the Yawning Portal.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Durnan of the Yawning Portal > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Arrange(Forest; Hill Giant; Island; Plains)
+? Bot1.Library = Swamp; Forest; Hill Giant; Island; Plains
+? Exile =
+
+[Expect]
+Turn = 3

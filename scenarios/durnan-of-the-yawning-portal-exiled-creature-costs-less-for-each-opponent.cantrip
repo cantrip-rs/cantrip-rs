@@ -1,0 +1,68 @@
+# Durnan attacks on turn 4 of a three-player game: from Plains, Hill Giant, Unsummon and Forest only the Giant can be exiled, and the others go to
+# the bottom in the order Bot1 picks. The Giant ({3}{R}) has undaunted: with two opponents one mana is too little (Shimmer Myr took the
+# other three), and with the Mountain two mana are enough.
+
+[Bot1 Deck]
+Gleemox x4
+Durnan of the Yawning Portal
+Shimmer Myr
+Mountain
+Swamp
+Swamp
+Plains
+Hill Giant
+Unsummon
+Forest
+Swamp x2
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Durnan of the Yawning Portal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Durnan of the Yawning Portal > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Unsummon)
+Bot1.Choose(Hill Giant)
+Bot1.Arrange(Plains; Unsummon; Forest)
+? Exile = Hill Giant
+? Bot1.Library = Swamp; Swamp; Plains; Unsummon; Forest
+[T4 Bot1.Main2]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Shimmer Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Exile.Hill Giant.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Exile.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Hill Giant.Power = 3
+Exile =
+Bot1.Mana =
