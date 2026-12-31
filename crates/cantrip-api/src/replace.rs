@@ -221,6 +221,36 @@ pub struct MillInstruction {
     pub count: u32,
 }
 
+/// An instruction to scry (CR 701.22a), before any card is looked at: "if you would scry a number of cards, scry that many cards plus
+/// one instead" (Kenessos, Priest of Thassa) changes `count` (CR 614.1a). It is the instruction's number, which the library may not
+/// hold all of (CR 701.22d). Never of scry 0, which is no scry (CR 701.22b). Each player's scry of several at once is its own.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ScryInstruction {
+    pub player: PlayerId,
+    pub count: u32,
+}
+
+/// A player about to learn (CR 701.48a), before anything is chosen: "if you would learn, you may instead return this card to the
+/// battlefield" (Retriever Phoenix) sets `replaced`, and the player doesn't learn then (CR 614.6); what the effect does instead is its
+/// `ReplacementThen`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Learn {
+    pub player: PlayerId,
+    pub replaced: bool,
+}
+
+/// Loyalty counters that damage dealt to a planeswalker would remove from it (CR 120.3c), as the damage's results are worked out (CR
+/// 120.4c): all of the event's damage to it together, never more than it has. "If damage dealt to a planeswalker ... would result in
+/// all loyalty counters on it being removed, instead all but one of those counters are removed" (Deification) changes `amount` (CR
+/// 614.1a); the damage is dealt all the same. Not counters removed any other way: a loyalty ability's cost, an effect.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct LoyaltyLoss {
+    pub permanent: ObjectId,
+    /// Who controls the planeswalker, who chooses among several effects (CR 616.1).
+    pub controller: PlayerId,
+    pub amount: u32,
+}
+
 /// An instruction to copy a spell (CR 707.10), as its copies are about to be put onto the stack: "if you would copy a spell one
 /// or more times, instead copy it that many times plus an additional time" (Twinning Staff) changes `count` (CR 614.1a). It
 /// is how many copies the instruction would make, so a copy that can't be made ("the copy targets that creature", which it
@@ -410,12 +440,16 @@ impl LifeChange {
     }
 }
 
-/// A permanent tapped for mana producing it (CR 106.12, 106.12b): all the mana the mana ability produces as it resolves,
-/// before any of it is added to a pool. "If [a permanent] is tapped for mana, it produces [mana] instead" changes `mana`,
+/// Mana about to be added (CR 106.4). With `tapped`, a permanent tapped for mana producing it (CR 106.12, 106.12b): all the mana
+/// the mana ability produces as it resolves, before any of it is added to a pool. "If [a permanent] is tapped for mana, it produces [mana] instead" changes `mana`,
 /// its type and amount (CR 614.1a); each effect has one opportunity at it (CR 614.5), and the player who tapped it orders
 /// several (CR 616.1). What a triggered mana ability adds (CR 605.1b: "add an additional {G}") is no part of it: those
 /// trigger on the mana as the effects have left it (CR 106.12a). Only a mana ability with {T} in its cost taps a permanent
-/// for mana (CR 106.12), so no other ability's mana is proposed.
+/// for mana (CR 106.12).
+///
+/// Without `tapped`, mana any other spell or ability adds, one instruction's of one type. Only an effect that says it is of any mana
+/// "spells and abilities would add" (`GrantedReplacementDef::of_any_mana`: False Dawn) is asked of it, and it is proposed only
+/// while one lasts.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ManaProduction {
     /// The permanent tapped for mana, the source of the mana ability (CR 106.3). A cost may have sacrificed it ("{T},
@@ -435,6 +469,9 @@ pub struct ManaProduction {
     pub restriction: Option<ManaRestriction>,
     /// How long the mana lasts (CR 106.4, 500.5a), as the ability says.
     pub lasts: ManaLasts,
+    /// Whether a permanent tapped for mana produces it (CR 106.12). Otherwise `permanent` is only the source of the mana (CR 106.3), a
+    /// spell or the source of an ability, and `player` the controller of that spell or ability.
+    pub tapped: bool,
 }
 
 impl ManaProduction {
@@ -502,6 +539,9 @@ pub enum Proposal {
     Proliferate(Proliferate),
     GameLoss(GameLoss),
     Mill(MillInstruction),
+    Scry(ScryInstruction),
+    Learn(Learn),
+    LoyaltyLoss(LoyaltyLoss),
     SpellCopies(SpellCopies),
     Damage(DamageEvent),
     TokenCreation(TokenCreation),
@@ -529,6 +569,12 @@ pub enum ReplacementKind {
     GameLoss,
     /// An instruction to mill cards (CR 701.17a): `Proposal::Mill`.
     Mill,
+    /// An instruction to scry (CR 701.22a): `Proposal::Scry`.
+    Scry,
+    /// A player learning (CR 701.48a): `Proposal::Learn`.
+    Learn,
+    /// Damage removing loyalty counters from a planeswalker (CR 120.3c): `Proposal::LoyaltyLoss`.
+    LoyaltyLoss,
     /// An instruction to copy a spell (CR 707.10): `Proposal::SpellCopies`.
     SpellCopies,
     Damage,
@@ -574,7 +620,7 @@ impl ReplacementKind {
     /// part of the one modified event (CR 614.6), so it must not be there while the event is worked out or be seen by what
     /// leaves in it; it is done with the rest. A draw is one at a time (CR 121.2), and all that replaced one is completed before the next (CR
     /// 614.11a), as all that replaced the instruction to draw several is before any draw it still has (CR 121.2a, 614.11);
-    /// conniving, exploring and proliferating are each one action of one player, replaced whole.
+    /// conniving, exploring, proliferating and learning are each one action of one player, replaced whole.
     ///
     /// None for a kind no printed effect does anything besides reshaping: the verb that makes such an event waits for nothing
     /// once it has happened (`cantrip_rules::replace::event`), and has to before an effect can be given more to do.
@@ -582,8 +628,8 @@ impl ReplacementKind {
         match self {
             ReplacementKind::Damage => Some(MoreDone::WithTheEvent),
             ReplacementKind::LifeChange | ReplacementKind::ZoneChange | ReplacementKind::GameLoss => Some(MoreDone::AfterTheEvent),
-            ReplacementKind::DrawInstruction | ReplacementKind::Draw | ReplacementKind::Connive | ReplacementKind::Explore | ReplacementKind::Proliferate => Some(MoreDone::AsItApplies),
-            ReplacementKind::Counters | ReplacementKind::Mill | ReplacementKind::TokenCreation
+            ReplacementKind::DrawInstruction | ReplacementKind::Draw | ReplacementKind::Connive | ReplacementKind::Explore | ReplacementKind::Proliferate | ReplacementKind::Learn => Some(MoreDone::AsItApplies),
+            ReplacementKind::Counters | ReplacementKind::Mill | ReplacementKind::Scry | ReplacementKind::LoyaltyLoss | ReplacementKind::TokenCreation
             | ReplacementKind::ManaProduction | ReplacementKind::Untap | ReplacementKind::Tap | ReplacementKind::CombatDamageAssignment => None,
             ReplacementKind::SpellCopies => None,
         }
@@ -602,6 +648,9 @@ impl Proposal {
             Proposal::Proliferate(_) => ReplacementKind::Proliferate,
             Proposal::GameLoss(_) => ReplacementKind::GameLoss,
             Proposal::Mill(_) => ReplacementKind::Mill,
+            Proposal::Scry(_) => ReplacementKind::Scry,
+            Proposal::Learn(_) => ReplacementKind::Learn,
+            Proposal::LoyaltyLoss(_) => ReplacementKind::LoyaltyLoss,
             Proposal::SpellCopies(_) => ReplacementKind::SpellCopies,
             Proposal::Damage(_) => ReplacementKind::Damage,
             Proposal::TokenCreation(_) => ReplacementKind::TokenCreation,
@@ -655,7 +704,7 @@ pub struct Replaced {
 ///   it, and is announced; then this is run, before state-based actions are checked or anything triggered is put on the
 ///   stack (CR 117.5), and before the instruction that made the event goes on. Where several effects have more to do, each is
 ///   run in turn, those of the active player's effects first (CR 101.4, 121.2c), and then what they returned happens.
-/// - Of a draw, a connive, an explore and a proliferate, this is run as the effect applies, to its one part: before the
+/// - Of a draw, learning, a connive, an explore and a proliferate, this is run as the effect applies, to its one part: before the
 ///   action, where the effect leaves it to happen ("draw a card, then that creature connives").
 pub type ReplacementThen = fn(&mut dyn Game, &Asker, &[Replaced]) -> Vec<Together>;
 
@@ -776,8 +825,8 @@ pub struct ReplacementDef {
     /// leaves the event as it was, for the other effects (CR 616.1). Dredge's and Abundance's.
     pub optional: Option<&'static Question>,
     /// It functions only while its card is in a graveyard (CR 113.6, 702.52a: dredge), "you" being the card's owner, and
-    /// only on that player's draws: the one kind of event such an ability replaces. Never while the card is on the
-    /// battlefield.
+    /// only on what that player does: their draws, and their learning (Retriever Phoenix), the kinds of event such an ability
+    /// replaces. Never while the card is on the battlefield.
     pub in_graveyard: bool,
     /// Its `hint` is in its keyword's own words, not its card's (`ReplacementDef::by_rule`): a text-changing effect on the
     /// card never changes it (compleated's "Phyrexian mana symbol"). Every card's own hint is in its card's printed words
@@ -832,6 +881,9 @@ pub struct GrantedReplacementDef {
     /// shield of the next N damage does (`Shield::Next`), and is shared out as one is where several damage comes to it at once
     /// (CR 615.7).
     pub counted: bool,
+    /// "Spells and abilities you control that would add [mana] instead add [other mana]" (CR 106.4, 614.1a): it is about mana however
+    /// it is added, not only what a permanent tapped for mana produces (`ManaProduction::tapped`). False Dawn's.
+    pub any_mana: bool,
     /// Made about a permanent spell, it applies to the permanent the spell becomes as it resolves (CR 608.3): Illusionary
     /// Mask's "if the creature that spell becomes as it resolves ... would ...". The core carries it from the spell onto that
     /// permanent as it enters (`ops::carry_effects`); an effect about a spell otherwise ends as the spell leaves the stack
@@ -1046,8 +1098,8 @@ impl ReplacementDef {
     };
 
     /// What `CardTable::grants_replacements` keeps of an effect a card lists to give: the bit of the kind of event it replaces, or
-    /// `GIVEN_IN_GRAVEYARD` for one that functions only while its object is in a graveyard, which no event but its owner's draws
-    /// asks about.
+    /// `GIVEN_IN_GRAVEYARD` for one that functions only while its object is in a graveyard, which only its owner's draws and
+    /// learning ask about.
     pub const fn given_as(&self) -> u32 {
         if self.in_graveyard { ReplacementDef::GIVEN_IN_GRAVEYARD } else { 1 << self.kind as u32 }
     }

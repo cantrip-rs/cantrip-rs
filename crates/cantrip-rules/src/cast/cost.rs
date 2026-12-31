@@ -266,9 +266,8 @@ pub(crate) struct CastParts {
     /// additional cost and what the permission adds (`WayCosts::extra` is their totals, without the permanents they take).
     pub(crate) way: Cost,
     pub(crate) owed: [Cost; 2],
-    /// The generic mana the permission it is cast by takes off the total (`CastTerms::reduced`), a change of its cost
-    /// (`cast_change`).
-    pub(crate) reduced: u32,
+    /// What the permission it is cast by does to the total (`permission_change`).
+    pub(crate) by_permission: PermissionChange,
     /// The keyword whose cost it is cast for (CR 118.9, `casts_for`).
     pub(crate) kind: Option<WayKind>,
 }
@@ -315,7 +314,7 @@ pub(super) fn cast_parts_by(
         way: cost,
         // A waterbend cost among them is paid with the mana, which `base` has (`Cost::bends`), and no step of its own.
         owed: [def.additional_cost.unwrap_or(Cost::NONE).without_bends(), by.additional.without_bends()],
-        reduced: terms.reduced,
+        by_permission: PermissionChange { less: terms.reduced, rule: terms.cost_change },
         kind: casts_for(whole, option.index, &terms, &by),
     })
 }
@@ -817,7 +816,7 @@ fn deltas_each(
         } else { 0 }
     } else { 0 };
     // What its cast changes itself: the permission it is cast by, the parts of its own cost (`Game::cast_changes`).
-    let of_cast: Vec<CostDelta> =
+    let of_cast: Vec<CastDelta> =
         cx.g.cast_changes.borrow().iter().filter(|&&(of, _)| matches!(costed, Costed::Spell(spell) if spell == of)).map(|&(_, delta)| delta).collect();
     if sources.is_empty() && own.is_empty() && of_way.is_none() && ability_own.is_none() && !lasting && commander_tax == 0 && of_cast.is_empty() {
         return Deltas::NONE;
@@ -897,8 +896,12 @@ fn deltas_each(
     if let Some(change) = of_way {
         add(change(q, id, player, costed, targets));
     }
-    for delta in of_cast {
-        add(delta);
+    for change in of_cast {
+        match change {
+            CastDelta::Of(delta) => add(delta),
+            // Read as the spell's own changes are, with the targets announced, each time a total is worked out (CR 601.2f).
+            CastDelta::Rule(card, index) => add((cx.card(card).lasting_cost_changes[usize::from(index)].change)(q, id, player, costed, targets)),
+        }
     }
     // Asked as the ability it is (CR 607.5).
     if let Some((change, ability, by)) = ability_own {
@@ -1716,11 +1719,49 @@ pub(crate) fn as_reduction(cost: ManaCost) -> ManaCost {
     out
 }
 
+/// One of the cost changes the cast of a spell makes itself (`Game::cast_changes`).
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) enum CastDelta {
+    /// This much, whatever is announced.
+    Of(CostDelta),
+    /// What one of a card's `lasting_cost_changes` says of the spell with its targets as announced: "if that spell doesn't
+    /// target a creature you control, it costs {8} more to cast this way" (Mavinda, Students' Advocate, `PlayGrant::cost_change`).
+    Rule(CardId, u8),
+}
+
+/// What the permission a spell is cast by does to its total cost (CR 601.2f): the generic mana it takes off
+/// (`CastTerms::reduced`) and what it says of the spell cast (`CastTerms::cost_change`), each a change of its own.
+#[derive(Clone, Copy)]
+pub(crate) struct PermissionChange {
+    pub(crate) less: u32,
+    pub(crate) rule: Option<(CardId, u8)>,
+}
+
+impl PermissionChange {
+    pub(crate) fn is_none(self) -> bool {
+        self.less == 0 && self.rule.is_none()
+    }
+
+    /// Each of them, as the cast makes it.
+    pub(crate) fn each(self) -> impl Iterator<Item = CastDelta> {
+        let less = (self.less > 0).then(|| CastDelta::Of(CostDelta::less(self.less)));
+        less.into_iter().chain(self.rule.map(|(card, index)| CastDelta::Rule(card, index)))
+    }
+}
+
+/// While the value lives, casting `card` is judged with what the permission it is cast by does to its cost (`cast_change`).
+pub(crate) fn permission_change<'a>(cx: &'a Cx, card: ObjectId, by: PermissionChange) -> CastChange<'a> {
+    let changes = &cx.g.cast_changes;
+    let was = changes.borrow().len();
+    changes.borrow_mut().extend(by.each().map(|change| (card, change)));
+    CastChange { changes, was }
+}
+
 /// While the value lives, casting `card` is judged with `delta` one more of the changes its cast makes itself
-/// (`Game::cast_changes`): the total the cast would come to by that permission (`CastParts::reduced`) or if that were chosen
+/// (`Game::cast_changes`): the total the cast would come to by that permission (`CastParts::by_permission`) or if that were chosen
 /// (`mana_less`; advice, CR 601.2b, 601.2f). One that lives inside another's adds to it, and ends first.
 pub(crate) struct CastChange<'a> {
-    changes: &'a std::cell::RefCell<Vec<(ObjectId, CostDelta)>>,
+    changes: &'a std::cell::RefCell<Vec<(ObjectId, CastDelta)>>,
     was: usize,
 }
 
@@ -1728,7 +1769,7 @@ pub(crate) fn cast_change<'a>(cx: &'a Cx, card: ObjectId, delta: CostDelta) -> C
     let changes = &cx.g.cast_changes;
     let was = changes.borrow().len();
     if delta != CostDelta::NONE {
-        changes.borrow_mut().push((card, delta));
+        changes.borrow_mut().push((card, CastDelta::Of(delta)));
     }
     CastChange { changes, was }
 }

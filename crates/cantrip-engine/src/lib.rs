@@ -258,6 +258,7 @@ pub fn label_text_in(table: &'static CardTable, label: &Label) -> Cow<'static, s
         }
         Label::DieResult { result, cost: None } => Cow::Owned(format!("Keep the result {result}")),
         Label::DieResult { result, cost: Some(cost) } => Cow::Owned(format!("{cost} to make it {result}")),
+        Label::IgnoredRoll { natural } => Cow::Owned(format!("Ignore the {natural}")),
         _ =>Cow::Borrowed(printed_label_text_in(table, label)),
     }
 }
@@ -280,7 +281,7 @@ fn printed_label_text_in(table: &'static CardTable, label: &Label) -> &'static s
             (false, false) => "Tails",
         },
         // Worded with its numbers by `label_text_in`.
-        Label::DieResult { .. } => "",
+        Label::DieResult { .. } | Label::IgnoredRoll { .. } => "",
         Label::TargetSlot(text, ..) => text,
         Label::Pile { first: true, ref cards } if cards.is_empty() => "First pile: nothing",
         Label::Pile { first: true, .. } => "First pile",

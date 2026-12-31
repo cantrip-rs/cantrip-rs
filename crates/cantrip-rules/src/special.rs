@@ -370,7 +370,7 @@ pub(crate) fn take_mana_special_action(cx: &mut Cx, player: PlayerId, source: Ob
         crate::library_visibility::release(cx);
     }
     let outer = cx.mana_source.replace(source);
-    add_listed(cx, player, def, None);
+    cx.acting_as(player, |cx| add_listed(cx, player, def, None));
     cx.mana_source = outer;
     Ok(())
 }

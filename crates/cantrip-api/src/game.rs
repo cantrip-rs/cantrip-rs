@@ -173,11 +173,16 @@ pub struct CastTerms {
     pub any_color: bool,
     /// Colorless mana may be spent as though it were mana of any color for it (CR 609.4b, `PlayGrant::colorless_as_any_color`).
     pub colorless_as_any_color: bool,
+    /// Mana from a snow source may be spent as though it were mana of any color for it (CR 609.4b, `PlayGrant::snow_as_any_color`).
+    pub snow_as_any_color: bool,
     /// Generic mana added to its cost (CR 601.2f).
     pub more: u32,
     /// Generic mana taken off its total cost (CR 601.2f, 118.7a), one of the reductions applied after every increase: what the
     /// permission it is cast by takes off (`PlayGrant::less`, Urianger Augurelt's).
     pub reduced: u32,
+    /// What the permission it is cast by does to its total cost by a rule read as the total is determined (CR 601.2f), with the
+    /// targets announced (`PlayGrant::cost_change`, Mavinda, Students' Advocate's).
+    pub cost_change: Option<(CardId, u8)>,
     /// Mana added to its cost beside `more`, its colors included (CR 118.8, 601.2f): "by paying {R}{R} in addition to its other
     /// costs" (Ogre Battlecaster). It is owed whatever the spell is cast for, and is no part of its mana cost.
     pub added: ManaCost,
@@ -1002,7 +1007,9 @@ pub trait Query {
     /// second names the cycling ability, whose X is read as it is then (`triggers::x_of_that_cycling`, CR 107.3e, 608.2h). For an
     /// activated ability on the stack, whose targets are judged again or changed (CR 608.2b, 115.7), the first is the history's head
     /// as it was activated: "who has more life than you do as you activate this ability" (Keeper of the Light) reads the events
-    /// since from there. `[u32::MAX; 2]` elsewhere, and while an activated ability's targets are first chosen.
+    /// since from there. For a reflexive triggered ability made with a count (`Game::reflexive_trigger_counted`, CR 603.12) the
+    /// first is that count: "when you do, return target creature card with mana value X" on "you may pay {X}" (Isareth the Awakener).
+    /// `[u32::MAX; 2]` elsewhere, and while an activated ability's targets are first chosen.
     fn event_data(&self) -> [u32; 2] {
         [u32::MAX; 2]
     }
@@ -1668,6 +1675,14 @@ pub trait Game: Query {
     /// explores" (Twists and Turns) scries, once for each such effect (CR 614.5); the explore itself is the caller's
     /// (`cantrip_mechanics::explore`).
     fn would_explore(&mut self, creature: ObjectId);
+    /// Whether an effect has replaced `player`'s learning (CR 701.48a, 614.1a), so that they don't learn (CR 614.6): "you may instead
+    /// return this card to the battlefield" (Retriever Phoenix) is asked and done here. The learning itself is the caller's
+    /// (`cantrip_mechanics::learn::learn`).
+    fn would_learn(&mut self, player: PlayerId) -> bool;
+    /// How many cards `player` scries when told to scry `count`, once every effect that changes the number has applied (CR 614.1a:
+    /// "scry that many cards plus one instead"), before any card is looked at. `cantrip_mechanics::scry` and `scry_at_once` ask it,
+    /// never for scry 0 (CR 701.22b).
+    fn scry_count(&mut self, player: PlayerId, count: u32) -> u32;
     /// "`receiver` gains all activated abilities of `donor`" for `duration` (CR 602.1, 611.2c, 613.1f): the activated abilities `donor`
     /// has as the effect begins, mana abilities and activated keywords among them, however it has them, but no special action (CR
     /// 116.2). Each becomes the receiver's own, so "this permanent" in it, or its name, means the receiver (CR 201.5); one another
@@ -2229,7 +2244,8 @@ pub trait Game: Query {
     /// `reflexive_trigger` for an ability that counts what the first part did (CR 603.12): "When you discard one or
     /// more nonland cards this way, tap up to that many target creatures". `count` is that many: a
     /// `TargetSpec::COUNTED` bound of the ability's target slots reads it as the ability is put on the stack, and its
-    /// stack item's `x` is it, for an effect that does "that many" of something (and for a copy of the ability).
+    /// stack item's `x` is it, for an effect that does "that many" of something (and for a copy of the ability). The filter of
+    /// its targets reads it as the first of `Query::event_data` ("target creature card with mana value X").
     fn reflexive_trigger_counted(&mut self, source: ObjectId, controller: PlayerId, ability: AbilityRef, subject: Target, count: u32);
     /// `reflexive_trigger`, carrying the objects the first part acted on to the ability (`event_objects` of its stack
     /// item), as `delayed_trigger_about` does (CR 603.12, 603.7c): "When you put one or more Equipment onto the battlefield

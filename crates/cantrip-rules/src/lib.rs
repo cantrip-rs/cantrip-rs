@@ -749,13 +749,13 @@ pub struct Game {
     /// goes no further once its caster or the spell leaves the game (`Cx::still_casting`). Cleared as each frame
     /// begins. Bookkeeping of a call.
     pub(crate) casting: Option<Casting>,
-    /// The cost changes the cast of a spell makes itself (CR 601.2f), each effect's its own: what the permission it is cast by takes
-    /// off (`CastTerms::reduced`), what each optional additional cost its caster pays does to it (`CostOption::change`: the
+    /// The cost changes the cast of a spell makes itself (CR 601.2f), each effect's its own: what the permission it is cast by
+    /// does (`CastTerms::reduced`, `cost_change`), what each optional additional cost its caster pays does to it (`CostOption::change`: the
     /// Defilers), and what the parts of its cost take off in mana of each type once what they take is chosen
     /// (`PayRule::less_mana`: offering, CR 702.48a). Of the spell being cast, or of the card the advice judges as cast so
     /// (`cast::cost::cast_change`). Each is one of the spell's cost changes from then on (`deltas_each`), so whatever works out a
     /// total has it. Cleared as a cast begins. Bookkeeping of a call; empty, and nothing allocated, in nearly every cast.
-    pub(crate) cast_changes: std::cell::RefCell<Vec<(ObjectId, CostDelta)>>,
+    pub(crate) cast_changes: std::cell::RefCell<Vec<(ObjectId, cast::cost::CastDelta)>>,
     /// Which keyword's cost the spell being cast is cast for (CR 118.9, `CastFor`), from when it is put on the stack, or the card the
     /// advice judges as cast so (`cast::cost::judged_for`). Cleared as each frame begins. Bookkeeping of a call.
     pub(crate) cast_for: std::cell::Cell<Option<CastFor>>,
@@ -819,9 +819,9 @@ pub(crate) struct CastFor {
 pub(crate) struct Casting {
     pub player: PlayerId,
     pub spell: ObjectId,
-    /// Its caster may spend colorless mana as though it were mana of any color to cast it (`CastTerms::colorless_as_any_color`):
-    /// kept while it is being cast, for each payment of it and each judgment of what could pay for it.
-    pub colorless_as_any_color: bool,
+    /// The mana its caster may spend as though it were mana of any color to cast it (`CastTerms::colorless_as_any_color`,
+    /// `snow_as_any_color`): kept while it is being cast, for each payment of it and each judgment of what could pay for it.
+    pub any_color_from: static_rules::AnyColorFrom,
 }
 
 /// An immediate mana ability's own declaration, final {T} cost and resolution boundaries (CR 605.3, 611.2b).
@@ -2843,7 +2843,8 @@ impl<'a> Cx<'a> {
         self.g.state.delayed_push(cantrip_state::Delayed { when, source, controller, ability, subject, members: cantrip_state::Span::default(), since, acquired, words, unless: None, chosen });
     }
 
-    /// A reflexive triggered ability triggers (CR 603.12): `count` is the number its "that many" counts, if it has one.
+    /// A reflexive triggered ability triggers (CR 603.12): `count` is the number its "that many" counts, if it has one, which the
+    /// filter of its targets reads too (`Query::event_data`).
     fn reflexive(&mut self, source: ObjectId, controller: PlayerId, ability: AbilityRef, subject: Target, count: Option<u32>, objects: &[ObjectId]) {
         // A reflexive triggered ability is an ordinary one (CR 603.12): its intervening "if" must hold for it to trigger at all
         // (CR 603.4), not only as it resolves.
@@ -2861,7 +2862,7 @@ impl<'a> Cx<'a> {
             ability,
             controller,
             subject,
-            data: [0; 2],
+            data: [count.unwrap_or(0), 0],
             members,
             count,
             since: None,
@@ -3225,16 +3226,50 @@ impl<'a> Cx<'a> {
         start
     }
 
-    /// The natural results of `dice` dice `player` rolls together, with the dice an effect has them roll besides, as many of the
-    /// lowest ignored (CR 706.6, `static_rules::extra_dice`). An ignored roll never happened, so only these are ever recorded.
+    /// The natural results of `dice` dice `player` rolls together, with the dice an effect has them roll besides, as many
+    /// ignored (CR 706.6): the lowest for each static ability that says so (`static_rules::extra_dice`), and one its controller
+    /// chooses for each effect about the player's next roll (`EffectKind::NextRollOneMoreAndIgnoreOne`), which this uses up. Which
+    /// kind is applied first (CR 616.1) makes no difference: either way the lowest goes, and any one of the others can go with it.
+    /// An ignored roll never happened, so only the others are ever recorded.
     fn natural_results(&mut self, player: PlayerId, sides: u32, dice: usize) -> Vec<u32> {
         let extra = static_rules::extra_dice(self, self.cards(), player) as usize;
-        let mut naturals: Vec<u32> = (0..dice + extra).map(|_| self.roll_face(sides)).collect();
+        let once = |e: &ContinuousEffect| e.kind == EffectKind::NextRollOneMoreAndIgnoreOne(player);
+        let choosers: Vec<(PlayerId, ObjectId)> = self.s().effects.iter().filter(|e| once(e)).map(|e| (e.controller, e.source)).collect();
+        if !choosers.is_empty() {
+            self.st().effects_retain(|e| !once(e));
+            // An effect that ends changes the game with no event (CR 603.8).
+            self.state_changed();
+        }
+        let mut naturals: Vec<u32> = (0..dice + extra + choosers.len()).map(|_| self.roll_face(sides)).collect();
         for _ in 0..extra {
             let lowest = (0..naturals.len()).min_by_key(|&i| naturals[i]).expect("the dice an effect adds were rolled");
             naturals.remove(lowest);
         }
+        for (chooser, source) in choosers {
+            let ignored = self.roll_to_ignore(chooser, source, &naturals);
+            naturals.remove(ignored);
+        }
         naturals
+    }
+
+    /// Which of the dice rolled together, which show `naturals`, `chooser` ignores, by the effect of `source`: they see every one
+    /// first. Dice that show the same are one choice, and where all do there is none. With the question unanswered the run goes on
+    /// with the first ignored, and is replayed with the answer (see `ask_core`).
+    fn roll_to_ignore(&mut self, chooser: PlayerId, source: ObjectId, naturals: &[u32]) -> usize {
+        let mut shown = naturals.to_vec();
+        shown.sort_unstable();
+        shown.dedup();
+        if shown.len() == 1 {
+            return 0;
+        }
+        let modes: Vec<Label> = shown.iter().map(|&natural| Label::IgnoredRoll { natural }).collect();
+        let eligible = (0..modes.len() as u8).collect();
+        let ask = RequestKind::ChooseModes { source, modes, eligible, count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
+        let chosen = match self.ask_core(chooser, ask, false) {
+            Ok(Answer::Modes(chosen)) => chosen.first().copied().unwrap_or(0) as usize,
+            _ => 0,
+        };
+        naturals.iter().position(|&natural| natural == shown[chosen]).expect("a roll that was offered")
     }
 
     /// `natural_results` of `dice` dice, one or more, all but the highest ignored.
@@ -4352,6 +4387,14 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn would_explore(&mut self, creature: ObjectId) {
         replace::would_explore(self, creature);
+    }
+
+    fn would_learn(&mut self, player: PlayerId) -> bool {
+        replace::would_learn(self, player)
+    }
+
+    fn scry_count(&mut self, player: PlayerId, count: u32) -> u32 {
+        replace::scry_count(self, player, count)
     }
 
     fn gains_activated_abilities_of(&mut self, source: ObjectId, receiver: ObjectId, donor: ObjectId, as_any_color: Option<Mana>, duration: Duration) {
@@ -5576,12 +5619,16 @@ impl cantrip_api::Game for Cx<'_> {
         {
             assert!(r.is_known(), "a mana restriction with no name in ManaRestriction::NAMED, so no word on the wire: {}", r.name());
         }
-        let kinds = self.mana_source_kinds();
-        if self.hold(Produced { to: player, mana, amount, restriction, lasts, kinds }) {
+        let made = Produced { to: player, mana, amount, restriction, lasts, kinds: self.mana_source_kinds() };
+        // What a mana ability holds meets the replacement effects whole, once its effect is done (`pay::window`).
+        if self.mana_source.is_some() && self.hold(made) {
             return;
         }
         let source = self.mana_source();
-        takeback::add_mana(self, player, mana, amount, source, restriction, lasts, kinds);
+        for p in replace::added_mana(self, made, source, self.acting_player()) {
+            self.hold(p);
+            takeback::add_mana(self, p.to, p.mana, p.amount, source, p.restriction, p.lasts, p.kinds);
+        }
     }
 
     fn add_mana_in_any_combination(&mut self, asker: &Asker, colors: ColorSet, count: u32) -> Result<(), Suspend> {

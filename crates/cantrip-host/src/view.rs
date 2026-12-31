@@ -904,6 +904,13 @@ impl<'a> Projector<'a> {
             let whose = if p == self.viewer { "you" } else { "they" };
             summary.pending_effects.push(format!("The next spell {whose} cast this turn can't be countered."));
         }
+        // "The next time target player would roll one or more dice this turn" (CR 614.1a, 706.6): shown at that player.
+        for e in s.effects.iter().filter(|e| e.kind == EffectKind::NextRollOneMoreAndIgnoreOne(p)) {
+            let whose = if p == self.viewer { "you roll" } else { "they roll" };
+            let chooser = if e.controller == self.viewer { "you choose" } else { "an opponent chooses" };
+            let chooser = if e.controller == p && p != self.viewer { "they choose" } else { chooser };
+            summary.pending_effects.push(format!("The next time {whose} dice this turn, it is one die more, and {chooser} one roll to ignore."));
+        }
         // "You may play an additional land this turn" (CR 305.2, 611.2c): a permission about the player, one effect for each
         // resolution that gave it, on no object; the lands they add are summed. What a permanent allows (Exploration, Rites of
         // Flourishing) is read on the permanent, as every static ability is, and is no part of this line.
@@ -1261,6 +1268,7 @@ impl<'a> Projector<'a> {
                 // "Hexproof from blue and from black" (CR 702.11d, 702.11f: Veil of Summer), as its words named the colors.
                 EffectKind::PlayerHexproofFrom(qualities) if e.controller == p => format!("{you} have {}", hexproof_from_text(qualities).replacen("Hexproof", "hexproof", 1)),
                 EffectKind::ManaKept(mana) if e.controller == p => format!("{you} don't lose unspent {} mana as steps and phases end", mana.color().map_or("colorless", |c| c.name()).to_lowercase()),
+                EffectKind::SpendAsAnyColor(mana) if e.controller == p => format!("{you} may spend {} mana as though it were mana of any color", mana.color().map_or("colorless", |c| c.name()).to_lowercase()),
                 EffectKind::CantActivatePowerUp => "Power-up abilities can't be activated".to_string(),
                 EffectKind::DamageCantBePrevented => "Damage can't be prevented".to_string(),
                 EffectKind::MaximumHandSizeReduced(by) if e.controller == p => format!("{} maximum hand size is reduced by {by}", if p == self.viewer { "Your" } else { "Their" }),

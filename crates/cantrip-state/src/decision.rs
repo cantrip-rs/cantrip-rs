@@ -2300,6 +2300,9 @@ pub enum Label {
     /// by an ability that has the roller pay `cost` for it, in its own words ("Pay 1 life"). Also one of the results of several
     /// dice, with no `cost`, where a card has the roller "choose one result" (Valiant Endeavor).
     DieResult { result: i32, cost: Option<&'static str> },
+    /// One of several dice just rolled together, which shows `natural`, as the roll to ignore (CR 706.6): "you choose one of those
+    /// rolls to ignore" (Bamboozling Beeble).
+    IgnoredRoll { natural: u32 },
     /// A card label in the captured words of the text offering it (CR 612).
     /// The card and printed index remain the option's identity.
     WordedCard(CardId, u8, Words),

@@ -724,7 +724,7 @@ pub(crate) fn possible(cx: &Cx, subject: Option<ObjectId>) -> bool {
         return true;
     }
     // One an object was given as an ability: those that function in a graveyard are looked for by a draw alone
-    // (`graveyard_replaces_draws`).
+    // (`graveyard_replaces`).
     if given_among(cx, !ReplacementDef::GIVEN_IN_GRAVEYARD, subject) {
         return true;
     }
@@ -751,14 +751,14 @@ pub(crate) fn paying_life_replacers(cx: &Cx, player: PlayerId, amount: u32) -> V
     candidates(cx, &Proposal::LifeChange(LifeChange::paying(player, amount)), &[], None, [None; 8]).into_iter().map(|c| c.source).collect()
 }
 
-/// Whether a card in `player`'s graveyard - a token there is none (CR 108.2b) - has an ability that replaces their draws there
-/// (CR 702.52a: dredge), or could have been given one (CR 613.1f).
-fn graveyard_replaces_draws(cx: &Cx, player: PlayerId) -> bool {
+/// Whether a card in `player`'s graveyard - a token there is none (CR 108.2b) - has an ability that replaces events of `kind` there,
+/// their draws (CR 702.52a: dredge) or their learning (Retriever Phoenix), or could have been given one (CR 613.1f).
+fn graveyard_replaces(cx: &Cx, player: PlayerId, kind: ReplacementKind) -> bool {
     let cards = cx.cards();
     cards.any_replaces
         && cx.s().graveyard_cards(player).any(|id| {
             let card = card_of(cx, id);
-            cards.replaces[card.0 as usize] && cards.get(card).replacements.iter().any(|r| r.in_graveyard)
+            cards.replaces[card.0 as usize] && cards.get(card).replacements.iter().any(|r| r.in_graveyard && r.kind == kind)
         })
         || crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD) && cx.s().graveyard_cards(player).next().is_some()
 }
@@ -789,7 +789,7 @@ pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: Playe
     let attempted = cx.s().player(player).drew_from_empty || crate::static_rules::cant_draw(cx, cx.cards(), player, 1);
     // A card in the graveyard whose ability replaces draws (dredge) is judged with the rest, by `candidates`: dredge needs
     // cards in the library to mill (CR 702.52b), so it never replaces a draw from an empty one.
-    if !graveyard_replaces_draws(cx, player) && !possible(cx, None) {
+    if !graveyard_replaces(cx, player, ReplacementKind::Draw) && !possible(cx, None) {
         return attempted;
     }
     let draw = Proposal::Draw(CardDraw { player, replaced: false });
@@ -849,17 +849,21 @@ fn subject_of(proposal: &Proposal) -> Option<ObjectId> {
         Proposal::Counters(c) => Some(c.object),
         // The permanent tapped for mana. Its own `own_everywhere` effects are looked at where a cost has moved it (a
         // sacrificed Treasure's): no printed card has one of this kind, which would function from its new zone here.
-        Proposal::ManaProduction(m) => Some(m.permanent),
+        // Mana added otherwise is about none: its source is a spell resolving, or none at all.
+        Proposal::ManaProduction(m) => m.tapped.then_some(m.permanent),
         Proposal::Connive(c) => Some(c.creature),
         Proposal::Explore(e) => Some(e.creature),
         Proposal::Untap(u) => Some(u.permanent),
         Proposal::Tap(t) => Some(t.permanent),
+        Proposal::LoyaltyLoss(l) => Some(l.permanent),
         Proposal::CombatDamageAssignment(a) => Some(a.creature),
         Proposal::DrawInstruction(_)
         | Proposal::Draw(_)
         | Proposal::Proliferate(_)
         | Proposal::GameLoss(_)
         | Proposal::Mill(_)
+        | Proposal::Scry(_)
+        | Proposal::Learn(_)
         | Proposal::SpellCopies(_)
         | Proposal::TokenCreation(_)
         | Proposal::PlayerCounters(_)
@@ -895,6 +899,9 @@ fn affected(cx: &Cx, proposal: &Proposal) -> PlayerId {
         Proposal::DrawInstruction(d) => d.player,
         Proposal::Draw(d) => d.player,
         Proposal::Mill(m) => m.player,
+        Proposal::Scry(s) => s.player,
+        Proposal::Learn(l) => l.player,
+        Proposal::LoyaltyLoss(l) => l.controller,
         Proposal::SpellCopies(c) => c.copier,
         // Whoever controls the conniving creature (last controlled, CR 701.50b), who is the one that draws and discards.
         Proposal::Connive(c) => cx.s().obj(c.creature).controller,
@@ -1129,6 +1136,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     {
         return Vec::new();
     }
+    // Nor is learning an effect has replaced (CR 614.6).
+    if let Proposal::Learn(l) = proposal
+        && l.replaced
+    {
+        return Vec::new();
+    }
     // Nor are counters of which none are left to put.
     if let Proposal::Counters(c) = proposal
         && c.counts.iter().all(|&n| n <= 0)
@@ -1175,7 +1188,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     // Whether an object could have been given one that replaces such an event (CR 613.1f), where it functions in a graveyard and
     // where it doesn't.
     let given = given_among(cx, 1 << kind as u32, subject);
-    let given_in_graveyard = kind == ReplacementKind::Draw && crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD);
+    let given_in_graveyard = matches!(kind, ReplacementKind::Draw | ReplacementKind::Learn) && crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD);
     // Or a prevention effect (CR 615.1).
     let given_prevention = kind == ReplacementKind::Damage && given_among(cx, ReplacementDef::GIVEN_PREVENTION, subject);
     // Whether a static ability's prevention effect meets this damage. One that uses up a counter for each 1 damage has one left
@@ -1184,7 +1197,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         PreventionAmount::CounterForEach(kind) => counters_left(cx, id, kind) > 0,
         _ => preventable || def.then.is_some(),
     };
+    // Mana not produced by a permanent tapped for mana meets only the effects that say they are of any mana (CR 106.12b, 614.1a).
+    let untapped = matches!(proposal, Proposal::ManaProduction(m) if !m.tapped);
     let mut consider = |id: ObjectId, at: At| {
+        if untapped {
+            return;
+        }
         // A permanent about to enter is judged as it would exist on the battlefield (CR 614.12): the card its replacements
         // of its own are read from is the one it would have there (a copy's), as its abilities are whether it would have
         // lost them (`Query::lost_all_abilities`).
@@ -1281,12 +1299,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     {
         consider(id, At::Own);
     }
-    // The drawing player's graveyard, whose cards' dredge replaces their draws (CR 702.52a): a token still there as the draw is
-    // made is no card (CR 108.2b).
-    if let Proposal::Draw(d) = proposal
-        && graveyard_replaces_draws(cx, d.player)
+    // The graveyard of the player who would draw, whose cards' dredge replaces their draws (CR 702.52a), or learn: a token still there
+    // as they would is no card (CR 108.2b).
+    if let Proposal::Draw(CardDraw { player, .. }) | Proposal::Learn(Learn { player, .. }) = *proposal
+        && graveyard_replaces(cx, player, kind)
     {
-        for id in cx.s().graveyard_cards(d.player) {
+        for id in cx.s().graveyard_cards(player) {
             consider(id, At::Graveyard);
         }
     }
@@ -1327,7 +1345,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         if def.counted && e.kind.replacement_value() == 0 {
             continue;
         }
-        if def.kind != kind || applied.contains(&(e.source, index, Origin::Granted(e.timestamp))) {
+        if def.kind != kind || untapped && !def.any_mana || applied.contains(&(e.source, index, Origin::Granted(e.timestamp))) {
             continue;
         }
         // Whose control it is under was settled before any of these (CR 616.1b, `next_whose_control`).
@@ -2191,11 +2209,13 @@ enum DamageProgress {
 /// chooses what applies (CR 616.1); what else is of an object is judged as its event is (`Cx::one_event`).
 fn still_happens(cx: &Cx, proposal: &mut Proposal) -> bool {
     match proposal {
-        Proposal::Tap(Tap { permanent, controller }) | Proposal::CombatDamageAssignment(CombatDamageAssignment { creature: permanent, controller }) => {
+        Proposal::Tap(Tap { permanent, controller })
+        | Proposal::LoyaltyLoss(LoyaltyLoss { permanent, controller, .. })
+        | Proposal::CombatDamageAssignment(CombatDamageAssignment { creature: permanent, controller }) => {
             *controller = cx.s().obj(*permanent).controller;
             true
         }
-        Proposal::LifeChange(_) | Proposal::DrawInstruction(_) | Proposal::Draw(_) | Proposal::Mill(_) | Proposal::SpellCopies(_) | Proposal::Proliferate(_) | Proposal::GameLoss(_)
+        Proposal::LifeChange(_) | Proposal::DrawInstruction(_) | Proposal::Draw(_) | Proposal::Mill(_) | Proposal::Scry(_) | Proposal::Learn(_) | Proposal::SpellCopies(_) | Proposal::Proliferate(_) | Proposal::GameLoss(_)
         | Proposal::PlayerCounters(_) | Proposal::TokenCreation(_) | Proposal::ManaProduction(_) => cx.s().in_game(affected(cx, proposal)),
         _ => true,
     }
@@ -3670,11 +3690,27 @@ fn reshape(cx: &Cx, c: &Candidate, proposal: &mut Proposal) {
     }
 }
 
+/// Which mana a replacement effect could apply to (`mana_may_be_replaced`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct ManaReplaced {
+    /// What a permanent tapped for mana produces (CR 106.12b).
+    tapped: bool,
+    /// What any other spell or ability adds (`GrantedReplacementDef::any_mana`).
+    added: bool,
+}
+
+impl ManaReplaced {
+    /// Whether it could apply to the mana of an ability that `taps` its permanent for mana, or of one that doesn't.
+    pub(crate) fn of(self, taps: bool) -> bool {
+        if taps { self.tapped } else { self.added }
+    }
+}
+
 /// Whether a replacement effect could apply to the mana a permanent tapped for mana produces (CR 106.12b): a permanent on the
 /// battlefield whose card has one (`CardTable::mana_replaces`) or that could have been given one, or one a spell or ability made, still
 /// lasting. The guard that keeps a tap for mana, and the advice on what one would produce, free of the production's proposal on
-/// nearly every board.
-pub(crate) fn mana_may_be_replaced(cx: &Cx) -> bool {
+/// nearly every board. And whether one could apply to mana any other spell or ability adds, which is nearly never.
+pub(crate) fn mana_may_be_replaced(cx: &Cx) -> ManaReplaced {
     mana_may_be_replaced_in(cx.s(), cx.cards())
 }
 
@@ -3687,15 +3723,42 @@ pub(crate) fn given_holds_back(cx: &Cx, id: ObjectId, moves: bool) -> bool {
 }
 
 /// `mana_may_be_replaced`, of a position.
-pub(crate) fn mana_may_be_replaced_in(s: &GameState, cards: &CardTable) -> bool {
-    s.battlefield().iter().any(|&id| cards.texts(s, s.obj(id)).any(|c| cards.mana_replaces[c.0 as usize]))
+pub(crate) fn mana_may_be_replaced_in(s: &GameState, cards: &CardTable) -> ManaReplaced {
+    let added = added_mana_may_be_replaced(s, cards);
+    let tapped = added || s.battlefield().iter().any(|&id| cards.texts(s, s.obj(id)).any(|c| cards.mana_replaces[c.0 as usize]))
         || crate::layers::replacement_given_possible(cards, s, 1 << ReplacementKind::ManaProduction as u32)
         || s.effects.iter().any(|e| match e.kind {
             EffectKind::Replacement { card, index, .. } | EffectKind::ReplacementRule { card, index, .. } => {
                 cards.get(card).granted_replacements[index as usize].kind == ReplacementKind::ManaProduction
             }
             _ => false,
-        })
+        });
+    ManaReplaced { tapped, added }
+}
+
+/// Whether an effect of a spell or ability lasts that replaces mana however it is added (`GrantedReplacementDef::any_mana`).
+fn added_mana_may_be_replaced(s: &GameState, cards: &CardTable) -> bool {
+    s.effects.iter().any(|e| match e.kind {
+        EffectKind::ReplacementRule { card, index, .. } => cards.get(card).granted_replacements[index as usize].any_mana,
+        _ => false,
+    })
+}
+
+/// What a spell or ability of `player` adds instead of `made`, its source `source`, where no permanent tapped for mana produces it
+/// (`ManaProduction::tapped`): each type of mana the replacement effects leave (CR 614.1a, 616.1), `made` itself nearly always.
+pub(crate) fn added_mana(cx: &mut Cx, made: crate::Produced, source: ObjectId, player: Option<PlayerId>) -> Vec<crate::Produced> {
+    let Some(player) = player.filter(|_| made.amount > 0 && source != ObjectId::NONE && added_mana_may_be_replaced(cx.s(), cx.cards())) else {
+        return vec![made];
+    };
+    let mut mana = ManaPool::default();
+    mana.0[made.mana as usize] = made.amount;
+    let production = ManaProduction { permanent: source, player, to: made.to, mana, restriction: made.restriction, lasts: made.lasts, tapped: false };
+    let left = mana_production(cx, production);
+    Mana::ALL
+        .into_iter()
+        .filter(|&mana| left.mana.get(mana) > 0)
+        .map(|mana| crate::Produced { to: left.to, mana, amount: left.mana.get(mana), restriction: left.restriction, lasts: left.lasts, kinds: made.kinds })
+        .collect()
 }
 
 /// The mana a permanent tapped for mana produces (CR 106.12b): what is left of `production` once every replacement effect that
@@ -3778,7 +3841,7 @@ pub(crate) fn mana_outcomes(cx: &Cx, production: ManaProduction) -> Vec<ManaProd
 /// multiplies it (Mana Reflection), and none reads more than whether there are two or more (Damping Sphere's). Mixed
 /// colors add no distinct output type: every such replacement maps each unit, or the whole total, alike.
 pub(crate) fn combination_types(cx: &Cx, permanent: ObjectId, player: PlayerId, colors: ColorSet,
-    total: Option<u32>, restriction: Option<ManaRestriction>) -> u8 {
+    total: Option<u32>, restriction: Option<ManaRestriction>, tapped: bool) -> u8 {
     if total == Some(0) { return 0; }
     let mut bounds = match total { Some(total) => vec![total], None => vec![1, 2] };
     if total.is_none() {
@@ -3815,7 +3878,7 @@ pub(crate) fn combination_types(cx: &Cx, permanent: ObjectId, player: PlayerId, 
         for color in colors.iter() {
             let mut mana = ManaPool::default();
             mana.0[color.mana() as usize] = total;
-            for outcome in mana_outcomes(cx, ManaProduction { permanent, player, to: player, mana, restriction, lasts: ManaLasts::Step }) {
+            for outcome in mana_outcomes(cx, ManaProduction { permanent, player, to: player, mana, restriction, lasts: ManaLasts::Step, tapped }) {
                 for m in Mana::ALL {
                     if outcome.mana.get(m) > 0 { types |= 1 << m as u8; }
                 }
@@ -4174,6 +4237,46 @@ pub fn mill_count(cx: &mut Cx, player: PlayerId, count: u32) -> u32 {
     }
 }
 
+/// An instruction to scry (CR 701.22a): how many cards are looked at once every effect that changes the number has applied (CR
+/// 614.1a), before any is.
+pub fn scry_count(cx: &mut Cx, player: PlayerId, count: u32) -> u32 {
+    if !possible(cx, None) {
+        return count;
+    }
+    let mut proposal = Proposal::Scry(ScryInstruction { player, count });
+    apply(cx, &mut proposal);
+    match proposal {
+        Proposal::Scry(s) => s.count,
+        _ => unreachable!("an effect cannot change the kind of the event"),
+    }
+}
+
+/// A player about to learn (CR 701.48a): whether an effect has replaced it (CR 614.1a), so that it does not happen (CR 614.6). What the
+/// effect does instead, its `then`, is done as it applies. A card in their graveyard may have such an effect (`graveyard_replaces`).
+pub fn would_learn(cx: &mut Cx, player: PlayerId) -> bool {
+    if !graveyard_replaces(cx, player, ReplacementKind::Learn) && !possible(cx, None) {
+        return false;
+    }
+    let mut proposal = Proposal::Learn(Learn { player, replaced: false });
+    apply(cx, &mut proposal);
+    matches!(proposal, Proposal::Learn(Learn { replaced: true, .. }))
+}
+
+/// How many loyalty counters one event's damage removes from `permanent`, of the `amount` it would (CR 120.3c), once every effect that
+/// changes that result has applied (CR 120.4c, 614.1a). `amount` is no more than it has.
+pub fn loyalty_loss(cx: &mut Cx, permanent: ObjectId, amount: u32) -> u32 {
+    if amount == 0 || !possible(cx, None) {
+        return amount;
+    }
+    let controller = cx.s().obj(permanent).controller;
+    let mut proposal = Proposal::LoyaltyLoss(LoyaltyLoss { permanent, controller, amount });
+    apply(cx, &mut proposal);
+    match proposal {
+        Proposal::LoyaltyLoss(l) => l.amount,
+        _ => unreachable!("an effect cannot change the kind of the event"),
+    }
+}
+
 /// An instruction to copy a spell (CR 707.10) that would make `count` copies: how many `copier` makes once every effect that
 /// changes the number has applied (CR 614.1a), before any of them is put onto the stack.
 pub fn spell_copy_count(cx: &mut Cx, spell: ObjectId, copier: PlayerId, count: u32) -> u32 {
@@ -4281,7 +4384,7 @@ pub(crate) fn untap(cx: &mut Cx, untap: Untap) -> Untap {
 /// One card about to be drawn (CR 121.1, 121.6): whether an effect has replaced the draw, so that nothing is drawn. What
 /// the effect does instead is done as it applies, before the draws of an instruction to draw several go on (CR 121.6b).
 pub fn draw_replaced(cx: &mut Cx, player: PlayerId) -> bool {
-    if !possible(cx, None) && !graveyard_replaces_draws(cx, player) {
+    if !possible(cx, None) && !graveyard_replaces(cx, player, ReplacementKind::Draw) {
         return false;
     }
     let mut proposal = Proposal::Draw(CardDraw { player, replaced: false });
@@ -5819,7 +5922,7 @@ mod tests {
         cantrip_api::Game::add_player_effect(&mut cx, ME, source, EffectKind::ReplacementRule { card, index: 0, value: 3, player: None }, Duration::EndOfTurn);
         let mut mana = ManaPool::default();
         mana.0[Mana::G as usize] = 1;
-        let production = ManaProduction { permanent: source, player: ME, to: ME, mana, restriction: None, lasts: ManaLasts::Step };
+        let production = ManaProduction { permanent: source, player: ME, to: ME, mana, restriction: None, lasts: ManaLasts::Step, tapped: true };
         let outcomes = mana_outcomes(&cx, production);
         assert_eq!(outcomes.len(), 1);
         assert_eq!(outcomes[0].mana.get(Mana::G), 3);
@@ -6591,7 +6694,7 @@ mod tests {
         cantrip_api::Game::add_player_effect(&mut cx, ME, source, EffectKind::ReplacementRule { card, index: 0, value: 0, player: None }, Duration::EndOfTurn);
         let mut mana = ManaPool::default();
         mana.0[Mana::G as usize] = 1;
-        let outcomes = mana_outcomes(&cx, ManaProduction { permanent: source, player: ME, to: ME, mana, restriction: None, lasts: ManaLasts::Step });
+        let outcomes = mana_outcomes(&cx, ManaProduction { permanent: source, player: ME, to: ME, mana, restriction: None, lasts: ManaLasts::Step, tapped: true });
         assert_eq!(outcomes.len(), 2);
         assert!(outcomes.iter().any(|m| m.mana.get(Mana::G) == 1));
         assert!(outcomes.iter().any(|m| m.mana.get(Mana::R) == 1));

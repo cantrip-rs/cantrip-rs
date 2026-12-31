@@ -15,6 +15,7 @@ use crate::cast::payable::{pay_with_grantors, spell_symbols};
 use crate::layers;
 use crate::mana::search::{ANY_COLOR, any_types, Demand, Supply};
 use crate::mana::spending::{self, Spending};
+use crate::static_rules::{AnyColorFrom, AS_ITSELF, AsThough};
 use crate::mana::yields::{effect_productions_as, producible_types};
 use crate::pay::mana::{ability_payment, restriction_from, spell_payment};
 use crate::pay::offer::{
@@ -130,11 +131,11 @@ pub struct Available {
     /// For each type of mana, the other types the player may spend it as though it were for every payment (CR 609.4b:
     /// Sunglasses of Urza, `static_rules::spend_as_though`). All zero, and never read, unless such an ability is in force:
     /// then each unit pays as any of them (`spend_as_though`), found as a flow.
-    pub(crate) as_though: [u8; 6],
-    /// Colorless mana may be spent as though it were mana of any color to cast the one spell this is judged for (CR 609.4b,
-    /// `CastTerms::colorless_as_any_color`), and for nothing else: not on the cost of a mana ability activated to pay for it
-    /// (`Available::as_though_for`).
-    pub(crate) colorless_casts: bool,
+    pub(crate) as_though: AsThough,
+    /// The mana that may be spent as though it were mana of any color to cast the one spell this is judged for (CR 609.4b,
+    /// `CastTerms::colorless_as_any_color`, `snow_as_any_color`), and for nothing else: not on the cost of a mana ability activated to
+    /// pay for it (`Available::as_though_for`).
+    pub(crate) for_cast: AnyColorFrom,
     /// Mana that comes in groups of one type chosen once, by the mana types it may be and how many: a tap whose type the
     /// player chooses (Shivan Reef's {U} or {R}) and the "one mana of any type that land produced" it triggers (Mana Flare)
     /// are one choice, {U}{U} or {R}{R} and never {U}{R} (CR 106.12a, 605.1b). Empty unless such a trigger waits.
@@ -170,21 +171,21 @@ pub struct Available {
 }
 
 impl Available {
-    /// The same mana, colorless mana spent as though it were mana of any color to cast a spell (CR 609.4b): what a spell whose
-    /// permission says so (`CastTerms::colorless_as_any_color`) is judged against before it is cast.
-    pub(crate) fn colorless_as_any_color(&self) -> Available {
-        Available { colorless_casts: true, ..self.clone() }
+    /// The same mana, what `from` names of it spent as though it were mana of any color to cast a spell (CR 609.4b): what a spell
+    /// whose permission says so (`AnyColorFrom`) is judged against before it is cast.
+    pub(crate) fn casting_with(&self, from: AnyColorFrom) -> Available {
+        Available { for_cast: from, ..self.clone() }
     }
 
-    /// `again`, the same player's mana worked out anew, for the same spell: colorless mana pays for it as here.
+    /// `again`, the same player's mana worked out anew, for the same spell: the same mana pays for it as though of any color.
     pub(super) fn cast_as(&self, again: Available) -> Available {
-        Available { colorless_casts: self.colorless_casts, ..again }
+        Available { for_cast: self.for_cast, ..again }
     }
 
     /// What each type may be spent as though it were on `payment` (CR 609.4b): what the board lets every payment do, and for
-    /// the spell being cast what the permission it is cast by says of colorless mana.
-    pub(super) fn as_though_for(&self, payment: Option<&ManaPayment>) -> [u8; 6] {
-        static_rules::colorless_as_any_color(self.as_though, self.colorless_casts && matches!(payment, Some(ManaPayment::Spell { .. })))
+    /// the spell being cast what the permission it is cast by says of colorless mana or mana from a snow source.
+    pub(super) fn as_though_for(&self, payment: Option<&ManaPayment>) -> AsThough {
+        if matches!(payment, Some(ManaPayment::Spell { .. })) { static_rules::as_any_color(self.as_though, self.for_cast) } else { self.as_though }
     }
 }
 
@@ -289,7 +290,7 @@ pub(super) fn turned(filters: &[Filter], how: &Spending, supply: &Supply) -> [u8
             let itself = spending::takes(&how.for_payment(Some(f.source)), supply.types, supply.snow, supply.restriction, f.from, f.from_snow);
             let again = if f.from_snow { made[1] } else { made[0] | made[1] } & f.from != 0;
             if itself || again {
-                made[usize::from(f.snow)] |= how.types(f.types);
+                made[usize::from(f.snow)] |= how.types(f.types, f.snow);
             }
         }
         if made == before {
@@ -303,7 +304,7 @@ pub(super) fn turned(filters: &[Filter], how: &Spending, supply: &Supply) -> [u8
 pub(super) fn turned_into(filters: &[Filter], how: &Spending, types: u8) -> u8 {
     let reaches = |m: usize| {
         let [plain, snow] = turned(filters, how, &Supply { snow: true, stage: 0, types: 1 << m, restriction: None, n: 1 });
-        (how.types(1 << m) | plain | snow) & types != 0
+        (how.types(1 << m, true) | plain | snow) & types != 0
     };
     (0..6).filter(|&m| reaches(m)).fold(0, |t, m| t | 1 << m)
 }
@@ -333,7 +334,7 @@ impl Available {
     /// rule for its abilities (`CardDef::spend_as_though`). `None` where nothing but what holds for every payment does.
     pub(crate) fn for_activation(&self, cx: &Cx, player: PlayerId, source: ObjectId, instance: AbilityInstance, payment: ManaPayment) -> Option<Available> {
         let own = static_rules::activating_as_though(cx, player, source, instance);
-        if own == [0; 6] && self.spenders.is_empty() {
+        if own == AS_ITSELF && !static_rules::may_spend_as_though(cx, &self.spenders) {
             return None;
         }
         let asked = SpendingAsked { player, source: Some(source), purpose: SpendingFor::Activating(payment, instance) };
@@ -1159,7 +1160,8 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
     // asked. With the static abilities that stop them triggering or make them trigger again, found once one triggers.
     let waiting = waiting_mana_triggers(cx);
     let statics = std::cell::RefCell::new(crate::settle::TriggerStatics::new(None));
-    // A replacement effect that could change what a permanent tapped for mana produces (CR 106.12b): nearly always none.
+    // A replacement effect that could change what a permanent tapped for mana produces (CR 106.12b), or what any ability adds:
+    // nearly always none.
     let replaceable = crate::replace::mana_may_be_replaced(cx);
     let mut linked: Vec<(u8, u32)> = Vec::new();
     let mut complex: Vec<(Vec<Alternative>, u32)> = Vec::new();
@@ -1340,8 +1342,8 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
                     restricted,
                     any: AnyMana::No,
                     spenders: Vec::new(),
-                    as_though: [0; 6],
-                    colorless_casts: false,
+                    as_though: AS_ITSELF,
+                    for_cast: AnyColorFrom::default(),
                     linked,
                     complex: Vec::new(),
                     spent: Vec::new(),
@@ -1402,9 +1404,9 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
             'yields: {
             if worked_out {
                 // What the replacement effects on its mana would leave of each pool (CR 106.12b), as of a yield stated below.
-                if replaceable && def.cost.taps() {
+                if replaceable.of(def.cost.taps()) {
                     let restriction = spent_on.map(|r| restriction_from(cx, id, r, by));
-                    let replaced = |made: &[u32; 6]| replaced_yields(cx, id, player, *made, 0, 0, restriction);
+                    let replaced = |made: &[u32; 6]| replaced_yields(cx, id, player, *made, 0, 0, restriction, def.cost.taps());
                     worked = worked.iter().flat_map(|made| replaced(made).map_or_else(|| vec![*made], |out| out.iter().map(|o| o.mana.0).collect())).collect();
                 }
                 worked_out_alternatives(&mut alternatives, alternative, &worked, def.cost.taps());
@@ -1424,12 +1426,12 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
             }
             if let Some(ManaCapability::FiniteBundles(bundles, _)) = def.mana_capability {
                 for bundle in bundles {
-                    let outcomes = if replaceable && def.cost.taps() {
+                    let outcomes = if replaceable.of(def.cost.taps()) {
                         replaced_yields(cx, id, player, bundle.0, 0, 0,
-                            spent_on.map(|r| restriction_from(cx, id, r, by)))
+                            spent_on.map(|r| restriction_from(cx, id, r, by)), def.cost.taps())
                     } else { None };
                     let outcomes = outcomes.unwrap_or_else(|| vec![ManaProduction { permanent: id, player, to: player,
-                        mana: *bundle, restriction: spent_on.map(|r| restriction_from(cx, id, r, by)), lasts: ManaLasts::Step }]);
+                        mana: *bundle, restriction: spent_on.map(|r| restriction_from(cx, id, r, by)), lasts: ManaLasts::Step, tapped: def.cost.taps() }]);
                     for outcome in outcomes {
                         let mut each = Alternative { fixed: outcome.mana.0, k: 0, types: 0,
                             restriction: outcome.restriction.filter(|r| r.limits()),
@@ -1457,8 +1459,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
             alternative.tapped = def.cost.taps();
             // What the replacement effects on its mana would leave of it (CR 106.12b), where any would change it: one
             // alternative for each outcome, with the triggers its tap would trigger judged on that (CR 106.12a).
-            if replaceable
-                && def.cost.taps()
+            if replaceable.of(def.cost.taps())
                 && let Some(outcomes) = replaced_yields(
                     cx,
                     id,
@@ -1467,6 +1468,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
                     alternative.k,
                     alternative.types,
                     spent_on.map(|r| restriction_from(cx, id, r, by)),
+                    def.cost.taps(),
                 )
             {
                 for o in outcomes {
@@ -1477,8 +1479,17 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
                         restriction: o.restriction.filter(|r| r.limits()),
                         ..alternative
                     };
+                    if !def.cost.taps()
+                        && let Some(repeat) = Repeat::of(&cost, def)
+                    {
+                        if !defer {
+                            return available_on(cx, player, skip, window, true, tap, work_out, claims, viewer);
+                        }
+                        repeatable.push((replaced, id, repeat, cost_asker(cx, player, id, &chars, index, ability, by, def, &cost), words));
+                        continue;
+                    }
                     let types = replaced.produces(None);
-                    if !waiting.is_empty() && types != 0 {
+                    if !waiting.is_empty() && def.cost.taps() && types != 0 {
                         tap_triggers(cx, &waiting, &statics, id, player, types, &mut replaced);
                     }
                     if !alternatives.contains(&replaced) {
@@ -1775,8 +1786,8 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
         grantors: pay_with_grantors(cx),
         restricted,
         any: static_rules::spend_any_mana_always(cx, &spenders, player),
-        as_though: if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, &SpendingAsked { player, source: None, purpose: SpendingFor::Other }, [0; 6]) },
-        colorless_casts: cx.g.casting.is_some_and(|c| c.colorless_as_any_color && c.player == player),
+        as_though: if !static_rules::may_spend_as_though(cx, &spenders) { AS_ITSELF } else { static_rules::spend_as_though(cx, &spenders, &SpendingAsked { player, source: None, purpose: SpendingFor::Other }, AS_ITSELF) },
+        for_cast: cx.g.casting.filter(|c| c.player == player).map_or(AnyColorFrom::default(), |c| c.any_color_from),
         spenders,
         linked,
         complex,
@@ -2320,16 +2331,16 @@ pub(crate) fn waiting_mana_triggers(cx: &Cx) -> Vec<WaitingManaTrigger> {
     waiting
 }
 
-/// What `id`, tapped for mana by `player` with a mana ability that adds `fixed` and `k` mana of one type chosen from `types`
+/// What `id`, tapped for mana by `player` (or not, `tapped` says) with a mana ability that adds `fixed` and `k` mana of one type chosen from `types`
 /// (bits as `Mana` orders them), would produce once the replacement effects on its mana have applied (CR 106.12b): every
 /// outcome, for each type its chosen mana may be, in each order its player could apply them (`replace::mana_outcomes`). None
 /// where no effect would change what it produces, whatever is chosen. A choice that adds nothing produces no mana, and is no
 /// event to replace (CR 106.12b).
-pub(crate) fn replaced_yields(cx: &Cx, id: ObjectId, player: PlayerId, fixed: [u32; 6], k: u32, types: u8, restriction: Option<ManaRestriction>) -> Option<Vec<ManaProduction>> {
+pub(crate) fn replaced_yields(cx: &Cx, id: ObjectId, player: PlayerId, fixed: [u32; 6], k: u32, types: u8, restriction: Option<ManaRestriction>, tapped: bool) -> Option<Vec<ManaProduction>> {
     let mut out: Vec<ManaProduction> = Vec::new();
     let mut changed = false;
     let mut each = |made: [u32; 6]| {
-        let production = ManaProduction { permanent: id, player, to: player, mana: ManaPool(made), restriction, lasts: ManaLasts::Step };
+        let production = ManaProduction { permanent: id, player, to: player, mana: ManaPool(made), restriction, lasts: ManaLasts::Step, tapped };
         if production.mana.is_empty() {
             out.push(production);
             return;
@@ -2603,8 +2614,8 @@ pub(crate) mod tests {
             restricted: Vec::new(),
             any: AnyMana::No,
             spenders: Vec::new(),
-            as_though: [0; 6],
-            colorless_casts: false,
+            as_though: AS_ITSELF,
+            for_cast: AnyColorFrom::default(),
             linked: Vec::new(),
             complex,
             spent: Vec::new(),
