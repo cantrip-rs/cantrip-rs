@@ -1,0 +1,84 @@
+# Noyan Dar, Roil Shaper: "you may put three +1/+1 counters on target land you control. If you do, that land becomes a 0/0
+# Elemental creature with haste" (CR 603.2, 603.3d, 608.2c). The same board as the accepted case: Noyan Dar on turn 9, Lightning
+# Bolt at Bot2 on turn 11 with the Plains targeted. Bot1 declines the "may" as the trigger resolves, so the Plains gets no counters,
+# is not a creature, and Bot2 takes only Bolt's 3 (Bot2 to 17).
+
+[Bot1 Deck]
+Plains
+Island
+Mountain
+Noyan Dar, Roil Shaper
+Lightning Bolt
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Noyan Dar, Roil Shaper.Cast
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Bot1.Battlefield.Plains)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Plains.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Noyan Dar, Roil Shaper.Power = 4
+Bot1.Graveyard = Lightning Bolt
