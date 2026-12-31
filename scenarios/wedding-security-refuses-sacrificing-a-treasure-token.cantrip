@@ -1,0 +1,76 @@
+# Wedding Security {3}{B}{B} 4/4 with a Treasure token from Strike It Rich and a Blood token from Blood Servitor. Attacking on turn 5,
+# Bot1 is refused the Treasure for the attack trigger: only a Blood token may be sacrificed. The Blood token is taken instead, the Security
+# gets its +1/+1 counter, Bot2 goes 20 to 15 and the Treasure stays.
+
+[Bot1 Deck]
+Wedding Security
+Blood Servitor
+Black Lotus
+Mox Ruby
+Strike It Rich
+Swamp x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Wedding Security.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Blood Servitor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wedding Security > Bot2)
+Bot1.Pass
+! Bot1.Choose(Treasure Token)
+Bot1.Choose(Blood Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield = Swamp; Swamp; Swamp; Mox Ruby; Treasure Token; Blood Servitor; Wedding Security
+Bot1.Battlefield.Wedding Security.Power = 5
+Bot1.Battlefield.Wedding Security.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
