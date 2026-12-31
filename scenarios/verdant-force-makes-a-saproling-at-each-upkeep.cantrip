@@ -1,0 +1,67 @@
+# Verdant Force (7/7, eight mana) is cast on turn 1 with Black Lotus (three green), a Forest (one green) and four Moxen (Pearl,
+# Ruby, Emerald, Jet: four generic). It makes one Saproling for its controller at each upkeep: Bot2's (turn 2), Bot3's (turn 3) and Bot1's own
+# (turn 4). Bot2 and Bot3 get none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Verdant Force
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Hand.Verdant Force.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token = (absent)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Saproling Token.Power = 1
+? Bot1.Battlefield.Saproling Token#2 = (absent)
+? Bot2.Battlefield.Saproling Token = (absent)
+[T3 Bot3.Main1]
+? Bot1.Battlefield.Saproling Token#2.Power = 1
+? Bot1.Battlefield.Saproling Token#3 = (absent)
+? Bot3.Battlefield.Saproling Token = (absent)
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Saproling Token#3.Power = 1
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Verdant Force.Power = 7
+Bot1.Battlefield.Saproling Token#3.Power = 1
+Bot1.Battlefield.Saproling Token#4 = (absent)
+Bot2.Battlefield.Saproling Token = (absent)
+Bot3.Battlefield.Saproling Token = (absent)
