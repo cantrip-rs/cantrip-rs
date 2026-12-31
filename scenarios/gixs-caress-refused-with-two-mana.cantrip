@@ -1,0 +1,38 @@
+# Gix's Caress {2}{B}: with only a Swamp and Mox Jet (two mana) on turn 3 the sorcery is refused. Nothing is discarded from Bot2's hand and
+# no Powerstone is made; the spell is still in Bot1's hand.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Gix's Caress
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Lightning Bolt
+Guerrilla Gorilla
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Gix's Caress.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 0
+# Bot2 draws on turn 2 to eight cards and discards one to its hand size at cleanup (CR 514.1): an Island.
+Bot2.Graveyard = Island
+Bot2.Hand.Count = 7
