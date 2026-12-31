@@ -1,0 +1,58 @@
+# Timely Reinforcements: Bot2's Lightning Bolt takes Bot1 from 20 to 17, so Bot1 has less life than Bot2 (20) and gains 6, ending at 23.
+# Bot1 and Bot2 each control one Memnite, so Bot1 does not control fewer creatures than an opponent: no Soldier tokens are created.
+
+[Bot1 Deck]
+Memnite
+Plains x3
+Timely Reinforcements
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Timely Reinforcements.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield = Memnite; Plains; Plains; Plains
+Bot1.Battlefield.Soldier Token = (absent)

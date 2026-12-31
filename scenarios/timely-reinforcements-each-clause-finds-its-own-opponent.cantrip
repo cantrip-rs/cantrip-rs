@@ -1,0 +1,58 @@
+# Timely Reinforcements with three players. Bot2 has more life than Bot1 (20 against 17) and no creature; Bot3 has a Memnite and no more
+# life than Bot1 (17). Each clause asks about any one opponent, so both hold: Bot1 gains 6 (17 to 23) and makes three Soldiers.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Timely Reinforcements
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot3)
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+? Bot1.Life = 17
+? Bot3.Life = 17
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Timely Reinforcements.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Turn = 4
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 20
+Bot3.Life = 17
+Bot1.Battlefield = Mox Jet; Mox Pearl; Plains; Soldier Token; Soldier Token; Soldier Token
