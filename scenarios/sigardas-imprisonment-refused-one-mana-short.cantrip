@@ -1,0 +1,38 @@
+# Sigarda's Imprisonment costs {2}{W} (CR 601.2f): the total cost is paid as the spell is cast. With Plains and Mox Pearl (two sources,
+# the second Plains not yet played) the cast on Bot2's Savannah Lions is refused as short; after the second Plains is played the cast
+# is payable and goes through. The Lions are enchanted, not the cast refused.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Plains
+Sigarda's Imprisonment
+Plains x16
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Sigarda's Imprisonment.Cast(Bot2.Battlefield.Savannah Lions; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Sigarda's Imprisonment.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Plains; Savannah Lions
+Bot1.Battlefield.Sigarda's Imprisonment.AttachedTo = Savannah Lions
