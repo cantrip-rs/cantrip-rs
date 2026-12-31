@@ -1,0 +1,46 @@
+# Waker of the Wilds' {X}{G}{G} is refused when Bot1 has enough mana for X 1 but only one green source: on turn five the untapped
+# Forest and two Islands make three mana with one G. X 2 needs four mana, which Bot1 does not have, so it is refused too. Black Lotus
+# and a Forest pay Waker's {2}{G}{G} on turn three, and both Islands stay untapped.
+
+[Bot1 Deck]
+Waker of the Wilds
+Black Lotus
+Forest
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Waker of the Wilds.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Waker of the Wilds.Activate(X: 1; Bot1.Battlefield.Island#1; Mana: short)
+! Bot1.Battlefield.Waker of the Wilds.Activate(X: 2; Bot1.Battlefield.Island#1; Mana: short)
+? Bot1.Mana =
+? Bot1.Battlefield.Island#1.Types = Land
+? Bot1.Battlefield.Forest.Types = Land
+
+[Expect]
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Island#1.Types = Land
+Bot1.Battlefield.Waker of the Wilds.Power = 3
+Bot1.Life = 20
