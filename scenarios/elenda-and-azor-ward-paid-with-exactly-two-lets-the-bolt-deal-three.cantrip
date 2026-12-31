@@ -1,0 +1,73 @@
+# Elenda and Azor's ward {2} (CR 702.21a) paid. On turn 6 Bot2 plays its third Mountain and taps all three: one mana pays the Bolt's
+# {R}, and the other two pay the ward {2} exactly. The ward is paid, the Bolt resolves, and its 3 damage stays on the 6/6 (it survives).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Plains
+Plains
+Elenda and Azor
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Elenda and Azor.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elenda and Azor)
+Bot2.PayCost
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Elenda and Azor.Power = 6
+Bot1.Battlefield.Elenda and Azor.Damage = 3
