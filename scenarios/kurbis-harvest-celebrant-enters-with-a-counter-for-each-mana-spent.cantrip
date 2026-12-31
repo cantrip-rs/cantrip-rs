@@ -1,0 +1,34 @@
+# Kurbis, Harvest Celebrant cast with X = 3 is paid with five mana (Forest, Mox Emerald and three from Black Lotus), so it enters
+# with five +1/+1 counters, not three: the counters are the mana spent (CR 614.1c, 601.2h). The pool is empty after the cast.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Kurbis, Harvest Celebrant
+Island x20
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kurbis, Harvest Celebrant.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Kurbis, Harvest Celebrant.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Kurbis, Harvest Celebrant.Power = 5
+Bot1.Battlefield.Kurbis, Harvest Celebrant.Toughness = 5
+Bot1.Graveyard = Black Lotus
