@@ -1,0 +1,68 @@
+# Daxos the Returned triggers only when Bot1 casts an enchantment spell (CR 603.2, 122.1). Bot1 casts Daxos on turn 1 (no trigger for a
+# creature) and Mox Ruby on turn 3, an artifact, so no experience counter appears. On turn 4 Bot2 casts Dress Down, an enchantment, and
+# that is not Bot1's spell, so Bot1 still has no experience counter. Both casts are checked on the stack (Stack.Count = 1).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Daxos the Returned
+Mox Ruby
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Dress Down
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Daxos the Returned.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = (absent)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dress Down.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Experience = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Experience = (absent)
+Bot2.Life = 20
