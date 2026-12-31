@@ -4803,6 +4803,45 @@ pub fn destroy_first_target_then_scry<const N: usize>(g: &mut dyn Game, item: &S
     scry(g, item, N)
 }
 
+const TAKE_DAMAGE_INSTEAD: Question = Question::new(
+    "TakeDamage",
+    "take the damage instead of having it destroyed?",
+    "Otherwise the target is destroyed",
+    "Take the damage",
+    "Let it be destroyed",
+);
+
+/// "Destroy target [permanent] unless its controller has [this] deal N damage to them" (CR 701.8, 608.2b, 608.2d): the target's
+/// controller chooses as the ability resolves, only if the target is still legal; if they take the damage, the permanent is not
+/// destroyed. The source of the damage is the object the ability came from, the spell or the creature (CR 608.2h). Lava Blister
+/// (six) and Dwarven Driller (two) print it.
+pub fn destroy_first_target_unless_its_controller_takes_damage<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let controller = g.controller(permanent);
+    if ask_may(g, controller, item.object, Purpose::Ask(&TAKE_DAMAGE_INSTEAD))? {
+        g.damage(item.object, Target::Player(controller), N);
+    } else {
+        destroy_first_target(g, item)?;
+    }
+    Ok(())
+}
+
+/// "Destroy target [permanent] and all other [permanents] with the same name as it" (CR 701.8a, 201.2a): the target and every other
+/// permanent of card type `TYPE` (a `CardType` as `u8`) that shares a name with it as the spell resolves go at once. A target with no
+/// name shares it with nothing, so it goes alone. An illegal target does nothing (CR 608.2b). Echoing Calm (enchantments) and Wake of
+/// Destruction (lands) print it.
+pub fn destroy_first_target_and_all_others_with_its_name<const TYPE: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let mut doomed = vec![target];
+    for &id in g.state().battlefield() {
+        if id != target && g.chars(id).types.0 & (1 << TYPE) != 0 && crate::same_name(g, target, id) {
+            doomed.push(id);
+        }
+    }
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
 const MAY_DESTROY_TARGET: Question = Question::new("Destroy", "destroy the targeted permanent?", "", "Destroy it", "Don't destroy");
 
 /// "You may destroy target [permanent]" (CR 701.8, 608.2b, 603.3d): the target is chosen as the ability goes on the stack and
