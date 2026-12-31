@@ -1,0 +1,43 @@
+# Crushing Canopy with its first mode is refused on Bot2's Memnite (no flying) and on the Pacifism on it, and destroys one of Bot2's two
+# Ornithopters.
+
+[Bot1 Deck]
+Black Lotus
+Crushing Canopy
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Ornithopter x2
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Crushing Canopy.Cast
+Bot1.Modes(Destroy target creature with flying)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Pacifism)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite; Ornithopter; Pacifism
+Bot2.Graveyard = Ornithopter; Black Lotus

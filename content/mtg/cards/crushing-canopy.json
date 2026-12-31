@@ -1,0 +1,6 @@
+{
+  "name": "Crushing Canopy",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Destroy target creature with flying.\n• Destroy target enchantment."
+}
