@@ -1,0 +1,51 @@
+# Ring of Thune: Bot1 casts Ring on turn 1 with Mox Pearl and Mox Jet. On turn 3 Grizzly Bears ({1}{G}, green) is cast with Forest and Plains,
+# and Ring is equipped to it with Mox Pearl ({1}). At the beginning of turn-5 upkeep Bears is not white, so no counter is put on it:
+# it stays 2/2 with vigilance (CR 603.2, 613.1d, 613.1f). Ring's upkeep ability resolves and does nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Forest
+Grizzly Bears
+Ring of Thune
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ring of Thune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ring of Thune.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = Vigilance
+Bot1.Battlefield.Ring of Thune.AttachedTo = Grizzly Bears
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 17

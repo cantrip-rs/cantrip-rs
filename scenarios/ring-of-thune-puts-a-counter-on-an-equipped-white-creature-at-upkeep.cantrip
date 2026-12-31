@@ -1,0 +1,50 @@
+# Ring of Thune ({2}, Equip {1}): Bot1 casts Ring on turn 1 with Mox Pearl and Mox Jet. On turn 3 Savannah Lions ({W}, 2/1 white) is cast
+# with Mox Pearl, and Ring is equipped to it with Plains (sorcery speed, {1}). At the beginning of Bot1's turn-5 upkeep, Lions is white,
+# so it gets a +1/+1 counter: 3/2 (CR 603.2, 122.1, 613.1d). The equipped creature has vigilance (CR 613.1f).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Plains
+Savannah Lions
+Ring of Thune
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ring of Thune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Ring of Thune.Activate(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+Bot1.Battlefield.Ring of Thune.AttachedTo = Savannah Lions
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 17
