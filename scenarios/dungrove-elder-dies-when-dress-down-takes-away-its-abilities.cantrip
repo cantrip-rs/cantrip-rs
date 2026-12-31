@@ -1,0 +1,61 @@
+# Dungrove Elder with three Forests is 3/3 (CR 604.3, 613.4a). Bot2's Dress Down ("Creatures lose all abilities", CR 613.1f) removes its
+# characteristic-defining ability, so its power and toughness become its lost values, 0 and 0 (CR 208.5), and as a 0-toughness creature it is
+# put into the graveyard as a state-based action (CR 704.5f). Dungrove's hexproof is also lost, but it is not targeted; only the lost
+# power and toughness decide the result. Bot2 casts Dress Down on turn 6 with two Islands; Dress Down is sacrificed at the end step.
+
+[Bot1 Deck]
+Dungrove Elder
+Forest x6
+Forest x14
+
+[Bot2 Deck]
+Island
+Island
+Dress Down
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dungrove Elder.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dungrove Elder.Power = 3
+? Bot1.Battlefield.Dungrove Elder.Toughness = 3
+[T6 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dress Down.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Dungrove Elder = (absent)
+Bot1.Graveyard = Dungrove Elder

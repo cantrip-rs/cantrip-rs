@@ -1,0 +1,49 @@
+# Dungrove Elder ({2}{G}): power and toughness are each the number of Forests you control (CR 604.3, 613.4a). Three Forests on turn 5
+# make it 3/3 with no other Forests. It is hexproof (CR 702.11): on turn 6 Bot2's Lightning Bolt can't target it (CR 115.4), so the Bolt is refused.
+
+[Bot1 Deck]
+Dungrove Elder
+Forest x6
+Forest x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dungrove Elder.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dungrove Elder)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Dungrove Elder = (absent)
+Bot1.Battlefield.Dungrove Elder.Power = 3
+Bot1.Battlefield.Dungrove Elder.Toughness = 3
+Bot1.Battlefield.Count = 4
+Bot2.Life = 20

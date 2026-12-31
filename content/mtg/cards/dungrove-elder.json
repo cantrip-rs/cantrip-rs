@@ -1,0 +1,11 @@
+{
+  "name": "Dungrove Elder",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Treefolk",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nDungrove Elder's power and toughness are each equal to the number of Forests you control.",
+  "keywords": [
+    "Hexproof"
+  ]
+}
