@@ -1,0 +1,11 @@
+{
+  "name": "Sarinth Greatwurm",
+  "manaCost": "{4}{R}{G}",
+  "type": "Creature — Wurm",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "Trample\nWhenever a land enters, create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
+  "keywords": [
+    "Trample"
+  ]
+}
