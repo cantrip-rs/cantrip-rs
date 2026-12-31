@@ -1,0 +1,83 @@
+# Herigast, Erupting Nullkite cast as the last card in hand: the empty hand may be exiled, and three cards are drawn (ruling
+# 2024-06-07). The emerge it gives costs the spell's mana cost, {X} and all: Walking Ballista ({X}{X}) with X 2, sacrificing the
+# Memnite of mana value 0 (ruling 2025-01-24), costs {4} and enters with two counters. It is there from every zone the spell may be
+# cast from: under Yawgmoth's Will, Grizzly Bears ({1}{G}) emerges from the graveyard for {G}, sacrificing Herigast.
+
+[Variant]
+Bot1: hand 7; maximum 20
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Memnite
+Black Lotus
+Black Lotus
+Grizzly Bears
+Herigast, Erupting Nullkite
+Walking Ballista
+Yawgmoth's Will
+Black Lotus
+Sol Ring
+Mana Crypt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Herigast, Erupting Nullkite.Cast(Ability: Emerge {6}{R}{R})
+Bot1.Choose(Grizzly Bears)
+? Bot1.Hand =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Black Lotus; Walking Ballista; Yawgmoth's Will
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2; Ability: its mana cost)
+Bot1.Choose(Memnite)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Bot1.Graveyard = Memnite; Grizzly Bears; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yawgmoth's Will.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Grizzly Bears.Cast(Ability: its mana cost)
+Bot1.Choose(Herigast, Erupting Nullkite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mana Crypt; Mox Emerald; Mox Jet; Sol Ring; Walking Ballista

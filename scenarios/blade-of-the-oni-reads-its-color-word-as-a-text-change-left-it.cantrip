@@ -1,0 +1,53 @@
+# Sleight of Mind turns Blade of the Oni's "black" into "white" (CR 612.2): the green Grizzly Bears it is attached to is white
+# as well as green.
+
+[Bot1 Deck]
+Blade of the Oni
+Grizzly Bears
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Sleight of Mind
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Blade of the Oni.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blade of the Oni.Activate(Grizzly Bears; Ability: Attach)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Colors = Black; Green
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Blade of the Oni)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(White)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Colors = Green; White

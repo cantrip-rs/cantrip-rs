@@ -587,12 +587,12 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
             Expiry::UntilAnotherExiledWith(id) => (Some(canon.id(id)), Expiry::UntilAnotherExiledWith(ObjectId::NONE)),
             expiry => (None, expiry),
         };
-        let grant = PlayGrant { expiry, one_of: None, ..p.grant };
+        let grant = PlayGrant { expiry, among: None, ..p.grant };
         match p.what {
             Playable::Card(card) => (0u8, canon.id(card)).hash(h),
             Playable::ExiledWith { by, one, owned } => (1u8, canon.id(by.object), by.text, canon.acquired(by.acquired), one, owned).hash(h),
         }
-        (p.player, grant, source, p.grant.one_of.map(|id| canon.id(id)), p.turn, canon.rank(p.timestamp)).hash(h);
+        (p.player, grant, source, p.grant.among.map(|a| (canon.id(a.first), a.left)), p.turn, canon.rank(p.timestamp)).hash(h);
     }
     s.triggers.len().hash(h);
     for t in &s.triggers {
@@ -867,7 +867,7 @@ mod tests {
             any_number: false,
             label: "",
             slot_player: None,
-            together: None,
+            together: None, obliged: None,
         };
         assert!(forced(&choose(vec![Target::Object(ObjectId(1))], false)));
         assert!(!forced(&choose(vec![Target::Object(ObjectId(1))], true)), "choosing none is another answer");
@@ -883,7 +883,7 @@ mod tests {
             any_number: false,
             label: "",
             slot_player: None,
-            together: None,
+            together: None, obliged: None,
         };
         assert!(!forced(&one_or_two));
         assert!(!forced(&RequestKind::May { source: ObjectId(0), purpose: Purpose::Optional }));

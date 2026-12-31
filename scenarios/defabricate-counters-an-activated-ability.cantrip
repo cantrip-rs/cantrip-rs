@@ -1,0 +1,36 @@
+# Defabricate, second mode: "Counter target activated or triggered ability." Bot1 sacrifices Seal of Fire for its ability
+# aimed at Bot2 and counters it. Bot2 takes no damage and the Seal stays in the graveyard.
+
+[Bot1 Deck]
+Gleemox x3
+Seal of Fire
+Defabricate
+Island x2
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Seal of Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Seal of Fire.Activate(Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Defabricate.Cast
+Bot1.Modes(Counter target activated)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Defabricate; Seal of Fire

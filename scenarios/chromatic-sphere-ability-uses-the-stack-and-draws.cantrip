@@ -1,0 +1,36 @@
+# The 2026 ruling (CR 605.1a): the ability draws, so it is no mana ability - it goes on the stack, then adds one mana of any
+# color and draws a card.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Chromatic Sphere
+Island
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chromatic Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Chromatic Sphere.Activate
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Chromatic Sphere

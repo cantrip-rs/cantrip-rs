@@ -1,0 +1,8 @@
+{
+  "name": "Jirina, Dauntless General",
+  "manaCost": "{W}{B}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When Jirina enters, exile target player's graveyard.\nSacrifice Jirina: Humans you control gain hexproof and indestructible until end of turn."
+}

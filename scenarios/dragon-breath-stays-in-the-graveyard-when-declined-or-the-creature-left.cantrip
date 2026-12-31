@@ -1,0 +1,62 @@
+# Dragon Breath in the graveyard (discarded by One with Nothing): the first Craw Wurm is exiled by Swords to Plowshares with
+# the trigger on the stack, so accepting returns nothing (CR 303.4i, 400.7); the second enters and Bot1 declines.
+
+[Bot1 Deck]
+Mox Jet
+Dragon Breath
+One with Nothing
+Island x20
+
+[Bot2 Deck]
+Black Lotus x4
+Craw Wurm x2
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Craw Wurm)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Graveyard.Dragon Breath.Colors = Red
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard.Dragon Breath.Colors = Red
+Bot1.Battlefield.Dragon Breath = (absent)
+Bot2.Battlefield.Craw Wurm.Power = 6

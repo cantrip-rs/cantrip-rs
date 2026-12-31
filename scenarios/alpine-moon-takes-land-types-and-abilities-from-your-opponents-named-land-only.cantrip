@@ -1,0 +1,34 @@
+# Alpine Moon naming Tundra: Bot2's Tundra is no longer a Plains or Island and taps for any one color, green among them,
+# while Bot1's own Tundra is untouched. Only a nonbasic land's name may be chosen.
+
+[Bot1 Deck]
+Mox Ruby
+Tundra
+Alpine Moon
+Island x17
+
+[Bot2 Deck]
+Tundra
+Grizzly Bears
+Island x18
+
+[Actions]
+Bot1.Hand.Tundra.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alpine Moon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Name(Island)
+! Bot1.Name(Lightning Bolt)
+Bot1.Name(Tundra)
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+? Bot2.Battlefield.Tundra.Subtypes = (absent)
+? Bot1.Battlefield.Tundra.Subtypes = Island; Plains
+? Bot2.Battlefield.Tundra.Types = Land
+Bot2.Battlefield.Tundra.Activate(Color: Green)
+? Bot2.Mana = {G}
+
+[Expect]
+Bot2.Battlefield = Tundra

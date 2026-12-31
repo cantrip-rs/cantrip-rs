@@ -1,0 +1,73 @@
+# Crown of Awe gives the enchanted Grizzly Bears protection from black and from red; sacrificed, it gives that to the Bears
+# and every other creature sharing a creature type with it (CR 205.3m), Bot2's Bear Cub too but not Bot2's Hill Giant, until
+# end of turn (CR 611.2c). A Bear that arrives afterwards gets nothing.
+
+[Bot1 Deck]
+Crown of Awe
+Grizzly Bears
+Grizzly Bears
+Mox Pearl
+Mox Jet
+Mox Emerald
+Black Lotus
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Bear Cub
+Hill Giant
+Black Lotus
+Black Lotus
+Mox Emerald
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears#1.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Bear Cub.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crown of Awe.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.ProtectionFrom = Black; Red
+? Bot2.Battlefield.Bear Cub.ProtectionFrom = (absent)
+Bot1.Battlefield.Crown of Awe.Activate
+? Bot1.Graveyard = Crown of Awe
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Bear Cub.ProtectionFrom = Black; Red
+? Bot2.Battlefield.Hill Giant.ProtectionFrom = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#1.ProtectionFrom = Black; Red
+? Bot1.Battlefield.Grizzly Bears#2.ProtectionFrom = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears#1.ProtectionFrom = (absent)
+Bot2.Battlefield.Bear Cub.ProtectionFrom = (absent)

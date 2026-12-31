@@ -1,0 +1,52 @@
+# Grim Flayer: trample, "Whenever this creature deals combat damage to a player, surveil 3", and +2/+2 with four card types in
+# your graveyard. One with Nothing puts a creature, a land and an artifact card into Bot1's graveyard, and itself an instant: four.
+# Before that there are none, and the Flayer is 2/2 (checked). On turn 3 the Flayer attacks
+# as a 4/4, and Bot1 surveils: two cards to the graveyard, one kept on top.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Grim Flayer
+One with Nothing
+Memnite
+Swamp
+Mox Pearl
+Swamp
+Mountain
+Forest
+Island
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grim Flayer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grim Flayer.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grim Flayer.Power = 4
+Bot1.Attack(Grim Flayer > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Mountain; Island)
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Grim Flayer.Power = 4
+Bot1.Battlefield.Grim Flayer.Toughness = 4
+Bot1.Battlefield.Grim Flayer.Keywords = Trample
+Bot1.Library.Count = 6
+Bot1.Graveyard.Count = 7

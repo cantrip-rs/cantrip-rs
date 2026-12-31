@@ -1,0 +1,6 @@
+{
+  "name": "Ratchet Bomb",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{T}: Put a charge counter on this artifact.\n{T}, Sacrifice this artifact: Destroy each nonland permanent with mana value equal to the number of charge counters on this artifact."
+}

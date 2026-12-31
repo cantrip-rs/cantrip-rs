@@ -1584,7 +1584,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 ..Default::default()
             })
         }
-        RequestKind::ChooseTarget { source, purpose, candidates, optional, least, count, any_number, label, slot_player, together, replacing, ability } => {
+        RequestKind::ChooseTarget { source, purpose, candidates, optional, least, count, any_number, label, slot_player, together, replacing, ability, obliged } => {
             let source_handle = source_handle(game, handles, *source);
             // The ability on the stack whose targets are being changed, by the handle its stack entry has (CR 115.7): its source
             // alone does not say which of its abilities it is, and may have left (CR 113.7a). Otherwise the source.
@@ -1599,8 +1599,10 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             // Each candidate the wire can carry, with its mana value when the targets are limited to a total of them.
             let sent: Vec<(TargetMessage, i32)> = candidates.iter().filter_map(|t| target_message(handles, *t).map(|m| (m, value(t)))).collect();
             // The rule's words and its verdict on none chosen; every other selection is asked of the host (`Check`).
-            let words = rule_words(game, *source, request.words(), together.as_slice().iter());
-            let verdict = if together.is_none() { None } else { Some(verdict_view(game, request, handles)) };
+            // And what effects say must be among them (CR 601.2c, `Obliged`).
+            let mut words = rule_words(game, *source, request.words(), together.as_slice().iter());
+            words.extend(obliged.iter().map(|o| o.words.to_string()));
+            let verdict = target_verdict_of(game, request, &[], handles);
             PromptPayload::ChooseTargetPromptMessage(ChooseTargetPrompt {
                 player,
                 ability: ability_handle,
@@ -1918,7 +1920,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 .collect(),
             onto: onto.map_or(ViewHandle::NONE, |o| handles.handle(o)),
         }),
-        RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional, trigger } => {
+        RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional, trigger, obliged } => {
             let source_handle = source_handle(game, handles, *source);
             // What divides, in its own words, so the division reads as damage or as counters: the spell being cast or the
             // ability being activated, each on the stack as it is announced (CR 601.2a, 602.2a): the spell in the words its
@@ -1946,6 +1948,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 max_targets: wire(*max_targets),
                 optional: *optional,
                 up_to: *up_to,
+                words: obliged.iter().map(|o| o.words.to_string()).collect(),
+                verdict: target_verdict_of(game, request, &[], handles),
             })
         }
         RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, can_pay, can_pay_total } => {
@@ -2063,8 +2067,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
         RequestKind::Mulligan { mulligans } => PromptPayload::MulliganPromptMessage(MulliganPrompt {
             player,
             mulligans: i32::from(*mulligans),
-            // The starting hand size, less a card for each counted mulligan (CR 103.5).
-            keeps: i32::from(game.state.player(request.player).starting_hand_size) - i32::from(counted_mulligans(&game.state, *mulligans)),
+            // The hand as it is: a mulligan's cards went on the bottom as it was taken (CR 103.5).
+            keeps: wire(game.state.zone(Zone::hand(request.player)).len() as u32),
         }),
         RequestKind::ChooseStartingPlayer { candidates } => {
             PromptPayload::ChooseStartingPlayerPromptMessage(ChooseStartingPlayerPrompt {
@@ -2220,7 +2224,19 @@ pub(crate) fn pile_selection(kind: &RequestKind) -> bool {
 /// the host's `Check` answers it for any other selection.
 pub fn verdict_of(game: &Game, request: &Request, selected: &[ObjectId], handles: &mut HandleSpace) -> Option<SelectionVerdictView> {
     let (cards, verdict) = selection_verdict(game, request, selected)?;
-    Some(SelectionVerdictView { complete: verdict.complete, addable: verdict.addable.ones().map(|i| offered_handle(game, handles, cards[i])).collect(), complete_alone: Vec::new() })
+    Some(SelectionVerdictView { complete: verdict.complete, addable: verdict.addable.ones().map(|i| offered_handle(game, handles, cards[i])).collect(), ..Default::default() })
+}
+
+/// What is said of `selected`, some targets of `request`, whose targets are judged together (`target_verdict`): `verdict_of` for
+/// targets, the players that may be added beside the objects. None for a question that asks nothing of them together.
+pub fn target_verdict_of(game: &Game, request: &Request, selected: &[Target], handles: &mut HandleSpace) -> Option<SelectionVerdictView> {
+    let (RequestKind::ChooseTarget { candidates, .. } | RequestKind::ChooseDividedTargets { candidates, .. }) = &request.kind else { return None };
+    let verdict = target_verdict(game, request, selected)?;
+    let mut view = SelectionVerdictView { complete: verdict.complete, ..Default::default() };
+    for message in verdict.addable.ones().filter_map(|i| target_message(handles, candidates[i])) {
+        if message.player == 0 { view.addable.push(message.object) } else { view.addable_players.push(message.player) }
+    }
+    Some(view)
 }
 
 /// The prompt's first verdict (`verdict_of` of none chosen), and for a question that takes one card at most, which of the
@@ -3223,7 +3239,7 @@ mod tests {
                 source: hand[0], purpose: Purpose::Targets,
                 candidates: vec![Target::Object(hand[1])], optional: true, least: 0, count: 1,
                 any_number: false, label: "Choose a new target or none to keep the current one.",
-                slot_player: None, together: None, ability: None,
+                slot_player: None, together: None, ability: None, obliged: None,
             },
             may_cancel: false, words: None,
         };
@@ -3257,7 +3273,7 @@ mod tests {
                     source: hand[0], purpose: Purpose::Targets,
                     candidates: vec![Target::Player(seat)], optional: true, least: 0, count: 1,
                     any_number: false, label: "Choose a new target for the copy, or none to keep the one it copied.",
-                    slot_player: None, together: None, ability: None,
+                    slot_player: None, together: None, ability: None, obliged: None,
                 },
                 may_cancel: false, words: None,
             };
@@ -3284,7 +3300,7 @@ mod tests {
                 source: hand[0], purpose: Purpose::Targets,
                 candidates: vec![Target::Player(seat)], optional: true, least: 0, count: 1,
                 any_number: false, label: "Choose a new target or none to keep the current one.",
-                slot_player: None, together: None, ability: Some(7),
+                slot_player: None, together: None, ability: Some(7), obliged: None,
             },
             may_cancel: false, words: None,
         };
@@ -3319,7 +3335,7 @@ mod tests {
         assert_eq!((p.maximum_total_mana_value, p.mana_values.len()), (Some(6), hand.len()));
         assert_eq!(p.mana_values[..2], [1, 0], "the Elves 1, the Ornithopter 0");
         // The Elves alone: the Ornithopter is refused by the part, the Forest by the list.
-        assert_eq!(p.verdict, SelectionVerdictView { complete: true, addable: vec![handles.handle(hand[0])], complete_alone: vec![] });
+        assert_eq!(p.verdict, SelectionVerdictView { complete: true, addable: vec![handles.handle(hand[0])], complete_alone: vec![], ..Default::default() });
         assert_eq!(verdict_of(&game, &request, &[hand[0]], &mut handles).map(|v| (v.complete, v.addable.len())), Some((true, 0)));
     }
 
@@ -3380,7 +3396,7 @@ mod tests {
                     any_number: true,
                     label: "",
                     slot_player: None,
-                    together,
+                    together, obliged: None,
                 },
                 may_cancel: false, words: None,
             };
@@ -3423,7 +3439,7 @@ mod tests {
                 any_number: true,
                 label: "",
                 slot_player: None,
-                together: Some(part(&(different_mana_values as SelectFn), 0, "with different mana values")),
+                together: Some(part(&(different_mana_values as SelectFn), 0, "with different mana values")), obliged: None,
             },
             may_cancel: false, words: None,
         };
@@ -4260,7 +4276,7 @@ mod tests {
         let target = |label: &'static str, words: Words| {
             let kind = RequestKind::ChooseTarget { replacing: None, ability: None, source, purpose: Purpose::Targets,
                 candidates: hand.iter().map(|&c| Target::Object(c)).collect(), optional: false, least: 1, count: 1, any_number: false,
-                label, slot_player: None, together: Some(named) };
+                label, slot_player: None, together: Some(named), obliged: None };
             match prompt(&game, &request(kind, words), &mut HandleSpace::new()).expect("a prompt").0 {
                 PromptPayload::ChooseTargetPromptMessage(p) => (p.text, p.words),
                 other => panic!("{other:?}"),

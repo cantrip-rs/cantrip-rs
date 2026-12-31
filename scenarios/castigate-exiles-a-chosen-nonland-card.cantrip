@@ -1,0 +1,32 @@
+# Castigate (CR 701.13a): Bot2's hand is revealed and Bot1 chooses a nonland card to exile; the land is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Castigate
+Swamp x20
+
+[Bot2 Deck]
+Island
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Castigate.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Memnite)
+
+[Expect]
+Exile = Memnite
+Bot2.Graveyard =
+Bot2.Hand.Count = 6

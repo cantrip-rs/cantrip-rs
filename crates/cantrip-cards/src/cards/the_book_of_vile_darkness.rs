@@ -1,5 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::{tokens, triggers};
+use cantrip_api::pay::{PayPart, PayParts};
+use cantrip_api::select::{set_part, Choice, LargestFn, Part, SelectFn, Verdict};
+use cantrip_mechanics::{select, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// Vecna, the legendary 8/8 black Zombie God creature token with indestructible The Book of Vile Darkness creates (CR 111.4),
@@ -28,13 +30,28 @@ fn artifact_named(q: &dyn Query, id: ObjectId, name: &str) -> bool {
     c.is(CardType::Artifact) && c.name == name
 }
 
-fn eye_of_vecna(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
-    artifact_named(q, id, "Eye of Vecna")
+fn eye_or_hand(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    id != asker.source && EYE_THEN_HAND.iter().any(|name| artifact_named(q, id, name))
 }
 
-fn hand_of_vecna(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
-    artifact_named(q, id, "Hand of Vecna")
+const EYE_THEN_HAND: [&str; 2] = ["Eye of Vecna", "Hand of Vecna"];
+
+fn eye_and_hand(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    select::one_card_to_a_slot(choice, 2, |id, half| artifact_named(q, id, EYE_THEN_HAND[half]))
 }
+
+fn largest_eye_and_hand(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
+    select::largest_one_card_to_a_slot(choice, 2, |id, half| artifact_named(q, id, EYE_THEN_HAND[half]))
+}
+
+static EYE_AND_HAND: Part = set_part(&(eye_and_hand as SelectFn), &(largest_eye_and_hand as LargestFn), 0, "Eye of Vecna and Hand of Vecna");
+
+/// "Artifacts you control named Eye of Vecna and Hand of Vecna" (CR 118.3, 201.2): two permanents, one of each name, exiled with
+/// the Book in one action.
+const EXILE_EYE_AND_HAND: Cost = Cost {
+    parts: PayParts::of(PayPart { filter: Some(eye_or_hand), together: Some(&EYE_AND_HAND), ..PayPart::new(&pay::chosen::EXILE, 2) }),
+    ..Cost::NONE
+};
 
 /// "Create Vecna, a legendary 8/8 black Zombie God creature token with indestructible and all triggered abilities of the exiled
 /// cards." The exiled cards are The Book of Vile Darkness and the artifacts exiled with it to pay the cost, each read as the card
@@ -65,7 +82,7 @@ pub static CARD: CardDef = CardDef {
         )
         .condition(you_lost_two_or_more_life),
         ability(
-            TAP.and(EXILE_THIS).and(exile_permanents(1, eye_of_vecna)).and(exile_permanents(1, hand_of_vecna)),
+            TAP.and(EXILE_THIS.along_with(EXILE_EYE_AND_HAND)),
             create_vecna,
             "{T}, Exile The Book of Vile Darkness and artifacts you control named Eye of Vecna and Hand of Vecna: Create Vecna, a legendary 8/8 black Zombie God creature token with indestructible and all triggered abilities of the exiled cards.",
         ),

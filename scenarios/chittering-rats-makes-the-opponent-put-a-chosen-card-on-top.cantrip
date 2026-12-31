@@ -1,0 +1,27 @@
+# Chittering Rats: Bot2 chooses which card to put on top of the library, the Lightning Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Chittering Rats
+Island x18
+
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Chittering Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Lightning Bolt)
+
+[Expect]
+Bot2.Hand.Count = 6
+Bot2.Library.Count = 14
+Bot2.Library.Lightning Bolt.Colors = Red
+Bot1.Battlefield.Chittering Rats.Subtypes = Rat

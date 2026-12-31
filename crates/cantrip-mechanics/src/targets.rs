@@ -1700,6 +1700,22 @@ fn planeswalker_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
 /// "Target planeswalker" (CR 115.1): a planeswalker on the battlefield, whoever controls it. Casualties of War and Urgent
 /// Necropsy print it.
 pub const PLANESWALKER: TargetSpec = target(planeswalker_filter);
+
+fn planeswalker_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    planeswalker_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "Target planeswalker you control" (CR 115.1, 109.5). Equip planeswalker (Luxior, Giada's Gift) and Compel Brutality print it.
+pub const PLANESWALKER_YOU_CONTROL: TargetSpec = target(planeswalker_you_control_filter);
+fn a_flagbearer(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Flagbearer))
+}
+
+/// "While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player
+/// must choose at least one Flagbearer on the battlefield if able" (CR 601.2c, 602.2b): any player's Flagbearer will do, the one that
+/// says so or another. Standard Bearer and Coalition Honor Guard print it.
+pub const FLAGBEARERS_FIRST: TargetDemand = TargetDemand { among: a_flagbearer, words: "with at least one Flagbearer" };
+
 /// "Target artifact or creature you control" (CR 115.1, 205.2a). Concerted Care, Oko, Thief of Crowns (the permanent it exchanges),
 /// Ozolith, the Shattered Spire and Three Steps Ahead print it.
 pub const ARTIFACT_OR_CREATURE_YOU_CONTROL: TargetSpec = target(artifact_or_creature_you_control_filter);
@@ -2218,6 +2234,31 @@ fn largest_in_one_graveyard(q: &dyn Query, choice: &Choice, _: u32) -> Vec<Objec
 /// "[Cards] from a single graveyard" (CR 404.1, 115.1c) as a slot's `together` rule: every card chosen lies in the same
 /// player's graveyard. Digsite Conservator (up to four) and Lochmere Serpent (five) print it.
 pub const IN_A_SINGLE_GRAVEYARD: Part = select::set_part(&(in_one_graveyard as SelectFn), &(largest_in_one_graveyard as cantrip_api::select::LargestFn), 0, "in a single graveyard");
+
+fn one_controller(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let first = choice.selected.first().map(|&c| q.controller(c));
+    Verdict {
+        complete: choice.selected.iter().all(|&c| Some(q.controller(c)) == first),
+        addable: Bits::of(choice.candidates.len(), |i| first.is_none_or(|p| q.controller(choice.candidates[i]) == p)),
+    }
+}
+
+/// A largest set the rule allows: the objects of the controller who has the most.
+fn largest_of_one_controller(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
+    choice
+        .candidates
+        .iter()
+        .map(|&a| choice.candidates.iter().copied().filter(|&b| q.controller(b) == q.controller(a)).collect::<Vec<_>>())
+        .max_by_key(Vec::len)
+        .unwrap_or_default()
+}
+
+/// "[Permanents] controlled by the same [player]" (CR 109.4, 115.1) as a slot's `together` rule: every one chosen has one
+/// controller, one that has left read as it last was (CR 608.2b). `words` is what the client says of the rule, the card's
+/// own ("controlled by the same player", "... the same opponent"). Cannibalize and Trial of Agony print it.
+pub const fn controlled_by_one(words: &'static str) -> Part {
+    select::set_part(&(one_controller as SelectFn), &(largest_of_one_controller as cantrip_api::select::LargestFn), 0, words)
+}
 
 /// "Target card from a graveyard". Emperor of Bones, Ghost Vacuum, Keen-Eyed Curator and Lion Sash print it.
 pub const CARD_IN_A_GRAVEYARD: TargetSpec = target(card_in_a_graveyard_filter);
