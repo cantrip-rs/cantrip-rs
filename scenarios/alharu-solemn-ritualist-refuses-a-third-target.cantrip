@@ -1,0 +1,63 @@
+# Alharu, Solemn Ritualist (CR 601.2c, 115.1): "up to two other target creatures" takes at most two. Turn 3 Bot1 casts Alharu with two
+# Memnites of its own and a Memnite of Bot2's on the battlefield: three targets are refused, and the two chosen take counters.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Memnite
+Memnite
+Alharu, Solemn Ritualist
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alharu, Solemn Ritualist.Cast
+! Bot1.Target(Bot1.Battlefield.Memnite#1; Bot1.Battlefield.Memnite#2; Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite#1; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 2
+? Bot1.Battlefield.Memnite#2.Power = 1
+? Bot2.Battlefield.Memnite.Power = 2
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 2
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot2.Battlefield.Memnite.Power = 2
