@@ -1,0 +1,31 @@
+# Gallifrey Council Chamber: "only to cast a Time Lord or Alien spell" (CR 106.6). Jenny, Generated Anomaly ({2}{R}{W}) is a Time
+# Lord and no Alien: the Chamber gives her {W}, three Mox Rubies the rest.
+
+[Bot1 Deck]
+Gallifrey Council Chamber
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Jenny, Generated Anomaly
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gallifrey Council Chamber.Play
+Bot1.Arrange(| Island)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Gallifrey Council Chamber.Activate(Ability: any color; Color: W)
+Bot1.Hand.Jenny, Generated Anomaly.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Jenny, Generated Anomaly.Power = 2

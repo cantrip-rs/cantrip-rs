@@ -1,0 +1,27 @@
+# Gallifrey Council Chamber: "When Gallifrey Council Chamber enters, surveil 1." (CR 701.25a): Lightning Bolt goes from the top of
+# the library into the graveyard. "{T}: Add {C}." has no restriction, so it casts Sol Ring, which is no Alien.
+
+[Bot1 Deck]
+Gallifrey Council Chamber
+Sol Ring
+Island x5
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gallifrey Council Chamber.Play
+Bot1.Arrange(| Lightning Bolt)
+? Bot1.Battlefield.Gallifrey Council Chamber.Tapped = false
+Bot1.Battlefield.Gallifrey Council Chamber.Activate(Ability: Add {C})
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Gallifrey Council Chamber; Sol Ring
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Count = 10
