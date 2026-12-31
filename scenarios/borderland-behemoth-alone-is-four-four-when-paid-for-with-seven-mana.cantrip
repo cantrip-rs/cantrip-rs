@@ -1,0 +1,32 @@
+# Borderland Behemoth costs {5}{R}{R} and gets +4/+4 only for each OTHER Giant: with no other Giant on the battlefield it is its printed
+# 4/4. Bot1 pays seven mana with two Black Lotuses and a Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Borderland Behemoth
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Borderland Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Borderland Behemoth.Power = 4
+Bot1.Battlefield.Borderland Behemoth.Toughness = 4
