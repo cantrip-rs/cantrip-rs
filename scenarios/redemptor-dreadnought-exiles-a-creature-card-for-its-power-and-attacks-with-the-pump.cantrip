@@ -1,0 +1,77 @@
+# Redemptor Dreadnought: "you may exile a creature card from your graveyard" is an optional additional cost (CR 601.2b, 118.8), and the card
+# exiled is linked to the Dreadnought as it becomes a permanent (CR 607.2q). Turn 4 Bot2 Shocks Bot1's Grizzly Bears; on turn 5 Bot1 casts the
+# Dreadnought exiling the Bears, so on turn 7 it attacks as a 6/6 (its trigger adds the Bears' power 2), and on turn 9 it is a 4/4 again (CR 514.2).
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Grizzly Bears
+Redemptor Dreadnought
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Redemptor Dreadnought.Cast
+Bot1.Modes(Exile a creature card)
+Bot1.Choose(Bot1.Graveyard.Grizzly Bears)
+? Exile = Grizzly Bears
+? Bot1.Graveyard.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Redemptor Dreadnought.Power = 4
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Redemptor Dreadnought > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Redemptor Dreadnought.Power = 6
+[T7 Bot1.Main2]
+? Bot2.Life = 14
+? Exile = Grizzly Bears
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Redemptor Dreadnought.Power = 4
+? Bot1.Battlefield.Redemptor Dreadnought.Keywords = Trample
