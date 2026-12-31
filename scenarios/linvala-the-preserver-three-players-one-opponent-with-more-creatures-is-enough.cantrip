@@ -1,0 +1,52 @@
+# Linvala, the Preserver in a game of three: "if an opponent controls more creatures than you". Bot2 controls none and Bot3 two Memnites
+# to Bot1's Linvala, so one opponent is enough and Bot1 creates the Angel. All have 20 life, so the other ability does not trigger.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Linvala, the Preserver
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Linvala, the Preserver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Angel Token.Power = 3
+Bot1.Battlefield.Angel Token#2 = (absent)
