@@ -7917,16 +7917,45 @@ pub fn loses_all_abilities_and_becomes_a_creature_for_good(
     toughness: i32,
 ) {
     let Some(target) = crate::targets::object(g, item, slot) else { return };
+    loses_all_abilities_and_becomes_a_creature(g, item, target, color, kind, power, toughness, Duration::Indefinite);
+}
+
+/// `loses_all_abilities_and_becomes_a_creature_for_good` until end of turn (CR 514.2), for the target in `slot`: "Until end of
+/// turn, target nonland permanent loses all abilities and becomes your choice of a blue Frog creature ... or a blue Octopus
+/// creature ..." (Mercurial Transformation, which chooses as it resolves).
+pub fn loses_all_abilities_and_becomes_a_creature_until_end_of_turn(
+    g: &mut dyn Game,
+    item: &StackItem,
+    slot: usize,
+    color: Color,
+    kind: Subtype,
+    power: i32,
+    toughness: i32,
+) {
+    let Some(target) = crate::targets::object(g, item, slot) else { return };
+    loses_all_abilities_and_becomes_a_creature(g, item, target, color, kind, power, toughness, Duration::EndOfTurn);
+}
+
+fn loses_all_abilities_and_becomes_a_creature(
+    g: &mut dyn Game,
+    item: &StackItem,
+    target: ObjectId,
+    color: Color,
+    kind: Subtype,
+    power: i32,
+    toughness: i32,
+    duration: Duration,
+) {
     let source = item.object;
     let words = g.words(source);
     // One instruction (CR 608.2c): the state triggers see it all done.
     instruction(g, |g| {
-        g.add_effect(source, target, EffectKind::LoseAllAbilities, Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])), Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::LoseAllCreatureTypes, Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::AddSubtype(words.subtype(kind)), Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::SetColors(words.colors(ColorSet::of(color))), Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::SetPt(power, toughness), Duration::Indefinite);
+        g.add_effect(source, target, EffectKind::LoseAllAbilities, duration);
+        g.add_effect(source, target, EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])), duration);
+        g.add_effect(source, target, EffectKind::LoseAllCreatureTypes, duration);
+        g.add_effect(source, target, EffectKind::AddSubtype(words.subtype(kind)), duration);
+        g.add_effect(source, target, EffectKind::SetColors(words.colors(ColorSet::of(color))), duration);
+        g.add_effect(source, target, EffectKind::SetPt(power, toughness), duration);
     });
 }
 
