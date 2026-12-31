@@ -1,0 +1,39 @@
+# "If this land would enter, sacrifice a Forest instead": a tapped Forest will do and there is no "may". The Heart enters untapped, taps
+# for {G}, and next turn gives Memnite +1/+1 until end of turn. A Heart is no Forest.
+
+[Bot1 Deck]
+Forest
+Heart of Yavimaya
+Memnite
+Heart of Yavimaya
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Heart of Yavimaya.Play
+! Bot1.Accept
+? Bot1.Graveyard = Forest
+Bot1.Battlefield.Heart of Yavimaya.Activate(Ability: Add)
+? Bot1.Mana = {G}{G}
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Heart of Yavimaya.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Heart of Yavimaya.Activate(Memnite; Ability: gets)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+[T7 Bot1.Main1]
+Bot1.Hand.Heart of Yavimaya.Play
+
+[Expect]
+Bot1.Battlefield = Heart of Yavimaya; Memnite
+Bot1.Graveyard = Heart of Yavimaya; Forest
