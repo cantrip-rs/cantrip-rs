@@ -1,0 +1,11 @@
+{
+  "name": "Hoard-Smelter Dragon",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\n{3}{R}: Destroy target artifact. This creature gets +X/+0 until end of turn, where X is that artifact's mana value.",
+  "keywords": [
+    "Flying"
+  ]
+}
