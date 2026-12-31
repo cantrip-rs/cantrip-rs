@@ -1,0 +1,67 @@
+# Whispersteel Dagger: the equipped Memnite (3/1) hits Bot2 (20 -> 17), whose graveyard holds Faithless Looting, Grizzly Bears and
+# Doomed Traveler. That turn Bot1 may cast one creature spell from there with mana of any color. Faithless Looting is no creature spell and
+# is refused with {R} in the pool; Grizzly Bears ({1}{G}) is cast with {R}{B}. That was the one spell: Doomed Traveler can't be cast after it.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Whispersteel Dagger
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Grizzly Bears
+Doomed Traveler
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Whispersteel Dagger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Grizzly Bears; Doomed Traveler)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Whispersteel Dagger.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Graveyard.Faithless Looting.Cast
+Bot1.Graveyard.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Graveyard.Doomed Traveler.Cast
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Whispersteel Dagger.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Graveyard.Count = 2
