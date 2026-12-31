@@ -1,0 +1,58 @@
+# Bala Ged Scorpion enters on turn 7 and, with Bot2's Memnite and Ornithopter both legal (power 1 and power 0), Bot1 chooses Memnite to destroy; Bot2's Black Knight has power 2, so it is refused as a target and survives at power 2.
+
+[Bot1 Deck]
+Swamp x4
+Bala Ged Scorpion
+Island x20
+
+[Bot2 Deck]
+Swamp x2
+Memnite
+Ornithopter
+Black Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Black Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Bala Ged Scorpion.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Black Knight)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Black Knight.Power = 2
+Bot1.Battlefield.Bala Ged Scorpion.Power = 2
