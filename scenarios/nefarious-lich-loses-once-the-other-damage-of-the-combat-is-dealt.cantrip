@@ -1,0 +1,52 @@
+# Nefarious Lich replaces its part of the combat damage only: Bot2's Serra Ascendant, blocked by Memnite, deals its damage in the same
+# event, and lifelink has gained Bot2 1 life by the time Bot1, with one card in its graveyard for two Goblins' 2 damage, loses (CR 614.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nefarious Lich
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Serra Ascendant
+Mox Ruby
+Raging Goblin
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nefarious Lich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Serra Ascendant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Serra Ascendant > Bot1; Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1)
+Bot1.Block(Memnite > Serra Ascendant)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Result = Bot2 won
+Bot1.LostTo = Effect
+Bot1.Life = 20
+Bot2.Life = 21
+Exile = Black Lotus

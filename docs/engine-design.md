@@ -1500,7 +1500,7 @@ spell source specified by its effect (CR120.2b; its2009-02-01 source ruling). Sh
 change that source or classification. All components are recorded and announced together. Prevention's additional effects (`PreventionThen`) still happen
 immediately after that event (CR 615.5), so Divine Deflection remains a separate damage event. What an ordinary replacement's
 `then` returns happens with the damage (`replace::with_the_event`), but for damage it returns (`Together::Damage`), which is a
-separate event from the one it replaced part of; such callbacks keep their instruction verification.
+separate event from the one it replaced part of, and a loss of the game (`Together::LoseGame`), which waits for that event; such callbacks keep their instruction verification.
 
 A token creation grows the same way (CR 614.1a). Its tokens are one event per player, a group per definition and copy
 (`replace::token_batch`), and an effect that applies reshapes every group it applies to (`apply`: Doubling Season's count,

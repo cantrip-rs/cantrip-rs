@@ -7588,11 +7588,16 @@ fn pay_life_with_permanents_at_once(cx: &mut Cx, source: ObjectId, permanents: &
 /// that have not had their opportunity at the event it applied to (CR 614.5, `Doing`). The life lost by the changes of life
 /// (the damage's is its own result, CR 120.3a).
 pub(crate) fn together(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> i32 {
-    replace::event(cx, |cx| cx.one_event(|cx| together_at_once(cx, parts)).unwrap_or_else(|_| {
+    let lost = replace::event(cx, |cx| cx.one_event(|cx| together_at_once(cx, parts)).unwrap_or_else(|_| {
         // A question with no answer yet leaves the run to be redone with it.
         replace::event_stopped(cx);
         0
-    }))
+    }));
+    let losing: Vec<PlayerId> = parts.iter().filter_map(|(_, part)| if let Together::LoseGame { player } = *part { Some(player) } else { None }).collect();
+    if !losing.is_empty() {
+        lose_game_together(cx, &losing);
+    }
+    lost
 }
 
 fn together_at_once(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> R<i32> {
@@ -7617,7 +7622,7 @@ fn together_at_once(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> R<i32>
 struct Sorted<'a> {
     changes: Vec<LifePart<'a>>,
     discards: Vec<Moving>,
-    /// The permanents sacrificed and destroyed.
+    /// The permanents sacrificed and destroyed, and the cards exiled by name.
     leaving: Vec<Moving>,
     hits: Vec<(ObjectId, Target, u32)>,
     /// There are parts of the other kinds, which `alongside` works out.
@@ -7640,6 +7645,12 @@ impl<'a> Sorted<'a> {
                     let to = Zone::graveyard(cx.s().obj(permanent).owner);
                     self.leaving.push(Moving { reason: Some(ZoneReason::DestroyNoRegen), ..Moving::to(permanent, to) });
                 }
+                Together::Exile { card } => {
+                    let exiled = live_ones(cx, &[card]).into_iter().map(|id| Moving { reason: Some(ZoneReason::Exile), ..Moving::to(id, Zone::exile(cx.s().obj(id).owner)) });
+                    self.leaving.extend(exiled);
+                }
+                // The loss waits for the event (`together`).
+                Together::LoseGame { .. } => {}
                 // Zero damage is no event (CR 120.8).
                 Together::Damage { source, to, amount } if amount != 0 => self.hits.push((source, to, amount)),
                 Together::Life { .. } | Together::Damage { .. } | Together::Destroy { .. } | Together::DestroyNoRegen { .. } => {}
@@ -7660,10 +7671,10 @@ fn happen_at_once(
     mut formed: Option<(&mut Vec<Event>, &mut DamageBatch)>,
     start: usize,
 ) -> R<i32> {
-    // What the instruction has named to be sacrificed is on its way, so none of these effects can choose it as well.
+    // What the instruction has named to be sacrificed or exiled is on its way, so none of these effects can choose it as well.
     let instead = if formed.is_some() && replace::more_with_the_event(cx) {
         let listed = cx.s().moving_together.borrow().len();
-        cx.s().moving_together.borrow_mut().extend(given.leaving.iter().filter(|m| m.reason == Some(ZoneReason::Sacrifice)).map(|m| m.id));
+        cx.s().moving_together.borrow_mut().extend(given.leaving.iter().filter(|m| matches!(m.reason, Some(ZoneReason::Sacrifice | ZoneReason::Exile))).map(|m| m.id));
         let instead = cx.working_out(replace::with_the_event);
         cx.s().moving_together.borrow_mut().truncate(listed);
         instead
@@ -7711,7 +7722,7 @@ fn happen_at_once(
         lost
     } else {
         with.dealt = dealt;
-        let moved = |part: &Together| matches!(part, Together::Sacrifice { .. } | Together::Destroy { .. } | Together::DestroyNoRegen { .. } | Together::Discard { .. } | Together::ExileFromTop { .. } | Together::Mill { .. });
+        let moved = |part: &Together| matches!(part, Together::Sacrifice { .. } | Together::Destroy { .. } | Together::DestroyNoRegen { .. } | Together::Discard { .. } | Together::Exile { .. } | Together::ExileFromTop { .. } | Together::Mill { .. });
         let (_, seen, lost) = as_one(cx, parts, moved, |cx| move_together_in_event(cx, &moves, ZoneReason::Other, with));
         let events = discarded_events(cx, &moves[..discarding], &seen);
         if !events.is_empty() {

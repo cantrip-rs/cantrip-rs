@@ -3054,7 +3054,7 @@ pub(crate) enum Afterward {
     /// A lasting replacement effect's, the effect as it was as it first applied.
     Granted { then: cantrip_api::GrantedThen, effect: ContinuousEffect, asker: Asker, parts: Vec<Replaced>, applied: Vec<Applied> },
     /// What a `then` that was run with the event (`MoreDone::WithTheEvent`) returned that is an event of its own after it: the
-    /// damage it deals.
+    /// damage it deals, and the game a player loses.
     Settled { by: Doing, parts: Vec<Together> },
     /// A lasting prevention effect's, the effect as it was when it first applied to the event, with what it prevented of each
     /// part: its `then` (CR 615.5), the use of a "next time" (CR 615.8), and the life it gains with the damage's
@@ -3223,7 +3223,7 @@ pub(crate) fn more_with_the_event(cx: &Cx) -> bool {
 
 /// What the replacement effects on the event under way, all of it formed and none of it done, do as a part of it (CR 614.6,
 /// `MoreDone::WithTheEvent`), each with the effect it is of: their `then`s are run, and what they returned is the caller's to
-/// make happen with the event. The damage they deal waits until the event has happened (`Afterward::Settled`).
+/// make happen with the event. The damage they deal, and a loss of the game, wait until the event has happened (`Afterward::Settled`).
 pub(crate) fn with_the_event(cx: &mut Cx) -> Vec<(Doing, Vec<Together>)> {
     if !more_with_the_event(cx) {
         return Vec::new();
@@ -3235,7 +3235,7 @@ pub(crate) fn with_the_event(cx: &mut Cx) -> Vec<(Doing, Vec<Together>)> {
     let mut done = Vec::with_capacity(run.len());
     for (by, parts) in run {
         let by = by.expect("a replacement effect's doing");
-        let (deals, parts): (Vec<_>, Vec<_>) = parts.into_iter().partition(|part| matches!(part, Together::Damage { .. }));
+        let (deals, parts): (Vec<_>, Vec<_>) = parts.into_iter().partition(|part| matches!(part, Together::Damage { .. } | Together::LoseGame { .. }));
         if !deals.is_empty() && let Some(event) = &mut cx.g.afterward {
             event.rest.push(Afterward::Settled { by: by.clone(), parts: deals });
         }
@@ -3286,7 +3286,7 @@ fn carry_out(cx: &mut Cx, rest: Vec<Afterward>, spared: &[ObjectId]) {
 
 /// Runs the `then` of each effect of `rest`, those of the active player's effects first, then each other player's in turn order
 /// (CR 101.4, 121.2c), in the order they first applied: what each returned, nothing of it done yet, with the effect it is of. A
-/// permanent one has named to sacrifice is on its way (`ops::moves_already`), so the next can't choose it as well.
+/// permanent one has named to sacrifice, or a card to exile, is on its way (`ops::moves_already`), so the next can't choose it as well.
 fn run_thens(cx: &mut Cx, mut rest: Vec<Afterward>) -> Vec<(Option<Doing>, Vec<Together>)> {
     let listed = cx.s().moving_together.borrow().len();
     rest.sort_by_key(|r| match r {
@@ -3330,7 +3330,10 @@ fn run_thens(cx: &mut Cx, mut rest: Vec<Afterward>) -> Vec<(Option<Doing>, Vec<T
             }
         });
         let named = done.last().into_iter().flat_map(|(_, with)| with)
-            .filter_map(|part| if let Together::Sacrifice { permanent, .. } = part { Some(*permanent) } else { None });
+            .filter_map(|part| match *part {
+                Together::Sacrifice { permanent: named, .. } | Together::Exile { card: named } => Some(named),
+                _ => None,
+            });
         cx.s().moving_together.borrow_mut().extend(named);
     }
     cx.s().moving_together.borrow_mut().truncate(listed);

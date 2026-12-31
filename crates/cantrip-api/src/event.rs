@@ -158,6 +158,12 @@ pub enum Together {
     /// The top `count` cards of `player`'s library are exiled (CR 406.2), or all of them when there are fewer: by number, so
     /// that two effects that each exile some exile different ones.
     ExileFromTop { player: PlayerId, count: u32 },
+    /// `card` is exiled from where it is (CR 406.2), judged as `Game::exile_all` judges it: what a player chose to exile instead of
+    /// damage dealt to them (Nefarious Lich).
+    Exile { card: ObjectId },
+    /// `player` loses the game (CR 104.3e), once everything else in the event has happened: "if you can't, you lose the game" of
+    /// what was to happen in it. Beside damage, that is once the damage and its results have happened too.
+    LoseGame { player: PlayerId },
     /// `player` mills `count` cards (CR 701.17a): one mill of all they mill in the event.
     Mill { player: PlayerId, count: u32 },
 }
