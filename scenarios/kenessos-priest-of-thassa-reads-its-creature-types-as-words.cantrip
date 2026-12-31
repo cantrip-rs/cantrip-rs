@@ -1,0 +1,59 @@
+# "Octopus" is a word of Kenessos's text (CR 612.1): changed to Bear by Artificial Evolution, the ability puts Grizzly Bears onto the
+# battlefield, and leaves Acquisition Octopus, declined for the bottom, on top of the library.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Black Lotus
+Black Lotus
+Artificial Evolution
+Kenessos, Priest of Thassa
+Grizzly Bears
+Island
+Acquisition Octopus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kenessos, Priest of Thassa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kenessos, Priest of Thassa)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Octopus)
+Bot1.Modes(Bear)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Kenessos, Priest of Thassa.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield = Grizzly Bears; Island; Kenessos, Priest of Thassa; Mox Sapphire; Mox Sapphire
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Acquisition Octopus
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Kenessos, Priest of Thassa.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+? Bot1.Battlefield = Grizzly Bears; Island; Island; Kenessos, Priest of Thassa; Mox Sapphire; Mox Sapphire
+
+[Expect]
+Bot1.Library.Top = Acquisition Octopus

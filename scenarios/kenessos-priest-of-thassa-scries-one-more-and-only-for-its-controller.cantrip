@@ -1,0 +1,56 @@
+# "If you would scry a number of cards, scry that many cards plus one instead" (CR 614.1a, 701.22a): Bot1's Opt scries two with
+# Kenessos out. Bot2's Opt scries one.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Kenessos, Priest of Thassa
+Opt
+Forest
+Forest
+Shock
+Swamp
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island
+Opt
+Forest
+Forest
+Forest
+Forest
+Forest
+Shock
+Swamp
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kenessos, Priest of Thassa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | Shock)
+? Bot1.Hand = Swamp; Forest; Forest
+? Bot1.Library.Top = Mountain
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange( | Swamp)
+
+[Expect]
+Bot2.Library.Top = Island
