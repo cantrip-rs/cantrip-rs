@@ -34,7 +34,7 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_subtypes = chars.protection_subtypes.union(theirs.protection_subtypes);
     chars.protection_creatures_without = chars.protection_creatures_without.union(theirs.protection_creatures_without);
     chars.protection_players |= theirs.protection_players;
-    chars.protection_colorless |= theirs.protection_colorless;
+    chars.protection_color_counts = chars.protection_color_counts.union(theirs.protection_color_counts);
     chars.protection_colored_spells |= theirs.protection_colored_spells;
     chars.protection_spell_types = TypeSet(chars.protection_spell_types.0 | theirs.protection_spell_types.0);
     chars.protection_snow |= theirs.protection_snow;
@@ -42,7 +42,6 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_ring_bearers |= theirs.protection_ring_bearers;
     chars.protection_spells |= theirs.protection_spells;
     chars.protection_cast_this_turn |= theirs.protection_cast_this_turn;
-    chars.protection_multicolored |= theirs.protection_multicolored;
     chars.protection_everything |= theirs.protection_everything;
     chars.protect_from_mana_values(theirs.protection_mana_values);
 }
@@ -144,14 +143,25 @@ pub const fn from_each_color(text: &'static str) -> StaticDef {
 
 /// "Protection from multicolored" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: it can't be the target of,
 /// enchanted or equipped by, blocked by, or dealt damage by a source that is two or more colors (CR 105.2b, 702.16b-e,
-/// `Chars::protection_multicolored`). The phrase prints no color word (CR 612.2).
+/// `Chars::protection_color_counts`). The phrase prints no color word (CR 612.2).
 pub fn from_multicolored_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protection_multicolored = true;
+    chars.protection_color_counts = chars.protection_color_counts.union(ColorCounts::MULTICOLORED);
 }
 
 /// The permanent's own "protection from multicolored" (CR 702.16a): Soldier of the Pantheon and Spectrum Sentinel print it.
 pub const fn from_multicolored(text: &'static str) -> StaticDef {
     static_ability(Layer::Ability, itself, from_multicolored_apply, text)
+}
+
+/// "Protection from monocolored" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: from every source that is exactly
+/// one color (CR 105.2a), whichever, as `from_multicolored_apply` is from those of two or more.
+pub fn from_monocolored_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.protection_color_counts = chars.protection_color_counts.union(ColorCounts::MONOCOLORED);
+}
+
+/// The permanent's own "protection from monocolored" (CR 702.16a): Guardian of the Guildpact prints it.
+pub const fn from_monocolored(text: &'static str) -> StaticDef {
+    static_ability(Layer::Ability, itself, from_monocolored_apply, text)
 }
 
 /// "Protection from mana value N or greater" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: it can't be the

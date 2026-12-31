@@ -39,7 +39,7 @@ Bot2.Hand.Drudge Skeletons.Cast
 [T3 Bot1.Main1]
 Bot1.Hand.Snow-Covered Swamp.Play
 Bot1.Battlefield.Viscerid Drone.Activate(Ability: #1; Target: Drudge Skeletons)
-Bot1.Choose(Memnite#1)
+Bot1.Choose(Memnite#1; Snow-Covered Swamp)
 Bot1.Pass
 Bot2.Battlefield.Mox Jet.Activate
 Bot2.Battlefield.Drudge Skeletons.Activate
@@ -56,7 +56,7 @@ Bot2.Hand.Drudge Skeletons.Cast
 [T5 Bot1.Main1]
 Bot1.Hand.Snow-Covered Swamp.Play
 Bot1.Battlefield.Viscerid Drone.Activate(Ability: #2; Target: Drudge Skeletons)
-Bot1.Choose(Memnite)
+Bot1.Choose(Memnite; Snow-Covered Swamp)
 Bot1.Pass
 Bot2.Battlefield.Mox Jet.Activate
 Bot2.Battlefield.Drudge Skeletons.Activate

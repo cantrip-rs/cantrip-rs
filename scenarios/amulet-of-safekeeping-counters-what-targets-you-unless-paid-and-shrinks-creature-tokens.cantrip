@@ -1,0 +1,87 @@
+# Amulet of Safekeeping: "Whenever you become the target of a spell or ability an opponent controls, counter that spell or
+# ability unless its controller pays {1}. Creature tokens get -1/-0." Bot2's first Shock at Bot1 is countered, the second is
+# paid for; a Shock at Bot1's Memnite (not at Bot1) triggers nothing and resolves. Soldier tokens of both players are 0/1.
+
+[Bot1 Deck]
+Gleemox x4
+Amulet of Safekeeping
+Memnite
+Raise the Alarm
+Island x8
+
+[Bot2 Deck]
+Gleemox x4
+Shock
+Shock
+Shock
+Gleemox
+Raise the Alarm
+Island x8
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Amulet of Safekeeping.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Bot1.Life = 20
+? Stack.Count = 0
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Memnite)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Raise the Alarm.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Soldier Token#1.Power = 0
+Bot1.Battlefield.Soldier Token#1.Toughness = 1
+Bot2.Battlefield.Soldier Token#1.Power = 0
+Bot1.Graveyard = Raise the Alarm; Memnite

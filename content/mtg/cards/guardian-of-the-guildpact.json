@@ -1,0 +1,8 @@
+{
+  "name": "Guardian of the Guildpact",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Protection from monocolored"
+}

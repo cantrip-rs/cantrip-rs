@@ -1,0 +1,35 @@
+# Bind the Monster on Bot2's Hill Giant: it is tapped and deals 3 damage to the Aura's controller, Bot1. The Giant stays
+# tapped through Bot2's untap step.
+
+[Bot1 Deck]
+Mox Sapphire
+Bind the Monster
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bind the Monster.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Tapped = true
+Bot1.Life = 17
+Bot2.Life = 20

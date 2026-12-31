@@ -1,0 +1,52 @@
+# Tome Scour puts Memnite (artifact creature), Darksteel Citadel (artifact land, one token only: the ruling), Forest, Grizzly
+# Bears and Lightning Bolt into Bot2's graveyard. The Swarm exiles all five and makes three Insects. Bot1's own graveyard is
+# not exiled and counts for nothing.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Tome Scour
+Canoptek Scarab Swarm
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x7
+Memnite
+Darksteel Citadel
+Forest
+Grizzly Bears
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Canoptek Scarab Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard =
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Insect Token#1.Types = Artifact; Creature
+Bot1.Battlefield.Insect Token#1.Keywords = Flying
+Bot1.Battlefield.Insect Token#1.Colors = (absent)
+Bot1.Battlefield.Insect Token#3.Power = 1
+Bot1.Battlefield.Canoptek Scarab Swarm.Keywords = Flying
+Bot1.Graveyard = Black Lotus; Tome Scour

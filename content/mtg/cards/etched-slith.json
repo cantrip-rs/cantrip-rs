@@ -1,0 +1,11 @@
+{
+  "name": "Etched Slith",
+  "manaCost": "{1}{B}",
+  "type": "Artifact Creature — Phyrexian Slith",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Menace\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it. When you do, you may remove a counter from another target permanent or opponent.",
+  "keywords": [
+    "Menace"
+  ]
+}

@@ -1,0 +1,45 @@
+# Bot2 Bolts its own targeted Suntail Hawk in response: Sagittars' Volley has no legal target, doesn't resolve, and the
+# Serra Angel takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Sagittars' Volley
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Suntail Hawk
+Serra Angel
+Lightning Bolt
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sagittars' Volley.Cast(Bot2.Battlefield.Suntail Hawk)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Suntail Hawk)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Serra Angel.Damage = 0
+Bot2.Battlefield.Suntail Hawk = (absent)

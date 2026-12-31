@@ -240,7 +240,9 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
             total.parts = both;
         }
         let harmonize = Cost { parts: pay::PayParts::one(&pay::chosen::HARMONIZE, 1), ..Cost::NONE };
-        let way = if terms.harmonize { Some(&harmonize) } else { own_way.then_some(&parts.way) };
+        // Emerge another object gives takes the sacrificed creature's mana value off as the card's own does (CR 702.119a).
+        let lessened = own_way || option.paid_by.is_some() && parts.way.parts.lessening().next().is_some();
+        let way = if terms.harmonize { Some(&harmonize) } else { lessened.then_some(&parts.way) };
         // The card's own "you may cast this spell as though it had flash if you pay {2} more" (CR 601.2b), owed where that
         // permission is all that lets it be cast now: the others are read of the card where it is, once the offer is made.
         let owed = option.index == 0

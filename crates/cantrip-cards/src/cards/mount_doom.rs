@@ -3,7 +3,7 @@ use cantrip_mechanics::{choose, effects, lands, select};
 use cantrip_oracle as oracle;
 
 /// "A legendary artifact" (CR 205.4a, 701.21a): a permanent with the artifact type and the legendary supertype, as the layers
-/// give it now, other than the ability's source, which the cost sacrifices on its own ("Sacrifice Mount Doom and a legendary
+/// give it now, other than the ability's source, which is sacrificed with it ("Sacrifice Mount Doom and a legendary
 /// artifact" names two permanents).
 fn another_legendary_artifact(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
     id != asker.source && q.chars(id).is(CardType::Artifact) && q.chars(id).supertypes.legendary
@@ -30,7 +30,7 @@ pub static CARD: CardDef = CardDef {
             "{1}{B}{R}, {T}: Mount Doom deals 1 damage to each opponent.",
         ),
         ability(
-            cost("{5}{B}{R}").and(TAP).and(SACRIFICE_THIS).and(sacrifice(1, another_legendary_artifact)),
+            cost("{5}{B}{R}").and(TAP).and(SACRIFICE_THIS.along_with(sacrifice(1, another_legendary_artifact))),
             choose_up_to_two_creatures_then_destroy_the_rest,
             "{5}{B}{R}, {T}, Sacrifice Mount Doom and a legendary artifact: Choose up to two creatures, then destroy the rest. Activate only as a sorcery.",
         )

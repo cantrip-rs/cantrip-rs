@@ -1,0 +1,65 @@
+# Herigast, Erupting Nullkite: its "you may exile your hand" declined, the hand stays and nothing is drawn. Wretched Gryff ({7},
+# "Emerge {5}{U}") then has two emerge costs, and Bot1 pays either one (ruling 2024-06-07): its own takes {U} and Bot1 has none, the
+# one Herigast gives takes nothing after 9 comes off {7}. Sol Ring, no creature spell, and Bot2's Memnite have no emerge.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Black Lotus
+Grizzly Bears
+Herigast, Erupting Nullkite
+Wretched Gryff
+Sol Ring
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Herigast, Erupting Nullkite.Cast(Ability: Emerge {6}{R}{R})
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand = Sol Ring; Wretched Gryff
+? Exile =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Memnite.Cast(Ability: its mana cost)
+[T3 Bot1.Main1]
+! Bot1.Hand.Sol Ring.Cast(Ability: its mana cost)
+! Bot1.Hand.Wretched Gryff.Cast(Ability: Emerge {5}{U}; Mana: short)
+Bot1.Hand.Wretched Gryff.Cast(Ability: its mana cost)
+Bot1.Choose(Herigast, Erupting Nullkite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Wretched Gryff
+Bot1.Hand = Sol Ring; Swamp; Swamp
+Bot1.Graveyard = Herigast, Erupting Nullkite; Grizzly Bears; Black Lotus; Black Lotus
+Bot2.Hand.Memnite.Power = 1
