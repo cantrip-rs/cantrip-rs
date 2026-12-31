@@ -1,0 +1,6 @@
+{
+  "name": "Lacerate Flesh",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Lacerate Flesh deals 4 damage to target creature. Create a number of Blood tokens equal to the amount of excess damage dealt to that creature this way. (They're artifacts with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")"
+}
