@@ -1,0 +1,53 @@
+# Infuse with Vitality ({B}{G}): until end of turn the target creature gains deathtouch and "When this creature dies, return it to the battlefield
+# tapped under its owner's control", and its controller gains 2 life (CR 611.2a, 603.6c). On turn 3 Bot1 targets its own Memnite and gains 2 (to 22);
+# Bot2's Lightning Bolt then kills Memnite the same turn, and it comes back tapped as a new object.
+
+[Bot1 Deck]
+Memnite
+Swamp
+Forest
+Infuse with Vitality
+Island x16
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Infuse with Vitality.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Graveyard = Infuse with Vitality
+Bot2.Graveyard = Lightning Bolt

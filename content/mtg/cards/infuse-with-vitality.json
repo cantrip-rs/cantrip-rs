@@ -1,0 +1,6 @@
+{
+  "name": "Infuse with Vitality",
+  "manaCost": "{B}{G}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, target creature gains deathtouch and \"When this creature dies, return it to the battlefield tapped under its owner's control.\"\nYou gain 2 life."
+}
