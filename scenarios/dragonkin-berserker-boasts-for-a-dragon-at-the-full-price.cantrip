@@ -1,0 +1,67 @@
+# Dragonkin Berserker: "Boast - {4}{R}: Create a 5/5 red Dragon creature token with flying." The only Dragon is Bot2's, which is not
+# "you control", so the price stays {4}{R} (CR 601.2f), paid exactly with five mana. The boast is
+# refused before the attack and a second time in the same turn (CR 702.142a).
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Dragonkin Berserker
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Dragon Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Dragonkin Berserker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Dragon Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+! Bot1.Battlefield.Dragonkin Berserker.Activate
+Bot1.Attack(Dragonkin Berserker > Bot2)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Dragonkin Berserker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#3.Activate
+! Bot1.Battlefield.Dragonkin Berserker.Activate
+
+[Expect]
+Bot1.Battlefield.Dragon Token.Power = 5
+Bot1.Battlefield.Dragon Token.Toughness = 5
+Bot1.Battlefield.Dragon Token.Keywords = Flying
+Bot1.Battlefield.Dragon Token.Colors = Red
+Bot1.Battlefield = Mox Ruby; Mox Ruby; Mox Ruby; Dragonkin Berserker; Dragon Token
