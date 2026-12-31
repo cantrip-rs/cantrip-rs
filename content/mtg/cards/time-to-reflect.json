@@ -1,0 +1,6 @@
+{
+  "name": "Time to Reflect",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature that blocked or was blocked by a Zombie this turn."
+}

@@ -1,0 +1,42 @@
+# Artificial Evolution changes "Zombie" to "Goblin" in Time to Reflect on the stack (CR 612.2): Ornithopter, which blocked Zombie Cannibal, is
+# then no legal target as the spell resolves, and stays (CR 608.2b).
+
+[Bot1 Deck]
+Gleemox x2
+Zombie Cannibal
+Time to Reflect
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Zombie Cannibal.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zombie Cannibal)
+Bot2.Block(Ornithopter > Zombie Cannibal)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Time to Reflect.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Time to Reflect)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard = Time to Reflect; Artificial Evolution
+Bot2.Battlefield = Ornithopter

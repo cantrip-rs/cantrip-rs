@@ -1,0 +1,59 @@
+# "Blocked a Zombie" asks what the attacker was as it was blocked (the ruling of 2017-04-18). After the blocks Bot1's Amoeboid Changelings
+# have Zombie Cannibal lose all creature types and Memnite gain them all: Phyrexian Walker, which blocked Memnite, is refused, and
+# Ornithopter, which blocked the Cannibal, is exiled.
+
+[Bot1 Deck]
+Gleemox x3
+Zombie Cannibal
+Amoeboid Changeling x2
+Memnite
+Time to Reflect
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Zombie Cannibal.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Amoeboid Changeling.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Amoeboid Changeling.Cast
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Zombie Cannibal; Memnite)
+Bot2.Block(Ornithopter > Zombie Cannibal; Phyrexian Walker > Memnite)
+Bot1.Battlefield.Amoeboid Changeling#1.Activate(Bot1.Battlefield.Zombie Cannibal; Ability: loses)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Amoeboid Changeling#2.Activate(Bot1.Battlefield.Memnite; Ability: gains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Cannibal.Subtypes = (absent)
+? Bot1.Battlefield.Memnite.Subtypes != Construct
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+! Bot1.Hand.Time to Reflect.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Hand.Time to Reflect.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Ornithopter
+Bot2.Battlefield = Phyrexian Walker
