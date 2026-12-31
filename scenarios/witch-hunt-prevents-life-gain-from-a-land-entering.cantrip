@@ -1,0 +1,63 @@
+# Witch Hunt {4}{R}: "Players can't gain life." Bot1 casts it on turn 9; at Bot1's end step Bot2 gains control of it, Bot2's upkeep on
+# turn 10 deals Bot2 4, and at Bot2's end step it goes back to Bot1 (the only opponent). On turn 11 Bot1's upkeep deals Bot1 4 (now at 16),
+# then Bot1 plays Adventurer's Inn: its enters trigger would gain 2 life, but Bot1 can't gain life and stays at 16 (CR 119.7).
+
+[Bot1 Deck]
+Witch Hunt
+Adventurer's Inn
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Witch Hunt.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+[T10 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Adventurer's Inn.Play
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Life = 16
+Bot2.Life = 16
