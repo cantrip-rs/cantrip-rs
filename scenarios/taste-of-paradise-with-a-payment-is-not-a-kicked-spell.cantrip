@@ -1,0 +1,39 @@
+# Taste of Paradise's repeatable additional cost is not a kicker (CR 702.33d): with one {1}{G} paid Bot1 gains 6 life (20 to 26), and
+# Bot1's Saproling Infestation ("Whenever a player kicks a spell") does not trigger.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Saproling Infestation
+Forest
+Black Lotus
+Taste of Paradise
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Saproling Infestation.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Taste of Paradise.Cast(Kicked: 1)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 26
+Bot1.Battlefield.Saproling Infestation.Tapped = false
+Bot1.Battlefield.Saproling Token = (absent)
