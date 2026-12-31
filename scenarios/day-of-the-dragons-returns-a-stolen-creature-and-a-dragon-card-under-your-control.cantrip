@@ -1,0 +1,70 @@
+# "Sacrifice all Dragons you control. Then return the exiled cards to the battlefield under your control." Bot1 takes Bot2's Memnite with
+# Control Magic, and Day of the Dragons exiles it and Bot1's Dragon Hatchling: two Dragons. Bot2 Disenchants it on turn 8: the two Dragon
+# tokens are sacrificed first, so the Hatchling, a Dragon that comes back after, stays, and Memnite comes back under Bot1's control.
+
+[Bot1 Deck]
+Gleemox x5
+Day of the Dragons
+Control Magic
+Dragon Hatchling
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Memnite)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Hatchling.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Day of the Dragons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Dragon Hatchling; Memnite
+? Bot1.Battlefield.Dragon Token#1.Power = 5
+? Bot1.Battlefield.Dragon Token#2.Power = 5
+? Bot1.Battlefield.Dragon Token#3 = (absent)
+[T8 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Day of the Dragons)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Battlefield.Dragon Token = (absent)
+Bot1.Battlefield.Dragon Hatchling.Power = 0
+Bot1.Battlefield.Memnite.Power = 1
