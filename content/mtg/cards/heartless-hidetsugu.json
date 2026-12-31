@@ -1,0 +1,8 @@
+{
+  "name": "Heartless Hidetsugu",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Ogre Shaman",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "{T}: Heartless Hidetsugu deals damage to each player equal to half that player's life total, rounded down."
+}
