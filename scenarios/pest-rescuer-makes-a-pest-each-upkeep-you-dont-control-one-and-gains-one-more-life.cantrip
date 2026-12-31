@@ -1,0 +1,80 @@
+# Pest Rescuer (CR 603.4, 111.1, 119.1 replacement): "At the beginning of each upkeep, if you don't control a Pest creature token,
+# create a 1/1 black and green Pest creature token..." and "If you would gain life, you gain that much life plus 1 instead." Bot1 casts
+# the Rescuer on turn 1. Bot2's upkeep on turn 2 makes Bot1 a Pest; Bot1's upkeep on turn 3 and Bot2's on turn 4 make none, because Bot1
+# still controls it. On turn 5 the Pest trades with Bot2's Memnite, its death trigger gains 1 life which the Rescuer makes 2 (20 -> 22),
+# and on turn 6 Bot2's upkeep makes a new Pest because Bot1 controls none.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Pest Rescuer
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pest Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pest Token.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Pest Token > Bot2)
+Bot2.Block(Memnite > Pest Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Pest Token = (absent)
+? Bot2.Battlefield.Memnite = (absent)
+? Bot1.Life = 22
+[T6 Bot2.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pest Token.Power = 1
+? Bot1.Life = 22

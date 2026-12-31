@@ -1,0 +1,52 @@
+# Pest Rescuer (CR 612.2, 603.4): with a Pest in play Artificial Evolution changes Pest to Goblin in the Rescuer's text. "If you don't
+# control a Goblin creature token" is then true on turn 4 in spite of the Pest, and the token it makes is a Goblin; with that Goblin in
+# play nothing triggers on turn 5.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Pest Rescuer
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pest Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pest Token.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Pest Rescuer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pest)
+Bot1.Modes(Goblin)
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Goblin Token.Subtypes = Goblin
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Pest Token.Power = 1
+Bot1.Battlefield.Pest Token#2 = (absent)
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Goblin Token#2 = (absent)

@@ -1,0 +1,54 @@
+# Pest Rescuer (CR 603.4, 111.1): "if you don't control a Pest creature token". Turn 1 Bot1 casts the Rescuer with Mox Emerald, Mox Jet
+# and an Island, then Ancestors' Aid (Mox Ruby and Mox Sapphire) targets it and makes a Treasure token. The Treasure is an artifact token
+# that is not a Pest, so Bot1 still controls no Pest creature token: Bot2's upkeep on turn 2 makes one. A reading that treats any token
+# as a Pest would make nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Pest Rescuer
+Ancestors' Aid
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pest Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Pest Rescuer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Token = true
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pest Token.Power = 1
+? Bot1.Battlefield.Pest Token.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Pest Token.Power = 1
+Bot1.Battlefield.Treasure Token.Token = true
