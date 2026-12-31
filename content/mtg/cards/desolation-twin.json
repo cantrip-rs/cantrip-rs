@@ -1,0 +1,8 @@
+{
+  "name": "Desolation Twin",
+  "manaCost": "{10}",
+  "type": "Creature — Eldrazi",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "When you cast this spell, create a 10/10 colorless Eldrazi creature token."
+}
