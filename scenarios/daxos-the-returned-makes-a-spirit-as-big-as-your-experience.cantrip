@@ -1,0 +1,83 @@
+# Daxos the Returned: Pacifism is an enchantment spell, so Bot1 gets an experience counter when it is cast on turn 3 (CR 603.2,
+# 122.1). Daxos's ability costs {1}{W}{B}: with only two mana left on turn 3 it is refused (CR 602.2b). On turn 5 Bot1 has one
+# experience counter, so the Spirit enchantment creature token it makes is a 1/1 black and white token (CR 208.2a, 604.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Daxos the Returned
+Pacifism
+Swamp
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Daxos the Returned.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = (absent)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+! Bot1.Battlefield.Daxos the Returned.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Daxos the Returned.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Experience = 1
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Colors = Black; White
+Bot1.Battlefield.Spirit Token.Token = true
+Bot1.Battlefield.Spirit Token.Types = Enchantment; Creature
