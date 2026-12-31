@@ -6972,7 +6972,7 @@ mod tests {
         let restriction = ManaRestriction::SpellsYouDontOwn;
         for from in [ZoneKind::Hand, ZoneKind::Exile, ZoneKind::Graveyard, ZoneKind::Library, ZoneKind::Stack] {
             for own_card in [true, false] {
-                let spell = ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE };
+                let spell = ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE, devoid: false, freerunning: false };
                 assert_eq!(restriction.may_pay(&spell), !own_card, "{from:?}");
             }
         }
