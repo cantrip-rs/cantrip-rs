@@ -1,0 +1,8 @@
+{
+  "name": "Silverquill Pledgemage",
+  "manaCost": "{1}{W/B}{W/B}",
+  "type": "Creature — Vampire Cleric",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature gains your choice of flying or lifelink until end of turn."
+}
