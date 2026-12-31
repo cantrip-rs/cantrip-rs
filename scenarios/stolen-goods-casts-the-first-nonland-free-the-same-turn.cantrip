@@ -1,0 +1,44 @@
+# Stolen Goods: the opponent exiles Forest, Forest and then Lightning Bolt (the first nonland). Bot1 casts that Bolt for nothing
+# the same turn at Bot2 (20 -> 17). The exiled lands get no permission, so playing one from exile is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Stolen Goods
+Island
+Island x10
+
+[Bot2 Deck]
+Island x7
+Forest
+Forest
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stolen Goods.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+! Bot1.Exile.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 2
+Bot2.Library.Count = 9
