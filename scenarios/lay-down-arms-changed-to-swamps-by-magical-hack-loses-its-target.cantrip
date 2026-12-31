@@ -1,0 +1,44 @@
+# Lay Down Arms with its land type changed on the stack (CR 612.1). With two Plains Bot1 may target Savannah Lions (mana value 1);
+# Magical Hack then makes the spell count Swamps, of which Bot1 has none, so the target is illegal: the Lions stay and Bot2 gains nothing.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Sapphire
+Magical Hack
+Lay Down Arms
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lay Down Arms.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Hand.Magical Hack.Cast(Stack.Lay Down Arms)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Plains)
+Bot1.Modes(Swamp)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot1.Graveyard = Lay Down Arms; Magical Hack

@@ -1,0 +1,56 @@
+# Lay Down Arms with three Plains on turn 7: Azlask (mana value 3, cast by Bot2 on turn 6) is within the limit, so it is exiled and
+# its controller, Bot2, gains 3 (20 to 23). Bot2's Memnite stays on the battlefield untouched.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Lay Down Arms
+Island x20
+
+[Bot2 Deck]
+Memnite
+Azlask, the Swelling Scourge
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Azlask, the Swelling Scourge.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lay Down Arms.Cast(Bot2.Battlefield.Azlask, the Swelling Scourge)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 23
+Bot2.Battlefield.Azlask, the Swelling Scourge = (absent)
+Bot2.Battlefield.Memnite.Power = 1

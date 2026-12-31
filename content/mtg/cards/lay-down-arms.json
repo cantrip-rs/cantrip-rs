@@ -1,0 +1,6 @@
+{
+  "name": "Lay Down Arms",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Exile target creature with mana value less than or equal to the number of Plains you control. Its controller gains 3 life."
+}
