@@ -1,0 +1,47 @@
+# Ghoulcaller's Chant, the second mode: two target Zombie cards from your graveyard, exactly two. One with Nothing puts two
+# Walking Corpses, a Memnite and a second Chant into Bot1's graveyard; Bot2 discards a Walking Corpse of its own. On turn 3 the
+# Memnite (no Zombie) and Bot2's Corpse are not targets, and Bot1 returns its two Corpses.
+
+[Bot1 Deck]
+Mox Jet
+One with Nothing
+Walking Corpse
+Walking Corpse
+Memnite
+Swamp
+Swamp
+Ghoulcaller's Chant
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Walking Corpse
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ghoulcaller's Chant.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Graveyard.Memnite; Bot2.Graveyard.Walking Corpse)
+Bot1.Target(Walking Corpse#1; Walking Corpse#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Walking Corpse; Walking Corpse
+Bot2.Graveyard.Count = 7

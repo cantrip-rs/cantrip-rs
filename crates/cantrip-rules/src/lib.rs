@@ -5286,8 +5286,10 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn may_search(&self, searcher: PlayerId, library: PlayerId) -> bool {
-        // CR 101.2, 701.23: only a spell or ability can be forbidden to cause a search; outside one there is no causer.
-        self.effect_controller().is_none_or(|causer| cantrip_api::may_cause(self, causer, searcher, CauseKind::Search { library }))
+        // CR 101.2, 701.23: a resolved rule forbids the player the search itself, whatever has them make it; a static one forbids a
+        // spell or ability to cause it, and outside one there is no causer.
+        !static_rules::search_barred(self, searcher)
+            && self.effect_controller().is_none_or(|causer| cantrip_api::may_cause(self, causer, searcher, CauseKind::Search { library }))
     }
 
     fn searching(&mut self, searches: &[LibrarySearch], find: &mut dyn FnMut(&mut dyn cantrip_api::Game) -> Result<Vec<Vec<ObjectId>>, Suspend>) -> Result<Vec<Vec<ObjectId>>, Suspend> {
