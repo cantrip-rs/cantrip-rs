@@ -1,0 +1,44 @@
+# Break Down ({2}{G}, instant): "Destroy target artifact or enchantment. Create a Junk token." Bot2's Darksteel Citadel is an indestructible
+# artifact land, so the destruction does nothing (CR 701.8b). The spell still resolves and Bot1 still gets a Junk token (CR 608.2c).
+
+[Bot1 Deck]
+Forest
+Plains
+Plains
+Break Down
+Plains x30
+
+[Bot2 Deck]
+Darksteel Citadel
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Break Down.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Darksteel Citadel
+Bot1.Graveyard = Break Down
+Bot1.Battlefield = Forest; Plains; Plains; Junk Token
