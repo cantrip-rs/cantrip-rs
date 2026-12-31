@@ -1649,14 +1649,13 @@ impl<'a> Projector<'a> {
             for e in self.game.state.effects.iter().filter(|e| e.affected == id) {
                 match e.kind {
                     EffectKind::Protection(colors) => given.protection = ColorSet(given.protection.0 | colors.0),
-                    EffectKind::ProtectionFromColorless => given.protection_colorless = true,
+                    EffectKind::ProtectionFromColorCounts(counts) => given.protection_color_counts = given.protection_color_counts.union(counts),
                     EffectKind::ProtectionFromTypes(types) => given.protection_types = TypeSet(given.protection_types.0 | types.0),
                     EffectKind::ProtectionFromSubtype(t) => given.protection_subtypes = given.protection_subtypes.with(t),
                     EffectKind::ProtectionFromCreaturesWithout(t) => given.protection_creatures_without = given.protection_creatures_without.with(t),
                     EffectKind::ProtectionFromManaValues(values) => given.protect_from_mana_values(values),
                     EffectKind::ProtectionFromColoredSpells => given.protection_colored_spells = true,
                     EffectKind::ProtectionFromSpellTypes(types) => given.protection_spell_types = TypeSet(given.protection_spell_types.0 | types.0),
-                    EffectKind::ProtectionFromMulticolored => given.protection_multicolored = true,
                     EffectKind::ProtectionFromSnow => given.protection_snow = true,
                     EffectKind::ProtectionFromCorrupted => given.protection_corrupted = true,
                     EffectKind::ProtectionFromRingBearers => given.protection_ring_bearers = true,
@@ -2586,11 +2585,10 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
         return Some("Protection from everything".to_string());
     }
     let mut words: Vec<String> = c.protection_colors().iter().map(|color| color.name().to_lowercase()).collect();
-    if c.protection_colorless {
-        words.push("colorless".to_string());
-    }
-    if c.protection_multicolored {
-        words.push("multicolored".to_string());
+    for (counts, word) in [(ColorCounts::COLORLESS, "colorless"), (ColorCounts::MONOCOLORED, "monocolored"), (ColorCounts::MULTICOLORED, "multicolored")] {
+        if c.protection_color_counts.0 & counts.0 != 0 {
+            words.push(word.to_string());
+        }
     }
     if c.protection_colored_spells {
         words.push("colored spells".to_string());

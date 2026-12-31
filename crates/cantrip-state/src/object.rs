@@ -2271,8 +2271,9 @@ pub enum EffectKind {
     RetainedStatic(RetainedStatic),
     /// Protection from these colors (CR 702.16), layer 6.
     Protection(ColorSet),
-    /// Protection from colorless (CR 702.16a, 105.2c), layer 6.
-    ProtectionFromColorless,
+    /// Protection from objects of these numbers of colors (CR 702.16a, 105.2a-c): "protection from colorless", "from monocolored"
+    /// or "from multicolored", layer 6. Several add up (`Chars::protection_color_counts`).
+    ProtectionFromColorCounts(ColorCounts),
     /// Protection from objects of these card types (CR 702.16a): "protection from creatures", layer 6.
     ProtectionFromTypes(TypeSet),
     /// Protection from objects that have this subtype (CR 702.16a): "protection from Dragons", layer 6. One instance per
@@ -2289,8 +2290,6 @@ pub enum EffectKind {
     /// Protection from spells of these card types (CR 702.16a, 112.1), layer 6 (`Chars::protection_spell_types`): "protection from
     /// instant spells and from sorcery spells". Not from an ability of such a card, as `ProtectionFromTypes` is.
     ProtectionFromSpellTypes(TypeSet),
-    /// Protection from objects that are two or more colors (CR 702.16a, 105.2b): "protection from multicolored", layer 6.
-    ProtectionFromMulticolored,
     /// Protection from snow (CR 702.16a), in layer 6 (`Chars::protection_snow`): what Concerted Effort gives where a creature has it.
     ProtectionFromSnow,
     /// Protection from permanents with corruption counters on them (CR 702.16a), in layer 6 (`Chars::protection_corrupted`): what
@@ -3992,7 +3991,8 @@ pub struct LastKnown {
     /// Its total toxic value as it last had it (CR 702.164b).
     pub toxic: u16,
     pub protection: ColorSet,
-    pub protection_colorless: bool,
+    /// Its protection from numbers of colors as it last had it (`Chars::protection_color_counts`).
+    pub protection_color_counts: ColorCounts,
     pub protection_players: u8,
     pub protection_types: TypeSet,
     /// Its protection from creature types as it last had it (`Chars::protection_subtypes`).
@@ -4006,8 +4006,6 @@ pub struct LastKnown {
     pub spell: bool,
     pub protection_colored_spells: bool,
     pub protection_spell_types: TypeSet,
-    /// Its protection from multicolored as it last had it (`Chars::protection_multicolored`).
-    pub protection_multicolored: bool,
     /// Its protection from snow as it last had it (`Chars::protection_snow`).
     pub protection_snow: bool,
     /// Whether it was a permanent with a corruption counter on it (`Chars::corrupted`), and its protection from those.

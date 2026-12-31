@@ -4819,7 +4819,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         toxic: c.toxic,
         // Every quality, whichever Auras an instance spares (`Chars::as_known`).
         protection: c.protection_colors(),
-        protection_colorless: c.protection_colorless,
+        protection_color_counts: c.protection_color_counts,
         protection_players: c.protection_players,
         protection_types: c.protection_card_types(),
         protection_subtypes: c.protection_subtypes,
@@ -4829,7 +4829,6 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         spell: c.spell,
         protection_colored_spells: c.protection_colored_spells,
         protection_spell_types: c.protection_spell_types,
-        protection_multicolored: c.protection_multicolored,
         protection_snow: c.protection_snow,
         corrupted: c.corrupted,
         protection_corrupted: c.protection_corrupted,
