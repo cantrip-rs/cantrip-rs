@@ -1,0 +1,49 @@
+# Helldozer (CR 602.2, 701.8, 205.4a): "{B}{B}{B}, {T}: Destroy target land. If that land was nonbasic, untap this creature." Bot1 pays {3}{B}{B}{B}
+# on turn 1 with Black Lotus (BBB) and three Moxen. On turn 3 it pays BBB from Mox Jet and two Swamps, destroys Bot2's Bad River (nonbasic), and untaps.
+
+[Bot1 Deck]
+Helldozer
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Bad River
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Helldozer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Bad River.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Helldozer.Activate(Bot2.Battlefield.Bad River)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Bad River
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Helldozer.Tapped = false
+Stack.Count = 0
