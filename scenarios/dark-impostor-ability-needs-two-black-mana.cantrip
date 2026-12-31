@@ -1,0 +1,45 @@
+# Dark Impostor's ability costs {4}{B}{B}: five Mox Sapphires and one Mox Jet cannot pay it. With a second Mox Jet they can: Bot1's own
+# Ornithopter is exiled and the Impostor is a 3/3.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Dark Impostor
+Ornithopter
+Mox Sapphire x5
+Mox Jet x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dark Impostor.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Mox Sapphire#5.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Dark Impostor.Activate(Bot1.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Dark Impostor.Activate(Bot1.Battlefield.Ornithopter)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Exile = Ornithopter
+Bot1.Battlefield.Dark Impostor.Power = 3
+Bot1.Battlefield.Dark Impostor.Toughness = 3
