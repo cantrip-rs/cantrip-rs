@@ -1,0 +1,57 @@
+# On turn 2 Bot2's Mind Rot makes Bot1 discard Shock and Lightning Bolt together. Bösium Strip reads the order of the graveyard, so Bot1
+# arranges them (CR 404.3), Shock on top. On turn 3 the Strip's ability resolves: the Bolt under the Shock is refused, the Shock is cast.
+
+[Bot1 Deck]
+Black Lotus
+Bösium Strip
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Lightning Bolt
+Shock
+Mountain
+Island x20
+
+[Bot2 Deck]
+Swamp
+Dark Ritual
+Mind Rot
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bösium Strip.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mind Rot.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Shock; Lightning Bolt)
+? Bot1.Graveyard = Shock; Lightning Bolt; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bösium Strip.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Graveyard.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Exile = Shock
+Bot1.Graveyard = Lightning Bolt; Black Lotus
