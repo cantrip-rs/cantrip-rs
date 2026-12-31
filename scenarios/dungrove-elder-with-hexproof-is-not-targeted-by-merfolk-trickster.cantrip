@@ -1,0 +1,61 @@
+# Dungrove Elder has hexproof (CR 702.11a), so Bot2's Merfolk Trickster cannot target it. Bot2 flashes the Trickster in at Bot1's end
+# step of turn 5 (CR 702.8a); its enters trigger ("tap target creature an opponent controls") has no legal target, so it is never put
+# on the stack (CR 603.3d). Dungrove stays 1/1 (one Forest, CR 604.3, 613.4a), untapped, with hexproof; the Trickster is a 2/2.
+
+[Bot1 Deck]
+Forest
+Forest
+Island
+Island
+Island
+Dungrove Elder
+Island x20
+
+[Bot2 Deck]
+Merfolk Trickster
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dungrove Elder.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dungrove Elder.Power = 1
+[T5 Bot1.End]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk Trickster.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Dungrove Elder.Power = 1
+Bot1.Battlefield.Dungrove Elder.Toughness = 1
+Bot1.Battlefield.Dungrove Elder.Keywords = Hexproof
+Bot1.Battlefield.Dungrove Elder.Tapped = false
+Bot1.Graveyard.Count = 0
+Bot2.Battlefield.Merfolk Trickster.Power = 2

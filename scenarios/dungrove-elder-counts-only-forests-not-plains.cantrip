@@ -1,0 +1,44 @@
+# Dungrove Elder: only Forests count (CR 604.3). Cast on turn 5 with one Forest and two Plains on the battlefield, it is 1/1; the second
+# Forest on turn 7 makes it 2/2. Plains do not count.
+
+[Bot1 Deck]
+Dungrove Elder
+Forest
+Forest
+Plains x4
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dungrove Elder.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dungrove Elder.Power = 1
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Dungrove Elder.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dungrove Elder.Power = 2
+Bot1.Battlefield.Dungrove Elder.Toughness = 2
+Bot1.Battlefield.Count = 5
