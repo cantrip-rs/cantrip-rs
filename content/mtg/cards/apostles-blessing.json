@@ -1,0 +1,6 @@
+{
+  "name": "Apostle's Blessing",
+  "manaCost": "{1}{W/P}",
+  "type": "Instant",
+  "oracleText": "({W/P} can be paid with either {W} or 2 life.)\nTarget artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn."
+}

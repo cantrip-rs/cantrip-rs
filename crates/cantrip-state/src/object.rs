@@ -2271,8 +2271,9 @@ pub enum EffectKind {
     RetainedStatic(RetainedStatic),
     /// Protection from these colors (CR 702.16), layer 6.
     Protection(ColorSet),
-    /// Protection from colorless (CR 702.16a, 105.2c), layer 6.
-    ProtectionFromColorless,
+    /// Protection from objects of these numbers of colors (CR 702.16a, 105.2a-c): "protection from colorless", "from monocolored"
+    /// or "from multicolored", layer 6. Several add up (`Chars::protection_color_counts`).
+    ProtectionFromColorCounts(ColorCounts),
     /// Protection from objects of these card types (CR 702.16a): "protection from creatures", layer 6.
     ProtectionFromTypes(TypeSet),
     /// Protection from objects that have this subtype (CR 702.16a): "protection from Dragons", layer 6. One instance per
@@ -2289,8 +2290,6 @@ pub enum EffectKind {
     /// Protection from spells of these card types (CR 702.16a, 112.1), layer 6 (`Chars::protection_spell_types`): "protection from
     /// instant spells and from sorcery spells". Not from an ability of such a card, as `ProtectionFromTypes` is.
     ProtectionFromSpellTypes(TypeSet),
-    /// Protection from objects that are two or more colors (CR 702.16a, 105.2b): "protection from multicolored", layer 6.
-    ProtectionFromMulticolored,
     /// Protection from snow (CR 702.16a), in layer 6 (`Chars::protection_snow`): what Concerted Effort gives where a creature has it.
     ProtectionFromSnow,
     /// Protection from permanents with corruption counters on them (CR 702.16a), in layer 6 (`Chars::protection_corrupted`): what
@@ -2651,6 +2650,11 @@ pub enum EffectKind {
     /// over as a monarch leaves the game (CR 726.4). It takes nothing from a player who is the monarch already. About the
     /// player, so it outlives its `affected` object, which is only the source.
     CantBecomeMonarch(PlayerId),
+    /// The player can't get counters (CR 101.2, 122.1), of any kind: Suncleanser's "that player can't get counters for as long as this
+    /// creature remains on the battlefield". What would give them some gives none, and a cost that puts some on them can't be paid (CR
+    /// 118.3). A static ability with the same words (Solemnity) is a `CardDef::player_counter_bans`, which ends as its permanent loses
+    /// its abilities; this doesn't. About the player, so it outlives its `affected` object, which is only the source.
+    PlayerCantGetCounters(PlayerId),
     /// The player can't cast spells from these zones (CR 101.2, 601.3, 611.2c): Avatar's Wrath's "until your next turn, your
     /// opponents can't cast spells from anywhere other than their hands", one effect for each player affected, who are the
     /// opponents as it resolves - every zone but their own hand, another player's hand among them (`CastZones`, CR 400.3).
@@ -2927,6 +2931,10 @@ pub enum EffectKind {
     /// neither a shield nor a static regeneration replacement saves it. This is
     /// an effect on the permanent, not an ability it loses in layer 6.
     CantBeRegenerated,
+    /// "It can't have counters put on it" (CR 101.2, 122.6), of any kind, for as long as this effect lasts: Suncleanser. An effect on
+    /// the object, and no ability it could lose; what it becomes after changing zones is a new object (CR 400.7), free of it. A static
+    /// ability with the same words (Solemnity, Melira) is a `CardDef::counter_bans`.
+    CantHaveCounters,
     /// This spell has the ability by which it was cast, given to its card where the card was (CR 400.7g: "that ability will
     /// continue to apply to the new object that card became after it moved to the stack as a result of being cast this way"):
     /// escape Underworld Breach gave it, warp Tannuk did, retrace, miracle or suspend it was given. `Query::has_granted_way`
@@ -2999,6 +3007,7 @@ impl EffectKind {
                 | EffectKind::CantLoseGame(_)
                 | EffectKind::CantWinGame(_)
                 | EffectKind::CantBecomeMonarch(_)
+                | EffectKind::PlayerCantGetCounters(_)
                 | EffectKind::CantCastSpellsFrom(..)
                 | EffectKind::PlayerCantActivate(_)
                 | EffectKind::ReplacementRule { .. }
@@ -3997,7 +4006,8 @@ pub struct LastKnown {
     /// Its total toxic value as it last had it (CR 702.164b).
     pub toxic: u16,
     pub protection: ColorSet,
-    pub protection_colorless: bool,
+    /// Its protection from numbers of colors as it last had it (`Chars::protection_color_counts`).
+    pub protection_color_counts: ColorCounts,
     pub protection_players: u8,
     pub protection_types: TypeSet,
     /// Its protection from creature types as it last had it (`Chars::protection_subtypes`).
@@ -4011,8 +4021,6 @@ pub struct LastKnown {
     pub spell: bool,
     pub protection_colored_spells: bool,
     pub protection_spell_types: TypeSet,
-    /// Its protection from multicolored as it last had it (`Chars::protection_multicolored`).
-    pub protection_multicolored: bool,
     /// Its protection from snow as it last had it (`Chars::protection_snow`).
     pub protection_snow: bool,
     /// Whether it was a permanent with a corruption counter on it (`Chars::corrupted`), and its protection from those.

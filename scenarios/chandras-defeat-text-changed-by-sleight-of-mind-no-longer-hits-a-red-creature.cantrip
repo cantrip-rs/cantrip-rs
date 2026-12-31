@@ -1,0 +1,43 @@
+# Sleight of Mind changes "red" to "green" on the Defeat on the stack: its red target is illegal as it resolves (CR 612.2, 608.2b),
+# and Shivan Dragon survives.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Chandra's Defeat
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Shivan Dragon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chandra's Defeat.Cast(Bot2.Battlefield.Shivan Dragon)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Chandra's Defeat)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Shivan Dragon.Damage = 0
+Bot1.Graveyard = Chandra's Defeat; Sleight of Mind

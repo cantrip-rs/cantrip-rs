@@ -1,0 +1,40 @@
+# Goblin Guide attacking Bot2's Jace Beleren: the defending player is Jace's controller (the ruling, CR 508.5), whose top Forest goes
+# to their hand. Bot1's own library is untouched.
+
+[Bot1 Deck]
+Mox Ruby
+Goblin Guide
+Island x5
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x6
+Forest
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Goblin Guide > Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Forest.Colors =
+Bot2.Life = 20
+Bot1.Library.Count = 19

@@ -1,0 +1,46 @@
+# March of Wretched Sorrow with X = 3: a black card (Duress) is exiled for {2} off, so {1}{B} pays it. Only black cards may be
+# exiled, not the red Lightning Bolt. 3 damage to Bot2's Grizzly Bears and Bot1 gains 3 life. Its mana value on the stack is X
+# plus 1, 4.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+March of Wretched Sorrow
+Duress
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.March of Wretched Sorrow.Cast(Bot2.Battlefield.Grizzly Bears; X: 3)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Duress)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.March of Wretched Sorrow.ManaValue = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Duress
+Bot1.Life = 23
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Graveyard = March of Wretched Sorrow

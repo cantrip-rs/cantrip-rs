@@ -1,0 +1,63 @@
+# Meddling Mage: "As this creature enters, choose a nonland card name. Spells with the chosen name can't be cast." Bot1 is
+# refused Island, a land card name (CR 201.4a), and names Lightning Bolt; neither player may cast it. Bot2's Clone copies the Mage and names Opt as it enters, so Bot1 may not cast Opt,
+# while Bot2 still may not cast Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Meddling Mage
+Lightning Bolt
+Opt
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Clone
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meddling Mage.Cast
+! Bot1.Name(Island)
+Bot1.Name(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Lightning Bolt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Name(Opt)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Opt.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast
+
+[Expect]
+Bot1.Battlefield.Meddling Mage.Power = 2
+Bot1.Battlefield.Meddling Mage.Toughness = 2
+Bot1.Battlefield.Meddling Mage.Subtypes = Human; Wizard
+Bot2.Battlefield.Meddling Mage.Power = 2
+Bot1.Hand.Lightning Bolt.Colors = Red

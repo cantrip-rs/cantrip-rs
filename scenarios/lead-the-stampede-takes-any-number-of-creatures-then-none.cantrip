@@ -1,0 +1,41 @@
+# CR 701.20a, 401.4: the first Lead the Stampede looks at Grizzly Bears, Island, Memnite, Hill Giant, Forest and takes two of
+# the three creatures (any number), revealing them; the other three go to the bottom in the chosen order. The second looks
+# at five Plains, none of them a creature card, so nothing is taken and all five go to the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lead the Stampede
+Lead the Stampede
+Swamp x3
+Grizzly Bears
+Island
+Memnite
+Hill Giant
+Forest
+Plains x5
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lead the Stampede.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Arrange(Forest; Hill Giant; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lead the Stampede.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains; Plains; Plains; Plains; Plains)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Memnite; Swamp; Swamp; Swamp
+Bot1.Library = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Forest; Hill Giant; Island; Plains; Plains; Plains; Plains; Plains

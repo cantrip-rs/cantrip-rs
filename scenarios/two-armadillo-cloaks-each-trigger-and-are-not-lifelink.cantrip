@@ -1,0 +1,49 @@
+# The ruling: each Armadillo Cloak's ability triggers separately (unlike lifelink). Serra Angel (4/4) under two Cloaks deals 8
+# to Bot2, and Bot1 gains 8 twice.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Serra Angel
+Armadillo Cloak
+Mox Pearl
+Mox Emerald
+Armadillo Cloak
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Armadillo Cloak.Cast(Bot1.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Armadillo Cloak.Cast(Bot1.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Serra Angel.Power = 8
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Serra Angel)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 36

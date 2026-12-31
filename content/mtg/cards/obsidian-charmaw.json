@@ -1,0 +1,11 @@
+{
+  "name": "Obsidian Charmaw",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This spell costs {1} less to cast for each land your opponents control that could produce {C}.\nFlying\nWhen this creature enters, destroy target nonbasic land an opponent controls.",
+  "keywords": [
+    "Flying"
+  ]
+}

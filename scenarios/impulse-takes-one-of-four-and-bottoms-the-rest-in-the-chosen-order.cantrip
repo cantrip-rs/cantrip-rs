@@ -1,0 +1,35 @@
+# Impulse: "Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your
+# library in any order." Bot1 takes Shock from Memnite, Shock, Mountain, Forest and puts the other three on the bottom in an
+# order of its own. Nothing is taken from the fifth card on (CR 701.20e).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Impulse
+Island x4
+Memnite
+Shock
+Mountain
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Impulse.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shock | Forest; Memnite; Mountain)
+
+[Expect]
+Bot1.Hand = Shock; Island; Island; Island; Island
+Bot1.Graveyard = Impulse
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Forest; Memnite; Mountain

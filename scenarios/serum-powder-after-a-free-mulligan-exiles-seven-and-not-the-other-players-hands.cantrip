@@ -1,0 +1,45 @@
+# CR 103.5b-c: in a game of three Bot2's first mulligan puts no card on the bottom, so the Serum Powder it uses next, both other
+# players having kept, exiles seven cards and draws seven. Only its own hand is exiled. Its next mulligan is its second, the first that
+# counts: one card goes on the bottom.
+
+[Opening]
+Chooser: Bot1
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Serum Powder
+Plains x19
+
+[Bot2 Deck]
+Serum Powder
+Island x6
+Forest x13
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.PlayFirst
+Bot1.Decline
+Bot1.Keep
+Bot2.Decline
+Bot2.Mulligan
+Bot3.Keep
+Bot2.Accept
+? Exile = Island; Island; Island; Island; Island; Island; Serum Powder
+? Bot2.Hand.Count = 7
+Bot2.Mulligan
+Bot2.Choose(Forest)
+? Bot2.Hand.Count = 6
+Bot2.Keep
+[T1 Bot1.Main1]
+
+[Expect]
+Exile = Island; Island; Island; Island; Island; Island; Serum Powder
+Bot1.Hand.Count = 8
+Bot2.Hand.Count = 6
+Bot2.Library.Count = 7
+Bot3.Hand.Count = 7

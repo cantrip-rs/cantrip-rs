@@ -1,0 +1,46 @@
+# Deprive: "As an additional cost to cast this spell, return a land you control to its owner's hand. Counter target spell." With
+# only Moxen Bot1 has the {U}{U} and no land, so it is not offered though Bot2 has lands. Once Bot1 has a tapped Island, the Island
+# goes back to Bot1's hand as a cost and Bot2's Memnite is countered.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Deprive
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+! Bot1.Hand.Deprive.Cast(Stack.Memnite; Cost: short)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Deprive.Cast(Stack.Memnite)
+Bot1.Choose(Island)
+? Bot1.Battlefield.Island = (absent)
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire
+Bot2.Battlefield.Mountain.Types = Land

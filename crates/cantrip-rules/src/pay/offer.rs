@@ -668,16 +668,7 @@ fn mana_feed_here(cx: &Cx, player: PlayerId) -> (ManaFeed, FedCards, FedCards) {
             feed.life = u32::MAX;
             continue;
         }
-        let def = if cx.s().obj(source).zone.is(ZoneKind::Battlefield) {
-            cx.chars(source).abilities().nth(o.index as usize).and_then(|a| activated(cx, a))
-        } else {
-            // One that functions from the hand (Elvish Spirit Guide's), numbered among its card's printed abilities.
-            match cx.card(cx.s().obj(source).card).abilities.get(o.index as usize) {
-                Some(AbilityDef::Activated(a)) => Some(a),
-                _ => None,
-            }
-        };
-        let Some(def) = def else {
+        let Some(def) = cx.chars(source).abilities().nth(o.index as usize).and_then(|a| activated(cx, a)) else {
             feed.opaque = true;
             continue;
         };
@@ -842,13 +833,13 @@ fn mana_may_gain_life(cx: &Cx, player: PlayerId) -> bool {
     options.iter().filter(|o| o.index < PLAYER_SPECIAL_ACTION).any(|o| {
         let Some(source) = o.source else { return true };
         let index = o.index as usize;
-        if !cx.s().obj(source).zone.is(ZoneKind::Battlefield) {
-            // One that functions from the hand (Elvish Spirit Guide's) is a cost and mana alone.
-            return !matches!(cx.card(cx.s().obj(source).card).abilities.get(index), Some(AbilityDef::Activated(def)) if def.mana.is_none());
-        }
         let chars = cx.chars(source);
         let Some(ability) = chars.abilities().nth(index) else { return true };
         let Some(def) = activated(cx, ability) else { return true };
+        if !cx.s().obj(source).zone.is(ZoneKind::Battlefield) {
+            // One that functions from the hand or a graveyard (Elvish Spirit Guide's, Jack-o'-Lantern's) is a cost and mana alone.
+            return def.mana.is_some();
+        }
         def.mana.is_some()
             && (def.cost.parts.has_x()
                 || def.cost.total_mana().x > 0

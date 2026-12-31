@@ -1,0 +1,80 @@
+# Jirina exiles Bot2's graveyard (a discarded Grizzly Bears). Sacrificed, she gives Sun Sentinel hexproof and indestructible
+# until end of turn; not Bot1's Grizzly Bears, not Bot2's Sentinel, and not the White Knight cast afterwards (the ruling).
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Sun Sentinel
+Grizzly Bears
+Mox Pearl
+Mox Jet
+Jirina, Dauntless General
+White Knight
+Black Lotus
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Sun Sentinel
+Plains x5
+Grizzly Bears
+Plains x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Sun Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Sun Sentinel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jirina, Dauntless General.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard =
+Bot1.Battlefield.Jirina, Dauntless General.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sun Sentinel.Keywords = Hexproof; Indestructible; Vigilance
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot2.Battlefield.Sun Sentinel.Keywords = Vigilance
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.White Knight.Keywords = FirstStrike
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Sun Sentinel.Keywords = Vigilance
+Bot1.Graveyard = Black Lotus; Jirina, Dauntless General; Black Lotus

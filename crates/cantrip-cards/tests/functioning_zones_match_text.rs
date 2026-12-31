@@ -386,7 +386,9 @@ fn oracle_abilities(text: &str) -> Vec<String> {
         for sentence in part.split(". ") {
             let s = sentence.trim();
             let s = match s.find(" - ") {
-                Some(at) if s[..at].split(' ').count() <= 4 => s[at + 3..].trim(),
+                // An ability word or flavor word before the dash ("Curse of the Walking Pox", five words), never a trigger's
+                // own words ("whenever you attack, choose one -").
+                Some(at) if s[..at].split(' ').count() <= 5 && !s.starts_with("when") && !s.starts_with("at ") => s[at + 3..].trim(),
                 _ => s,
             };
             if s.starts_with("when ") || s.starts_with("whenever ") || s.starts_with("at ") {
@@ -494,8 +496,8 @@ fn functioning_zones_are_what_the_words_say() {
 
 /// The zones the words of a card's static cost changes say they function in (CR 113.6, 113.6b), for a card named `name`:
 /// "as long as [this] is in the command zone or on the battlefield, ... cost {1} less to cast" (eminence, The Ur-Dragon) is
-/// the command zone and the battlefield, "as long as [this] is in the command zone, ..." the command zone alone; any other
-/// the battlefield (CR 113.6). Another object's whereabouts ("a commander you own on the battlefield or in the command zone")
+/// the command zone and the battlefield, "as long as [this] is in the command zone, ..." the command zone alone, "as long as
+/// [this] is on the stack, ..." the stack alone (Kaervek's Torch); any other the battlefield (CR 113.6). Another object's whereabouts ("a commander you own on the battlefield or in the command zone")
 /// and a triggered ability's ("if Edgar is in the command zone", read by `said_zones`) are no zone of its cost changes.
 fn cost_change_zones(text: &str, name: &str) -> ZoneKinds {
     let text = without_reminders(&without_quotes(&text.to_ascii_lowercase().replace('\u{2014}', "-")));
@@ -508,7 +510,7 @@ fn cost_change_zones(text: &str, name: &str) -> ZoneKinds {
             _ => line,
         };
         let Some(rest) = line.strip_prefix("as long as ") else { continue };
-        let Some(at) = rest.find(" is in the command zone") else { continue };
+        let Some(at) = rest.find(" is in the command zone").or_else(|| rest.find(" is on the stack")) else { continue };
         let subject = &rest[..at];
         let itself = subject.starts_with("this ") || (!subject.is_empty() && name.starts_with(subject));
         if !itself || !(rest.contains(" less to ") || rest.contains(" more to ")) {
@@ -516,6 +518,8 @@ fn cost_change_zones(text: &str, name: &str) -> ZoneKinds {
         }
         return if rest[at..].starts_with(" is in the command zone or on the battlefield") {
             ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])
+        } else if rest[at..].starts_with(" is on the stack") {
+            ZoneKinds::of(&[ZoneKind::Stack])
         } else {
             ZoneKinds::of(&[ZoneKind::Command])
         };
@@ -531,6 +535,8 @@ fn the_reader_reads_where_cost_changes_function() {
         ("Eminence \u{2014} As long as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast.\nFlying", "The Ur-Dragon", command_or_battlefield),
         ("Eminence \u{2014} As long as The Ur-Sphinx is in the command zone or on the battlefield, other Sphinx spells you cast cost {1} less to cast.", "The Ur-Sphinx", command_or_battlefield),
         ("As long as this creature is in the command zone, other Dragon spells you cast cost {1} less to cast.", "Test", ZoneKinds::of(&[ZoneKind::Command])),
+        ("As long as Test is on the stack, spells that target it cost {2} more to cast.\nTest deals X damage to any target.", "Test", ZoneKinds::of(&[ZoneKind::Stack])),
+        ("As long as this spell is on the stack, it can't be countered.", "Test", ON_THE_BATTLEFIELD),
         ("Red spells you cast cost {1} less to cast.", "Ruby Medallion", ON_THE_BATTLEFIELD),
         ("Your commander costs {1} less to cast for each time it's been cast from the command zone this game.", "Myth Unbound", ON_THE_BATTLEFIELD),
         // Another object's whereabouts are no zone of this one's.

@@ -1,0 +1,41 @@
+# Fallaji Archaeologist: the first one declines the Sol Ring it milled and gets a +1/+1 counter. The second mills only lands,
+# so nothing can be taken, and it gets one too.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Fallaji Archaeologist x2
+Island x2
+Sol Ring
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fallaji Archaeologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fallaji Archaeologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fallaji Archaeologist#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Fallaji Archaeologist#2.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard.Count = 7
+Stack.Count = 0

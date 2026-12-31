@@ -1,0 +1,39 @@
+# "You choose an artifact or creature card from it": Bot2 holds a Forest, a Lightning Bolt, a Bonesplitter and a Grizzly Bears;
+# the land and the instant are refused and the artifact is discarded. A second Divest takes the creature.
+[Bot1 Deck]
+Black Lotus
+Divest
+Divest
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Forest
+Lightning Bolt
+Bonesplitter
+Grizzly Bears
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Divest.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Bonesplitter)
+Bot1.Hand.Divest.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Bonesplitter
+Bot2.Hand.Count = 5

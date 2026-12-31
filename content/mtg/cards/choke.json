@@ -1,0 +1,6 @@
+{
+  "name": "Choke",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Islands don't untap during their controllers' untap steps."
+}

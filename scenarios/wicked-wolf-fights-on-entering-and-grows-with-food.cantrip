@@ -1,0 +1,75 @@
+# Wicked Wolf: "When this creature enters, it fights up to one target creature you don't control." and "Sacrifice a Food: Put
+# a +1/+1 counter on this creature. It gains indestructible until end of turn. Tap it." The Wolf fights Grizzly Bears and
+# survives with 2 damage. On turn 5 two Golden Eggs are sacrificed in turn: the second activation works on a tapped Wolf.
+
+[Bot1 Deck]
+Gleemox x4
+Wicked Wolf
+Golden Egg
+Golden Egg
+Island x8
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Island x4
+Island x8
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Wicked Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears
+? Bot1.Battlefield.Wicked Wolf.Damage = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Golden Egg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Golden Egg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wicked Wolf.Activate
+Bot1.Choose(Golden Egg)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wicked Wolf.Tapped = true
+? Bot1.Battlefield.Wicked Wolf.Keywords = Indestructible
+Bot1.Battlefield.Wicked Wolf.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wicked Wolf.Power = 5
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Wicked Wolf.Power = 5
+Bot1.Battlefield.Wicked Wolf.Keywords = (absent)
+Bot1.Graveyard = Golden Egg; Golden Egg

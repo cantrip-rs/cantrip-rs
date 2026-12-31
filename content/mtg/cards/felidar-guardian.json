@@ -1,0 +1,8 @@
+{
+  "name": "Felidar Guardian",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Cat Beast",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may exile another target permanent you control, then return that card to the battlefield under its owner's control."
+}

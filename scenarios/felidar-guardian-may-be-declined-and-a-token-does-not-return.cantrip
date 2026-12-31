@@ -1,0 +1,53 @@
+# Felidar Guardian: the exile-and-return is a "may", and a token exiled this way doesn't return (the ruling, CR 111.7). The first
+# Guardian's trigger is declined for a Soldier token, which stays; the second exiles that token, which is gone for good.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Pearl
+Raise the Alarm
+Felidar Guardian x2
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Hand.Felidar Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Felidar Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Felidar Guardian#1.Power = 1
+Bot1.Battlefield.Felidar Guardian#1.Toughness = 4
+Bot1.Battlefield.Felidar Guardian#1.Subtypes = Beast; Cat
+Exile =

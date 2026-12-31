@@ -1,0 +1,64 @@
+# The Filigree Sylex (CR 608.2h, 701.8a): two {T} activations put two oil counters; sacrificing it destroys exactly mana
+# value 2 - Bot1's and Bot2's Grizzly Bears - not the mana value 3 Gray Ogre, not the mana value 0 Mox.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+The Filigree Sylex
+Grizzly Bears
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Gray Ogre
+Mox Ruby
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Filigree Sylex.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Filigree Sylex.Activate(Ability: Put an oil)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.The Filigree Sylex.Activate(Ability: Put an oil)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.The Filigree Sylex.Activate(Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Gray Ogre.Power = 2
+Bot2.Battlefield.Mox Ruby.Tapped = false

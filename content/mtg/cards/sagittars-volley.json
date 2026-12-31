@@ -1,0 +1,6 @@
+{
+  "name": "Sagittars' Volley",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with flying. Sagittars' Volley deals 1 damage to each creature with flying your opponents control."
+}

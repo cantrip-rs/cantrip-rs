@@ -1,0 +1,60 @@
+# Soulless Jailer: from exile, a foretold Demon Bolt may not be cast, while a Bonecrusher Giant that left its Stomp there is
+# cast as a creature spell and enters. A card returned from exile by Cloudshift is no graveyard card and enters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Demon Bolt
+Bonecrusher Giant
+Soulless Jailer
+Cloudshift
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Demon Bolt.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonecrusher Giant.Cast(Bot2.Battlefield.Memnite; Ability: Stomp)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soulless Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Demon Bolt.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Bonecrusher Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Soulless Jailer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Bonecrusher Giant.Power = 4
+Bot1.Battlefield.Soulless Jailer.Toughness = 4
+Exile.Count = 1
+Stack.Count = 0

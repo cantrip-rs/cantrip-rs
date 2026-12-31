@@ -1,0 +1,60 @@
+# Creatures of both players die at once (Pyroclasm) with two Bridges from Below in Bot1's graveyard. For the first Bridge
+# Bot1 puts the exile on the stack last so it resolves first: its token trigger finds it gone and makes nothing (the ruling).
+# For the second the token is made before the Bridge is exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus
+Memnite
+Entomb x2
+Pyroclasm
+Bridge from Below x2
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bridge from Below)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bridge from Below)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(exile this card; create a 2/2 black Zombie; create a 2/2 black Zombie; exile this card)
+Bot1.Pass
+Bot2.Pass
+? Exile = Bridge from Below
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token#1 = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Zombie Token
+Exile = Bridge from Below; Bridge from Below
+Stack.Count = 0

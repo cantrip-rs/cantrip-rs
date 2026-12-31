@@ -1976,9 +1976,10 @@ pub fn colorless_as_damage_source(q: &dyn Query, cards: &CardTable, source: Obje
 
 /// Whether `object`, controlled by `controller` (as it enters, the player it enters under), can't have `kind` counters put on
 /// it (CR 122.6, 101.2): Melira, Sylvok Outcast's "creatures you control can't have -1/-1 counters put on them"
-/// (`CardDef::counter_bans`).
+/// (`CardDef::counter_bans`), or a resolved effect on that very object (`EffectKind::CantHaveCounters`: Suncleanser).
 pub fn counters_banned(q: &dyn Query, cards: &'static CardTable, object: ObjectId, controller: PlayerId, kind: CounterKind) -> bool {
-    any_static(q, cards, RuleList::CounterBans, |d| d.counter_bans, |rule, asker| rule(q, asker, object, controller, kind))
+    q.state().effects.iter().any(|e| e.affected == object && e.kind == EffectKind::CantHaveCounters)
+        || any_static(q, cards, RuleList::CounterBans, |d| d.counter_bans, |rule, asker| rule(q, asker, object, controller, kind))
 }
 
 /// Whether `kind` counters can't be removed from the permanent `id` (CR 122.1, 101.2): Fear of Sleep Paralysis's "stun counters
@@ -2004,9 +2005,9 @@ pub fn counter_bans_possible(state: &GameState, cards: &'static CardTable) -> bo
 }
 
 /// Whether `player` can't get `kind` counters (CR 122.1, 101.2): Melira's "you can't get poison counters"
-/// (`CardDef::player_counter_bans`).
+/// (`CardDef::player_counter_bans`), or a resolved effect about them (`EffectKind::PlayerCantGetCounters`: Suncleanser).
 pub fn player_counters_banned(q: &dyn Query, cards: &'static CardTable, player: PlayerId, kind: PlayerCounter) -> bool {
-    any_static(q, cards, RuleList::PlayerCounterBans, |d| d.player_counter_bans, |rule, asker| rule(q, asker, player, kind))
+    resolved_effect(q, EffectKind::PlayerCantGetCounters(player)) || any_static(q, cards, RuleList::PlayerCounterBans, |d| d.player_counter_bans, |rule, asker| rule(q, asker, player, kind))
 }
 
 /// The life a static ability lets a player pay rather than the mana of each colored symbol in a cost (CR 601.2h,

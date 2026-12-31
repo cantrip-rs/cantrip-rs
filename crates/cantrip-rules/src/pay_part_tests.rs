@@ -735,7 +735,7 @@ fn the_untap_parts_of_a_cost_ask_no_more_than_the_tap_parts() {
 fn a_reveal_of_a_secret_choice_is_listed_after_the_rest() {
     for cost in [REVEAL_SECRET_TYPE.and(SACRIFICE_THIS), SACRIFICE_THIS.and(REVEAL_SECRET_TYPE)] {
         let mut steps = Vec::new();
-        append_fixed_payments(&mut steps, CostOrigin::CastingWay, 0, &cost, &[], &[], SourceText::Own, 0, false);
+        append_fixed_payments(&mut steps, CostOrigin::CastingWay, 0, &cost, &[], &[], SourceText::Own, 0);
         let reveals: Vec<bool> = steps.iter().map(|step| matches!(step, SpellPayment::Part { part, .. } if part.rule.reveals.is_some())).collect();
         assert_eq!(reveals, [false, true]);
     }

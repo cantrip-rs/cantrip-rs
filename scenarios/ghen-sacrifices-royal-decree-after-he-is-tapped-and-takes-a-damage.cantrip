@@ -1,0 +1,53 @@
+# Ghen's {T} and "Sacrifice an enchantment" are two costs, paid in the order Bot1 chooses (CR 601.2h by way of 602.2b). Ghen, black and
+# red, becomes tapped while Royal Decree is still there, which triggers, though it is sacrificed next (CR 603.2): Bot1 goes to 19.
+
+[Bot1 Deck]
+Mountain
+Gleemox x4
+Ghen, Arcanum Weaver
+Faithless Looting
+Bad Moon
+Royal Decree
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Ghen, Arcanum Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bad Moon; Gleemox)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Royal Decree.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Ghen, Arcanum Weaver.Activate(Target: Bad Moon)
+Bot1.Choose(Tap Ghen, Arcanum Weaver)
+Bot1.Choose(Royal Decree)
+? Bot1.Battlefield.Ghen, Arcanum Weaver.Tapped = true
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Mountain; Gleemox; Gleemox; Gleemox; Ghen, Arcanum Weaver; Bad Moon
+Bot1.Graveyard = Royal Decree; Black Lotus; Faithless Looting; Gleemox

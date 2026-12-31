@@ -1,0 +1,54 @@
+# CR 608.2h, 120.3: the land is looked for as Searing Blaze resolves, not as it is cast. With Searing Blaze on the stack
+# Bot1 finds a Mountain with the Wooded Foothills it played on an earlier turn: 3 to Bot2 and 3 to Bot2's Hill Giant. Bot1's own Grizzly Bears is no legal
+# second target.
+
+[Bot1 Deck]
+Mox Ruby
+Wooded Foothills
+Mox Emerald
+Grizzly Bears
+Searing Blaze
+Black Lotus
+Island x20
+Mountain
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Wooded Foothills.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Searing Blaze.Cast
+Bot1.Target(Bot2)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Battlefield.Wooded Foothills.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Hill Giant = (absent)
+Bot1.Battlefield.Grizzly Bears.Damage = 0

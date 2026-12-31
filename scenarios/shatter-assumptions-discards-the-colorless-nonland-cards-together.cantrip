@@ -1,0 +1,29 @@
+# Shatter Assumptions, the first mode: Bot2 reveals the hand and discards the colorless nonland cards, Memnite and
+# Ornithopter. The Island (a land), Lightning Bolt (red) and Lightning Helix (red and white) stay.
+
+[Bot1 Deck]
+Black Lotus
+Shatter Assumptions
+Island x18
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island
+Lightning Bolt
+Lightning Helix
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shatter Assumptions.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand = Island; Island; Island; Lightning Bolt; Lightning Helix
+Bot2.Graveyard.Count = 2

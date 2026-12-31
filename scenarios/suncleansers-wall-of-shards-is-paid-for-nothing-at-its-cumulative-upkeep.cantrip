@@ -1,0 +1,41 @@
+# Wall of Shards "Cumulative upkeep--An opponent gains 1 life" (CR 702.24a) after Suncleanser chose it: it gets no age counter, and
+# with none on it the cost is paid zero times (ruling 2018-07-13: "If it has no age counters on it, you may pay {0}"). Bot1 pays and
+# keeps the Wall, and Bot2 gains no life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wall of Shards
+Suncleanser
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wall of Shards.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Suncleanser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Target(Wall of Shards)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Suncleanser; Wall of Shards

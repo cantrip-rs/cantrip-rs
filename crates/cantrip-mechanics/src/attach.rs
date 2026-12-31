@@ -154,6 +154,20 @@ pub const fn equip_quality(mana: ManaCost, creature: &'static [TargetSpec], text
     ability(Cost::mana(mana), attach_to_target, text).sorcery_speed().targets(creature).equip()
 }
 
+/// Equip planeswalker [cost], a variant of equip (CR 702.6e): "[Cost]: Attach this permanent to target planeswalker you control as though
+/// that planeswalker were a creature. Activate only as a sorcery." (Luxior, Giada's Gift's ruling). One that is still no creature
+/// once it is attached loses it as a state-based action (CR 704.5n).
+pub const fn equip_planeswalker(mana: ManaCost, text: &'static str) -> AbilityDef {
+    ability(Cost::mana(mana), attach_to_target_as_though_a_creature, text).sorcery_speed().targets(&[targets::PLANESWALKER_YOU_CONTROL]).equip()
+}
+
+fn attach_to_target_as_though_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(planeswalker) = targets::object(g, item, 0) {
+        g.attach_as_though_to_a_creature(item.object, planeswalker);
+    }
+    Ok(())
+}
+
 /// "Equip abilities you activate that target this creature cost {N} less to activate" (CR 601.2f, 602.2b): a static
 /// ability of the creature, read with the targets announced for the equip ability (the total cost is determined after
 /// them, CR 601.2c), taking off generic mana only (CR 118.7a: an equip cost of {G} is not reduced) and never below

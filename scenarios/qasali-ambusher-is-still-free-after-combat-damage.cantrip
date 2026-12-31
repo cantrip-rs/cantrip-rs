@@ -1,0 +1,47 @@
+# The ruling: not only in the declare attackers step. Bot2's Grizzly Bears has dealt its damage and still attacks Bot1, who casts
+# the Ambusher for nothing in the combat damage step.
+[Bot1 Deck]
+Savannah
+Qasali Ambusher
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Savannah.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.CombatDamage]
+? Bot1.Life = 18
+Bot2.Pass
+Bot1.Hand.Qasali Ambusher.Cast(Ability: Without)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Qasali Ambusher.Keywords = Reach
+Bot1.Life = 18

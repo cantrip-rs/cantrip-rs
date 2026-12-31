@@ -1,0 +1,46 @@
+# CR 603.2, 303.4: Bot1 puts Armadillo Cloak on Bot2's Grizzly Bears (4/4, trample); "you" is the Aura's controller. When the
+# Bears attack Bot1's Memnite on Bot2's turn they trample 3 over it and deal 4 damage in all, and Bot1 gains 4 (20 - 3 + 4 = 21).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Armadillo Cloak
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Armadillo Cloak.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Keywords = Trample
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears)
+Bot1.Block(Memnite > Grizzly Bears)
+Bot2.AssignDamage(Grizzly Bears > Memnite: 1; Grizzly Bears > Bot1: 3)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Battlefield.Grizzly Bears.Power = 4
+Bot2.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Memnite = (absent)
