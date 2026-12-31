@@ -1,0 +1,6 @@
+{
+  "name": "Bontu's Last Reckoning",
+  "manaCost": "{1}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures. Lands you control don't untap during your next untap step."
+}
