@@ -1,0 +1,86 @@
+# Haughty Djinn's power counts the instant and sorcery cards in its controller's graveyard (CR 604.3, 613.4a), and those spells cost {1} less
+# (CR 601.2f). On turn 7 the Djinn is cast with three of four Islands, so Divination ({2}{U}, costs {1}{U} with the Djinn) is refused with one
+# Island left (Mana: short, CR 118.3). Opt, an instant, is cast with that Island and counts: the Djinn goes from 1/4 to 2/4. Divination on
+# turn 9 costs two Islands and the Djinn is 3/4 with three instants and sorceries in the graveyard. The Djinn has flying.
+
+[Bot1 Deck]
+Haughty Djinn
+Divination
+Divination
+Opt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Divination.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Haughty Djinn.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Haughty Djinn.Power = 1
+! Bot1.Hand.Divination.Cast(Mana: short)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 2
+? Bot1.Battlefield.Haughty Djinn.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Divination.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Haughty Djinn.Power = 3
+Bot1.Battlefield.Haughty Djinn.Toughness = 4
+Bot1.Battlefield.Haughty Djinn.Keywords = Flying
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Divination = (absent)
