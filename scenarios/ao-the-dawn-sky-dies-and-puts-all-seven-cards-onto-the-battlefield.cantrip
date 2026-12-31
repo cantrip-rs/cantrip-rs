@@ -1,0 +1,59 @@
+# Ao, the Dawn Sky: "any number" with a total of 4 or less is all seven cards when each has mana value 0. Bot2 kills Ao on turn 4, and
+# Bot1 puts the top seven cards onto the battlefield together; none goes to the bottom, so the library is down to the cards below them.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ao, the Dawn Sky
+Island
+Island
+Ornithopter
+Memnite
+Phyrexian Walker
+Shield Sphere
+Mox Emerald
+Mox Sapphire
+Lotus Petal
+Island x10
+
+[Bot2 Deck]
+Swamp
+Island
+Doom Blade
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ao, the Dawn Sky.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Ao, the Dawn Sky)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Ornithopter; Memnite; Phyrexian Walker; Shield Sphere; Mox Emerald; Mox Sapphire; Lotus Petal)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Ao, the Dawn Sky
+Bot1.Battlefield.Count = 12
+Bot1.Library.Count = 10
