@@ -1,0 +1,58 @@
+# Ashnod, Flesh Mechanist: the {5} of its ability must be paid in full (CR 602.2b). Turn 1 Bot1 casts Ashnod; turn 3 Bot1 casts
+# Memnite, attacks with Ashnod and sacrifices the Memnite, so a creature card is in the graveyard and a tapped Powerstone appears.
+# Turn 5 Bot1 has only {4} to spend (three Swamps and the untapped Powerstone, whose {C} may pay an ability), and every source is
+# already tapped for that payment, so the activation is refused. The Memnite stays in the graveyard, no Zombie appears, and
+# Bot2 stays at 19 from the turn 3 attack.
+
+[Bot1 Deck]
+Ashnod, Flesh Mechanist
+Memnite
+Swamp x5
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ashnod, Flesh Mechanist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ashnod, Flesh Mechanist > Bot2)
+? Stack.Count = 1
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Powerstone Token.Activate
+! Bot1.Battlefield.Ashnod, Flesh Mechanist.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Battlefield = Ashnod, Flesh Mechanist; Powerstone Token; Swamp; Swamp; Swamp
+Bot1.Graveyard = Memnite

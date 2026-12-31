@@ -1,0 +1,53 @@
+# Ashnod, Flesh Mechanist: "Whenever Ashnod attacks, you may sacrifice another creature. If you do, create a tapped Powerstone token."
+# (CR 603.1, 608.2c). Turn 1 Bot1 plays a Swamp and casts Ashnod ({B}). Turn 3 Bot1 plays a Swamp and casts Memnite (no cost),
+# then attacks with Ashnod alone into an empty board; the trigger makes Bot1 sacrifice the Memnite, which goes to the graveyard, and
+# a tapped Powerstone token appears. Ashnod is unblocked: Bot2 goes 20 -> 19. Ashnod is a 1/1 with deathtouch.
+
+[Bot1 Deck]
+Ashnod, Flesh Mechanist
+Memnite
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ashnod, Flesh Mechanist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ashnod, Flesh Mechanist > Bot2)
+? Stack.Count = 1
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Battlefield = Ashnod, Flesh Mechanist; Powerstone Token; Swamp; Swamp
+Bot1.Battlefield.Powerstone Token.Tapped = true
+Bot1.Battlefield.Ashnod, Flesh Mechanist.Power = 1
+Bot1.Battlefield.Ashnod, Flesh Mechanist.Keywords = Deathtouch
+Bot1.Graveyard = Memnite
