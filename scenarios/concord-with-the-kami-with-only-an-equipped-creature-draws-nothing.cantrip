@@ -1,0 +1,33 @@
+# Concord with the Kami with one creature, equipped but not enchanted and without a counter. The first mode has no target and can't be
+# chosen. Bot1 chooses the other two: the draw needs an enchanted creature and does nothing, the third mode makes the Spirit.
+
+[Bot1 Deck]
+Black Lotus x2
+Memnite
+Bone Saw
+Concord with the Kami
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Bone Saw.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Bone Saw.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Concord with the Kami.Cast
+[Bot1.End]
+! Bot1.Modes(1)
+Bot1.Modes(2; 3)
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Hand = Forest; Forest
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Colors = (absent)
+Bot1.Battlefield.Spirit Token#2 = (absent)

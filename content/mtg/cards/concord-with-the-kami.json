@@ -1,0 +1,6 @@
+{
+  "name": "Concord with the Kami",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your end step, choose one or more —\n• Put a +1/+1 counter on target creature with a counter on it.\n• Draw a card if you control an enchanted creature.\n• Create a 1/1 colorless Spirit creature token if you control an equipped creature."
+}

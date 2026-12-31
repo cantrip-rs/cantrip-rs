@@ -1,0 +1,77 @@
+# Concord with the Kami: "At the beginning of your end step, choose one or more" (modes 2 and 3). Turn 3 Concord is cast with four
+# mana, and its end-step trigger chooses only the draw mode while no creature is enchanted or equipped, so it draws nothing (library
+# still 20). Turn 5 Rancor enchants Memnite and Bonesplitter equips it; the turn-5 end step chooses modes 2 and 3:
+# one card is drawn (library 18) and a 1/1 colorless Spirit token is created. Memnite is 1/1 with +2/+0 from Rancor and +2/+0 from
+# Bonesplitter, so it is 5/1.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Memnite
+Rancor
+Concord with the Kami
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Concord with the Kami.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 20
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Modes(2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Toughness = 1
+? Bot1.Library.Count = 18
