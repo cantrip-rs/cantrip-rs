@@ -1,0 +1,67 @@
+# Ghave, Guru of Spores ({2}{W}{B}{G}, 0/0): it enters with five +1/+1 counters, so it is a 5/5 (CR 614.1c, 122.1). On turn 3
+# Bot1 pays {1} and removes a +1/+1 counter from Ghave (its only creature) to make a 1/1 green Saproling: Ghave is a 4/4 with
+# four counters (CR 118.3, 111.1).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ghave, Guru of Spores
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghave, Guru of Spores.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ghave, Guru of Spores.Activate(Ability: Saproling)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ghave, Guru of Spores.Power = 4
+Bot1.Battlefield.Ghave, Guru of Spores.Toughness = 4
+Bot1.Battlefield.Ghave, Guru of Spores.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Toughness = 1
+Bot1.Battlefield.Saproling Token.Token = true
