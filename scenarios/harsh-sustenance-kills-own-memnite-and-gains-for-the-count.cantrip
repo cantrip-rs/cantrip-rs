@@ -1,0 +1,43 @@
+# Harsh Sustenance's target can be a creature. Bot1 aims it at one of its two Memnites, so X is 2: that Memnite (1 toughness) takes 2 damage and dies, Bot1 gains 2 (20 to 22), and Bot2 stays on 20.
+# The spell reaches the graveyard as it finishes resolving; the lethal-damage Memnite dies only to a state-based action
+# afterwards (CR 608.2n, CR 704.3), so the Memnite is the newer graveyard card and is listed first.
+# Setup matches harsh-sustenance-two-creatures-deal-two-and-gain-two.
+
+[Bot1 Deck]
+Harsh Sustenance
+Memnite
+Memnite
+Plains
+Swamp
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Harsh Sustenance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Memnite; Harsh Sustenance

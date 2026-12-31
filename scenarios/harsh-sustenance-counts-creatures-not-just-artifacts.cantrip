@@ -1,0 +1,46 @@
+# Harsh Sustenance: X is the number of creatures Bot1 controls as it resolves. Bot1 controls two Memnites (artifact creatures) and a
+# Grizzly Bears (not an artifact), so X is 3: the spell deals 3 to Bot2 (20 to 17) and Bot1 gains 3 (20 to 23). Counting only
+# artifacts would give 2 (18 and 22).
+
+[Bot1 Deck]
+Harsh Sustenance
+Memnite
+Memnite
+Grizzly Bears
+Plains
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Harsh Sustenance.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 17
