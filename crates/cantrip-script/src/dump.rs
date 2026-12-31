@@ -1125,8 +1125,12 @@ impl StateDump {
                         d.list(&format!("{key}.ProtectionFromSpellTypes"), c.protection_spell_types.iter().map(|t| t.name().to_string()).collect(), true);
                     }
                     // Its protection from multicolored (CR 702.16a), printed or granted.
-                    if c.protection_multicolored {
+                    if c.protection_color_counts.0 & ColorCounts::MULTICOLORED.0 != 0 {
                         d.set(format!("{key}.ProtectionFromMulticolored"), true);
+                    }
+                    // Its protection from monocolored (CR 702.16a), printed or granted.
+                    if c.protection_color_counts.0 & ColorCounts::MONOCOLORED.0 != 0 {
+                        d.set(format!("{key}.ProtectionFromMonocolored"), true);
                     }
                     // Its protection from snow (CR 702.16a), printed or granted.
                     if c.protection_snow {
@@ -1368,6 +1372,7 @@ const PERMANENT_KEYS: &[&str] = &[
     "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous", "ChosenNames",
     "Solved", "Renowned", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "CantBlockAttacker", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "FirstChosenPlayer", "SecondChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject", "TextBox",
     "ProtectionFromMulticolored",
+    "ProtectionFromMonocolored",
     "ProtectionFromSnow",
     "ProtectionFromCorrupted",
     "ProtectionFromRingBearers",

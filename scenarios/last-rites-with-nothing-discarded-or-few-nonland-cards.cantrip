@@ -1,0 +1,43 @@
+# The first Last Rites discards nothing, so nothing is taken from Bot2's hand though it is revealed. The second discards two
+# cards, but Bot2's hand holds only one nonland card: that one goes.
+
+[Bot1 Deck]
+Gleemox x3
+Last Rites
+Last Rites
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island
+Grizzly Bears
+Island x5
+Island x8
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Last Rites.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot2.Hand = Grizzly Bears; Island; Island; Island; Island; Island; Island
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Last Rites.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Island

@@ -1,0 +1,6 @@
+{
+  "name": "Kaervek's Torch",
+  "manaCost": "{X}{R}",
+  "type": "Sorcery",
+  "oracleText": "As long as Kaervek's Torch is on the stack, spells that target it cost {2} more to cast.\nKaervek's Torch deals X damage to any target."
+}

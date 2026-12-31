@@ -1,25 +1,27 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::ward;
-use cantrip_mechanics::{counter_target_spell_or_ability, countered_unless_paid, targets};
+use cantrip_mechanics::{counter_target_ability, counter_unless_pays, countered_unless_paid, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "Counter target spell or ability unless its controller pays {3}" (CR 701.6a, 118.12a): the controller of the spell, or of
-/// the ability on the stack, is asked and may make mana for it while asked; if they don't pay, it is countered.
-fn counter_target_spell_or_ability_unless_pays_3(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let target = item.target(0);
-    let ability = g.state().stack.iter().find(|i| target == Target::Ability(i.serial)).map(|i| (i.controller, i.object));
-    let Some((payer, source)) = ability.or_else(|| targets::object(g, item, 0).map(|spell| (g.controller(spell), spell))) else { return Ok(()) };
-    let paid = g.may_pay_worded(g.item_asker(item, payer), source, Cost::mana(generic(3)), countered_unless_paid(target))?;
-    if !paid {
-        counter_target_spell_or_ability(g, item, 0);
+/// "Counter target spell or ability unless its controller pays {3}." (CR 118.12a, 701.6): the controller of the spell or ability
+/// is asked; a spell goes through the shared verb, an ability is found on the stack by its serial. With its only target illegal the
+/// ability doesn't resolve at all (CR 608.2b).
+fn counter_spell_or_ability_unless_pays(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Ability(serial) = item.target(0) else {
+        counter_unless_pays(g, item, 0, mana("{3}"))?;
+        return Ok(());
+    };
+    let Some(ability) = g.state().stack.iter().find(|i| i.kind != StackKind::Spell && i.serial == serial).copied() else { return Ok(()) };
+    if !g.may_pay_worded(g.item_asker(item, ability.controller), ability.object, cost("{3}"), countered_unless_paid(Target::Ability(serial)))? {
+        counter_target_ability(g, item, 0);
     }
     Ok(())
 }
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        ward::<3>("Ward {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)"),
-        ability(cost("{2}{U}").and(DISCARD_THIS), counter_target_spell_or_ability_unless_pays_3, "Channel — {2}{U}, Discard this card: Counter target spell or ability unless its controller pays {3}.")
+        triggers::ward::<3>("Ward {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)"),
+        // Channel (CR 207.2c): activated from a hand, discarding the card as a cost.
+        ability(cost("{2}{U}").and(DISCARD_THIS), counter_spell_or_ability_unless_pays, "Channel \u{2014} {2}{U}, Discard this card: Counter target spell or ability unless its controller pays {3}.")
             .targets(&[targets::SPELL_OR_ABILITY])
             .from(ZoneKind::Hand),
     ],

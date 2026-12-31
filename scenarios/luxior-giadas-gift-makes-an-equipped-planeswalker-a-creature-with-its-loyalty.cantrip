@@ -1,0 +1,84 @@
+# Luxior, Giada's Gift (CR 702.6e, 613.1d, 205.1a). "Equip planeswalker {1}" takes no creature that is no planeswalker, and "Equip {3}" no
+# planeswalker. On Ajani Goldmane for exactly {1}, he is a creature and no planeswalker, 0/0 with +1/+1 for each of his four loyalty
+# counters, and has lost his planeswalker type. His +1 may still be activated: 5/5, and Bot1 gains 2 life. He attacks for 5, having been
+# there since turn 1. Lightning Bolt's damage is marked on him and takes no loyalty (CR 120.3c, 120.3e). Moved to Ornithopter for exactly
+# {3}, Luxior leaves him a planeswalker with loyalty 5 once more, and the creature, which has no counters, as it was.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ajani Goldmane
+Luxior, Giada's Gift
+Ornithopter
+Gleemox
+Plains x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x14
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ajani Goldmane.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Luxior, Giada's Gift.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Luxior, Giada's Gift.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip planeswalker)
+! Bot1.Battlefield.Luxior, Giada's Gift.Activate(Bot1.Battlefield.Ajani Goldmane; Ability: Equip {3})
+? Bot1.Battlefield.Ajani Goldmane.Types = Planeswalker
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Luxior, Giada's Gift.Activate(Bot1.Battlefield.Ajani Goldmane; Ability: Equip planeswalker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Luxior, Giada's Gift.AttachedTo = Ajani Goldmane
+? Bot1.Battlefield.Ajani Goldmane.Types = Creature
+? Bot1.Battlefield.Ajani Goldmane.Power = 4
+? Bot1.Battlefield.Ajani Goldmane.Toughness = 4
+? Bot1.Battlefield.Ajani Goldmane.SummoningSick = false
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain 2 life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Ajani Goldmane.Power = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ajani Goldmane > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ajani Goldmane)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ajani Goldmane.Damage = 3
+? Bot1.Battlefield.Ajani Goldmane.Counters.Loyalty = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Luxior, Giada's Gift.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {3})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Luxior, Giada's Gift.AttachedTo = Ornithopter
+Bot1.Battlefield.Ajani Goldmane.Types = Planeswalker
+Bot1.Battlefield.Ajani Goldmane.Counters.Loyalty = 5
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

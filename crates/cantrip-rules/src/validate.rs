@@ -161,18 +161,13 @@ pub fn selection_verdict(game: &Game, request: &Request, selected: &[ObjectId]) 
             let verdict = as_asked(game, request, |q| select::judge(q, rule, &Choice { chooser: request.player, source, candidates: cards, selected }));
             (cards.clone(), verdict)
         }
-        // The slot's own count beside its rule (CR 601.2c): complete within `least` to `count`, and nothing addable past it.
-        RequestKind::ChooseTarget { candidates, least, count, together, .. } if together.is_some() => {
-            let objects: Vec<ObjectId> = candidates.iter().filter_map(|t| if let Target::Object(id) = *t { Some(id) } else { None }).collect();
+        // A choice of targets judged together, of its objects alone (`target_verdict`).
+        RequestKind::ChooseTarget { candidates, .. } | RequestKind::ChooseDividedTargets { candidates, .. } => {
             let chosen: Vec<Target> = selected.iter().map(|&c| Target::Object(c)).collect();
-            let judged = as_asked(game, request, |q| select::judge_targets(q, together.as_slice(), request.player, source, candidates, &chosen));
-            let n = selected.len();
-            let room = n < *count as usize;
-            let addable = Bits::of(objects.len(), |i| {
-                room && candidates.iter().position(|&t| t == Target::Object(objects[i])).is_some_and(|at| judged.addable.get(at))
-            });
-            let complete = among(&objects) && judged.complete && n >= *least as usize && n <= *count as usize;
-            (objects, Verdict { complete, addable })
+            let judged = target_verdict(game, request, &chosen)?;
+            let objects: Vec<ObjectId> = candidates.iter().filter_map(|t| if let Target::Object(id) = *t { Some(id) } else { None }).collect();
+            let addable = Bits::of(objects.len(), |i| candidates.iter().position(|&t| t == Target::Object(objects[i])).is_some_and(|at| judged.addable.get(at)));
+            (objects, Verdict { complete: judged.complete, addable })
         }
         // Harmonize's creature is up to one (CR 702.180a).
         RequestKind::TapToReduce { cards, .. } => {
@@ -188,6 +183,57 @@ pub fn selection_verdict(game: &Game, request: &Request, selected: &[ObjectId]) 
         let none = Bits::new(cards.len(), false);
         Some((cards, Verdict { complete: false, addable: none }))
     }
+}
+
+/// What is said of `selected`, targets chosen so far for a question whose targets are judged together (`Request`'s `ChooseTarget` or
+/// `ChooseDividedTargets`): whether they are an answer, and which candidates may be added to them (`Verdict::addable`, by their
+/// places among the candidates) - by the slot's own count (CR 601.2c-d), the rule of its targets together (`TargetSpec::together`)
+/// and what effects say must be among them (`Obliged`), the same check `check` makes of an answer. A target may be added only where some answer has it beside
+/// `selected`, if something is demanded of them. `None` for a question that asks nothing of its targets together, and any other.
+pub fn target_verdict(game: &Game, request: &Request, selected: &[Target]) -> Option<Verdict> {
+    let (candidates, source, least, most, together, obliged) = match &request.kind {
+        RequestKind::ChooseTarget { candidates, source, least, count, together, obliged, .. } => (candidates, *source, *least, *count, together.as_slice(), obliged),
+        RequestKind::ChooseDividedTargets { candidates, source, total, max_targets, optional, obliged, .. } => {
+            let most = if *max_targets == 0 { *total } else { (*max_targets).min(*total) };
+            (candidates, *source, u32::from(!*optional), most, &[][..], obliged)
+        }
+        _ => return None,
+    };
+    if together.is_empty() && obliged.is_none() {
+        return None;
+    }
+    let judged = as_asked(game, request, |q| select::judge_targets(q, together, request.player, source, candidates, selected));
+    let n = selected.len();
+    let among = distinct(selected) && selected.iter().all(|t| candidates.contains(t));
+    let mut verdict = Verdict { complete: among && judged.complete && n >= least as usize && n <= most as usize, addable: judged.addable };
+    if n >= most as usize {
+        verdict.addable = Bits::new(candidates.len(), false);
+    }
+    if among && let Some(demanded) = crate::target_demands::verdict(game, request, selected) {
+        verdict.complete &= demanded.complete;
+        verdict.addable.and(&demanded.addable);
+    }
+    Some(verdict)
+}
+
+/// The answer a player with nothing of their own in mind gives a question an effect demands something of the targets of (`Obliged`):
+/// the first candidate that may be added, until they are an answer - none, where that is one -, each with one of a total divided
+/// and the first with the rest. `None` for any other question.
+pub fn first_obliged_answer(game: &Game, request: &Request) -> Option<Answer> {
+    let (RequestKind::ChooseTarget { obliged: Some(_), candidates, .. } | RequestKind::ChooseDividedTargets { obliged: Some(_), candidates, .. }) = &request.kind else {
+        return None;
+    };
+    let mut chosen = Vec::new();
+    loop {
+        let verdict = target_verdict(game, request, &chosen)?;
+        if verdict.complete {
+            break;
+        }
+        chosen.push(candidates[verdict.addable.ones().next()?]);
+    }
+    let RequestKind::ChooseDividedTargets { total, .. } = &request.kind else { return Some(Answer::Targets(chosen)) };
+    let rest = total.saturating_sub(count_u32(chosen.len()));
+    Some(Answer::Divided(chosen.into_iter().enumerate().map(|(i, t)| (t, if i == 0 { rest + 1 } else { 1 })).collect()))
 }
 
 /// Whether `answer` fits `request` (exported as `check_answer`, for a scenario that shows an answer is refused).
@@ -233,6 +279,8 @@ pub fn check(game: &Game, request: &Request, answer: &Answer) -> Result<(), Reje
                 // The rule of the slot's targets together judges them as it judged each pick (`selection_verdict`).
                 let words: Vec<String> = together.as_slice().iter().filter(|p| !p.words.is_empty()).map(|p| p.worded(&|id| game.cards.get(CardId(id as u16)).name.to_string())).collect();
                 no(format!("targets that are not {} together (CR 601.2c)", words.join(", ")))
+            } else if let Err(words) = crate::target_demands::allows(game, request, targets) {
+                no(format!("targets that are not {words} together (CR 601.2c)"))
             } else {
                 Ok(())
             }
@@ -278,6 +326,8 @@ pub fn check(game: &Game, request: &Request, answer: &Answer) -> Result<(), Reje
                 if *optional { Ok(()) } else { no("the total must be divided among at least one target (CR 601.2d)") }
             } else if (*max_targets > 0 && shares.len() > *max_targets as usize) || shares.iter().any(|s| s.1 < 1) || sum > u64::from(*total) || (sum < u64::from(*total) && !*up_to) {
                 no(format!("the shares must each be at least 1 and add up to {}{total}", if *up_to { "at most " } else { "" }))
+            } else if let Err(words) = crate::target_demands::allows(game, request, &targets) {
+                no(format!("targets that are not {words} together (CR 601.2c)"))
             } else {
                 Ok(())
             }

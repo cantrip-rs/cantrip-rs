@@ -1,0 +1,45 @@
+# Commune with Spirits: "Look at the top four cards of your library. You may reveal an enchantment or land card from among
+# them and put it into your hand. Put the rest on the bottom of your library in a random order." The first cast sees Memnite,
+# Forest, Glorious Anthem and Shock: the creature can't be taken, the enchantment is. The second sees Shock, Forest, Shock,
+# Shock and takes the land.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Commune with Spirits
+Commune with Spirits
+Island x3
+Memnite
+Forest
+Glorious Anthem
+Shock
+Shock
+Forest
+Shock
+Shock
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Commune with Spirits.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Glorious Anthem)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Commune with Spirits.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Hand = Forest; Glorious Anthem; Island; Island; Island
+Bot1.Graveyard = Commune with Spirits; Commune with Spirits
+Bot1.Library.Count = 14

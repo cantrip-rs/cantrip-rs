@@ -157,8 +157,7 @@ pub(crate) fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWin
                     option.mana = Some(Mana::C);
                 }
             } else if def.any_color {
-                option.color_choices = colors_to_choose(cx, def, &Asker::ability(id, player, AbilityInstance { ability, acquisition: instance_nth(cx, id, &chars, index) }, by));
-                // With no color to choose it is still offered, and adds no mana (CR 106.5).
+                option.color_choices = named_colors(cx, id, player, &chars, index, ability, def, by);
             }
             options.push(option);
         }
@@ -176,54 +175,74 @@ pub(crate) fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWin
             }
         }
     }
-    // Mana abilities that function from the hand or the graveyard (CR 113.6, 605): Elvish Spirit Guide's and Jack-o'-Lantern's
-    // exile-this-card - no land's. A card has those it has there now: none in a graveyard under Yixlid Jailer.
-    for id in cards_with_mana(cx, player).filter(|_| !lands_only) {
-        let chars = cx.chars(id);
-        for (index, ability_ref) in chars.abilities().enumerate() {
-            let Some(a) = activated(cx, ability_ref) else { continue };
-            if !a.is_mana_ability()
-                || !window.allows(a)
-                || !cx.s().obj(id).zone.is(a.from)
-                || static_rules::activation_barred(cx, &forbidders, player, id, a)
-            {
-                continue;
-            }
-            if under_way.bars(cx, id, &chars, index, ability_ref, a) {
-                continue;
-            }
-            let _text = ability_text(cx, id, index);
-            let costed = Costed::Ability(id, ability_ref, None);
-            let cost = mana_activation_cost(cx, &changers, player, costed, a);
-            if !can_pay_other_as(cx, &cost_asker(cx, player, id, &chars, index, ability_ref, None, a, &cost), &cost, judged, Some(CostFor::ManaAbility)) {
-                continue;
-            }
-            let asker = Asker::ability(id, player, AbilityInstance { ability: ability_ref, acquisition: instance_nth(cx, id, &chars, index) }, None);
-            if a.condition.is_some_and(|condition| !condition(cx, &asker)) {
-                continue;
-            }
+    // Those of cards in the hand and the graveyard (CR 113.6, 605) - no land's.
+    if !lands_only {
+        card_mana_abilities(cx, player, true, None, window, &changers, &forbidders, &under_way, judged, |id, chars, index, ability, def, _| {
             // Offered whatever its mana cost (above).
             options.push(ActionOption {
-                restriction: a.restricted.map(|r| restriction_from(cx, id, r, None)),
-                color_choices: if a.any_color { colors_to_choose(cx, a, &asker) } else { ColorSet::NONE },
+                restriction: def.restricted.map(|r| restriction_from(cx, id, r, None)),
+                color_choices: if def.any_color { named_colors(cx, id, player, chars, index, ability, def, None) } else { ColorSet::NONE },
                 ..ActionOption::on(ActionKind::ActivateAbility, id, index as u8)
             });
-        }
+        });
     }
 }
 
-/// The cards in `player`'s hand, then those in their graveyard, printed with a mana ability that functions there (CR 113.6, 605.1a).
-pub(crate) fn cards_with_mana<'c>(cx: &'c Cx, player: PlayerId) -> impl Iterator<Item = ObjectId> + 'c {
-    let made_by = &cx.cards().card_mana;
-    cx.s().zone(Zone::hand(player)).iter().copied().chain(cx.s().graveyard_cards(player)).filter(|&id| made_by[cx.s().obj(id).card.0 as usize])
-}
-
-/// The colors `def`, a mana ability that adds mana of a color its controller chooses, lets them choose among now (CR 106.1a, 605.3b).
-fn colors_to_choose(cx: &Cx, def: &ActivatedDef, asker: &Asker) -> ColorSet {
+/// The colors the one who activates `def`, the `index`th ability of `id`, names one of ("add one mana of any color"). With no color
+/// to choose it is still offered, and adds no mana (CR 106.5).
+#[allow(clippy::too_many_arguments)]
+fn named_colors(cx: &Cx, id: ObjectId, player: PlayerId, chars: &Chars, index: usize, ability: AbilityRef, def: &ActivatedDef, by: Option<Linked>) -> ColorSet {
     match def.colors_from {
-        Some(from) => from(cx, asker),
+        Some(from) => from(cx, &Asker::ability(id, player, AbilityInstance { ability, acquisition: instance_nth(cx, id, chars, index) }, by)),
         None if def.colors.is_empty() => ColorSet(0b11111),
         None => def.colors,
+    }
+}
+
+/// The mana abilities `player` could activate now that function from the zone their card is in (CR 113.6, 605.1a): of the cards in
+/// their hand, where `hand` says those are known (Elvish Spirit Guide's "Exile this card from your hand"), and in their graveyard
+/// (Jack-o'-Lantern's), `skip` left out. Each is given to `each` with its source, its place among that card's abilities - one that
+/// has lost them has none (CR 613.1f) - and its cost, whose mana is not judged. Nothing but a look at the cards where none has one.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn card_mana_abilities(
+    cx: &Cx,
+    player: PlayerId,
+    hand: bool,
+    skip: Option<ObjectId>,
+    window: ManaWindow,
+    changers: &[ObjectId],
+    forbidders: &[ObjectId],
+    under_way: &UnderWay,
+    judged: Judged,
+    mut each: impl FnMut(ObjectId, &Chars, usize, AbilityRef, &'static ActivatedDef, &Cost),
+) {
+    let zones = hand.then(|| Zone::hand(player)).into_iter().chain([Zone::graveyard(player)]);
+    for &id in zones.flat_map(|zone| cx.s().zone(zone)) {
+        let obj = cx.s().obj(id);
+        if !cx.cards().card_mana[obj.card.0 as usize] || skip == Some(id) {
+            continue;
+        }
+        let chars = cx.chars(id);
+        for (index, ability) in chars.abilities().enumerate() {
+            let Some(def) = activated(cx, ability) else { continue };
+            if !def.is_mana_ability()
+                || !window.allows(def)
+                || !obj.zone.is(def.from)
+                || static_rules::activation_barred(cx, forbidders, player, id, def)
+                || under_way.bars(cx, id, &chars, index, ability, def)
+            {
+                continue;
+            }
+            let cost = mana_activation_cost(cx, changers, player, Costed::Ability(id, ability, None), def);
+            if !can_pay_other_as(cx, &cost_asker(cx, player, id, &chars, index, ability, None, def, &cost), &cost, judged, Some(CostFor::ManaAbility))
+                || def.condition.is_some_and(|condition| {
+                    !condition(cx, &Asker::ability(id, player, AbilityInstance { ability, acquisition: instance_nth(cx, id, &chars, index) }, None))
+                })
+            {
+                continue;
+            }
+            each(id, &chars, index, ability, def, &cost);
+        }
     }
 }
 
@@ -1098,9 +1117,8 @@ pub(crate) fn mana_activation_window(cx: &mut Cx, player: PlayerId, source: Obje
             }
         }
         // With nothing to activate it closes by itself: it is asked where there is a choice to make, a mana ability that can
-        // be activated - one that works from the hand or the graveyard included (Simian Spirit Guide's, Jack-o'-Lantern's).
-        // Whether it is asked then turns on what the hand holds; the owner ruled on 2026-12-06 (#3838) that this is not treated
-        // as a leak of it.
+        // be activated - one that works from the hand included (Simian Spirit Guide's). Whether it is asked then turns on
+        // what the hand holds; the owner ruled on 2026-12-06 (#3838) that this is not treated as a leak of it.
         if options.is_empty() { return Ok(()); }
         // Closing the window with mana still owed is for paying the rest some other way (convoke, delve, improvise,
         // waterbend: CR 601.2h); with none, there is nothing to close it for. With the mana covered, it is closed when the

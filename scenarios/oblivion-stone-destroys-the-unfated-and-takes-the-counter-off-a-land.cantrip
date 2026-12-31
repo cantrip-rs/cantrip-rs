@@ -1,0 +1,88 @@
+# Turn 1 puts a fate counter on Bot1's own Island. Turn 3 the Stone is sacrificed: every nonland permanent without a fate
+# counter is destroyed (both players' moxen, Grizzly Bears, a Chalice with a charge counter and no fate one), the indestructible
+# Darksteel Myr stays, the lands stay, and the fate counter comes off the Island.
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Sol Ring
+Oblivion Stone
+Island x14
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Darksteel Myr
+Everflowing Chalice
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Oblivion Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Oblivion Stone.Activate(Bot1.Battlefield.Island; Ability: Put)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Counters.Fate = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 0)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Oblivion Stone.Activate(Ability: Destroy)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Island.Counters.Fate = (absent)
+Bot1.Battlefield.Count = 1
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Darksteel Myr.Tapped = False
+Bot1.Graveyard.Count = 6

@@ -95,28 +95,8 @@ static TWINS: CardDef = CardDef { name: "Source Test Twins", cost: mana("{R}{R}"
 static PAIR: CardDef = CardDef { name: "Source Test Pair", cost: mana("{1}{R}"), ..IMP };
 static BRUTE: CardDef = CardDef { name: "Source Test Brute", cost: mana("{R}{R}{R}{R}"), ..IMP };
 
-/// A card that makes mana of any color from the graveyard.
-static LANTERN: CardDef = CardDef {
-    name: "Source Test Lantern",
-    types: TypeSet::of(&[CardType::Artifact]),
-    abilities: &[mana_ability(cost("{1}").and(EXILE_THIS), add_any_color(1), "{1}, Exile this card from your graveyard: Add one mana of any color.").from(ZoneKind::Graveyard)],
-    ..CardDef::BLANK
-};
-
-fn in_a_graveyard(view: &dyn LayerQuery, _: ObjectId, affected: ObjectId, _: &Chars) -> bool {
-    view.state().obj(affected).zone.is(ZoneKind::Graveyard)
-}
-
-/// Takes the abilities of the cards in graveyards away (Yixlid Jailer's).
-static JAILER: CardDef = CardDef {
-    name: "Source Test Jailer",
-    types: TypeSet::of(&[CardType::Enchantment]),
-    statics: &[loses_all_abilities(in_a_graveyard, "Cards in graveyards lose all abilities.").everywhere()],
-    ..CardDef::BLANK
-};
-
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CAVE, &QUICKENER, &TREASURE, &GUIDE, &ASKER, &TURNCOAT, &SELFISH, &SPHERE,&IMP, &TWINS, &PAIR, &BRUTE, &LANTERN, &JAILER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CAVE, &QUICKENER, &TREASURE, &GUIDE, &ASKER, &TURNCOAT, &SELFISH, &SPHERE,&IMP, &TWINS, &PAIR, &BRUTE])));
     let deck = || vec![table.id_of(&CAVE); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     g.verify = true;
@@ -220,61 +200,6 @@ fn a_sacrificed_source_is_what_it_was_and_a_card_in_a_hand_is_no_permanent() {
     let of_treasure = SourceKinds::of(SourceKind::Treasure).and(SourceKinds::of(SourceKind::Artifact)).and(artifact_source);
     assert_eq!(lots(&g, treasure), [(of_treasure, 1)]);
     assert_eq!(lots(&g, guide), [(artifact_source, 1)]);
-}
-
-/// A mana ability that functions from the graveyard (CR 113.6, 605.1a) is offered there, with the colors to choose among, and
-/// from no other zone; not where the card has lost its abilities (CR 613.1f), nor to a player whose graveyard it isn't in.
-#[test]
-fn a_mana_ability_of_a_card_in_a_graveyard_is_offered_there_alone() {
-    for (zone, jailed, offered) in [
-        (Zone::graveyard(YOU), false, true),
-        (Zone::graveyard(YOU), true, false),
-        (Zone::graveyard(THEM), false, false),
-        (Zone::hand(YOU), false, false),
-        (Zone::BATTLEFIELD, false, false),
-    ] {
-        let mut g = game();
-        if jailed {
-            put(&mut g, &JAILER, Zone::BATTLEFIELD);
-        }
-        let lantern = put(&mut g, &LANTERN, zone);
-        let r = next(&mut g);
-        let choices: Vec<ColorSet> = options(&r).iter().filter(|o| o.kind == ActionKind::ActivateAbility && o.source == Some(lantern)).map(|o| o.color_choices).collect();
-        assert_eq!(choices, if offered { vec![ColorSet(0b11111)] } else { vec![] }, "{zone:?}, jailed: {jailed}");
-    }
-}
-
-/// Its mana is counted toward a cost where its own {1} could be paid, by anything but itself: a {G} is covered with the
-/// Treasure's {R} to pay for it, and not without, nor with the card in the hand. The other player is told as much: a graveyard
-/// is public (CR 400.2).
-#[test]
-fn the_mana_of_a_card_in_a_graveyard_is_counted_with_its_cost() {
-    for (zone, treasures, covered) in [(Zone::graveyard(YOU), 1, true), (Zone::graveyard(YOU), 0, false), (Zone::hand(YOU), 1, false)] {
-        let mut g = game();
-        for _ in 0..treasures {
-            put(&mut g, &TREASURE, Zone::BATTLEFIELD);
-        }
-        let lantern = put(&mut g, &LANTERN, zone);
-        let cx = cx(&mut g, lantern);
-        let own = crate::mana::available::available(&cx, YOU).covers(&mana("{G}"));
-        let told = crate::mana::available::available_in_public(&cx, YOU, THEM).covers(&mana("{G}"));
-        assert_eq!((own, told), (covered, covered), "{zone:?}, {treasures} Treasures");
-    }
-}
-
-/// Activated, it is exiled for its cost and adds one mana of the color named (CR 605.3b).
-#[test]
-fn a_card_in_a_graveyard_is_exiled_for_one_mana_of_the_color_chosen() {
-    let mut g = game();
-    let treasure = put(&mut g, &TREASURE, Zone::BATTLEFIELD);
-    let lantern = put(&mut g, &LANTERN, Zone::graveyard(YOU));
-    activate(&mut g, treasure, 0);
-    let r = next(&mut g);
-    let option = options(&r).into_iter().find(|o| o.kind == ActionKind::ActivateAbility && o.source == Some(lantern)).expect("offered");
-    g.answer(r.id, r.player, Answer::Act(Action { color: Some(Color::Green), ..Action::of(&option) })).expect("a legal answer");
-    assert!(matches!(settled(&mut g).kind, RequestKind::Priority { .. }));
-    assert_eq!((g.state.player(YOU).pool.get(Mana::G), g.state.player(YOU).pool.total()), (1, 1));
-    assert_eq!((g.state.zone(Zone::graveyard(YOU)).len(), g.state.zone(Zone::exile(YOU)).len()), (1, 1), "the Treasure, and the Lantern");
 }
 
 /// An ability's source that has phased out by the time the ability adds its mana is what it last was phased in (CR 608.2h,

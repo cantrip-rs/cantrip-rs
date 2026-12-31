@@ -1,0 +1,61 @@
+# Stillmoon Cavalier: each {W/B} is paid with white or black mana: it gains flying with black, first strike with white and
+# gets +1/+0 with two black, until end of turn. Protection from white and from black: neither Swords to Plowshares nor
+# Terminate may target it (the Memnite is a legal target for both).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Stillmoon Cavalier
+Memnite
+Black Lotus
+Island
+Island x17
+
+[Bot2 Deck]
+Black Lotus
+Swords to Plowshares
+Terminate
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stillmoon Cavalier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Stillmoon Cavalier)
+! Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Stillmoon Cavalier)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Stillmoon Cavalier.Activate(Ability: flying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stillmoon Cavalier.Keywords = Flying
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Stillmoon Cavalier.Activate(Ability: first strike)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stillmoon Cavalier.Keywords = FirstStrike; Flying
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Stillmoon Cavalier.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stillmoon Cavalier.Power = 3
+? Bot1.Battlefield.Stillmoon Cavalier.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Stillmoon Cavalier.Power = 2
+Bot1.Battlefield.Stillmoon Cavalier.Keywords = (absent)
+Bot1.Battlefield.Stillmoon Cavalier.ProtectionFrom = Black; White
+Bot1.Battlefield.Stillmoon Cavalier.Subtypes = Knight; Zombie

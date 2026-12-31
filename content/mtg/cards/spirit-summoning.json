@@ -1,0 +1,6 @@
+{
+  "name": "Spirit Summoning",
+  "manaCost": "{1}{R/W}{R/W}",
+  "type": "Sorcery — Lesson",
+  "oracleText": "Create a 3/2 red and white Spirit creature token."
+}
