@@ -1,0 +1,62 @@
+# Bloodcrazed Socialite with two Blood tokens: its own, from entering on turn 3, and Blood Servitor's, from entering on turn 5.
+# Attacking on turn 5, Bot1 tries to sacrifice both for the attack trigger: refused, since the trigger sacrifices one Blood token
+# at most. Bot1 declines, both tokens stay, the Socialite stays 3/3, and Bot2 goes 20 to 17.
+[Bot1 Deck]
+Bloodcrazed Socialite
+Black Lotus
+Blood Servitor
+Swamp x3
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Bloodcrazed Socialite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Blood Servitor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodcrazed Socialite > Bot2)
+Bot1.Pass
+! Bot1.Choose(Blood Token#1; Blood Token#2)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Swamp; Swamp; Swamp; Bloodcrazed Socialite; Blood Servitor; Blood Token; Blood Token
+Bot1.Battlefield.Bloodcrazed Socialite.Power = 3
