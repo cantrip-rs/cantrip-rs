@@ -1,0 +1,11 @@
+{
+  "name": "Embermaw Hellion",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Hellion",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nIf another red source you control would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.",
+  "keywords": [
+    "Trample"
+  ]
+}
