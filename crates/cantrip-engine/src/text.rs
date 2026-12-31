@@ -418,6 +418,8 @@ mod tests {
             "Blue Mage's Cane | Spirit of the Whalaqee | label",
             "Boggart Mob | Champion a Goblin | rules text",
             "Breeches, Eager Pillager | Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn | rules text",
+            "Canoptek Wraith | Transdimensional Scout | label",
+            "Canoptek Wraith | Wraith Form | label",
             "Changeling Berserker | Champion a creature | rules text",
             "Changeling Hero | Champion a creature | rules text",
             "Changeling Titan | Champion a creature | rules text",
