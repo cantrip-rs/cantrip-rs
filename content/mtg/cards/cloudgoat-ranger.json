@@ -1,0 +1,8 @@
+{
+  "name": "Cloudgoat Ranger",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Giant Warrior Ranger",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, create three 1/1 white Kithkin Soldier creature tokens.\nTap three untapped Kithkin you control: This creature gets +2/+0 and gains flying until end of turn."
+}
