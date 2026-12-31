@@ -1,0 +1,50 @@
+# Magnus the Red: "for each creature token you control". Bot2 has two Goblin tokens from Krenko's Command and Bot1 a Treasure token from
+# Strike It Rich, an artifact and no creature. Neither makes Quick Study ({2}{U}) cheaper: Bot1's Mox Sapphire and the Treasure are two
+# mana, one too few.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Magnus the Red
+Strike It Rich
+Quick Study
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Krenko's Command
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Magnus the Red.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Krenko's Command.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Token#2.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+! Bot1.Hand.Quick Study.Cast(Mana: short)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Goblin Token#2.Power = 1
