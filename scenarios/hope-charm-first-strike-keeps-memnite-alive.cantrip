@@ -1,0 +1,49 @@
+# Hope Charm, first mode ({W}): target creature gains first strike until end of turn. Bot1's Memnite (1/1, cast on turn 1) gets
+# first strike on turn 3 and attacks; Bot2's Memnite (1/1) blocks. The first-strike damage step kills the blocker before it deals
+# damage, so Bot1's Memnite survives with no damage. Without first strike both would die.
+
+[Bot1 Deck]
+Plains
+Memnite
+Hope Charm
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hope Charm.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite.Damage = 0
