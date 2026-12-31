@@ -1,0 +1,80 @@
+# Treva's trigger is "you may pay {2}{W}. If you do, choose a color, then you gain 1 life for each permanent of that color" (CR 118.12,
+# 608.2d). Bot1 casts Treva (6 mana from four Moxen, Forest, Plains) on turn 3 and attacks with it on turn 5. Bot2's Savannah Lions is
+# white and can't block a flier. Treva deals 6 to Bot2 (20 to 14), and Bot1 pays {2}{W} with Plains, Forest and Mox Jet. Bot1 chooses
+# white: Treva and Savannah Lions are white, so Bot1 gains 2 (20 to 22). Moxen are colorless, so they don't count.
+
+[Bot1 Deck]
+Forest
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Treva, the Renewer
+Plains x16
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Treva, the Renewer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Treva, the Renewer > Bot2)
+! Bot2.Block(Savannah Lions > Treva, the Renewer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+Bot1.Colors(White)
+[T5 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 14

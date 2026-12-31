@@ -1,0 +1,81 @@
+# Treva's trigger is "you may pay {2}{W}. If you do, choose a color, then you gain 1 life for each permanent of that color" (CR 118.12,
+# 608.2d). Bot1 first tries to pay with exactly three mana that has no white (Forest, Mox Jet, Mox Emerald): {2}{W} is not paid, and the
+# refusal leaves the trigger unpaid. Then Bot1 taps Mox Pearl for white and pays. Bot1 chooses blue: only Treva is blue (Savannah
+# Lions is white), so Bot1 gains 1 (20 to 21).
+
+[Bot1 Deck]
+Forest
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Treva, the Renewer
+Plains x16
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Treva, the Renewer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Treva, the Renewer > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+Bot1.Colors(Blue)
+[T5 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 14
