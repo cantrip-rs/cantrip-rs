@@ -1,0 +1,40 @@
+# Royal Talon Fighter Jet cast with X = 1 enters with one +1/+1 counter and makes one Soldier. Coretapper puts a charge counter on it: that is
+# no +1/+1 counter, so when Memnite and the Soldier crew it and it attacks, it makes one Soldier more and not two.
+
+[Bot1 Deck]
+Black Lotus x2
+Royal Talon Fighter Jet
+Coretapper
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Royal Talon Fighter Jet.Cast(X: 1)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Coretapper.Cast
+[Bot1.Main2]
+? Bot1.Battlefield.Soldier Token.Power = 1
+? Bot1.Battlefield.Soldier Token#2 = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Coretapper.Activate(Bot1.Battlefield.Royal Talon Fighter Jet; Ability: {T})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Royal Talon Fighter Jet.Counters.Charge = 1
+Bot1.Battlefield.Royal Talon Fighter Jet.Activate(Tap: Memnite; Tap: Soldier Token)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Royal Talon Fighter Jet > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Royal Talon Fighter Jet.Power = 2
+Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Soldier Token#3 = (absent)

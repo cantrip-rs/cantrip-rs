@@ -1,0 +1,45 @@
+# Royal Talon Fighter Jet: "This Vehicle enters with X +1/+1 counters on it" (CR 614.1c, 122.1). Cast for X = 3 ({3}{W}{W}) on turn 3, it enters
+# with 3 counters, so its enters trigger makes three 1/1 white Soldier tokens (the number of counters on it).
+# Mox Sapphire stays untapped: X is exactly what was paid.
+[Bot1 Deck]
+Mox Pearl
+Plains
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Royal Talon Fighter Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Royal Talon Fighter Jet.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Royal Talon Fighter Jet.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Soldier Token#1.Power = 1
+? Bot1.Battlefield.Soldier Token#3.Subtypes = Soldier
+? Bot1.Battlefield.Count = 10
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+? Bot1.Battlefield.Royal Talon Fighter Jet.Keywords = Flying
