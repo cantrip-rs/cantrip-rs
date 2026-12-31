@@ -1,0 +1,8 @@
+{
+  "name": "Jirina Kudro",
+  "manaCost": "{1}{R}{W}{B}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Jirina Kudro enters, create a 1/1 white Human Soldier creature token for each time you've cast a commander from the command zone this game.\nOther Humans you control get +2/+0."
+}
