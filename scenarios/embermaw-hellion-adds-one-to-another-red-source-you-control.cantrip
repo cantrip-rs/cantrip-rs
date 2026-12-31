@@ -1,0 +1,40 @@
+# Embermaw Hellion: Bot1's Shock deals Bot2 3, colorless Memnite's combat damage stays 1, and the Hellion's own trample damage stays 4.
+# Bot2's Shock is no source Bot1 controls and deals Bot1 2.
+
+[Bot1 Deck]
+Black Lotus x2
+Embermaw Hellion
+Shock
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Embermaw Hellion.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Embermaw Hellion.Keywords = Trample
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Embermaw Hellion > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
