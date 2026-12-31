@@ -1,0 +1,11 @@
+{
+  "name": "Elsha, Threefold Master",
+  "manaCost": "{U}{R}{W}",
+  "type": "Legendary Creature — Djinn Monk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Trample\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhenever Elsha deals combat damage to a player, create that many 1/1 white Monk creature tokens with prowess.",
+  "keywords": [
+    "Trample"
+  ]
+}
