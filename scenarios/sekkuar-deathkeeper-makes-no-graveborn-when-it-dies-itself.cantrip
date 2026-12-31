@@ -1,0 +1,68 @@
+# Sek'Kuar, Deathkeeper: "another nontoken creature you control" - Sek'Kuar itself dying makes no Graveborn token.
+# Same setup as the other Sek'Kuar scenario through turn 5. Turn 7: Lightning Bolt deals 3 to Sek'Kuar (toughness 3), so it dies,
+# and no Graveborn token appears. Mountain Goat stays on the battlefield.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Forest
+Mox Sapphire
+Mox Pearl
+Sek'Kuar, Deathkeeper
+Lightning Bolt
+Mountain Goat
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mountain Goat.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sek'Kuar, Deathkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sek'Kuar, Deathkeeper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Graveborn Token = (absent)
+Bot1.Battlefield.Sek'Kuar, Deathkeeper = (absent)
+Bot1.Battlefield.Mountain Goat.Power = 1

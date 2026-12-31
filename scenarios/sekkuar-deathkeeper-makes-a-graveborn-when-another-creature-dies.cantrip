@@ -1,0 +1,73 @@
+# Sek'Kuar, Deathkeeper: "Whenever another nontoken creature you control dies, create a 3/1 black and red Graveborn creature token with haste."
+# Turn 1: Mox Sapphire and Mox Pearl, Swamp. Turn 3 draws Mountain Goat ({R}), cast with the Mountain. Turn 5: Forest, then Sek'Kuar
+# ({2}{B}{R}{G}) paid by Swamp, Mountain, Forest and the two moxen. Turn 7: Lightning Bolt kills Mountain Goat, another nontoken creature
+# you control, so one Graveborn token (3/1, black and red, haste) appears.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Forest
+Mox Sapphire
+Mox Pearl
+Sek'Kuar, Deathkeeper
+Lightning Bolt
+Mountain Goat
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mountain Goat.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sek'Kuar, Deathkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mountain Goat)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sek'Kuar, Deathkeeper.Power = 4
+Bot1.Battlefield.Graveborn Token.Power = 3
+Bot1.Battlefield.Graveborn Token.Toughness = 1
+Bot1.Battlefield.Graveborn Token.Colors = Black; Red
+Bot1.Battlefield.Graveborn Token.Keywords = Haste
+Bot1.Battlefield.Graveborn Token.Types = Creature
+Bot1.Battlefield.Mountain Goat = (absent)
