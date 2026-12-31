@@ -1,0 +1,40 @@
+# Hunted Dragon's trigger targets one opponent (CR 115.1): in a game of three Bot1 can't choose itself and chooses Bot3, who creates the
+# three Knights. Bot2 creates none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Hunted Dragon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hunted Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot3.Battlefield = Knight Token; Knight Token; Knight Token
+Bot2.Battlefield.Knight Token = (absent)
+Bot1.Battlefield.Knight Token = (absent)
