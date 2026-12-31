@@ -1,0 +1,47 @@
+# Pyromancer's Swath: a divided Forked Bolt's 1 and 1 become 3 and 3 (the ruling: each is increased by 2). Memnite is neither an
+# instant nor a sorcery: its combat damage stays 1. Bot2's Shock isn't Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Pyromancer's Swath
+Forked Bolt
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyromancer's Swath.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Forked Bolt.Cast
+Bot1.Divide(Bot2: 1; Phyrexian Walker: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot2.Graveyard = Phyrexian Walker
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16

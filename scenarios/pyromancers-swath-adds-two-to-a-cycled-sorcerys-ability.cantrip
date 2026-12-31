@@ -1,0 +1,31 @@
+# "An instant or sorcery source", not only a spell: cycled, Slice and Dice's ability deals 1 damage to each creature, and its source is a
+# sorcery card in the graveyard. With Pyromancer's Swath it is 3, and Phyrexian Walker dies.
+
+[Bot1 Deck]
+Black Lotus x2
+Pyromancer's Swath
+Slice and Dice
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyromancer's Swath.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Slice and Dice.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker
