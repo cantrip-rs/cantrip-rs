@@ -1,0 +1,63 @@
+# Angel's Grace, cast in response to Lightning Bolt at 3 life: with split second on the stack Bot2 may not cast Shock (CR 702.61b). The
+# Bolt then reduces Bot1's life to 1, and Shock at 1 leaves 1. Bump in the Night's loss of life is not damage: -2, and Bot1 can't lose this
+# turn. Below 1 life damage works as normal (the ruling): Shock takes it to -4. As the turn ends, Bot1 loses.
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Mox Pearl
+Angel's Grace
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Lightning Bolt
+Shock
+Shock
+Bump in the Night
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angel's Grace.Cast
+Bot1.Pass
+! Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+? Stack = Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 1
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 1
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bump in the Night.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = -2
+? Result = InProgress
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = -4
+? Result = InProgress
+
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Result = Bot2 won
+Bot1.LostTo = Life
+Bot1.Life = -4
