@@ -1,0 +1,44 @@
+# Ojutai's Command in answer to Lightning Bolt. The Bolt is no creature spell, so the third mode has no target and cannot be chosen;
+# with the second and fourth Bot1 gains 4 life, draws a card, and then takes the 3 damage (20 to 24 to 21).
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Ruby
+Ojutai's Command
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ojutai's Command.Cast
+! Bot1.Modes(3; 4)
+Bot1.Modes(2; 4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot1.Hand.Count = 3

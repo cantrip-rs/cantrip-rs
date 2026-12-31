@@ -1,0 +1,53 @@
+# Ojutai's Command, modes 3 (counter target creature spell) and 4 (draw a card). Bot1 keeps four lands untapped through turn 7.
+# On Bot2's turn 8 Bot2 casts a Memnite; Bot1 answers with Ojutai's Command while the Memnite is on the stack, tapping all four lands.
+# The Memnite is countered and Bot1 draws. Bot1 casts from six cards, draws, and ends with six; life totals stay at 20.
+
+[Bot1 Deck]
+Plains
+Island
+Plains
+Island
+Ojutai's Command
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ojutai's Command.Cast
+Bot1.Modes(3; 4)
+Bot1.Target(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Hand.Count = 6
