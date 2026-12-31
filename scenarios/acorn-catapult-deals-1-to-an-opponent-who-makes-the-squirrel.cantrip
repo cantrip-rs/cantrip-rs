@@ -1,0 +1,37 @@
+# Acorn Catapult: Bot1 pays {1} and taps it to deal 1 to Bot2. Bot2 is the player targeted, so Bot2 (not Bot1) creates the 1/1 Squirrel.
+# Bot2 goes 20 to 19.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Acorn Catapult
+Forest
+Forest x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Acorn Catapult.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Acorn Catapult.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Battlefield.Squirrel Token.Power = 1
+Bot1.Battlefield.Squirrel Token = (absent)
