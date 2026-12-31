@@ -567,6 +567,7 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
         let mut redraw = Vec::new();
         for p in undecided {
+            act_before_declaring(cx, p)?;
             // A player may mulligan until their opening hand would be zero cards (CR 103.5), as it is once their counted
             // mulligans are as many as their starting hand size: with no card left in it they keep, and are not asked.
             let answer = if cx.s().zone(Zone::hand(p)).is_empty() {
@@ -635,6 +636,26 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
     Ok(Flow::Done)
+}
+
+/// CR 103.5b: as `p` would declare whether they will take a mulligan, they may do what a card in their hand lets them "any time
+/// [they] could mulligan", and again with the hand it leaves them; then they declare. Two copies of a card offer the same, so
+/// one that is declined is not followed by the other.
+fn act_before_declaring(cx: &mut Cx, p: PlayerId) -> R<()> {
+    let mut declined: Vec<CardId> = Vec::new();
+    loop {
+        let offered = cx.s().zone(Zone::hand(p)).iter().find_map(|&id| {
+            let card = cx.s().obj(id).card;
+            cx.card(card).mulligan_time.filter(|_| !declined.contains(&card)).map(|action| (id, card, action))
+        });
+        let Some((id, card, action)) = offered else { return Ok(()) };
+        match cx.ask_rule(p, RequestKind::May { source: id, purpose: Purpose::Ask(action.ask) })? {
+            Some(Answer::Yes) => (action.act)(cx, id, p),
+            // Declined, or a player who has left, who does nothing more (CR 800.4a).
+            Some(_) => declined.push(card),
+            None => return Ok(()),
+        }
+    }
 }
 
 /// The end of taking a mulligan (CR 103.5): as many cards of the new hand as `p` has taken counted mulligans go on the bottom of

@@ -208,6 +208,7 @@ repeated, so the shuffle cannot matter.
 | --- | --- |
 | `Bot1.PlayFirst` · `Bot1.DrawFirst` | who takes the first turn, asked of the chooser (default: play first); `DrawFirst` hands it to the next seat, which in a duel is the other player |
 | `Bot1.Keep` · `Bot1.Mulligan` | keep the hand or take a mulligan (default: keep) |
+| `Bot1.Accept` · `Bot1.Decline` | before each time they keep or mulligan, whether to use a card of the hand that may be used any time they could mulligan (CR 103.5b, Serum Powder; default: decline) |
 | `Bot1.Choose(Island)` | the cards a mulligan puts on the bottom, the last named lowest (default: the first in hand): asked as the mulligan is taken, once every player has declared and the new hands are drawn, and before that player next keeps or mulligans |
 
 `[Handover Bot1.PlayFirst]` and `[Handover Bot1.Mulligan]` stop on those questions for the web client.

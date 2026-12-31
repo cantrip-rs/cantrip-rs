@@ -72,6 +72,10 @@ and then which of its miracle abilities with, says what they drew. To every othe
   that seat still thinking about what it was asked before: the others keep the view they were last sent and hear nothing until
   it is answered. Not if another seat sees the card drawn (a revealed hand), where there is nothing to hide.
 
+Whether to use a card that may be used any time its player could mulligan (CR 103.5b, Serum Powder) is asked as they come to
+declare, and is hidden the same way: to every other seat and the public it is that declaration (`poses_as_declaration`), and
+the declaration that follows it is told to nobody.
+
 A step that asks or follows such a question names in `"Silent"` the seats for which it changes nothing, `[2]`, and its
 `Public` part says `"Silent":true` for the public; absent otherwise. The server sends those nothing of the step
 (`GameSession.Publish`, `InPersonRelay`), not even the view again, since a message more is a question more. Their clocks say

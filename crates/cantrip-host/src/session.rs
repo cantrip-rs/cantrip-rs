@@ -29,6 +29,10 @@
 //! - asked of a draw step's own draw (`poses_as_stop`), the draw is told at once and the player is shown to have priority,
 //!   which is what one who has stopped in their draw step looks like.
 //!
+//! The same goes for a card that may be used any time its player could mulligan (CR 103.5b, Serum Powder), asked about as they
+//! come to declare: to everyone else that question is their declaration (`poses_as_declaration`), and the declaration that
+//! follows it is no step of its own.
+//!
 //! And a seat for which nothing has changed as such a question is asked or answered is named in the step's `Silent`, and is
 //! sent nothing, not even the same view again: a message more would say that there was one question more.
 
@@ -97,7 +101,7 @@ pub struct Session {
     /// The seat that gave the last answer, while the question outstanding follows from it: what the others may take it to be
     /// still answering (`Session::held`). None at a table playing a scenario, whose script answers between two steps.
     answered: Option<PlayerId>,
-    /// Whether the question the last step asked was a secret one (`asked_in_secret`).
+    /// Whether the question the last step asked was a secret one (`asked_in_secret`, `poses_as_declaration`).
     secret: bool,
     /// The mana abilities that can still be taken back (`cantrip_engine::undo`).
     undoable: Undo<Told>,
@@ -147,6 +151,16 @@ fn poses_as_stop(game: &Game) -> bool {
         && game.state.turn.step() == Step::Draw
         && game.state.agenda.last().is_some_and(|frame| {
             matches!(frame.kind, FrameKind::BeginStep) && frame.pending.as_ref().is_some_and(|r| r.player == game.state.turn.active && asked_in_secret(r))
+        })
+}
+
+/// Whether the question outstanding is whether to use a card of the hand as its player could mulligan (CR 103.5b): that it is asked
+/// says that they hold such a card, so to everyone else it is the declaration it comes before.
+fn poses_as_declaration(game: &Game) -> bool {
+    !game.is_over()
+        && game.state.agenda.last().is_some_and(|frame| frame.kind == FrameKind::Opening)
+        && game.pending().is_some_and(|r| {
+            matches!(r.kind, RequestKind::May { source, .. } if !game.state.player(r.player).kept && game.cards.get(game.obj(source).card).mulligan_time.is_some())
         })
 }
 
@@ -726,7 +740,8 @@ impl Session {
         let pending = self.pending();
         // A step that asks or follows a secret question: a seat it changes nothing for is not to learn that there was one.
         let secret = pending.as_ref().is_some_and(asked_in_secret);
-        let hushed = std::mem::replace(&mut self.secret, secret) || secret;
+        // One that poses as a declaration is told as that is; what follows it is not told.
+        let hushed = std::mem::replace(&mut self.secret, secret || poses_as_declaration(&self.game)) || secret;
         let unaware = |game: &Game, p: PlayerId| hushed && pending.as_ref().is_some_and(|r| !game.state.sees_as(p, r.player));
         let mut silent: Vec<i32> = Vec::new();
         let revealed: HashSet<ObjectId> = protos

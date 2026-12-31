@@ -5572,6 +5572,13 @@ delayed ability that triggers any number of times for as long as its subject sta
 
 ### Actions with an opening hand
 
+Mulligans are taken as CR 103.5 has it (`turn::opening`): the players who haven't kept declare in turn order, then every hand to be
+replaced is shuffled away and drawn again, then each of those players in turn order puts their cards on the bottom
+(`mulligan_to_the_bottom`), and the next round begins. Before a player declares they may do what a card in their hand lets them
+"any time [they] could mulligan" (CR 103.5b): `CardDef::mulligan_time` is its question and what it does, asked as a "you may" of that card
+(`act_before_declaring`), again for the hand it leaves. That the question is asked says what the hand holds, so the host shows it to
+the other seats as the declaration that follows it (`poses_as_declaration`).
+
 After the mulligans and before the first turn, each player in turn order takes the actions their opening hand allows (CR
 103.6; `turn::opening`). `CardDef::opening_hand` is a card that may begin the game on the battlefield (CR 103.6a: the
 Leylines, Gemstone Caverns). `CardDef::opening_reveal` is a card that may be revealed (CR 103.6b: the Chancellors, Sphinx of

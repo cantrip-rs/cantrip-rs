@@ -5058,6 +5058,18 @@ pub struct OpeningHandAction {
 /// source is the revealed card and its controller the player who revealed it (CR 603.7g), wherever the card is by then.
 pub type OpeningHandReveal = fn(&mut dyn Game, ObjectId, PlayerId);
 
+/// "Any time you could mulligan and this card is in your hand, you may [action]" (CR 103.5b): an action a player may take as they
+/// would declare whether they will take a mulligan, after which they still declare. The core asks before each declaration,
+/// again for the hand the action leaves; it is no mulligan, and changes neither how many the player has taken nor what they
+/// put on the bottom.
+#[derive(Clone, Copy)]
+pub struct MulliganTimeAction {
+    /// The question, in the card's words.
+    pub ask: &'static Question,
+    /// What it does, given the card and the player whose hand it is in.
+    pub act: fn(&mut dyn Game, ObjectId, PlayerId),
+}
+
 /// A player's starting deck, as a companion's condition reads it (CR 702.139b): their deck once any sideboard cards are set
 /// aside (CR 103.2a), before it is shuffled into their library.
 pub struct StartingDeck<'a> {
@@ -5410,6 +5422,8 @@ pub struct CardDef {
     pub opening_hand: Option<OpeningHandAction>,
     /// What revealing it from an opening hand does (CR 103.6b): the Chancellors, Sphinx of Foresight.
     pub opening_reveal: Option<OpeningHandReveal>,
+    /// What it may do from a hand any time its player could mulligan (CR 103.5b): Serum Powder.
+    pub mulligan_time: Option<MulliganTimeAction>,
     /// Its companion ability's condition (CR 702.139a), which functions outside the game: the core asks it before the game
     /// begins of the card in its owner's sideboard (CR 103.2b). None for a card without companion.
     pub companion: Option<CompanionCondition>,
@@ -5942,6 +5956,7 @@ impl CardDef {
         granted_miracles: &[],
         opening_hand: None,
         opening_reveal: None,
+        mulligan_time: None,
         companion: None,
         back: None,
         flip: None,
