@@ -1,0 +1,42 @@
+# Undercity Informer: {1}, sacrifice a creature (Memnite, over the Informer itself). Bot2 reveals from the top until a land
+# card: two Memnites and a Forest go to its graveyard, and the Island under them stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Undercity Informer
+Swamp x16
+
+[Bot2 Deck]
+Island x7
+Memnite x2
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Undercity Informer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Undercity Informer.Activate(Bot2)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Undercity Informer
+Bot1.Battlefield.Undercity Informer.Power = 2
+Bot1.Battlefield.Undercity Informer.Toughness = 3
+Bot1.Battlefield.Undercity Informer.Subtypes = Human; Rogue
+Bot2.Graveyard.Count = 3
+Bot2.Library.Count = 10
+Bot2.Library.Top = Island
+Bot1.Library.Count = 13

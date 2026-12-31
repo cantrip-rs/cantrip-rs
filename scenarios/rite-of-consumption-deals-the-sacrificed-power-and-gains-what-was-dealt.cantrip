@@ -1,0 +1,52 @@
+# Rite of Consumption sacrifices Elite Vanguard (2/1) with Furnace of Rath out: 2 damage is dealt as 4, and Bot1 gains the 4 dealt.
+# A second Rite sacrificing Phyrexian Walker (0/3) deals nothing and gains nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Jet
+Elite Vanguard
+Phyrexian Walker
+Furnace of Rath
+Rite of Consumption
+Rite of Consumption
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Furnace of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Rite of Consumption.Cast(Bot2)
+Bot1.Choose(Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Life = 24
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Rite of Consumption.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Graveyard = Rite of Consumption; Phyrexian Walker; Rite of Consumption; Elite Vanguard; Black Lotus

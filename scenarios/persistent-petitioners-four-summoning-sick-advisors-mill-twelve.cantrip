@@ -1,0 +1,55 @@
+# Persistent Petitioners: "{1}, {T}: Target player mills a card. Tap four untapped Advisors you control: Target player mills twelve
+# cards." Three untapped Petitioners aren't enough; the fourth, cast that turn like the others, completes the four (the ruling,
+# CR 302.6). On turn 3 one of them mills Bot1 a card for {1}.
+
+[Bot1 Deck]
+Black Lotus x3
+Persistent Petitioners x4
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Hand.Persistent Petitioners.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Persistent Petitioners.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Persistent Petitioners.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Persistent Petitioners.Activate(Ability: Tap four; Cost: short)
+Bot1.Hand.Persistent Petitioners.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Persistent Petitioners.Activate(Bot2; Ability: Tap four)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 12
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Persistent Petitioners#1.Activate(Bot1; Ability: {1})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 13
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Persistent Petitioners#1.Tapped = true
+Bot1.Battlefield.Persistent Petitioners#2.Tapped = false
+Bot1.Battlefield.Persistent Petitioners#2.Power = 1
+Bot1.Battlefield.Persistent Petitioners#2.Toughness = 3
+Bot1.Battlefield.Persistent Petitioners#2.Subtypes = Advisor; Human

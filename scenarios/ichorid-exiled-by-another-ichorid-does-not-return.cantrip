@@ -1,0 +1,36 @@
+# Two Ichorids in the graveyard and no other black creature card (the ruling): the first ability to resolve exiles the other
+# Ichorid and returns itself; the exiled one's ability does nothing.
+
+[Bot1 Deck]
+Island
+Careful Study
+Island
+Island
+Island
+Island
+Island
+Ichorid
+Ichorid
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ichorid#1; Ichorid#2)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ichorid)
+[T5 Bot1.Main1]
+
+[Expect]
+Exile = Ichorid
+Bot1.Battlefield.Ichorid.Keywords = Haste
+Bot1.Graveyard = Careful Study

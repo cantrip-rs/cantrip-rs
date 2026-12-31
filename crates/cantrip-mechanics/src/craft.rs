@@ -6,8 +6,9 @@
 //! A card with craft lists `ability(cost, materials, text)` among its `abilities`, its materials one of the constants
 //! here or `materials(..)` for its own. The exile of the materials is a part of the cost the core pays as any other
 //! (`EXACTLY`, `OR_MORE`, or a card's own that names them one by one, `one_by_one`): chosen as the cost is paid (CR 601.2h by
-//! way of 602.2b) and exiled together with the source, the cost's "exile this permanent" with them (`PayPart::crafts`), so a
-//! craft ability on the stack has nothing left to exile, and a source gone in response is impossible - it went as the cost
+//! way of 602.2b), all of them exiled at once. "Exile this permanent" is another cost, paid before or after it as any two costs
+//! are (CR 601.2h: "in any order"): two events, so "whenever one or more permanents you control leave the battlefield" sees each.
+//! A craft ability on the stack has nothing left to exile, and a source gone in response is impossible - it went as the cost
 //! was paid.
 
 use cantrip_api::pay::{Act, Does, PayPart, PayParts, PayRule, Payment, Slot, Take, Zones};
@@ -36,15 +37,9 @@ pub struct MaterialPart {
     pub quality: &'static str,
 }
 
-/// Whether `id` is still the object it was, anywhere but gone (CR 400.7).
-fn live(q: &dyn Query, id: ObjectId) -> bool {
-    let o = q.obj(id);
-    o.became.is_none() && !o.zone.is(ZoneKind::Gone)
-}
-
 /// What craft may exile as its materials (CR 702.167a): the permanents the payer controls, then the cards in their graveyard
 /// (a token put there is no card, and ceases to exist there, CR 111.7, 704.5d), that pass the materials' filter; the source
-/// apart, exiled as itself and not as a material, and what another part took (CR 118.3).
+/// apart, exiled by its own cost and not as a material, and what another part took (CR 118.3).
 fn candidates(q: &dyn Query, p: &Payment) -> Vec<ObjectId> {
     let source = p.asker.source;
     let mut from = p.permanents(q);
@@ -53,29 +48,13 @@ fn candidates(q: &dyn Query, p: &Payment) -> Vec<ObjectId> {
     from
 }
 
-/// Exiles the source and the materials chosen, from the battlefield and the graveyard, all at once (CR 601.2h): the source
-/// first, so the history holds it and then the materials. What the materials are now; `None` where the source is no longer
-/// there to go with them (one a mana ability moved while paying can't be exiled, CR 601.2h), which takes the activation back.
-fn exile_with_source(g: &mut dyn Game, p: &Payment, chosen: &[ObjectId]) -> Result<Option<Vec<ObjectId>>, Suspend> {
-    let source = p.asker.source;
-    if !live(g, source) {
-        return Ok(None);
-    }
-    let all: Vec<ObjectId> = std::iter::once(source).chain(chosen.iter().copied()).collect();
-    let mut now = g.exile_all(&all);
-    let source_now = g.found_all_after_move(source);
-    now.retain(|id| !source_now.contains(id));
-    Ok(Some(now))
-}
-
-/// The part of craft's cost that exiles the materials, and the source with them (CR 702.167a): `count` of them, never fewer,
+/// The part of craft's cost that exiles the materials, together (CR 702.167a): `count` of them, never fewer,
 /// always asked, even where the choice is forced. A card's own materials named one by one take its `takes` (`one_by_one`).
 const RULE: PayRule = PayRule {
     does: Does::new(Act::Remove, Zones::BATTLEFIELD.and(Zones::GRAVEYARD), Zones::EXILE),
     takes: |q, p| Take { from: candidates(q, p), rule: p.exactly(p.n).called(p.called()), slots: Vec::new() },
-    able: |q, p| live(q, p.asker.source),
-    pay: exile_with_source,
-    words: |q, p| format!("Exile {} and craft materials", q.chars(p.asker.source).name),
+    pay: |g, _, chosen| Ok(Some(g.exile_all(chosen))),
+    words: |_, _| "Exile craft materials".into(),
     told: Some((CostPaymentKind::Exile, Purpose::Craft)),
     ..PayRule::NOTHING
 };

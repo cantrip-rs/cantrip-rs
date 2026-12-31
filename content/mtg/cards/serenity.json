@@ -1,0 +1,6 @@
+{
+  "name": "Serenity",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, destroy all artifacts and enchantments. They can't be regenerated."
+}

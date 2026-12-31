@@ -1,0 +1,11 @@
+{
+  "name": "Argentum Masticore",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Phyrexian Masticore",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "First strike, protection from multicolored\nAt the beginning of your upkeep, sacrifice this creature unless you discard a card. When you discard a card this way, destroy target nonland permanent an opponent controls with mana value less than or equal to the mana value of the discarded card.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

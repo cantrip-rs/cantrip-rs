@@ -1,0 +1,11 @@
+{
+  "name": "Qasali Ambusher",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Cat Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Reach\nIf a creature is attacking you and you control a Forest and a Plains, you may cast this creature without paying its mana cost and as though it had flash.",
+  "keywords": [
+    "Reach"
+  ]
+}

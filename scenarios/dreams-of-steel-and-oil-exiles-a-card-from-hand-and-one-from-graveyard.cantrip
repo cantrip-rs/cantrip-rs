@@ -1,0 +1,45 @@
+# Dreams of Steel and Oil: Bot2 reveals its hand. Bot1 must choose an artifact or creature card from it (Sol Ring), then one
+# from Bot2's graveyard (Memnite over the Black Lotus; the Lightning Bolt there is neither), and both are exiled.
+
+[Bot1 Deck]
+Swamp
+Dreams of Steel and Oil
+Island x18
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Memnite
+Lightning Bolt
+Sol Ring
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dreams of Steel and Oil.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Island)
+Bot1.Choose(Sol Ring)
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+
+[Expect]
+Exile = Memnite; Sol Ring
+Bot2.Graveyard = Lightning Bolt; Black Lotus
+Bot2.Hand.Count = 3
+Stack.Count = 0

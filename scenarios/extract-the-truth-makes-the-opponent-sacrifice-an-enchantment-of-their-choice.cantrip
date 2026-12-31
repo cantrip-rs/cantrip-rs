@@ -1,0 +1,48 @@
+# Extract the Truth, second mode: Bot2 chooses which of its two enchantments to sacrifice; its artifact is no choice.
+
+[Bot1 Deck]
+Black Lotus
+Extract the Truth
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Glorious Anthem
+Intangible Virtue
+Sol Ring
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Intangible Virtue.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Extract the Truth.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Mox Pearl)
+Bot2.Choose(Intangible Virtue)
+
+[Expect]
+Bot2.Battlefield = Glorious Anthem; Mox Emerald; Mox Pearl
+Bot2.Graveyard = Intangible Virtue; Black Lotus
+Stack.Count = 0

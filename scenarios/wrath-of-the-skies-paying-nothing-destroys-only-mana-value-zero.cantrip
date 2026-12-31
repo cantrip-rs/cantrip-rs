@@ -1,0 +1,40 @@
+# Wrath of the Skies paying no {E} (the ruling): X is 1 but nothing is paid, so only mana value 0 goes - the Ornithopter and
+# a Mox - and the mana value 2 Bears stays; Bot1 keeps the energy.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Wrath of the Skies
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wrath of the Skies.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Mox Pearl = (absent)

@@ -1,6 +1,6 @@
 # CR 103.5c and RX-6 (docs/rules-exceptions.md): the cap is seven counted mulligans, and the first mulligan of a
-# multiplayer game is free, so in a game of three Bot1 is asked an eighth time, mulligans, and then keeps without being
-# asked again, putting all seven on the bottom. Each deck is a single card over and over, so the shuffles cannot change
+# multiplayer game is free, so in a game of three Bot1 is asked an eighth time, mulligans, puts all seven on the bottom,
+# and then keeps without being asked again. Each deck is a single card over and over, so the shuffles cannot change
 # what is expected.
 
 [Opening]

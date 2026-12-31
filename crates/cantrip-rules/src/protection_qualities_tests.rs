@@ -1,7 +1,7 @@
 //! Protection from a creature type and from a mana value (CR 702.16a-f): what the creature that has it can't be - the target of,
 //! equipped by, blocked by, dealt damage by - judged against a source of that type or of that mana value, over test cards. The
 //! Equipment path (CR 702.16d) is here because no printed Equipment is a creature type that a printed protection names. Those
-//! qualities, protection from colored spells and protection from multicolored granted by a resolved effect in layer 6 are here
+//! qualities, protection from colored spells and protection from a number of colors granted by a resolved effect in layer 6 are here
 //! too (Concerted Effort).
 
 use crate::{Game, Setup};
@@ -202,19 +202,41 @@ fn losing_all_abilities_takes_granted_protection_from_a_subtype_a_mana_value_and
 }
 
 #[test]
-fn protection_from_multicolored_covers_two_or_more_colors_and_goes_with_all_abilities() {
+fn protection_from_a_number_of_colors_covers_the_sources_of_it_and_goes_with_all_abilities() {
+    use ProtectionQuality::{Colorless, Monocolored, Multicolored};
     let mut game = game();
-    let bear = put(&mut game, &PLAIN_CREATURE, 0);
-    let lost = put(&mut game, &PLAIN_CREATURE, 0);
     let sources = [&PLAIN_CREATURE, &ONE_COLOR, &TWO_COLORS, &FIVE_COLORS].map(|def| put(&mut game, def, 1));
-    grant(&mut game, bear, EffectKind::ProtectionFromMulticolored);
-    grant(&mut game, lost, EffectKind::ProtectionFromMulticolored);
-    grant(&mut game, lost, EffectKind::LoseAllAbilities);
+    // From colorless, from one color, from two colors, from five colors (CR 105.2a-c).
+    let cases: [(&[ColorCounts], [bool; 4]); 5] = [
+        (&[], [false, false, false, false]),
+        (&[ColorCounts::COLORLESS], [true, false, false, false]),
+        (&[ColorCounts::MONOCOLORED], [false, true, false, false]),
+        (&[ColorCounts::MULTICOLORED], [false, false, true, true]),
+        // Two abilities, each adding its own (CR 702.16g).
+        (&[ColorCounts::COLORLESS, ColorCounts::MULTICOLORED], [true, false, true, true]),
+    ];
+    let given = cases.map(|(counts, _)| {
+        let [kept, lost] = [0, 1].map(|_| put(&mut game, &PLAIN_CREATURE, 0));
+        for &c in counts {
+            grant(&mut game, kept, EffectKind::ProtectionFromColorCounts(c));
+            grant(&mut game, lost, EffectKind::ProtectionFromColorCounts(c));
+        }
+        grant(&mut game, lost, EffectKind::LoseAllAbilities);
+        (kept, lost)
+    });
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
-    assert!(q.chars(bear).has_protection() && !q.chars(lost).has_protection(), "CR 613.1f: what is granted before the loss goes with it");
-    let judged = sources.map(|source| q.chars(bear).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1)));
-    assert_eq!(judged, [false, false, true, true], "colorless, one color, two colors, five colors (CR 105.2)");
+    for ((kept, lost), (counts, expected)) in given.into_iter().zip(cases) {
+        assert_eq!(q.chars(kept).has_protection(), !counts.is_empty(), "{counts:?}");
+        assert!(!q.chars(lost).has_protection(), "CR 613.1f: what is granted before the loss goes with it");
+        let judged = sources.map(|source| q.chars(kept).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1)));
+        assert_eq!(judged, expected, "{counts:?} from colorless, one color, two colors, five colors (CR 105.2)");
+        // Each is a quality of its own (CR 702.16h), what a prevention effect is told apart by.
+        let qualities = sources.map(|source| q.chars(kept).protections_from(&q.chars(source), q.mana_value(source), PlayerId(1)));
+        for ((found, covered), quality) in qualities.into_iter().zip(expected).zip([Colorless, Monocolored, Multicolored, Multicolored]) {
+            assert_eq!(found, if covered { vec![quality] } else { vec![] }, "{counts:?}");
+        }
+    }
 }
 
 #[test]

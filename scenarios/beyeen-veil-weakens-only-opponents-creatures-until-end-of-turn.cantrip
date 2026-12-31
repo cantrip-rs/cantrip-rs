@@ -1,0 +1,58 @@
+# Beyeen Veil: -2/-0 to Bot2's Hill Giant, not to Bot1's Grizzly Bears, nor to a creature that arrives after it resolves; over at
+# the end of the turn. Its land face, Beyeen Coast, enters tapped and adds {U}.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Mox Sapphire
+Mox Ruby
+Beyeen Veil
+Beyeen Veil
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Beyeen Veil.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Hand.Beyeen Veil.Play(Ability: back face)
+? Bot1.Battlefield.Beyeen Coast.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Beyeen Coast.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Beyeen Coast.Types = Land

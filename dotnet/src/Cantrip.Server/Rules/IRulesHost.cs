@@ -45,13 +45,14 @@ public interface IRulesHost : IDisposable
 
     /// <summary>
     /// What the rule of an outstanding choice of cards says of the cards a seat has <paramref name="selected"/> so far
-    /// (docs/host-protocol.md, "Checking a selection"): whether they are an answer, and which may be added. Nothing advances.
+    /// (docs/host-protocol.md, "Checking a selection"): whether they are an answer, and which may be added. For a choice of targets
+    /// <paramref name="players"/> are the players among them. Nothing advances.
     /// </summary>
     /// <exception cref="RulesRejectedException">
     /// The request is not outstanding (<see cref="ErrorCode.StaleReply"/>), not the seat's, not a choice of cards, or a card
     /// is unknown to the seat.
     /// </exception>
-    SelectionVerdictView CheckSelection(int requestId, int seat, IReadOnlyList<ViewHandle> selected) =>
+    SelectionVerdictView CheckSelection(int requestId, int seat, IReadOnlyList<ViewHandle> selected, IReadOnlyList<int> players) =>
         throw new RulesRejectedException(ErrorCode.IllegalAnswer, "this rules host judges no selections.");
 
     /// <summary>

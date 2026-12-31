@@ -1,0 +1,35 @@
+# Primeval Titan's "you may search" declined (CR 608.2d): nothing is searched or shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Primeval Titan
+Island
+Island
+Island
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primeval Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot1.Battlefield.Primeval Titan.Power = 6

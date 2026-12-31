@@ -1,0 +1,5 @@
+{
+  "name": "Skyline Cascade",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nWhen this land enters, target creature an opponent controls doesn't untap during its controller's next untap step.\n{T}: Add {U}."
+}

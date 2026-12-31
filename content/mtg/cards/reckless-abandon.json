@@ -1,0 +1,6 @@
+{
+  "name": "Reckless Abandon",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nReckless Abandon deals 4 damage to any target."
+}

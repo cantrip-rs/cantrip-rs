@@ -1,0 +1,25 @@
+# Of One Mind with two creatures of Bot1's, neither of them a Human (Memnite and Ornithopter): no reduction, so {U} alone is
+# short.
+
+[Bot1 Deck]
+Mox Sapphire
+Memnite
+Ornithopter
+Of One Mind
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Of One Mind.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Mana = {U}

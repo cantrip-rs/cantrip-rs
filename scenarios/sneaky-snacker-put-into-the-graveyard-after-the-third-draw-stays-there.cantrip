@@ -1,0 +1,31 @@
+# CR 603.6, 603.2: Ancestral Recall draws Bot1's first three cards of the turn while Sneaky Snacker is in hand; Careful
+# Study then draws the fourth and fifth and discards it. The third draw is past, so it stays in the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Careful Study
+Sneaky Snacker
+Ancestral Recall
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Choose(Sneaky Snacker; Island#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Sneaky Snacker = (absent)
+Bot1.Graveyard.Count = 4

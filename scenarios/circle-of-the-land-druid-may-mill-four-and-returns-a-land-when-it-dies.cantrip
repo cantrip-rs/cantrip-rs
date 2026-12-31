@@ -1,0 +1,52 @@
+# Circle of the Land Druid: cast for {1}{G} off a Black Lotus. Its "you may mill four cards" is accepted (Forest, Memnite,
+# Island, Sol Ring). Bot1 kills it with Lightning Bolt, and "Natural Recovery" returns a land card of its graveyard to hand:
+# Forest is chosen over Island, and Memnite and Sol Ring are no targets.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Circle of the Land Druid
+Lightning Bolt
+Plains x3
+Forest
+Memnite
+Island
+Sol Ring
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Circle of the Land Druid.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Graveyard.Count = 5
+? Bot1.Battlefield.Circle of the Land Druid.Subtypes = Druid; Gnome
+? Bot1.Battlefield.Circle of the Land Druid.Power = 1
+? Bot1.Battlefield.Circle of the Land Druid.Toughness = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Circle of the Land Druid)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Memnite)
+! Bot1.Target(Sol Ring)
+Bot1.Target(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Plains; Plains; Plains
+Bot1.Graveyard.Count = 6
+Bot1.Library.Count = 8
+Bot1.Battlefield = Mox Ruby
+Bot2.Graveyard =

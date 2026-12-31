@@ -1,0 +1,49 @@
+# Bridge from Below: Bot2 takes control of Bot1's Memnite (Act of Treason) and then kills it. It is put into Bot1's graveyard,
+# so the first ability makes a Zombie and the second does not exile the Bridge (the ruling).
+
+[Bot1 Deck]
+Mox Jet
+Memnite
+Entomb
+Island x4
+Bridge from Below
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Act of Treason
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bridge from Below)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Graveyard.Count = 3
+Exile =
+Stack.Count = 0

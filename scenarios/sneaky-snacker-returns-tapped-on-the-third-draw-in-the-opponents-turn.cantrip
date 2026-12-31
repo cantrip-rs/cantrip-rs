@@ -1,0 +1,35 @@
+# CR 121.1, 113.6m: Sneaky Snacker is discarded to Careful Study (draws 1 and 2 of turn 1). On Bot2's turn Bot1 casts
+# Ancestral Recall: its three cards are Bot1's first, second and third of that turn, so the Snacker comes back tapped, flying.
+
+[Bot1 Deck]
+Mox Sapphire
+Careful Study
+Sneaky Snacker
+Ancestral Recall
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Choose(Sneaky Snacker; Island#1)
+? Bot1.Battlefield.Sneaky Snacker = (absent)
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sneaky Snacker.Tapped = true
+Bot1.Battlefield.Sneaky Snacker.Keywords = Flying
+Bot1.Battlefield.Sneaky Snacker.Power = 2
+Bot1.Battlefield.Sneaky Snacker.Toughness = 1

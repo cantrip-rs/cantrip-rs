@@ -1,0 +1,56 @@
+# Sanctum Prelate with 0 chosen (CR 107.1b): a Mox, a mana value 0 noncreature, can't be cast; a mana value 0 creature can.
+# Bot2's Clone of it chooses its own number (CR 614.12a), 1, so Bot1's Lightning Bolt can't be cast either.
+
+[Bot1 Deck]
+Black Lotus
+Sanctum Prelate
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Clone
+Mox Ruby
+Ornithopter
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanctum Prelate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+[T2 Bot2.Main1]
+! Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Sanctum Prelate)
+Bot2.Number(1)
+[T9 Bot1.Main1]
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Sanctum Prelate.ChosenNumber = 1
+Bot1.Battlefield.Sanctum Prelate.ChosenNumber = 0

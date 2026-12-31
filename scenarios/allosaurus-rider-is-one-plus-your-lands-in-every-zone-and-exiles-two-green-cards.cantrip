@@ -1,0 +1,38 @@
+# Allosaurus Rider (CR 118.9, 604.3): it can't be cast by exiling one green card (the Rider itself doesn't count, the Bolt is
+# red); with the drawn Elves it can. Its P/T is 1 plus Bot1's lands - in the hand too - and Bot2's lands don't count.
+
+[Bot1 Deck]
+Allosaurus Rider
+Grizzly Bears
+Lightning Bolt
+Forest
+Island
+Island
+Island
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+? Bot1.Hand.Allosaurus Rider.Power = 2
+? Bot1.Hand.Allosaurus Rider.Toughness = 2
+! Bot1.Hand.Allosaurus Rider.Cast(Ability: Exile; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Allosaurus Rider.Cast(Ability: Exile)
+Bot1.Choose(Grizzly Bears; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears; Llanowar Elves
+Bot1.Battlefield.Allosaurus Rider.Power = 3
+Bot1.Battlefield.Allosaurus Rider.Toughness = 3
+Bot1.Mana =

@@ -13,8 +13,11 @@ mod mana;
 mod pay;
 mod permissions;
 mod special;
+mod target_demands;
 mod targets;
 mod x_rules;
+#[cfg(test)]
+mod on_threads;
 #[cfg(test)]
 mod computed_x_tests;
 #[cfg(test)]
@@ -123,6 +126,8 @@ mod library_visibility_tests;
 mod mana_under_way_tests;
 #[cfg(test)]
 mod covered_window_tests;
+#[cfg(test)]
+mod graveyard_mana_tests;
 mod hand_visibility;
 #[cfg(test)]
 mod hand_visibility_tests;
@@ -626,6 +631,8 @@ mod command_zone_tests;
 #[cfg(test)]
 mod command_zone_cost_tests;
 #[cfg(test)]
+mod stack_cost_tests;
+#[cfg(test)]
 mod way_cost_change_tests;
 mod validate;
 
@@ -635,8 +642,8 @@ use cantrip_state::{Frame, FrameKind, Mark, Rng, SecretChoice};
 pub use advice::{activation_alternative, activation_costs, cast_face_of, cast_total, describe, lasting_way_text, granted_cast_cost, life_for_cast, option_costs, OptionCosts, Advice, looks_payable, looks_payable_with_mana_to_spare, advice_copies, sacrifices_for_reduction, most_affordable_x, replaced_mana_yields, worked_out_mana_yields, options_with_mana_to_spare, payment_mana_options_with_mana_to_spare, spend_as_though_now};
 pub use permissions::{exile_cast_texts, permission_taken};
 pub use special::{mana_special_action, own_special_actions, own_special_action_cost, OwnSpecialAction, revealed_companion, special_action_costs};
-pub use validate::{as_asked, check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, first_choices, attack_targets};
-pub use turn::{counted_mulligans, eligible_companions};
+pub use validate::{as_asked, check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, target_verdict, first_obliged_answer, first_choices, attack_targets};
+pub use turn::eligible_companions;
 pub use layers::{ApplyContract, apply_contract_check, chars, control_order, live, summoning_sick};
 
 /// The text a run reads where it is not the resolving ability's (`Game::effect_words`): its source, its words, and the number
@@ -1760,7 +1767,7 @@ impl Game {
                     keywords: c.keywords,
                     toxic: c.toxic,
                     protection: c.protection_colors(),
-                    protection_colorless: c.protection_colorless,
+                    protection_color_counts: c.protection_color_counts,
                     protection_players: c.protection_players,
                     protection_types: c.protection_card_types(),
                     protection_subtypes: c.protection_subtypes,
@@ -1770,7 +1777,6 @@ impl Game {
                     spell: c.spell,
                     protection_colored_spells: c.protection_colored_spells,
                     protection_spell_types: c.protection_spell_types,
-                    protection_multicolored: c.protection_multicolored,
                     protection_snow: c.protection_snow,
                     corrupted: c.corrupted,
                     protection_corrupted: c.protection_corrupted,
@@ -5359,6 +5365,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::attach_all(self, &[(attachment, host)])
     }
 
+    fn attach_as_though_to_a_creature(&mut self, equipment: ObjectId, host: ObjectId) -> bool {
+        ops::attach_as_though_to_a_creature(self, equipment, host)
+    }
+
     fn attach_all(&mut self, attaching: &[(ObjectId, ObjectId)]) -> bool {
         ops::attach_all(self, attaching)
     }
@@ -5771,7 +5781,12 @@ impl cantrip_api::Game for Cx<'_> {
         debug_assert!(kind.outlives_affected(), "a player's effect is about the player, not an object");
         let timestamp = self.g.state.timestamp();
         let words = self.granting_words(source, kind);
-        self.g.state.effect_push(ContinuousEffect { source, controller, timestamp, affected: source, kind, duration, words });
+        let effect = ContinuousEffect { source, controller, timestamp, affected: source, kind, duration, words };
+        // "For as long as [the source] remains on the battlefield" is over before it begins once the source has left (CR 611.2b).
+        if ops::source_departed(self.s(), &effect) {
+            return;
+        }
+        self.g.state.effect_push(effect);
         self.state_changed();
     }
 
@@ -6362,6 +6377,12 @@ mod shared_exile_helpers_tests;
 
 #[cfg(test)]
 mod non_target_attachment_tests;
+
+#[cfg(test)]
+mod attach_as_though_tests;
+
+#[cfg(test)]
+mod target_demands_tests;
 
 #[cfg(test)]
 mod copy_retarget_tests;

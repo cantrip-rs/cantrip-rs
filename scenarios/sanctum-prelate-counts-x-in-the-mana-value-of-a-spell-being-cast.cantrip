@@ -1,0 +1,38 @@
+# Sanctum Prelate with 2 chosen (the ruling, CR 202.3e, 601.6, 709.3a): Fire // Ice can't be cast as Fire (that half's mana
+# value is 2); Blaze with X 1 has mana value 2 and can't be cast, with X 2 (mana value 3) it can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Sanctum Prelate
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Fire // Ice
+Blaze
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanctum Prelate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot2.Hand.Fire // Ice.Cast(Ability: Fire)
+Bot2.Hand.Blaze.Cast(Bot1; X: 1)
+? Stack.Count = 0
+Bot2.Hand.Blaze.Cast(Bot1; X: 2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard = Blaze; Black Lotus

@@ -1,0 +1,43 @@
+# Ichorid (CR 603.4, 608.2d): sacrificed at its first end step; with no other black creature card nothing comes back at the
+# next upkeep. Careful Study puts a green Grizzly Bears and a black Vampire Nighthawk into the graveyard: the Bears can't be
+# exiled, the Nighthawk can, returning Ichorid, which attacks with haste and is sacrificed again.
+
+[Bot1 Deck]
+Black Lotus
+Ichorid
+Island
+Careful Study
+Grizzly Bears
+Vampire Nighthawk
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ichorid.Cast
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Ichorid; Black Lotus
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Vampire Nighthawk)
+[T5 Bot1.Upkeep]
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Vampire Nighthawk)
+[T5 Bot1.Main1]
+Bot1.Attack(Ichorid)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+[T6 Bot2.Main1]
+
+[Expect]
+Exile = Vampire Nighthawk
+Bot1.Battlefield.Ichorid = (absent)

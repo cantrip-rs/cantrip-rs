@@ -1,0 +1,50 @@
+# CR 608.2b, the ruling: no land entered this turn, so 1 damage. Bot2 kills its own targeted Memnite in response; the player is
+# still dealt damage.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Searing Blaze
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Lightning Bolt
+Mox Ruby
+Memnite
+Island
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Searing Blaze.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Graveyard = Searing Blaze; Black Lotus

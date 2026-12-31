@@ -26,7 +26,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
                 optional: false,
                 least: 1,
                 count: 1,
-                any_number: false,
+                any_number: false, obliged: None,
             };
             match g.ask(item.controller, ask)? {
                 Answer::Targets(t) => t.first().and_then(|t| t.object()),

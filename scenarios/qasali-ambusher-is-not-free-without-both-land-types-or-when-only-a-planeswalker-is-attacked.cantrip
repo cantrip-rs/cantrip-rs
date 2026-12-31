@@ -1,0 +1,66 @@
+# Turn 4: Bot2 attacks Liliana, not Bot1 (the ruling). Turn 6: Bot2 attacks Bot1, who controls a Forest and no Plains, while
+# Bot2 has the Plains. Neither offers the free cast; on turn 8 Bot1 has a Plains too and casts it at the end of combat (the
+# ruling), too late to block.
+[Bot1 Deck]
+Forest
+Black Lotus
+Liliana of the Veil
+Qasali Ambusher
+Island
+Island
+Island
+Island
+Plains
+Island x14
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Plains x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Liliana of the Veil)
+Bot2.Pass
+! Bot1.Hand.Qasali Ambusher.Cast(Ability: Without)
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+! Bot1.Hand.Qasali Ambusher.Cast(Ability: Without)
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T8 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T8 Bot2.EndCombat]
+Bot2.Pass
+Bot1.Hand.Qasali Ambusher.Cast(Ability: Without)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Qasali Ambusher.Power = 2
+Bot1.Life = 16

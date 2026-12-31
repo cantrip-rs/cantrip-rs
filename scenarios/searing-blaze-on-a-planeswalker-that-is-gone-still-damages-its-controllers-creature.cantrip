@@ -1,0 +1,48 @@
+# CR 608.2b, 608.2h, the ruling: Searing Blaze targets Bot2's Sarkhan, Fireblood and a creature that planeswalker's controller
+# controls, so not Bot1's own Ornithopter. Bot2 kills Sarkhan in response; Bot2's Ornithopter is still dealt 1 damage, Bot2 none.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Searing Blaze
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Sarkhan, Fireblood
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Sarkhan, Fireblood.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Searing Blaze.Cast
+Bot1.Target(Bot2.Battlefield.Sarkhan, Fireblood)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Sarkhan, Fireblood)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Sarkhan, Fireblood = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Graveyard = Searing Blaze; Black Lotus

@@ -1,0 +1,11 @@
+{
+  "name": "Ichorid",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Horror",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Haste\nAt the beginning of the end step, sacrifice this creature.\nAt the beginning of your upkeep, if this card is in your graveyard, you may exile a black creature card other than this card from your graveyard. If you do, return this card to the battlefield.",
+  "keywords": [
+    "Haste"
+  ]
+}

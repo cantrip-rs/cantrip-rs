@@ -1,0 +1,42 @@
+# Cave-In: "You may exile a red card from your hand rather than pay this spell's mana cost. Cave-In deals 2 damage to each creature
+# and each player." On turn 1 Bot1 holds only Cave-In and blue cards, and Cave-In itself can't be exiled, so it isn't offered. On
+# turn 3 Bot1 has drawn a Lightning Bolt and exiles it. Holding the Bolt in the draw step, it still can't be cast at instant speed (CR 307.1). Both players lose 2 and both creatures take 2.
+
+[Bot1 Deck]
+Cave-In
+Opt
+Mox Pearl
+Memnite
+Island x3
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Wall of Wood
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+! Bot1.Hand.Cave-In.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+[T3 Bot1.Draw]
+! Bot1.Hand.Cave-In.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Cave-In.Cast(Ability: Exile)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Wall of Wood.Damage = 2
+Exile = Lightning Bolt

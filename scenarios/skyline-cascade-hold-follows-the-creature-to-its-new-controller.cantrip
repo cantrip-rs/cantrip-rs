@@ -1,0 +1,43 @@
+# Ruling 2015-08-25: the trigger tracks the creature, not its controller. Control Magic takes the tapped Llanowar Elves after it
+# resolves; it stays tapped through Bot1's next untap step (turn 7) and untaps at the one after (turn 9).
+
+[Bot1 Deck]
+Skyline Cascade
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Control Magic
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Skyline Cascade.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Tapped = false

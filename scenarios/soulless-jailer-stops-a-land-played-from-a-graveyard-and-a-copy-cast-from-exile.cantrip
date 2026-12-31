@@ -1,0 +1,61 @@
+# Soulless Jailer: a land card is a permanent card, so with Crucible of Worlds out Strip Mine can't be played from the graveyard,
+# though it is Bot1's turn and no land was played. Isochron Scepter's copy of Lightning Bolt would be a noncreature spell cast from exile,
+# so it can't be cast and Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Strip Mine
+Black Lotus x2
+Mox Ruby
+Crucible of Worlds
+Isochron Scepter
+Lightning Bolt
+Sol Ring
+Soulless Jailer
+Swamp x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Crucible of Worlds.Cast
+Bot1.Hand.Strip Mine.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Strip Mine.Activate(Bot2.Battlefield.Island; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Choose(Lightning Bolt)
+Bot1.Hand.Sol Ring.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Soulless Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+! Bot1.Graveyard.Strip Mine.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Exile = Lightning Bolt
+Bot1.Battlefield.Isochron Scepter.Tapped = true
+Bot1.Battlefield.Strip Mine = (absent)

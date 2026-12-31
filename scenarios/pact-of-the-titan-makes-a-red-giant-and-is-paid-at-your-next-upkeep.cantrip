@@ -1,0 +1,51 @@
+# Pact of the Titan: "Create a 4/4 red Giant creature token. At the beginning of your next upkeep, pay {4}{R}. If you don't, you
+# lose the game." Cast for nothing on turn 1, it is owed on turn 3, not on Bot2's turn 2. Bot1 makes exactly five mana,
+# {U}{U}{R}{R}{R}, and pays with all of it, after which nothing more is asked.
+
+[Bot1 Deck]
+Mox Ruby x3
+Mox Sapphire
+Black Lotus
+Pact of the Titan
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Pact of the Titan.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giant Token.Power = 4
+? Bot1.Battlefield.Giant Token.Toughness = 4
+? Bot1.Battlefield.Giant Token.Colors = Red
+? Bot1.Battlefield.Giant Token.Types = Creature
+? Bot1.Battlefield.Giant Token.Subtypes = Giant
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{U}{R}{R}{R}
+Bot1.PayCost
+? Bot1.Mana =
+[T5 Bot1.Main1]
+
+[Expect]
+Result = InProgress
+Turn = 5

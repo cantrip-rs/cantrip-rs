@@ -55,6 +55,7 @@ pub fn priority_options(cx: &mut Cx, player: PlayerId) -> Vec<ActionOption> {
     cx.g.spells_as_cast.replace(outer);
     casts_forbidden_on_the_stack(cx, player, &mut options);
     casts_judged_on_the_stack(cx, player, &mut options);
+    crate::target_demands::narrow_options(cx, player, &mut options);
     options
 }
 

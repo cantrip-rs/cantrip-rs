@@ -655,20 +655,22 @@ fn every_small_board_is_judged_as_every_order_of_its_activations_is() {
     let costs = exhaustive::costs(&['W', 'B', 'R', 'S', '1'], 3);
     let written: Vec<ManaCost> = costs.iter().map(|cost| mana(&cost.chars().map(|c| format!("{{{c}}}")).collect::<String>())).collect();
     let pairs = |of: &[&'static CardDef]| -> Vec<[&'static CardDef; 2]> { (0..of.len()).flat_map(|i| (i..of.len()).map(move |j| (i, j))).map(|(i, j)| [of[i], of[j]]).collect() };
-    let mut judged = 0;
-    for head in pairs(&heads) {
-        for rest in pairs(&sources) {
-            let defs = [head, rest].concat();
-            let (mut g, _) = board(&defs);
-            let a = available(&cx(&mut g), YOU);
-            for ((cost, written), payable) in costs.iter().zip(&written).zip(exhaustive::payable(&defs, 20, &costs)) {
-                if let Some(found) = attack_total_payable(&cx(&mut g), &a, YOU, written, false) {
-                    assert_eq!(found, payable, "{cost} with {:?}", defs.iter().map(|d| d.name).collect::<Vec<_>>());
-                    judged += 1;
-                }
+    let boards: Vec<Vec<&'static CardDef>> = pairs(&heads).iter().flat_map(|head| pairs(&sources).into_iter().map(move |rest| [*head, rest].concat())).collect();
+    assert_eq!(boards.len(), 105 * 21);
+    let judged: usize = crate::on_threads::each(&boards, |defs| {
+        let (mut g, _) = board(defs);
+        let a = available(&cx(&mut g), YOU);
+        let mut judged = 0;
+        for ((cost, written), payable) in costs.iter().zip(&written).zip(exhaustive::payable(defs, 20, &costs)) {
+            if let Some(found) = attack_total_payable(&cx(&mut g), &a, YOU, written, false) {
+                assert_eq!(found, payable, "{cost} with {:?}", defs.iter().map(|d| d.name).collect::<Vec<_>>());
+                judged += 1;
             }
         }
-    }
+        judged
+    })
+    .into_iter()
+    .sum();
     assert!(judged > 100_000, "{judged} judged");
 }
 

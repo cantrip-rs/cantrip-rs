@@ -1,0 +1,22 @@
+# Ruling 2008-10-01: Plateau is both a Mountain and a Plains, so one land gives both bonuses.
+
+[Bot1 Deck]
+Plateau
+Wild Nacatl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wild Nacatl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plateau.Play
+
+[Expect]
+Bot1.Battlefield.Wild Nacatl.Power = 3
+Bot1.Battlefield.Wild Nacatl.Toughness = 3

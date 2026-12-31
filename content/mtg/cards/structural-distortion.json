@@ -1,0 +1,6 @@
+{
+  "name": "Structural Distortion",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile target artifact or land. Structural Distortion deals 2 damage to that permanent's controller."
+}

@@ -1,0 +1,45 @@
+# Apostle's Blessing targets an artifact that is no creature: Bot2 casts Shatter on Bot1's Mox Pearl, and Bot1 answers with
+# protection from red for the Mox, paying {1}{W} with no life. Shatter's target is illegal and the Mox stays (CR 702.16b, 608.2b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Apostle's Blessing
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Shatter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Apostle's Blessing.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Colors(Red)
+? Bot1.Battlefield.Mox Pearl.ProtectionFrom = Red
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet
+Bot1.Life = 20
+Bot2.Graveyard = Shatter

@@ -1,0 +1,8 @@
+{
+  "name": "Mirrorshell Crab",
+  "manaCost": "{5}{U}{U}",
+  "type": "Artifact Creature — Crab",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Ward {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)\nChannel — {2}{U}, Discard this card: Counter target spell or ability unless its controller pays {3}."
+}
