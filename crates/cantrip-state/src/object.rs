@@ -3303,8 +3303,11 @@ pub enum Expiry {
     /// turn ends, not as its end of combat step begins, and with that turn if the turn has no combat phase. A combat phase of the
     /// turn it was granted on, or of another player's turn, does not end it. Brazen Cannonade prints it.
     EndOfCombatOnYourNextTurn,
-    /// "Until your next end step" (CR 500.4): ends as the holder's next end step begins, before its triggers.
-    UntilYourNextEndStep,
+    /// "Until [a player's] next end step" (CR 500.4): it ends as that player's next end step begins, before its triggers, whoever
+    /// holds it. The player is the one the effect's words name, who is usually the holder, but not always: Rocco, Street Chef lets
+    /// each player play the card they exiled until its controller's next end step. Where that player has left the game, it ends as
+    /// their next turn would have begun (CR 800.4m).
+    UntilNextEndStepOf(PlayerId),
     /// Until the holder's next step of this kind begins (CR 500.4): Elkin Bottle's next upkeep. Skipped steps don't expire it.
     UntilYourNextStep(Step),
     /// "For as long as you control [this permanent]" (CR 611.2b): it lasts while the holder controls this object on the

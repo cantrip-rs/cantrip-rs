@@ -1783,6 +1783,11 @@ impl<'a> Projector<'a> {
         protection_words(c, self.names)
     }
 
+    /// "Your", or a player's name in the possessive.
+    fn whose(&self, player: PlayerId) -> String {
+        if player == self.viewer { "your".to_string() } else { format!("{}'s", self.names.get(player.index()).cloned().unwrap_or_default()) }
+    }
+
     /// A standing permission to play a card, as the viewer reads it: who may, what, and until when.
     fn permission_text(&self, permission: &PlayPermission, card: ObjectId) -> String {
         let mine = permission.player == self.viewer;
@@ -1798,9 +1803,10 @@ impl<'a> Projector<'a> {
             Expiry::EndOfTurn => "this turn".to_string(),
             Expiry::EndOfYourNextTurn => format!("until {whose} next turn ends"),
             Expiry::EndOfCombatOnYourNextTurn => format!("until end of combat on {whose} next turn"),
-            Expiry::UntilYourNextEndStep => format!("until {whose} next end step"),
+            Expiry::UntilNextEndStepOf(player) if player == permission.player => format!("until {whose} next end step"),
+            Expiry::UntilNextEndStepOf(player) => format!("until {} next end step", self.whose(player)),
             Expiry::UntilYourNextStep(step) => format!("until {whose} next {} begins", step.name()),
-            Expiry::UntilNextTurnOf(player) => format!("until {} next turn", if player == self.viewer { "your".to_string() } else { format!("{}'s", self.names.get(player.index()).cloned().unwrap_or_default()) }),
+            Expiry::UntilNextTurnOf(player) => format!("until {} next turn", self.whose(player)),
             // Named as the permanent is now: a transformed one by its other face (CR 712.15).
             Expiry::WhileControls(source) => {
                 let name = self.game.cards.get(self.game.chars(source).card).name;
@@ -3657,6 +3663,14 @@ mod tests {
             assert_eq!(lines.len(), 1, "{lines:?}");
             assert!(lines[0].contains(words), "{lines:?}");
             assert_eq!(lines[0].contains("exiled"), exile_instead == ExileInstead::Spell, "{lines:?}");
+        }
+        // Whose end step ends it is said, its holder's or another player's (Rocco, Street Chef).
+        for (of, words) in [(you, "until your next end step"), (PlayerId(1), "until Bob's next end step")] {
+            game.state.permissions.clear();
+            let grant = PlayGrant { expiry: Expiry::UntilNextEndStepOf(of), ..PlayGrant::CAST };
+            game.state.permission_push(PlayPermission { what: Playable::Card(bolt), player: you, grant, by: Grant::new(bolt, AbilityRef::default()), turn: 0, timestamp: 0 });
+            let lines = text(&game);
+            assert!(lines.len() == 1 && lines[0].contains(words), "{lines:?}");
         }
     }
 

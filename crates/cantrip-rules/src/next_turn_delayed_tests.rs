@@ -174,6 +174,46 @@ fn a_departed_players_permission_until_their_next_turn_ends_when_that_turn_would
     assert_eq!(kept, vec![Expiry::UntilNextTurnOf(PlayerId(2))], "only the departed player's permission ended");
 }
 
+fn permission_until_end_step_of(g: &mut Game, source: ObjectId, holder: PlayerId, of: PlayerId) {
+    g.state.permission_push(PlayPermission {
+        what: Playable::Card(source),
+        player: holder,
+        grant: PlayGrant { expiry: Expiry::UntilNextEndStepOf(of), ..PlayGrant::CAST },
+        by: Grant::new(source, AbilityRef::spell(g.state.obj(source).card)),
+        turn: 10,
+        timestamp: 0,
+    });
+}
+
+/// "Until your next end step, each player may play ..." (CR 611.2a): it ends as the end step of the player it names begins, whoever
+/// holds it, not at the holder's own.
+#[test]
+fn a_permission_until_a_players_next_end_step_ends_at_that_players_whoever_holds_it() {
+    let (mut g, source) = game();
+    for holder in [YOU, THEM] { permission_until_end_step_of(&mut g, source, holder, YOU); }
+    turn(&mut g, THEM, 11, false); step(&mut g, Step::End); cleanup(&mut g);
+    assert_eq!(g.state.permissions.len(), 2, "another player's end step, one holder's own");
+    turn(&mut g, YOU, 12, false); step(&mut g, Step::PostcombatMain);
+    assert_eq!(g.state.permissions.len(), 2);
+    step(&mut g, Step::End);
+    assert!(g.state.permissions.is_empty(), "both holders' end together");
+}
+
+/// CR 800.4m: a departed player's next end step never comes, and the permission ends where their next turn would have begun; another
+/// player's is kept.
+#[test]
+fn a_departed_players_permission_until_their_next_end_step_ends_when_their_turn_would_have_begun() {
+    let (mut g, source) = game_with(3);
+    for of in [THEM, PlayerId(2)] { permission_until_end_step_of(&mut g, source, YOU, of); }
+    g.state.update_player(THEM, |p| p.lost = true);
+    assert_eq!(g.state.permissions.len(), 2);
+    g.state.update_turn(|t| t.set_step(Step::Cleanup));
+    crate::turn::next_step(&mut g);
+    assert_eq!(g.state.turn.active, PlayerId(2));
+    let kept: Vec<Expiry> = g.state.permissions.iter().map(|p| p.grant.expiry).collect();
+    assert_eq!(kept, vec![Expiry::UntilNextEndStepOf(PlayerId(2))]);
+}
+
 /// "When they lose the game" is about a player: it waits on when the object whose ability made it has gone, where "when [this]
 /// leaves" about that object can never trigger again (CR 113.7a, 603.7c, 400.7).
 #[test]

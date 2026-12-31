@@ -529,8 +529,8 @@ fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
     if s.effects.iter().any(waits) {
         s.effects_retain(|e| !waits(e));
     }
-    // A permission to play cards that lasts until their next turn too (`Expiry::UntilNextTurnOf`).
-    s.permissions_retain(|perm| perm.grant.expiry != Expiry::UntilNextTurnOf(p));
+    // A permission to play cards that lasts until their next turn, or until the end step of it, too.
+    s.permissions_retain(|perm| !matches!(perm.grant.expiry, Expiry::UntilNextTurnOf(q) | Expiry::UntilNextEndStepOf(q) if q == p));
     for at in (0..s.delayed.len()).rev() {
         if s.delayed[at].when.until_next_turn_of() == Some(p)
             || matches!(s.delayed[at].when, DelayedWhen::NextTurnStep { player: q, .. } | DelayedWhen::ThroughNextTurnOf { player: q, .. } if q == p)
@@ -3398,7 +3398,7 @@ pub(crate) fn cleanup(cx: &mut Cx) -> R<()> {
                     Expiry::EndOfTurn => false,
                     // The turn had no combat phase to end the second at, if it still stands.
                     Expiry::EndOfYourNextTurn | Expiry::EndOfCombatOnYourNextTurn => !(p.player == active && number > p.turn),
-                    Expiry::UntilYourNextEndStep | Expiry::UntilYourNextStep(_) | Expiry::UntilNextTurnOf(_) | Expiry::WhileControls(_) | Expiry::UntilAnotherExiledWith(_) => true,
+                    Expiry::UntilNextEndStepOf(_) | Expiry::UntilYourNextStep(_) | Expiry::UntilNextTurnOf(_) | Expiry::WhileControls(_) | Expiry::UntilAnotherExiledWith(_) => true,
                 }
         });
     }
