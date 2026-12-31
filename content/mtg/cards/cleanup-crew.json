@@ -1,0 +1,8 @@
+{
+  "name": "Cleanup Crew",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Human Citizen",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When this creature enters, choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Exile target card from a graveyard.\n• You gain 4 life."
+}
