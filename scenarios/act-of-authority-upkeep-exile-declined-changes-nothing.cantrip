@@ -1,0 +1,35 @@
+# Act of Authority: "you may exile target artifact or enchantment. If you do, its controller gains control of this enchantment." Bot1
+# declines in its upkeep, so Bot2's Memnite stays and the Act stays with Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Act of Authority
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Act of Authority.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Exile =
+Bot1.Battlefield = Act of Authority
+Bot2.Battlefield = Memnite
