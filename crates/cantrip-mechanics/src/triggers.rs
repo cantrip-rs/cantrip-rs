@@ -3312,6 +3312,15 @@ pub fn you_cast_an_instant_or_sorcery_with_mana_value_at_most<const MAX: u32>(q:
     (q.mana_value(*spell) <= MAX).then_some(fired)
 }
 
+/// "Whenever you cast an instant or sorcery spell with mana value `MIN` or greater" (CR 202.3, 603.2): `you_cast_instant_or_sorcery`,
+/// the spell's mana value read as it stands on the stack once cast, so an X is what was chosen for it (CR 202.3e). Leitmotif Composer
+/// (5) and Mathise, Surge Channeler (3) print it.
+pub fn you_cast_an_instant_or_sorcery_with_mana_value_at_least<const MIN: u32>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = you_cast_instant_or_sorcery(q, me, event)?;
+    let Event::SpellCast { spell, .. } = event else { return None };
+    (q.mana_value(*spell) >= MIN).then_some(fired)
+}
+
 /// "Whenever an opponent casts an instant or sorcery spell" (CR 603.2, 601.2i): a spell cast, not one copied (CR 707.10), by a
 /// player other than the ability's controller, read as it stands on the stack. The spell rides along as the trigger's subject.
 /// Arasta of the Endless Web and Wandering Archaic print it.
@@ -5900,6 +5909,18 @@ fn put_into_your_graveyard_from_your_library(q: &dyn Query, source: ObjectId, ev
     }
 }
 pub const MAGECRAFT: Trigger = when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::COPIED.0), you_cast_or_copy_instant_or_sorcery);
+/// `MAGECRAFT` for an ability that speaks of "that spell" (CR 207.2c, 603.2, 707.10): the spell cast, or the copy made, rides along as
+/// the trigger's subject. Deekah, Fractal Theorist, Prismari Apprentice and Zaffai, Thunder Conductor print it.
+pub const MAGECRAFT_ABOUT_THAT_SPELL: Trigger =
+    when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::COPIED.0), you_cast_or_copy_instant_or_sorcery_about_it);
+
+fn you_cast_or_copy_instant_or_sorcery_about_it(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match instant_or_sorcery_cast_or_copied(q, event) {
+        Some((spell, player)) if player == me.controller => Fired::about(Target::Object(spell)),
+        _ => None,
+    }
+}
+
 pub const THIS_ATTACKS_OR_BLOCKS: Trigger = when(EventMask(EventMask::ATTACKS.0 | EventMask::BLOCKS.0), this_attacks_or_blocks);
 pub const ENCHANTED_CREATURE_ATTACKS_OR_BLOCKS: Trigger = when(EventMask(EventMask::ATTACKS.0 | EventMask::BLOCKS.0), enchanted_creature_attacks_or_blocks);
 pub const A_SOURCE_DEALS_DAMAGE_TO_THIS: Trigger = when(EventMask::DAMAGE, a_source_deals_damage_to_this);
