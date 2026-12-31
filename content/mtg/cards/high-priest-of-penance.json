@@ -1,0 +1,8 @@
+{
+  "name": "High Priest of Penance",
+  "manaCost": "{W}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature is dealt damage, you may destroy target nonland permanent."
+}
