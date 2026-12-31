@@ -1274,7 +1274,7 @@ impl Cost {
         self.parts.iter().find(|p| [&BEHOLD, &BEHOLD_AND_EXILE, &BEHOLD_OF_A_TYPE].into_iter().any(|r| std::ptr::eq(p.rule, r)))
     }
 
-    /// The part of it that is craft's exile of its source and its materials (CR 702.167a, `PayPart::crafts`), where one is.
+    /// The part of it that is craft's exile of its materials (CR 702.167a, `PayPart::crafts`), where one is.
     pub fn crafts(&self) -> Option<crate::pay::PayPart> {
         self.parts.iter().find(crate::pay::PayPart::crafts)
     }
@@ -1442,6 +1442,22 @@ impl Cost {
             Some(both) => both,
             None => Cost { parts: self.parts.overflowing(), ..self },
         }
+    }
+
+    /// "Sacrifice this creature and another green creature", "Exile this card and two other cards ...": this cost, what is done to
+    /// its source, and `others`, the same done to objects chosen, as the one instruction the text writes: all of them leave at
+    /// once, one event, each seeing the others go (CR 603.2c, 603.10a). `others` names no object the source could be ("another",
+    /// "other"): the source is paid once (CR 118.3). Two instructions, "Sacrifice this, sacrifice a creature", are `and`'s, paid
+    /// one after the other in the order their payer chooses (CR 601.2h). Several objects named one by one
+    /// ("Sacrifice a Swamp and a Forest") are one part with a rule of the group (`sacrifice_together`).
+    pub const fn along_with(self, others: Cost) -> Cost {
+        let Some(mut part) = others.parts.only() else { panic!("one part is paid along with the source") };
+        let does = &part.rule.does;
+        assert!(matches!(does.act, crate::pay::Act::Remove) && matches!(does.what, crate::pay::What::Chosen), "objects chosen leave along with the source");
+        assert!(self.parts.any(crate::pay::What::Source, does.act, does.to), "the source leaves for where they do");
+        assert!(!does.discards(), "a discard says which of its cards a characteristic is asked of (`Game::discard_paying`)");
+        part.with_source = true;
+        self.and(Cost { parts: crate::pay::PayParts::of(part), ..others })
     }
 
     /// Whether it was joined with more than a cost holds (`and`, `PayParts::overflowed`): it can't be paid, and the payment

@@ -2835,6 +2835,16 @@ artifact (CR 118.3). A permanent chosen before the mana (emerge's, offering's or
 judged again once it is paid (the step's `objects`, each still one its part may take): one a mana ability sacrificed or tapped meanwhile can't pay the cost,
 and the cast or activation is taken back (CR 734.1), never paid with less.
 
+One instruction is one part and one event, however many objects it names ("whenever one or more ..." sees it once, CR 603.2c, and
+what leaves together sees each other go, CR 603.10a). "Sacrifice a creature and a Swamp" is one choice of two with a rule of the
+group (`sacrifice_together`); "sacrifice this creature and another green creature" is `SACRIFICE_THIS.along_with(..)`: the source's
+part and the part of the others (`PayPart::with_source`) stay two in the cost, for its offer and its receipts, and are one step of
+the payment. Two instructions ("Sacrifice a creature, Discard a card", craft's two exiles) are two parts and two events. The order
+of two steps is the payer's where it could matter (`order_matters`): where one changes what the other may be paid with, or where
+what triggers on the other hangs on a permanent the one takes away (`sees`). Sacrificed before the life is paid, or before another
+permanent becomes tapped for the {T} or for convoke, a permanent doesn't see it, and one that makes such an ability trigger again
+(CR 603.2d) doubles nothing. A sacrifice paid before the source's own {T} never takes the source (`leaves_the_source`).
+
 What is chosen later is paid with what there is by then. Every cast or activation is offered whatever it costs; one whose cost
 can't be paid with what is there, where the mana abilities of its payment could change what the cost hangs on
 (`payable_by_then`, `unsure::may_change_by_then`), is not guessed unpayable but unsure, and the payment, which chooses what the
@@ -3608,13 +3618,13 @@ permanent at once remove each other.
 
 ### Craft
 
-Craft with [materials] [cost] (CR 702.167a) is an activated ability whose cost exiles its source and its materials
-(`craft::cost`: "exile this" and a part of `craft::EXACTLY`, `OR_MORE` or a card's own, `PayPart::crafts`): `count`
+Craft with [materials] [cost] (CR 702.167a) is an activated ability whose cost exiles its source, and its materials
+(`craft::cost`: "exile this", and a part of `craft::EXACTLY`, `OR_MORE` or a card's own, `PayPart::crafts`): `count`
 objects, or `count` or more, from among the permanents the activator controls and the cards in their graveyard, the
 source apart, each passing the materials' filter, which reads where the object is (a type alone is a permanent or a card
 of that type, CR 702.167b). They are chosen as the part is paid, a choice of cards (`ChooseCards`, `Purpose::Craft`),
-and exiled together with the source in one move, the source first, so the history holds the source's exile and then the
-materials' just before the activation; the cost's "exile this" is left to that part. The ability is
+and exiled in one move. The source's exile is another cost, so another event, before or after it as the payer chooses where
+it could matter (CR 601.2h, `order_matters`). The ability is
 `cantrip_mechanics::craft`'s: it returns the card the cost exiled transformed under its owner's
 control (CR 712.11a; a token, or a card that was only a copy of a craft card, stays where it is). Before it moves, the
 materials, the part's receipts, are linked to the craft card in exile as exiled with it

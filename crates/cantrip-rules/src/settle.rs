@@ -1203,6 +1203,35 @@ fn consider(
     }
 }
 
+/// Whether `event`, were it to happen now, would trigger an ability of the permanent `source` (CR 603.2, 603.10a). Nothing
+/// happens: a cost whose steps the payer orders asks it of what one step takes away about what another does (CR 601.2h).
+pub(crate) fn would_trigger(cx: &Cx, source: ObjectId, event: &Event) -> bool {
+    let (mut statics, mut found) = (TriggerStatics::new(None), Vec::new());
+    for look_back in [true, false] {
+        consider(cx, source, look_back, true, event, true, EventMask::of(event), &mut statics, &mut found, None, None, None);
+    }
+    // A state trigger is about the state, not the event (CR 603.8).
+    found.iter().any(|(_, t, _)| t.state.is_none())
+}
+
+/// Whether the static abilities of the permanent `rules` would stop an ability of a permanent that `event`, were it to happen now,
+/// would trigger, or make it trigger again (CR 603.2, 603.2d). Nothing happens, as with `would_trigger`.
+pub(crate) fn rules_triggers_of(cx: &Cx, rules: ObjectId, event: &Event) -> bool {
+    let triggered = |sources: Vec<ObjectId>| {
+        let mut statics = TriggerStatics { now: Some(sources), ..TriggerStatics::new(None) };
+        let mut found = Vec::new();
+        for &id in cx.s().battlefield() {
+            for look_back in [true, false] {
+                consider(cx, id, look_back, true, event, true, EventMask::of(event), &mut statics, &mut found, None, None, None);
+            }
+        }
+        found.iter().filter(|(_, t, _)| t.state.is_none()).map(|(_, _, again)| 1 + again.len()).sum::<usize>()
+    };
+    let all = trigger_rule_sources(cx, cx.s().battlefield());
+    let without = all.iter().copied().filter(|&id| id != rules).collect();
+    triggered(all) != triggered(without)
+}
+
 /// One triggering for each occurrence of its trigger event that one event contains (CR 603.2c: "it can trigger repeatedly
 /// if one event contains multiple occurrences"; `TriggeredDef::occurrences`), each a triggering of its own, carrying the
 /// static abilities that make it trigger an additional time (CR 603.2d). Once, nearly always: then the triggering is pushed
@@ -1599,7 +1628,7 @@ const GIVEN: u8 = 128;
 
 /// Those of `ids` whose card has a rule that stops abilities from triggering or makes them trigger again, and has not lost
 /// its abilities (CR 613.1f).
-fn trigger_rule_sources(cx: &Cx, ids: &[ObjectId]) -> Vec<ObjectId> {
+pub(crate) fn trigger_rule_sources(cx: &Cx, ids: &[ObjectId]) -> Vec<ObjectId> {
     ids.iter()
         .copied()
         .filter(|&id| cx.cards().texts(cx.s(), cx.s().obj(id)).any(|c| cx.cards().trigger_rules[c.0 as usize]) && !cx.lost_all_abilities(id))
