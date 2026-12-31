@@ -1,0 +1,8 @@
+{
+  "name": "Deekah, Fractal Theorist",
+  "manaCost": "{4}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it, where X is that spell's mana value.\n{3}{U}: Target creature token can't be blocked this turn."
+}

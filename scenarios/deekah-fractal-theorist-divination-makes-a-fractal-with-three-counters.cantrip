@@ -1,0 +1,72 @@
+# Deekah, Fractal Theorist (magecraft, CR 207.2c, 603.2): Bot1 casts Divination (mana value 3) on turn 5. The trigger resolves first and
+# creates a 0/0 Fractal token with X = 3 +1/+1 counters, so it is a 3/3 (CR 111.1, 122.1, 202.3); Divination then draws two cards.
+# Three Moxen and two Islands pay {4}{U} for Deekah on turn 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Island
+Island
+Deekah, Fractal Theorist
+Divination
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Island
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Deekah, Fractal Theorist.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fractal Token.Power = 3
+? Bot1.Battlefield.Fractal Token.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Fractal Token.Power = 3
+Bot1.Battlefield.Fractal Token.Counters.PlusOnePlusOne = 3
+Bot1.Hand.Count = 3

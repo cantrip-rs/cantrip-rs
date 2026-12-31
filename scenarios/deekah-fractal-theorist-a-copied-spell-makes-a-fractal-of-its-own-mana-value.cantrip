@@ -1,0 +1,65 @@
+# Deekah, Fractal Theorist: "Whenever you cast or copy" (CR 707.10), and "that spell" is the spell cast or the copy made. On turn 3 Bot1
+# casts Fireball for X = 2 (mana value 3, CR 202.3e) and copies it with Twincast (mana value 2). Twincast's cast makes a Fractal with two
+# counters; the copy, which has the X of the spell copied, one with three; Fireball's own cast, whose trigger resolves last, another with three.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Sol Ring
+Black Lotus
+Deekah, Fractal Theorist
+Fireball
+Twincast
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Deekah, Fractal Theorist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Fireball.Cast(X: 2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Twincast.Cast(Stack.Fireball)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fractal Token.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fractal Token#2.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Fractal Token#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Fractal Token#2.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Fractal Token#3.Counters.PlusOnePlusOne = 3
