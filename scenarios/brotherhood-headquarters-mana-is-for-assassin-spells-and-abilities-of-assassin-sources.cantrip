@@ -1,0 +1,58 @@
+# Brotherhood Headquarters: its {R} helps cast Deadeye Duelist, a Human Assassin; its {W} pays {1} of the Duelist's own ability and
+# is refused for Mask of Memory's equip, whose source is no Assassin (CR 106.6); its {B} casts Changeling Outcast, an Assassin as it
+# is every creature type (CR 702.73a). The {C} of its other ability is for anything: it equips the Mask.
+
+[Bot1 Deck]
+Brotherhood Headquarters
+Mox Ruby
+Mox Jet
+Deadeye Duelist
+Mask of Memory
+Changeling Outcast
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Brotherhood Headquarters.Play
+Bot1.Battlefield.Brotherhood Headquarters.Activate(Ability: Add one mana of any color; Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deadeye Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mask of Memory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Brotherhood Headquarters.Activate(Ability: Add one mana of any color; Color: White)
+! Bot1.Battlefield.Mask of Memory.Activate(Deadeye Duelist; Ability: Equip; Mana: short)
+Bot1.Battlefield.Deadeye Duelist.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Brotherhood Headquarters.Activate(Ability: Add one mana of any color; Color: Black)
+Bot1.Hand.Changeling Outcast.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Brotherhood Headquarters.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Battlefield.Mask of Memory.Activate(Changeling Outcast; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mask of Memory.AttachedTo = Changeling Outcast
+Bot1.Battlefield.Deadeye Duelist.Power = 1
