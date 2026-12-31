@@ -1,0 +1,11 @@
+{
+  "name": "Sautekh Immortal",
+  "manaCost": "{2}{B}",
+  "type": "Artifact Creature — Necron",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nElite Troops — This creature enters with a +1/+1 counter on it for each creature that died this turn.",
+  "keywords": [
+    "Flash"
+  ]
+}
