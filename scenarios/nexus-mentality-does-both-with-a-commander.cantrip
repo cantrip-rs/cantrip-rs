@@ -1,0 +1,51 @@
+# Bot1 controls its commander Memnite as it casts Nexus Mentality, so it may choose both modes. They happen in order: Walking Ballista's two
+# counters move onto Memnite, then they are removed from Memnite and Bot1 draws two cards.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Gleemox x4
+Walking Ballista
+Island x2
+Nexus Mentality
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Command.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Nexus Mentality.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot1.Battlefield.Walking Ballista)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Walking Ballista; Nexus Mentality

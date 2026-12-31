@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Mentality",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Move all counters from target nonland permanent you control onto another target nonland permanent you control.\n• Remove all counters from target nonland permanent you control. Draw a card for each counter removed this way."
+}

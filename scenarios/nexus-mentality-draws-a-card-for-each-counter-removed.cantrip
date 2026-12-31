@@ -1,0 +1,41 @@
+# The second mode of Nexus Mentality counts counters of every kind: Chalice of the Void loses its two charge counters and Bot1 draws two cards.
+
+[Bot1 Deck]
+Gleemox x4
+Chalice of the Void
+Island x2
+Nexus Mentality
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Chalice of the Void.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chalice of the Void.Counters.Charge = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Nexus Mentality.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot1.Battlefield.Chalice of the Void)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Chalice of the Void.Counters.Charge = (absent)
