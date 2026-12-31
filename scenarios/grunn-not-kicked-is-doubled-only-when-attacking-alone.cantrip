@@ -1,0 +1,43 @@
+# Grunn not kicked is 5/5: attacking with a Memnite doesn't trigger; alone, it is 10/10, and 5/5 again next turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grunn, the Lonely King
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grunn, the Lonely King.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grunn, the Lonely King.Power = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grunn, the Lonely King > Bot2; Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grunn, the Lonely King > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grunn, the Lonely King.Power = 10
+? Bot1.Battlefield.Grunn, the Lonely King.Toughness = 10
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 4
+Bot1.Battlefield.Grunn, the Lonely King.Power = 5
