@@ -1,0 +1,49 @@
+# Thought Sponge: the greatest number an opponent has drawn THIS turn. Turn 1: Bot1 casts Ancestral Recall on Bot2, so Bot2 draws
+# three on turn 1. Turn 3 is Bot1's turn: Bot1 draws its own card in its draw step and Bot2 draws nothing, so the Sponge, cast with
+# Bot1's five mana on turn 3, enters with no counters (a 1/1), not three.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Ancestral Recall
+Thought Sponge
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Sponge.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thought Sponge.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Thought Sponge.Power = 1
+Stack.Count = 0

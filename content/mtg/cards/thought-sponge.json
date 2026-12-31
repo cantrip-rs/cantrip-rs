@@ -1,0 +1,11 @@
+{
+  "name": "Thought Sponge",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Sponge",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flash\nThis creature enters with a number of +1/+1 counters on it equal to the greatest number of cards an opponent has drawn this turn.\nWhen this creature dies, draw cards equal to its power.",
+  "keywords": [
+    "Flash"
+  ]
+}
