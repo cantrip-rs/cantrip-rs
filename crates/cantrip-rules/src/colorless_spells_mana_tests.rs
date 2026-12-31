@@ -3,6 +3,8 @@
 //! spell's none, an effect's color counted - whatever its card types and subtypes; and the advice whether a card in the hand
 //! could be cast works those colors out whenever such mana is at hand, so a colored spell is never taken for a colorless
 //! one. It pays for no ability, even one of a colorless source.
+//!
+//! And mana spendable only on a spell with devoid (CR 702.114a; Corrupted Crossroads's), which asks for the ability, not the colors.
 
 use crate::{Game, Setup};
 use cantrip_api::*;
@@ -50,7 +52,32 @@ static ELDRAZI: CardDef = CardDef {
 };
 
 /// An Eldrazi for {2}{G} with devoid (CR 702.114a): colorless though its mana cost has {G}.
-static DEVOID_ELDRAZI: CardDef = CardDef { name: "Colorless Spells Test Devoid Eldrazi", cost: mana("{2}{G}"), colors: Some(ColorSet::NONE), ..ELDRAZI };
+static DEVOID_ELDRAZI: CardDef = CardDef { name: "Colorless Spells Test Devoid Eldrazi", cost: mana("{2}{G}"), devoid: true, ..ELDRAZI };
+/// The same creature without devoid, which its text says is colorless (Ghostfire's kind).
+static STATED_COLORLESS: CardDef = CardDef { name: "Colorless Spells Test Stated Colorless", colors: Some(ColorSet::NONE), devoid: false, ..DEVOID_ELDRAZI };
+/// A devoid creature that costs too much but may be cast face down for {3} (CR 702.37c).
+static DEVOID_MORPH: CardDef = CardDef {
+    name: "Colorless Spells Test Devoid Morph",
+    cost: mana("{9}{G}"),
+    text: "Devoid\nMorph {G}",
+    ways: &[face_down_way(WayKind::Morph, Cost::mana(mana("{G}")), "Morph {G}")],
+    ..DEVOID_ELDRAZI
+};
+/// A blue creature card for {1}{U} with an Adventure that has devoid, and one with devoid whose Adventure has none (CR 716.3).
+static DEVOID_RAID: CardDef = CardDef { name: "Colorless Spells Test Devoid Raid", cost: mana("{1}{U}"), devoid: true, ..COLORLESS_RAID };
+static DEVOID_RAIDS: CardDef = CardDef { name: "Colorless Spells Test Devoid Raids", cost: mana("{8}{U}"), adventure: Some(&DEVOID_RAID), ..BLUE_RAIDER };
+static DEVOID_RAIDER: CardDef = CardDef { name: "Colorless Spells Test Devoid Raider", cost: mana("{8}{U}"), adventure: Some(&BLUE_RAID), devoid: true, ..BLUE_RAIDER };
+/// "Everything has lost all abilities", spells and cards too.
+static STRIPPER: CardDef = CardDef {
+    name: "Colorless Spells Test Stripper",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Enchantment]),
+    statics: &[loses_all_abilities(others, "Everything else has lost all abilities.").everywhere()],
+    ..CardDef::BLANK
+};
+fn others(_: &dyn LayerQuery, source: ObjectId, id: ObjectId, _: &Chars) -> bool {
+    id != source
+}
 
 /// A colorless artifact creature for {2} with "Prototype {1}{U} - 1/1" (Arcane Proxy's kind): cast prototyped it is blue, the
 /// color of its prototype's mana cost (CR 719.3b).
@@ -151,6 +178,12 @@ fn game() -> Game {
         &BLUE_TRINKET,
         &ELDRAZI,
         &DEVOID_ELDRAZI,
+        &STATED_COLORLESS,
+        &DEVOID_MORPH,
+        &DEVOID_RAID,
+        &DEVOID_RAIDS,
+        &DEVOID_RAIDER,
+        &STRIPPER,
         &PAINTER,
         &BLEACH,
         &PROXY,
@@ -227,12 +260,16 @@ fn castable(def: &'static CardDef, also: &[Mana], static_def: Option<&'static Ca
 /// Whether the spell `def` on the stack, being cast, could be paid {2} for with the shrine's mana: what the payment itself
 /// judges (CR 601.2g-h), the spell's colors as it is on the stack.
 fn payable_on_the_stack(def: &'static CardDef, static_def: Option<&'static CardDef>) -> bool {
+    payable_on_the_stack_with(SHRINE_MANA, def, static_def)
+}
+
+fn payable_on_the_stack_with(restriction: ManaRestriction, def: &'static CardDef, static_def: Option<&'static CardDef>) -> bool {
     let mut g = game();
     let spell = put(&mut g, def, Zone::STACK);
     if let Some(s) = static_def {
         put(&mut g, s, Zone::BATTLEFIELD);
     }
-    float(&mut g, SHRINE_MANA, &[]);
+    float(&mut g, restriction, &[]);
     let cx = crate::Cx { g: &mut g, frame: 0, cursor: 0, mana_source: None, entering: None, lineage: vec![], damage: None, asked_at: None, doer: None, producing: None, reached: None };
     crate::mana::available::can_afford(&cx, YOU, spell, &mana("{2}"))
 }
@@ -278,6 +315,40 @@ fn a_colored_artifact_spell_is_not() {
 #[test]
 fn a_devoid_spell_is_colorless() {
     assert!(castable(&DEVOID_ELDRAZI, &[Mana::G], None));
+}
+
+/// CR 106.6, 702.114a: mana for a spell with devoid pays for one that has the ability, as the offer and the payment both judge it -
+/// whatever color an effect gives it - and for no other colorless spell: an artifact, a creature whose text says it is colorless (the
+/// ruling of 2016-01-22), or a spell that has lost its abilities, colorless as it stays (CR 613.1e-f).
+#[test]
+fn mana_for_devoid_spells_asks_for_the_ability() {
+    const DEVOID: ManaRestriction = ManaRestriction::DevoidSpells;
+    for (def, also, static_def, pays) in [
+        (&DEVOID_ELDRAZI, &[Mana::G][..], None, true),
+        (&DEVOID_ELDRAZI, &[Mana::G], Some(&PAINTER), true),
+        (&DEVOID_ELDRAZI, &[Mana::G], Some(&STRIPPER), false),
+        (&STATED_COLORLESS, &[Mana::G], None, false),
+        (&ELDRAZI, &[], None, false),
+        (&TRINKET, &[], None, false),
+        (&BLUE_TRINKET, &[], Some(&BLEACH), false),
+    ] {
+        assert_eq!(castable_with(DEVOID, def, also, static_def), pays, "the offer of {}", def.name);
+        assert_eq!(payable_on_the_stack_with(DEVOID, def, static_def), pays, "the payment of {}", def.name);
+    }
+    // As a part of a union it is read too.
+    const DEVOID_OR_ARTIFACT: ManaRestriction = ManaRestriction::AnyOf(&[ManaRestriction::DevoidSpells, ManaRestriction::ARTIFACT_SPELLS]);
+    assert!(castable_with(DEVOID_OR_ARTIFACT, &DEVOID_ELDRAZI, &[Mana::G], None));
+    assert!(!castable_with(DEVOID_OR_ARTIFACT, &STATED_COLORLESS, &[Mana::G], None));
+}
+
+/// The face being cast says whether the spell has devoid (CR 716.3): an Adventure's own, never the creature card's; and a face-down
+/// spell has no ability of its card's (CR 708.2), colorless though it is.
+#[test]
+fn devoid_is_the_face_being_casts() {
+    assert!(castable_with(ManaRestriction::DevoidSpells, &DEVOID_RAIDS, &[Mana::U], None));
+    assert!(!castable_with(ManaRestriction::DevoidSpells, &DEVOID_RAIDER, &[Mana::U], None));
+    assert!(castable_with(SHRINE_MANA, &DEVOID_MORPH, &[Mana::C], None), "a face-down spell is colorless");
+    assert!(!castable_with(ManaRestriction::DevoidSpells, &DEVOID_MORPH, &[Mana::C], None));
 }
 
 /// CR 105.3, 613.1e: an effect that changes a spell's color changes what the mana pays for - a colorless artifact made green

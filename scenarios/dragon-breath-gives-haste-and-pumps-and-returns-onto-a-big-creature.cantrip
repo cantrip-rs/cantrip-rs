@@ -1,0 +1,81 @@
+# Dragon Breath: the enchanted Memnite has haste and attacks as it enters; {R} twice gives +1/+0 each until end of turn. Bot2's
+# Lightning Bolt kills it and Breath goes to the graveyard. A Hill Giant (mana value 4) entering asks nothing; Bot2's Craw Wurm
+# (mana value 6) entering asks, and Bot1 returns Breath attached to it without targeting it.
+
+[Bot1 Deck]
+Mox Ruby x2
+Black Lotus
+Memnite
+Dragon Breath
+Island x20
+
+[Bot2 Deck]
+Black Lotus x3
+Mox Ruby x2
+Lightning Bolt
+Hill Giant
+Craw Wurm
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Dragon Breath.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Dragon Breath.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Dragon Breath.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+! Bot1.Accept
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Craw Wurm.Keywords = Haste
+Bot1.Battlefield.Dragon Breath.AttachedTo = Craw Wurm

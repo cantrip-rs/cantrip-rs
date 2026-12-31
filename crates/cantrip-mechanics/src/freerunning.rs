@@ -8,6 +8,9 @@
 //! "it doesn't matter what happens to that Assassin or commander after that" (the ruling). A commander is one by its
 //! designation (CR 903.3, `history::DamageDealt::by_commander`), whoever owns it: only who controlled it is asked.
 //!
+//! A permanent that gives freerunning to spells (Ezio Auditore da Firenze) lists `granted` among its
+//! `spell_alternatives`, whose cost asks the same condition.
+//!
 //! ```ignore
 //! ways: &[freerunning::way(mana("{3}{B}"), "Freerunning {3}{B}")],
 //! ```
@@ -16,7 +19,7 @@ use cantrip_api::*;
 
 /// Whether a player was dealt combat damage this turn by a creature that was then an Assassin creature or a commander its asker
 /// controlled (CR 702.173a).
-fn assassin_or_commander_dealt_combat_damage(q: &dyn Query, asker: &Asker) -> bool {
+pub fn assassin_or_commander_dealt_combat_damage(q: &dyn Query, asker: &Asker) -> bool {
     q.history().damage_dealt().any(|d| {
         d.combat && matches!(d.target, Target::Player(_)) && d.controller == asker.controller && {
             let then = d.chars(q);
@@ -37,8 +40,19 @@ pub const fn way_with_cost(cost: Cost, text: &'static str) -> WayDef {
     cantrip_api::way(cost, ZoneKind::Hand, text).condition(assassin_or_commander_dealt_combat_damage).kind(WayKind::Freerunning)
 }
 
-/// "A card with freerunning" (CR 702.173a): the card has the keyword itself, read from what it is now, whether or not its cost
-/// could be paid. Jacob Frye asks it of a card in a graveyard.
+/// Freerunning a permanent gives to spells (CR 702.173a, 604): "Assassin spells you cast have freerunning {B}{B}" (Ezio Auditore da
+/// Firenze). `applies` says which spells have it, whether or not its cost may be paid now, which the keyword asks itself (its
+/// `condition`); `mana` is its cost and `text` what the menu calls it.
+pub const fn granted(applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool, mana: ManaCost, text: &'static str) -> SpellAlternative {
+    SpellAlternative { text, applies, condition: Some(may_freerun), cost: InsteadOfManaCost::Mana(mana), kind: WayKind::Freerunning, ..SpellAlternative::PLAIN }
+}
+
+fn may_freerun(q: &dyn Query, asker: &Asker, _: ObjectId, _: PlayerId) -> bool {
+    assassin_or_commander_dealt_combat_damage(q, asker)
+}
+
+/// "A card with freerunning" (CR 702.173a): the card has the keyword itself (`has_way_of_its_own`), whether or not its cost
+/// could be paid. Jacob Frye asks it of a card in a graveyard, which has none while Yixlid Jailer takes its abilities.
 pub fn has_freerunning(q: &dyn Query, card: ObjectId) -> bool {
-    q.card(q.chars(card).card).ways.iter().any(|way| way.kind == WayKind::Freerunning)
+    has_way_of_its_own(q, card, WayKind::Freerunning)
 }

@@ -1,0 +1,44 @@
+# Fade Away, cast by Bot1. Bot1 has one creature and pays nothing: it sacrifices its Island, not the Memnite. Bot2 has two
+# creatures: it pays {1} once, from its Mox, then stops and sacrifices one permanent of its choice. All go together.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Island
+Fade Away
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Ornithopter
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fade Away.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Choose(Island)
+? Bot1.Battlefield = Island; Memnite
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.PayCost
+Bot2.Decline
+Bot2.Choose(Island)
+
+[Expect]
+Bot1.Battlefield = Memnite
+Bot1.Graveyard = Fade Away; Island; Black Lotus
+Bot2.Battlefield = Mox Jet; Ornithopter; Memnite
+Bot2.Graveyard = Island

@@ -381,7 +381,7 @@ pub struct ScriptArgument {
 impl ScriptArgument {
     /// The keys recognised before a colon. Anything else is a name, so "Circle of Protection:
     /// Red" stays whole.
-    const KEYS: [&'static str; 18] = ["X", "Kicked", "Times", "Color", "Colors", "Ability", "Target", "Attacker", "Sacrifice", "Tap", "Spend", "Convoke", "Delve", "Count", "Mana", "Cost", "Alone", "Looks"];
+    const KEYS: [&'static str; 19] = ["X", "Kicked", "Times", "Color", "Colors", "Ability", "Target", "Attacker", "Sacrifice", "Tap", "Spend", "Convoke", "Delve", "Count", "Mana", "Cost", "Alone", "Looks", "By"];
 
     pub fn split(raw: &str) -> Vec<ScriptArgument> {
         let mut arguments = Vec::new();

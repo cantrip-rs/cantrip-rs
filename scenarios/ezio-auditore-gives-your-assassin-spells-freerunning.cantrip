@@ -1,0 +1,56 @@
+# Ezio Auditore da Firenze: "Assassin spells you cast have freerunning {B}{B}" (CR 702.173a). Refused before an Assassin has
+# connected, and for Muck Rats. After Hired Poisoner connects, Hired Blade and Brotherhood Ambushers are cast for {B}{B}, the
+# Ambushers choosing it over its own {3}{B}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Jet
+Ezio Auditore da Firenze
+Hired Poisoner
+Muck Rats
+Hired Blade
+Brotherhood Ambushers
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ezio Auditore da Firenze.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Hired Blade.Cast(Ability: Freerunning)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T3 Bot1.Main2]
+! Bot1.Hand.Muck Rats.Cast(Ability: Freerunning)
+Bot1.Hand.Hired Blade.Cast(Ability: Freerunning)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Hired Poisoner > Bot2)
+[T5 Bot1.Main2]
+Bot1.Hand.Brotherhood Ambushers.Cast(Ability: Freerunning {B}{B})
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hired Blade.Power = 3
+Bot1.Battlefield.Brotherhood Ambushers.Power = 6

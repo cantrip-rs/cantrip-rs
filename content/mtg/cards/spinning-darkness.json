@@ -1,0 +1,6 @@
+{
+  "name": "Spinning Darkness",
+  "manaCost": "{4}{B}{B}",
+  "type": "Instant",
+  "oracleText": "You may exile the top three black cards of your graveyard rather than pay this spell's mana cost.\nSpinning Darkness deals 3 damage to target nonblack creature. You gain 3 life."
+}

@@ -34,10 +34,15 @@ pub fn a_source_of_its_type_dealt_combat_damage(q: &dyn Query, player: PlayerId,
 }
 
 /// Prowl a permanent gives to spells (CR 702.76a, 604): "Dinosaur spells you cast have prowl {2}{R}" (Hunting Velociraptor).
-/// `applies` says which spells have it and must ask `a_source_of_its_type_dealt_combat_damage` of them; `mana` is its cost
-/// and `text` what the menu calls it. It is an alternative cost offered wherever the spell may be cast from (CR 118.9).
+/// `applies` says which spells have it, whether or not its cost may be paid now, which the keyword asks of them itself (its
+/// `condition`); `mana` is its cost and `text` what the menu calls it. It is an alternative cost offered wherever the spell may
+/// be cast from (CR 118.9).
 pub const fn granted(applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool, mana: ManaCost, text: &'static str) -> SpellAlternative {
-    SpellAlternative { text, applies, cost: InsteadOfManaCost::Mana(mana), kind: WayKind::Prowl, ..SpellAlternative::PLAIN }
+    SpellAlternative { text, applies, condition: Some(may_prowl), cost: InsteadOfManaCost::Mana(mana), kind: WayKind::Prowl, ..SpellAlternative::PLAIN }
+}
+
+fn may_prowl(q: &dyn Query, _: &Asker, spell: ObjectId, player: PlayerId) -> bool {
+    a_source_of_its_type_dealt_combat_damage(q, player, spell)
 }
 
 /// The alternative cost of prowl: `cost` rather than the mana cost (CR 118.9). `text` is the keyword as printed ("Prowl

@@ -1,0 +1,69 @@
+# One with the Multiverse (CR 118.9, 401.2). Turn 1: a Serra Angel is cast off the top of the library for nothing, a Forest is
+# played from the top, then the free cast is spent: the Memnite on top is offered only for its mana cost ({0}, cast that way).
+# Turn 2 is Bot2's: the free Lightning Bolt on top is not offered, nor is Bot2 a free Memnite, whose enchantment it isn't. Turn 3: a new
+# turn's free cast is made from the hand.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mox Jet
+One with the Multiverse
+Serra Angel
+Island
+Serra Angel
+Forest
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with the Multiverse.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Library.Serra Angel.Cast(Ability: Once during each of your turns)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Forest.Play
+! Bot1.Library.Memnite.Cast(Ability: Once during each of your turns)
+Bot1.Library.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot2.Hand.Memnite.Cast(Ability: Once during each of your turns)
+Bot2.Pass
+! Bot1.Library.Lightning Bolt.Cast(Ability: Once during each of your turns)
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Lightning Bolt; Serra Angel
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Once during each of your turns)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Serra Angel.Cast(Ability: Once during each of your turns)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Serra Angel.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false

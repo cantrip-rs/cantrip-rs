@@ -1,0 +1,8 @@
+{
+  "name": "Sporecrown Thallid",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Fungus",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Each other creature you control that's a Fungus or Saproling gets +1/+1."
+}

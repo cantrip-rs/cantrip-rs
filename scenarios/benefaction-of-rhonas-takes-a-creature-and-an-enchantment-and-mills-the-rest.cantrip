@@ -1,0 +1,41 @@
+# Benefaction of Rhonas: reveal five, take a creature card and/or an enchantment card, the rest to the graveyard. The five are
+# Nyxborn Courser (an enchantment creature), Memnite, Pacifism, Forest and Island; the sixth card, a Plains, is not revealed.
+# Bot1 takes the Memnite as the creature card and then the Courser, one card that is both, in the enchantment slot; a land fits
+# neither. Bot2's library is untouched.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Benefaction of Rhonas
+Swamp x3
+Nyxborn Courser
+Memnite
+Pacifism
+Forest
+Island
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Benefaction of Rhonas.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+Bot1.Choose(Memnite)
+Bot1.Choose(Nyxborn Courser)
+
+[Expect]
+Bot1.Hand = Memnite; Nyxborn Courser; Swamp; Swamp; Swamp
+Bot1.Graveyard.Count = 4
+Bot1.Library = Plains
+Bot2.Library.Count = 13
+Stack.Count = 0

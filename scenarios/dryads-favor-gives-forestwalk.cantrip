@@ -1,0 +1,32 @@
+# Dryad's Favor: with Bot2's Taiga (a Forest) the enchanted Grizzly Bears can't be blocked by Bot2's Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Dryad's Favor
+Island x20
+
+[Bot2 Deck]
+Taiga
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dryad's Favor.Cast(Bot1.Battlefield.Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Taiga.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Grizzly Bears.Keywords = Forestwalk
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Ornithopter > Bot1.Battlefield.Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

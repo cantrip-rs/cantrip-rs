@@ -2747,6 +2747,11 @@ pub enum Keyword {
     ArtifactLandwalk = 98,
     /// "This creature can't be blocked except by six or more creatures" (CR 509.1b). Hexmark Destroyer prints it.
     CantBeBlockedExceptBySixOrMore = 99,
+    /// Devoid (CR 702.114a): "This object is colorless", a characteristic-defining ability that works in every zone (CR 604.3). A card
+    /// has it by its text (`CardDef::devoid`), and the layers take its colors away for it (`layers::devoid`), so card code asks an
+    /// object's colors. Whether a spell *has devoid*, which "a spell with devoid" asks, is this and never its lack of colors
+    /// (Corrupted Crossroads's ruling of 2016-01-22): "loses all abilities" takes it and leaves the object colorless (CR 613.1e-f).
+    Devoid = 100,
 }
 
 impl Keyword {

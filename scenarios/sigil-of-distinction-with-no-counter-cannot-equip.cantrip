@@ -1,0 +1,21 @@
+# Sigil of Distinction cast with X = 0 has no counter to remove, the only way to pay for its equip ability (the ruling).
+
+[Bot1 Deck]
+Memnite
+Sigil of Distinction
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Sigil of Distinction.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sigil of Distinction.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Sigil of Distinction.Counters.Charge = (absent)

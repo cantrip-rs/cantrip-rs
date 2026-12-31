@@ -1,0 +1,42 @@
+# Navigator's Compass: entering gains its controller 3. On turn 3 its {T} can target only a land Bot1 controls (not Bot2's
+# Mountain); Swamp is chosen for the Forest, which is a Forest and a Swamp (the ruling: it keeps its own mana ability) and taps for
+# {B}. At turn 4 it is a Forest again.
+
+[Bot1 Deck]
+Forest
+Navigator's Compass
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Navigator's Compass.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Navigator's Compass.Activate(Bot2.Battlefield.Mountain)
+Bot1.Battlefield.Navigator's Compass.Activate(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+? Bot1.Battlefield.Forest.Subtypes = Forest; Swamp
+? Bot1.Battlefield.Island.Subtypes = Island
+Bot1.Battlefield.Forest.Activate(Ability: {B})
+? Bot1.Mana = {B}
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Forest.Subtypes = Forest
+Bot1.Life = 23

@@ -2579,7 +2579,8 @@ pub trait Game: Query {
     fn reorder_graveyard_at_random(&mut self, player: PlayerId);
     /// Whether the spell or ability resolving may cause `searcher` to search the library of `library` (CR 701.23)
     /// now: false when a rule forbids it (CR 101.2: "can't" wins, `CardDef.cause_rules` with `CauseKind::Search`, as Ashiok,
-    /// Dream Render's "can't cause their controller to search their library"). A search that can't be made finds nothing
+    /// Dream Render's "can't cause their controller to search their library"; `LastingRuleKind::CantSearch`, a resolved spell's
+    /// "players can't search libraries this turn", Shadow of Doubt). A search that can't be made finds nothing
     /// and records no search, but a "then shuffle" still shuffles; a "you may search" is not offered (Ashiok's rulings).
     /// The library recipes ask it (`cantrip_mechanics::search_library`, `library::ask_may_search`): a card that picks
     /// cards out of a library some other way asks it itself (Doomsday).
@@ -2993,7 +2994,8 @@ pub trait Game: Query {
     ) -> Result<(), Suspend>;
     /// The player loses all unspent mana (CR 106.4, 609.1): normal, restricted and extended-duration mana alike.
     /// Unlike step/phase emptying, this ignores rules keeping mana as steps and phases end. Returns the lost types,
-    /// for an instruction that counts them ("add an amount of {C} equal to the amount of mana lost this way", Pygmy Hippo).
+    /// for an instruction that counts them ("add an amount of {C} equal to the amount of mana lost this way", Pygmy Hippo). The life
+    /// it costs the player, where a permanent says so (`CardDef::lost_mana_costs_life`), is lost with it.
     fn empty_mana_pool(&mut self, player: PlayerId) -> ManaPool;
     /// "[`from`] loses all unspent mana and [`to`] adds the mana lost this way" (CR 106.13: Drain Power): the mana `from`
     /// loses (`empty_mana_pool`: none that becomes other mana instead) is put into `to`'s pool, the same mana - what produced

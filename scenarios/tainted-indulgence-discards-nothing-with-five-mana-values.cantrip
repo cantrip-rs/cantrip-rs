@@ -1,0 +1,40 @@
+# Tainted Indulgence with five mana values in Bot1's graveyard - 0 (Island), 1 (One with Nothing), 3 (Alaborn Trooper), 4
+# (Hill Giant) and 6 (Craw Wurm): it draws two and discards nothing (the 2022-04-29 ruling counts different values).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+One with Nothing
+Alaborn Trooper
+Hill Giant
+Island
+Craw Wurm
+Forest
+Tainted Indulgence
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tainted Indulgence.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 6

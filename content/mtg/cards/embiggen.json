@@ -1,0 +1,6 @@
+{
+  "name": "Embiggen",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, target non-Brushwagg creature gets +1/+1 for each supertype, card type, and subtype it has."
+}

@@ -1,0 +1,54 @@
+# Artificial Evolution makes "Ape" read "Bear": Bot2's Black Lotus going to the graveyard puts a counter on Grizzly Bears (CR 612.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Black Lotus
+Kibo, Uktabi Prince
+Grizzly Bears
+Artificial Evolution
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Plains x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kibo, Uktabi Prince.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kibo, Uktabi Prince)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ape)
+Bot1.Modes(Bear)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3

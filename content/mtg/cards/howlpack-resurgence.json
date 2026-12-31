@@ -1,0 +1,9 @@
+{
+  "name": "Howlpack Resurgence",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Flash\nEach creature you control that's a Wolf or a Werewolf gets +1/+1 and has trample.",
+  "keywords": [
+    "Flash"
+  ]
+}

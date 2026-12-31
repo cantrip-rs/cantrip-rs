@@ -1,0 +1,43 @@
+# "Choose a card name" takes one name of a split card (CR 201.4b, 709.4a, the ruling): Comply names Ice, so Bot2 can't cast Ice but can
+# cast Fire.
+
+[Bot1 Deck]
+Mox Pearl
+Failure // Comply
+Faithless Looting
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Fire // Ice
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Failure // Comply; Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Failure // Comply.Cast(Ability: Comply)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Ice)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Fire // Ice.Cast(Ability: Ice)
+Bot2.Hand.Fire // Ice.Cast(Ability: Fire)
+Bot2.Divide(Bot1: 2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18

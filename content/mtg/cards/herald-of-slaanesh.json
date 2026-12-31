@@ -1,0 +1,8 @@
+{
+  "name": "Herald of Slaanesh",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Demon",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Locus of Slaanesh — Demon spells you cast cost {2} less to cast.\nOther Demons you control have haste."
+}

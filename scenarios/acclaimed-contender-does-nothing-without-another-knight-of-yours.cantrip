@@ -1,0 +1,30 @@
+# The intervening "if you control another Knight" (CR 603.4): Bot2's White Knight is not Bot1's, and the Contender itself is not "another".
+
+[Bot1 Deck]
+Black Lotus
+Acclaimed Contender
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+White Knight
+Plains x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.White Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Acclaimed Contender.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Acclaimed Contender.Power = 3

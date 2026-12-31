@@ -17,13 +17,21 @@ internal static class Board
     internal static ViewHandle Handle(int value) => new(value);
 
     /// <summary>A client whose view holds these objects, with two players at twenty life.</summary>
-    internal static GameClient Seated(params ObjectView[] objects)
+    internal static GameClient Seated(params ObjectView[] objects) => Seated(objects, prompt: null);
+
+    /// <summary>The same with <paramref name="prompt"/> asked, for what is worded by the other options of it.</summary>
+    internal static GameClient Seated(ObjectView[] objects, PromptPayload? prompt)
     {
         var transport = new Held();
         var client = new GameClient(transport);
 
         transport.Inbound.Enqueue(new WelcomeMessage { Seat = Me, PlayerNames = ["Bot 1", "Bot 2"] });
         transport.Inbound.Enqueue(new StateMessage { View = View(objects) });
+        if (prompt is not null)
+        {
+            transport.Inbound.Enqueue(new PromptMessage { RequestId = 1, Prompt = prompt });
+        }
+
         client.Pump();
 
         return client;

@@ -1,0 +1,55 @@
+# Artificial Evolution changes "Imp" to "Elf" on Raphael (CR 612.2): the Llanowar Elves is 2/2 with lifelink and the Pit Imp
+# is itself again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Raphael, Fiendish Savior
+Pit Imp
+Llanowar Elves
+Artificial Evolution
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Pit Imp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Raphael, Fiendish Savior.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Raphael, Fiendish Savior)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Imp)
+Bot1.Modes(Elf)
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Keywords = Lifelink
+Bot1.Battlefield.Pit Imp.Power = 0
+Bot1.Battlefield.Pit Imp.Keywords = Flying

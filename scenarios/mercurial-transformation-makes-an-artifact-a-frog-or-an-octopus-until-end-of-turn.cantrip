@@ -1,0 +1,59 @@
+# Mercurial Transformation: "until end of turn, target nonland permanent loses all abilities and becomes your choice of a blue
+# Frog 1/1 or a blue Octopus 4/4", chosen as it resolves. On turn 1 the Octopus on a Mox Emerald (an artifact with no mana
+# ability left, a creature, no artifact); on turn 2 it has ended. On turn 3 the Frog on Bot2's flying Ornithopter, which loses
+# flying and its artifact type. Lands aren't targets.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Forest
+Mercurial Transformation
+Mercurial Transformation
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Mercurial Transformation.Cast(Forest)
+Bot1.Hand.Mercurial Transformation.Cast(Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+? Bot1.Battlefield.Mox Emerald.Power = 4
+? Bot1.Battlefield.Mox Emerald.Toughness = 4
+? Bot1.Battlefield.Mox Emerald.Types = Creature
+? Bot1.Battlefield.Mox Emerald.Subtypes = Octopus
+? Bot1.Battlefield.Mox Emerald.Colors = Blue
+! Bot1.Battlefield.Mox Emerald.Activate
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mox Emerald.Types = Artifact
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mercurial Transformation.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot2.Battlefield.Ornithopter.Types = Creature
+Bot2.Battlefield.Ornithopter.Subtypes = Frog
+Bot2.Battlefield.Ornithopter.Colors = Blue
+Bot2.Battlefield.Ornithopter.Keywords = (absent)

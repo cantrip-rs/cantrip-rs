@@ -1,0 +1,34 @@
+# Two Knight Exemplars each give the other +1/+1 and indestructible (the ruling), so both survive Wrath of God.
+
+[Bot1 Deck]
+Black Lotus
+Knight Exemplar
+Black Lotus
+Knight Exemplar
+Black Lotus
+Wrath of God
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Knight Exemplar.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Knight Exemplar.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Knight Exemplar; Knight Exemplar; Mox Pearl
+Bot1.Battlefield.Knight Exemplar#1.Power = 3
+Bot1.Graveyard = Wrath of God; Black Lotus; Black Lotus; Black Lotus

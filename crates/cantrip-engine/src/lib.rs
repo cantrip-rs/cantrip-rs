@@ -229,6 +229,7 @@ pub fn label_text(label: &Label) -> Cow<'static, str> {
 /// `label_text` read from `table`: a game dealt on a table of its own (`run_on`, test-only cards among it) names its cards'
 /// labels by that table's ids.
 pub fn label_text_in(table: &'static CardTable, label: &Label) -> Cow<'static, str> {
+    let label = label.offered();
     match *label {
         Label::WordedCard(card, _, words) | Label::WordedOption(card, _, words) => {
             Cow::Owned(text::changed_text(printed_label_text_in(table, label), table.get(card), table, words))
@@ -470,6 +471,7 @@ fn printed_label_text_in(table: &'static CardTable, label: &Label) -> &'static s
         Label::CastPermission { own: true, .. } => "Its own permission",
         Label::CastPermission { by: Some(card), .. } => cards().get(card).name,
         Label::CastPermission { by: None, .. } => "Its own speed",
+        Label::GivenBy(_, ref offered) => printed_label_text_in(table, offered),
     }
 }
 

@@ -2241,6 +2241,31 @@ fn largest_in_one_graveyard(q: &dyn Query, choice: &Choice, _: u32) -> Vec<Objec
 /// player's graveyard. Digsite Conservator (up to four) and Lochmere Serpent (five) print it.
 pub const IN_A_SINGLE_GRAVEYARD: Part = select::set_part(&(in_one_graveyard as SelectFn), &(largest_in_one_graveyard as cantrip_api::select::LargestFn), 0, "in a single graveyard");
 
+fn one_controller(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let first = choice.selected.first().map(|&c| q.controller(c));
+    Verdict {
+        complete: choice.selected.iter().all(|&c| Some(q.controller(c)) == first),
+        addable: Bits::of(choice.candidates.len(), |i| first.is_none_or(|p| q.controller(choice.candidates[i]) == p)),
+    }
+}
+
+/// A largest set the rule allows: the objects of the controller who has the most.
+fn largest_of_one_controller(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
+    choice
+        .candidates
+        .iter()
+        .map(|&a| choice.candidates.iter().copied().filter(|&b| q.controller(b) == q.controller(a)).collect::<Vec<_>>())
+        .max_by_key(Vec::len)
+        .unwrap_or_default()
+}
+
+/// "[Permanents] controlled by the same [player]" (CR 109.4, 115.1) as a slot's `together` rule: every one chosen has one
+/// controller, one that has left read as it last was (CR 608.2b). `words` is what the client says of the rule, the card's
+/// own ("controlled by the same player", "... the same opponent"). Cannibalize and Trial of Agony print it.
+pub const fn controlled_by_one(words: &'static str) -> Part {
+    select::set_part(&(one_controller as SelectFn), &(largest_of_one_controller as cantrip_api::select::LargestFn), 0, words)
+}
+
 /// "Target card from a graveyard". Emperor of Bones, Ghost Vacuum, Keen-Eyed Curator and Lion Sash print it.
 pub const CARD_IN_A_GRAVEYARD: TargetSpec = target(card_in_a_graveyard_filter);
 /// "Target card from an opponent's graveyard" (CR 115.1, 404.1): a card in the graveyard of a player other than the ability's

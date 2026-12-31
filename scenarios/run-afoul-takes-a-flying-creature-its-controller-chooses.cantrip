@@ -1,0 +1,49 @@
+# Run Afoul (CR 701.21a): Bot2 sacrifices a creature with flying of their choice; the Memnite, which doesn't fly, is refused,
+# and Bot1's own flyer is left alone. The second Run Afoul, with no flyer left, takes nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Run Afoul
+Run Afoul
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Black Lotus
+Welkin Tern
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Welkin Tern.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Run Afoul.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Memnite)
+Bot2.Choose(Welkin Tern)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Run Afoul.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Forest; Mox Emerald; Ornithopter
+Bot2.Graveyard = Ornithopter; Welkin Tern; Black Lotus
