@@ -1,0 +1,45 @@
+# Karvanista, Loyal Lupari (5/5 vigilance, trample, haste, {4}{G}): "Whenever Karvanista attacks, put a +1/+1 counter on each Human you
+# control" (CR 603.2, 122.1). Chaplain of Alms (a 1/1 Human, turn 1) gets one counter; Karvanista is not a Human and gets none.
+# Turn 3: Black Lotus (3 green), Forest and Plains pay for Karvanista, which has haste and attacks Bot2 for 5.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Chaplain of Alms
+Karvanista, Loyal Lupari
+Forest x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Chaplain of Alms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Karvanista, Loyal Lupari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Karvanista, Loyal Lupari > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chaplain of Alms.Power = 2
+? Bot1.Battlefield.Chaplain of Alms.Toughness = 2
+? Bot1.Battlefield.Karvanista, Loyal Lupari.Power = 5
+? Bot2.Life = 15
+? Bot1.Battlefield.Karvanista, Loyal Lupari.Keywords = Haste; Trample; Vigilance

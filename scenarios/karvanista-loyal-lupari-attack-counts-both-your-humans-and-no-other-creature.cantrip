@@ -1,0 +1,40 @@
+# Karvanista, Loyal Lupari attacks: both of Bot1's Human Soldier tokens get a +1/+1 counter. Bot1's Memnite is no Human, and Bot2's
+# Elite Vanguard, a Human, is not Bot1's, so neither gets one.
+
+[Bot1 Deck]
+Black Lotus x3
+Rally at the Hornburg
+Memnite
+Karvanista, Loyal Lupari
+Plains x20
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rally at the Hornburg.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Karvanista, Loyal Lupari.Cast
+Bot1.Attack(Karvanista, Loyal Lupari > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Human Soldier Token#1.Power = 2
+Bot1.Battlefield.Human Soldier Token#2.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Elite Vanguard.Power = 2
+Bot2.Life = 15
