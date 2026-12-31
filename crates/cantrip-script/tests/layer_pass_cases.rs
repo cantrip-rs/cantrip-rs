@@ -668,6 +668,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the Elves its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Elf it controls, as one more arrives, and none for an opponent's Elf",
     ),
     (
+        "Armored Ascension (Enchanted creature gets +1/+1 for each Plains you control",
+        "its power and toughness effect counts the Plains its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Plains of the Aura's controller on an opponent's creature, and none for that opponent's Plains",
+    ),
+    (
         "Marauding Knight",
         "its power and toughness effect counts the Plains its controller's opponents control, and the synthetic boards hold none; its scenarios show +1/+1 for each Plains of the opponent, and none for a Plains of its controller",
     ),
