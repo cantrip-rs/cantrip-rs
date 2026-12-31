@@ -1,0 +1,6 @@
+{
+  "name": "Mire Blight",
+  "manaCost": "{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen enchanted creature is dealt damage, destroy it."
+}
