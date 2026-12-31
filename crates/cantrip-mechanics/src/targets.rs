@@ -2663,6 +2663,12 @@ pub fn subtype_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target, s
         && matches!(t, Target::Object(id) if subtypes.iter().any(|&s| q.chars(id).has_subtype(words.subtype(s))))
 }
 
+/// "Target Aura or Equipment card from your graveyard" (CR 115.1, 303.4, 301.5): Red XIII, Proud Warrior, Super Mutant
+/// Scavenger and Forum Filibuster print it, and Unfinished Business, One Last Job and Mantle of the Ancients a private copy of the same filter.
+pub fn aura_or_equipment_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    subtype_card_in_your_graveyard(q, asker, t, &[Subtype::Aura, Subtype::Equipment])
+}
+
 /// "Target artifact card with mana value 1 or less from your graveyard" (CR 115.1, 202.3): Auriok Salvagers and Leonin Squire
 /// print it.
 pub const ARTIFACT_CARD_WITH_MANA_VALUE_1_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(artifact_card_with_mana_value_1_or_less_in_your_graveyard);
