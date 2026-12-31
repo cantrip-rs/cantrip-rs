@@ -1,0 +1,51 @@
+# Gandalf, Party Guest alone makes X 2 on turn 1. Lightning Strike (an instant, mana value 2, CR 202.3) is exactly at the limit, and the
+# limit is "mana value X or less" (CR 118.9a, 608.2g), so it is cast free for no mana at the beginning of combat, aimed at Bot2 (CR 601.2c),
+# and Bot2 goes to 17. One more mana value would be refused: the Divination scenario covers that side.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Gandalf, Party Guest
+Lightning Strike
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gandalf, Party Guest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Strike)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Strike
