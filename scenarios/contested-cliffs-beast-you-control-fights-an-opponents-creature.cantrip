@@ -1,0 +1,61 @@
+# Contested Cliffs: "{R}{G}, {T}: Target Beast creature you control fights target creature an opponent controls." Bot1's Krosan
+# Warchief (2/2 Beast, cast on turn one with Mox Emerald, Mox Ruby and a Forest) fights Bot2's Llanowar Elves (1/1) on turn five: the
+# Warchief deals 2 and kills it, taking 1 and surviving. The Cliffs' {R}{G} is paid from the two Moxen and the Cliffs taps itself.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Krosan Warchief
+Contested Cliffs
+Forest
+Forest
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Krosan Warchief.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Contested Cliffs.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Contested Cliffs.Activate(Ability: {R}{G})
+Bot1.Target(Bot1.Battlefield.Krosan Warchief)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Krosan Warchief.Damage = 1
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Contested Cliffs.Tapped = true
