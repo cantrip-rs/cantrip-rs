@@ -1,0 +1,57 @@
+# Starke of Rath {T}: "Destroy target artifact or creature. That permanent's controller gains control of Starke." Bot1 casts Starke
+# on turn 5 with three Mountains and, on turn 7, taps it to destroy Bot2's Llanowar Elves. Bot2 controls the Elves, so Bot2 gains
+# control of Starke, which stays tapped under Bot2's control. Bot1 keeps its four Mountains. Bot2 never plays its extra Forests,
+# so it discards one to hand size at the end of turn 6; its graveyard then holds that Forest and the destroyed Elves.
+
+[Bot1 Deck]
+Starke of Rath
+Mountain x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Starke of Rath.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Starke of Rath.Activate(Target: Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Starke of Rath.Tapped = true
+Bot1.Battlefield.Count = 4

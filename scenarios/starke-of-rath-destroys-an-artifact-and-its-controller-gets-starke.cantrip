@@ -1,0 +1,55 @@
+# Starke of Rath {T}: destroy target artifact; that permanent's controller gains control of Starke. Bot2 casts Mox Ruby on turn 2
+# and, on turn 7, Bot1 taps Starke to destroy it. Bot2 controls the Mox, so Bot2 gains control of Starke. Bot2 plays no land,
+# so its battlefield holds only Starke afterwards. Bot2 discards a Forest to hand size at the end of turns 4 and 6, so its
+# graveyard holds those two Forests and the destroyed Mox Ruby.
+
+[Bot1 Deck]
+Starke of Rath
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Starke of Rath.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Starke of Rath.Activate(Target: Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard.Count = 3
+Bot2.Battlefield.Starke of Rath.Tapped = true
+Bot1.Battlefield.Count = 4
