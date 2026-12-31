@@ -1,0 +1,43 @@
+# Prismari Pianist: "Whenever you cast an instant or sorcery spell". Bot1's Ornithopter is a creature spell, and the Shock on turn 2 is
+# Bot2's: neither triggers it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mountain
+Prismari Pianist
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prismari Pianist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Prismari Pianist.Power = 2
+Bot1.Battlefield.Elemental Token = (absent)
