@@ -3206,6 +3206,11 @@ pub struct SpellAlternative {
     /// `end_step_rider`, says which spells have a keyword, and is asked of the spell on the stack too: once its X is announced,
     /// where it has one (CR 601.4, 202.3e), and as it resolves. So it names no zone.
     pub applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool,
+    /// When the cost may be paid, where the keyword it is of says so ("if a player was dealt combat damage this turn by ...",
+    /// freerunning and prowl, CR 702.173a, 702.76a), as `WayDef::condition` and `GrantedWay::condition` are: asked as `applies` is, and
+    /// of the cost alone. Which spells have the ability is `applies`'s to say, so a spell has it whether or not this holds
+    /// (`cantrip-rules`' `spell_has_given_alternative`).
+    pub condition: Option<GrantedCondition>,
     /// What is paid rather than the mana cost.
     pub cost: InsteadOfManaCost,
     /// "If you cast a spell this way, you may cast it as though it had flash" (Primal Prayers, CR 307.5, 702.8a): a cast for
@@ -3232,6 +3237,7 @@ impl SpellAlternative {
     pub const PLAIN: SpellAlternative = SpellAlternative {
         text: "",
         applies: |_, _, _, _| false,
+        condition: None,
         cost: InsteadOfManaCost::WithoutPaying,
         flash: false,
         kind: WayKind::Other,

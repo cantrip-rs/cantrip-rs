@@ -10,12 +10,10 @@ static PAY: Question = Question::new(
     "Don't pay",
 );
 
-/// "Assassin spells you cast" (CR 118.9, 601.2b, 702.173a), judged as the spell is cast, from wherever you may cast it: the
-/// Assassin read through this card's words (CR 612).
-fn assassin_spells_you_cast_with_freerunning_open(q: &dyn Query, asker: &Asker, spell: ObjectId, player: PlayerId) -> bool {
-    player == asker.controller
-        && q.chars(spell).has_subtype(q.words(asker.source).subtype(Subtype::Assassin))
-        && freerunning::assassin_or_commander_dealt_combat_damage(q, asker)
+/// "Assassin spells you cast" (CR 702.173a), judged as the spell is cast, from wherever you may cast it: the Assassin read
+/// through this card's words (CR 612).
+fn assassin_spells_you_cast(q: &dyn Query, asker: &Asker, spell: ObjectId, player: PlayerId) -> bool {
+    player == asker.controller && q.chars(spell).has_subtype(q.words(asker.source).subtype(Subtype::Assassin))
 }
 
 /// "You may pay {W}{U}{B}{R}{G} if that player has 10 or less life. When you do, ..." (CR 118.12, 603.12): the life is read as
@@ -34,13 +32,7 @@ fn pay_if_they_are_at_ten_or_less(g: &mut dyn Game, item: &StackItem) -> Result<
 
 /// Menace is a core keyword read from its characteristics.
 pub static CARD: CardDef = CardDef {
-    spell_alternatives: &[SpellAlternative {
-        text: "Freerunning {B}{B}",
-        applies: assassin_spells_you_cast_with_freerunning_open,
-        cost: InsteadOfManaCost::Mana(mana("{B}{B}")),
-        kind: WayKind::Freerunning,
-        ..SpellAlternative::PLAIN
-    }],
+    spell_alternatives: &[freerunning::granted(assassin_spells_you_cast, mana("{B}{B}"), "Freerunning {B}{B}")],
     abilities: &[triggered(
         triggers::DEALS_COMBAT_DAMAGE_TO_PLAYER_SUBJECT,
         pay_if_they_are_at_ten_or_less,

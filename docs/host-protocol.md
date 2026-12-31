@@ -507,6 +507,12 @@ Pillar of the Paruns), `PowerUpAbilities` (69) only for activating power-up abil
 of the Unknowable). The pool chips read "kicked spells", "instants, sorceries & kicked spells", "multicolored spells", "power-up
 abilities", "not spells" and "colorless spells & abilities". Version 281.
 
+**Mana for a subtype or freerunning.** Brotherhood Headquarters' "only to cast an Assassin spell or a spell that has freerunning, or to
+activate an ability of an Assassin source" (CR 106.6, 702.173a) is the `ManaSpendFilterView` `SubtypeSpellsOrFreerunningSpellsOrAbilities`
+(72), and, where Piracy lets it be spent only to cast spells as well, `SubtypeSpellsOrFreerunningSpells` (73), both with the subtypes
+beside them as for `SubtypeSpells`. A spell has freerunning printed or given to it, whether or not that cost could be paid. The pool
+chips read "assassin & freerunning spells, assassin abilities" and "assassin & freerunning spells". Version 283.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -831,6 +837,9 @@ unchanged.
 Protocol 281 adds the mana spend filters `KickedSpells` (66), `InstantOrSorcerySpellsOrKickedSpells` (67), `MulticoloredSpells` (68),
 `PowerUpAbilities` (69), `NotSpells` (70) and `ColorlessSpellsOrAnyAbility` (71; CR 106.6), for Elfhame Druid, Volshe Tideturner, Pillar
 of the Paruns, Quinjet Technician, Thran Turbine and Sage of the Unknowable. Prior filter values are unchanged.
+
+Protocol 283 adds the mana spend filters `SubtypeSpellsOrFreerunningSpellsOrAbilities` (72) and `SubtypeSpellsOrFreerunningSpells` (73; CR
+106.6, 702.173a), for Brotherhood Headquarters. Prior filter values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

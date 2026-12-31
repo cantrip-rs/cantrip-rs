@@ -615,6 +615,16 @@ public enum ManaSpendFilterView
     NotSpells = 70,
     /// <summary>Only to cast colorless spells or to activate abilities of any source: Sage of the Unknowable's.</summary>
     ColorlessSpellsOrAnyAbility = 71,
+    /// <summary>
+    /// Only to cast spells with one of the subtypes named beside it or spells that have freerunning, or to activate abilities of
+    /// sources with one of them (CR 106.6, 702.173a): Brotherhood Headquarters' Assassins.
+    /// </summary>
+    SubtypeSpellsOrFreerunningSpellsOrAbilities = 72,
+    /// <summary>
+    /// Only to cast spells with one of the subtypes named beside it or spells that have freerunning: Brotherhood Headquarters' mana that
+    /// may be spent only to cast spells too (Piracy).
+    /// </summary>
+    SubtypeSpellsOrFreerunningSpells = 73,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

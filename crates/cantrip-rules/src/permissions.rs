@@ -622,7 +622,7 @@ pub(crate) fn has_granted_way(q: &dyn Query, cards: &CardTable, card: ObjectId) 
         return q.state().effects.iter().any(|e| e.affected == card && matches!(e.kind, EffectKind::GivenWay(_)))
             || obj.cast_from.is_some() && {
                 let caster = q.history().cast_of(card).map_or(obj.controller, |c| c.player);
-                spell_has_given_alternative(q, cards, card, None, caster, None)
+                spell_has_given_alternative(q, cards, card, None, caster, None, None)
             };
     }
     let _others = q.others_text();
@@ -661,19 +661,26 @@ pub(crate) fn has_granted_way_as_cast(cx: &Cx, card: ObjectId, face: Option<Card
         }
         (t.way, t.player)
     };
-    Some(given_way_cast_by(cx, way, player, card).is_some() || spell_has_given_alternative(cx, cx.cards(), card, face, player, spell_chars(cx, card, face)))
+    Some(given_way_cast_by(cx, way, player, card).is_some() || spell_has_given_alternative(cx, cx.cards(), card, face, player, spell_chars(cx, card, face), None))
 }
 
 /// Whether a permanent gives `card`, as the spell `caster` casts, an alternative cost that is an ability of the spell's: "each
 /// legendary spell you cast that's one or more colors has web-slinging {G}{W}{U}" (Amazing Spider-Man; CR 702.188a, 113.6d).
 /// One a permanent lets its controller pay ("you may cast spells ... without paying their mana costs", Omniscience) is the
 /// permanent's ability (`WayKind::Other`). `face`, `spell`: the face it would be cast as (`None`: as it is) and the
-/// characteristics the spell would have, as `alternatives_for` reads them.
-fn spell_has_given_alternative(q: &dyn Query, cards: &CardTable, card: ObjectId, face: Option<CardId>, caster: PlayerId, spell: Option<Chars>) -> bool {
+/// characteristics the spell would have, as `alternatives_for` reads them. `of`: the one keyword asked about, if one is. The spell
+/// has the ability whether or not its cost may be paid now (`SpellAlternative::condition`).
+pub(crate) fn spell_has_given_alternative(q: &dyn Query, cards: &CardTable, card: ObjectId, face: Option<CardId>, caster: PlayerId, spell: Option<Chars>, of: Option<WayKind>) -> bool {
     let mut given = spell_alternatives_of(cards, q.state(), q.events());
-    given.retain(|a| a.what.kind != WayKind::Other);
+    given.retain(|a| of.map_or(a.what.kind != WayKind::Other, |kind| a.what.kind == kind));
     let judged = cards.get(face.unwrap_or(q.state().obj(card).card));
-    !given.is_empty() && !alternatives_for(q, cards, &given, caster, card, judged, face.is_none(), spell).is_empty()
+    !given.is_empty() && !alternatives_for(q, cards, &given, caster, card, judged, face.is_none(), spell, Asks::Ability).is_empty()
+}
+
+/// Whether `spell`, on the stack, has the keyword `kind`, which is a way to cast it: its own, on the face it is cast as (none for a
+/// face-down spell, CR 708.2), or given to it as its controller's spell.
+pub(crate) fn spell_has_way(cx: &Cx, spell: ObjectId, kind: WayKind) -> bool {
+    has_way_of_its_own(cx, spell, kind) || spell_has_given_alternative(cx, cx.cards(), spell, None, cx.s().obj(spell).controller, None, Some(kind))
 }
 
 /// Runs `f`, which judges casts `player` may make of `card` by the way `by` names (`None`: by the rules, a permission of the
@@ -1163,6 +1170,15 @@ fn flash_of_its_own(cx: &Cx, def: &CardDef, card: ObjectId, player: PlayerId) ->
     def.cast_as_though_flash || own_speed(def) || flash_if_met(cx, def, card, player)
 }
 
+/// What `alternatives_for` is asked of an alternative cost given to a spell.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Asks {
+    /// Whether the spell has the ability (`SpellAlternative::applies`).
+    Ability,
+    /// Whether the spell may be cast for the cost now: it has the ability, and `SpellAlternative::condition` holds.
+    Cost,
+}
+
 /// The alternative costs among `all` (`spell_alternatives_of`) that `player` may pay rather than the mana cost of `card` cast
 /// as `face` (CR 118.9, 601.2b), `whole` when that is the card itself: judged on that face (CR 709.3a, 716.3a, 712.6a), in
 /// the zone the card is in, the spell's characteristics those it would have on the stack under `player` where they are not
@@ -1170,6 +1186,7 @@ fn flash_of_its_own(cx: &Cx, def: &CardDef, card: ObjectId, player: PlayerId) ->
 /// Arcane Adaptation makes a Dragon as their spell). One that two permanents of a player give (two copies of a card) is offered once,
 /// by the first, since paying it is one choice - but for one that leaves a delayed ability only while its giver still gives it
 /// (`SpellAlternative::end_step_rider`): each permanent's is an instance of its own (CR 702.152b), and which is used is a choice.
+/// `asks`: those the spell has, or only those that may be paid now.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn alternatives_for(
     q: &dyn Query,
@@ -1180,6 +1197,7 @@ pub(crate) fn alternatives_for(
     face: &'static CardDef,
     whole: bool,
     spell: Option<Chars>,
+    asks: Asks,
 ) -> Vec<Given<SpellAlternative>> {
     if all.is_empty() {
         return Vec::new();
@@ -1207,7 +1225,10 @@ pub(crate) fn alternatives_for(
             Some(view) => view,
             None => judged,
         };
-        let applies = |q: &dyn Query, asker: &Asker, card: ObjectId| (given.what.applies)(q, asker, card, player);
+        let applies = |q: &dyn Query, asker: &Asker, card: ObjectId| {
+            (given.what.applies)(q, asker, card, player)
+                && (asks == Asks::Ability || given.what.condition.is_none_or(|holds| holds(q, asker, card, player)))
+        };
         // An X still to be announced for a cost that is the mana cost may be what gives the spell the quality (CR 601.4).
         let x_to_come = matches!(given.what.cost, InsteadOfManaCost::ItsManaCost(_)) && !q.obj(card).zone.is(ZoneKind::Stack);
         if if x_to_come { allowed_with_some_x(reads, &given.asker(), applies, card) } else { applies(reads, &given.asker(), card) } {

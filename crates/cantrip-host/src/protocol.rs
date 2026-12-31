@@ -493,6 +493,12 @@ pub enum ManaSpendFilterView {
     /// Only to cast colorless spells or to activate abilities of any source: "spend this mana only to cast a colorless spell or to
     /// activate an ability" (Sage of the Unknowable).
     ColorlessSpellsOrAnyAbility,
+    /// Spells with one of the subtypes named beside it, spells that have freerunning, or abilities of sources with one of the subtypes
+    /// (CR 106.6, 702.173a; Brotherhood Headquarters' Assassins).
+    SubtypeSpellsOrFreerunningSpellsOrAbilities,
+    /// Spells with one of the subtypes named beside it or spells that have freerunning: Brotherhood Headquarters' mana that may be
+    /// spent only to cast spells too (Piracy).
+    SubtypeSpellsOrFreerunningSpells,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

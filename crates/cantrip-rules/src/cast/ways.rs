@@ -18,7 +18,7 @@ use crate::cast::cost::granted_way_cost;
 use crate::cast::payable::offer_begun;
 use crate::layers::{self, live};
 use crate::permissions::{
-    Allows, alternatives_for, cast_barred, cast_only_if_met, each_play_rule_named, exile_casts_of, Given, grant_acquired,
+    Allows, alternatives_for, Asks, cast_barred, cast_only_if_met, each_play_rule_named, exile_casts_of, Given, grant_acquired,
     granted_ways_of, graveyard_play, hand_play, judging_cast, library_top_play, named_alternative, named_exile_cast, named_way, own_zone_casts,
     pays_for_flash, permissions_for, play_rule_asker, play_rule_at, Speed, spell_alternatives_of,
 };
@@ -256,7 +256,7 @@ impl<'a> Ways<'a> {
             When::Priority { .. } => spell_chars(self.cx, card, (!whole).then(|| self.cx.card_id(face))),
             When::Resolution { .. } => self.spells.iter().find(|&&(w, _)| w == way).and_then(|&(_, chars)| chars),
         };
-        let mut applying = alternatives_for(self.cx, self.cx.cards(), all, self.player, card, face, whole, spell);
+        let mut applying = alternatives_for(self.cx, self.cx.cards(), all, self.player, card, face, whole, spell, Asks::Cost);
         // A cost that is the mana cost of a card that has none can't be paid (CR 118.6).
         applying.retain(|a| (face.has_cost || !matches!(a.what.cost, InsteadOfManaCost::ItsManaCost(_))) && self.keeps_x(face, a.what.cost.cost_for(face.cost).mana.x));
         applying

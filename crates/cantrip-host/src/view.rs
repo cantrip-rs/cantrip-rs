@@ -160,19 +160,28 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         // form a card prints (`ManaRestriction::is_known`), and its spells alone (`ManaRestriction::only_to_cast_spells`).
         ManaRestriction::Subtypes(s) if s.colorless => {
             subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
-            match (s.creature, s.abilities, s.equip, s.unlock) {
-                (false, Some(AbilitiesOf::Permanents), false, false) => ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents,
-                (false, None, false, false) => ManaSpendFilterView::ColorlessSubtypeSpells,
+            match (s.creature, s.abilities, s.besides) {
+                (false, Some(AbilitiesOf::Permanents), Besides::Nothing) => ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents,
+                (false, None, Besides::Nothing) => ManaSpendFilterView::ColorlessSubtypeSpells,
+                _ => panic!("a mana restriction the wire has no word for: {}", restriction.name()),
+            }
+        }
+        // Spells of the subtypes or with freerunning, with abilities of sources of them or alone (`ManaRestriction::is_known`).
+        ManaRestriction::Subtypes(s) if s.freerunning => {
+            subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
+            match s.abilities {
+                Some(AbilitiesOf::Sources) if restriction.is_known() => ManaSpendFilterView::SubtypeSpellsOrFreerunningSpellsOrAbilities,
+                None if restriction.is_known() => ManaSpendFilterView::SubtypeSpellsOrFreerunningSpells,
                 _ => panic!("a mana restriction the wire has no word for: {}", restriction.name()),
             }
         }
         // Equipment spells or equip abilities: the equip abilities come with no other kind of ability or creature limit.
-        ManaRestriction::Subtypes(s) if s.equip && !s.creature && s.abilities.is_none() => {
+        ManaRestriction::Subtypes(s) if s.besides == Besides::EquipAbilities && !s.creature && s.abilities.is_none() => {
             subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
             ManaSpendFilterView::SubtypeSpellsOrEquipAbilities
         }
         // Room spells and unlocking doors: the unlock comes with no other kind of ability or creature limit.
-        ManaRestriction::Subtypes(s) if s.unlock && !s.creature && s.abilities.is_none() && !s.equip => {
+        ManaRestriction::Subtypes(s) if s.besides == Besides::UnlockingDoors && !s.creature && s.abilities.is_none() => {
             subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
             ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors
         }
@@ -330,6 +339,8 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
             | ManaSpendFilterView::ColorlessSubtypeSpells
             | ManaSpendFilterView::SubtypeSpellsOrInstantOrSorcerySpells
             | ManaSpendFilterView::SubtypeCreatureSpellsOrLegendaryCreatureSpells
+            | ManaSpendFilterView::SubtypeSpellsOrFreerunningSpellsOrAbilities
+            | ManaSpendFilterView::SubtypeSpellsOrFreerunningSpells
     ) {
         let mut named = SubtypeSet::NONE;
         for name in subtypes {
@@ -351,10 +362,16 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
             },
             colorless: matches!(filter, ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents | ManaSpendFilterView::ColorlessSubtypeSpells),
             uncounterable: effect == ManaSpendEffectView::CantBeCountered,
-            equip: filter == ManaSpendFilterView::SubtypeSpellsOrEquipAbilities,
-            unlock: filter == ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors,
+            besides: match filter {
+                ManaSpendFilterView::SubtypeSpellsOrEquipAbilities => Besides::EquipAbilities,
+                ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors => Besides::UnlockingDoors,
+                _ => Besides::Nothing,
+            },
+            freerunning: matches!(filter, ManaSpendFilterView::SubtypeSpellsOrFreerunningSpellsOrAbilities | ManaSpendFilterView::SubtypeSpellsOrFreerunningSpells),
             abilities: match filter {
-                ManaSpendFilterView::SubtypeSpellsOrAbilities | ManaSpendFilterView::SubtypeCreatureSpellsOrAbilities => Some(AbilitiesOf::Sources),
+                ManaSpendFilterView::SubtypeSpellsOrAbilities
+                | ManaSpendFilterView::SubtypeCreatureSpellsOrAbilities
+                | ManaSpendFilterView::SubtypeSpellsOrFreerunningSpellsOrAbilities => Some(AbilitiesOf::Sources),
                 ManaSpendFilterView::SubtypeSpellsOrAbilitiesOfPermanents | ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents => {
                     Some(AbilitiesOf::Permanents)
                 }
@@ -3452,6 +3469,16 @@ mod tests {
         let (filter, effect, subtypes, mana_value) = restriction_view(ronin);
         assert_eq!((filter, subtypes.as_slice()), (ManaSpendFilterView::SubtypeSpellsOrEquipAbilities, ["Equipment".to_string()].as_slice()));
         assert_eq!(restriction_of(filter, effect, &subtypes, mana_value, ObjectId::NONE), Some(ronin));
+        // Brotherhood Headquarters', and what is left of it as mana only to cast spells (Piracy's).
+        let headquarters = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Assassin).or_freerunning_spells().or_abilities());
+        for (restriction, word) in [
+            (headquarters, ManaSpendFilterView::SubtypeSpellsOrFreerunningSpellsOrAbilities),
+            (headquarters.only_to_cast_spells(), ManaSpendFilterView::SubtypeSpellsOrFreerunningSpells),
+        ] {
+            let (filter, effect, subtypes, mana_value) = restriction_view(restriction);
+            assert_eq!((filter, subtypes.as_slice()), (word, ["Assassin".to_string()].as_slice()));
+            assert_eq!(restriction_of(filter, effect, &subtypes, mana_value, ObjectId::NONE), Some(restriction));
+        }
         // Ice Cauldron's: one card, which goes beside the filter (`restriction_card`) and comes back as the card
         // (`tests/scenarios_at_a_table.rs` plays it at a table).
         let cauldron = ManaRestriction::Card(ObjectId(7));

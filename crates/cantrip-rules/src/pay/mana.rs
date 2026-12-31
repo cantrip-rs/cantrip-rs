@@ -15,7 +15,7 @@ use crate::pay::bans;
 use crate::pay::executor::PaymentScope;
 use crate::pay::bans::life_paid;
 use crate::pay::offer::rest_payable;
-use crate::permissions::exile_casts_of;
+use crate::permissions::{exile_casts_of, spell_has_way};
 
 // --- Paying ----------------------------------------------------------------------------------------------------------
 
@@ -854,8 +854,8 @@ pub(crate) fn activation_any_of(cx: &Cx, player: PlayerId, source: ObjectId, def
 pub(crate) fn payment_for(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying) -> ManaPayment {
     match purpose {
         Paying::Casting { symbols } if cx.s().obj(source).zone.is(ZoneKind::Stack) => {
-            // The subtypes, only where some of the player's mana is limited by them.
-            spell_payment(cx, player, source, cx.s().restricted_of(player).any(|(r, _)| r.reads_subtypes_or_colors()), symbols)
+            // Only what some of the player's mana is limited by is worked out.
+            spell_payment(cx, player, source, SpellReads::of(cx.s().restricted_of(player).map(|(r, _)| r)), symbols)
         }
         Paying::Activating(payment, _) => payment,
         Paying::CumulativeUpkeep => ManaPayment::CumulativeUpkeep,
@@ -879,14 +879,34 @@ pub(crate) fn spending_for(cx: &Cx, source: ObjectId, purpose: Paying) -> Spendi
     }
 }
 
+/// What of a spell the mana at hand is limited by that takes working out (CR 106.6), and is worked out only where some of it asks
+/// (`ManaRestriction::reads_subtypes_or_colors`, `ManaRestriction::reads_freerunning`).
+#[derive(Clone, Copy)]
+pub(crate) struct SpellReads {
+    pub(crate) subtypes: bool,
+    pub(crate) freerunning: bool,
+}
+
+impl SpellReads {
+    const NONE: SpellReads = SpellReads { subtypes: false, freerunning: false };
+
+    pub(crate) fn of(restrictions: impl Iterator<Item = ManaRestriction>) -> SpellReads {
+        restrictions.fold(SpellReads::NONE, |reads, r| SpellReads {
+            subtypes: reads.subtypes || r.reads_subtypes_or_colors(),
+            freerunning: reads.freerunning || r.reads_freerunning(),
+        })
+    }
+}
+
 /// Casting `spell`, a spell on the stack, as it is there (CR 601.2g): its card types, supertypes, mana value with X as
 /// announced (CR 202.3e: 0 for a copy with no mana cost or of a back face, CR 707.9b, 202.3b, and for a face-down spell,
 /// CR 708.4; the cast half's alone, CR 709.3b), whether its mana cost has {X} and the zone it was cast from (CR 601.2a), its
-/// colors (CR 105.2: a face-down spell's none, CR 708.2); its subtypes only `with_subtypes`, where some mana at hand is
-/// limited by them; `symbols`, whether its total cost contains {X} or {C} (CR 601.2f), as the cast determined it.
-pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subtypes: bool, symbols: CostSymbols) -> ManaPayment {
+/// colors (CR 105.2: a face-down spell's none, CR 708.2); its subtypes, and whether it has freerunning (as its controller's
+/// spell, whoever pays), only where some mana at hand `reads` them; `symbols`, whether its total cost contains {X} or {C} (CR
+/// 601.2f), as the cast determined it.
+pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, reads: SpellReads, symbols: CostSymbols) -> ManaPayment {
     let chars = cx.chars(spell);
-    let subtypes = if with_subtypes { chars.subtypes } else { SubtypeSet::NONE };
+    let subtypes = if reads.subtypes { chars.subtypes } else { SubtypeSet::NONE };
     ManaPayment::Spell {
         types: chars.types,
         subtypes,
@@ -902,6 +922,7 @@ pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subt
         flashback: cx.g.cast_for.get().is_some_and(|cast| cast.spell == spell && cast.had_flashback),
         face_down: cx.s().obj(spell).face_down,
         kicked: is_kicked(cx, spell, cx.s().obj(spell).kicked),
+        freerunning: reads.freerunning && spell_has_way(cx, spell, WayKind::Freerunning),
         symbols,
     }
 }
@@ -965,7 +986,7 @@ fn spent_effects(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, r
         return restriction.effects();
     }
     let payment = match purpose {
-        Paying::Casting { symbols } if cx.s().obj(source).zone.is(ZoneKind::Stack) => spell_payment(cx, player, source, true, symbols),
+        Paying::Casting { symbols } if cx.s().obj(source).zone.is(ZoneKind::Stack) => spell_payment(cx, player, source, SpellReads { subtypes: true, ..SpellReads::NONE }, symbols),
         _ => payment_for(cx, player, source, purpose),
     };
     restriction.effects_on(&payment)
@@ -2208,7 +2229,7 @@ mod tests {
             let mut cx = cx(&mut game);
             let offered = crate::actions::payable_options(&mut cx, ME).iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(bear));
             assert_eq!(offered, owner == ME, "the cast is offered for the restricted mana only to the commander's owner ({owner:?})");
-            let ManaPayment::Spell { commander, .. } = spell_payment(&cx, ME, bear, false, CostSymbols::NONE) else { panic!("a spell's payment") };
+            let ManaPayment::Spell { commander, .. } = spell_payment(&cx, ME, bear, SpellReads::NONE, CostSymbols::NONE) else { panic!("a spell's payment") };
             assert_eq!(commander, owner == ME, "the spell is the payer's commander only if the payer owns it ({owner:?})");
         }
     }

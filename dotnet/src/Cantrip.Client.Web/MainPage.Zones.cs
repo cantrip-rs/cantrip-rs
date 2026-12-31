@@ -860,6 +860,11 @@ public sealed partial class MainPage
             ManaSpendFilterView.PowerUpAbilities => "Spend this mana only to activate power-up abilities.",
             ManaSpendFilterView.NotSpells => "This mana can't be spent to cast spells.",
             ManaSpendFilterView.ColorlessSpellsOrAnyAbility => "Spend this mana only to cast a colorless spell or to activate an ability.",
+            ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities =>
+                $"Spend this mana only to cast {CardActions.Subtypes(subtypes)} spells or spells that have freerunning, or to activate abilities of "
+                + $"{CardActions.Subtypes(subtypes)} sources.",
+            ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells =>
+                $"Spend this mana only to cast {CardActions.Subtypes(subtypes)} spells or spells that have freerunning.",
             ManaSpendFilterView.Nothing => "This mana can't be spent on anything: what restricts it leaves nothing it may pay for.",
             ManaSpendFilterView.NotGenericCosts => "This mana can't be spent to pay generic mana costs.",
             ManaSpendFilterView.SpellsNotGenericCosts => "Spend this mana only to cast spells, and never to pay generic mana costs.",

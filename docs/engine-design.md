@@ -3441,7 +3441,9 @@ not have it. `Query::has_granted_way` is the question (Jasmine Boreal of the Sev
 Yawgmoth's Will, is a spell without it. So while a cast is judged before it is made (`judging_cast`, the offer's and a
 resolving effect's), the question is answered for the spell that cast would make, not for the card where it is. Web-slinging a
 permanent gives the spells its controller casts is an ability of each of them, whatever it is cast for (CR 113.6d,
-`SpellAlternative::kind`), judged on the face it is cast as: a legendary card cast face down is no legendary spell.
+`SpellAlternative::kind`), judged on the face it is cast as: a legendary card cast face down is no legendary spell. So is prowl or
+freerunning it gives, whether or not that cost may be paid now: `SpellAlternative::applies` says which spells have it, and
+`SpellAlternative::condition` when its cost may be paid.
 
 A way a permanent is given rather than prints is a `GrantedWay` held as an ability: `AbilityDef::GrantedWay` in its card's
 `delayed` list (`granted_way`), given by a static ability or an `EffectKind::AddAbility` as any ability is, as a given play
@@ -3490,7 +3492,7 @@ mana cost for spells that you cast" (Jodah, Archmage Eternal; Fist of Suns), "yo
 Zombie creature spells you cast" (Rooftop Storm), "you may cast spells from your hand without paying their mana costs"
 (Omniscience) and "you may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If
 you cast a spell this way, you may cast it as though it had flash" (Primal Prayers) are `CardDef::spell_alternatives`
-(`SpellAlternative`: `applies(q, asker, spell, player)`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
+(`SpellAlternative`: `applies(q, asker, spell, player)`, `condition`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
 107.14), life equal to the mana value of the face cast (Access Maze, CR 119.4), an {X} that is the spell's mana value (CR 107.3c; Kentaro, the Smiling Cat) or the mana cost itself (`ItsManaCost`, below), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
 cast the player may already make of a face for that face's mana cost - from a hand, a graveyard (Yawgmoth's Will, the card's
 own say-so, aftermath, retrace, Lurrus), exile (an Adventure, `ExileCast`, a `PlayPermission`), a library's top - as an
@@ -4179,7 +4181,10 @@ CR 105.2c: Eldrazi Temple's "colorless Eldrazi"; `ManaPayment::Spell` and `ManaP
 the spell's on the stack - a devoid card's none, an effect's color counted - and the source's as the ability is activated),
 and where it says so also for a spell of some card types, legendary ones only if it says so, whatever its subtypes
 (`SubtypeSpells::or_spells`, a set of types in one byte: Séance Board's instants and sorceries, The Ringhart Crest's legendary
-creatures, which are paid for though no type was chosen)
+creatures, which are paid for though no type was chosen),
+and where it says so also for a spell that has freerunning, whatever it is cast for (`SubtypeSpells::freerunning`, CR 702.173a:
+Brotherhood Headquarters' Assassins; `ManaPayment::Spell::freerunning`, printed on the face or given to the spell, worked out only
+where some mana at hand asks it, `ManaRestriction::reads_freerunning`)
 (Desolation of Smaug and Sarkhan, Fireblood's Dragon spells, Maelstrom of the Spirit
 Dragon's Dragon or Omen spells, Unclaimed Territory, Pillar of Origins and Cavern of Souls' creature spell of the chosen
 type), `NonSpells(types)` only for casting a spell with none of the card types (Chandra, Chill of Compliance and Narset
