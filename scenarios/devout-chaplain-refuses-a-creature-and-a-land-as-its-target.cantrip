@@ -1,0 +1,69 @@
+# Devout Chaplain with Anointed Chorister and Elite Vanguard untapped on turn 7, so the cost is payable. Bot2's Savannah Lions (a creature) and
+# its Plains (a land) are both refused as the target: the target must be an artifact or an enchantment (CR 115.1). Nothing is exiled and
+# nothing is tapped.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Anointed Chorister
+Elite Vanguard
+Devout Chaplain
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Anointed Chorister.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Devout Chaplain.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Devout Chaplain.Activate(Bot2.Battlefield.Savannah Lions)
+! Bot1.Battlefield.Devout Chaplain.Activate(Bot2.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Devout Chaplain.Tapped = false
+Bot1.Battlefield.Anointed Chorister.Tapped = false
+Bot1.Battlefield.Elite Vanguard.Tapped = false
+Bot2.Battlefield.Savannah Lions.Tapped = false
+Stack.Count = 0
