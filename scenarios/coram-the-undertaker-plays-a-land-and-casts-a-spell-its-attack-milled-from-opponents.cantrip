@@ -1,0 +1,74 @@
+# Coram, the Undertaker, three players: +X/+0 for the greatest power among creature cards in all graveyards (CR 613.4c), not the sum. Its
+# attack mills one card from each library (CR 701.17a): Grizzly Bears (2), a Plains, and Hill Giant (3). Bot1 then plays Bot2's Plains and
+# casts Bot3's Hill Giant from their graveyards (CR 601.3, 305.1). The Bears are refused as a second spell this turn, and on Bot1's next
+# turn, as they were not put there that turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Coram, the Undertaker
+Island
+Swamp
+Mox Sapphire
+Swamp
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x8
+Plains
+Island x20
+
+[Bot3 Deck]
+Island x8
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Coram, the Undertaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Coram, the Undertaker.Power = 0
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Coram, the Undertaker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard = Grizzly Bears
+? Bot2.Graveyard = Plains; Island
+? Bot3.Graveyard = Hill Giant; Island
+? Bot1.Battlefield.Coram, the Undertaker.Power = 3
+? Bot1.Battlefield.Coram, the Undertaker.Toughness = 5
+[T4 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Graveyard.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Hill Giant.Cast(Ability: cast a spell)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Coram, the Undertaker.Power = 2
+! Bot1.Graveyard.Grizzly Bears.Cast(Ability: cast a spell)
+[T7 Bot1.Main1]
+! Bot1.Graveyard.Grizzly Bears.Cast(Ability: cast a spell)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Graveyard = Grizzly Bears

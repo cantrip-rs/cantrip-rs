@@ -1,0 +1,65 @@
+# Coram, the Undertaker lets its controller cast a spell only during their own turn and only a card put into a graveyard from a library that turn
+# (CR 601.3). Lightning Bolt, milled on Bot2's turn 4, is refused then and on turn 5; Black Lotus, sacrificed on turn 5, came from the
+# battlefield and is refused though it costs {0}; Shock, milled on turn 5, is cast.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest
+Coram, the Undertaker
+Thought Scour
+Black Lotus
+Island
+Lightning Bolt
+Swamp
+Thought Scour
+Swamp
+Shock
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Coram, the Undertaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: cast a spell)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.Black Lotus.Cast(Ability: cast a spell)
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: cast a spell)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coram, the Undertaker.Power = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Shock.Cast(Bot2; Ability: cast a spell)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
