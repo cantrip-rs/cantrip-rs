@@ -1,0 +1,53 @@
+# Nazahn, Revered Bladesmith: the enters trigger searches for an Equipment and reveals Bonesplitter. Bonesplitter is not named Hammer
+# of Nazahn, so it goes into Bot1's hand, not onto the battlefield. Bot1 casts Nazahn on turn 1 with five moxen and a Forest
+# (six mana). The library goes from 21 to 20 cards, the hand has one card, and the battlefield has seven permanents.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Forest
+Nazahn, Revered Bladesmith
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nazahn, Revered Bladesmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bonesplitter)
+
+[Expect]
+Bot1.Revealed = Bonesplitter
+Bot1.Hand = Bonesplitter
+Bot1.Library.Count = 20
+Bot1.Battlefield.Count = 7

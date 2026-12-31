@@ -1,0 +1,8 @@
+{
+  "name": "Nazahn, Revered Bladesmith",
+  "manaCost": "{4}{G}{W}",
+  "type": "Legendary Creature — Cat Artificer",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "When Nazahn enters, search your library for an Equipment card and reveal it. If you reveal a card named Hammer of Nazahn this way, put it onto the battlefield. Otherwise, put that card into your hand. Then shuffle.\nWhenever an equipped creature you control attacks, you may tap target creature defending player controls."
+}
