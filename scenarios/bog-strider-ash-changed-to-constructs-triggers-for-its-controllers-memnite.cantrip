@@ -1,0 +1,62 @@
+# Artificial Evolution makes Bog-Strider Ash ask for a Construct spell instead of a Goblin spell (CR 612.1). Bot2's Crazed Goblin triggers
+# nothing on turn 2. "A player" is also Bot1 itself: its own Memnite spell triggers on turn 3, and paying {G} gains 2 life (20 to 22).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Forest
+Bog-Strider Ash
+Artificial Evolution
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Crazed Goblin
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bog-Strider Ash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Bog-Strider Ash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Construct)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Crazed Goblin.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost
+? Bot1.Life = 22
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1

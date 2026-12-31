@@ -1,0 +1,76 @@
+# Bog-Strider Ash: "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)" Bot2 controls a Swamp and a
+# Memnite, which could otherwise block. Bot1 casts Bog-Strider Ash (power 2, {3}{G}) on turn 7 with four Forests and attacks on turn 9.
+# The Memnite may not block it, and Bot2 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Forest x4
+Bog-Strider Ash
+Island x20
+
+[Bot2 Deck]
+Swamp
+Memnite
+Island x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Bog-Strider Ash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Bog-Strider Ash > Bot2)
+! Bot2.Block(Memnite > Bog-Strider Ash)
+[T9 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 18
