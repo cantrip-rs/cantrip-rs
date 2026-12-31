@@ -1,0 +1,56 @@
+# Smelting Vat: sacrifice Black Lotus (mana value 0). Top eight: Mox Jet, Mox Opal (noncreature artifacts, value 0), Memnite and
+# Ornithopter (artifact creatures: not offered), Lightning Bolt and three Islands. Bot1 chooses both Moxen (total value 0 <= 0);
+# they enter the battlefield; the other six go to the bottom: library 13 -> 11. Lotus in graveyard: 1 card.
+
+[Bot1 Deck]
+Smelting Vat
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Black Lotus
+Forest
+Mox Jet
+Mox Opal
+Memnite
+Ornithopter
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Smelting Vat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Smelting Vat.Activate
+Bot1.Choose(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Jet; Mox Opal)
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 1
