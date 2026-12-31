@@ -1,0 +1,58 @@
+# Terisiare's Devastation with X = 1 on turn 9: Bot1 loses 1 life and creates one tapped Powerstone. The -1/-1 counts the artifacts
+# Bot1 controls, which is only that Powerstone (one), so Bot2's Ornithopter (0/2, an artifact Bot2 controls) becomes 0/1 and
+# survives. If Bot2's artifact were counted the number would be two and the Ornithopter would die. Bot1 pays five mana from
+# five Swamps.
+
+[Bot1 Deck]
+Terisiare's Devastation
+Swamp x6
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Hand.Terisiare's Devastation.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Power = -1
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield = Swamp; Swamp; Swamp; Swamp; Swamp; Powerstone Token
+Bot1.Battlefield.Powerstone Token.Tapped = true
+Bot2.Battlefield = Ornithopter; Island; Island; Island; Island

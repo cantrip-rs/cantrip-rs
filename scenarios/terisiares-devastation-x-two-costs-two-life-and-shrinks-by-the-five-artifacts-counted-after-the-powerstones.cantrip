@@ -1,0 +1,79 @@
+# Terisiare's Devastation (X = 2): "You lose X life and create X tapped Powerstone tokens. Then all creatures get -1/-1 until end
+# of turn for each artifact you control." Bot1 has three Moxes (artifacts) and three Swamps on turn 11 and casts it for X = 2
+# (six mana: {2}{2}{B}{B}). Bot1 loses 2 (20 to 18) and two tapped Powerstones enter. The -1/-1 count is taken as the spell
+# resolves, after those Powerstones are on the battlefield (CR 608.2c): three Moxes plus two Powerstones is five. Bot2's Serra
+# Angel is a 4/4 that survives -3/-3 (what the three Moxes alone would give) and dies to -5/-5. The two Islands Bot1 played are
+# not artifacts and add nothing. Bot2's five Plains are not counted (they are not Bot1's artifacts).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp x3
+Terisiare's Devastation
+Island x20
+
+[Bot2 Deck]
+Plains x5
+Serra Angel
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Plains#3.Activate
+Bot2.Battlefield.Plains#4.Activate
+Bot2.Battlefield.Plains#5.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+? Bot2.Battlefield.Serra Angel.Toughness = 4
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Terisiare's Devastation.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Pearl; Swamp; Swamp; Swamp; Island; Island; Powerstone Token; Powerstone Token
+Bot1.Battlefield.Powerstone Token#1.Tapped = true
+Bot1.Battlefield.Powerstone Token#2.Tapped = true
+Bot1.Graveyard = Terisiare's Devastation
+Bot2.Graveyard = Serra Angel
+Bot2.Battlefield = Plains; Plains; Plains; Plains; Plains
