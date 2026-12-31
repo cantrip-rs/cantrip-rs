@@ -1,0 +1,6 @@
+{
+  "name": "Prophecy",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Reveal the top card of target opponent's library. If it's a land, you gain 1 life. Then that player shuffles.\nDraw a card at the beginning of the next turn's upkeep."
+}

@@ -1,0 +1,34 @@
+# Prophecy on Bot2 (two players): the top card of Bot2's library is Memnite, a creature, not a land, so Bot1 gains nothing (20 stays 20).
+# The card is still revealed and the library is still shuffled; Bot1 still draws at the beginning of turn 2's upkeep (library 13 to 12).
+
+[Bot1 Deck]
+Plains
+Prophecy
+Island x18
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Prophecy.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Library.Count = 12
+Bot2.Library.Count = 12
+Bot2.Revealed = Memnite
+Bot2.Shuffles = 1
