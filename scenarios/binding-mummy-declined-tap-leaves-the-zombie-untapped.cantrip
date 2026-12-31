@@ -1,0 +1,39 @@
+# Same board as the accepted case, but the Binding Mummy trigger's "you may" is declined: the target Gravecrawler is not tapped, and
+# nothing else changes. Expect Gravecrawler untapped at the start of turn 2.
+[Bot1 Deck]
+Gleemox x3
+Binding Mummy
+Gravecrawler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Binding Mummy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Gravecrawler.Tapped = false
