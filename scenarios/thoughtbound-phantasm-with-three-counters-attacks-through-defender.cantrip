@@ -1,0 +1,55 @@
+# Thoughtbound Phantasm: three surveils (three Considers, each keeping the top card) give three counters, a 5/5, and with three or more
+# counters it may attack as though it had no defender (the Phantasm's own permission). It attacks on turn 3 for 5: Bot2 at 15.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Thoughtbound Phantasm
+Consider
+Consider
+Consider
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thoughtbound Phantasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Consider.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island)
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island)
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thoughtbound Phantasm > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Thoughtbound Phantasm.Power = 5
+Bot1.Battlefield.Thoughtbound Phantasm.Counters.PlusOnePlusOne = 3

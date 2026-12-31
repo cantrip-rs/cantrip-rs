@@ -1,0 +1,11 @@
+{
+  "name": "Thoughtbound Phantasm",
+  "manaCost": "{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Defender\nWhenever you surveil, put a +1/+1 counter on this creature.\nAs long as this creature has three or more +1/+1 counters on it, it can attack as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}

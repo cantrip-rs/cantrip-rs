@@ -1,0 +1,61 @@
+# Thoughtbound Phantasm {U} 2/2 defender: "Whenever you surveil, put a +1/+1 counter on this creature." Two Considers each surveil one
+# card, which is kept on top, so the Phantasm is a 4/4 with two counters. It still has defender: with fewer than three it cannot attack.
+# Grizzly Bears is the second creature, so the declare-attackers question is asked: the Phantasm is refused, the Bears attack.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Thoughtbound Phantasm
+Grizzly Bears
+Consider
+Consider
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thoughtbound Phantasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Consider.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Thoughtbound Phantasm.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Consider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island)
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Thoughtbound Phantasm > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Thoughtbound Phantasm.Power = 4
+Bot1.Battlefield.Thoughtbound Phantasm.Toughness = 4
+Bot1.Battlefield.Thoughtbound Phantasm.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Thoughtbound Phantasm.Tapped = false
