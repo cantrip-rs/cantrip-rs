@@ -1,0 +1,8 @@
+{
+  "name": "Lord of the Unreal",
+  "manaCost": "{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Illusion creatures you control get +1/+1 and have hexproof. (They can't be the targets of spells or abilities your opponents control.)"
+}

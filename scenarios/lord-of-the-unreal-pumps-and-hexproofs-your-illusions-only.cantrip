@@ -1,0 +1,51 @@
+# Lord of the Unreal: Illusion creatures its controller controls get +1/+1 and hexproof (CR 613.6, 702.11b), not the Lord (a Human Wizard) and not the
+# opponent's Illusion.
+
+[Bot1 Deck]
+Black Lotus
+Lord of the Unreal
+Black Lotus
+Blind Phantasm
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Blind Phantasm
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lord of the Unreal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Blind Phantasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Blind Phantasm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Blind Phantasm.Power = 3
+? Bot1.Battlefield.Blind Phantasm.Toughness = 4
+? Bot1.Battlefield.Blind Phantasm.Keywords = Hexproof
+? Bot2.Battlefield.Blind Phantasm.Power = 2
+? Bot2.Battlefield.Blind Phantasm.Keywords = (absent)
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Blind Phantasm)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lord of the Unreal)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Blind Phantasm.Power = 2
+Bot1.Battlefield.Lord of the Unreal = (absent)
