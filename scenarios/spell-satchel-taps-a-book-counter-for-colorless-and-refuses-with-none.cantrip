@@ -1,0 +1,56 @@
+# "{T}, Remove a book counter from this artifact: Add {C}." is a mana ability with a counter in its cost (CR 605.1a, 602.1, 118.3). With no
+# book counter on Satchel (turn 3, right after it resolves) the ability can't be activated, so the refusal is a real check. After one Bolt
+# (turn 5) Satchel taps for exactly {C}: the pool holds one colorless and no more, and Satchel is tapped with no counter left.
+
+[Bot1 Deck]
+Island
+Mountain
+Spell Satchel
+Mox Sapphire
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spell Satchel.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Spell Satchel.Activate(Ability: Add)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spell Satchel.Counters.Book = 1
+Bot1.Battlefield.Spell Satchel.Activate(Ability: Add)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Spell Satchel.Counters.Book = (absent)
+? Bot1.Battlefield.Spell Satchel.Tapped = true
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Spell Satchel.Counters.Book = (absent)
+Bot1.Battlefield.Spell Satchel.Tapped = true
