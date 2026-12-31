@@ -1,0 +1,56 @@
+# Dreamshackle Geist, choose up to one at the beginning of its controller's combat (CR 603.3c): turn 3 taps Grizzly Bears;
+# they untap on Bot2's turn and attack; turn 5 keeps them tapped through Bot2's next untap step (CR 502.3); turn 7 chooses
+# nothing, and the trigger leaves the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Dreamshackle Geist
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dreamshackle Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Attack(Grizzly Bears > Bot1)
+[T5 Bot1.BeginCombat]
+Bot1.Modes(2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+[T7 Bot1.BeginCombat]
+Bot1.Modes()
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
