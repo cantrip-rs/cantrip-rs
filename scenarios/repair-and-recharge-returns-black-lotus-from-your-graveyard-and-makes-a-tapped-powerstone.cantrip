@@ -1,0 +1,30 @@
+# Repair and Recharge ({3}{W}{W}): returns the artifact Black Lotus from your graveyard to the battlefield and makes a tapped Powerstone.
+# Turn 5: Black Lotus is cast and sacrificed for WWW, two Plains pay the other two mana, and the Lotus returns untapped.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Black Lotus
+Repair and Recharge
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Repair and Recharge.Cast(Bot1.Graveyard.Black Lotus)
+[Expect]
+Bot1.Graveyard = Repair and Recharge
+Bot1.Battlefield = Plains; Plains; Plains; Black Lotus; Powerstone Token
+Bot1.Battlefield.Black Lotus.Tapped = false
+Bot1.Battlefield.Powerstone Token.Tapped = true
+Bot1.Hand.Count = 4

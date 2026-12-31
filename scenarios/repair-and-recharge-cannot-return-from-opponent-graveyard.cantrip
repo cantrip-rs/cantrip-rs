@@ -1,0 +1,35 @@
+# Repair and Recharge cannot target an artifact in the opponent's graveyard ("your graveyard"). Bot2 casts and sacrifices its Black Lotus on
+# turn 2; Bot1 has the mana (WWW plus two Plains) but the target is refused.
+# Bot2 also discards an Island at its turn-2 cleanup (CR 514.1), so Bot2's graveyard holds an Island as well.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Black Lotus
+Repair and Recharge
+Island
+Island
+Island x20
+[Bot2 Deck]
+Black Lotus
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Hand.Repair and Recharge.Cast(Bot2.Graveyard.Black Lotus)
+[Expect]
+Bot2.Graveyard = Island; Black Lotus
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Plains; Plains; Plains
+Bot1.Hand.Count = 5
