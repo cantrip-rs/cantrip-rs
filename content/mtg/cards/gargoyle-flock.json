@@ -1,0 +1,11 @@
+{
+  "name": "Gargoyle Flock",
+  "manaCost": "{2}{G}{U}",
+  "type": "Creature — Tyranid Gargoyle",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nSkyswarm — At the beginning of your end step, if a creature entered the battlefield under your control this turn, create a 1/1 blue Tyranid Gargoyle creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
