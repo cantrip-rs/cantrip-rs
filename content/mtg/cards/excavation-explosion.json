@@ -1,0 +1,6 @@
+{
+  "name": "Excavation Explosion",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Excavation Explosion deals 3 damage to any target. Create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")"
+}
