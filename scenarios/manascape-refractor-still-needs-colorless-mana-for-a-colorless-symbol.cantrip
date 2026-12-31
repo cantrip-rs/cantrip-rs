@@ -1,0 +1,56 @@
+# "As though it were mana of any color" (CR 609.4b): colorless is no color (CR 105.1), so the {C} in the {4}{C} of Mirrorpool's last ability still
+# takes colorless mana from Manascape Refractor too. With Mirrorpool tapped, five blue mana don't pay it; four blue and the {C} of a Sol Ring do, and Bot1 gets
+# a second Memnite.
+
+[Bot1 Deck]
+Gleemox x5
+Manascape Refractor
+Mirrorpool
+Memnite
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Manascape Refractor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mirrorpool.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Manascape Refractor.Activate(Bot1.Battlefield.Memnite; Ability: copy of target creature; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Manascape Refractor.Activate(Bot1.Battlefield.Memnite; Ability: copy of target creature)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Memnite; Memnite; Mirrorpool; Sol Ring
+Bot1.Graveyard = Manascape Refractor
