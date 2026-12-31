@@ -1,0 +1,63 @@
+# Rhonas the Indomitable's block restriction is only on Rhonas itself (CR 509.1b): "can't block unless you control another creature with
+# power 4 or greater" does not stop Ornithopter, which blocks Bot2's Memnite on turn 4 with no power-4 creature around. Ornithopter (0/2)
+# takes 1 damage and survives; Bot1 stays at 20.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Rhonas the Indomitable
+Ornithopter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rhonas the Indomitable.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ornithopter > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Memnite.Tapped = true

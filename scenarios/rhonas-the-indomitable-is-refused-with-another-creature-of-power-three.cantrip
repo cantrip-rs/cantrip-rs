@@ -1,0 +1,76 @@
+# Rhonas the Indomitable: "can't attack unless you control another creature with power 4 or greater" (CR 508.1c). On turn 3 Rhonas's
+# ability ({2}{G}) gives Memnite +2/+0, so Memnite is power 3, one short of 4. Declaring Rhonas as an attacker is refused, and Memnite
+# attacks alone for 3 (20 to 17). The threshold 4 is checked, not 3 (CR 208.2a).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Rhonas the Indomitable
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rhonas the Indomitable.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Rhonas the Indomitable.Activate(Bot1.Battlefield.Memnite; Ability: +2/+0)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Rhonas the Indomitable > Bot2)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Rhonas the Indomitable.Tapped = false
