@@ -1,0 +1,49 @@
+# Zendikar Incarnate ({2}{R}{G}, */4): power is the number of lands you control (CR 604.3, 613.4a); only power is set, so toughness
+# stays 4. Cast on turn 7 with four lands it is 4/4; a fifth land on turn 9 makes it 5/4.
+
+[Bot1 Deck]
+Zendikar Incarnate
+Mountain x3
+Forest x3
+Forest x14
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zendikar Incarnate.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zendikar Incarnate.Power = 4
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Battlefield.Zendikar Incarnate.Power = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zendikar Incarnate.Power = 5
+Bot1.Battlefield.Zendikar Incarnate.Toughness = 4
+Bot1.Battlefield.Count = 6

@@ -1,0 +1,48 @@
+# Zendikar Incarnate's power counts its controller's lands (CR 604.3): four lands make it 4/4. Bot2's Dress Down takes the ability away
+# (CR 613.1f), and what is left is 0/4 (CR 208.5) with the four lands still there.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mountain
+Mountain
+Zendikar Incarnate
+Ornithopter x20
+
+[Bot2 Deck]
+Island
+Island
+Dress Down
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zendikar Incarnate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zendikar Incarnate.Power = 4
+[T8 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dress Down.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Zendikar Incarnate.Power = 0
+Bot1.Battlefield.Zendikar Incarnate.Toughness = 4

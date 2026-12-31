@@ -1,0 +1,62 @@
+# Zendikar Incarnate counts only lands you control (CR 604.3): Bot2 plays three Islands on turns 2, 4 and 6, yet Bot1's Incarnate
+# is 4/4 on turn 7 with four lands and 5/4 on turn 9 with five, never more.
+
+[Bot1 Deck]
+Zendikar Incarnate
+Mountain x3
+Forest x3
+Forest x14
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zendikar Incarnate.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zendikar Incarnate.Power = 4
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Battlefield.Zendikar Incarnate.Power = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zendikar Incarnate.Power = 5
+Bot1.Battlefield.Zendikar Incarnate.Toughness = 4
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 3
