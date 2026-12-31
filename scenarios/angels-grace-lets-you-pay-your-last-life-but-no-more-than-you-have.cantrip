@@ -1,0 +1,50 @@
+# "You can't pay more life than you have, even if you won't lose the game" (the ruling; CR 119.4): at 1 life Bot1 can't pay the 2 life of
+# Street Wraith's cycling, can pay the 1 of Flooded Strand, and stays in the game at 0, where a second Strand asks for more than there is.
+# Bot1 loses as the turn ends.
+
+[Life]
+Bot1: 1
+
+[Bot1 Deck]
+Mox Pearl
+Angel's Grace
+Street Wraith
+Flooded Strand
+Flooded Strand
+Exploration
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Flooded Strand.Play
+Bot1.Hand.Flooded Strand.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angel's Grace.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Street Wraith.Activate(Ability: Cycling; Cost: short)
+Bot1.Battlefield.Flooded Strand#1.Activate
+? Bot1.Life = 0
+? Result = InProgress
+! Bot1.Battlefield.Flooded Strand.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Result = Bot2 won
+Bot1.LostTo = Life
+Bot1.Life = 0
