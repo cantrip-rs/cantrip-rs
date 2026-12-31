@@ -1,0 +1,58 @@
+# Ashcoat under Artificial Evolution (CR 612.2): Rat becomes Bear, in its type line too, so X counts Ashcoat and Grizzly
+# Bears (2) and the Bears gets +2/+2 while Typhoid Rats gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Ashcoat of the Shadow Swarm
+Artificial Evolution
+Typhoid Rats
+Grizzly Bears
+Mox Ruby
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ashcoat of the Shadow Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Ashcoat of the Shadow Swarm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rat)
+Bot1.Modes(Bear)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ashcoat of the Shadow Swarm > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Typhoid Rats.Power = 1
