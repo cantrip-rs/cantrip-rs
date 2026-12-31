@@ -3527,6 +3527,26 @@ pub fn this_dies_or_is_exiled(_: &dyn Query, source: ObjectId, event: &Event) ->
     }
 }
 
+/// "Whenever one or more cards are put into exile from your hand or a spell or ability you control exiles one or more permanents
+/// from the battlefield" (CR 603.2c, 609.1): cards from your hand whatever put them there, and permanents, tokens included and
+/// whoever controlled them, by the effect of a spell or ability of yours - not as a cost is paid. For `.once_per_batch()`, whose
+/// "that many" is the exiled objects. A permanent of several cards is one (CR 731.3). Ranar the Ever-Watchful and Hero of
+/// Bretagard print it.
+pub fn cards_from_your_hand_or_permanents_by_you_exiled(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, from, to, part: false, .. } if to.is(ZoneKind::Exile) => {
+            let you = q.controller(source);
+            let from_your_hand = *from == Zone::hand(you);
+            if from_your_hand || (from.is(ZoneKind::Battlefield) && q.effect_controller() == Some(you)) {
+                Fired::about(Target::Object(*new))
+            } else {
+                None
+            }
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever a creature dealt damage by this [creature] this turn dies" (CR 603.2, 603.10a): a creature that was dealt damage
 /// (more than 0) this turn by the ability's source dies, the creature its subject. Sengir Vampire, Axelrod Gunnarson and
 /// Predator Ooze print it.
