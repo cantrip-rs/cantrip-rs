@@ -1,0 +1,40 @@
+# Breeches hits Bot2 and is phased out by Slip Out the Back with its trigger on the stack: it was a Pirate Bot1 controlled as it dealt
+# the damage (CR 603.2c, 608.2h), so Bot2's top card is still exiled.
+
+[Bot1 Deck]
+Gleemox x4
+Breeches, Brazen Plunderer
+Slip Out the Back
+Island x14
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Breeches, Brazen Plunderer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Breeches, Brazen Plunderer > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Slip Out the Back.Cast(Breeches, Brazen Plunderer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Breeches, Brazen Plunderer = (absent)
+? Exile =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile = Island
