@@ -1,0 +1,27 @@
+# Sleeper Agent: after Bot2 gains control of it on turn 1, "at the beginning of your upkeep, this creature deals 2 damage to you"
+# (CR 603.1) falls on Bot2, its controller, at Bot2's upkeep on turn 2. Bot2 goes 20 to 18; Bot1 stays at 20.
+
+[Bot1 Deck]
+Sleeper Agent
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Sleeper Agent.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield = Sleeper Agent
