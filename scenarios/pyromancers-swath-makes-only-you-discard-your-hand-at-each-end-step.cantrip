@@ -1,0 +1,36 @@
+# "At the beginning of each end step, discard your hand": Bot1's hand goes at its own end step and, once Bot2 has had it draw three cards,
+# at Bot2's end step too. Bot2 keeps its cards.
+
+[Bot1 Deck]
+Black Lotus
+Pyromancer's Swath
+Island x5
+Swamp x3
+Mountain x10
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyromancer's Swath.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 0
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand = Swamp; Swamp; Swamp
+[T3 Bot1.Main1]
+? Bot1.Hand = Mountain
+
+[Expect]
+Bot2.Hand.Count = 6
+Turn = 3
