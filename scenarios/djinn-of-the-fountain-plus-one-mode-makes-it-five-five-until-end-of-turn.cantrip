@@ -1,0 +1,53 @@
+# Djinn of the Fountain: Bot1 casts Lightning Bolt (an instant) and chooses the first mode, so the Djinn gets +1/+1 until end of turn
+# (CR 611.2a, 613.4c): it is a 5/5 on turn 3 and back to a 4/4 on turn 4. The Bolt goes to Bot2's face (CR 603.3b), so Bot2 is at 17.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Djinn of the Fountain
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Djinn of the Fountain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Modes(This creature gets +1/+1 until end of turn.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Djinn of the Fountain.Power = 5
+? Bot1.Battlefield.Djinn of the Fountain.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Djinn of the Fountain.Power = 4
+? Bot1.Battlefield.Djinn of the Fountain.Toughness = 4
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Battlefield.Djinn of the Fountain.Power = 4

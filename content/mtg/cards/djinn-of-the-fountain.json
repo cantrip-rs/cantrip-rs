@@ -1,0 +1,11 @@
+{
+  "name": "Djinn of the Fountain",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Djinn",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cast an instant or sorcery spell, choose one —\n• This creature gets +1/+1 until end of turn.\n• Exile this creature. Return it to the battlefield under its owner's control at the beginning of the next end step.\n• Scry 1.",
+  "keywords": [
+    "Flying"
+  ]
+}
