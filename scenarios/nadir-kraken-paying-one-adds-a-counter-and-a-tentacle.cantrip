@@ -1,0 +1,44 @@
+# Nadir Kraken: "Whenever you draw a card, you may pay {1}. If you do, put a +1/+1 counter on this creature and create a 1/1
+# blue Tentacle creature token." Turn 1: Bot1 casts the Kraken with Mox Sapphire and Island (the {U}{U}) and Mox Ruby (the {1}).
+# Turn 3: Bot1's draw step draws the eighth card of its library (an Island); the trigger asks, and Bot1 pays {1} with Mox Ruby,
+# so the Kraken is a 3/4 and a blue Tentacle token (1/1) arrives beside it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Nadir Kraken
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nadir Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Nadir Kraken.Power = 3
+Bot1.Battlefield.Nadir Kraken.Toughness = 4
+Bot1.Battlefield.Tentacle Token.Power = 1
+Bot1.Battlefield.Tentacle Token.Toughness = 1
+Bot1.Battlefield.Tentacle Token.Colors = Blue
+Bot1.Battlefield.Tentacle Token.Token = true
