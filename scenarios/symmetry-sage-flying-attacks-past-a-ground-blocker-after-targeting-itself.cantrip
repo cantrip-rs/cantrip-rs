@@ -1,0 +1,42 @@
+# Symmetry Sage (Flying 0/2): Bot1's Opt on T3 has only Sage to target, so Sage becomes 2/2 that turn and attacks. Bot2's Memnite
+# (no flying or reach) cannot block it, so the refused block is refused and 2 damage goes through (Bot2 at 18).
+[Bot1 Deck]
+Symmetry Sage
+Opt
+Island x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Symmetry Sage.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Island#1.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Symmetry Sage.Power = 2
+? Bot1.Battlefield.Symmetry Sage.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Symmetry Sage > Bot2)
+! Bot2.Block(Memnite > Symmetry Sage)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Symmetry Sage.Power = 2
