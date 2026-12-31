@@ -1,0 +1,12 @@
+{
+  "name": "Licia, Sanguine Tribune",
+  "manaCost": "{5}{R}{W}{B}",
+  "type": "Legendary Creature — Vampire Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This spell costs {1} less to cast for each 1 life you gained this turn.\nFirst strike, lifelink\nPay 5 life: Put three +1/+1 counters on Licia. Activate only during your turn and only once each turn.",
+  "keywords": [
+    "FirstStrike",
+    "Lifelink"
+  ]
+}
