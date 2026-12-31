@@ -1,0 +1,23 @@
+# HELIOS One: "{T}: Add {C}." (CR 605.1a, 106.1). Played on turn 1, it taps for one colorless mana into Bot1's pool at once, and
+# it is tapped afterwards. Its energy and destroy abilities are not used.
+
+[Bot1 Deck]
+HELIOS One
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.HELIOS One.Play
+Bot1.Battlefield.HELIOS One.Activate
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.HELIOS One.Tapped = true

@@ -1,0 +1,78 @@
+# HELIOS One with one energy: X is announced as the destroying ability is activated, and X = 2 can't be, for two energy can't be paid with
+# one (CR 107.14, 118.3, 601.2b), though the {3} could be. Bot1 takes the activation back (CR 734.1): HELIOS One, untapped, the one
+# energy and Pacifism (mana value 2) stay.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Memnite
+HELIOS One
+Swamp
+Pacifism
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.HELIOS One.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.HELIOS One.Activate(Ability: You get)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.HELIOS One.Activate(Ability: Destroy)
+! Bot1.PayCost(X: 2)
+Bot1.Cancel
+? Stack.Count = 0
+? Bot1.Energy = 1
+? Bot1.Battlefield.HELIOS One.Tapped = false
+
+[Expect]
+Turn = 7
+Bot1.Energy = 1
+Bot1.Battlefield.Pacifism.Colors = White
