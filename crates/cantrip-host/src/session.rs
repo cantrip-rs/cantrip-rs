@@ -1968,6 +1968,38 @@ Bot1.Battlefield.Ornithopter.Power = 0
         assert!(after["Silent"].is_null());
     }
 
+    /// CR 103.5b, 400.2: North, asked whether to use its Serum Powder as it comes to declare, is to South and to the public as it would be
+    /// asked to keep or mulligan: the same views and events then, nothing more once it has declined - asked once for the two it holds,
+    /// since either would do the same - and the same as it keeps.
+    #[test]
+    fn a_question_before_a_declaration_looks_like_the_declaration() {
+        let table = |first: &str| {
+            let mut session = Session::new(Deal { chooser: Some(1), first_player: None, ..deal(&[first, first], "Island", 40) }).ok().unwrap();
+            session.show_public();
+            session.step();
+            let asked = give(&mut session, Answer::Player(PlayerId(0)));
+            (session, asked)
+        };
+        let ((mut plain, declaring), (mut session, asked)) = (table("Island"), table("Serum Powder"));
+        assert!(matches!(plain.pending_request().unwrap().kind, RequestKind::Mulligan { .. }));
+        assert!(poses_as_declaration(&session.game) && !poses_as_declaration(&plain.game));
+        let told = |step: &Value| (step["Views"]["2"].clone(), step["Events"]["2"].clone(), step["Public"].clone(), step["Silent"].clone());
+        assert_eq!(told(&asked), told(&declaring));
+        let declined = give(&mut session, Answer::No);
+        assert!(matches!(session.pending_request().unwrap().kind, RequestKind::Mulligan { mulligans: 0 }));
+        assert_eq!((&declined["Silent"], &declined["Public"]["Silent"]), (&json!([2]), &json!(true)));
+        let (kept, plainly) = (give(&mut session, Answer::No), give(&mut plain, Answer::No));
+        assert_eq!(told(&kept), told(&plainly));
+        assert!(kept["Silent"].is_null());
+
+        // Used, the cards are face up in exile for South to see as it declares.
+        let (mut session, _) = table("Serum Powder");
+        give(&mut session, Answer::Yes);
+        let kept = give(&mut session, Answer::No);
+        let of = |seat: i64| kept["Views"]["2"]["Objects"].as_array().unwrap().iter().filter(|o| o["Zone"] == "Exile" && o["Owner"] == seat).count();
+        assert_eq!((&kept["Requests"][0]["Seat"], of(1), of(2)), (&json!(2), 7, 0), "{kept}");
+    }
+
     /// North draws two cards for its turn (Thought Reflection) and is asked about the first; the second South draws instead
     /// (Notion Thief), and is asked about it too. South has no priority to be shown with in North's draw step (CR 504.2): North
     /// keeps the view it had.

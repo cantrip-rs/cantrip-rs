@@ -150,4 +150,5 @@ scenarios! {
     the_legend_rule: "the-legend-rules-check-begins-again-when-a-player-concedes-as-the-legend-is-chosen",
     a_commander: "a-commander-is-still-asked-about-when-a-player-concedes-as-its-owner-is-asked",
     mulligans: "a-player-who-concedes-having-mulliganed-draws-no-new-hand",
+    a_hand_exiled_and_a_mulligans_bottom: "serum-powder-a-player-who-concedes-as-they-choose-the-bottom-takes-their-exiled-hand-and-the-next-still-chooses",
 }
