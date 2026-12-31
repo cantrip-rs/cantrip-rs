@@ -1,0 +1,64 @@
+# Quandrix Apprentice's magecraft trigger looks at the top three of Bot1's library when Lightning Bolt is cast (CR 603.2, 207.2c). The top three
+# are Island, Brainstorm and Grizzly Bears; Plains, the fourth, is not looked at and stays on top. Bot1 is refused a non-land (Brainstorm), then
+# takes the Island and bottoms Brainstorm then Grizzly Bears in the order chosen (CR 401.4). Bolt resolves to Bot2 (Life 17).
+
+[Bot1 Deck]
+Forest
+Island
+Quandrix Apprentice
+Lightning Bolt
+Mountain
+Plains
+Plains
+Plains
+Llanowar Elves
+Island
+Brainstorm
+Grizzly Bears
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Quandrix Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quandrix Apprentice.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Brainstorm)
+Bot1.Choose(Island)
+Bot1.Arrange(Brainstorm; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Revealed = Island
+Bot1.Hand.Count = 5
+Bot1.Library = Plains; Brainstorm; Grizzly Bears
+Bot1.Graveyard = Lightning Bolt
