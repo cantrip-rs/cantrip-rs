@@ -1,0 +1,56 @@
+# Academy Wall: "you may draw a card": on T7 Bot1 declines the trigger from its first Opt, so no card is discarded and the graveyard
+# holds only the two Opts once both have resolved.
+[Bot1 Deck]
+Academy Wall
+Opt
+Opt
+Island x4
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Academy Wall.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Island#4.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 1
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Island#1.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+? Stack.Count = 0
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Academy Wall.Toughness = 5
