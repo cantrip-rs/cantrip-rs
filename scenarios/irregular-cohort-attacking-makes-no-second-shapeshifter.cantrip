@@ -1,0 +1,65 @@
+# Irregular Cohort (CR 603.1, 508.1): its enters trigger makes one Shapeshifter. Attacking is not entering, so the Cohort's attack on turn 5
+# (after the summoning sickness wears off) makes no second token. Bot2 has no creature to block, so the 2/2 Cohort deals 2 and Bot2 is at 18.
+
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Irregular Cohort
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Irregular Cohort.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+? Bot1.Battlefield.Irregular Cohort.Power = 2
+? Bot1.Battlefield.Irregular Cohort.Toughness = 2
+? Bot1.Battlefield.Irregular Cohort.Keywords = Changeling
+? Bot1.Battlefield.Shapeshifter Token.Power = 2
+? Bot1.Battlefield.Shapeshifter Token.Toughness = 2
+? Bot1.Battlefield.Shapeshifter Token.Types = Creature
+? Bot1.Battlefield.Shapeshifter Token.Colors = (absent)
+? Bot1.Battlefield.Shapeshifter Token.Keywords = Changeling
+? Bot1.Battlefield.Shapeshifter Token.Token = true
+? Bot2.Battlefield.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Irregular Cohort > Bot2)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shapeshifter Token#2 = (absent)
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
