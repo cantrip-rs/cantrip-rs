@@ -1,0 +1,64 @@
+# Stalking Assassin (CR 602.2, 701.8a): "{3}{B}, {T}: Destroy target tapped creature." Bot2 attacks on turn 4 with Llanowar Elves, which stays tapped
+# through turn 5. Bot1 pays {3}{B} on turn 5 and destroys the tapped Elves. The untapped Grizzly Bears is refused as a target.
+
+[Bot1 Deck]
+Stalking Assassin
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stalking Assassin.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Stalking Assassin.Activate(Bot2.Battlefield.Grizzly Bears; Ability: {3}{B})
+Bot1.Battlefield.Stalking Assassin.Activate(Bot2.Battlefield.Llanowar Elves; Ability: {3}{B})
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Stalking Assassin.Tapped = true
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield.Count = 3
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Stack.Count = 0

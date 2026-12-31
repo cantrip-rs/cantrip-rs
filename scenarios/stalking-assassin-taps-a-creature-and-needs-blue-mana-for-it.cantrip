@@ -1,0 +1,51 @@
+# With two Swamps, Mox Jet and Mox Pearl Stalking Assassin's {3}{U} ability cannot be paid. Once Mox Sapphire adds blue mana, it taps
+# Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Swamp x2
+Stalking Assassin
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stalking Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Stalking Assassin.Activate(Bot2.Battlefield.Memnite; Ability: {3}{U}; Cost: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Stalking Assassin.Activate(Bot2.Battlefield.Memnite; Ability: {3}{U})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stalking Assassin.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
+Stack.Count = 0
