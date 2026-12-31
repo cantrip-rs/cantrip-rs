@@ -1,0 +1,60 @@
+# Juniper Order Ranger {3}{G}{W} 2/4: "Whenever another creature you control enters, put a +1/+1 counter on that creature and a
+# +1/+1 counter on this creature" (CR 603.6a, 122.1). Turn 1 Bot1 pays five with Black Lotus (green), Mox Pearl and Mox Emerald
+# for the Ranger. On turn 3 Grizzly Bears enters under Bot1's control and both it and the Ranger get a counter: the Bears are 3/3
+# and the Ranger 3/5. The Ranger's own entering does not trigger it ("another"), so it has no counter until the Bears arrive.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Juniper Order Ranger
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juniper Order Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Juniper Order Ranger.Counters.PlusOnePlusOne = (absent)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Juniper Order Ranger.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Juniper Order Ranger.Power = 3
+Bot1.Battlefield.Juniper Order Ranger.Toughness = 5

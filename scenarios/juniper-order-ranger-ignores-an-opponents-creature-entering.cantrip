@@ -1,0 +1,48 @@
+# Juniper Order Ranger: "another creature YOU control enters" (CR 603.6a, 109.5). Grizzly Bears entering under Bot2's control on
+# turn 2 does not trigger it, so neither the Bears nor the Ranger gets a counter. The Ranger's own entering does not trigger it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Juniper Order Ranger
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juniper Order Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Juniper Order Ranger.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Juniper Order Ranger.Power = 2
+Bot1.Battlefield.Juniper Order Ranger.Toughness = 4
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 2
