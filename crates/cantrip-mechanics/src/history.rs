@@ -223,6 +223,19 @@ pub fn dealt_damage_this_turn(history: History<'_>, source: ObjectId) -> bool {
     history.damage_dealt().any(|d| d.source == source && d.amount > 0)
 }
 
+/// "Hasn't dealt damage yet" (CR 120.2): whether `source` has dealt any damage since it became this object, over the whole
+/// game, to anything, combat or not. Damage that was prevented, or whose amount was zero, was not dealt (CR 615.6), and the history
+/// records none of it as damage. A permanent that left and came back is another object with none dealt (CR 400.7). The layers ask it
+/// whenever they compute the permanent, so it reads back only as far as its entering. Karakyk Guardian and Ratonhnhaké:ton print it.
+pub fn has_dealt_damage(history: History<'_>, source: ObjectId) -> bool {
+    let since_it_entered = history.all().iter().rev().find_map(|r| match r.event {
+        Event::Damage { source: dealer, .. } if dealer == source => Some(true),
+        Event::ZoneChange { new, to, .. } if new == source && to.is(ZoneKind::Battlefield) => Some(false),
+        _ => None,
+    });
+    since_it_entered.unwrap_or(false)
+}
+
 /// "[A creature] that dealt damage to you this turn" (CR 120.2): `source` dealt `player` damage this turn, combat or not. Damage that
 /// was prevented, or whose amount was zero, was not dealt (CR 615.6). The object is the one that dealt it, so one that left and
 /// came back is another (CR 400.7). Retaliate prints it, and Spear of Heliod and Giltspire Avenger of a target

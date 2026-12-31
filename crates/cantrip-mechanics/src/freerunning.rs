@@ -8,6 +8,9 @@
 //! "it doesn't matter what happens to that Assassin or commander after that" (the ruling). A commander is one by its
 //! designation (CR 903.3, `history::DamageDealt::by_commander`), whoever owns it: only who controlled it is asked.
 //!
+//! A permanent that gives freerunning to spells (Ezio Auditore da Firenze) lists a `SpellAlternative` of `WayKind::Freerunning`
+//! whose `applies` asks the same condition, `assassin_or_commander_dealt_combat_damage`.
+//!
 //! ```ignore
 //! ways: &[freerunning::way(mana("{3}{B}"), "Freerunning {3}{B}")],
 //! ```
@@ -16,7 +19,7 @@ use cantrip_api::*;
 
 /// Whether a player was dealt combat damage this turn by a creature that was then an Assassin creature or a commander its asker
 /// controlled (CR 702.173a).
-fn assassin_or_commander_dealt_combat_damage(q: &dyn Query, asker: &Asker) -> bool {
+pub fn assassin_or_commander_dealt_combat_damage(q: &dyn Query, asker: &Asker) -> bool {
     q.history().damage_dealt().any(|d| {
         d.combat && matches!(d.target, Target::Player(_)) && d.controller == asker.controller && {
             let then = d.chars(q);
