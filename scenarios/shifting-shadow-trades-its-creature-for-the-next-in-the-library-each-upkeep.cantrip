@@ -1,0 +1,57 @@
+# Shifting Shadow gives Memnite haste, so it attacks the turn it was cast. At Bot1's upkeep it is destroyed, and the first creature card,
+# Grizzly Bears under two Islands, enters with Shifting Shadow attached and attacks with haste. The Islands go to the bottom: of 13 cards
+# in the library only the Bears have left, and Bot1 draws the Plains that was under them. The Bears have the
+# ability in their turn, and make way for Hill Giant.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Shifting Shadow
+Island x4
+Island x2
+Grizzly Bears
+Plains
+Hill Giant
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shifting Shadow.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Library.Count = 13
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Grizzly Bears; Shifting Shadow
+? Bot1.Battlefield.Shifting Shadow.AttachedTo = Grizzly Bears
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Graveyard = Memnite; Black Lotus
+? Bot1.Library.Count = 12
+[T3 Bot1.DeclareAttackers]
+? Turn = 3
+? Bot1.Hand = Island; Island; Island; Island; Plains
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Hill Giant; Shifting Shadow
+Bot1.Battlefield.Shifting Shadow.AttachedTo = Hill Giant
+Bot1.Graveyard = Grizzly Bears; Memnite; Black Lotus
