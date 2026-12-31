@@ -1,0 +1,46 @@
+# Wingspan Mentor: "{2}{U}, {T}: Put a +1/+1 counter on each creature you control with flying." On turn 5 Mentor (not summoning sick)
+# taps for the ability: the Memnite (given flying by Mentor's enters trigger on turn 3) becomes 2/2. Mentor has no flying and
+# gets no counter.
+
+[Bot1 Deck]
+Black Lotus x2
+Memnite
+Wingspan Mentor
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wingspan Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Wingspan Mentor.Activate
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Wingspan Mentor.Power = 1
+? Bot1.Battlefield.Wingspan Mentor.Toughness = 3
+? Bot1.Battlefield.Wingspan Mentor.Keywords = (absent)
+? Bot1.Battlefield.Wingspan Mentor.Tapped = true
+? Stack.Count = 0
