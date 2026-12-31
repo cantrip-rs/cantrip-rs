@@ -1,0 +1,64 @@
+# Surtland Elementalist: "you may cast an instant or sorcery spell from your hand without paying its mana cost" is optional. Same
+# turn-1 reveal as the accepted scenario; on turn 3 Surtland attacks and Bot1 declines the trigger (Bot1.Choose() with nothing), so
+# Divination stays in hand (the hand is Giant Harbinger and Divination, two cards) and the graveyard holds only Black Lotus. Bot2 takes 8 (20 -> 12).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Giant Harbinger
+Surtland Elementalist
+Divination
+Island x20
+
+[Bot2 Deck]
+Divination
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Surtland Elementalist.Cast
+Bot1.Modes(Reveal a Giant card)
+Bot1.Choose(Giant Harbinger)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Surtland Elementalist > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 12
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 2

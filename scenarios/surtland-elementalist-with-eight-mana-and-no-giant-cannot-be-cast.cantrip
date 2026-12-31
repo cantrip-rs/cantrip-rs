@@ -1,0 +1,45 @@
+# Surtland Elementalist: with no Giant card in hand the additional cost is "pay {2}", so the spell costs nine. Bot1 has eight mana on
+# turn 1 (four Moxen, an Island, Black Lotus blue), which pays the {5}{U}{U} but not the {2} on top: the cast is refused and Surtland
+# stays in hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Island
+Surtland Elementalist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Surtland Elementalist.Cast(Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Surtland Elementalist
