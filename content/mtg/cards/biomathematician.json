@@ -1,0 +1,8 @@
+{
+  "name": "Biomathematician",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a 0/0 green and blue Fractal creature token. Put a +1/+1 counter on each Fractal you control."
+}
