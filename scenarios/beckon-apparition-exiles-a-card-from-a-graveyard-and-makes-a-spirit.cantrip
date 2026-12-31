@@ -1,0 +1,45 @@
+# Beckon Apparition ({W/B}, paid once with black and once with white) exiles a card from a graveyard and gives its controller
+# a 1/1 white and black Spirit with flying (the ruling). Two copies aim at one Lightning Bolt: the later one resolves first and
+# exiles it, so the earlier doesn't resolve and makes no token (CR 608.2b).
+
+[Bot1 Deck]
+Beckon Apparition
+Beckon Apparition
+Mox Pearl
+Mox Jet
+Lightning Bolt
+Mox Ruby
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Beckon Apparition#1.Cast(Lightning Bolt)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Beckon Apparition.Cast(Lightning Bolt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt
+Bot1.Battlefield.Spirit Token.Colors = Black; White
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Graveyard = Beckon Apparition; Beckon Apparition
