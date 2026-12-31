@@ -1,0 +1,42 @@
+# The ruling: with two Castigators damage to you is four times as much, damage to one of them only double. Shock deals Bot1 8 and the
+# Castigator 4.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby x2
+Goldnight Castigator x2
+Island x20
+
+[Bot2 Deck]
+Mox Ruby x2
+Shock x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goldnight Castigator.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goldnight Castigator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 12
+Bot2.Hand.Shock.Cast(Goldnight Castigator#2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Goldnight Castigator#1.Damage = 0
+Bot1.Battlefield.Goldnight Castigator#2.Damage = 4
