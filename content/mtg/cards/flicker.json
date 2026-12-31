@@ -1,0 +1,6 @@
+{
+  "name": "Flicker",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "Exile target nontoken permanent, then return it to the battlefield under its owner's control."
+}
