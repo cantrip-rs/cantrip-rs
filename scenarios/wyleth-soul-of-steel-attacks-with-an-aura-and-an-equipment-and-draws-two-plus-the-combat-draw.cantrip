@@ -1,0 +1,76 @@
+# Wyleth, Soul of Steel: "Whenever Wyleth attacks, draw a card for each Aura and Equipment attached to it" (CR 603.2, 121.1, 301.5).
+# Turn 1 Wyleth is cast with three Gleemox and the fourth Gleemox is saved. Turn 3: Animal Friend (an Aura, {1}{G}) is cast on Wyleth
+# with the fourth Gleemox (G) and the Swamp. Turn 5: the four Gleemox pay {4} for Vibranium Strike Gauntlets, which attaches to Wyleth.
+# Wyleth attacks as 5/2 with trample, with one Aura and one Equipment attached: the attack trigger draws two cards, and the Gauntlet's
+# combat-damage trigger draws a third, so Bot2 20 -> 15. Hand: 7 opening, -4 Gleemox, -Wyleth = 2 (Animal Friend, Gauntlet); turn 3 draw
+# Swamp, play Swamp, cast Animal Friend = 1 (Gauntlet); turn 5 draw Swamp, play Swamp, cast Gauntlet = 0; then +3 draws = 3.
+# Library: 28 - 7 - 1 (turn 3) - 1 (turn 5) - 3 (combat) = 16.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Wyleth, Soul of Steel
+Animal Friend
+Vibranium Strike Gauntlets
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wyleth, Soul of Steel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Animal Friend.Cast(Bot1.Battlefield.Wyleth, Soul of Steel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vibranium Strike Gauntlets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Wyleth, Soul of Steel > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Battlefield.Vibranium Strike Gauntlets.AttachedTo = Wyleth, Soul of Steel
+Bot1.Battlefield.Animal Friend.AttachedTo = Wyleth, Soul of Steel
+Bot1.Battlefield.Wyleth, Soul of Steel.Power = 5
+Bot1.Battlefield.Wyleth, Soul of Steel.Keywords = Trample
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 16

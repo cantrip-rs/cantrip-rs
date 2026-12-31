@@ -1,0 +1,66 @@
+# Wyleth, Soul of Steel: Wyleth attacks with Holy Strength and Bonesplitter attached, and Bot2 kills it with
+# Doom Blade with the attack ability on the stack. As Wyleth last was on the battlefield it had one Aura and one Equipment attached (CR
+# 608.2h; the card's ruling), so Bot1 draws two cards. Hand: 7 - 4 Gleemox - Wyleth - Bonesplitter - Holy Strength + 1 drawn on turn 3 + 2 = 3.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Wyleth, Soul of Steel
+Bonesplitter
+Holy Strength
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Doom Blade
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wyleth, Soul of Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Bonesplitter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Wyleth, Soul of Steel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Bonesplitter.Activate(Wyleth, Soul of Steel)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wyleth, Soul of Steel > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Wyleth, Soul of Steel)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 17

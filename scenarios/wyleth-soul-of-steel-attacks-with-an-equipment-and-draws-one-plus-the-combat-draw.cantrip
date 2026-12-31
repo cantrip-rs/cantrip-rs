@@ -1,0 +1,65 @@
+# Wyleth, Soul of Steel: "Whenever Wyleth attacks, draw a card for each Aura and Equipment attached to it" (CR 603.2, 121.1, 301.5).
+# Bot1 casts Wyleth on turn 1 with three Gleemox (R, W and any) and the fourth Gleemox is saved for turn 3. On turn 3 the fourth
+# Gleemox and the three from turn 1 pay {4} for Vibranium Strike Gauntlets, which attaches to Wyleth on entering (CR 603.1). Wyleth
+# attacks as 5/2 with trample: the attack trigger draws one card for the one Equipment attached to it, and the Gauntlet's own
+# combat-damage trigger draws a second, so Bot2 20 -> 15. Hand: 7 opening, -4 Gleemox, -Wyleth = 2 (Gauntlet, Longbow); +1 turn 3
+# draw (Swamp) -1 Swamp played, -1 Gauntlet = 1; +1 attack trigger, +1 combat trigger = 3. Library: 28 - 7 - 1 draw - 2 draws = 18.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Wyleth, Soul of Steel
+Vibranium Strike Gauntlets
+Viridian Longbow
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wyleth, Soul of Steel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vibranium Strike Gauntlets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Wyleth, Soul of Steel > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Battlefield.Vibranium Strike Gauntlets.AttachedTo = Wyleth, Soul of Steel
+Bot1.Battlefield.Wyleth, Soul of Steel.Power = 5
+Bot1.Battlefield.Wyleth, Soul of Steel.Keywords = Trample
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 18
