@@ -1,0 +1,40 @@
+# Bestial Menace: "Create a 1/1 green Snake creature token, a 2/2 green Wolf creature token, and a 3/3 green Elephant creature
+# token." Black Lotus (three green), Mox Emerald and a Forest pay {3}{G}{G} exactly on turn one. The three tokens come under
+# Bot1, each green with its printed size, and nothing is left on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Bestial Menace
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bestial Menace.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Snake Token.Power = 1
+Bot1.Battlefield.Snake Token.Toughness = 1
+Bot1.Battlefield.Snake Token.Colors = Green
+Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Battlefield.Wolf Token.Toughness = 2
+Bot1.Battlefield.Wolf Token.Colors = Green
+Bot1.Battlefield.Elephant Token.Power = 3
+Bot1.Battlefield.Elephant Token.Toughness = 3
+Bot1.Battlefield.Elephant Token.Colors = Green
+Bot1.Graveyard = Bestial Menace; Black Lotus
+Bot1.Hand = Island; Island; Island

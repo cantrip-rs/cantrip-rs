@@ -1,0 +1,37 @@
+# Bestial Menace costs {3}{G}{G}. On turn one Bot1 has four mana (Black Lotus for three green, Mox Emerald) and no land
+# in play yet, so the cast is refused for want of mana (Mana: short). Playing the Forest and tapping it makes five, and the
+# same cast is offered and resolves, making its three tokens.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Bestial Menace
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Bestial Menace.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bestial Menace.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Snake Token.Power = 1
+Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Battlefield.Elephant Token.Power = 3
+Bot1.Battlefield.Snake Token.Colors = Green
+Bot1.Battlefield.Wolf Token.Colors = Green
+Bot1.Battlefield.Elephant Token.Colors = Green
+Bot1.Graveyard = Bestial Menace; Black Lotus
