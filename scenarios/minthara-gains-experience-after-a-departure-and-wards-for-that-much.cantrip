@@ -1,0 +1,73 @@
+# Minthara: at her controller's end step after a permanent of theirs left (the sacrificed Lotus), an experience counter (CR 122.1); creatures her
+# controller has get +1/+0 per counter and ward {X} is that many (CR 702.21b). No departure on turn 3 gives none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Minthara, Merciless Soul
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Minthara, Merciless Soul.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+? Bot1.Battlefield.Minthara, Merciless Soul.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Minthara, Merciless Soul)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Bot2.Graveyard = Lightning Bolt
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Minthara, Merciless Soul)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.PayCost
+? Bot2.Battlefield.Mox Emerald.Tapped = true
+? Bot2.Battlefield.Mox Pearl.Tapped = true
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Experience = 2
+Bot1.Battlefield.Minthara, Merciless Soul = (absent)
