@@ -1,0 +1,6 @@
+{
+  "name": "Tyranid Invasion",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Create a number of 3/3 green Tyranid Warrior creature tokens with trample equal to the number of opponents you have."
+}
