@@ -1,0 +1,6 @@
+{
+  "name": "Rise from the Grave",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Put target creature card from a graveyard onto the battlefield under your control. That creature is a black Zombie in addition to its other colors and types."
+}
