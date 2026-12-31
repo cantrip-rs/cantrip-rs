@@ -1,0 +1,66 @@
+# "Whenever a Dragon you control dies while this card is in your graveyard, you may pay {1}{B}. If you do, return this card from your
+# graveyard to the battlefield." Bot2 Bolts the Scourge on turn 2: it was not in the graveyard when it died, so nothing triggers. On turn 4 a
+# Bolt on Memnite, no Dragon, triggers nothing either, and one on Dragon Hatchling does: Bot1 pays {1}{B} and the Scourge returns.
+
+[Bot1 Deck]
+Gleemox x4
+Boneyard Scourge
+Dragon Hatchling
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Lightning Bolt x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Boneyard Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Boneyard Scourge)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Boneyard Scourge
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Hatchling.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dragon Hatchling)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Pass
+Bot1.PayCost
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Boneyard Scourge.Power = 4
+Bot1.Graveyard = Dragon Hatchling; Memnite

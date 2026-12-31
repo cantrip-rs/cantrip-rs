@@ -1,0 +1,57 @@
+# Boneyard Scourge: "Flying" (CR 702.9). Bot1 casts the Scourge on turn three with Mox Jet, Mox Ruby, a Swamp and a Mountain, and on
+# turn five it attacks Bot2, whose only creature is a Memnite (a ground creature, which cannot block a flier: the refused block). Bot2
+# takes four and goes from 20 to 16.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Boneyard Scourge
+Swamp
+Mountain
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Memnite
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Boneyard Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Boneyard Scourge > Bot2)
+! Bot2.Block(Memnite > Boneyard Scourge)
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Boneyard Scourge.Tapped = true
