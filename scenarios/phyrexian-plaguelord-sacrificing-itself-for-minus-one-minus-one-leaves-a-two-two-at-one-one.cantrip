@@ -1,0 +1,81 @@
+# Phyrexian Plaguelord: "Sacrifice a creature: Target creature gets -1/-1 until end of turn." On turn 5 Bot1 sacrifices its own Plaguelord
+# (the only creature it controls) for the second ability, which gives Bot2's Grizzly Bears -1/-1. The 2/2 Bears survive as a 1/1 and
+# the Plaguelord is in Bot1's graveyard (the sacrifice is a cost, CR 701.21a).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Phyrexian Plaguelord
+Swamp
+Swamp x6
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Mountain x4
+Mountain x4
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Plaguelord.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Phyrexian Plaguelord.Activate(Bot2.Battlefield.Grizzly Bears; Ability: -1/-1)
+Bot1.Choose(Phyrexian Plaguelord)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot1.Battlefield.Phyrexian Plaguelord = (absent)
+Bot1.Graveyard.Count = 1

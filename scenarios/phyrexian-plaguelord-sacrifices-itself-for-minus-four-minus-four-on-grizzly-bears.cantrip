@@ -1,0 +1,80 @@
+# Phyrexian Plaguelord: "{T}, Sacrifice this creature: Target creature gets -4/-4 until end of turn." Bot1 casts the Plaguelord on turn 1
+# with Swamp, Mox Jet, Mox Sapphire, Mox Pearl and Mox Ruby ({3}{B}{B}). On turn 5 it taps and sacrifices itself to give Bot2's Grizzly
+# Bears (2/2, cast on turn 4) -4/-4, so the Bears die (CR 701.21a, 118.12, 613.4c). The Plaguelord is not summoning sick by turn 5.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Phyrexian Plaguelord
+Swamp
+Swamp x6
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Mountain x4
+Mountain x4
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Plaguelord.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Phyrexian Plaguelord.Activate(Bot2.Battlefield.Grizzly Bears; Ability: -4/-4)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Phyrexian Plaguelord = (absent)
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard.Count = 1
