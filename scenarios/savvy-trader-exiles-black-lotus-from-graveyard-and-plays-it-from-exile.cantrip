@@ -1,0 +1,31 @@
+# Savvy Trader: Black Lotus is sacrificed for GGG, and the Trader (3G, paid with the Lotus and a Forest) enters. Its ETB exiles the
+# only permanent card in Bot1's graveyard, the Lotus, and Bot1 then casts that Lotus from exile (no cost: the reduction is for spells
+# from outside the hand and a zero cost stays zero).
+[Bot1 Deck]
+Black Lotus
+Forest
+Savvy Trader
+Forest
+Forest
+Forest
+Forest
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Savvy Trader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Black Lotus
+Bot1.Exile.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Savvy Trader.Power = 3
+Bot1.Battlefield.Savvy Trader.Toughness = 3
