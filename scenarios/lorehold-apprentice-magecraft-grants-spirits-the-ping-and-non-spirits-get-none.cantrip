@@ -1,0 +1,60 @@
+# Lorehold Apprentice (2/2, {R}{W}): Opt on T7 is an instant Bot1 cast, so magecraft grants Spirit creatures you control
+# "{T}: This creature deals 1 damage to each opponent." until end of turn. Voiceless Spirit (cast T5) taps for it (Bot2 20 -> 19).
+# Memnite (T1) and Lorehold Apprentice are creatures but not Spirits, so neither gets the ability and neither can activate it.
+[Bot1 Deck]
+Memnite
+Lorehold Apprentice
+Voiceless Spirit
+Opt
+Plains
+Mountain
+Island
+Plains
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lorehold Apprentice.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Voiceless Spirit.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Island.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+? Stack.Count = 0
+! Bot1.Battlefield.Memnite.Activate
+! Bot1.Battlefield.Lorehold Apprentice.Activate
+Bot1.Battlefield.Voiceless Spirit.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19
