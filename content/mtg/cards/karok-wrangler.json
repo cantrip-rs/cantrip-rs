@@ -1,0 +1,8 @@
+{
+  "name": "Karok Wrangler",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, put a +1/+1 counter on target creature you control."
+}
