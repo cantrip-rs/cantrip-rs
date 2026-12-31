@@ -1,0 +1,11 @@
+{
+  "name": "Grismold, the Dreadsower",
+  "manaCost": "{1}{B}{G}",
+  "type": "Legendary Creature — Troll Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nAt the beginning of your end step, each player creates a 1/1 green Plant creature token.\nWhenever a creature token dies, put a +1/+1 counter on Grismold.",
+  "keywords": [
+    "Trample"
+  ]
+}
