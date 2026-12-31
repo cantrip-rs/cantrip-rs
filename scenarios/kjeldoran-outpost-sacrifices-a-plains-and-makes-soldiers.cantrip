@@ -1,0 +1,39 @@
+# Tundra is a Plains, so it may be sacrificed, tapped as it is, as Kjeldoran Outpost would enter. The Outpost taps for {W}, or makes a 1/1 white Soldier
+# for {1}{W}; blue mana can't pay the {W}.
+
+[Bot1 Deck]
+Tundra
+Kjeldoran Outpost
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tundra.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tundra.Activate(Ability: {U})
+Bot1.Hand.Kjeldoran Outpost.Play
+? Bot1.Graveyard = Tundra
+! Bot1.Battlefield.Kjeldoran Outpost.Activate(Ability: Create; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Kjeldoran Outpost.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kjeldoran Outpost.Tapped = true
+? Bot1.Battlefield.Soldier Token.Colors = White
+? Bot1.Battlefield.Soldier Token.Power = 1
+? Bot1.Battlefield.Soldier Token.Toughness = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Kjeldoran Outpost.Activate(Ability: Add)
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Turn = 5
