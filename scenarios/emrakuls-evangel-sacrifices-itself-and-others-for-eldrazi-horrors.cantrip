@@ -38,7 +38,6 @@ Bot2.Pass
 ? Bot1.Battlefield.Eldrazi Horror Token.Power = 3
 ? Bot1.Battlefield.Eldrazi Horror Token.Colors = (absent)
 Bot1.Battlefield.Emrakul's Evangel.Activate(X: 2)
-Bot1.Choose(Sacrifice 2 permanents)
 ! Bot1.Choose(Eldrazi Horror Token)
 ! Bot1.Choose(Bot2.Battlefield.Memnite)
 Bot1.Choose(Memnite; Ornithopter)

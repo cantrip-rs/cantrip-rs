@@ -1,0 +1,98 @@
+# Luxior, Giada's Gift counts counters of every kind on the equipped creature, and a creature with no loyalty is no planeswalker to put
+# into the graveyard (CR 122.1, 704.5i). Ajani Goldmane, equipped the turn he enters, is a creature with summoning sickness, which stops
+# no loyalty ability. His -1 puts a +1/+1 counter on each creature Bot1 controls, himself among them: three loyalty counters and that
+# one give +4/+4 beside the counter's own +1/+1. Three more times leave no loyalty and four +1/+1 counters: 8/8. Stop Cold takes Luxior's
+# abilities in layer 6, after its other types have applied in layer 4, so he is still a creature, 4/4 without the bonus (CR 613.1d,
+# 613.1f, 613.6). Destroyed, it leaves him a planeswalker with loyalty 0, which is put into the graveyard.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ajani Goldmane
+Luxior, Giada's Gift
+Gleemox
+Plains x12
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Stop Cold
+Shatter
+Mountain x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Luxior, Giada's Gift.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ajani Goldmane.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Luxior, Giada's Gift.Activate(Bot1.Battlefield.Ajani Goldmane; Ability: Equip planeswalker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ajani Goldmane.SummoningSick = true
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ajani Goldmane.Counters.Loyalty = 3
+? Bot1.Battlefield.Ajani Goldmane.Power = 5
+? Bot1.Battlefield.Ajani Goldmane.Toughness = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ajani Goldmane.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Ajani Goldmane.Types = Creature
+? Bot1.Battlefield.Ajani Goldmane.Power = 8
+? Bot1.Battlefield.Ajani Goldmane.Toughness = 8
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Stop Cold.Cast(Bot1.Battlefield.Luxior, Giada's Gift)
+Bot2.Pass
+Bot1.Pass
+
+? Bot1.Battlefield.Luxior, Giada's Gift.AttachedTo = Ajani Goldmane
+? Bot1.Battlefield.Ajani Goldmane.Types = Creature
+? Bot1.Battlefield.Ajani Goldmane.Power = 4
+? Bot1.Battlefield.Ajani Goldmane.Toughness = 4
+[T10 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Luxior, Giada's Gift)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Ajani Goldmane; Luxior, Giada's Gift

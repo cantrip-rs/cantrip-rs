@@ -1,0 +1,56 @@
+# "At least one Flagbearer" is asked of all the targets together (CR 601.2c): Arc Trail's first target may be Bot2, but its other target is
+# then the Standard Bearer and not the Grizzly Bears. A Disenchant, which can target no Flagbearer, goes where it is aimed.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Arc Trail
+Disenchant
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Standard Bearer
+Grizzly Bears
+Plains x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Standard Bearer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arc Trail.Cast
+Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Standard Bearer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Grizzly Bears; Mox Emerald
+Bot2.Graveyard = Standard Bearer; Mox Jet; Black Lotus

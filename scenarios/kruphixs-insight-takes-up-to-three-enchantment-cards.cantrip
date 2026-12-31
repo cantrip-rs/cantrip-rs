@@ -1,0 +1,38 @@
+# Kruphix's Insight (CR 701.20, 404.3): of the six revealed, four are enchantment cards. Four can't be taken, nor a creature
+# card; Bot1 takes three and the other three go to the graveyard. The seventh card stays.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Kruphix's Insight
+Island
+Island
+Island
+Holy Strength
+Pacifism
+Glorious Anthem
+Honor of the Pure
+Grizzly Bears
+Forest
+Island
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kruphix's Insight.Cast
+! Bot1.Arrange(Holy Strength; Pacifism; Glorious Anthem; Honor of the Pure | Grizzly Bears; Forest)
+! Bot1.Arrange(Grizzly Bears | Holy Strength; Pacifism; Glorious Anthem; Honor of the Pure; Forest)
+Bot1.Arrange(Holy Strength; Pacifism; Glorious Anthem | Honor of the Pure; Grizzly Bears; Forest)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 4
+Bot1.Library = Island

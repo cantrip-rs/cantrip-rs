@@ -29,6 +29,13 @@
 //! - asked of a draw step's own draw (`poses_as_stop`), the draw is told at once and the player is shown to have priority,
 //!   which is what one who has stopped in their draw step looks like.
 //!
+//! The same goes for a card that may be used any time its player could mulligan (CR 103.5b, Serum Powder), asked about as they
+//! come to declare: to everyone else that question is their declaration (`poses_as_declaration`), and the declaration that
+//! follows it is no step of its own.
+//!
+//! And for a card of an opening hand that may be revealed or begin the game on the battlefield (CR 103.6, `asked_of_opening_hand`):
+//! asked of the seat that gave the last answer, it is held as a miracle question is, that seat's keeping its hand with it.
+//!
 //! And a seat for which nothing has changed as such a question is asked or answered is named in the step's `Silent`, and is
 //! sent nothing, not even the same view again: a message more would say that there was one question more.
 
@@ -97,7 +104,7 @@ pub struct Session {
     /// The seat that gave the last answer, while the question outstanding follows from it: what the others may take it to be
     /// still answering (`Session::held`). None at a table playing a scenario, whose script answers between two steps.
     answered: Option<PlayerId>,
-    /// Whether the question the last step asked was a secret one (`asked_in_secret`).
+    /// Whether the question the last step asked was a secret one (`secretly_asked`, `poses_as_declaration`).
     secret: bool,
     /// The mana abilities that can still be taken back (`cantrip_engine::undo`).
     undoable: Undo<Told>,
@@ -139,6 +146,16 @@ fn asked_in_secret(request: &Request) -> bool {
     }
 }
 
+/// Whether the question outstanding is what a player may do with a card of their opening hand, once every hand is kept (CR 103.6:
+/// the Chancellors, the Leylines): that it is asked says that they hold such a card.
+fn asked_of_opening_hand(game: &Game) -> bool {
+    !game.is_over()
+        && game.state.agenda.last().is_some_and(|frame| frame.kind == FrameKind::Opening)
+        && game.pending().is_some_and(|r| {
+            matches!(r.kind, RequestKind::May { source, .. } if game.state.player(r.player).kept && game.obj(source).zone.is(ZoneKind::Hand))
+        })
+}
+
 /// Whether the question outstanding is a secret one that comes of the draw a draw step begins with (CR 504.1), asked of the
 /// active player: they have priority in that step once it is answered (CR 504.2), so to everyone else they are shown to have it
 /// already. Another player drawing then instead (Notion Thief) is not the one who has priority first.
@@ -147,6 +164,16 @@ fn poses_as_stop(game: &Game) -> bool {
         && game.state.turn.step() == Step::Draw
         && game.state.agenda.last().is_some_and(|frame| {
             matches!(frame.kind, FrameKind::BeginStep) && frame.pending.as_ref().is_some_and(|r| r.player == game.state.turn.active && asked_in_secret(r))
+        })
+}
+
+/// Whether the question outstanding is whether to use a card of the hand as its player could mulligan (CR 103.5b): that it is asked
+/// says that they hold such a card, so to everyone else it is the declaration it comes before.
+fn poses_as_declaration(game: &Game) -> bool {
+    !game.is_over()
+        && game.state.agenda.last().is_some_and(|frame| frame.kind == FrameKind::Opening)
+        && game.pending().is_some_and(|r| {
+            matches!(r.kind, RequestKind::May { source, .. } if !game.state.player(r.player).kept && game.cards.get(game.obj(source).card).mulligan_time.is_some())
         })
 }
 
@@ -611,6 +638,10 @@ impl Session {
     /// handles, which it leaves as they are: what an AI seat falls back to.
     pub fn default_payload(&self) -> Option<AnswerPayload> {
         let request = self.pending()?;
+        // Targets an effect demands something of (CR 601.2c) are found by the rules: the prompt alone doesn't tell.
+        if let Some(answer) = first_obliged_answer(&self.game, &request) {
+            return Some(self.payload(&answer, &request).0);
+        }
         let mut scratch = self.handles[request.player.index()].clone();
         prompt(&self.game, &request, &mut scratch).ok().map(|(p, _)| p.default_answer())
     }
@@ -624,11 +655,16 @@ impl Session {
         }
     }
 
-    /// Whether the question outstanding is told to nobody but its player: a secret one (`asked_in_secret`), about a card no
+    /// Whether the question outstanding is one only its player may know of (`asked_in_secret`, `asked_of_opening_hand`).
+    fn secretly_asked(&self) -> bool {
+        self.pending().as_ref().is_some_and(asked_in_secret) || asked_of_opening_hand(&self.game)
+    }
+
+    /// Whether the question outstanding is told to nobody but its player: a secret one (`secretly_asked`), about a card no
     /// other seat sees, of the seat that gave the last answer. Nothing that has happened since is told either, until it is
     /// answered: the others still see that seat on the question before.
     fn held(&self) -> bool {
-        let Some(request) = self.pending().filter(asked_in_secret) else { return false };
+        let Some(request) = self.pending().filter(|_| self.secretly_asked()) else { return false };
         let (RequestKind::May { source: card, .. } | RequestKind::ChooseModes { source: card, .. }) = request.kind else { return false };
         let s = &self.game.state;
         self.answered == Some(answering(&self.game, &request))
@@ -716,7 +752,7 @@ impl Session {
         let (told, choices) = if held { Default::default() } else { self.untold_choices(from, bound) };
         let records: Vec<Record> = self.game.log[from..bound].iter().filter(|r| !told.contains(&r.serial)).copied().collect();
         self.published = bound;
-        let mut protos = std::mem::take(&mut self.told);
+        let mut protos = if held { Vec::new() } else { std::mem::take(&mut self.told) };
         let next = self.sequence + 1 + protos.len() as u64;
         if !held {
             protos.extend(self.tracker.collect(&self.game, &records, next));
@@ -725,8 +761,9 @@ impl Session {
 
         let pending = self.pending();
         // A step that asks or follows a secret question: a seat it changes nothing for is not to learn that there was one.
-        let secret = pending.as_ref().is_some_and(asked_in_secret);
-        let hushed = std::mem::replace(&mut self.secret, secret) || secret;
+        let secret = self.secretly_asked();
+        // One that poses as a declaration is told as that is; what follows it is not told.
+        let hushed = std::mem::replace(&mut self.secret, secret || poses_as_declaration(&self.game)) || secret;
         let unaware = |game: &Game, p: PlayerId| hushed && pending.as_ref().is_some_and(|r| !game.state.sees_as(p, r.player));
         let mut silent: Vec<i32> = Vec::new();
         let revealed: HashSet<ObjectId> = protos
@@ -945,9 +982,9 @@ impl Session {
             (RequestKind::Mulligan { mulligans }, Answer::Yes) => {
                 self.told.push(Proto::Mulligan { player: request.player, count: i32::from(*mulligans) + 1 });
             }
-            (RequestKind::Mulligan { mulligans }, _) => {
-                let size = i32::from(self.game.state.player(request.player).starting_hand_size);
-                self.told.push(Proto::Kept { player: request.player, cards: size - i32::from(counted_mulligans(&self.game.state, *mulligans)) });
+            (RequestKind::Mulligan { .. }, _) => {
+                // The hand as it was kept: the game may have gone on past it since.
+                self.told.push(Proto::Kept { player: request.player, cards: before.state.zone(Zone::hand(request.player)).len() as i32 });
             }
             _ => {}
         }
@@ -958,7 +995,10 @@ impl Session {
     /// collecting evidence or crafting), says of the cards `selected` so far, as the seat's handles name them: whether they are
     /// an answer (`Complete`) and which further cards may be added (`Addable`). The client asks it as its player picks; the
     /// game does not move, and the answer itself is still checked when it is given.
-    pub fn check(&mut self, request_id: u32, seat_number: i32, selected: &[ViewHandle]) -> Result<Value, Rejection> {
+    ///
+    /// A choice of targets judged together (CR 601.2c) is asked so too, the targets that are players among them named by seat
+    /// in `players`, and those that may be added in `AddablePlayers`.
+    pub fn check(&mut self, request_id: u32, seat_number: i32, selected: &[ViewHandle], players: &[i32]) -> Result<Value, Rejection> {
         let Some(request) = self.pending().filter(|r| r.id == request_id) else {
             return Err(Rejection::new("StaleReply", format!("request {request_id} is not outstanding")));
         };
@@ -966,6 +1006,17 @@ impl Session {
             return Err(Rejection::new("NotYourTurnToAnswer", format!("request {request_id} belongs to seat {}", seat(answering(&self.game, &request)))));
         }
         let space = &mut self.handles[answering(&self.game, &request).index()];
+        if matches!(request.kind, RequestKind::ChooseTarget { .. } | RequestKind::ChooseDividedTargets { .. }) {
+            let named = players.iter().map(|&p| TargetMessage::player(p)).chain(selected.iter().map(|&h| TargetMessage::object(h)));
+            let targets = named
+                .map(|t| crate::answer::target(space, &self.game, &t))
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|_| Rejection::new("UnknownHandle", "a target names nothing this seat can see".to_string()))?;
+            return match crate::prompt::target_verdict_of(&self.game, &request, &targets, space) {
+                Some(verdict) => Ok(json!({ "Complete": verdict.complete, "Addable": verdict.addable, "AddablePlayers": verdict.addable_players })),
+                None => Err(Rejection::new("IllegalAnswer", format!("request {request_id} judges no targets together"))),
+            };
+        }
         let mut ids = Vec::with_capacity(selected.len());
         for &h in selected {
             match space.object(h) {
@@ -1171,6 +1222,43 @@ mod tests {
         for view in step["Views"].as_object().unwrap().values().chain(std::iter::once(&step["Public"]["View"])) {
             assert!(!view["Objects"].as_array().unwrap().iter().any(|o| o["Zone"] == "Library"), "new top leaked during payment: {view}");
         }
+    }
+
+    /// Targets an effect demands a Flagbearer among (CR 601.2c), at the host's boundary: the prompt says so, `check` judges any
+    /// part of a choice, players by seat among them, an answer without one is refused, and the default answer has one.
+    #[test]
+    fn targets_with_a_flagbearer_demanded_are_checked_as_they_are_picked() {
+        let original = include_str!("../../../scenarios/coalition-honor-guard-any-players-will-do-and-a-copys-new-target-is-free.cantrip");
+        let prefix = original.split("! Bot1.Divide").next().unwrap();
+        let scripted = Session::scenario(&format!("{prefix}[Handover Bot1.Divide]\n"), "divide", Vec::new(), &[]).ok().unwrap();
+        let mut session = Session::of_game(scripted.game);
+        session.step();
+        let request = session.pending().unwrap();
+        let (p, _) = prompt(&session.game, &request, &mut session.handles[0]).ok().unwrap();
+        let PromptPayload::ChooseDividedTargetsPromptMessage(p) = p else { panic!("the division, not {p:?}") };
+        assert_eq!(p.words, ["with at least one Flagbearer"]);
+        // Two players, and each one's Guard.
+        assert_eq!((p.candidates.iter().filter(|c| c.player != 0).count(), p.candidates.len()), (2, 4));
+        let guards: Vec<ViewHandle> = p.candidates.iter().filter(|c| c.player == 0).map(|c| c.object).collect();
+        let first = p.verdict.expect("judged");
+        assert!(!first.complete && first.addable == guards && first.addable_players.len() == 2);
+
+        let mut check = |selected: &[ViewHandle], players: &[i32]| {
+            let verdict = session.check(request.id, 1, selected, players).ok().expect("a verdict");
+            (verdict["Complete"] == true, verdict["Addable"].as_array().unwrap().len(), verdict["AddablePlayers"].as_array().unwrap().len())
+        };
+        assert_eq!(check(&[], &[2]), (false, 2, 0), "beside a player only a Guard");
+        assert_eq!(check(&guards[..1], &[]), (true, 1, 2));
+        assert_eq!(check(&guards[..1], &[2]), (true, 0, 0));
+        assert_eq!(check(&[], &[1, 2]), (false, 0, 0));
+
+        let shares = |targets: Vec<TargetMessage>| {
+            let amount = 2 / targets.len() as i32;
+            AnswerPayload::TargetsDividedAnswer(TargetsDividedAnswer { shares: targets.into_iter().map(|target| TargetShareMessage { target, amount }).collect() })
+        };
+        assert!(session.answer(request.id, 1, &shares(vec![TargetMessage::player(1), TargetMessage::player(2)])).is_err());
+        let default = session.default_payload().expect("an answer");
+        assert!(session.answer(request.id, 1, &default).is_ok(), "{default:?}");
     }
 
     /// Plays the scenario `text` at a table with a public view, Bot1 driven by the answers the steps say the script means:
@@ -1951,6 +2039,75 @@ Bot1.Battlefield.Ornithopter.Power = 0
         }
         assert_eq!(after["Public"], passed["Public"]);
         assert!(after["Silent"].is_null());
+    }
+
+    /// CR 103.5b, 400.2: North, asked whether to use its Serum Powder as it comes to declare, is to South and to the public as it would be
+    /// asked to keep or mulligan: the same views and events then, nothing more once it has declined - asked once for the two it holds,
+    /// since either would do the same - and the same as it keeps.
+    #[test]
+    fn a_question_before_a_declaration_looks_like_the_declaration() {
+        let table = |first: &str| {
+            let mut session = Session::new(Deal { chooser: Some(1), first_player: None, ..deal(&[first, first], "Island", 40) }).ok().unwrap();
+            session.show_public();
+            session.step();
+            let asked = give(&mut session, Answer::Player(PlayerId(0)));
+            (session, asked)
+        };
+        let ((mut plain, declaring), (mut session, asked)) = (table("Island"), table("Serum Powder"));
+        assert!(matches!(plain.pending_request().unwrap().kind, RequestKind::Mulligan { .. }));
+        assert!(poses_as_declaration(&session.game) && !poses_as_declaration(&plain.game));
+        let told = |step: &Value| (step["Views"]["2"].clone(), step["Events"]["2"].clone(), step["Public"].clone(), step["Silent"].clone());
+        assert_eq!(told(&asked), told(&declaring));
+        let declined = give(&mut session, Answer::No);
+        assert!(matches!(session.pending_request().unwrap().kind, RequestKind::Mulligan { mulligans: 0 }));
+        assert_eq!((&declined["Silent"], &declined["Public"]["Silent"]), (&json!([2]), &json!(true)));
+        let (kept, plainly) = (give(&mut session, Answer::No), give(&mut plain, Answer::No));
+        assert_eq!(told(&kept), told(&plainly));
+        assert!(kept["Silent"].is_null());
+
+        // Used, the cards are face up in exile for South to see as it declares.
+        let (mut session, _) = table("Serum Powder");
+        give(&mut session, Answer::Yes);
+        let kept = give(&mut session, Answer::No);
+        let of = |seat: i64| kept["Views"]["2"]["Objects"].as_array().unwrap().iter().filter(|o| o["Zone"] == "Exile" && o["Owner"] == seat).count();
+        assert_eq!((&kept["Requests"][0]["Seat"], of(1), of(2)), (&json!(2), 7, 0), "{kept}");
+    }
+
+    /// CR 103.6, 400.2: South, the last to keep, asked whether to reveal a Chancellor of its opening hand and to begin the game with a
+    /// Leyline, is to North and to the public still at its declaration: they are sent nothing, not even that it has kept, until it
+    /// has answered - and having declined, what they are sent then is what they would have been with neither card in its hand.
+    #[test]
+    fn a_question_of_an_opening_hand_looks_like_the_declaration_before_it() {
+        let table = |hand: &[&str]| {
+            let mut dealt = Deal { chooser: Some(1), first_player: None, ..deal(&[], "Island", 40) };
+            dealt.seats[1].1.splice(..hand.len(), hand.iter().map(|c| c.to_string()));
+            let mut session = Session::new(dealt).ok().unwrap();
+            session.show_public();
+            session.step();
+            give(&mut session, Answer::Player(PlayerId(0)));
+            give(&mut session, Answer::No);
+            let kept = give(&mut session, Answer::No);
+            (session, kept)
+        };
+        let told = |step: &Value| (step["Views"]["1"].clone(), step["Events"]["1"].clone(), step["Public"].clone(), step["Silent"].clone());
+        let (_, plainly) = table(&["Island", "Island"]);
+        let hand = ["Chancellor of the Annex", "Leyline of Sanctity"];
+        for (first, second) in [(Answer::No, Answer::No), (Answer::No, Answer::Yes), (Answer::Yes, Answer::No)] {
+            let (mut session, asked) = table(&hand);
+            let silent = |step: &Value| {
+                assert_eq!((&step["Silent"], &step["Public"]["Silent"]), (&json!([1]), &json!(true)));
+                assert_eq!((&step["Events"]["1"], &step["Public"]["Events"]), (&json!([]), &json!([])));
+            };
+            assert!(matches!(session.pending_request().unwrap(), Request { player: PlayerId(1), kind: RequestKind::May { .. }, .. }));
+            silent(&asked);
+            silent(&give(&mut session, first.clone()));
+            assert!(matches!(session.pending_request().unwrap(), Request { player: PlayerId(1), kind: RequestKind::May { .. }, .. }));
+            let begun = give(&mut session, second.clone());
+            let events = begun["Events"]["1"].as_array().unwrap();
+            assert_eq!(of_type(events, "HandKeptEvent").len(), 1);
+            assert!(begun["Silent"].is_null() && begun["Public"]["Silent"].is_null());
+            assert_eq!(told(&begun) == told(&plainly), (first.clone(), second.clone()) == (Answer::No, Answer::No), "{first:?} {second:?}");
+        }
     }
 
     /// North draws two cards for its turn (Thought Reflection) and is asked about the first; the second South draws instead

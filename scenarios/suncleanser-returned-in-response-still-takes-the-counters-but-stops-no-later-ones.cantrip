@@ -1,0 +1,58 @@
+# Suncleanser returned to its owner's hand in response to its triggered ability: the counters still come off the creature, but
+# "for as long as this creature remains on the battlefield" is over before it begins (CR 611.2b), so a Battlegrowth after it puts its
+# counter on that creature.
+
+[Variant]
+Bot2: hand 14; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Suncleanser
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Battlegrowth
+Battlegrowth
+Unsummon
+Island
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Battlegrowth.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Suncleanser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Suncleanser)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Battlegrowth.Cast(Memnite)
+
+[Expect]
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1

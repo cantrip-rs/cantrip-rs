@@ -1,0 +1,57 @@
+# Kenku Artificer (CR 205.1b): an attached Cloak and Dagger becomes a 0/0 Homunculus artifact creature with flying and three
+# +1/+1 counters, unattached; its Rogue creature type is replaced, Equipment stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Memnite
+Cloak and Dagger
+Kenku Artificer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Cloak and Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Cloak and Dagger.Activate(Target: Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cloak and Dagger.AttachedTo = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kenku Artificer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Cloak and Dagger)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cloak and Dagger.Power = 3
+Bot1.Battlefield.Cloak and Dagger.Toughness = 3
+Bot1.Battlefield.Cloak and Dagger.Keywords = Flying
+Bot1.Battlefield.Cloak and Dagger.Types = Kindred; Artifact; Creature
+Bot1.Battlefield.Cloak and Dagger.Subtypes = Equipment; Homunculus
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Cloak and Dagger.AttachedTo = (absent)

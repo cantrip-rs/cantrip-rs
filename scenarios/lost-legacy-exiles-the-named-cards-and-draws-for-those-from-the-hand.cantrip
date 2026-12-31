@@ -1,0 +1,52 @@
+# Lost Legacy: "Choose a nonartifact, nonland card name. Search target player's graveyard, hand, and library for any number
+# of cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this
+# way." Ornithopter (an artifact) and Island (a land) can't be named. Bot1 exiles Shocks from Bot2's graveyard, hand and
+# library; only the two from the hand draw two cards.
+
+[Bot1 Deck]
+Gleemox x3
+Lost Legacy
+Island x3
+Island x8
+
+[Bot2 Deck]
+Gleemox
+Shock
+Shock
+Shock
+Island x3
+Mountain
+Shock
+Island x8
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Lost Legacy.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Name(Ornithopter)
+! Bot1.Name(Island)
+Bot1.Name(Shock)
+Bot1.Search(Bot2.Graveyard.Shock; Bot2.Hand.Shock; Bot2.Hand.Shock; Bot2.Library.Shock)
+
+[Expect]
+Exile = Shock; Shock; Shock; Shock
+Bot2.Graveyard.Count = 0
+Bot2.Hand.Count = 6
+Bot2.Library.Count = 6

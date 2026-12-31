@@ -783,6 +783,17 @@ pub(crate) fn random_before(game: &Game) -> bool {
         .any(|f| !f.staged && game.state.random_since(Mark(f.mark)))
 }
 
+/// Whether another seat has answered, in the opening still being run, a question their hand had them asked: what they may do any
+/// time they could mulligan (CR 103.5b) or with their opening hand (CR 103.6). A world deals them another hand, for which the
+/// opening re-run (`Game::answer`) asks other questions, and their answers would answer those. With nothing drawn on the generator
+/// in the run (`random_before`), a player answers yes or no once, as they keep: a second such answer is to a question of the hand.
+pub(crate) fn asked_of_anothers_hand(game: &Game, seat: PlayerId) -> bool {
+    let Some(frame) = game.state.agenda.last().filter(|f| f.kind == FrameKind::Opening) else { return false };
+    game.state.seats().filter(|&p| p != seat).any(|p| {
+        frame.answers.iter().filter(|(by, answer)| *by == Some(p) && matches!(answer, Answer::Yes | Answer::No)).count() > 1
+    })
+}
+
 /// The difference a prior or a value may show between two evaluations of the same input: a remote evaluator batches
 /// them differently, and a GPU's sums are not bit-reproducible across batches.
 pub const CHECK_TOLERANCE: f32 = 2e-3;
@@ -4095,7 +4106,8 @@ pub fn search_valued(
     // (`Game::answer`), and a fork's generator is another (`Game::reseed`), so in every world it would draw otherwise -
     // a mulligan's shuffle and redraw dealt again, a hand the seat never had. No world can be both dealt anew and the
     // game the seat saw: the network answers alone. (The fix is in the engine: such a run asked in stages.)
-    if random_before(game) {
+    // Nor one of another hand than the one that had its player asked something of it already.
+    if random_before(game) || asked_of_anothers_hand(game, request.player) {
         return network();
     }
     if mode == InfoMode::Hidden && prior.is_empty() {

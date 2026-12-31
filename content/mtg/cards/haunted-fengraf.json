@@ -1,0 +1,5 @@
+{
+  "name": "Haunted Fengraf",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{3}, {T}, Sacrifice this land: Return a creature card at random from your graveyard to your hand."
+}

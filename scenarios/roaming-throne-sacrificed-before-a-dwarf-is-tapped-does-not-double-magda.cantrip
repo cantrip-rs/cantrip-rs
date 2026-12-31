@@ -1,0 +1,39 @@
+# Roaming Throne names Dwarf. Dwarven Weaponsmith's {T} and "Sacrifice an artifact" are paid in the order Bot1 chooses (CR 601.2h by way
+# of 602.2b): with the Throne sacrificed first, Magda's "whenever a Dwarf you control becomes tapped" triggers once, not twice
+# (CR 603.2d). The ability is activated in Bot1's upkeep, as it says.
+
+[Bot1 Deck]
+Black Lotus x3
+Roaming Throne
+Magda, Brazen Outlaw
+Dwarven Weaponsmith
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Roaming Throne.Cast
+Bot1.Modes(Dwarf)
+Bot1.Hand.Magda, Brazen Outlaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dwarven Weaponsmith.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Dwarven Weaponsmith.Activate(Target: Magda, Brazen Outlaw)
+Bot1.Choose(Sacrifice 1 permanent)
+Bot1.Choose(Roaming Throne)
+? Stack.Count = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Magda, Brazen Outlaw; Dwarven Weaponsmith; Treasure Token
+Bot1.Battlefield.Magda, Brazen Outlaw.Counters.PlusOnePlusOne = 1

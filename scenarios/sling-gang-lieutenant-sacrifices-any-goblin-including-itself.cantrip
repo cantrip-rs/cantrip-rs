@@ -1,0 +1,41 @@
+# Sling-Gang Lieutenant (ruling): it makes two Goblins; any Goblin, itself included, may be sacrificed. Each time target player
+# loses 1 and Bot1 gains 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sling-Gang Lieutenant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sling-Gang Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sling-Gang Lieutenant.Activate(Target: Bot2)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sling-Gang Lieutenant.Activate(Target: Bot2)
+Bot1.Choose(Sling-Gang Lieutenant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield = Mox Jet; Memnite; Goblin Token

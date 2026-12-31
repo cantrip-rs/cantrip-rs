@@ -224,6 +224,10 @@ pub fn decide(game: &Game, random: &mut Random, request: &Request) -> Answer {
             let n = if up_to { random.below(count + 1) } else { count };
             Answer::Cards(fitting(game, request, random.some(&eligible, n)))
         }
+        // Targets an effect demands something of (CR 601.2c).
+        RequestKind::ChooseTarget { obliged: Some(_), .. } | RequestKind::ChooseDividedTargets { obliged: Some(_), .. } => {
+            cantrip_engine::first_obliged_answer(game, request).unwrap_or(Answer::Targets(Vec::new()))
+        }
         RequestKind::ChooseTarget { source, candidates, least, count, together, .. } => {
             let n = *least as usize + random.below((*count - *least) as usize + 1);
             let chosen = random.some(candidates, n);
