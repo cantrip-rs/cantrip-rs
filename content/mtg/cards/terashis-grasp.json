@@ -1,0 +1,6 @@
+{
+  "name": "Terashi's Grasp",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Destroy target artifact or enchantment. You gain life equal to its mana value."
+}
