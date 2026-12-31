@@ -36,7 +36,7 @@ fn hunt(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         up_to: false,
         max_targets: 0,
         optional: true,
-        trigger: Some((item.ability, item.words)),
+        trigger: Some((item.ability, item.words)), obliged: None,
     };
     // The core holds the answer to the question: distinct Wolves of these, shares of at least 1 adding up to the total, or none.
     let Answer::Divided(shares) = g.ask(g.controller(creature), ask)? else { return Ok(()) };

@@ -1,0 +1,55 @@
+# The emerge Herigast, Erupting Nullkite gives costs the spell's mana cost, its {X} included (CR 107.3a), and the sacrificed creature's
+# mana value comes off the generic mana X is paid with (CR 702.119a): Walking Ballista ({X}{X}) with X 5, sacrificing Herigast, costs {1}
+# after 9 comes off {10}, and enters with five counters.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Black Lotus
+Grizzly Bears
+Herigast, Erupting Nullkite
+Walking Ballista
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Herigast, Erupting Nullkite.Cast(Ability: Emerge {6}{R}{R})
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 5; Ability: its mana cost)
+Bot1.Choose(Herigast, Erupting Nullkite)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 5
+Bot1.Graveyard = Herigast, Erupting Nullkite; Grizzly Bears; Black Lotus; Black Lotus

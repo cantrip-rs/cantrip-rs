@@ -1,0 +1,94 @@
+# Suncleanser's second mode: "Target opponent loses all counters. That player can't get counters for as long as this creature remains
+# on the battlefield." Bot2 loses its energy and its poison counter; Attune with Aether gives it no more energy, and Bot1's Blighted
+# Agent, dealing it damage, no poison counter and no loss of life (ruling 2018-07-13). Bot1 keeps its own energy. With Suncleanser
+# returned to its owner's hand, Bot2 gets poison again.
+
+[Variant]
+Bot1: hand 14; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Attune with Aether
+Prologue to Phyresis
+Prologue to Phyresis
+Blighted Agent
+Suncleanser
+Vapor Snag
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Attune with Aether
+Attune with Aether
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Attune with Aether.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Attune with Aether.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search()
+? Bot2.Energy = 2
+? Bot2.Poison = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Blighted Agent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Suncleanser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Energy = 0
+? Bot2.Poison = 0
+? Bot1.Energy = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Attune with Aether.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search()
+? Bot2.Energy = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Blighted Agent > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Blighted Agent.Tapped = true
+? Bot2.Poison = 0
+? Bot2.Life = 20
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vapor Snag.Cast(Suncleanser)
+[T7 Bot1.Main1]
+Bot1.Attack(Blighted Agent > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 20
+Bot1.Life = 19
+Bot1.Energy = 2

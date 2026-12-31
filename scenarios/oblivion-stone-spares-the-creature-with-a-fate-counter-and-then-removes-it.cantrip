@@ -1,0 +1,66 @@
+# Destroying comes before the counters come off: the fated Typhoid Rats lives, without its counter, and the unfated Memnite
+# is destroyed.
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Sol Ring
+Oblivion Stone
+Typhoid Rats
+Memnite
+Island x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Oblivion Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Oblivion Stone.Activate(Bot1.Battlefield.Typhoid Rats; Ability: Put)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Oblivion Stone.Activate(Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Typhoid Rats.Counters.Fate = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Count = 2

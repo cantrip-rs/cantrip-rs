@@ -1,0 +1,58 @@
+# "Exile target colorless creature. You gain life equal to its power." Bot2's Memnite, grown by Giant Growth to power 4: Bot1,
+# not its controller, gains 4. The green Grizzly Bears is refused.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Infernal Reckoning
+Giant Growth
+Swamp
+Swamp
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Memnite
+Grizzly Bears
+Island
+Island
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Infernal Reckoning.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Hand.Infernal Reckoning.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)

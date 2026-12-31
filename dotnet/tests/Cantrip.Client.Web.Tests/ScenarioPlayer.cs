@@ -481,6 +481,14 @@ public sealed class ScenarioPlayer
                 string name = state.Players?.FirstOrDefault(p => p.Seat == chosenPlayer.Player)?.Name is { Length: > 0 } shown
                     ? shown
                     : throw new NotDrivenException($"seat {chosenPlayer.Player}, whose name the page does not publish", state);
+                if (state.Prompt == nameof(ChooseStartingPlayerPromptMessage))
+                {
+                    // Who goes first (CR 103.1): the page is Bot1's, and in a duel the other player starting is drawing first.
+                    name = chosenPlayer.Player == 1 ? "Play First"
+                        : state.Players!.Count == 2 ? "Draw First"
+                        : $"{name} plays first";
+                }
+
                 await ClickButtonNamedAsync(name);
                 return;
             }

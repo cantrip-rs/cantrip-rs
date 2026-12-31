@@ -1,0 +1,27 @@
+# Rift Sower: "{T}: Add one mana of any color", paying for a Lightning Bolt on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Rift Sower
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Rift Sower.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rift Sower.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Rift Sower.Tapped = true

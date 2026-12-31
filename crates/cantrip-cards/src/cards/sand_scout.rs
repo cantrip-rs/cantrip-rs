@@ -1,20 +1,16 @@
 use cantrip_api::*;
-use cantrip_mechanics::an_opponent_controls_more_lands;
-use cantrip_mechanics::{library, select, tokens, triggers};
+use cantrip_mechanics::{an_opponent_controls_more_lands, library, select, tokens, triggers, triggers::THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 /// "A Desert card" (CR 205.3i): a card with the subtype Desert.
 const DESERT_CARD: select::Selection = select::Selection::of(select::up_to(1), &[select::subtype_card(Subtype::Desert)]).called("Desert");
 
-/// "Search your library for a Desert card, put it onto the battlefield tapped, then shuffle" (CR 701.23, 205.3i). The intervening
-/// "if" is the ability's condition (CR 603.4).
+/// "Search your library for a Desert card, put it onto the battlefield tapped, then shuffle" (CR 701.23, 701.24).
 fn search_for_a_desert(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     library::find_to_battlefield(g, item.controller, item.object, DESERT_CARD, true)?;
     Ok(())
 }
 
-/// "Create a 1/1 red, green, and white Sand Warrior creature token" (CR 111). One trigger for the whole group of land cards
-/// (CR 603.2c), once each turn.
 fn create_a_sand_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create(g, item.controller, &tokens::SAND_WARRIOR, 1)?;
     Ok(())
@@ -22,8 +18,9 @@ fn create_a_sand_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
+        // The "if" is checked on the event and again on resolution (CR 603.4).
         triggered(
-            triggers::THIS_ENTERS,
+            THIS_ENTERS,
             search_for_a_desert,
             "When this creature enters, if an opponent controls more lands than you, search your library for a Desert card, put it onto the battlefield tapped, then shuffle.",
         )

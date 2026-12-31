@@ -1,0 +1,54 @@
+# Radagast (mana value 4) sees himself enter and looks at four cards: Bot1's creatures are an Avatar Wizard and a Cat (Savannah
+# Lions, already there), so the Wizard Prodigal Sorcerer is refused and Grizzly Bears taken. The Memnite that enters next is mana
+# value 0: nothing happens.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Savannah Lions
+Radagast the Brown
+Memnite
+Savannah Lions
+Prodigal Sorcerer
+Grizzly Bears
+Forest
+Lightning Bolt
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Radagast the Brown.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Prodigal Sorcerer | Grizzly Bears; Forest; Lightning Bolt)
+Bot1.Arrange(Grizzly Bears | Prodigal Sorcerer; Forest; Lightning Bolt)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Savannah Lions
+Bot1.Library.Count = 14
+Bot2.Library.Count = 13

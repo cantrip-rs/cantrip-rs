@@ -1,0 +1,34 @@
+# Ill-Gotten Gains is exiled before anything, so it isn't among the cards returned. Both hands are discarded; then each
+# player returns up to three: Bot1 takes three of its four, Bot2 takes just one.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Ill-Gotten Gains
+Memnite
+Grizzly Bears
+Hill Giant
+Serra Angel
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Savannah Lions
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ill-Gotten Gains.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Hill Giant; Serra Angel)
+Bot2.Choose(Savannah Lions)
+
+[Expect]
+Exile = Ill-Gotten Gains
+Bot1.Hand = Grizzly Bears; Hill Giant; Serra Angel
+Bot2.Hand = Savannah Lions
+Bot2.Graveyard.Count = 6
