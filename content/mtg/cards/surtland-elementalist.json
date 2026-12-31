@@ -1,0 +1,8 @@
+{
+  "name": "Surtland Elementalist",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Giant Wizard",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "As an additional cost to cast this spell, reveal a Giant card from your hand or pay {2}.\nWhenever this creature attacks, you may cast an instant or sorcery spell from your hand without paying its mana cost."
+}
