@@ -1268,8 +1268,9 @@ pub fn look_at_top_may_put_land_onto_battlefield(g: &mut dyn Game, item: &StackI
     look_at_top_may_put_onto_battlefield(g, item, |c| c.is(CardType::Land), Purpose::Optional, tapped)
 }
 
-/// `look_at_top_may_put_land_onto_battlefield` for a card `wanted` says qualifies, asked as `purpose`.
-fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, wanted: impl Fn(&Chars) -> bool, purpose: Purpose, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
+/// `look_at_top_may_put_land_onto_battlefield` for a card `wanted` says qualifies, asked as `purpose`. The card looked at is handed back
+/// whether or not it was put there. Kenessos, Priest of Thassa prints it of four creature types.
+pub fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, wanted: impl Fn(&Chars) -> bool, purpose: Purpose, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
     let looked = top_of_library(g, item.controller, 1);
     g.look_at(item.controller, &looked);
     g.end_sentence();

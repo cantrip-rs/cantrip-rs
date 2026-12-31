@@ -24,9 +24,13 @@ pub fn lesson_cards_in_graveyard(q: &dyn Query, player: PlayerId) -> usize {
 pub const LESSON_CARD: Selection = Selection::of(up_to(1), &[LESSON]).called("Lesson");
 
 /// Learn (CR 701.48a), as the resolving spell or ability of `item`: the controller may discard a card, and if they do, draws a
-/// card; if they didn't, they may reveal a Lesson card they own from outside the game (CR 400.11b) and put it into their hand.
+/// card; if they didn't, they may reveal a Lesson card they own from outside the game (CR 400.11b) and put it into their hand. Nothing of it
+/// happens where an effect has them do something else instead of learning (CR 614.6, `Game::would_learn`).
 pub fn learn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
+    if g.would_learn(you) {
+        return Ok(());
+    }
     if may_discard_a_card(g, item)? {
         g.draw(you, 1);
         return Ok(());

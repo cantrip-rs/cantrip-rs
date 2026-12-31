@@ -1865,11 +1865,13 @@ pub fn you_control_an_artifact_or_enchantment(q: &dyn Query, asker: &Asker) -> b
 ///
 /// The scry is then recorded (`Event::Scried`), for "whenever you scry": once the process is complete, even if some or
 /// all of it was impossible, an empty library included (CR 701.22d). Scry 0 is no scry: nothing is looked at and no
-/// event occurs (CR 701.22b). Every card that scries goes through here, or through `scry_at_once` for several players.
+/// event occurs (CR 701.22b). What changes how many are scried applies first (CR 614.1a, `Game::scry_count`). Every
+/// card that scries goes through here, or through `scry_at_once` for several players.
 pub fn scry(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usize) -> Result<(), Suspend> {
     if count == 0 {
         return Ok(());
     }
+    let count = g.scry_count(player, count_u32(count)) as usize;
     let looked = top_of_library(g, player, count);
     let placements = scry_placements(g, player, source, &looked)?;
     finish_scry(g, player, count, looked.len(), &placements);
@@ -1910,17 +1912,24 @@ pub fn scry_at_once(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, co
     if count == 0 {
         return Ok(());
     }
-    let mut scries: Vec<(PlayerId, Vec<ObjectId>, Vec<Vec<ObjectId>>)> = Vec::new();
+    // How many each of them scries, once what changes the number has applied (CR 614.1a), before any card is looked at.
+    let mut counts = Vec::new();
     for &player in players {
+        if players::reached(g, player) {
+            counts.push((player, g.scry_count(player, count_u32(count)) as usize));
+        }
+    }
+    let mut scries: Vec<(PlayerId, usize, Vec<ObjectId>, Vec<Vec<ObjectId>>)> = Vec::new();
+    for (player, count) in counts {
         if players::reached(g, player) {
             let looked = top_of_library(g, player, count);
             g.look_at(player, &looked);
-            scries.push((player, looked, Vec::new()));
+            scries.push((player, count, looked, Vec::new()));
         }
     }
     let scrying: Vec<PlayerId> = scries.iter().map(|s| s.0).collect();
     players::each_in_turn(g, &scrying, |g, player| {
-        if let Some((_, looked, placements)) = scries.iter_mut().find(|s| s.0 == player) {
+        if let Some((_, _, looked, placements)) = scries.iter_mut().find(|s| s.0 == player) {
             *placements = scry_placements(g, player, source, looked)?;
         }
         Ok(())
@@ -1932,8 +1941,8 @@ pub fn scry_at_once(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, co
         }
     }
     instruction(g, |g| {
-        for (player, looked, placements) in &still {
-            finish_scry(g, *player, count, looked.len(), placements);
+        for (player, count, looked, placements) in &still {
+            finish_scry(g, *player, *count, looked.len(), placements);
         }
     });
     Ok(())
