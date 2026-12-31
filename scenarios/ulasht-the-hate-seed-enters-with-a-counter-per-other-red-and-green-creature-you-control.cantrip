@@ -1,0 +1,53 @@
+# Ulasht, the Hate Seed, enters with a +1/+1 counter for each other red creature you control and each other green creature you
+# control. Bot1 has Mogg Fanatic (red) and Llanowar Elves (green): two counters, so Ulasht is a 2/2. Bot2's Mogg Fanatic is red too
+# but is not Bot1's, so it adds nothing (it would make three counters).
+
+[Bot1 Deck]
+Mountain
+Mogg Fanatic
+Forest
+Llanowar Elves
+Ulasht, the Hate Seed
+Mountain
+Forest
+Island x13
+
+[Bot2 Deck]
+Mountain
+Mogg Fanatic
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mogg Fanatic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mogg Fanatic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Ulasht, the Hate Seed.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ulasht, the Hate Seed.Power = 2
+Bot1.Battlefield.Ulasht, the Hate Seed.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Mogg Fanatic.Power = 1
+Bot1.Battlefield.Ulasht, the Hate Seed.Colors = Green; Red
