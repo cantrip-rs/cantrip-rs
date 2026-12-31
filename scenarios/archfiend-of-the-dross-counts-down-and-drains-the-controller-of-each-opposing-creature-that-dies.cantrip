@@ -1,0 +1,57 @@
+# Archfiend of the Dross: enters with four oil counters and loses one each upkeep (CR 122.1). Bot2's creature dying costs Bot2
+# 2 life (its controller), Bot1's own creature dying costs nobody. The fourth upkeep leaves none and Bot1 loses (CR 104.3e).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Archfiend of the Dross
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Archfiend of the Dross.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Archfiend of the Dross.Counters.Oil = 4
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Archfiend of the Dross.Counters.Oil = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 20
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Archfiend of the Dross.Counters.Oil = 1
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot2 won
