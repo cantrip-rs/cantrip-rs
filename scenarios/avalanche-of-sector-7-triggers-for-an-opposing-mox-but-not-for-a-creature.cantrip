@@ -1,0 +1,38 @@
+# Avalanche of Sector 7: a mana ability is an activated ability (CR 605.1a), so Bot2 tapping Mox Emerald costs Bot2 1 life. Bot1's own Mox
+# Ruby triggers nothing, as Bot1 is no opponent of itself, and Bot2's Llanowar Elves is no artifact, so its ability triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Avalanche of Sector 7
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avalanche of Sector 7.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+[T2 Bot2.Main1]
+? Bot1.Life = 20
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T2 Bot2.End]
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+[T4 Bot2.End]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Battlefield.Avalanche of Sector 7.Power = 1
+Bot1.Battlefield.Avalanche of Sector 7.Toughness = 3
+Bot1.Battlefield.Avalanche of Sector 7.Keywords = Menace
