@@ -1,0 +1,47 @@
+# Vibranium Strike Gauntlets, Equip {3} (CR 702.6a, 601.2h, 118.3): the Gauntlet (flash, {4}) is paid with three Moxes and an Island on
+# turn 3, and it attaches to Memnite as it enters. No mana is left, so equipping the Ornithopter (a 0/2 artifact creature) is
+# refused: it stays on Memnite, which is 4/1 with trample, and the Ornithopter keeps 0 power.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Memnite
+Ornithopter
+Vibranium Strike Gauntlets
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Vibranium Strike Gauntlets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vibranium Strike Gauntlets.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Vibranium Strike Gauntlets.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Keywords = Trample
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 12

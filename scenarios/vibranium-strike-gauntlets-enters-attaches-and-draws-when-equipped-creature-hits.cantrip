@@ -1,0 +1,54 @@
+# Vibranium Strike Gauntlets: "When this Equipment enters, attach it to target creature you control" (CR 603.1, 701.3b), then
+# "Equipped creature gets +3/+0 and has trample and 'Whenever this creature deals combat damage to a player, draw a card'" (CR
+# 613.1f, 613.4c, 510.2, 121.1). Bot1 casts the Gauntlet (flash, {4}) on turn 3 with three Moxes and an Island, attaches it to
+# Memnite (1/1 becomes 4/1 with trample). Memnite attacks Bot2, which has no creature: 4 combat damage (Bot2 20 -> 16) and Bot1
+# draws a Plains on turn 3 and another from the combat trigger. Hand: 7 opening, -1 Island, -4 casts (three Moxes, Memnite) = 2,
+# +1 turn 3 draw (Plains), -1 Island, -1 Gauntlet, +1 combat draw (Plains) = 2. Library: 20 - 7 - 2 draws = 11.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Memnite
+Vibranium Strike Gauntlets
+Island
+Island
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Vibranium Strike Gauntlets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Vibranium Strike Gauntlets.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = Trample
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 11
+Bot1.Battlefield.Vibranium Strike Gauntlets.Keywords = Flash
