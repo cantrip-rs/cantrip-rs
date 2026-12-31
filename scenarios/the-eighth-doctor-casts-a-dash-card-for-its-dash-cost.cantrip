@@ -1,0 +1,44 @@
+# The Eighth Doctor's leave is a permission, not a cost of its own: Ragavan, legendary, is cast from the graveyard on turn 3 for its dash cost
+# {1}{R} and has haste.
+
+[Bot1 Deck]
+Gleemox x6
+The Eighth Doctor
+Ragavan, Nimble Pilferer
+Swamp
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.The Eighth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Graveyard.Ragavan, Nimble Pilferer.Cast(Ability: Dash)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ragavan, Nimble Pilferer.Keywords = Haste
