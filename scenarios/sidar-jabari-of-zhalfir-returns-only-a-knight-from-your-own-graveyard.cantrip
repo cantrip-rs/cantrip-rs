@@ -1,0 +1,67 @@
+# Sidar Jabari of Zhalfir's combat damage trigger targets a Knight creature card in Bot1's graveyard. Grizzly Bears there is no Knight,
+# and the Templar Knight in Bot2's graveyard is not in Bot1's: neither can be the target. Bot1 picks its Templar Knight, and its
+# Agent of Stromgald stays.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Buried Alive
+Sidar Jabari of Zhalfir
+Plains
+Templar Knight
+Agent of Stromgald
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Entomb
+Island x6
+Templar Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Templar Knight; Agent of Stromgald; Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Templar Knight)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Sidar Jabari of Zhalfir.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sidar Jabari of Zhalfir > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Hand.Plains)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot2.Graveyard.Templar Knight)
+Bot1.Target(Bot1.Graveyard.Templar Knight)
+[Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Battlefield.Templar Knight.Power = 3
+Bot1.Graveyard.Count = 4
+Bot1.Graveyard.Agent of Stromgald.Power = 1
+Bot2.Graveyard = Entomb; Templar Knight
