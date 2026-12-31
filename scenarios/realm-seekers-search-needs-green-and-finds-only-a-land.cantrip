@@ -1,0 +1,67 @@
+# Realm Seekers: "{2}{G}, Remove a +1/+1 counter from this creature: Search your library for a land card, reveal it, put it into your
+# hand, then shuffle" (CR 602.2, 701.23, 122.6). It enters with 9 counters as in the other scenario; the search costs {2}{G} and
+# takes one counter. Before a Forest is played on turn 3 only three non-green Moxen are untapped, so the cost is refused (the {G} is
+# short, CR 118.3). The Ornithopter and Mox Sapphire in the library are not land cards and are refused; Volcanic Island, a nonbasic
+# land, is found. Realm Seekers goes from 9 counters to 8.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Realm Seekers
+Island
+Island
+Forest
+Ornithopter
+Mox Sapphire
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Realm Seekers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Realm Seekers.Activate(Ability: Search your library; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Realm Seekers.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Search(Ornithopter)
+! Bot1.Search(Mox Sapphire)
+Bot1.Search(Volcanic Island)
+
+[Expect]
+Bot1.Revealed = Volcanic Island
+Bot1.Battlefield.Realm Seekers.Counters.PlusOnePlusOne = 8
+Bot1.Battlefield.Realm Seekers.Power = 8
+Bot1.Battlefield.Realm Seekers.Toughness = 8
+Bot1.Hand = Island; Island; Volcanic Island
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Library.Count = 22
