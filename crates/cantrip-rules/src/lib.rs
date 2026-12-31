@@ -3232,10 +3232,25 @@ impl<'a> Cx<'a> {
     /// kind is applied first (CR 616.1) makes no difference: either way the lowest goes, and any one of the others can go with it.
     /// An ignored roll never happened, so only the others are ever recorded.
     fn natural_results(&mut self, player: PlayerId, sides: u32, dice: usize) -> Vec<u32> {
+        let (mut naturals, choosers) = self.roll_together(player, sides, dice);
+        for (chooser, source) in choosers {
+            let ignored = self.roll_to_ignore(chooser, source, &naturals);
+            naturals.remove(ignored);
+        }
+        naturals
+    }
+
+    /// `natural_results` as the dice have just fallen: the lowest ignored where a static ability says so, and who has yet to choose one
+    /// to ignore, each by the effect of a source, in turn order (CR 101.4).
+    fn roll_together(&mut self, player: PlayerId, sides: u32, dice: usize) -> (Vec<u32>, Vec<(PlayerId, ObjectId)>) {
         let extra = static_rules::extra_dice(self, self.cards(), player) as usize;
         let once = |e: &ContinuousEffect| e.kind == EffectKind::NextRollOneMoreAndIgnoreOne(player);
-        let choosers: Vec<(PlayerId, ObjectId)> = self.s().effects.iter().filter(|e| once(e)).map(|e| (e.controller, e.source)).collect();
+        let mut choosers: Vec<(PlayerId, ObjectId)> = self.s().effects.iter().filter(|e| once(e)).map(|e| (e.controller, e.source)).collect();
         if !choosers.is_empty() {
+            if choosers.len() > 1 {
+                let apnap: Vec<PlayerId> = self.s().apnap().collect();
+                choosers.sort_by_key(|(chooser, _)| apnap.iter().position(|p| p == chooser));
+            }
             self.st().effects_retain(|e| !once(e));
             // An effect that ends changes the game with no event (CR 603.8).
             self.state_changed();
@@ -3245,11 +3260,7 @@ impl<'a> Cx<'a> {
             let lowest = (0..naturals.len()).min_by_key(|&i| naturals[i]).expect("the dice an effect adds were rolled");
             naturals.remove(lowest);
         }
-        for (chooser, source) in choosers {
-            let ignored = self.roll_to_ignore(chooser, source, &naturals);
-            naturals.remove(ignored);
-        }
-        naturals
+        (naturals, choosers)
     }
 
     /// Which of the dice rolled together, which show `naturals`, `chooser` ignores, by the effect of `source`: they see every one
@@ -3270,6 +3281,31 @@ impl<'a> Cx<'a> {
             _ => 0,
         };
         naturals.iter().position(|&natural| natural == shown[chosen]).expect("a roll that was offered")
+    }
+
+    /// The natural result of the one die each of `players` rolls at one time (CR 608.2e), `natural_results` of each: every die is
+    /// rolled, and told where someone is to choose a roll to ignore, before the first choice is made.
+    fn natural_result_each(&mut self, players: &[PlayerId], sides: u32) -> Vec<u32> {
+        let mut thrown: Vec<(Vec<u32>, Vec<(PlayerId, ObjectId)>)> = players.iter().map(|&player| self.roll_together(player, sides, 1)).collect();
+        if thrown.iter().any(|(_, choosers)| !choosers.is_empty()) {
+            for (&player, (naturals, _)) in players.iter().zip(&thrown) {
+                for &natural in naturals {
+                    self.tell_die(player, natural as i32);
+                }
+            }
+        }
+        // The choices about all of the dice are made in turn order (CR 101.4), as those about one player's are.
+        let mut choices: Vec<(usize, PlayerId, ObjectId)> =
+            thrown.iter().enumerate().flat_map(|(at, (_, choosers))| choosers.iter().map(move |&(chooser, source)| (at, chooser, source))).collect();
+        if choices.len() > 1 {
+            let apnap: Vec<PlayerId> = self.s().apnap().collect();
+            choices.sort_by_key(|&(_, chooser, _)| apnap.iter().position(|&p| p == chooser));
+        }
+        for (at, chooser, source) in choices {
+            let ignored = self.roll_to_ignore(chooser, source, &thrown[at].0);
+            thrown[at].0.remove(ignored);
+        }
+        thrown.into_iter().map(|(naturals, _)| naturals[0]).collect()
     }
 
     /// `natural_results` of `dice` dice, one or more, all but the highest ignored.
@@ -5127,7 +5163,7 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn roll_die_each(&mut self, players: &[PlayerId], sides: u32) -> Vec<Roll> {
-        let naturals: Vec<u32> = players.iter().map(|&player| self.highest_rolled(player, sides, 1)).collect();
+        let naturals = self.natural_result_each(players, sides);
         // Told only where someone may still change their own: otherwise the rolls recorded below say it all.
         let decided = players.iter().any(|&player| {
             !static_rules::rerolls(self, self.cards(), player).is_empty() || !static_rules::roll_modifiers(self, self.cards(), player).is_empty()

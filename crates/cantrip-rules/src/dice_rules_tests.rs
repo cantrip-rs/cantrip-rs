@@ -279,3 +279,35 @@ fn dice_rolled_by_each_player_are_all_seen_before_one_is_changed() {
     cantrip_api::Game::roll_die_each(&mut cx(&mut game), &[YOU, THEM], 6);
     assert!(told(&game).is_empty());
 }
+
+/// Two players' effects about one roll have them choose in turn order (CR 101.4), whichever effect was made first; where several
+/// players roll one die each, every die is rolled and told before the first choice.
+#[test]
+fn rolls_are_ignored_in_turn_order_with_every_die_seen() {
+    let effect = |game: &mut Game, by: PlayerId, roller: PlayerId| {
+        cantrip_api::Game::add_player_effect(&mut cx(game), by, ObjectId::NONE, EffectKind::NextRollOneMoreAndIgnoreOne(roller), Duration::EndOfTurn);
+    };
+    let asked_of = |game: &Game| game.state.agenda.last().unwrap().pending.as_ref().unwrap().player;
+    let first = |game: &Game| game.state.apnap().next().unwrap();
+
+    let mut game = game_with(&[], &[1, 6, 3], &[]);
+    let active = first(&game);
+    let other = if active == YOU { THEM } else { YOU };
+    effect(&mut game, other, YOU);
+    effect(&mut game, active, YOU);
+    cantrip_api::Game::roll_dice(&mut cx(&mut game), YOU, 6, 1);
+    assert_eq!(asked_of(&game), active);
+
+    let mut game = game_with(&[], &[1, 6, 3], &[]);
+    effect(&mut game, active, YOU);
+    cantrip_api::Game::roll_die_each(&mut cx(&mut game), &[YOU, THEM], 6);
+    assert_eq!(asked_of(&game), active);
+    let told: Vec<(PlayerId, i32)> =
+        game.log.iter().filter_map(|r| if let Event::Chose { player, choice: ChoiceMade::Die(shown), .. } = r.event { Some((player, shown)) } else { None }).collect();
+    assert_eq!(told, [(YOU, 1), (YOU, 6), (THEM, 3)]);
+
+    let mut game = game_with(&[], &[1, 6, 3], &[1]);
+    effect(&mut game, active, YOU);
+    let rolls = cantrip_api::Game::roll_die_each(&mut cx(&mut game), &[YOU, THEM], 6);
+    assert_eq!(rolls.iter().map(|r| r.natural).collect::<Vec<_>>(), [1, 3]);
+}
