@@ -1,0 +1,49 @@
+# Workshop Elders on Obsidian Battle-Axe, a Kindred Artifact with the subtypes Warrior and Equipment: becoming "a 0/0 artifact creature"
+# keeps the types and subtypes it had (CR 205.1b) and gives it no others.
+
+[Bot1 Deck]
+Gleemox x5
+Workshop Elders
+Obsidian Battle-Axe
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Obsidian Battle-Axe.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Workshop Elders.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Obsidian Battle-Axe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Obsidian Battle-Axe.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Obsidian Battle-Axe.Power = 4
+Bot1.Battlefield.Obsidian Battle-Axe.Subtypes = Equipment; Warrior
