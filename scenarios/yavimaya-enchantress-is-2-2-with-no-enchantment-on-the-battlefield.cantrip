@@ -1,0 +1,43 @@
+# Yavimaya Enchantress gets +1/+1 for each enchantment on the battlefield (CR 613.4c). With none out, it is its printed 2/2 on turn 5.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Yavimaya Enchantress
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Yavimaya Enchantress.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Yavimaya Enchantress.Power = 2
+Bot1.Battlefield.Yavimaya Enchantress.Toughness = 2
+Bot1.Battlefield.Count = 4
