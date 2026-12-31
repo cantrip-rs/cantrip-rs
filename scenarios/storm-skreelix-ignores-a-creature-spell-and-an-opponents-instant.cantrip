@@ -1,0 +1,48 @@
+# Storm Skreelix takes {1} off instant and sorcery spells you cast, and off no creature spell: with it on the battlefield and one Island
+# untapped, Haunting Figment ({1}{U}) is refused. On turn 12 Bot2's Opt is not Bot1's spell: nothing triggers and the Skreelix stays 2/4.
+[Bot1 Deck]
+Storm Skreelix
+Haunting Figment
+Island
+Island
+Mountain
+Mountain
+Island
+Island x20
+[Bot2 Deck]
+Opt
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Storm Skreelix.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Haunting Figment.Cast(Mana: short)
+[T12 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island |)
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Storm Skreelix.Power = 2
+Bot1.Battlefield.Storm Skreelix.Toughness = 4
