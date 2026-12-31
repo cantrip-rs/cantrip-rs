@@ -1,0 +1,8 @@
+{
+  "name": "Witherbloom Pledgemage",
+  "manaCost": "{3}{B/G}{B/G}",
+  "type": "Creature — Treefolk Warlock",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, you gain 1 life."
+}
