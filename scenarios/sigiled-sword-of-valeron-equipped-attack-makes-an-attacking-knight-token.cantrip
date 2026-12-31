@@ -1,0 +1,51 @@
+# Sigiled Sword of Valeron: equipped creature gets +2/+0, has vigilance and is a Knight. When Bot1's equipped Spectral Shepherd attacks,
+# a 2/2 white Knight token with vigilance enters attacking Bot2. Shepherd 4 + token 2 = 6 unblocked damage: 20 -> 14.
+# Spectral Shepherd has flying of its own, so its keywords read Flying; Vigilance.
+
+[Bot1 Deck]
+Black Lotus x3
+Sigiled Sword of Valeron
+Spectral Shepherd
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spectral Shepherd.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sigiled Sword of Valeron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Sigiled Sword of Valeron.Activate(Bot1.Battlefield.Spectral Shepherd)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spectral Shepherd > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+? Bot2.Life = 14
+? Bot1.Battlefield.Count = 3
+? Bot1.Battlefield.Spectral Shepherd.Power = 4
+? Bot1.Battlefield.Spectral Shepherd.Subtypes = Knight; Spirit
+? Bot1.Battlefield.Spectral Shepherd.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Spectral Shepherd.Tapped = false
+? Bot1.Battlefield.Knight Token.Power = 2
+? Bot1.Battlefield.Knight Token.Toughness = 2
+? Bot1.Battlefield.Knight Token.Keywords = Vigilance
+? Bot1.Battlefield.Knight Token.Tapped = false
