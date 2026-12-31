@@ -1,0 +1,59 @@
+# Spider-Man, Miles Morales: entering and again attacking, a +1/+1 counter on each other creature its controller has and those creatures gain trample;
+# a creature that came later has neither (CR 611.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Memnite
+Spider-Man, Miles Morales
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Spider-Man, Miles Morales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Trample
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Battlefield.Spider-Man, Miles Morales.Power = 5
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spider-Man, Miles Morales > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Keywords = Trample
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
+Bot1.Battlefield.Spider-Man, Miles Morales.Power = 5
+Bot1.Battlefield.Spider-Man, Miles Morales.Keywords = Trample; Vigilance
+Bot1.Battlefield.Spider-Man, Miles Morales.Tapped = false
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 15
