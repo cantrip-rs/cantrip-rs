@@ -1,0 +1,24 @@
+# Nomads' Assembly with no creature on Bot1's side: "for each creature you control" counts zero, so no token is made. Two Black Lotus
+# cover {4}{W}{W} on turn 1, and the card is exiled by rebound rather than put in the graveyard.
+
+[Bot1 Deck]
+Black Lotus x2
+Nomads' Assembly
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nomads' Assembly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Count = 0
+? Bot1.Exile.Nomads' Assembly.Colors.Count = 1
