@@ -1,0 +1,48 @@
+# Isildur's Fateful Strike and Urza's Ruinous Blast are legendary and so historic, but an instant and a sorcery are no permanent spells: with
+# mana for either on turn 3 The Eighth Doctor lets Bot1 cast neither from the graveyard. Ornithopter, milled with them, is cast from there.
+
+[Bot1 Deck]
+Gleemox x6
+The Eighth Doctor
+Isildur's Fateful Strike
+Urza's Ruinous Blast
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.The Eighth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+! Bot1.Graveyard.Isildur's Fateful Strike.Cast
+! Bot1.Graveyard.Urza's Ruinous Blast.Cast
+Bot1.Graveyard.Ornithopter.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Urza's Ruinous Blast; Isildur's Fateful Strike

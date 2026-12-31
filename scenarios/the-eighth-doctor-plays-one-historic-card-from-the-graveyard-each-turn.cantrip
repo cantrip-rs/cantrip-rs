@@ -1,0 +1,68 @@
+# The Eighth Doctor mills Seat of the Synod, Shimmer Myr and Grizzly Bears. On turn 3 Grizzly Bears, not historic, can't be cast from the
+# graveyard; the Seat, an artifact land, is played from it, and Shimmer Myr has to wait. Shimmer Myr has flash, but turn 4 is Bot2's turn.
+# It is cast on turn 5, and Unsummon exiles it instead of returning it to hand.
+
+[Bot1 Deck]
+Gleemox x6
+The Eighth Doctor
+Seat of the Synod
+Shimmer Myr
+Grizzly Bears
+Unsummon
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.The Eighth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Grizzly Bears; Shimmer Myr; Seat of the Synod
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+! Bot1.Graveyard.Grizzly Bears.Cast
+Bot1.Graveyard.Seat of the Synod.Play(Ability: Once during each of your turns)
+! Bot1.Graveyard.Shimmer Myr.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+! Bot1.Graveyard.Shimmer Myr.Cast
+? Turn = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Graveyard.Shimmer Myr.Cast(Ability: Once during each of your turns)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shimmer Myr.Power = 2
+Bot1.Battlefield.Seat of the Synod.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Shimmer Myr)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Shimmer Myr
+Bot1.Graveyard = Unsummon; Grizzly Bears
+Bot1.Hand = Island
