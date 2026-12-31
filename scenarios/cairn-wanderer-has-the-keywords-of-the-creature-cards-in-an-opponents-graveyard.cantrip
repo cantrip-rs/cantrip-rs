@@ -1,0 +1,49 @@
+# Cairn Wanderer has only changeling until Bot2 mills ten creature cards. Among them they have every ability it names: flying, deathtouch and
+# lifelink (Vampire Nighthawk), fear (Severed Legion), double strike (Boros Swiftblade), reach (Giant Spider), shroud (Argothian
+# Enchantress), trample (Colossal Dreadmaw), haste (Raging Goblin), swampwalk (Bog Raiders), vigilance (Serra Angel), and first strike and
+# protection from red (Silver Knight).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x4
+Cairn Wanderer
+Glimpse the Unthinkable
+Island x20
+
+[Bot2 Deck]
+Island x7
+Vampire Nighthawk
+Severed Legion
+Boros Swiftblade
+Giant Spider
+Argothian Enchantress
+Colossal Dreadmaw
+Raging Goblin
+Bog Raiders
+Serra Angel
+Silver Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Cairn Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cairn Wanderer.Keywords = Changeling
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 10
+Bot1.Battlefield.Cairn Wanderer.Keywords = Changeling; Deathtouch; DoubleStrike; Fear; FirstStrike; Flying; Haste; Lifelink; Reach; Shroud; Swampwalk; Trample; Vigilance
+Bot1.Battlefield.Cairn Wanderer.ProtectionFrom = Red
