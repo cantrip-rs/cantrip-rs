@@ -1,0 +1,63 @@
+# Hexavus's second ability ({1}, remove a counter from another creature you control: +1/+1 counter on Hexavus) is refused while no
+# other creature has a counter (turn one, before Memnite is cast). Later Hexavus's first ability puts a flying counter on Memnite, and
+# on turn three the second ability removes that counter (any kind counts) and gives Hexavus its +1/+1 counter back: six counters, power 6.
+# Hexavus itself is never the creature whose counter is removed, so its own counters are untouched by the cost.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Hexavus
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hexavus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hexavus.Activate(Ability: #2; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Hexavus.Activate(Ability: #1; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.Flying = 1
+? Bot1.Battlefield.Hexavus.Counters.PlusOnePlusOne = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Hexavus.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hexavus.Counters.PlusOnePlusOne = 6
+? Bot1.Battlefield.Hexavus.Power = 6
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
