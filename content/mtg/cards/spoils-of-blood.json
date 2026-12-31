@@ -1,0 +1,6 @@
+{
+  "name": "Spoils of Blood",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Create an X/X black Horror creature token, where X is the number of creatures that died this turn."
+}
