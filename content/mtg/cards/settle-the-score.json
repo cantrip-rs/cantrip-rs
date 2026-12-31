@@ -1,0 +1,6 @@
+{
+  "name": "Settle the Score",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Exile target creature. Put two loyalty counters on a planeswalker you control."
+}

@@ -1,0 +1,64 @@
+# Settle the Score refuses Bot2's planeswalker Ajani Resolute as its target (not a creature, CR 115.1). Bot1 controls no planeswalker, so
+# after Savannah Lions is exiled no planeswalker is chosen and nothing is asked (no planeswalker you control, CR 608.2c). Bot2's Ajani
+# Resolute stays at 2 loyalty.
+
+[Bot1 Deck]
+Plains
+Plains
+Swamp
+Swamp
+Settle the Score
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Savannah Lions
+Ajani Resolute
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Settle the Score.Cast(Bot2.Battlefield.Ajani Resolute)
+Bot1.Hand.Settle the Score.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Savannah Lions
+Exile.Count = 1
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 2
+Stack.Count = 0
