@@ -1,0 +1,40 @@
+# Mine Worker's {T} ability is refused on the turn it comes in (CR 302.6). Two Mine Workers are not a Power Plant Worker and a Tower
+# Worker: on turn 3 each of them gains 1 life and not 3 (20 to 22).
+
+[Bot1 Deck]
+Mine Worker
+Mine Worker
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mine Worker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mine Worker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mine Worker#1.Activate(Cost: short)
+? Turn = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mine Worker#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Battlefield.Mine Worker#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20

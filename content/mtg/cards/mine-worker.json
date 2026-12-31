@@ -1,0 +1,8 @@
+{
+  "name": "Mine Worker",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Assembly-Worker",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: You gain 1 life. If you control creatures named Power Plant Worker and Tower Worker, you gain 3 life instead."
+}
