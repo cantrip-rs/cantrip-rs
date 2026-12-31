@@ -1,0 +1,53 @@
+# Worthy Knight: "Whenever you cast a Knight spell, create a 1/1 white Human creature token." Templar Knight is a Knight spell, so
+# casting it makes one Human token; Grizzly Bears is not, so it makes none. Bot2's Templar Knight makes Bot2 no token (not Bot1).
+# Bot1 casts Worthy Knight on turn 1 and Templar Knight on turn 3, both from Black Lotus mana.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Worthy Knight
+Templar Knight
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Templar Knight
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Worthy Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Templar Knight.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+? Bot1.Battlefield.Count = 4
+? Bot1.Battlefield.Human Token.Power = 1
+? Bot1.Battlefield.Human Token.Toughness = 1
+? Bot1.Battlefield.Templar Knight.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Count = 1
+? Bot2.Battlefield.Templar Knight.Power = 3
