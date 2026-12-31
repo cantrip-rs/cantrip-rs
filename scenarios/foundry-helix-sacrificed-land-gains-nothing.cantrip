@@ -1,0 +1,41 @@
+# Foundry Helix: the permanent sacrificed here is a Plains, which is not an artifact, so no life is gained. Bot1 has four lands on
+# turn 7 and pays {1}{R}{W} with Mountain, Plains and one Island, then sacrifices the Plains (not an artifact). Bot2 takes 4 (20 to 16); Bot1 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Plains
+Island
+Island
+Foundry Helix
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Foundry Helix.Cast(Bot2)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 16
+Bot1.Graveyard = Foundry Helix; Plains
