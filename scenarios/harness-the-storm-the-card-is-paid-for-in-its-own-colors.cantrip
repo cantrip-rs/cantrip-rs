@@ -1,0 +1,48 @@
+# Harness the Storm: the card is cast for its own cost, {R} for Lightning Bolt, and no words of the card let other mana pay it. On turn 3
+# Bot1 has {U} from Mox Sapphire and nothing else as the trigger resolves: it says yes, {U} is refused for {R}, and the cast is given up (CR 734.1), so the Bolt stays in the graveyard.
+# Only the Bolt from the hand deals its damage (17 to 14).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Harness the Storm
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harness the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Mana = {U}
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 14
+Bot1.Graveyard = Lightning Bolt; Black Lotus; Lightning Bolt

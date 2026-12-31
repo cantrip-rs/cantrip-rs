@@ -1,0 +1,57 @@
+# Harness the Storm: "Whenever you cast an instant or sorcery spell from your hand, you may cast target card with the same name as that
+# spell from your graveyard." Two Lightning Bolts lie in Bot1's graveyard on turn 3 (Bot2 at 14) as the third is cast from the hand. The
+# trigger resolves first (CR 603.3): one of the two is cast for {R} from Mox Ruby and waits above the third (2 on the stack: cast from
+# the graveyard, it triggers nothing, though another Bolt lies there). Both resolve (Bot2 at 8), and all three end up in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Harness the Storm
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harness the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Lightning Bolt)
+? Stack.Count = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 8
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Black Lotus; Lightning Bolt
+Exile.Count = 0

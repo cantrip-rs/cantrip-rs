@@ -1,0 +1,57 @@
+# Harness the Storm: the spell cast from the hand is countered while the trigger waits on the stack, and the card with its name may be
+# cast all the same (Scryfall ruling, 2016-04-08): the name is the one the spell last had (CR 608.2h). Bot2's Counterspell takes the
+# second Lightning Bolt on turn 3; the first is cast from the graveyard for {R} and deals 3 (17 to 14).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Harness the Storm
+Plains x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harness the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Lightning Bolt; Black Lotus; Lightning Bolt
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 14
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Black Lotus
