@@ -51,6 +51,19 @@ pub const fn remove_all_from_this<const KIND: usize>(words: fn(&dyn Query, &pay:
     }
 }
 
+/// `chosen::BLIGHT`'s payment under the words of a text that does not say "blight", and asked in them.
+static PUT_A_MINUS_ONE: pay::PayRule = pay::PayRule {
+    words: |_, _| "Put a -1/-1 counter on a creature you control".into(),
+    told: Some((CostPaymentKind::Counters, Purpose::PutCounters(CounterKind::MinusOne, 1))),
+    ..pay::chosen::BLIGHT
+};
+
+/// "Put a -1/-1 counter on a creature you control" as a cost (CR 118.3, 122.1): the creature is chosen as the cost is paid, among those that
+/// can have the counter, and with none it can't be paid. The same payment as blight 1, and not blighting: that is a keyword action these
+/// texts do not use (CR 701.68a), so nothing that asks whether or how much a cost blights counts it. Wandering Mage and Lethal Sting print it.
+pub const PUT_A_MINUS_ONE_ON_A_CREATURE_YOU_CONTROL: Cost =
+    Cost { parts: pay::PayParts::one_of(&PUT_A_MINUS_ONE, 1, CounterKind::MinusOne), ..Cost::NONE };
+
 /// "Unless that player puts a counter on a creature they control" (Thelon's Chant and Tourach's Chant, CR 118.12a).
 /// The caller supplies the printed population; this recipe asks whether to pay and which one receives the counters.
 /// Unlike an effect, a cost cannot choose an object forbidden from receiving its counters (CR 118.3). The original

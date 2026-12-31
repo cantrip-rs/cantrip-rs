@@ -1,0 +1,35 @@
+# Lethal Sting ({2}{B}): "As an additional cost to cast this spell, put a -1/-1 counter on a creature you control" (CR 118.8, 601.2h).
+# With {B}{B}{B} in the pool and only Bot2's Memnite on the battlefield the cast is refused. Once Bot1 has an Ornithopter the same cast
+# is paid: the 0/2 Ornithopter has exactly one -1/-1 counter while the spell is still on the stack, and Memnite is destroyed.
+[Bot1 Deck]
+Lethal Sting
+Black Lotus
+Ornithopter
+Swamp x17
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}
+! Bot1.Hand.Lethal Sting.Cast(Bot2.Battlefield.Memnite; Cost: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lethal Sting.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+? Stack.Count = 1
+? Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Ornithopter.Toughness = 1
+Bot1.Graveyard = Lethal Sting; Black Lotus
