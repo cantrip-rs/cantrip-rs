@@ -1,0 +1,55 @@
+# Pia and Kiran Nalaar: "{2}{R}, Sacrifice an artifact: deals 2 damage to any target" (CR 602.2, 118.3). On turn 3 Bot1 pays {2}{R} with
+# Mox Jet, Mox Sapphire and Mountain (Red), sacrifices a Thopter, and Bot2 goes from 20 to 18. The other Thopter stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Pia and Kiran Nalaar
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pia and Kiran Nalaar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Pia and Kiran Nalaar.Activate(Sacrifice: Thopter Token#1; Target: Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+? Bot1.Battlefield.Thopter Token.Power = 1
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mountain; Pia and Kiran Nalaar; Thopter Token; Mox Jet; Mox Sapphire
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 20
+Bot2.Life = 18
