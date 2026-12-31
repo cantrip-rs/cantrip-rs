@@ -1,0 +1,6 @@
+{
+  "name": "Hallowed Moonlight",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, if a creature would enter and it wasn't cast, exile it instead.\nDraw a card."
+}
