@@ -1,0 +1,36 @@
+# Erkenbrand, Lord of Westfold: "you control" limits the trigger. Bot2's Templar Knight (a Human) enters on turn 2 under Bot2's control, so
+# Bot1's creatures do not get +1/+0: Erkenbrand is still its printed 3/3 (its own turn 1 bonus has already ended), and Bot2's Templar is 3/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Erkenbrand, Lord of Westfold
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Templar Knight
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Erkenbrand, Lord of Westfold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Templar Knight.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+? Bot1.Battlefield.Erkenbrand, Lord of Westfold.Power = 3
+? Bot2.Battlefield.Templar Knight.Power = 3
+? Bot1.Battlefield.Count = 1
