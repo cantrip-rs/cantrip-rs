@@ -1,0 +1,48 @@
+# Gix's Caress {2}{B} sorcery: "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card. Create a
+# tapped Powerstone token." Bot1 pays with Mox Jet and two Swamps on turn 3. Bot2 holds Lightning Bolt, Guerrilla Gorilla and Islands: the Island is
+# refused as the choice, Guerrilla Gorilla is taken, and Bot2 discards only it (Bolt and the Islands stay). The Island in Bot2's graveyard came
+# from its turn-2 cleanup (eight cards, CR 514.1), not from this spell. The Powerstone is made tapped.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Gix's Caress
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Lightning Bolt
+Guerrilla Gorilla
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gix's Caress.Cast(Bot2)
+Bot1.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Guerrilla Gorilla)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Gix's Caress
+Bot1.Battlefield = Swamp; Swamp; Mox Jet; Powerstone Token
+Bot1.Battlefield.Powerstone Token.Tapped = true
+Bot1.Hand.Count = 4
+Bot2.Graveyard = Guerrilla Gorilla; Island
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 6
+? Stack.Count = 0
