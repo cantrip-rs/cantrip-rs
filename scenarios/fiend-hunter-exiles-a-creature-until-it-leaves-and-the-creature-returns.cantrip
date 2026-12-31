@@ -1,0 +1,52 @@
+# Fiend Hunter cast on turn 3 with Mox Pearl, two Plains and nothing else; its ETB exiles Bot2's Storm Crow (Bot1 accepts). Bot1
+# then bolts the Hunter, which leaves, and the leaves trigger returns the Storm Crow to Bot2's battlefield as a new object.
+
+[Bot1 Deck]
+Mox Pearl
+Plains x2
+Fiend Hunter
+Lightning Bolt
+Mox Ruby
+Forest x21
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Storm Crow
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fiend Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Storm Crow = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Fiend Hunter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fiend Hunter = (absent)
+Bot2.Battlefield.Storm Crow.Power = 1
