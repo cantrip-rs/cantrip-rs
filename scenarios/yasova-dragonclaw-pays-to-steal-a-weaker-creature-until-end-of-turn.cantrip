@@ -1,0 +1,88 @@
+# Yasova Dragonclaw: "At the beginning of combat on your turn, you may pay {1}{U/R}{U/R}. If you do, gain control of target creature an
+# opponent controls with power less than Yasova Dragonclaw's power until end of turn, untap that creature, and it gains haste until end
+# of turn." Bot1 casts Yasova (4/2) on turn 5 in main phase 2, so no turn-5 combat trigger happens. On turn 7, with four lands, Bot1
+# pays {1}{U/R}{U/R} to take Bot2's Grizzly Bears (2/2, power less than 4). Bot1 attacks with Yasova and the Bears for 6: Bot2 goes
+# 20 -> 14. Bot2 keeps two Forests.
+
+[Bot1 Deck]
+Island x2
+Forest
+Yasova Dragonclaw
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Hand.Yasova Dragonclaw.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Count = 6
+? Bot2.Battlefield.Count = 2
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Yasova Dragonclaw > Bot2; Grizzly Bears > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Yasova Dragonclaw.Keywords = Trample
