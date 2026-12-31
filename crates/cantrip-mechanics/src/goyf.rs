@@ -3,17 +3,22 @@
 
 use cantrip_api::*;
 
-fn apply(q: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    let state = q.state();
+/// "The number of card types among cards in all graveyards" (CR 205.2a): each type counted once however many cards have it, a card
+/// with several types giving each of them. Tarmogoyf's size reads it, and Altar of the Goyf's pump reads it as its ability resolves.
+pub fn card_types_in_all_graveyards(state: &GameState, chars_of: impl Fn(ObjectId) -> Chars) -> usize {
     let mut seen = TypeSet::NONE;
     for player in state.seats() {
         for card in state.graveyard_cards(player) {
-            for t in q.chars(card).types.iter() {
+            for t in chars_of(card).types.iter() {
                 seen = seen.with(t);
             }
         }
     }
-    let types = seen.iter().count() as i32;
+    seen.iter().count()
+}
+
+fn apply(q: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    let types = card_types_in_all_graveyards(q.state(), |card| q.chars(card)) as i32;
     chars.power = Some(types);
     chars.toughness = Some(types + 1);
 }
