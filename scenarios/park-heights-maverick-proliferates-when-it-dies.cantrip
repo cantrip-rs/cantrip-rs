@@ -1,0 +1,71 @@
+# Park Heights Maverick "Whenever this creature dies, proliferate" (CR 701.34a, 603.10a): Bot2's Lightning Bolt (3 damage) kills the
+# 2/2 on turn 4. Its death trigger resolves and Bot1 proliferates the kicked Everflowing Chalice from charge 1 to 2 (the only
+# permanent with a counter; Bot1 chooses the Chalice). Park Heights is in Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Everflowing Chalice
+Park Heights Maverick
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x40
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Park Heights Maverick.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Park Heights Maverick)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Park Heights Maverick
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
