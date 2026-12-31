@@ -1,0 +1,65 @@
+# Pre-War Formalwear's trigger asks for "creature card with mana value 3 or less" in Bot1's graveyard (CR 115.1). Turn 1 Bot1 casts Mox
+# Pearl, Mox Emerald, Mox Jet and then Questing Beast ({2}{G}{G}, mana value 4) from four sources. Turn 3 Wrath of God destroys it. Turn 5
+# Pre-War enters with no legal target: its trigger is removed (CR 603.3d), nothing is returned or attached, and Questing Beast stays in
+# the graveyard. The newest card is listed first (Wrath of God, then Questing Beast).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Forest
+Questing Beast
+Wrath of God
+Pre-War Formalwear
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Questing Beast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pre-War Formalwear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Wrath of God; Questing Beast
+Bot1.Battlefield.Pre-War Formalwear.AttachedTo = (absent)
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 19
