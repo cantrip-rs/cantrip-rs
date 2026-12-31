@@ -1,0 +1,8 @@
+{
+  "name": "Leapfrog",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Frog",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "This creature has flying as long as you've cast an instant or sorcery spell this turn."
+}

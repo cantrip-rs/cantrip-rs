@@ -1,0 +1,84 @@
+# Leapfrog {2}{U}: "This creature has flying as long as you've cast an instant or sorcery spell this turn" (CR 611.3a, 601.2i).
+# Bot1 casts three Moxen (artifacts, not instants) and Leapfrog on turn 1: no flying, and the Moxen do not count. On turn 2 Bot2
+# casts Lightning Bolt at Bot1, which is the opponent's instant and gives nothing. On turn 3 Bot1 casts its own Lightning Bolt and
+# Leapfrog flies once it resolves. On turn 4 the turn is Bot2's: Bot2's second Bolt does not count, and Bot1's flying from turn 3 is
+# gone, since "this turn" ended with turn 3. On turn 5 nothing has been cast yet, so it does not fly; Bot1's own sorcery (Divination)
+# then gives it flying, so a sorcery counts as well as an instant.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Leapfrog
+Mountain
+Lightning Bolt
+Island
+Divination
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Leapfrog.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leapfrog.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Leapfrog.Keywords = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Leapfrog.Keywords = (absent)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leapfrog.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Leapfrog.Keywords = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Leapfrog.Keywords = (absent)
+Bot1.Hand.Island.Play
+Bot1.Hand.Divination.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leapfrog.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Leapfrog.Keywords = Flying
+Bot1.Life = 14
+Bot2.Life = 17
