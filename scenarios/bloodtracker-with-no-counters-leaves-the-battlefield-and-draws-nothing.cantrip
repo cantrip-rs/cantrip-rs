@@ -1,0 +1,39 @@
+# Bloodtracker with no +1/+1 counter: on turn 3 Bot1 does not pay for a counter and Lightning Bolt (paid with the Mox Ruby) kills the
+# 2/2. It leaves with no counters, so its trigger draws nothing: the hand keeps the Swamp, Island and the turn-3 Mountain (3 cards),
+# and the library loses only the turn-3 draw.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Mox Ruby
+Bloodtracker
+Lightning Bolt
+Island
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodtracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bloodtracker)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Bloodtracker = (absent)
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 19
