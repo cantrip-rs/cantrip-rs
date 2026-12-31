@@ -1,0 +1,11 @@
+{
+  "name": "Frogtosser Banneret",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Goblin Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\nGoblin spells and Rogue spells you cast cost {1} less to cast.",
+  "keywords": [
+    "Haste"
+  ]
+}
