@@ -1,0 +1,51 @@
+# Pelargir Survivor's {T} mana is "Spend this mana only to cast an instant or sorcery spell". On turn 5 the three Islands pay for
+# Pelargir Survivor #2 and Spectral Sailor #1, so the only untapped source left is Pelargir Survivor #1 (cast on turn 3, not summoning
+# sick). A second Spectral Sailor ({U}, a creature spell) is refused; Pelargir's Red then pays for Lightning Bolt (an instant), which
+# resolves to Bot2 (20 -> 17).
+
+[Bot1 Deck]
+Island
+Island
+Pelargir Survivor
+Pelargir Survivor
+Spectral Sailor
+Spectral Sailor
+Lightning Bolt
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Pelargir Survivor#1.Cast
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Pelargir Survivor.Cast
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Spectral Sailor#1.Cast
+! Bot1.Hand.Spectral Sailor.Cast(Mana: short)
+Bot1.Battlefield.Pelargir Survivor#1.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R} (InstantOrSorcerySpells)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt
