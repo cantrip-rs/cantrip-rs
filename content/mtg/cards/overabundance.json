@@ -1,0 +1,6 @@
+{
+  "name": "Overabundance",
+  "manaCost": "{1}{R}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced, and this enchantment deals 1 damage to the player."
+}
