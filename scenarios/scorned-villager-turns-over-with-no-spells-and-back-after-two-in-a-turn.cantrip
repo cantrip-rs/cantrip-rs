@@ -1,0 +1,42 @@
+# Scorned Villager taps for {G}. No spells are cast on turn 2, so at turn 3's upkeep it becomes Moonscarred Werewolf (vigilance,
+# {G}{G}). One spell each from two players doesn't turn it back; two from Bot2 on turn 4 do, at turn 5's upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Scorned Villager
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Ruby x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scorned Villager.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Moonscarred Werewolf.Power = 2
+? Bot1.Battlefield.Moonscarred Werewolf.Toughness = 2
+? Bot1.Battlefield.Moonscarred Werewolf.Keywords = Vigilance
+Bot1.Battlefield.Moonscarred Werewolf.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Mox Emerald.Cast
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Moonscarred Werewolf.Power = 2
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Scorned Villager.Power = 1
+Bot1.Battlefield.Scorned Villager.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Scorned Villager.Toughness = 1
