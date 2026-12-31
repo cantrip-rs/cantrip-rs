@@ -1,0 +1,58 @@
+# Gunner Conscript with Bonesplitter attached is 5/3. Two Savannah Lions block it: 4 damage kills it. It was equipped when it died, so its
+# "if it was equipped" trigger makes a Junk token for Bot1. Bonesplitter stays on the battlefield unattached. Expect 3 Forests, the Junk
+# token and Bonesplitter (5 permanents) on Bot1's battlefield and no Gunner Conscript.
+
+[Bot1 Deck]
+Forest
+Gunner Conscript
+Bonesplitter
+Forest x19
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Gunner Conscript.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Gunner Conscript)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gunner Conscript.Power = 5
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gunner Conscript > Bot2)
+Bot2.Block(Savannah Lions#1 > Gunner Conscript; Savannah Lions#2 > Gunner Conscript)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Forest; Bonesplitter; Junk Token
+Bot1.Battlefield.Junk Token.Tapped = false
