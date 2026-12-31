@@ -1,0 +1,25 @@
+# Argothian Opportunist {2}{G}: with one Forest (one mana) the creature spell is refused, so no Powerstone is made and the Opportunist
+# stays in hand.
+
+[Bot1 Deck]
+Argothian Opportunist
+Black Lotus
+Forest
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Argothian Opportunist.Cast(Mana: short)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Forest
+Bot1.Hand = Argothian Opportunist; Black Lotus; Island; Island; Island; Forest
+? Stack.Count = 0

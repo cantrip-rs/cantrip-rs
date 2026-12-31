@@ -1,0 +1,39 @@
+# Argothian Opportunist {2}{G} 3/2: "When this creature enters, create a tapped Powerstone token." Black Lotus (GGG) pays the cost
+# on Bot1's turn 3, after a second Forest is played. The Powerstone from the enters trigger is tapped.
+
+[Bot1 Deck]
+Argothian Opportunist
+Black Lotus
+Forest
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Argothian Opportunist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Forest; Forest; Argothian Opportunist; Powerstone Token
+Bot1.Battlefield.Powerstone Token.Tapped = true
+? Stack.Count = 0
