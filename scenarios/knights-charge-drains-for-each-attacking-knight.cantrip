@@ -1,0 +1,34 @@
+# Knights' Charge triggers once for each Knight that attacks: two Agents of Stromgald attack together, so there are two triggers, and
+# Bot2 loses 1 and Bot1 gains 1 twice. With the 2 combat damage Bot2 is at 16.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Agent of Stromgald x2
+Knights' Charge
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Agent of Stromgald.Cast
+Bot1.Hand.Agent of Stromgald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Knights' Charge.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Agent of Stromgald#1 > Bot2; Agent of Stromgald#2 > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Life = 16

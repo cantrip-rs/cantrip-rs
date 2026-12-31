@@ -1,0 +1,58 @@
+# Knights' Charge returns all Knight creature cards of Bot1's graveyard: Templar Knight and Agent of Stromgald, both put there with
+# Grizzly Bears by Buried Alive. The Bears, no Knight, stay, and so does the Templar Knight in Bot2's graveyard.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Buried Alive
+Knights' Charge
+Mox Pearl
+Plains
+Templar Knight
+Agent of Stromgald
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Entomb
+Island x6
+Templar Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Templar Knight; Agent of Stromgald; Grizzly Bears)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knights' Charge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Templar Knight)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Knights' Charge.Activate
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Templar Knight.Power = 3
+Bot1.Battlefield.Agent of Stromgald.Power = 1
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot1.Battlefield.Knights' Charge = (absent)
+Bot2.Graveyard = Entomb; Templar Knight

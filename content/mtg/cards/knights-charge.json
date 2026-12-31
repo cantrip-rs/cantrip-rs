@@ -1,0 +1,6 @@
+{
+  "name": "Knights' Charge",
+  "manaCost": "{1}{W}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a Knight you control attacks, each opponent loses 1 life and you gain 1 life.\n{6}{W}{B}, Sacrifice this enchantment: Return all Knight creature cards from your graveyard to the battlefield."
+}

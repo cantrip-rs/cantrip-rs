@@ -1,0 +1,73 @@
+# Knights' Charge: "{6}{W}{B}, Sacrifice this enchantment: Return all Knight creature cards from your graveyard to the battlefield."
+# Bot1 casts Knights' Charge on turn 1 and Agent of Stromgald (a Human Knight) on turn 3; Bolt kills the Knight on turn 4. On turn 5 Bot1
+# taps three Black Lotus (white, black and blue: 9 mana) for the 8-mana ability, which sacrifices the Charge and returns Agent of Stromgald.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Agent of Stromgald
+Knights' Charge
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Knights' Charge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Agent of Stromgald.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Agent of Stromgald)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Knights' Charge.Activate
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Agent of Stromgald.Power = 1
+? Bot1.Battlefield.Agent of Stromgald.Subtypes = Human; Knight
+? Bot1.Battlefield.Count = 4
+? Stack.Count = 0
