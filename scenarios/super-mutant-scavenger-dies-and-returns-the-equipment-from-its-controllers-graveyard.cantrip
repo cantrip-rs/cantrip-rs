@@ -1,0 +1,74 @@
+# Super Mutant Scavenger, dies half: Bot1 casts it on turn 3 as in the enters scenario, and its enters trigger takes Holy Strength back
+# to hand. Turn 4 Bot2 kills it with Doom Blade, and the dies trigger returns Bonesplitter, the only Aura or Equipment card left in
+# Bot1's graveyard. Holy Strength is still in hand (returned by the enters trigger).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Careful Study
+Super Mutant Scavenger
+Bonesplitter
+Holy Strength
+Island x10
+
+[Bot2 Deck]
+Doom Blade
+Swamp x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonesplitter; Holy Strength)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Super Mutant Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Holy Strength)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Super Mutant Scavenger)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bonesplitter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Super Mutant Scavenger = (absent)
+Bot1.Hand = Island; Holy Strength; Bonesplitter
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 1

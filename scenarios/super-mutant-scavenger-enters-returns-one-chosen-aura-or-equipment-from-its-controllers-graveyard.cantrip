@@ -1,0 +1,80 @@
+# Super Mutant Scavenger: "When this creature enters or dies, return up to one target Aura or Equipment card from your graveyard to
+# your hand." Bot1 casts five moxen on turn 1 and Careful Study, which draws Bonesplitter and Holy Strength and discards them, so
+# its graveyard holds Careful Study, Bonesplitter and Holy Strength. Bot2's Careful Study puts Leonin Scimitar into Bot2's graveyard
+# (turn 2). Turn 3 Bot1 casts Scavenger with five untapped moxen. The trigger may not target Careful Study (a sorcery) or Bot2's
+# Scimitar, and it takes Bonesplitter, leaving Holy Strength in the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Careful Study
+Super Mutant Scavenger
+Bonesplitter
+Holy Strength
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Careful Study
+Leonin Scimitar
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonesplitter; Holy Strength)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Leonin Scimitar; Island#1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Super Mutant Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Careful Study)
+! Bot1.Target(Bot2.Graveyard.Leonin Scimitar)
+Bot1.Target(Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Super Mutant Scavenger.Power = 5
+Bot1.Battlefield.Super Mutant Scavenger.Toughness = 5
+Bot1.Battlefield.Super Mutant Scavenger.Keywords = Trample
+Bot1.Battlefield.Super Mutant Scavenger.Colors = Green
+Bot1.Hand = Bonesplitter; Island
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 3
