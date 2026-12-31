@@ -1,0 +1,8 @@
+{
+  "name": "Helldozer",
+  "manaCost": "{3}{B}{B}{B}",
+  "type": "Creature — Zombie Giant",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "{B}{B}{B}, {T}: Destroy target land. If that land was nonbasic, untap this creature."
+}
