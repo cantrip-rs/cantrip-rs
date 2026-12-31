@@ -1,0 +1,52 @@
+# Only a creature card in an opponent's graveyard is a legal target, not one in your own. Memnite enters under Bot1's control, attacks
+# at once (haste) and the next end step exiles it.
+
+[Bot1 Deck]
+Mountain
+Raging Goblin
+Mox Ruby
+Forked Bolt
+Black Lotus
+Gruesome Encore
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Forked Bolt.Cast
+Bot1.Divide(Bot1.Battlefield.Raging Goblin: 1; Bot2.Battlefield.Memnite: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Raging Goblin; Forked Bolt
+? Bot2.Graveyard.Memnite.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Gruesome Encore.Cast(Bot1.Graveyard.Raging Goblin)
+Bot1.Hand.Gruesome Encore.Cast(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite.Tapped = true
+[T4 Bot2.Upkeep]
+? Exile = Memnite
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)
