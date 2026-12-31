@@ -1,0 +1,19 @@
+# Ancient Amphitheater: only a Giant card can be revealed for it. Bot1's hand holds Burrenton Bombardier, a Kithkin Soldier and
+# no Giant, so accepting the reveal shows nothing and the Amphitheater enters tapped (CR 614.12, 701.20a).
+
+[Bot1 Deck]
+Ancient Amphitheater
+Burrenton Bombardier
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ancient Amphitheater.Play
+Bot1.Accept
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Ancient Amphitheater.Tapped = true
+Bot1.Revealed = (absent)
