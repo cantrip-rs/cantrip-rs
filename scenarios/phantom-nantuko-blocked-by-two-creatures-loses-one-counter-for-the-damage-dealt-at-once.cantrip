@@ -1,0 +1,35 @@
+# Phantom Nantuko attacks as a 2/2 and two Memnites block it, each dealing it 1 damage at the same time. All of it is prevented
+# and one counter in all is removed, not one for each source (CR 615.13), so it is left a 1/1.
+
+[Bot1 Deck]
+Gleemox x3
+Phantom Nantuko
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Phantom Nantuko.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phantom Nantuko > Bot2)
+Bot2.Block(Memnite#1 > Phantom Nantuko; Memnite#2 > Phantom Nantuko)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phantom Nantuko.Damage = 0
+Bot1.Battlefield.Phantom Nantuko.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phantom Nantuko.Power = 1
