@@ -1,0 +1,52 @@
+# Lockjaw, Slobbering Teleporter: the beginning-of-combat trigger needs "you've cast a noncreature spell this turn" (CR 603.4). Bot1 casts
+# Lockjaw on turn 3 (a creature spell) and no noncreature spell, so at the beginning of combat the trigger never reaches the stack: no
+# counter and no reflexive ability. On turn 5 Lockjaw (1/1) is blockable, and Bot2's Memnite blocks and trades with it.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Lockjaw, Slobbering Teleporter
+Memnite
+Mox Ruby
+Mox Jet
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lockjaw, Slobbering Teleporter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Lockjaw, Slobbering Teleporter.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.DeclareAttackers]
+? Stack.Count = 0
+Bot1.Attack(Lockjaw, Slobbering Teleporter > Bot2)
+Bot2.Block(Memnite > Lockjaw, Slobbering Teleporter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lockjaw, Slobbering Teleporter = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20
