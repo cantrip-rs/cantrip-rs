@@ -1,0 +1,69 @@
+# Geistflame Reservoir: two Lightning Bolts cast on turn 5 each put a counter (CR 603.2, 122.1), so two counters. X = 2 removes both for 2 damage (CR 120.3): Bot2 takes 3 + 3 from the Bolts, then 2, 20 - 6 - 2 = 12.
+# X = 3, more than the counters there, cannot be announced (CR 118.3). The counters are gone and the artifact is tapped.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Sapphire
+Geistflame Reservoir
+Lightning Bolt
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Geistflame Reservoir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geistflame Reservoir.Counters.Charge = 1
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot1.Battlefield.Geistflame Reservoir.Counters.Charge = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Geistflame Reservoir.Activate(Bot2; Ability: that much damage)
+! Bot1.PayCost(X: 3)
+Bot1.PayCost(X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Geistflame Reservoir.Counters.Charge = (absent)
+Bot1.Battlefield.Geistflame Reservoir.Tapped = true
+Stack.Count = 0

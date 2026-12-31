@@ -1,0 +1,6 @@
+{
+  "name": "Geistflame Reservoir",
+  "manaCost": "{2}{R}",
+  "type": "Artifact",
+  "oracleText": "Whenever you cast an instant or sorcery spell, put a charge counter on this artifact.\n{1}{R}, {T}, Remove any number of charge counters from this artifact: It deals that much damage to any target.\n{1}{R}, {T}: Exile the top card of your library. You may play that card this turn."
+}
