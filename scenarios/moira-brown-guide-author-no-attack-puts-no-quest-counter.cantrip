@@ -1,0 +1,52 @@
+# Moira Brown, Guide Author: "Whenever you attack, put a quest counter on target nonland permanent you control" (CR 603.2): an
+# attack trigger needs an attack. Turn 1 is as in the attack scenario: Moira enters with her Guide, equipped to Memnite. On turn 3
+# Bot1 declares no attackers, so no trigger goes on the stack: Moira has no quest counter, and Memnite stays 1/1 (no counters to add
+# to it), so Bot2 is not damaged (20).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Moira Brown, Guide Author
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Moira Brown, Guide Author.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Wasteland Survival Guide.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Wasteland Survival Guide.AttachedTo = Memnite
+Bot1.Battlefield.Moira Brown, Guide Author.Counters.Quest = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Life = 20
