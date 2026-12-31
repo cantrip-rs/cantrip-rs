@@ -1,0 +1,6 @@
+{
+  "name": "Crash",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "You may sacrifice a Mountain rather than pay this spell's mana cost.\nDestroy target artifact."
+}
