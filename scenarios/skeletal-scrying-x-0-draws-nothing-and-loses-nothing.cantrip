@@ -1,0 +1,25 @@
+# Skeletal Scrying with X = 0: {B} is paid by one BBB from Black Lotus, and the additional cost exiles zero cards, so the
+# Lotus stays in the graveyard. Bot1 draws no cards and loses no life (stays at 20).
+# Opening hand: Black Lotus, Skeletal Scrying, Island x5. Hand after casting both: 5.
+
+[Bot1 Deck]
+Black Lotus
+Skeletal Scrying
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skeletal Scrying.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Skeletal Scrying; Black Lotus

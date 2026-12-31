@@ -1,0 +1,6 @@
+{
+  "name": "Skeletal Scrying",
+  "manaCost": "{X}{B}",
+  "type": "Instant",
+  "oracleText": "As an additional cost to cast this spell, exile X cards from your graveyard.\nYou draw X cards and you lose X life."
+}

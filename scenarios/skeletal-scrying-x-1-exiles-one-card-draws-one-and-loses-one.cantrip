@@ -1,0 +1,25 @@
+# Skeletal Scrying {X}{B} with X = 1: Black Lotus is sacrificed for BBB, and that Lotus is the one card in Bot1's graveyard, so
+# the additional cost exiles it. Bot1 draws 1 card and loses 1 life (20 -> 19). Skeletal Scrying itself goes to the graveyard.
+# Opening hand (first 7 of the deck): Black Lotus, Skeletal Scrying, Island x5. Hand: 7 - 2 cast + 1 draw = 6.
+
+[Bot1 Deck]
+Black Lotus
+Skeletal Scrying
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skeletal Scrying.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Skeletal Scrying
