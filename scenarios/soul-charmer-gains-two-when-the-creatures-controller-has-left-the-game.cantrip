@@ -1,0 +1,50 @@
+# Soul Charmer deals combat damage to Bot2's Phyrexian Walker, and Bot2 leaves the game with the trigger on the stack. A player who has left
+# pays nothing (CR 800.4f), so Bot1 gains 2 life and nobody else is asked.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Soul Charmer
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soul Charmer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Mox Sapphire.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Soul Charmer > Bot2)
+Bot2.Block(Phyrexian Walker > Soul Charmer)
+[T4 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot2.Concede
+Bot1.Pass
+Bot3.Pass
+? Turn = 4
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot3.Life = 20

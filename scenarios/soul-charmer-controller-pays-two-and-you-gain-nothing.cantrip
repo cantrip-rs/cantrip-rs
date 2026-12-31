@@ -1,0 +1,55 @@
+# Soul Charmer's trigger is "you gain 2 life unless that creature's controller pays {2}" (CR 118.12, 608.2d). Bot1's Soul Charmer is blocked by
+# Bot2's Phyrexian Walker and deals 2 combat damage to it, so the trigger asks Bot2 (the Walker's controller). Bot2 taps its Island and
+# Mox Pearl for {2} and pays, so Bot1 gains nothing. {1} alone is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Soul Charmer
+Plains x16
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Phyrexian Walker
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soul Charmer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soul Charmer > Bot2)
+Bot2.Block(Phyrexian Walker > Soul Charmer)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island#1.Activate
+! Bot2.PayCost
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.PayCost
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
