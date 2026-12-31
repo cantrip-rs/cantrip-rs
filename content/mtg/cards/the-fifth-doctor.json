@@ -1,0 +1,8 @@
+{
+  "name": "The Fifth Doctor",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Time Lord Doctor",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Peaceful Coexistence — At the beginning of your end step, put a +1/+1 counter on each creature you control that didn't attack or enter this turn. Untap those creatures."
+}
