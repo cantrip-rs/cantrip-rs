@@ -1,0 +1,59 @@
+# Two copies of One with the Multiverse: a Memnite is cast by the free cast of the second, as the player says (CR 113.2c, 601.2b; the
+# ruling, 2022-10-14: "one of them might leave the battlefield before you use its permission"), so the second gives no more this
+# turn, and once a Disenchant has destroyed it the first still casts a Serra Angel for nothing.
+
+[Bot1 Deck]
+Black Lotus x3
+One with the Multiverse x2
+Island x2
+Memnite
+Serra Angel
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.One with the Multiverse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.One with the Multiverse.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast(Ability: Once during each of your turns; By: One with the Multiverse#2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.One with the Multiverse#2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Serra Angel.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Serra Angel.Tapped = false
+Bot1.Graveyard = One with the Multiverse; Black Lotus; Black Lotus; Black Lotus

@@ -1,0 +1,53 @@
+# Viridian Longbow: the equipped creature has "{T}: This creature deals 1 damage to any target." Equip {3} is paid exactly, and
+# the Memnite can't use the ability the turn it entered (it is the creature's own {T}). On turn 3 it pings Bot2; on turn 5 it
+# pings Bot2's Memnite, which dies.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Sol Ring
+Viridian Longbow
+Memnite
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Viridian Longbow.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viridian Longbow.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Memnite.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Memnite.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Memnite.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Memnite.Colors =
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Tapped = true

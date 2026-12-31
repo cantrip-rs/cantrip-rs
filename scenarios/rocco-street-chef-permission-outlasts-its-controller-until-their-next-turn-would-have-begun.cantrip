@@ -1,0 +1,49 @@
+# Rocco, Street Chef's controller leaves the game on turn 2. "Until your next end step" then lasts until that player's next turn would
+# have begun (CR 800.4m), neither ending at once nor lasting forever: Bot3 plays its exiled Forest on turn 3; Bot1's turn would have
+# come next, so on turn 4 Bot2 can't play its exiled Swamp any more. Bot1's exiled card left with it (CR 800.4a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Rocco, Street Chef
+Mountain x20
+
+[Bot2 Deck]
+Mountain x7
+Swamp
+Mountain x15
+
+[Bot3 Deck]
+Mountain x7
+Forest
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rocco, Street Chef.Cast
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Forest; Mountain; Swamp
+[T2 Bot2.Main1]
+Bot1.Concede
+? Exile = Forest; Swamp
+[T3 Bot3.Main1]
+Bot3.Exile.Forest.Play
+? Turn = 3
+[T4 Bot2.Main1]
+! Bot2.Exile.Swamp.Play
+Bot2.Hand.Mountain.Play
+
+[Expect]
+Turn = 4
+Bot3.Battlefield = Forest
+Bot2.Battlefield = Mountain
+Exile = Swamp

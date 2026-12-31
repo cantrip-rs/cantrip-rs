@@ -278,7 +278,8 @@ verdict, whose `Addable` never offers an attack past a cap and whose `Free` is f
 creature that can't attack alone (CR 508.1c: Pet Sehlat) is eligible - declared with no other attacker it is refused, and
 another attacker beside it mends that. The prompt's
 `Requirements` are one per source, for showing the player - an `Attacker` that must attack (`TargetPlayer` `0`,
-`TargetPermanent` `0`), that must attack a seat or permanent, or that must attack a player other than `OtherThan` (a goad's,
+`TargetPermanent` `0`; so is one that must attack any of several players, tied for the most life say, which only the
+`Verdict` tells apart), that must attack a seat or permanent, or that must attack a player other than `OtherThan` (a goad's,
 two per goader) - with `MostRequirements`, the engine's own declaration `Suggested`, and the `Verdict` on no attacks
 (`Complete`, `Issue`, `Addable`, `Cost`). Any other declaration is asked with `CheckAttacksMessage { RequestId, Attacks }`,
 answered with `AttacksVerdictMessage { RequestId, Attacks, Verdict }`. `GameClient.Answer` settles every declaration of
@@ -505,6 +506,15 @@ Pillar of the Paruns), `PowerUpAbilities` (69) only for activating power-up abil
 (Thran Turbine), and `ColorlessSpellsOrAnyAbility` (71) for casting a colorless spell or activating an ability of any source (Sage
 of the Unknowable). The pool chips read "kicked spells", "instants, sorceries & kicked spells", "multicolored spells", "power-up
 abilities", "not spells" and "colorless spells & abilities". Version 281.
+
+**Mana for a subtype or freerunning.** Brotherhood Headquarters' "only to cast an Assassin spell or a spell that has freerunning, or to
+activate an ability of an Assassin source" (CR 106.6, 702.173a) is the `ManaSpendFilterView` `SubtypeSpellsOrFreerunningSpellsOrAbilities`
+(72), and, where Piracy lets it be spent only to cast spells as well, `SubtypeSpellsOrFreerunningSpells` (73), both with the subtypes
+beside them as for `SubtypeSpells`. A spell has freerunning printed or given to it, whether or not that cost could be paid. The pool
+chips read "assassin & freerunning spells, assassin abilities" and "assassin & freerunning spells". Version 283.
+
+**Mana for spells with devoid.** Corrupted Crossroads' "only to cast a spell with devoid" (CR 106.6, 702.114a) is `DevoidSpells` (74): a
+spell with the ability, not any colorless one (its ruling of 2016-01-22). The pool chip reads "devoid spells". Version 283.
 
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
@@ -831,6 +841,18 @@ Protocol 281 adds the mana spend filters `KickedSpells` (66), `InstantOrSorceryS
 `PowerUpAbilities` (69), `NotSpells` (70) and `ColorlessSpellsOrAnyAbility` (71; CR 106.6), for Elfhame Druid, Volshe Tideturner, Pillar
 of the Paruns, Quinjet Technician, Thran Turbine and Sage of the Unknowable. Prior filter values are unchanged.
 
+Protocol 283 adds the mana spend filters `SubtypeSpellsOrFreerunningSpellsOrAbilities` (72) and `SubtypeSpellsOrFreerunningSpells` (73; CR
+106.6, 702.173a), for Brotherhood Headquarters, and `DevoidSpells` (74; CR 702.114a), for Corrupted Crossroads. Prior filter values are unchanged.
+
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have
 been removed, or never put on it. The card says RENOWNED.
+
+**Givers.** Protocol 284 adds `Givers` to `ActionOptionMessage` (key 42) and to `ChooseModesPromptMessage` (key 15). On a cast or a
+land play they are the permanents whose permission it is made by and whose alternative cost it pays, where it matters which of
+several alike is used: two As Foretolds each let one spell a turn be cast for {0} (CR 113.2c), so a card has a row for each, and the
+rows differ in nothing else. On the choice of cost as an effect has a card cast (CR 608.2g) they are the permanent that gives each
+mode, index for index, 0 for a mode not told apart so, and the list is empty where none is. A cost that may be paid for
+every spell (Omniscience) is one row however many permanents give it, and names none. A client names the giver where two rows of a
+card have givers of one name, or read the same (`Cantrip.Client.Givers`): "(As Foretold #2, 1 time)", its place among its controller's permanents of
+that name and its counters.

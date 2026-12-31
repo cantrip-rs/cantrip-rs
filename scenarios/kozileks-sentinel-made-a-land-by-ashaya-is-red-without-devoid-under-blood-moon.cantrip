@@ -1,0 +1,65 @@
+# Devoid defines colors in layer 5 (CR 702.114a, 613.3). Ashaya makes Kozilek's Sentinel (devoid, {1}{R}) a Forest land, colorless
+# still. Blood Moon makes that nonbasic land a Mountain in layer 4, which loses the abilities of its rules text (CR 305.7) before
+# devoid would apply: it is red, its mana cost's color (CR 202.2), and has no devoid. Giant Growth keeps Ashaya, a Mountain without its
+# abilities too, from being a 0/0.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Giant Growth
+Kozilek's Sentinel
+Ashaya, Soul of the Wild
+Blood Moon
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Kozilek's Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Ashaya, Soul of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kozilek's Sentinel.Types = Creature; Land
+? Bot1.Battlefield.Kozilek's Sentinel.Devoid = true
+? Bot1.Battlefield.Kozilek's Sentinel.Colors = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Ashaya, Soul of the Wild)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Blood Moon.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ashaya, Soul of the Wild.Power = 3
+Bot1.Battlefield.Kozilek's Sentinel.Subtypes = Drone; Eldrazi; Mountain
+Bot1.Battlefield.Kozilek's Sentinel.Devoid = (absent)
+Bot1.Battlefield.Kozilek's Sentinel.Colors = Red

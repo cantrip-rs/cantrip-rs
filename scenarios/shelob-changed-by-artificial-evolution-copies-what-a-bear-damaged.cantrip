@@ -1,0 +1,72 @@
+# Artificial Evolution makes "Spider" read "Bear": the Elvish Mystic that Grizzly Bears damaged comes back as a Food token (CR 612.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Shelob, Child of Ungoliant
+Grizzly Bears
+Artificial Evolution
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Plains x14
+
+[Bot2 Deck]
+Mox Emerald
+Elvish Mystic
+Plains x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shelob, Child of Ungoliant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Shelob, Child of Ungoliant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spider)
+Bot1.Modes(Bear)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Elvish Mystic > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Types = Artifact
+Bot1.Battlefield.Elvish Mystic.Subtypes = Food

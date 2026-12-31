@@ -6168,6 +6168,23 @@ pub const CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHAN
 pub const CREATURE_WITH_POWER_FOUR_OR_MORE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_you_control_with_power_at_least_enters::<4>);
 pub const CREATURE_YOU_CONTROL_ATTACKS: Trigger = when_asked(EventMask::ATTACKS, creature_you_control_attacks);
 
+/// "Whenever an artifact an opponent controls is put into a graveyard from the battlefield" (CR 603.10a, 603.2): looked back on,
+/// the artifact as it last was on the battlefield, under the controller it last had, not its owner; a token too. That player is the
+/// trigger's subject ("that player"). Kibo, Uktabi Prince, Sardian Avenger and Pain Distributor print it.
+pub fn artifact_an_opponent_controls_is_put_into_a_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, to, .. }
+            if from.is(ZoneKind::Battlefield) && to.is(ZoneKind::Graveyard) && q.chars(*old).is(CardType::Artifact) && q.obj(*old).controller != me.controller =>
+        {
+            Fired::about(Target::Player(q.obj(*old).controller))
+        }
+        _ => None,
+    }
+}
+
+pub const AN_ARTIFACT_AN_OPPONENT_CONTROLS_IS_PUT_INTO_A_GRAVEYARD: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, artifact_an_opponent_controls_is_put_into_a_graveyard);
+
 /// "Whenever a commander you control enters or attacks" (CR 603.2, 903.3): a permanent that is a player's designated commander
 /// (`Obj::commander`, which follows the card between zones and that no copy ever receives, CR 707.2) entering the battlefield under
 /// this ability's controller, or attacking. The commander is the trigger's subject, so "put a +1/+1 counter on it" reads it. Janice

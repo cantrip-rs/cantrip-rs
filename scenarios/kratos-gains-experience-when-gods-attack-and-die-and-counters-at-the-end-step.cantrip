@@ -1,0 +1,87 @@
+# Attacking with two Gods is one experience counter, not two (CR 603.2c). At each end step Memnite gets as many +1/+1
+# counters as there are experience counters (1, 1, 2). Kratos himself dying to Doom Blade is a third counter (CR 603.10a),
+# and Atreus then draws three, discards one and deals 2 to Bot2 (CR 122.1, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Kratos, Stoic Father
+Memnite
+Atreus, Impulsive Son
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Doom Blade
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kratos, Stoic Father.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Kratos, Stoic Father > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T5 Bot1.Main1]
+? Bot1.Experience = 1
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Atreus, Impulsive Son.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Hand.Plains.Play
+Bot1.Attack(Kratos, Stoic Father > Bot2; Atreus, Impulsive Son > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 2
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 5
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Kratos, Stoic Father)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Experience = 3
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Atreus, Impulsive Son.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+
+[Expect]
+Bot2.Life = 8
+Bot1.Library.Count = 13

@@ -1,0 +1,6 @@
+{
+  "name": "Opposition",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Tap an untapped creature you control: Tap target artifact, creature, or land."
+}

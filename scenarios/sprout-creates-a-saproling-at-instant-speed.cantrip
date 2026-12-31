@@ -1,0 +1,26 @@
+# Sprout, cast in Bot2's turn: one 1/1 green Saproling token.
+
+[Bot1 Deck]
+Black Lotus
+Sprout
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sprout.Cast
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Saproling Token
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Toughness = 1
+Bot1.Battlefield.Saproling Token.Colors = Green
+Bot1.Battlefield.Saproling Token.Subtypes = Saproling

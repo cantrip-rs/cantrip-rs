@@ -641,6 +641,7 @@ mod option_id_tests {
         let offered = ManaRestriction::NAMED.into_iter().map(|(r, _)| r).chain(ManaRestriction::ANY_OF.into_iter().map(ManaRestriction::AnyOf)).chain([
             ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Equipment).or_equip_abilities()),
             ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors()),
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Assassin).or_freerunning_spells().or_abilities()),
             ManaRestriction::SubtypeGainsHaste(SubtypeSet::of(&[Subtype::Dragon])),
             ManaRestriction::Subtypes(SubtypeSpells { creature: true, ..SubtypeSpells::of(Subtype::Elf).uncounterable() }),
             ManaRestriction::Subtypes(SubtypeSpells { creature: true, ..SubtypeSpells::of(Subtype::Elemental).or_abilities() }),

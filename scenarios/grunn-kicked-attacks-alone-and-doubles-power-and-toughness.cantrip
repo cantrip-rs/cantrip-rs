@@ -1,0 +1,38 @@
+# Grunn, kicked, enters with five +1/+1 counters (10/10); attacking alone it is 20/20 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Grunn, the Lonely King
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grunn, the Lonely King.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grunn, the Lonely King.Power = 10
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grunn, the Lonely King > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grunn, the Lonely King.Power = 20
+? Bot1.Battlefield.Grunn, the Lonely King.Toughness = 20
+
+[Expect]
+Bot1.Battlefield.Grunn, the Lonely King.Power = 20

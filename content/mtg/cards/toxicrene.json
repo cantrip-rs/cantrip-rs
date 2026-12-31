@@ -1,0 +1,12 @@
+{
+  "name": "Toxicrene",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Tyranid",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Reach, deathtouch\nHypertoxic Miasma — All lands have \"{T}: Add one mana of any color\" and lose all other abilities.",
+  "keywords": [
+    "Reach",
+    "Deathtouch"
+  ]
+}

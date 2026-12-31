@@ -146,7 +146,7 @@ impl<'a> Announcement<'a> {
                 if n < alone
                     && let Some(divide) = divided
                 {
-                    spec.max = spec.max.min(divide.total_for(q, &asker, item.x));
+                    spec.max = spec.max.min(crate::targets::divided_total(q, divide, &asker, item));
                     spec.min = spec.min.min(spec.max);
                 }
                 slots.push(Slot { spec, player, segment, at: (first + usize::from(at)) as u8, padded: n >= alone && several && spec.max <= 1 });
