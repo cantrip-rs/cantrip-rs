@@ -1,0 +1,52 @@
+# Falkenrath Forebear: "{B}, Sacrifice two Blood TOKENS". It hits Bot2 on turn 3 for one Blood token, Sculpting Steel enters as a copy of it - a
+# Blood, but a card and not a token (CR 111.1, 707.2) - and Cut Down kills the Forebear. With the Swamp untapped for {B} the
+# ability is still refused: there is only one Blood token.
+
+[Bot1 Deck]
+Falkenrath Forebear
+Black Lotus
+Black Lotus
+Mox Jet
+Sculpting Steel
+Cut Down
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Falkenrath Forebear.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Falkenrath Forebear > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Blood Token)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cut Down.Cast(Bot1.Battlefield.Falkenrath Forebear)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Falkenrath Forebear.Activate(Cost: short)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Swamp; Mox Jet; Blood Token; Blood Token
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Graveyard = Cut Down; Falkenrath Forebear; Black Lotus; Black Lotus

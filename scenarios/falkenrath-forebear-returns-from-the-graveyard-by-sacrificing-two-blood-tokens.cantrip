@@ -1,0 +1,45 @@
+# Falkenrath Forebear: "{B}, Sacrifice two Blood tokens: Return this card from your graveyard to the battlefield." (CR 113.6b, 602.2b). It hits
+# Bot2 on turns 3 and 5 for a Blood token each (Bot2 20 -> 17 -> 14). Cut Down kills it on turn 5, and with two Blood tokens and a Swamp
+# the ability returns it: both Blood tokens are sacrificed and the Forebear is back on the battlefield.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Falkenrath Forebear
+Cut Down
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Falkenrath Forebear.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Falkenrath Forebear > Bot2)
+[T3 Bot1.Main2]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Falkenrath Forebear > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Cut Down.Cast(Bot1.Battlefield.Falkenrath Forebear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Graveyard.Falkenrath Forebear.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield = Swamp; Swamp; Falkenrath Forebear
+Bot1.Battlefield.Blood Token = (absent)
+Bot1.Graveyard.Count = 2
+Stack.Count = 0

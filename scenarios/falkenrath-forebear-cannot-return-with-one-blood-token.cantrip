@@ -1,0 +1,46 @@
+# Falkenrath Forebear: "{B}, Sacrifice two Blood tokens: Return this card from your graveyard to the battlefield." (CR 113.6b, 602.2b). It
+# hits Bot2 on turn 3 for one Blood token, then Cut Down kills it. Bot1 also has a Treasure token from Strike It Rich. With one Blood token,
+# the Treasure and an untapped Swamp the ability is refused: two Blood tokens are needed, and a Treasure is not one.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Falkenrath Forebear
+Cut Down
+Mox Ruby
+Strike It Rich
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Falkenrath Forebear.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Falkenrath Forebear > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Cut Down.Cast(Bot1.Battlefield.Falkenrath Forebear)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Falkenrath Forebear.Activate(Cost: short)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Swamp; Swamp; Mox Ruby; Blood Token; Treasure Token
+Bot1.Graveyard.Count = 4

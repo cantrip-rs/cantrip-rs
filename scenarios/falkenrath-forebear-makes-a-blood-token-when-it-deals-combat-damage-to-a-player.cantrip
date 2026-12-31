@@ -1,0 +1,26 @@
+# Falkenrath Forebear: "Whenever this creature deals combat damage to a player, create a Blood token." (CR 510.2, 603.2). Black Lotus
+# pays for it on turn 1; the 3/1 flyer hits Bot2 for 3 on turn 3 (Bot2 20 -> 17), and Bot1 gets one Blood token.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Falkenrath Forebear
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Falkenrath Forebear.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Falkenrath Forebear > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Falkenrath Forebear; Swamp; Blood Token
