@@ -1,0 +1,85 @@
+# Oyobi, Who Split the Heavens ({6}{W}, 3/6 flying Spirit; "Whenever you cast a Spirit or Arcane spell, create a 3/3 white Spirit
+# creature token with flying"; CR 603.2, 111.4). Six Plains and an Island pay {6}{W} on turn 13, all from lands. Turn 15: Lantern Bearer (a Spirit, {U}) is cast with Island; the trigger makes one 3/3 flying
+# Spirit token, which is named Spirit Token.
+
+[Bot1 Deck]
+Plains x6
+Oyobi, Who Split the Heavens
+Island
+Lantern Bearer
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Oyobi, Who Split the Heavens.Cast
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lantern Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Spirit Token.Power = 3
+? Bot1.Battlefield.Spirit Token.Toughness = 3
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+? Bot1.Battlefield.Lantern Bearer.Subtypes = Spirit
+? Bot1.Battlefield.Count = 11
+? Bot1.Battlefield.Oyobi, Who Split the Heavens.Keywords = Flying

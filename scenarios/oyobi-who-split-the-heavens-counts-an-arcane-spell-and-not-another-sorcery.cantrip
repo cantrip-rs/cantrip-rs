@@ -1,0 +1,44 @@
+# Oyobi, Who Split the Heavens triggers for an Arcane spell as well as for a Spirit: Lava Spike, a Sorcery with the subtype Arcane, makes
+# a 3/3 flying Spirit. Lightning Bolt is neither Spirit nor Arcane and makes nothing.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Pearl
+Oyobi, Who Split the Heavens
+Lava Spike
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oyobi, Who Split the Heavens.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lava Spike.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot2.Life = 14
+Bot1.Battlefield.Spirit Token.Power = 3
+Bot1.Battlefield.Spirit Token.Toughness = 3
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Battlefield.Spirit Token#2 = (absent)
