@@ -1,0 +1,61 @@
+# Hidden Blade under Artificial Evolution (CR 612.2, 400.7a): Assassin becomes Bear, changed on the spell, so the Grizzly
+# Bears it attaches to gains deathtouch. Equip {2} then moves it to Memnite, which gets +1/+0 and first strike but no
+# deathtouch, and the Bears keeps its deathtouch until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Memnite
+Grizzly Bears
+Forest
+Hidden Blade
+Artificial Evolution
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hidden Blade.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Hidden Blade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Deathtouch; FirstStrike
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Hidden Blade.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = FirstStrike
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = Deathtouch
+Bot1.Battlefield.Grizzly Bears.Power = 2

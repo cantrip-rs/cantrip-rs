@@ -1,0 +1,9 @@
+{
+  "name": "Hidden Blade",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Flash\nWhen this Equipment enters, attach it to target creature you control. If that creature is an Assassin, it gains deathtouch until end of turn.\nEquipped creature gets +1/+0 and has first strike.\nEquip {2}",
+  "keywords": [
+    "Flash"
+  ]
+}

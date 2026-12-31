@@ -1,0 +1,45 @@
+# Hidden Blade has flash: in Bot2's upkeep it enters and attaches to Royal Assassin, which gains deathtouch until end of
+# turn (CR 701.3a) and gets +1/+0 and first strike for as long as it is equipped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Royal Assassin
+Hidden Blade
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Royal Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hidden Blade.Cast
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Royal Assassin.Keywords = Deathtouch; FirstStrike
+? Bot1.Battlefield.Royal Assassin.Power = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Royal Assassin.Keywords = FirstStrike
+Bot1.Battlefield.Royal Assassin.Power = 2
+Bot1.Battlefield.Royal Assassin.Toughness = 1
+Bot1.Battlefield.Hidden Blade.AttachedTo = Royal Assassin
