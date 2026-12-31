@@ -1,0 +1,17 @@
+{
+  "name": "Eccentric Pestfinder",
+  "manaCost": "{2}{B}{G}",
+  "type": "Creature — Troll Druid",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nAt the beginning of each end step, if you gained life this turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+  "keywords": [
+    "Trample"
+  ],
+  "prepare": {
+    "name": "Turn Stones",
+    "manaCost": "{B}{G}",
+    "type": "Sorcery",
+    "oracleText": "For each opponent, you create a 1/1 black and green Pest creature token with \"When this token dies, you gain 1 life.\""
+  }
+}
