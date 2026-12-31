@@ -1,0 +1,6 @@
+{
+  "name": "Sanctuary Lockdown",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Humans you control get +1/+1.\n{2}, Tap two untapped Humans you control: Tap target creature an opponent controls."
+}

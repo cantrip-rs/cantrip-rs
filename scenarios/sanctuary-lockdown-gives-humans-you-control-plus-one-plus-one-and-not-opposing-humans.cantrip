@@ -1,0 +1,41 @@
+# Sanctuary Lockdown: "Humans you control get +1/+1." Bot1's Templar Knight (a Human) is pumped to 4/2 on turn 3; Bot2's Templar Knight,
+# also a Human, stays 3/1 because it is not Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sanctuary Lockdown
+Templar Knight
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Templar Knight
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanctuary Lockdown.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Templar Knight.Cast
+Bot2.Pass
+Bot1.Pass
+
+? Bot2.Battlefield.Templar Knight.Power = 3
+? Bot2.Battlefield.Templar Knight.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Templar Knight.Power = 4
+? Bot1.Battlefield.Templar Knight.Toughness = 2
