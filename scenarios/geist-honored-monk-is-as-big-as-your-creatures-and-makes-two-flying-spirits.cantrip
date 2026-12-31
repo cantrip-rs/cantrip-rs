@@ -1,0 +1,47 @@
+# Geist-Honored Monk (5 mana, */*): "power and toughness are each equal to the number of creatures you control" (CR 613.4a, 604.3)
+# and "create two 1/1 white Spirit creature tokens with flying" (CR 111.1). Bot1 casts it on turn 1 for five: Black Lotus (White),
+# Mox Pearl and Mox Jet. The Monk counts itself and the two Spirits, so it is 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Geist-Honored Monk
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Geist-Honored Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geist-Honored Monk.Power = 3
+? Bot1.Battlefield.Geist-Honored Monk.Toughness = 3
+? Bot1.Battlefield = Geist-Honored Monk; Mox Jet; Mox Pearl; Spirit Token; Spirit Token
+? Bot1.Battlefield.Spirit Token#1.Power = 1
+? Bot1.Battlefield.Spirit Token#1.Toughness = 1
+? Bot1.Battlefield.Spirit Token#1.Colors = White
+? Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield = Geist-Honored Monk; Mox Jet; Mox Pearl; Spirit Token; Spirit Token
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Geist-Honored Monk.Keywords = Vigilance
