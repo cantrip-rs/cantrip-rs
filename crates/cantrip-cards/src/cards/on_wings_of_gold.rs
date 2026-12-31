@@ -2,15 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{statics, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// The 1/1 white Zombie creature token (CR 111.1, 111.4).
-pub static WHITE_ZOMBIE: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    ..token!(Zombie)
-};
-
 /// "Creatures you control that are Zombies and/or tokens" (CR 111.1, 613.1): your creatures that are a Zombie (the word read
 /// through this card's text, CR 612), a token, or both.
 fn your_zombies_and_tokens(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
@@ -20,7 +11,7 @@ fn your_zombies_and_tokens(q: &dyn LayerQuery, source: ObjectId, affected: Objec
 
 /// "Create a 1/1 white Zombie creature token."
 fn create_a_white_zombie(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &WHITE_ZOMBIE, 1)?;
+    tokens::create(g, item.controller, &tokens::ZOMBIE_1_1_WHITE, 1)?;
     Ok(())
 }
 
@@ -41,4 +32,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::ON_WINGS_OF_GOLD
 };
 
-pub static EXTRA: &[&CardDef] = &[&WHITE_ZOMBIE];
+pub static EXTRA: &[&CardDef] = &[&tokens::ZOMBIE_1_1_WHITE];
