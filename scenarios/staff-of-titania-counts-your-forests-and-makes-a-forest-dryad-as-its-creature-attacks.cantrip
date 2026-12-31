@@ -1,0 +1,54 @@
+# Staff of Titania: the equipped Memnite gets +X/+X for Forests Bot1 controls (Bot2's Forest counts for nothing). As it attacks a
+# 1/1 green Forest Dryad land creature token is created, itself a Forest, so the Memnite deals 4 with three Forests. The token is
+# new this turn (the reminder).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Memnite
+Staff of Titania
+Forest
+Forest
+Island
+Island x12
+
+[Bot2 Deck]
+Forest
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Staff of Titania.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Staff of Titania.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot1.Battlefield.Memnite.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Forest Dryad Token.Power = 1
+Bot1.Battlefield.Forest Dryad Token.Toughness = 1
+Bot1.Battlefield.Forest Dryad Token.Colors = Green
+Bot1.Battlefield.Forest Dryad Token.Types = Land; Creature
+Bot1.Battlefield.Forest Dryad Token.SummoningSick = true
