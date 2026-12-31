@@ -1,0 +1,46 @@
+# Undead Butler's controller declines to exile it: no reflexive ability triggers (CR 603.12), and the creature card in the
+# graveyard stays there.
+
+[Bot1 Deck]
+Undead Butler
+Mox Jet
+Mox Pearl
+Swamp
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Undead Butler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Undead Butler)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Exile =
+Bot1.Graveyard = Undead Butler; Swamp; Swamp; Grizzly Bears

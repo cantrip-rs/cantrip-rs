@@ -1,0 +1,70 @@
+# Shadow of Doubt binds its caster too: Bot1's own Demonic Tutor finds nothing and shuffles. The rulings of 2005-10-01: Sleight of
+# Hand, which looks at the top two cards and doesn't say "search", still works (it takes the lower one, Ornithopter), and when Veteran
+# Explorer dies nobody is asked whether they "may search", so neither player shuffles for it. {B}{B} pays for Shadow of Doubt.
+
+[Bot1 Deck]
+Taiga
+Veteran Explorer
+Black Lotus
+Underground Sea
+Mox Sapphire
+Shadow of Doubt
+Demonic Tutor
+Lightning Bolt
+Sleight of Hand
+Memnite
+Ornithopter
+Forest x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Taiga.Play
+Bot1.Battlefield.Taiga.Activate(Ability: {G})
+Bot1.Hand.Veteran Explorer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Underground Sea.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shadow of Doubt.Cast
+Bot1.Pass
+? Bot1.Mana = {B}
+Bot2.Pass
+Bot1.Battlefield.Underground Sea.Activate(Ability: {U})
+Bot1.Hand.Sleight of Hand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter | Memnite)
+? Bot1.Hand = Demonic Tutor; Lightning Bolt; Ornithopter
+? Bot1.Shuffles = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Demonic Tutor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand = Lightning Bolt; Ornithopter
+? Bot1.Shuffles = 1
+Bot1.Battlefield.Taiga.Activate(Ability: {R})
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Veteran Explorer)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Veteran Explorer; Lightning Bolt; Demonic Tutor; Sleight of Hand; Shadow of Doubt; Black Lotus
+Bot1.Battlefield = Mox Sapphire; Taiga; Underground Sea
+Bot2.Battlefield.Count = 0
+Bot1.Searches = 0
+Bot2.Searches = 0
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

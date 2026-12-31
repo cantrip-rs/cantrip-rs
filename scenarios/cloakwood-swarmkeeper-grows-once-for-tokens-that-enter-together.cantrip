@@ -1,0 +1,62 @@
+# Cloakwood Swarmkeeper gets one +1/+1 counter for the two tokens Bot1's Raise the Alarm makes together (CR 603.2c), none for
+# Bot2's tokens, and another the next time.
+
+[Bot1 Deck]
+Cloakwood Swarmkeeper
+Raise the Alarm
+Raise the Alarm
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Raise the Alarm
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cloakwood Swarmkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raise the Alarm#1.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cloakwood Swarmkeeper.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raise the Alarm.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cloakwood Swarmkeeper.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Cloakwood Swarmkeeper.Power = 3

@@ -1,0 +1,8 @@
+{
+  "name": "Silversmote Ghoul",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Vampire",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "At the beginning of your end step, if you gained 3 or more life this turn, return this card from your graveyard to the battlefield tapped.\n{1}{B}, Sacrifice this creature: Draw a card."
+}

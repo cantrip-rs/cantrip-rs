@@ -1,0 +1,46 @@
+# Exquisite Firecraft with two instants in Bot1's graveyard (CR 101.2): Bot2's Counterspell targets it and resolves, but
+# Firecraft is not countered and deals 4 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Exquisite Firecraft
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Exquisite Firecraft.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Exquisite Firecraft)
+
+[Expect]
+Bot2.Life = 10
+Bot2.Graveyard = Counterspell
+Stack.Count = 0

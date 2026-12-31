@@ -1,0 +1,6 @@
+{
+  "name": "Legion's End",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Exile target creature an opponent controls with mana value 2 or less and all other creatures that player controls with the same name as that creature. Then that player reveals their hand and exiles all cards with that name from their hand and graveyard."
+}

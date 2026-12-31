@@ -1,0 +1,34 @@
+# Memory Leak (CR 701.13a): Bot2's hand is revealed and Bot1 chooses one nonland card over hand and graveyard together,
+# here Bot2's Lightning Bolt in the graveyard rather than the Memnite in hand; the land is refused.
+
+[Bot1 Deck]
+Black Lotus
+Memory Leak
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Memory Leak.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Graveyard =
+Bot2.Hand.Count = 6
