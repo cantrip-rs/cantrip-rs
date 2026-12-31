@@ -1,0 +1,51 @@
+# Rile: 1 damage to a creature its controller controls (not Bot2's), trample until end of turn, then a card. The damage is
+# prevented by Healing Salve and the creature still gains trample (the ruling). The trample is gone the next turn.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Grizzly Bears
+Rile
+Island
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Rile.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rile.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(2)
+Bot2.Target(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+? Bot1.Battlefield.Grizzly Bears.Damage = 0
+? Bot1.Hand.Count = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)

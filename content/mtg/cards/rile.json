@@ -1,0 +1,6 @@
+{
+  "name": "Rile",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Rile deals 1 damage to target creature you control. That creature gains trample until end of turn.\nDraw a card."
+}
