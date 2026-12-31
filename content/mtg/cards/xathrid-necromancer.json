@@ -1,0 +1,8 @@
+{
+  "name": "Xathrid Necromancer",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature or another Human creature you control dies, create a tapped 2/2 black Zombie creature token."
+}
