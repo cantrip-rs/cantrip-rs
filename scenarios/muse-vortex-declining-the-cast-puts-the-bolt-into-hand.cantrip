@@ -1,0 +1,32 @@
+# Muse Vortex ({X}{U}{U}, CR 608.2c, 608.2g): with X = 3, Bot1 declines to cast the Lightning Bolt from among the top three cards.
+# The Bolt is an instant that was not cast, so it goes to Bot1's hand; Memnite and Island go to the bottom of the library. Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus x2
+Muse Vortex
+Island x4
+Lightning Bolt
+Memnite
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Muse Vortex.Cast(X: 3)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Library.Count = 11
+Bot1.Hand.Count = 5

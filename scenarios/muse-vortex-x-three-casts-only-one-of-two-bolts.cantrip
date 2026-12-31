@@ -1,0 +1,37 @@
+# Muse Vortex cast for X = 3 (two Black Lotuses): the top three cards are two Lightning Bolts and an Island. Bot1 casts
+# one at Bot2 (20 -> 17), and only one: at once the other Bolt goes to hand and the Island to the bottom: 13 -> 10 -> 11.
+
+[Bot1 Deck]
+Black Lotus x2
+Muse Vortex
+Island x4
+Lightning Bolt
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Muse Vortex.Cast(X: 3)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt#1)
+Bot1.Target(Bot2)
+? Bot1.Hand = Lightning Bolt; Island; Island; Island; Island
+? Bot1.Library.Count = 11
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Count = 11
