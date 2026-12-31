@@ -1,0 +1,6 @@
+{
+  "name": "Brink of Disaster",
+  "manaCost": "{2}{B}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature or land\nWhen enchanted permanent becomes tapped, destroy it."
+}
