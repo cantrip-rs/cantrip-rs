@@ -1,0 +1,57 @@
+# Concord with the Kami: "At the beginning of your end step, choose one or more" (mode 1). Ainok Guide enters on turn 1 choosing its
+# counter mode (2/2 with one +1/+1 counter). Turn 3 Concord is cast with four mana, and the turn-3 end step chooses mode 1 targeting
+# Ainok Guide, which gets a second +1/+1 counter and is 3/3. No card is drawn (library 20 -> 19 by the turn-3 draw).
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Jet
+Mox Pearl
+Ainok Guide
+Concord with the Kami
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ainok Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ainok Guide.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Concord with the Kami.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ainok Guide.Power = 3
+? Bot1.Battlefield.Ainok Guide.Toughness = 3
+? Bot1.Battlefield.Ainok Guide.Counters.PlusOnePlusOne = 2
+? Bot1.Library.Count = 19
