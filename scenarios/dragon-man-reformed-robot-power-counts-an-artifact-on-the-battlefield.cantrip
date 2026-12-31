@@ -1,0 +1,69 @@
+# Dragon Man, Reformed Robot: its power is the greatest mana value among noncreature permanents Bot1 controls and noncreature cards in its
+# graveyard (CR 208.2a, 202.3). Artifacts are noncreature permanents too, so Darksteel Plate (an artifact of mana value 3, cast on turn 5)
+# counts and Dragon Man's power becomes 3 with its toughness 5 printed. Before the Plate, on turn 3, the permanents are lands and Moxes of
+# mana value 0, so the power is 0. No Pacifism here: an enchantment would also give a value and hide a missing artifact count.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Island
+Dragon Man, Reformed Robot
+Darksteel Plate
+Plains
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dragon Man, Reformed Robot.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Man, Reformed Robot.Power = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Darksteel Plate.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Man, Reformed Robot.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Dragon Man, Reformed Robot.Power = 3
+Bot1.Battlefield.Dragon Man, Reformed Robot.Toughness = 5
+Bot1.Battlefield.Darksteel Plate.Types = Artifact
+Bot2.Life = 20

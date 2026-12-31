@@ -1,0 +1,90 @@
+# Dragon Man, Reformed Robot: its power is the greatest mana value among noncreature permanents Bot1 controls and noncreature cards
+# in its graveyard (CR 208.2a, 202.3). On turn 3 the only ones are mana value 0 lands and Moxes, so its power is 0. Pacifism
+# (mana value 2) on turn 5 makes it 2. It flies (CR 702.9), so the second Memnite, which cannot block a flyer, does not stop the
+# 2 damage. Toughness 5 is printed.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Island
+Dragon Man, Reformed Robot
+Pacifism
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dragon Man, Reformed Robot.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Man, Reformed Robot.Power = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Man, Reformed Robot.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dragon Man, Reformed Robot > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Dragon Man, Reformed Robot.Power = 2
+Bot1.Battlefield.Dragon Man, Reformed Robot.Toughness = 5
+Bot1.Battlefield.Dragon Man, Reformed Robot.Keywords = Flying

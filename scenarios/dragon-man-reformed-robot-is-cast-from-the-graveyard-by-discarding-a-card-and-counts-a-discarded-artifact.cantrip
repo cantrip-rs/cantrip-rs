@@ -1,0 +1,66 @@
+# Dragon Man, Reformed Robot: "You may cast this card from your graveyard by discarding a card in addition to paying its other costs"
+# (CR 113.6e-f, 601.2b, 118.8): exactly one card is discarded, not two. Faithless Looting (turn 1) discards Dragon Man and Darksteel Plate.
+# Dragon Man is cast from the graveyard on turn 5 with Mox Pearl, Mox Sapphire, Plains and Island ({2}{W}{U}) and one Island is discarded;
+# two Islands stay in hand. Its power is then 3: the discarded Darksteel Plate (artifact, mana value 3) is a noncreature card in the graveyard,
+# and it outranks Faithless Looting (mana value 1).
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Dragon Man, Reformed Robot
+Darksteel Plate
+Mox Pearl
+Mox Sapphire
+Plains
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dragon Man, Reformed Robot; Darksteel Plate)
+? Bot1.Graveyard.Count = 3
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Dragon Man, Reformed Robot.Cast
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Man, Reformed Robot.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Dragon Man, Reformed Robot.Power = 3
+Bot1.Battlefield.Dragon Man, Reformed Robot.Toughness = 5
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard.Dragon Man, Reformed Robot = (absent)
