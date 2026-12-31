@@ -1,0 +1,40 @@
+# Witch Hunt with two opponents: "target opponent chosen at random gains control of this enchantment." The draw is fixed to the second
+# legal target, so Bot3 has it and takes the 4 damage in its own upkeep; Bot2 is passed over.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Witch Hunt
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Witch Hunt.Cast
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Battlefield = Witch Hunt
+[T3 Bot3.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 16
+Bot3.Battlefield = Witch Hunt

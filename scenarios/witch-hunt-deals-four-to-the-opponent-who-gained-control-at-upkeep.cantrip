@@ -1,0 +1,59 @@
+# Witch Hunt {4}{R}: "At the beginning of your upkeep, this enchantment deals 4 damage to you." Bot1 casts it on turn 9; at Bot1's end step
+# Bot2 gains control of it (the only opponent). On turn 10 it is Bot2's upkeep, so Bot2 takes 4 and Bot1 takes nothing.
+
+[Bot1 Deck]
+Witch Hunt
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Witch Hunt.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+[T10 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Witch Hunt
+Bot2.Life = 16
+Bot1.Life = 20
