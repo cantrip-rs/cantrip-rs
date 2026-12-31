@@ -2953,8 +2953,9 @@ pub struct GrantedWay {
     pub from: ZoneKind,
     /// The way casts cards from every player's graveyard, not the caster's own alone (CR 601.3, 404.1): "you may cast instant
     /// and sorcery spells from any graveyard" (The Great Work). Read only of a way `from` a graveyard that is a `permission`:
-    /// an ability a card in a graveyard is given (flashback, escape) lets its owner cast it, and `lands` are played from the
-    /// caster's own. `cost` is asked of each card whoever owns it, so it must say so itself if it leaves some out.
+    /// an ability a card in a graveyard is given (flashback, escape) lets its owner cast it. With `lands` it lets a land card in any
+    /// graveyard be played (Coram, the Undertaker).
+    /// `cost` is asked of each card whoever owns it, so it must say so itself if it leaves some out.
     pub any_graveyard: bool,
     /// The way also lets a land card in the graveyard be played (CR 305.1) rather than cast: `cost` is asked of the land
     /// card too, and any `Some` allows the play (the land has no cost). It uses the land drop, and the history marks the
