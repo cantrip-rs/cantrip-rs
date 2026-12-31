@@ -1,0 +1,60 @@
+# Crisis of Conscience with the tokens mode, cast on turn 11, destroys the 2/2 Knight token that Bot1's Battle Menu made on turn 9, and spares the nontoken Memnite and Ornithopter.
+
+[Bot1 Deck]
+Plains x6
+Battle Menu
+Crisis of Conscience
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Battle Menu.Cast
+Bot1.Modes(Attack)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Hand.Crisis of Conscience.Cast
+Bot1.Modes(Destroy all tokens)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Knight Token = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Crisis of Conscience; Battle Menu
