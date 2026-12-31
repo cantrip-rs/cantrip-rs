@@ -1,0 +1,49 @@
+# Cleric of Life's Bond: the enters trigger is for "another Cleric", so the Cleric's own entry gains nothing (T3, Bot1 stays at 20 and it
+# stays 2/2), and a non-Cleric creature entering (Memnite, T5) gains nothing either.
+
+[Bot1 Deck]
+Plains x2
+Swamp x2
+Cleric of Life's Bond x1
+Memnite x1
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cleric of Life's Bond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Cleric of Life's Bond.Power = 2
+Bot1.Battlefield.Memnite.Power = 1

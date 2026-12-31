@@ -1,0 +1,8 @@
+{
+  "name": "Cleric of Life's Bond",
+  "manaCost": "{W}{B}",
+  "type": "Creature — Vampire Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another Cleric you control enters, you gain 1 life.\nWhenever you gain life for the first time each turn, put a +1/+1 counter on this creature."
+}

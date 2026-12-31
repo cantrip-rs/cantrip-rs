@@ -1,0 +1,58 @@
+# Artificial Evolution makes Cleric of Life's Bond ask for another Construct instead of another Cleric (CR 612.1). Bot2's Memnite enters
+# and nothing happens; Bot1's Memnite enters, so Bot1 gains 1 life and that first gain of the turn puts a +1/+1 counter on the Cleric.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Cleric of Life's Bond
+Artificial Evolution
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cleric of Life's Bond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Cleric of Life's Bond)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cleric)
+Bot1.Modes(Construct)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Battlefield.Cleric of Life's Bond.Counters.PlusOnePlusOne = 1
