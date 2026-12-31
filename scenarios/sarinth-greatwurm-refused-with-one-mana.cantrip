@@ -1,0 +1,29 @@
+# Sarinth Greatwurm {4}{R}{G}: with one Island and one Black Lotus not activated (the pool is empty) the six-mana creature is refused.
+# Nothing enters, so no land-enters trigger can fire.
+
+[Bot1 Deck]
+Sarinth Greatwurm
+Black Lotus
+Black Lotus
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sarinth Greatwurm.Cast(Mana: short)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Island; Black Lotus
+Bot1.Hand = Sarinth Greatwurm; Black Lotus; Island; Island; Forest
+? Stack.Count = 0

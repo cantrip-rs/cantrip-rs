@@ -1,0 +1,62 @@
+# Sarinth Greatwurm 7/6 has trample: Bot2's Memnite (1/1, cast for {0} on turn 2) blocks it on turn 5. Lethal damage to the
+# Memnite is 1, so the other 6 damage goes to Bot2: 20 to 14. Without trample Bot2 would stay at 20.
+
+[Bot1 Deck]
+Sarinth Greatwurm
+Black Lotus
+Black Lotus
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Sarinth Greatwurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sarinth Greatwurm > Bot2)
+Bot2.Block(Memnite > Sarinth Greatwurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield = Plains
+Bot1.Life = 20
+? Stack.Count = 0
