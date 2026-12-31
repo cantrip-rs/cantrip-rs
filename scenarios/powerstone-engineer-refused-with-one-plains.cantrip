@@ -1,0 +1,25 @@
+# Powerstone Engineer {1}{W}: with one Plains (one mana) the creature spell is refused, so no Powerstone exists and the card stays in hand.
+
+[Bot1 Deck]
+Powerstone Engineer
+Plains
+Plains
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Powerstone Engineer.Cast(Mana: short)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Plains
+Bot1.Hand = Powerstone Engineer; Plains; Island; Island; Island; Island
+? Stack.Count = 0

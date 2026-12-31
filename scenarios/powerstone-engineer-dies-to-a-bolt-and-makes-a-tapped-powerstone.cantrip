@@ -1,0 +1,50 @@
+# Powerstone Engineer {1}{W} 2/1: "When this creature dies, create a tapped Powerstone token." Bot2's Lightning Bolt (3 damage)
+# kills it on Bot2's turn 4. The dies trigger makes one Powerstone under Bot1, the Engineer's controller, and it is tapped (CR 111.10h).
+
+[Bot1 Deck]
+Powerstone Engineer
+Plains
+Plains
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Powerstone Engineer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Powerstone Engineer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Plains; Plains; Powerstone Token
+Bot1.Battlefield.Powerstone Token.Tapped = true
+Bot1.Graveyard = Powerstone Engineer
+Bot2.Graveyard = Lightning Bolt
+? Stack.Count = 0
