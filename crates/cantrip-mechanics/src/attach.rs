@@ -808,7 +808,7 @@ fn living_weapon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// effect made more than one creature token of it, the ability's controller chooses which (Field-Tested Frying Pan's 2023-06-16
 /// ruling): two alike under Doubling Season, or Chatterfang's Squirrel, to which all the effect says of the token applies too
 /// (its 2021-06-18 ruling). None when the Equipment has left the battlefield or no creature token is there (CR 701.3b, 301.5c).
-/// Cori-Steel Cutter may attach to it, and Grip of Phyresis attaches the Equipment it targets; an Equipment that attaches itself
+/// Cori-Steel Cutter may attach to it, Grip of Phyresis attaches the Equipment it targets, and Ajani's Chosen may attach an Aura; an Equipment that attaches itself
 /// without a choice calls `attach_this_to_the_token`.
 pub fn the_token_to_equip(g: &mut dyn Game, item: &StackItem, equipment: ObjectId, made: &[ObjectId]) -> Result<Option<ObjectId>, Suspend> {
     if !targets::permanent(g, equipment) {
