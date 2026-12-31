@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, mana::your_unspent_red_mana, targets, triggers::THIS_DIES};
+use cantrip_mechanics::{effects, mana::your_unspent_mana_of, targets, triggers::THIS_DIES};
 use cantrip_oracle as oracle;
 
 const PAY: Question = Question::new(
@@ -30,6 +30,6 @@ pub static CARD: CardDef = CardDef {
         "When this creature dies, you may pay any amount of {R}. When you do, it deals that much damage to any target.",
     )],
     delayed: &[delayed_trigger(effects::damage_first_target_x, "When you do, it deals that much damage to any target.").targets(&[targets::ANY])],
-    mana_kept: &[your_unspent_red_mana],
+    mana_kept: &[your_unspent_mana_of::<{ Color::Red as usize }>],
     ..oracle::LEYLINE_TYRANT
 };

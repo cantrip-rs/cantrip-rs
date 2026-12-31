@@ -1545,6 +1545,24 @@ pub fn plus_one_counter_on_each_other_of_subtype_you_control<const SUBTYPE: u16>
     Ok(())
 }
 
+/// "Put a +1/+1 counter on each other creature you control. Those creatures gain [keywords] until end of turn." (CR 122.1a,
+/// 101.4, 608.2c, 611.2c): the creatures its controller controls as it resolves but the source get the counters together, and
+/// the next sentence affects those same creatures - none that enters later, and one the counter did not stay on still
+/// among them. `KEYWORDS` is a `Keywords` as `u128`. Spider-Man, Miles Morales (trample) and Dion, Bahamut's Dominant (flying)
+/// print it.
+pub fn plus_one_counter_on_each_other_creature_you_control_which_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let others: Vec<ObjectId> =
+        g.permanents_of(item.controller).into_iter().filter(|&id| id != item.object && g.chars(id).is(CardType::Creature)).collect();
+    counters_on_each(g, &others, CounterKind::PlusOne, 1);
+    g.end_sentence();
+    instruction(g, |g| {
+        for id in others {
+            g.add_effect(item.object, id, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+        }
+    });
+    Ok(())
+}
+
 /// "Put a +1/+1 counter on each other creature you control" as an ability's whole effect (CR 122.1, 101.4): the creatures its controller controls
 /// as it resolves but its source, together. Monica Rambeau and Web-Warriors print it; Guiding Hydra after removing its counter.
 pub fn plus_one_counter_on_each_other_creature_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

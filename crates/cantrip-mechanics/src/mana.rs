@@ -35,12 +35,13 @@ pub fn unspent(state: &GameState, player: PlayerId) -> u32 {
     state.player(player).pool.total() + state.restricted_of(player).map(|(_, pool)| pool.total()).sum::<u32>()
 }
 
-/// "You don't lose unspent red mana as steps and phases end" (CR 106.4, 500.5): the red mana of the permanent's controller,
+/// "You don't lose unspent [color] mana as steps and phases end" (CR 106.4, 500.5): that mana of the permanent's controller,
 /// restricted or not, stays in their pool while the permanent is on the battlefield; once it leaves, it is lost as the step or
-/// phase that is under way ends. "Red" is a color word, read through the permanent's words (CR 612.1, 612.2): a text change makes
-/// it another color's mana that is kept. A card's `mana_kept`: Electro, Assaulting Battery and Leyline Tyrant print it.
-pub fn your_unspent_red_mana(q: &dyn Query, asker: &Asker, player: PlayerId, mana: Mana) -> bool {
-    player == asker.controller && mana == q.words(asker.source).color(Color::Red).mana()
+/// phase that is under way ends. The color word is read through the permanent's words (CR 612.1, 612.2): a text change makes
+/// it another color's mana that is kept. `C` is a `Color as usize`. A card's `mana_kept`: Electro, Assaulting Battery, Leyline
+/// Tyrant and Ashling, Flame Dancer (red) and Omnath, Locus of Mana (green) print it.
+pub fn your_unspent_mana_of<const C: usize>(q: &dyn Query, asker: &Asker, player: PlayerId, mana: Mana) -> bool {
+    player == asker.controller && mana == q.words(asker.source).color(Color::ALL[C]).mana()
 }
 
 /// "Add one mana of any type that a land you control could produce" (CR 106.7, 106.1b): the type, chosen by the ability's

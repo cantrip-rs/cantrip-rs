@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, mana::your_unspent_red_mana, triggers::MAGECRAFT};
+use cantrip_mechanics::{effects, mana::your_unspent_mana_of, triggers::MAGECRAFT};
 use cantrip_oracle as oracle;
 
 /// "Discard a card, then draw a card. If this is the second time this ability has resolved this turn, Ashling deals 2 damage
@@ -18,7 +18,7 @@ fn dance(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     // "You don't lose unspent red mana as steps and phases end."
-    mana_kept: &[your_unspent_red_mana],
+    mana_kept: &[your_unspent_mana_of::<{ Color::Red as usize }>],
     abilities: &[triggered(
         MAGECRAFT,
         dance,

@@ -2402,6 +2402,19 @@ pub const fn ward_life_equal_to_power(text: &'static str) -> AbilityDef {
         .ward()
 }
 
+fn ward_experience_counters_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    // X is determined as the ward ability resolves, not as it triggers (CR 702.21b).
+    let experience = g.state().player(item.controller).experience();
+    ward_pay_mana_and_life(g, item, experience, 0)
+}
+
+/// Ward {X}, "where X is the number of experience counters you have" (CR 702.21a-b, 122.1): "Whenever this becomes the target of a
+/// spell or ability an opponent controls, counter it unless that player pays {X}." Minthara, Merciless Soul prints it.
+pub const fn ward_experience_counters(text: &'static str) -> AbilityDef {
+    triggered(when(EventMask::BECAME_TARGET, ward_matches), ward_experience_counters_effect, text)
+        .ward()
+}
+
 /// What ward's collect evidence cost asks the player whose spell or ability targeted (CR 118.12a, 701.59a): a payment,
 /// named after the ward permanent, as ward {N}'s is (`COUNTERED_UNLESS_PAID`).
 static WARD_COLLECT_EVIDENCE: WardWords = ward_words! {
@@ -3817,8 +3830,9 @@ pub fn each_upkeep(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
 }
 
 /// "At the beginning of each player's [step], that player ..." (CR 503.1a, 603.2): `step` began, in any player's turn; the
-/// ability is about the player whose turn it is (`StackItem::subject`), fixed as it triggers.
-fn each_players_step(q: &dyn Query, event: &Event, step: Step) -> Option<Fired> {
+/// ability is about the player whose turn it is (`StackItem::subject`), fixed as it triggers. Belbe, Corrupted Observer asks it
+/// of each postcombat main phase (CR 505.1a).
+pub fn each_players_step(q: &dyn Query, event: &Event, step: Step) -> Option<Fired> {
     match event {
         Event::StepBegan { step: began } if *began == step => Fired::about(Target::Player(q.state().turn.active)),
         _ => None,
