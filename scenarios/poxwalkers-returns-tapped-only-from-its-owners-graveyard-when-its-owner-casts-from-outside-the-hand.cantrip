@@ -1,0 +1,49 @@
+# "Whenever you cast a spell from anywhere other than your hand": Faithless Looting discards Poxwalkers; Mox Pearl cast from
+# hand does not bring it back, the Looting's flashback does, tapped. Bot2's own Poxwalkers, discarded at its cleanup, stays.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Black Lotus
+Faithless Looting
+Poxwalkers
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x7
+Poxwalkers
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Poxwalkers; Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Poxwalkers = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Poxwalkers.Tapped = True
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Poxwalkers.Keywords = Deathtouch
+Bot1.Battlefield.Poxwalkers.Tapped = True
+Bot1.Battlefield.Poxwalkers.Power = 3
+Bot2.Graveyard = Poxwalkers
+Bot2.Battlefield.Count = 0
