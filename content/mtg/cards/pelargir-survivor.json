@@ -1,0 +1,8 @@
+{
+  "name": "Pelargir Survivor",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Peasant",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.\n{5}{U}, {T}: Target player mills three cards. (They put the top three cards of their library into their graveyard.)"
+}

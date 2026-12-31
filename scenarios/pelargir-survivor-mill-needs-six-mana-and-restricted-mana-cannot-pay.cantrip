@@ -1,0 +1,57 @@
+# Pelargir Survivor's second ability costs {5}{U} and {T} and mills the target player three cards (CR 701.17a). Its first ability's mana
+# pays only for instant and sorcery spells (CR 106.6), so it pays for no ability: on turn 9 five Islands and the {U} of a second Pelargir
+# Survivor make six mana, and the first one's mill is refused. On turn 11 six Islands pay for it: Bot2, who
+# plays no lands and has discarded five cards, has eight in the graveyard after.
+
+[Bot1 Deck]
+Island x5
+Pelargir Survivor
+Pelargir Survivor
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Pelargir Survivor.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Pelargir Survivor.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Battlefield.Pelargir Survivor#2.Activate(Ability: Add; Color: Blue)
+! Bot1.Battlefield.Pelargir Survivor#1.Activate(Ability: mills; Bot2; Cost: short)
+[T11 Bot1.Main1]
+? Bot2.Graveyard.Count = 5
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Battlefield.Island#6.Activate
+Bot1.Battlefield.Pelargir Survivor#1.Activate(Ability: mills; Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot2.Graveyard.Count = 8
