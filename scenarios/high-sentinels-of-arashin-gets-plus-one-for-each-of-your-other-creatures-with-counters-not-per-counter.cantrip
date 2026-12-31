@@ -1,0 +1,76 @@
+# High Sentinels of Arashin gets +1/+1 for each OTHER creature Bot1 controls with a +1/+1 counter, not for each counter (the ruling).
+# Bot1's Crimson Kobolds (a creature that is no artifact) has none on turn 3 (Sentinels 3/4), gets one on turn 5 (4/5), then a second on turn 7: it has 2
+# counters, but it is still one creature, so Sentinels stays 4/5. The turn 3 activation is refused with only three mana ({3}{W} needs
+# four).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+High Sentinels of Arashin
+Crimson Kobolds
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.High Sentinels of Arashin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.High Sentinels of Arashin.Power = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield.High Sentinels of Arashin.Activate(Target: Bot1.Battlefield.Crimson Kobolds; Mana: short)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.High Sentinels of Arashin.Activate(Target: Bot1.Battlefield.Crimson Kobolds)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crimson Kobolds.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.High Sentinels of Arashin.Power = 4
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.High Sentinels of Arashin.Activate(Target: Bot1.Battlefield.Crimson Kobolds)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crimson Kobolds.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Crimson Kobolds.Power = 2
+Bot1.Battlefield.High Sentinels of Arashin.Power = 4
+Bot1.Battlefield.High Sentinels of Arashin.Toughness = 5

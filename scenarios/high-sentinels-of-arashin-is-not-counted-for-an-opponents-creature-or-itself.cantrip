@@ -1,0 +1,70 @@
+# High Sentinels of Arashin counts only OTHER creatures Bot1 controls. On turn 5 its ability puts a counter on Bot2's Memnite: that
+# is an opponent's creature, so Sentinels stays 3/4. On turn 7 it puts a counter on itself: it is left out of its own count, so
+# it is 4/5 (its base plus its one counter), not 5/6.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+High Sentinels of Arashin
+Memnite
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.High Sentinels of Arashin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.High Sentinels of Arashin.Activate(Target: Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.High Sentinels of Arashin.Power = 3
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.High Sentinels of Arashin.Activate(Target: Bot1.Battlefield.High Sentinels of Arashin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.High Sentinels of Arashin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.High Sentinels of Arashin.Power = 4
+Bot1.Battlefield.High Sentinels of Arashin.Toughness = 5
+Bot1.Battlefield.High Sentinels of Arashin.Keywords = Flying
+Bot1.Battlefield.High Sentinels of Arashin.Types = Creature

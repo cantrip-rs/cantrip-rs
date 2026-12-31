@@ -1,0 +1,11 @@
+{
+  "name": "High Sentinels of Arashin",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nThis creature gets +1/+1 for each other creature you control with a +1/+1 counter on it.\n{3}{W}: Put a +1/+1 counter on target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
