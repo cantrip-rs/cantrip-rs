@@ -1,0 +1,8 @@
+{
+  "name": "Savvy Trader",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Citizen",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, exile target permanent card from your graveyard. You may play that card for as long as it remains exiled.\nSpells you cast from anywhere other than your hand cost {1} less to cast."
+}

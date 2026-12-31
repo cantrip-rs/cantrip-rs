@@ -1,0 +1,55 @@
+# Savvy Trader ({3}{G}) makes spells cast from outside the hand cost {1} less (only generic mana). Turn 1 Bot1 casts Grizzly Bears with two
+# Moxen. Bot2's Lightning Bolt kills it on turn 2, so it is the only permanent card in Bot1's graveyard. On turn 3 Bot1 plays its Forest and
+# taps four Moxen for the Trader; the enters trigger exiles the Bears. Bot1 keeps one Forest untapped: the Bears costs {1}{G} in exile
+# without the reduction (not payable with one mana), and {G} with it (payable).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Grizzly Bears
+Savvy Trader
+Forest
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Savvy Trader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+Bot1.Battlefield.Forest.Activate
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savvy Trader.Power = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
