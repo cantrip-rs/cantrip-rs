@@ -1,0 +1,48 @@
+# Foot Chopper, same setup as the accept scenario: the Ninja (power 1, flying) hits Bot2 on turn 3 (20 -> 19). Bot1 declines the "may"
+# (CR 608.2d), so the Ninja stays on the battlefield with the Equipment still attached and nothing is drawn (CR 121.1: no sacrifice,
+# no draw). Hand: 7 - 3 casts = 4, +1 turn-3 draw = 5. Library 10 -> 9. Battlefield: Mox Jet, Mox Sapphire, Foot Chopper, Ninja Token.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Foot Chopper
+Forest
+Grizzly Bears
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Foot Chopper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ninja Token > Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 9
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Ninja Token.Power = 1
+Bot1.Battlefield.Foot Chopper.AttachedTo = Ninja Token

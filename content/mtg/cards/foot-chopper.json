@@ -1,0 +1,6 @@
+{
+  "name": "Foot Chopper",
+  "manaCost": "{1}{B}",
+  "type": "Artifact — Equipment",
+  "oracleText": "When this Equipment enters, create a 1/1 black Ninja creature token, then attach this Equipment to it.\nEquipped creature has flying.\nWhenever equipped creature deals combat damage to a player, you may sacrifice it. If you do, draw cards equal to its power.\nEquip {2}"
+}

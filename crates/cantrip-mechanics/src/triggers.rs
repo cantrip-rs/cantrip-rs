@@ -6238,8 +6238,8 @@ pub const ENCHANTED_CREATURE_DEALS_DAMAGE: Trigger = when_asked(EventMask::DAMAG
 
 /// "Whenever enchanted creature deals combat damage to a player" (CR 510.2, 603.2c): more than 0 combat damage from the
 /// permanent the source is attached to, whoever controls either. The creature is the trigger's subject, "it" and "its
-/// controller", fixed as it triggers, so the source moving afterwards changes nothing. Breath of Fury and Celestial Mantle
-/// print it.
+/// controller", fixed as it triggers, so the source moving afterwards changes nothing. Breath of Fury, Celestial Mantle
+/// and Foot Chopper ("equipped creature", "it") print it.
 pub fn enchanted_creature_deals_combat_damage_to_player(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::Damage { source: dealer, target: Target::Player(_), amount, kind, .. }

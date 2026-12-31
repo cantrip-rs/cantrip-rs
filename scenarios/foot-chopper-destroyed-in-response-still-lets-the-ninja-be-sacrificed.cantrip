@@ -1,0 +1,52 @@
+# Foot Chopper: the Ninja hits Bot2 (20 -> 19), and Bot2 destroys Foot Chopper with Disenchant with the ability on the stack. "It" is the
+# creature that dealt the damage: Bot1 may still sacrifice the Ninja, and draws a card for its power of 1. Hand: 7 - 3 cast + 1 drawn on
+# turn 3 + 1 = 6.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Foot Chopper
+Forest
+Grizzly Bears
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Island
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Foot Chopper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ninja Token > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Foot Chopper)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Foot Chopper
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 8
+Bot1.Battlefield = Mox Jet; Mox Sapphire
