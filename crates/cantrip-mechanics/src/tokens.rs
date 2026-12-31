@@ -550,6 +550,13 @@ pub static JUNK: CardDef = CardDef {
     ..token!(Junk)
 };
 
+/// "Create a Junk token" (CR 111.10t) as an effect: the resolving object's controller makes it. Dogmeat, Ever Loyal, Thrill-Kill
+/// Disciple, Duchess, Wayward Tavernkeep and Junk Jet print it.
+pub fn create_a_junk_token(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create_by_rule(g, item.controller, &JUNK, 1, false)?;
+    Ok(())
+}
+
 /// A colorless Food artifact token with "{2}, {T}, Sacrifice this token: You gain 3 life." (CR 111.10b). Generous Ent
 /// and Oko, Thief of Crowns create it.
 pub static FOOD: CardDef = CardDef {
