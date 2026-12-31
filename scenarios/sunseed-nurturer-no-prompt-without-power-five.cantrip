@@ -1,0 +1,51 @@
+# Sunseed Nurturer: at Bot1's end step on turn 7 it controls Sunseed Nurturer (1/1), Alpine Grizzly (4/2) and Consulate Dreadnought, a
+# Vehicle that is not a creature (7/11), and Bot2 controls a Juggernaut (5/3). Power 4 is not 5, the Vehicle is no creature and Bot2's
+# creature is not Bot1's, so the ability does not trigger (CR 603.4): the stack is empty in the end step and Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains x3
+Forest
+Sunseed Nurturer
+Alpine Grizzly
+Consulate Dreadnought
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Juggernaut
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Consulate Dreadnought.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Sunseed Nurturer.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Juggernaut.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+[T7 Bot1.End]
+? Turn = 7
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Battlefield.Consulate Dreadnought.Types = Artifact
+Bot2.Battlefield.Juggernaut.Power = 5

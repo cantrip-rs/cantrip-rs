@@ -1,0 +1,38 @@
+# Sunseed Nurturer's "{T}: Add {C}" makes colorless mana (CR 106.1b): on turn 3 Bot1 taps it and a Plains for Spatial Contortion
+# ({1}{C}), whose {C} no Plains can pay, and Bot2's Alpine Grizzly (4/2) dies to the -3 toughness.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Sunseed Nurturer
+Spatial Contortion
+Plains x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Alpine Grizzly
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sunseed Nurturer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sunseed Nurturer.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Spatial Contortion.Cast(Bot2.Battlefield.Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sunseed Nurturer.Tapped = true
+Bot1.Graveyard = Spatial Contortion; Black Lotus
+Bot2.Graveyard = Alpine Grizzly; Black Lotus

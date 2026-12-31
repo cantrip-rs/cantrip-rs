@@ -1,0 +1,51 @@
+# Sunseed Nurturer's "if you control a creature with power 5 or greater" is asked again on resolution (CR 603.4). With Juggernaut in
+# play the ability triggers at Bot1's end step; Bot2's Unsummon returns Juggernaut to hand in response, so Bot1 is not asked and stays at 20.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Sunseed Nurturer
+Juggernaut
+Plains
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sunseed Nurturer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Juggernaut.Cast
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Juggernaut)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Hand.Juggernaut.Power = 5
