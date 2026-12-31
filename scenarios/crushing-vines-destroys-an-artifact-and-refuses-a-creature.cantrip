@@ -1,0 +1,56 @@
+# Crushing Vines, second mode: "Destroy target artifact." Bot2's Mox Sapphire is destroyed. Bot2's Storm Crow is a creature, not an
+# artifact, so it is refused for this mode, and it survives.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Memnite
+Crushing Vines
+Island x15
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Storm Crow
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crushing Vines.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Storm Crow)
+Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Island; Storm Crow
+Bot2.Graveyard = Mox Sapphire
+Bot1.Battlefield = Memnite; Mox Pearl; Mox Jet
+Bot1.Graveyard = Crushing Vines; Black Lotus
+Stack.Count = 0
