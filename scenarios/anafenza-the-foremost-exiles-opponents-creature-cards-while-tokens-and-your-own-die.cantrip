@@ -1,0 +1,71 @@
+# Bot2's Memnite, killed, and its Ornithopter, discarded, are exiled (CR 614.1a); the Island discarded with it is no creature card. Blood
+# Artist sees only what died: Bot2's Goblin token, which is no card, and Bot1's own Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Anafenza, the Foremost
+Blood Artist
+Black Lotus
+Arc Lightning
+Memnite
+Mind Rot
+Mountain x15
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Memnite
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Anafenza, the Foremost.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Arc Lightning.Cast
+Bot1.Divide(Bot1.Battlefield.Memnite: 1; Bot2.Battlefield.Memnite: 1; Bot2.Battlefield.Goblin Token: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Exile = Memnite
+? Bot1.Graveyard = Memnite; Arc Lightning; Black Lotus
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mind Rot.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter; Island)
+
+[Expect]
+Turn = 5
+Exile = Memnite; Ornithopter
+Bot2.Graveyard = Island; Dragon Fodder; Black Lotus
