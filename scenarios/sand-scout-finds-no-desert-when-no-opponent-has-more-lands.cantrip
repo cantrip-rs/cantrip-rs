@@ -1,0 +1,37 @@
+# Sand Scout: the enters trigger has the intervening "if an opponent controls more lands than you". Cast on turn 1, both players have no
+# land (0 is not more than 0), so the condition is false and the trigger is never put on the stack. The Desert stays in the library
+# (position 8, past the seven-card opening hand), so Bot1's battlefield is exactly Mox Pearl, Mox Sapphire and Sand Scout.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Sand Scout
+Island
+Island
+Island
+Island
+Desert
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sand Scout.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Sand Scout
+Bot1.Battlefield.Sand Scout.Power = 2
+Bot1.Battlefield.Sand Scout.Toughness = 2
