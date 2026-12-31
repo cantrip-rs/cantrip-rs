@@ -1,0 +1,66 @@
+# Ramses under Artificial Evolution (Assassin to Rat, CR 612): Muck Rats gets +1/+1, attacks Bot2, and Bot2 losing to that combat
+# damage wins Bot1 the game.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Ramses, Assassin Lord
+Muck Rats
+Artificial Evolution
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Life]
+Bot2: 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ramses, Assassin Lord.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Muck Rats.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Artificial Evolution.Cast(Ramses, Assassin Lord)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Rat)
+? Bot1.Battlefield.Muck Rats.Power = 2
+Bot1.Attack(Muck Rats > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Result = Bot1 won
+Bot3.Life = 20
