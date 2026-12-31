@@ -1,0 +1,50 @@
+# False Dawn: until end of turn every spell and ability its controller controls that would add colored mana adds that much white mana
+# instead (CR 614.1a), and white mana may be spent as though it were mana of any color (CR 609.4b). {W} pays Dark Ritual's {B}, and the
+# Ritual - a spell, nothing tapped - adds {W}{W}{W}. Mox Jet adds {W}; two white cast Bog Initiate, whose "{1}: Add {B}", an ability
+# without {T}, turns one {W} into another. {W} then pays Shock's {R}. The effect changes no permanent's color (ruling), and the card is
+# drawn as False Dawn resolves.
+
+[Bot1 Deck]
+Black Lotus
+False Dawn
+Dark Ritual
+Mox Jet
+Bog Initiate
+Shock
+Island
+Opt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.False Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Bog Initiate; Dark Ritual; Island; Mox Jet; Opt; Shock
+? Bot1.Mana = {W}
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}{W}{W}
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{W}{W}{W}
+Bot1.Hand.Bog Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bog Initiate.Colors = Black
+? Bot1.Mana = {W}{W}
+Bot1.Battlefield.Bog Initiate.Activate
+? Bot1.Mana = {W}{W}
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield = Bog Initiate; Mox Jet

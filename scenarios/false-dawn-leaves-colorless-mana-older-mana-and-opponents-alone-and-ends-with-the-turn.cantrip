@@ -1,0 +1,60 @@
+# False Dawn changes only colored mana that its controller's spells and abilities add from then on. The {B} Mox Jet added before stays
+# black, and is not white mana: it can't pay Shock's {R}, which the {W} of a Mox Sapphire tapped after it can. Sol Ring still adds
+# {C}{C}. Bot2's Mox Ruby still adds {R}. On Bot1's next turn the effect is over: Mox Sapphire adds {U}, which can't pay {R},
+# and neither can the {W} of a Plains.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Sapphire
+Sol Ring
+False Dawn
+Shock
+Shock
+Plains
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.False Dawn.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+! Bot1.Hand.Shock.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{B}
+Bot1.Hand.Shock.Cast(Bot2)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+? Bot2.Mana = {R}
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana = {C}{C}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}{U}
+! Bot1.Hand.Shock.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot2.Life = 18
