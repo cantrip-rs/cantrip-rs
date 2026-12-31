@@ -1,0 +1,55 @@
+# Price of Knowledge ({6}{B} enchantment): "Players have no maximum hand size. At the beginning of each opponent's upkeep, this enchantment
+# deals damage to that player equal to the number of cards in that player's hand." Turn 1 Bot1 casts it with four Moxen, its Black Lotus
+# and an Island (eight mana). Bot2 has seven cards in hand at the start of its turn 2 upkeep, before its draw, so it takes 7 (20 to 13).
+# Bot1 is never an opponent of itself, so its life stays 20 (CR 503.1a, 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Price of Knowledge
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Price of Knowledge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 13
+? Bot1.Life = 20
+
+[Expect]
+Bot2.Life = 13
+Bot1.Life = 20
