@@ -1,0 +1,8 @@
+{
+  "name": "Prismari Pianist",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Djinn Bard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast an instant or sorcery spell, create a 1/1 blue and red Elemental creature token. If that spell's mana value is 5 or greater, create three of those tokens instead."
+}

@@ -1,0 +1,47 @@
+# Prismari Pianist: mana value 4 is still below 5, so one Elemental. Turn 1 as before. Turn 3: Black Lotus (green, GGG) plus Mox Sapphire
+# pay Claws of Wirewood (sorcery {3}{G}, mana value 4). Claws deals 3 to each player and to each creature with flying (none), so Bot2 and
+# Bot1 both go 20 -> 17 and the Pianist is untouched.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mountain
+Black Lotus
+Prismari Pianist
+Claws of Wirewood
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prismari Pianist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Claws of Wirewood.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Battlefield.Prismari Pianist.Power = 2
+Bot1.Battlefield.Elemental Token.Power = 1
+Bot1.Battlefield.Elemental Token#2 = (absent)
