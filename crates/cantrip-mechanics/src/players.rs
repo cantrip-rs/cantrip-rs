@@ -303,3 +303,22 @@ pub fn with_more_than_each_other(q: &dyn Query, count: impl Fn(PlayerId) -> i64)
     let leader = q.state().apnap().max_by_key(|&p| count(p))?;
     q.state().apnap().all(|p| p == leader || count(p) < count(leader)).then_some(leader)
 }
+
+/// The one player with more life than each other player.
+fn life_leader(q: &dyn Query) -> Option<PlayerId> {
+    with_more_than_each_other(q, |p| i64::from(q.state().player(p).life))
+}
+
+/// "If a player has more life than each other player", an intervening "if" (CR 603.4). Ghazbán Ogre and Wild Dogs print it.
+pub fn has_life_leader(q: &dyn Query, _: &Asker) -> bool {
+    life_leader(q).is_some()
+}
+
+/// "The player with the most life gains control of this creature" with no duration (CR 611.2a), after `has_life_leader`: whoever has
+/// the most as the ability resolves. Ghazbán Ogre and Wild Dogs print it.
+pub fn life_leader_gains_control_of_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(leader) = life_leader(g) {
+        g.gain_control(item.object, item.object, leader, Duration::Indefinite);
+    }
+    Ok(())
+}

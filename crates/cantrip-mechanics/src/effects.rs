@@ -115,6 +115,28 @@ pub fn target_opponent_gains_control_of_target(g: &mut dyn Game, item: &StackIte
     Ok(())
 }
 
+/// "Target [player] gains control of this [permanent]" with no duration (CR 611.2a, 613.1b): the player in the first target slot takes
+/// the source. Nothing if that player is no longer a legal target (CR 608.2b), and a source that has left the battlefield is
+/// nobody's to take (CR 400.7). Jinxed Idol, Jinxed Ring, Measure of Wickedness, Crown of Doom, Sleeper Agent, Goblin Cadets, Witch
+/// Hunt, Witch Engine and Avarice Amulet print it.
+pub fn target_player_gains_control_of_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.gain_control(item.object, item.object, player, Duration::Indefinite);
+    }
+    Ok(())
+}
+
+/// "That [object]'s controller gains control of this [permanent]" with no duration (CR 611.2a, 608.2h), of the object the trigger is
+/// about: whoever controls it as the ability resolves, or controlled it last if it has left. Contested War Zone (a creature) and
+/// Crag Saurian (a source) print it.
+pub fn subjects_controller_gains_control_of_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(id) = item.subject.object() {
+        let controller = g.controller(id);
+        g.gain_control(item.object, item.object, controller, Duration::Indefinite);
+    }
+    Ok(())
+}
+
 /// "You may choose new targets for target spell" (CR 115.7d-f), or "for target spell or ability", or "You may change any targets of"
 /// one (CR 115.7c), the first target being it: the resolving spell's controller may leave any of its targets as they are, even illegal
 /// ones, or change them to legal ones, only the final set being judged; a division stays as it was. Redirect, Deflecting Swat,
