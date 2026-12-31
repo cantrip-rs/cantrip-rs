@@ -1,0 +1,8 @@
+{
+  "name": "Wolfbriar Elemental",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Multikicker {G} (You may pay an additional {G} any number of times as you cast this spell.)\nWhen this creature enters, create a 2/2 green Wolf creature token for each time it was kicked."
+}
