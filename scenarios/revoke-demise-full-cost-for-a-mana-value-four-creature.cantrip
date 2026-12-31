@@ -1,0 +1,79 @@
+# Revoke Demise: no reduction for a creature card of mana value 4 (Hill Giant, {3}{R}). Two players. Bot1 casts Hill Giant on T7 with four
+# lands; Bot2 Lightning Bolts it on T8. On T9 Bot1 has four lands before its land drop: the full cost {4}{B} is five, so the cast is refused
+# for want of mana. After the Swamp drop, five lands pay the full cost. Hill Giant returns as a 3/3 and Bot1 gains 2, to 22.
+
+[Bot1 Deck]
+Hill Giant x1
+Revoke Demise x1
+Mountain x4
+Swamp x6
+
+[Bot2 Deck]
+Lightning Bolt x2
+Mountain x5
+Island x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Hand.Revoke Demise.Cast(Bot1.Graveyard.Hill Giant; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Revoke Demise.Cast(Bot1.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Graveyard = Revoke Demise
