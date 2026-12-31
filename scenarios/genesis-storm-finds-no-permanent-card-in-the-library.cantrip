@@ -1,0 +1,42 @@
+# A library of lands and Lightning Bolts holds no nonland permanent card: Genesis Storm reveals all of it, asks nothing and puts it back.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Gleemox x6
+Genesis Storm
+Forest x2
+Lightning Bolt x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Genesis Storm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Library.Count = 4
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Genesis Storm
