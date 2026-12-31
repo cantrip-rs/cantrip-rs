@@ -692,6 +692,10 @@ const INERT: &[(&str, &str)] = &[
         "its power effect counts the party of its controller, and the synthetic boards hold no Cleric, Rogue, Warrior or Wizard; its scenarios show +1/+0 for each creature in the party",
     ),
     (
+        "Jubilant Skybonder (Spells your opponents cast",
+        "the ability it gives is only a mark that its cost change looks for, so its own effect writes nothing on any object; its scenarios show the {2} more for each creature with it that an opponent's spell targets, and none for a creature without flying",
+    ),
+    (
         "Crown of Skemfar",
         "its effect counts the Elves its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Elf it controls, as one more arrives, and none for an opponent's Elf",
     ),
