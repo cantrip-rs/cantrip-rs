@@ -1,0 +1,41 @@
+# Zimone, Quandrix Prodigy: Bot1 declines the "may" of its {1}, {T} ability on turn 3. Nothing comes onto the battlefield, and the Forest
+# stays in hand; the hand is the Forest and the turn-3 draw (Island) plus the Island from turn 1, three cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Zimone, Quandrix Prodigy
+Forest
+Island x22
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zimone, Quandrix Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Zimone, Quandrix Prodigy.Activate(Ability: {1})
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3

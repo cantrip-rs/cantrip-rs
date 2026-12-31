@@ -1,0 +1,42 @@
+# Zimone, Quandrix Prodigy ({G}{U}, 1/2): cast on turn 1 with Black Lotus (green) and Mox Sapphire, then on turn 3 its {1}, {T} ability (paid
+# by Mox Emerald) puts the Forest from Bot1's hand onto the battlefield tapped. Bot1's hand is then Island and the turn-3 draw, two cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Zimone, Quandrix Prodigy
+Forest
+Island x22
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zimone, Quandrix Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Zimone, Quandrix Prodigy.Activate(Ability: {1})
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand.Count = 2
