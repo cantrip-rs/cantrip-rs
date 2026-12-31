@@ -1,0 +1,76 @@
+# Glint-Eye Nephilim: "{1}, Discard a card: Glint-Eye Nephilim gets +1/+1 until end of turn." On turn 3 Bot1 pays {1} (Mox Emerald) and
+# discards Plains, so Glint is a 3/3 and deals 3 combat damage (Bot2 20 to 17); Bot1 draws 3 (CR 118.3, 510.2, 121.1). On turn 5
+# the +1/+1 has worn off and Glint is a 2/2 again (CR 514.2).
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Emerald
+Glint-Eye Nephilim
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glint-Eye Nephilim.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Glint-Eye Nephilim.Activate
+Bot1.Choose(Plains)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glint-Eye Nephilim.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Glint-Eye Nephilim > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Glint-Eye Nephilim.Power = 2
+Bot1.Battlefield.Glint-Eye Nephilim.Toughness = 2
