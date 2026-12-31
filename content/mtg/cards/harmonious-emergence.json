@@ -1,0 +1,6 @@
+{
+  "name": "Harmonious Emergence",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land you control\nEnchanted land is a 4/5 green Spirit creature with vigilance and haste. It's still a land.\nIf enchanted land would be destroyed, instead sacrifice this Aura and that land gains indestructible until end of turn."
+}
