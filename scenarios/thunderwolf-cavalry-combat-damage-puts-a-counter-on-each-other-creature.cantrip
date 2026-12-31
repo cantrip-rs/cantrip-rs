@@ -1,0 +1,51 @@
+# Thunderwolf Cavalry {4}{W} 4/4 first strike: "Whenever this creature deals combat damage to a player, put a +1/+1 counter on each
+# other creature you control." Turn 1 Bot1 pays five mana (Black Lotus red, Mox Sapphire, Plains) and casts it, then Ornithopter.
+# On turn 3 the Cavalry attacks an empty board: 4 damage (Bot2 at 16), and only the Ornithopter gets the counter, not the Cavalry.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Sapphire
+Thunderwolf Cavalry
+Ornithopter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thunderwolf Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thunderwolf Cavalry > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Thunderwolf Cavalry.Power = 4
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Thunderwolf Cavalry.Keywords = FirstStrike
