@@ -1,0 +1,39 @@
+# Keen Duelist's upkeep trigger with Bot2's library empty: Bot2 reveals nothing (CR 701.20), so Bot1 loses no life for it, while Bot2
+# loses 2 for Bot1's revealed Grizzly Bears (20 to 18). Bot2's eight-card deck is all in hand or drawn by turn 3, so its library is empty
+# when the trigger resolves (Bot2 plays an Island on turn 2 to keep its hand at seven). Bot1 gets the Grizzly Bears into hand; Bot2 gets nothing.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Keen Duelist
+Swamp
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Swamp x10
+
+[Bot2 Deck]
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Keen Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Hand.Count = 7
