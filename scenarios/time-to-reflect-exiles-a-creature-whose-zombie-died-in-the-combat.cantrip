@@ -1,0 +1,50 @@
+# Bot1's Zombie Cannibal (1/1) attacks beside Savannah Lions and dies to its blocker, Bot2's Dune Beetle (1/4). In the second main phase Time to
+# Reflect still exiles that blocker: it blocked a Zombie this turn. Bot1's own Lions, which nothing blocked, are refused.
+
+[Bot1 Deck]
+Gleemox x3
+Zombie Cannibal
+Savannah Lions
+Time to Reflect
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Dune Beetle
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Zombie Cannibal.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Hand.Dune Beetle.Cast
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zombie Cannibal; Savannah Lions)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Dune Beetle > Zombie Cannibal)
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Zombie Cannibal
+? Bot2.Battlefield.Dune Beetle.Damage = 1
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+! Bot1.Hand.Time to Reflect.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Hand.Time to Reflect.Cast(Bot2.Battlefield.Dune Beetle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Dune Beetle
+Bot1.Battlefield.Savannah Lions.Tapped = true
+Bot2.Battlefield = Gleemox; Gleemox
