@@ -1,0 +1,27 @@
+# Blood Servitor {3}: Artifact Creature — Construct 2/2. "When this creature enters, create a Blood token."
+# Black Lotus pays exactly {3}, so the pool is empty after the cast. Both players pass to resolve the creature
+# spell, then both pass to resolve the enters trigger: the result is one Blood token beside one Servitor.
+
+[Bot1 Deck]
+Blood Servitor
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blood Servitor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Blood Servitor; Blood Token
+? Stack.Count = 0
