@@ -1,0 +1,6 @@
+{
+  "name": "Fire of Orthanc",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact or land. Creatures without flying can't block this turn."
+}
