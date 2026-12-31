@@ -1,0 +1,32 @@
+# Curry Favor with two Knights on Bot1's side and Memnite beside them: X is 2, so Bot1 gains 2 life once and each of its two opponents loses 2.
+
+[Bot1 Deck]
+Black Lotus x2
+Agent of Stromgald x2
+Memnite
+Smitten Swordmaster
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Agent of Stromgald.Cast
+Bot1.Hand.Agent of Stromgald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Smitten Swordmaster.Cast(Ability: Curry Favor)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Exile = Smitten Swordmaster
