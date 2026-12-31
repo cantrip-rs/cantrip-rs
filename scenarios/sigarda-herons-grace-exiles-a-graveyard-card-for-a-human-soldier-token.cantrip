@@ -1,0 +1,59 @@
+# Sigarda, Heron's Grace: Bot1's Lightning Bolt goes to the graveyard (it hits Bot2 for 3). Then {2}, exile that card from the graveyard
+# makes a 1/1 white Human Soldier token, which Sigarda gives hexproof (CR 702.11b). Bot2 is at 17 after the Bolt. Forest and Plains
+# pay for the ability; Bot1 ends with three lands, three moxes, Sigarda and the token.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Forest
+Plains
+Sigarda, Heron's Grace
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sigarda, Heron's Grace.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sigarda, Heron's Grace.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Human Soldier Token.Power = 1
+? Bot1.Battlefield.Human Soldier Token.Toughness = 1
+? Bot1.Battlefield.Human Soldier Token.Colors = White
+? Bot1.Battlefield.Human Soldier Token.Keywords = Hexproof
+? Bot1.Exile.Lightning Bolt.Colors.Count = 1
+? Bot1.Battlefield.Count = 8
