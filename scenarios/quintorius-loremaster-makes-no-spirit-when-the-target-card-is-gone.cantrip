@@ -1,0 +1,42 @@
+# Quintorius, Loremaster's end-step trigger targets the Lightning Bolt in Bot1's graveyard. With the trigger on the stack Bot1 exiles
+# its graveyard with Tormod's Crypt: the only target is gone, so the whole ability does nothing and there is no Spirit (CR 608.2b).
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Tormod's Crypt
+Lightning Bolt
+Quintorius, Loremaster
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Quintorius, Loremaster.Cast
+[Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Spirit Token = (absent)
