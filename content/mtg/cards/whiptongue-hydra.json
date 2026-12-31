@@ -1,0 +1,11 @@
+{
+  "name": "Whiptongue Hydra",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Lizard Hydra",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Reach\nWhen this creature enters, destroy all creatures with flying. Put a +1/+1 counter on this creature for each creature destroyed this way.",
+  "keywords": [
+    "Reach"
+  ]
+}
