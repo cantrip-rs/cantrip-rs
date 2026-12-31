@@ -1,0 +1,59 @@
+# Lacerate Flesh: 4 damage to a creature already dealt damage this turn. Bot1's Shock deals 2 to Bot2's Serra Angel (4/4), so 2 more is lethal
+# and 2 of Lacerate Flesh's 4 is excess (CR 120.4a and the 2021-11-19 ruling): two Blood tokens. By toughness alone there would be none.
+
+[Bot1 Deck]
+Lacerate Flesh
+Shock
+Black Lotus
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Serra Angel
+Black Lotus
+Mox Pearl
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serra Angel.Damage = 2
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lacerate Flesh.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Mox Pearl; Mox Jet
+Bot1.Battlefield = Mountain; Mountain; Mox Ruby; Blood Token; Blood Token
