@@ -1,0 +1,47 @@
+# Darksteel Juggernaut ({5}): power and toughness are each the number of artifacts you control, and it is itself an artifact, so
+# alone it is 1/1 (CR 604.3, 613.4a). Cast on turn 9 with five Mountains; six permanents at the end.
+
+[Bot1 Deck]
+Darksteel Juggernaut
+Mountain x6
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Darksteel Juggernaut.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Darksteel Juggernaut.Power = 1
+Bot1.Battlefield.Darksteel Juggernaut.Toughness = 1
+Bot1.Battlefield.Darksteel Juggernaut.Keywords = Indestructible
+Bot1.Battlefield.Count = 6

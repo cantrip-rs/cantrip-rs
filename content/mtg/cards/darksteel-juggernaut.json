@@ -1,0 +1,11 @@
+{
+  "name": "Darksteel Juggernaut",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Juggernaut",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Indestructible\nDarksteel Juggernaut's power and toughness are each equal to the number of artifacts you control.\nThis creature attacks each combat if able.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

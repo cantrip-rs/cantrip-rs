@@ -1,0 +1,53 @@
+# Darksteel Juggernaut attacks each combat if able (CR 508.1d): on turn 11, with the Juggernaut its only creature, Bot1 declaring
+# no attackers is refused, and the Juggernaut attacks Bot2 for its power of 1 (only itself is an artifact). Bot2 has no creatures,
+# so Bot2 drops from 20 to 19 life and the Juggernaut is tapped.
+
+[Bot1 Deck]
+Darksteel Juggernaut
+Mountain x5
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Darksteel Juggernaut.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darksteel Juggernaut.Power = 1
+[T11 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Darksteel Juggernaut > Bot2)
+[T11 Bot1.Main2]
+
+[Expect]
+Turn = 11
+Bot2.Life = 19
+Bot1.Battlefield.Darksteel Juggernaut.Power = 1
+Bot1.Battlefield.Darksteel Juggernaut.Tapped = true
