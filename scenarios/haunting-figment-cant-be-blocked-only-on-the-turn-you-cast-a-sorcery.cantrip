@@ -1,0 +1,63 @@
+# Haunting Figment (2/1 vigilance, {1}{U}; can't be blocked while you've cast an instant or sorcery this turn).
+# T3: Figment is cast with Island#1 and Island#2. T5: Divination (a sorcery) is cast, then Figment attacks and the Ornithopter
+# cannot block it. T7: no spell was cast this turn, so the Ornithopter blocks it.
+[Bot1 Deck]
+Haunting Figment
+Divination
+Island x5
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Haunting Figment.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Haunting Figment.Power = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Divination.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Haunting Figment > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Haunting Figment)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Haunting Figment > Bot2)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Haunting Figment)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Haunting Figment.Keywords = Vigilance
+Bot1.Battlefield.Haunting Figment.Tapped = false
+Bot1.Graveyard = Divination

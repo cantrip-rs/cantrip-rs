@@ -1,0 +1,11 @@
+{
+  "name": "Haunting Figment",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Illusion",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Vigilance\nThis creature can't be blocked as long as you've cast an instant or sorcery spell this turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
