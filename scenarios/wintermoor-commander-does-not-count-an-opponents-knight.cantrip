@@ -1,0 +1,38 @@
+# Wintermoor Commander's toughness counts the Knights Bot1 controls: itself and Agent of Stromgald, so 2. Bot2's Templar Knight
+# coming on turn 2 changes nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Wintermoor Commander
+Agent of Stromgald
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Templar Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wintermoor Commander.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Agent of Stromgald.Cast
+[Bot1.Main2]
+? Bot1.Battlefield.Wintermoor Commander.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Templar Knight.Cast
+[Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Templar Knight.Power = 3
+Bot1.Battlefield.Wintermoor Commander.Power = 2
+Bot1.Battlefield.Wintermoor Commander.Toughness = 2
