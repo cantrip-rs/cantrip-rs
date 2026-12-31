@@ -1,0 +1,6 @@
+{
+  "name": "Tolarian Geyser",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Kicker {W} (You may pay an additional {W} as you cast this spell.)\nReturn target creature to its owner's hand. Draw a card. If this spell was kicked, you gain 3 life."
+}

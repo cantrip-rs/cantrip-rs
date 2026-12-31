@@ -1,0 +1,39 @@
+# Tolarian Geyser not kicked: Bot1 has the white mana for the kicker and does not pay it, so it bounces its own Memnite, draws a card
+# and stays at 20 life. A Mox, a permanent that is not a creature, is refused as the target.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Tolarian Geyser
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Tolarian Geyser.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Tolarian Geyser.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Hand = Island; Island; Memnite
+Bot1.Battlefield.Memnite = (absent)

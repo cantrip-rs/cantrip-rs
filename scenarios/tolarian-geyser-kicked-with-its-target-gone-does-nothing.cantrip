@@ -1,0 +1,47 @@
+# Tolarian Geyser kicked, but Bot2 returns its own Ornithopter to hand with Unsummon in response. The only target is gone, so the
+# Geyser does not resolve (CR 608.2b): Bot1 neither draws nor gains life, kicked or not.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Tolarian Geyser
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Unsummon
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tolarian Geyser.Cast(Bot2.Battlefield.Ornithopter; Kicked: 1)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Hand = Island; Island
+Bot1.Graveyard = Tolarian Geyser
