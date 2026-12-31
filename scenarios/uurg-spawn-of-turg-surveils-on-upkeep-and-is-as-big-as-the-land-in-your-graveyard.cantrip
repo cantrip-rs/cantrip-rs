@@ -1,0 +1,52 @@
+# Uurg, Spawn of Turg: "At the beginning of your upkeep, surveil 1." On turn 3 Bot1's upkeep trigger looks at the top card, a Forest,
+# and Bot1 puts it into the graveyard. Uurg's power, equal to the land cards in Bot1's graveyard (CR 208.2a), is then 1, so it is
+# a 1/5. Uurg was cast on turn 1 for {B}{B}{G} (Swamp, Mox Jet, Mox Emerald).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Uurg, Spawn of Turg
+Forest
+Swamp
+Mountain
+Forest x8
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Uurg, Spawn of Turg.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Forest
+Bot1.Battlefield.Uurg, Spawn of Turg.Power = 1
+Bot1.Battlefield.Uurg, Spawn of Turg.Toughness = 5
