@@ -1,0 +1,38 @@
+# Grey Host Reinforcements: the enters trigger targets Bot2's graveyard, which holds no creature card, so nothing is exiled and no
+# +1/+1 counter is put on it (CR 122.1): it stays 1/1. Mox Pearl and Black Lotus (white) pay {3}{W}.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Black Lotus
+Grey Host Reinforcements
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Grey Host Reinforcements.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grey Host Reinforcements.Power = 1
+Bot1.Battlefield.Grey Host Reinforcements.Toughness = 1
