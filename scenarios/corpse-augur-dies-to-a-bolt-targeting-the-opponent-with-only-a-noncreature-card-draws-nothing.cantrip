@@ -1,0 +1,44 @@
+# Bot2's Lightning Bolt kills Corpse Augur. Its trigger targets Bot2, whose graveyard holds only the Bolt (a noncreature card),
+# so X is 0: Bot1 draws nothing and loses no life, though its own Augur sits in its graveyard (Oracle text; CR 608.2h).
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Corpse Augur
+Swamp x3
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Corpse Augur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Corpse Augur)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Corpse Augur
+Bot2.Graveyard = Lightning Bolt
