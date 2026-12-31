@@ -2,7 +2,8 @@ use cantrip_api::*;
 use cantrip_mechanics::{storm, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// The 4/4 red Dragon Elemental creature token with flying and prowess (CR 111.4, 702.9, 702.108a). No other printed card makes it.
+/// The 4/4 red Dragon Elemental creature token with flying and prowess (CR 111.4, 702.9, 702.108a). Eris, Roar of the Storm
+/// makes it too.
 pub static DRAGON_ELEMENTAL: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -15,8 +16,8 @@ pub static DRAGON_ELEMENTAL: CardDef = CardDef {
 };
 
 /// "Create a 4/4 red Dragon Elemental creature token with flying and prowess" (CR 111.1). Storm (CR 702.40a) copies the spell for each
-/// spell cast before it this turn, and each copy makes a token.
-fn create_dragon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+/// spell cast before it this turn, and each copy makes a token. Eris, Roar of the Storm's trigger does the same.
+pub fn create_dragon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create(g, item.controller, &DRAGON_ELEMENTAL, 1)?;
     Ok(())
 }
