@@ -1,0 +1,42 @@
+# Karok Wrangler ({4}{G} 3/3): Black Lotus and two Forests pay {4}{G} on T3; your Opt on T5 puts a +1/+1 counter on it (4/4).
+[Bot1 Deck]
+Karok Wrangler
+Black Lotus
+Forest x2
+Island
+Opt
+Forest
+Island x20
+[Bot2 Deck]
+Opt
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Karok Wrangler.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Karok Wrangler.Power = 4
+Bot1.Battlefield.Karok Wrangler.Toughness = 4
