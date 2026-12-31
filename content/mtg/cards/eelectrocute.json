@@ -1,0 +1,6 @@
+{
+  "name": "Eelectrocute",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Eelectrocute deals 2 damage to any target.\nYou may cast this card from your graveyard as long as you've rolled a 6 this turn. If you cast it this way and it would be put into your graveyard, exile it instead."
+}
