@@ -1,0 +1,11 @@
+{
+  "name": "Royal Talon Fighter Jet",
+  "manaCost": "{X}{W}{W}",
+  "type": "Artifact — Vehicle",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nThis Vehicle enters with X +1/+1 counters on it.\nWhenever this Vehicle enters or attacks, create a number of 1/1 white Soldier creature tokens equal to the number of +1/+1 counters on it.\nCrew 2",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,23 @@
+# Royal Talon Fighter Jet cast with X = 0 enters with no counter, and its trigger makes no Soldier.
+
+[Bot1 Deck]
+Black Lotus
+Royal Talon Fighter Jet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Royal Talon Fighter Jet.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Royal Talon Fighter Jet
+Bot1.Battlefield.Royal Talon Fighter Jet.Counters.PlusOnePlusOne = (absent)
