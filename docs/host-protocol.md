@@ -847,3 +847,12 @@ Protocol 283 adds the mana spend filters `SubtypeSpellsOrFreerunningSpellsOrAbil
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have
 been removed, or never put on it. The card says RENOWNED.
+
+**Givers.** Protocol 284 adds `Givers` to `ActionOptionMessage` (key 42) and to `ChooseModesPromptMessage` (key 15). On a cast or a
+land play they are the permanents whose permission it is made by and whose alternative cost it pays, where it matters which of
+several alike is used: two As Foretolds each let one spell a turn be cast for {0} (CR 113.2c), so a card has a row for each, and the
+rows differ in nothing else. On the choice of cost as an effect has a card cast (CR 608.2g) they are the permanent that gives each
+mode, index for index, 0 for a mode not told apart so, and the list is empty where none is. A cost that may be paid for
+every spell (Omniscience) is one row however many permanents give it, and names none. A client names the giver where two rows of a
+card have givers of one name, or read the same (`Cantrip.Client.Givers`): "(As Foretold #2, 1 time)", its place among its controller's permanents of
+that name and its counters.

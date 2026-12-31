@@ -1,0 +1,51 @@
+# Two As Foretolds, one with two time counters and one with one: a Lightning Bolt could be cast for {0} by either, and the player
+# spends the use of the one with one counter, so the other still pays for a Grizzly Bears (CR 113.2c, 601.2b; the ruling, 2017-04-18:
+# "one spell for each of them"). Then neither pays for another Lightning Bolt. Two turns later the use of the one with more counters is spent on a Bolt,
+# and the Grizzly Bears, whose mana value the other's two counters allow, is cast by it.
+
+[Bot1 Deck]
+Black Lotus x2
+As Foretold x2
+Lightning Bolt x3
+Grizzly Bears x2
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.As Foretold.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.As Foretold.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.As Foretold#1.Counters.Time = 2
+? Bot1.Battlefield.As Foretold#2.Counters.Time = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Once each turn; By: As Foretold#2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast(Ability: Once each turn; By: As Foretold#2)
+! Bot1.Hand.Lightning Bolt.Cast(Ability: Once each turn; By: As Foretold#2)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Once each turn; By: As Foretold#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Lightning Bolt.Cast(Ability: Once each turn)
+[T7 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Once each turn; By: As Foretold#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Once each turn)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 14
+Bot1.Battlefield.Grizzly Bears#2.Tapped = false

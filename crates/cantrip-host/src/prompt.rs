@@ -204,6 +204,17 @@ fn least_total(each: &[(ManaCost, u32)]) -> Option<ManaCost> {
     each.iter().map(|&(mana, _)| mana).min_by_key(ManaCost::mana_value)
 }
 
+/// The permanents whose permission the card is played or cast by and whose alternative cost it is cast for, where it matters which
+/// of several alike it is (`SpellAlternative::each_giver_apart`; two permissions are always two): a "once each turn" is that
+/// permanent's own (CR 113.2c). Permanents alone: nothing else is limited, and what has left the battlefield may be hidden.
+fn givers<'a>(game: &'a Game, o: &ActionOption) -> impl Iterator<Item = ObjectId> + 'a {
+    let played = matches!(o.kind, ActionKind::CastSpell | ActionKind::PlayLand);
+    let paid_by = o.paid_by.filter(|by| {
+        by.ability.as_spell_alternative().and_then(|k| game.cards.get(by.ability.card).spell_alternatives.get(k)).is_some_and(|a| a.each_giver_apart())
+    });
+    [o.granted_by, paid_by].into_iter().flatten().filter(move |_| played).map(|by| by.object).filter(|&id| game.obj(id).zone.is(ZoneKind::Battlefield))
+}
+
 /// An option of a prompt as the wire's: what it costs is the engine's (`option_costs`), asked of the prompt's one advice
 /// copy (`Advice`), which every option of it shares.
 fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) -> ActionOptionMessage {
@@ -274,6 +285,7 @@ fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) 
         m.spend_card = crate::view::restriction_card(handles, game, restriction);
     }
     m.pays_nothing = o.pays_nothing;
+    m.givers = givers(game, o).map(|by| handles.handle(by)).collect();
     let candidates: Vec<TargetMessage> = o.target_candidates.iter().filter_map(|t| target_message(handles, *t)).collect();
 
     // A player's own ability or action (CR 605.1a, 611.2a; CR 116.2c): Channel's "pay 1 life", Guardian Angel's "pay {1}".
@@ -1660,9 +1672,13 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             PromptPayload::ChooseModesPromptMessage(ChooseModesPrompt {
                 player,
                 source: source_handle(game, handles, *source),
+                givers: match modes.iter().any(|l| matches!(l, Label::GivenBy(..))) {
+                    true => modes.iter().map(|l| if let Label::GivenBy(by, _) = l { handles.handle(*by) } else { ViewHandle::NONE }).collect(),
+                    false => Vec::new(),
+                },
                 modes: modes
                     .iter()
-                    .map(|l| match l {
+                    .map(|l| match l.offered() {
                         Label::Face(face) => face_text(game, *face),
                         Label::Way(card, n) if faces => {
                             let card = game.cards.get(*card);
@@ -1727,7 +1743,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                     "Choose which miracle to reveal it with".into()
                 } else if matches!(modes.first(), Some(Label::ManaType(..))) {
                     "Choose which type of mana to add".into()
-                } else if matches!(modes.first(), Some(Label::ManaCost | Label::GivenWay(..) | Label::Overload(_))) {
+                } else if matches!(modes.first(), Some(Label::ManaCost | Label::GivenWay(..) | Label::Overload(_) | Label::GivenBy(..))) {
                     "Choose how to pay for it".into()
                 } else if matches!(modes.first(), Some(Label::AbilityExtra(..))) {
                     // The ways of paying an activated ability's own cost (CR 602.2b, 601.2b): not an additional cost, and no cast.

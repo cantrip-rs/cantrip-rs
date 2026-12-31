@@ -3230,6 +3230,12 @@ pub struct SpellAlternative {
     /// on the stack (CR 702.152a, 608.3g), so it makes one only where the spell still has that keyword from the same ability as it
     /// resolves (CR 611.3a-b): what gave it is still there, and `applies` still holds.
     pub end_step_rider: Option<u8>,
+    /// "Once each turn, you may ..." (As Foretold), and with `applies` asking whose turn it is "once during each of your turns,
+    /// you may ..." (Zaffai and the Tempests): one spell a turn is cast for the cost by each instance of the ability (CR 113.2c),
+    /// countered or not. The core asks it (`history::permission_used_this_turn`), so `applies` does not; and since each
+    /// permanent's use is its own, two that give the same cost are two choices, and the player says whose use is spent
+    /// (`each_giver_apart`).
+    pub once_each_turn: bool,
 }
 
 impl SpellAlternative {
@@ -3243,7 +3249,15 @@ impl SpellAlternative {
         kind: WayKind::Other,
         gains: None,
         end_step_rider: None,
+        once_each_turn: false,
     };
+
+    /// Whether it matters which of several permanents that give this cost it is paid by, so each one's is a choice of its own (CR
+    /// 601.2b): its use is spent (`once_each_turn`; One with the Multiverse's ruling, 2022-10-14: "you will need to track which
+    /// enchantment's permission you are using"), or what it leaves depends on that permanent (`end_step_rider`, CR 702.152b).
+    pub const fn each_giver_apart(&self) -> bool {
+        self.once_each_turn || self.end_step_rider.is_some()
+    }
 }
 
 /// A static ability of a permanent that lets a player cast cards in exile (CR 601.3, 604.1): "you may cast spells from among

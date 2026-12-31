@@ -1183,37 +1183,9 @@ pub fn scried_or_surveilled_this_turn(q: &dyn Query, player: PlayerId) -> bool {
         .any(|r| matches!(r.event, Event::Scried { player: p, .. } | Event::Surveilled { player: p, .. } if p == player))
 }
 
-/// Whether the permission or the alternative cost being asked (`asker`) has been used this turn: a spell cast or a land played
-/// by it, or a spell cast for it, as the history records what each was made by and paid with (`Cast::granted_by`,
-/// `Event::LandPlayed`, `Event::PaidAlternative`). "Once during each of your turns, you may cast ... from your graveyard"
-/// (CR 601.3): Lurrus of the Dream-Den, and Serra Paragon, whose land plays share the once; "once during each of your
-/// turns, you may cast ... from your hand without paying its mana cost" (CR 118.9): Zaffai and the Tempests, Vision,
-/// Spectral Synthezoid. It is that object's own: another permanent with the same ability is another permission, and one
-/// that left and came back is a new object (CR 400.7). And it is that ability's own ("each one has a different casting
-/// permission that may be used once each turn", Assemble the Players's ruling; CR 113.2c): which of the object's abilities, every
-/// entry of one printed ability together (`CardDef::one_ability`: The Holodeck's two zones), and which instance of it. A
-/// permanent that used its own and became a copy of another has a permission nobody has used, a new one with each copy
-/// effect (Lazav, the Multifarious's ruling); its own, once it is itself again, is the one it used. Who controls it does not
-/// matter (CR 602.5b, of an activated ability).
-pub fn permission_used_this_turn(q: &dyn Query, asker: &Asker) -> bool {
-    let Some(asked) = asker.instance() else {
-        debug_assert!(false, "a permission or an alternative cost is asked as the ability it is");
-        return false;
-    };
-    let history = q.history();
-    history.this_turn().iter().any(|r| {
-        let by = match r.event {
-            Event::Cast(c) => c.by,
-            Event::LandPlayed { granted_by, .. } => granted_by,
-            Event::PaidAlternative { by, .. } => by,
-            _ => return false,
-        };
-        by.object == asker.source
-            && by.ability.card == asked.ability.card
-            && q.card(asked.ability.card).one_ability(by.ability, asked.ability)
-            && history.instance_of(r) == asked.acquisition
-    })
-}
+/// "Once each turn, you may cast ...", asked by the permission itself. An alternative cost says it with
+/// `SpellAlternative::once_each_turn`, and the core asks.
+pub use cantrip_api::history::permission_used_this_turn;
 
 /// The permanents `source` dealt damage to (CR 120.3) in the records from index `since` on (`history().head()` noted before
 /// the damage), each once, in the order dealt: read from the damage events, so damage that was prevented names none and a

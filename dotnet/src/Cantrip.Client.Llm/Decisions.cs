@@ -296,11 +296,16 @@ public sealed class Decisions
         ObjectView? card = client.Object(option.Source);
         string name = Spell(client, option);
 
+        // Whose permission or cost it is, where two permanents offer the same: each may be limited on its own.
+        string by = Givers.Words(client, option, giver => GameText.Named(client, giver)) is { Length: > 0 } givers
+            ? $" This is by {givers}, and leaves what another like it gives."
+            : string.Empty;
+
         return option.Kind switch
         {
             ActionKindView.PlayLand =>
                 $"Play {name} as your land for this turn."
-                + (card?.OracleText is { Length: > 0 } land ? $" It reads: \"{land.ReplaceLineEndings(" / ")}\"" : string.Empty),
+                + (card?.OracleText is { Length: > 0 } land ? $" It reads: \"{land.ReplaceLineEndings(" / ")}\"" : string.Empty) + by,
 
             // Cast face down by morph or disguise (CR 702.37c, 702.168b, 708.4): a nameless 2/2 with no text for {3}, not the card.
             ActionKindView.CastSpell when option.CastFaceDown =>
@@ -308,7 +313,7 @@ public sealed class Decisions
                 + (Disguised(option) ? " that has ward {2}" : string.Empty)
                 + $" ({option.Description}). Only you know what it is; once it is a permanent you may turn it face up at any time you have priority for the cost its keyword names."
                 + (card?.OracleText is { Length: > 0 } faceUp ? $" Face up it reads: \"{faceUp.ReplaceLineEndings(" / ")}\"" : string.Empty)
-                + Costs(option),
+                + Costs(option) + by,
 
             // Cast prototyped (CR 702.160a, 719.3): the prototype's mana cost, color, power and toughness; the card's abilities.
             ActionKindView.CastSpell when option.CastPrototyped =>
@@ -316,7 +321,7 @@ public sealed class Decisions
                 + (option.WithoutPayingManaCost ? string.Empty : $" for {option.CostText}")
                 + ": it has the prototype's mana cost, color, power and toughness, and keeps its other abilities and types."
                 + (card?.OracleText is { Length: > 0 } prototyped ? $" It reads: \"{prototyped.ReplaceLineEndings(" / ")}\"" : string.Empty)
-                + Costs(option),
+                + Costs(option) + by,
 
             ActionKindView.CastSpell =>
                 $"Cast {name}"
@@ -327,7 +332,7 @@ public sealed class Decisions
                     : (card?.ManaCost is { Length: > 0 } cost ? $" for {cost}" : string.Empty) + CastWay(option, card))
                 + (option.HasX ? $" (you can pay for X up to {option.MaxX})" : string.Empty)
                 + (card?.OracleText is { Length: > 0 } spell ? $". It reads: \"{spell.ReplaceLineEndings(" / ")}\"" : ".")
-                + Costs(option),
+                + Costs(option) + by,
 
             ActionKindView.ActivateAbility =>
                 $"Activate {name}: \"{option.Description}\"" + Costs(option),
@@ -1449,7 +1454,7 @@ public sealed class Decisions
 
             List<string> choices = [.. left.Select(mode => prompt.Pawprints.Count > 0 && !prompt.Modes[mode].StartsWith("{P}", StringComparison.Ordinal)
                 ? $"{string.Concat(Enumerable.Repeat("{P}", prompt.Weight(mode)))} {prompt.Modes[mode]}"
-                : prompt.Modes[mode])];
+                : Givers.Mode(client, prompt, mode))];
             bool mayStop = slot >= prompt.Count;
 
             if (mayStop)

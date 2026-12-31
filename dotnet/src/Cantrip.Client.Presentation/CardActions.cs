@@ -416,6 +416,12 @@ public sealed class CardActions
             _ => option.Kind.ToString(),
         };
 
+        // Whose permission or cost it is, where two permanents offer the same.
+        if (Givers.Words(client, option, giver => Givers.Told(client, giver)) is { Length: > 0 } givers)
+        {
+            ellipsis = $" ({givers}){ellipsis}";
+        }
+
         // Cast face down by morph or disguise (CR 702.37c, 702.168b, 708.4): not the card for its cost, but a nameless 2/2 with
         // no text for {3} - with ward {2}, disguised - beside the keyword line it is cast by, which says what turns it up.
         if (option.Kind == ActionKindView.CastSpell && option.CastFaceDown)

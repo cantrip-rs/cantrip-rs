@@ -241,8 +241,14 @@ impl<'a> Ways<'a> {
         self.exile_casts.get_or_init(|| exile_casts_of(self.cx.cards(), self.cx.s(), &self.cx.g.log))
     }
 
+    /// The alternative costs other objects give (CR 118.9), but those that may be paid once each turn and have been this turn
+    /// (`SpellAlternative::once_each_turn`): asked of the history once, whatever the spell, and only where there is such a cost.
     fn all_alternatives(&self) -> &[Given<SpellAlternative>] {
-        self.alternatives.get_or_init(|| spell_alternatives_of(self.cx.cards(), self.cx.s(), &self.cx.g.log))
+        self.alternatives.get_or_init(|| {
+            let mut all = spell_alternatives_of(self.cx.cards(), self.cx.s(), &self.cx.g.log);
+            all.retain(|a| !a.what.once_each_turn || !permission_used_this_turn(self.cx, &a.asker()));
+            all
+        })
     }
 
     /// The alternative costs other objects give (CR 118.9) that apply to `card` cast as `face`, its way `way` (`whole`: the
@@ -1337,18 +1343,37 @@ fn way_open_during_resolution(w: &WayDef, zone: Zone, player: PlayerId) -> bool 
 }
 
 /// What a choice among the costs of `card` cast `way` as an effect resolves names it by (`Way::cost_label`).
-pub(super) fn cost_label(cx: &Cx, card: ObjectId, player: PlayerId, way: &Way) -> Label {
+fn cost_label(cx: &Cx, card: ObjectId, player: PlayerId, way: &Way) -> Label {
     let printed = cx.cards().current(cx.s().obj(card));
     let face = cx.card_id(way.face);
     way.cost_label(printed, cx.card(cx.s().obj(card).card), |given| granted_way_cost(cx, given, card, face, way.face_index, player))
 }
 
+/// What a choice among the costs `ways` pays names each by: where two permanents give the same one (`SpellAlternative::each_giver_apart`,
+/// a way two permanents give), each with the permanent that gives it, so the caster knows whose they use.
+pub(super) fn cost_labels(cx: &Cx, card: ObjectId, player: PlayerId, ways: &[&Way]) -> Vec<Label> {
+    let labels: Vec<Label> = ways.iter().map(|way| cost_label(cx, card, player, way)).collect();
+    let alike = |label: &Label| labels.iter().filter(|other| *other == label).count() > 1;
+    let giver = |way: &Way| way.paid_by.as_ref().map(|a| a.source).or(match &way.by {
+        By::Way(given) => Some(given.source),
+        By::Route(_) => None,
+    });
+    labels
+        .iter()
+        .zip(ways)
+        .map(|(label, way)| match giver(way) {
+            Some(by) if alike(label) => Label::GivenBy(by, Box::new(label.clone())),
+            _ => label.clone(),
+        })
+        .collect()
+}
+
 /// The labels of the costs the caster of `card` cast as the face `face_index` names as an effect resolves for its own costs is
 /// offered to pay.
 #[cfg(test)]
-pub(crate) fn cost_labels(cx: &mut Cx, card: ObjectId, player: PlayerId, face_index: u8) -> Vec<Label> {
+pub(crate) fn face_cost_labels(cx: &mut Cx, card: ObjectId, player: PlayerId, face_index: u8) -> Vec<Label> {
     let (_, ways) = resolution_ways(cx, card, player, &CastTerms::default());
-    ways.iter().filter(|way| way.face_index == face_index).map(|way| cost_label(cx, card, player, way)).collect()
+    cost_labels(cx, card, player, &ways.iter().filter(|way| way.face_index == face_index).collect::<Vec<_>>())
 }
 
 /// Whether a cast by `terms` is made for the card's own costs (CR 601.2b, 118.9a): neither without paying its mana cost nor for

@@ -3339,7 +3339,8 @@ sent elsewhere or under another player's control, and which is what Torpor Orb s
 
 **The history records provenance.** `Cast::by` (read with `Cast::granted_by()`) and `Event::LandPlayed { land, player, way, granted_by }` keep what
 each cast and land play was made by, so "once during each of your turns" is a history question
-(`cantrip_mechanics::history::permission_used_this_turn`, which Lurrus and Serra Paragon share) and "if you cast it this
+(`cantrip_api::history::permission_used_this_turn`, which Lurrus and Serra Paragon share, and which the core asks for an
+alternative cost that says `once_each_turn`) and "if you cast it this
 way" can be one. The question is asked of the ability, not of its object (CR 113.2c): the core asks a static ability that
 lets cards be cast, or gives a cost for them, with an `Asker` whose `instance` names it, and a record of what an ability did
 (`AbilityActivated`, `Resolved`, `ModesChosen`, `Done`, `Cast`, `LandPlayed`, `PaidAlternative`) is followed by an

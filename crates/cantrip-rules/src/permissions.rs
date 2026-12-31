@@ -1184,8 +1184,8 @@ pub(crate) enum Asks {
 /// the zone the card is in, the spell's characteristics those it would have on the stack under `player` where they are not
 /// the card's there (`spell`, `SpellsAsCast`: Dracogenesis's "Dragon spells" finds an opponent's creature card the caster's
 /// Arcane Adaptation makes a Dragon as their spell). One that two permanents of a player give (two copies of a card) is offered once,
-/// by the first, since paying it is one choice - but for one that leaves a delayed ability only while its giver still gives it
-/// (`SpellAlternative::end_step_rider`): each permanent's is an instance of its own (CR 702.152b), and which is used is a choice.
+/// by the first, since paying it is one choice - but for one of which it matters whose is used (`SpellAlternative::each_giver_apart`):
+/// each permanent's is an instance of its own (CR 113.2c), however alike they are now, and which is used is a choice.
 /// `asks`: those the spell has, or only those that may be paid now.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn alternatives_for(
@@ -1216,7 +1216,7 @@ pub(crate) fn alternatives_for(
     let mut applying: Vec<Given<SpellAlternative>> = Vec::new();
     for given in all {
         let alike = |a: &Given<SpellAlternative>| a.controller == given.controller && std::ptr::eq(a.what, given.what);
-        if applying.iter().any(|a| alike(a) && (a.source == given.source || given.what.end_step_rider.is_none())) {
+        if applying.iter().any(|a| alike(a) && (a.source == given.source || !given.what.each_giver_apart())) {
             continue;
         }
         // One a resolved spell or ability made reads its source's text through the words it was made with (CR 612.1, 608.2h).
