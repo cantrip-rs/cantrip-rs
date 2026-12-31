@@ -1,0 +1,20 @@
+# Smitten Swordmaster // Curry Favor with no Knight on Bot1's side: X is 0, so neither player's life changes. The Swordmaster itself is a
+# Knight, but it is still on the stack as the adventure and is not on the battlefield, so it is not counted.
+
+[Bot1 Deck]
+Black Lotus
+Smitten Swordmaster
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Smitten Swordmaster.Cast(Ability: Curry Favor)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Life = 20
+? Bot2.Life = 20

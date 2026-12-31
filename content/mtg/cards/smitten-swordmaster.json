@@ -1,0 +1,17 @@
+{
+  "name": "Smitten Swordmaster",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Lifelink",
+  "keywords": [
+    "Lifelink"
+  ],
+  "adventure": {
+    "name": "Curry Favor",
+    "manaCost": "{B}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "You gain X life and each opponent loses X life, where X is the number of Knights you control."
+  }
+}

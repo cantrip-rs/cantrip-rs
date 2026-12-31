@@ -1,0 +1,26 @@
+# Smitten Swordmaster (creature side, {1}{B}, 2/1 Human Knight with lifelink): Bot1 casts it on turn 1 with a Black Lotus of black mana.
+# On turn 3 it attacks into an empty board and deals 2 damage, so Bot1 gains 2 (20 to 22) and Bot2 goes to 18. This checks the lifelink keyword.
+
+[Bot1 Deck]
+Black Lotus
+Smitten Swordmaster
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Smitten Swordmaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Smitten Swordmaster > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 22
+? Bot1.Battlefield.Smitten Swordmaster.Keywords = Lifelink
