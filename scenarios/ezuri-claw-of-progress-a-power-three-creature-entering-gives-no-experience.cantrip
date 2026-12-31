@@ -1,0 +1,45 @@
+# Ezuri, Claw of Progress: Ezuri is cast on turn 1 (Forest, Mox Emerald, Mox Sapphire, Mox Ruby: {2}{G}{U}), with Black Lotus unused. On turn 3
+# Bot1 plays Mountain and casts Hill Giant (power 3) with Black Lotus (red) and Mountain. A power-3 creature is not "power 2 or less", so it gives
+# no experience counter; at the beginning of combat X = 0 and Hill Giant stays a 3/3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Ezuri, Claw of Progress
+Hill Giant
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ezuri, Claw of Progress.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Ezuri, Claw of Progress.Power = 3

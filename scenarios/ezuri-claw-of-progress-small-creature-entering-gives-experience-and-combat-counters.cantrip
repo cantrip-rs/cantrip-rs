@@ -1,0 +1,44 @@
+# Ezuri, Claw of Progress ({2}{G}{U}, 3/3): Ezuri is cast on turn 1, and Memnite (power 1) is cast after it, so Bot1 gets one experience
+# counter. Turn 1's beginning-of-combat trigger already sees that counter: X = 1, and the only other creature, Memnite, gets one +1/+1 counter
+# (2/2). On turn 3 the trigger, again X = 1, puts a second counter on Memnite, which is a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Ezuri, Claw of Progress
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ezuri, Claw of Progress.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Ezuri, Claw of Progress.Power = 3
