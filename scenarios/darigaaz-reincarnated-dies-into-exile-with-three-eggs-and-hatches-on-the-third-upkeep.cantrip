@@ -1,0 +1,46 @@
+# Darigaaz would die on turn 2: it is exiled with three egg counters. One comes off in each of its owner's upkeeps, turns 3, 5 and 7, and
+# with the last it returns, with haste.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Darigaaz Reincarnated
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Darigaaz Reincarnated.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Darigaaz Reincarnated)
+? Bot1.Battlefield.Darigaaz Reincarnated.Keywords = Flying; Haste; Trample
+[T2 Bot2.Main1]
+? Bot2.Life = 13
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Darigaaz Reincarnated)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Exile.Darigaaz Reincarnated.Counters.Egg = 3
+[T3 Bot1.Main1]
+? Bot1.Exile.Darigaaz Reincarnated.Counters.Egg = 2
+[T4 Bot2.Main1]
+? Bot1.Exile.Darigaaz Reincarnated.Counters.Egg = 2
+[T5 Bot1.Main1]
+? Bot1.Exile.Darigaaz Reincarnated.Counters.Egg = 1
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Darigaaz Reincarnated)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6
+Exile =

@@ -1,0 +1,42 @@
+# Rest in Peace would exile it too. Its controller applies Darigaaz's own effect first (the ruling, CR 616.1): it is exiled with three egg
+# counters, and Rest in Peace has nothing left to replace.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Darigaaz Reincarnated
+Island x15
+
+[Bot2 Deck]
+Black Lotus x2
+Rest in Peace
+Murder
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Darigaaz Reincarnated.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Rest in Peace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Darigaaz Reincarnated)
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Darigaaz Reincarnated)
+? Bot1.Exile.Darigaaz Reincarnated.Counters.Egg = 3
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Exile.Darigaaz Reincarnated.Counters.Egg = 2
