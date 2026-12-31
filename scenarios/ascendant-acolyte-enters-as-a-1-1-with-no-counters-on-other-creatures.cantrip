@@ -1,0 +1,46 @@
+# Ascendant Acolyte: with no other creature on Bot1's side, it counts no counters and enters as a 1/1 with none. Bot1 pays {4}{G} on turn 1
+# with Forest and four Moxen (Emerald for the green).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Ascendant Acolyte
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ascendant Acolyte.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ascendant Acolyte.Power = 1
+Bot1.Battlefield.Ascendant Acolyte.Toughness = 1
+Bot1.Battlefield.Ascendant Acolyte.Counters.PlusOnePlusOne = (absent)

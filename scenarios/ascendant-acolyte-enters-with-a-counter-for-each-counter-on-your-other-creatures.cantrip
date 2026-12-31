@@ -1,0 +1,57 @@
+# Ascendant Acolyte: "enters with a +1/+1 counter on it for each +1/+1 counter among other creatures you control." Bot1 casts Phantom
+# Nantuko on turn 1 (two counters on it), then on turn 3 Ascendant Acolyte enters with exactly two counters: a 3/3.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Phantom Nantuko
+Ascendant Acolyte
+Mox Pearl
+Mox Jet
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phantom Nantuko.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phantom Nantuko.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ascendant Acolyte.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ascendant Acolyte.Power = 3
+Bot1.Battlefield.Ascendant Acolyte.Toughness = 3
+Bot1.Battlefield.Ascendant Acolyte.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Phantom Nantuko.Counters.PlusOnePlusOne = 2
