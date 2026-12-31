@@ -1,0 +1,48 @@
+# Siona, Captain of the Pyleas: an Aura Bot1 controls that becomes attached to a creature Bot2 controls is not "a creature you control"
+# (CR 303.4, 603.2). Bot2 casts Memnite on turn 2; on turn 3 Bot1's Rancor (paid with Forest) enchants it. Memnite is 3/1 and Bot1 gets no
+# Human Soldier: the Aura is Bot1's, but the creature is not.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Siona, Captain of the Pyleas
+Rancor
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siona, Captain of the Pyleas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rancor.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token = (absent)
+Bot2.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Siona, Captain of the Pyleas.Power = 2

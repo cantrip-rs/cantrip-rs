@@ -1,0 +1,43 @@
+# Siona, Captain of the Pyleas (2020-01-24 ruling): Bot1's own Kasmina's Transmutation becomes attached to Siona and takes all her
+# abilities, so her last ability doesn't trigger for it.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Siona, Captain of the Pyleas
+Kasmina's Transmutation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Siona, Captain of the Pyleas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Kasmina's Transmutation.Cast(Bot1.Battlefield.Siona, Captain of the Pyleas)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Siona, Captain of the Pyleas.Power = 1
+Bot1.Battlefield.Human Soldier Token = (absent)

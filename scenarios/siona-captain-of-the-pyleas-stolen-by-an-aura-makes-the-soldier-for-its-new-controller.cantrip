@@ -1,0 +1,65 @@
+# Siona, Captain of the Pyleas (2020-01-24 ruling): Bot2's Control Magic becomes attached to Siona and takes her, so the Aura and the
+# creature are both ones Bot2 controls and Siona's ability is Bot2's. Bot2 gets the Human Soldier, Bot1 none.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Siona, Captain of the Pyleas
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Siona, Captain of the Pyleas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Siona, Captain of the Pyleas)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Siona, Captain of the Pyleas.Power = 2
+Bot2.Battlefield.Human Soldier Token.Power = 1
+Bot2.Battlefield.Human Soldier Token#2 = (absent)
+Bot1.Battlefield.Human Soldier Token = (absent)

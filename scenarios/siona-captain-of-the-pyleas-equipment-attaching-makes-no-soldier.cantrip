@@ -1,0 +1,45 @@
+# Siona, Captain of the Pyleas: "Whenever an Aura you control becomes attached to a creature you control" (CR 603.2, 303.4). Bonesplitter
+# is an Equipment, not an Aura, so its attach to Siona (turn 3, Bonesplitter cast with Forest and equipped with Mox Pearl) makes no
+# Human Soldier. Siona is 4/2 with the Bonesplitter's +2/+0. The library holds no Aura, so the enters ability takes none.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Siona, Captain of the Pyleas
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siona, Captain of the Pyleas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Siona, Captain of the Pyleas)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token = (absent)
+Bot1.Battlefield.Siona, Captain of the Pyleas.Power = 4
+Bot1.Battlefield.Bonesplitter.Types = Artifact

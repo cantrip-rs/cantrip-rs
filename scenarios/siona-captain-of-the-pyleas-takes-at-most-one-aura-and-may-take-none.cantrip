@@ -1,0 +1,44 @@
+# Siona, Captain of the Pyleas (CR 701.20, 401.4): "You may reveal an Aura card from among them and put it into your hand" - one card,
+# and none may be taken. Rancor and Pacifism are the top two of the library. Two Auras cannot both go to the hand (the refusal line),
+# and Bot1 answers with none: the Auras go to the bottom, nothing is put in hand, and no Human Soldier appears.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Siona, Captain of the Pyleas
+Island x3
+Rancor
+Pacifism
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siona, Captain of the Pyleas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Rancor; Pacifism | Island; Island; Island; Island; Island)
+Bot1.Arrange( | Rancor; Pacifism; Island; Island; Island; Island; Island)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token = (absent)
+Bot1.Hand.Rancor = (absent)
+Bot1.Hand.Pacifism = (absent)
+Bot1.Battlefield.Siona, Captain of the Pyleas.Power = 2
