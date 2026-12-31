@@ -1,0 +1,34 @@
+# Energy Field is sacrificed when a card is discarded to Bot1's graveyard (the ruling), here by cycling.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Energy Field
+Memory Leak
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Energy Field.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memory Leak.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet
+Bot1.Graveyard = Energy Field; Memory Leak; Black Lotus
