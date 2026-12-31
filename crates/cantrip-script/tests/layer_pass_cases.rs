@@ -512,6 +512,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the lands with the name of the card exiled with it, a link no synthetic state makes; its scenarios show +1/+1 for each such land of every player",
     ),
     (
+        "Dark Impostor",
+        "its effect gives the activated abilities of the creature cards exiled with it, a link no synthetic state makes; its scenarios show the mana ability of an exiled Elf being activated by the Impostor",
+    ),
+    (
         "Knight of the Reliquary",
         "its effect counts the land cards in its controller's graveyard, and the synthetic graveyards hold only creature cards; a scenario of the card shows the +1/+1 for each",
     ),
