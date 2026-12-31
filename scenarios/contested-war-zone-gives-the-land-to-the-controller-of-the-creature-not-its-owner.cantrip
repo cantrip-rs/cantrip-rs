@@ -1,0 +1,85 @@
+# Contested War Zone: "Whenever a creature deals combat damage to you, that creature's controller gains control of this land." Bot1 owns
+# Witch Engine but hands it to Bot2 on T13. On T14 the Engine (swampwalk, so Bot1's Memnite cannot block it)
+# hits Bot1 for 4, and the land goes to Bot2, the creature's controller.
+
+[Bot1 Deck]
+Contested War Zone
+Memnite
+Witch Engine
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Contested War Zone.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Witch Engine.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Contested War Zone.Activate(Ability: Add)
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Witch Engine.Activate(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+[T14 Bot2.Main1]
+Bot2.Attack(Witch Engine > Bot1)
+! Bot1.Block(Memnite > Witch Engine)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 16
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Contested War Zone.Tapped = false
+
+[Expect]
+Bot1.Life = 16
+Bot2.Battlefield.Contested War Zone.Tapped = false
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Witch Engine.Power = 4

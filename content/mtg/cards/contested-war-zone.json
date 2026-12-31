@@ -1,0 +1,5 @@
+{
+  "name": "Contested War Zone",
+  "type": "Land",
+  "oracleText": "Whenever a creature deals combat damage to you, that creature's controller gains control of this land.\n{T}: Add {C}.\n{1}, {T}: Attacking creatures get +1/+0 until end of turn."
+}
