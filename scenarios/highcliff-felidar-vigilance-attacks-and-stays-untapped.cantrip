@@ -1,0 +1,56 @@
+# Highcliff Felidar has vigilance (CR 702.20): cast on turn 3 with Black Lotus (3 white) and four moxes (one white, one blue, one red,
+# one black), so it is not summoning sick on turn 5. Bot2 has no creature, so the enters trigger chooses nothing. On turn 5 the Felidar
+# attacks Bot2 for 5 (20 -> 15) and is untapped afterwards: vigilance means attacking does not tap it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Highcliff Felidar
+Island
+Island x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Highcliff Felidar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Highcliff Felidar > Bot2)
+? Bot1.Battlefield.Highcliff Felidar.Tapped = false
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Highcliff Felidar.Tapped = false

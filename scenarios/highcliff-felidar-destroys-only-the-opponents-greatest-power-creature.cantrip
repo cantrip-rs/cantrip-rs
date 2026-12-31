@@ -1,0 +1,65 @@
+# Highcliff Felidar: "When this creature enters, for each opponent, choose a creature with the greatest power among creatures that
+# player controls. Destroy those creatures." (CR 603.2, 701.8a, 107.1b). On turn 3 Bot2 controls Phyrexian Walker (0 power) and
+# Memnite (1 power): the greatest is Memnite, which is destroyed; the 0/3 Walker survives. Felidar is paid for with Black Lotus
+# (white) and the four moxes, all cast on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Highcliff Felidar
+Island
+Island x13
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Highcliff Felidar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Phyrexian Walker
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Highcliff Felidar.Power = 5
