@@ -1,0 +1,42 @@
+# Westfold Rider: "Sacrifice this creature: Destroy target artifact or enchantment. Activate only as a sorcery." Cast on turn 1 for Mox Pearl
+# and Mox Ruby, then on turn 3, in Bot1's main phase with an empty stack, its sacrifice cost destroys Bot2's Mox Jet. The Rider is
+# sacrificed to its own cost and goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Westfold Rider
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Westfold Rider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Westfold Rider.Activate(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Mox Jet
+Bot1.Battlefield = Mox Ruby; Mox Pearl
+Bot1.Graveyard = Westfold Rider
+Stack.Count = 0

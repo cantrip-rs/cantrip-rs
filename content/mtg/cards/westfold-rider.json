@@ -1,0 +1,8 @@
+{
+  "name": "Westfold Rider",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Destroy target artifact or enchantment. Activate only as a sorcery."
+}
