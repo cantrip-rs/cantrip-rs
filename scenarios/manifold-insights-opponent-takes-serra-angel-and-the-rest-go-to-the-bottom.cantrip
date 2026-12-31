@@ -1,0 +1,46 @@
+# Manifold Insights: reveal the top ten; the one opponent chooses a nonland card from them. Bot2 takes Serra Angel. Insights
+# is paid by Island + Mox Sapphire + Mox Pearl. The other nine (and the Serra Angel) leave the top ten; the nine go to the
+# bottom: library 13 -> 12. Hand: three Forests + Serra Angel = 4. Insights itself is in the graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Manifold Insights
+Forest
+Forest
+Forest
+Lightning Bolt
+Island
+Grizzly Bears
+Forest
+Llanowar Elves
+Serra Angel
+Plains
+Shock
+Savannah
+Giant Growth
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Manifold Insights.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Serra Angel)
+
+[Expect]
+Bot1.Revealed = Forest; Giant Growth; Grizzly Bears; Island; Lightning Bolt; Llanowar Elves; Plains; Savannah; Serra Angel; Shock
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 1
