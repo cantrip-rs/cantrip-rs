@@ -1,0 +1,65 @@
+# Gluttonous Guest: the Blood token's sacrifice cost is {1}, so with all three lands tapped right after the Guest is cast on turn 5, the
+# Blood activation is refused and gains nothing (life 20, the Blood stays). On turn 7 the same Blood is sacrificed with a fresh Island's mana:
+# the Guest's trigger gains exactly 1 (life 21). The refusal pins nothing unless the Blood could otherwise be activated, so the pool and
+# untapped lands are checked empty first.
+
+[Bot1 Deck]
+Swamp
+Island
+Island
+Gluttonous Guest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Gluttonous Guest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+! Bot1.Battlefield.Blood Token.Activate(Mana: short)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Blood Token.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Blood Token = (absent)
