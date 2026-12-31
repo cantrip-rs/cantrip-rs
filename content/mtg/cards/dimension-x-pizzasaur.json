@@ -1,0 +1,8 @@
+{
+  "name": "Dimension X Pizzasaur",
+  "manaCost": "{3}{B}",
+  "type": "Artifact Creature — Food Alien Mutant",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, put two +1/+1 counters on target creature. When you do, destroy up to one target creature with mana value less than or equal to the number of counters among permanents you control.\n{2}, {T}, Sacrifice this creature: You gain 3 life and each opponent loses 3 life."
+}
