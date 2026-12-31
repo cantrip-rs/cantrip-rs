@@ -1,0 +1,45 @@
+# Manascape Refractor enters tapped, and "has all activated abilities of all lands on the battlefield": on turn 3 it has the mana ability
+# of Bot2's Forest (the ruling of 2020-04-17 on basic land types). On turn 5 Bot1's Strip Mine destroys the Forest, itself sacrificed:
+# with no land left the Refractor, untapped, has nothing to activate.
+
+[Bot1 Deck]
+Gleemox x3
+Manascape Refractor
+Strip Mine
+Memnite x2
+Memnite x20
+
+[Bot2 Deck]
+Forest
+Memnite x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Manascape Refractor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Manascape Refractor.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Manascape Refractor.Activate
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Manascape Refractor.Tapped = true
+? Bot2.Battlefield.Forest.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Bot2.Battlefield.Forest; Ability: Destroy target land)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Manascape Refractor.Tapped = false
+! Bot1.Battlefield.Manascape Refractor.Activate
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Strip Mine
+Bot2.Battlefield.Count = 0
