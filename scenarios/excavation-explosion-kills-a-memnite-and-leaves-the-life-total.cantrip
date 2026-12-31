@@ -1,0 +1,46 @@
+# Excavation Explosion targets Bot2's Memnite (1/1 artifact creature, cast for {0} on turn 2): after the spell Memnite is no longer on the
+# battlefield and Bot2 stays at 20. Bot1 still makes its tapped Powerstone. The Memnite is in Bot2's graveyard; the Island there is
+# Bot2's cleanup discard to hand size (CR 514.1), not the spell's doing.
+
+[Bot1 Deck]
+Excavation Explosion
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x26
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Excavation Explosion.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Powerstone Token.Tapped = true
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Memnite; Island
