@@ -1,0 +1,38 @@
+# Symmetry Sage (Flying 0/2) does not trigger for an opponent's instant (T2 Bot2 Opt) nor for Bot1's own creature spell (T3 Memnite):
+# its power stays 0 and Memnite stays 1/1 with no base power change.
+[Bot1 Deck]
+Symmetry Sage
+Memnite
+Island x20
+[Bot2 Deck]
+Opt
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Symmetry Sage.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Opt.Cast
+Bot2.Battlefield.Island#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island |)
+? Stack.Count = 0
+? Bot1.Battlefield.Symmetry Sage.Power = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Symmetry Sage.Power = 0
+[Expect]
+Bot1.Battlefield.Symmetry Sage.Power = 0
+Bot1.Battlefield.Symmetry Sage.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1

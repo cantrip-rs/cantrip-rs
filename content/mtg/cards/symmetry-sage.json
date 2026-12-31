@@ -1,0 +1,11 @@
+{
+  "name": "Symmetry Sage",
+  "manaCost": "{U}",
+  "type": "Creature — Human Wizard",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Flying\nMagecraft — Whenever you cast or copy an instant or sorcery spell, target creature you control has base power 2 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,53 @@
+# Symmetry Sage (Flying 0/2): on T5 Bot1's Opt is an instant spell, so Magecraft targets Memnite (1/1) and sets its base power to 2
+# (toughness 1 unchanged) until end of turn; on T7 it is back to 1/1. Sage itself stays 0/2.
+[Bot1 Deck]
+Symmetry Sage
+Memnite
+Opt
+Island x20
+[Bot2 Deck]
+Opt
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Symmetry Sage.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Symmetry Sage.Power = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Symmetry Sage.Power = 0
+Bot1.Battlefield.Symmetry Sage.Toughness = 2
