@@ -1,0 +1,54 @@
+# Doomed Artisan: "Sculptures you control can't attack or block" (CR 508.1c, 509.1a, 613.1f). Bot2 casts Memnite on turn 2 and attacks with it
+# on turn 4. Bot1 has only a Sculpture token (made at the turn 1 end step), which cannot block, so no declare-blockers decision is offered
+# and Memnite deals 1 to Bot1 (CR 509.1a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Doomed Artisan
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Doomed Artisan.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Block(Sculpture Token#1 > Memnite)
+[T4 Bot2.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sculpture Token#1.Power = 2
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Sculpture Token#1.Power = 2
+Bot1.Battlefield.Sculpture Token#1.Keywords = CantAttack; CantBlock
