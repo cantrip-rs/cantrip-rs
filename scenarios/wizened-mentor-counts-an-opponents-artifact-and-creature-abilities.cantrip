@@ -1,0 +1,65 @@
+# Wizened Mentor (CR 602.2, 605.1a, 603.2): an opponent's non-mana ability of an artifact makes a 1/1 white Zombie, and so does one of a
+# creature on a later turn. Bot1 casts its Mentor on turn 3 with two Plains. Bot2 sacrifices an Island to Zuran Orb on turn 4 and taps
+# Prodigal Sorcerer, cast on turn 2, on turn 6.
+
+[Bot1 Deck]
+Plains
+Plains
+Wizened Mentor
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Zuran Orb
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Zuran Orb.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wizened Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Zombie Token.Power = 1
+? Bot1.Battlefield.Zombie Token#2 = (absent)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
+Bot2.Life = 22
+Bot1.Battlefield.Zombie Token#1.Colors = White
+Bot1.Battlefield.Zombie Token#1.Toughness = 1
+Bot1.Battlefield.Zombie Token#2.Power = 1
+Bot1.Battlefield.Zombie Token#3 = (absent)

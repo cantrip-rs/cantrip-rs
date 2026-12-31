@@ -1,0 +1,59 @@
+# Wizened Mentor (CR 605.1a, 603.2): an opponent's activated ability of an enchantment, Circle of Protection: White's {1} prevention,
+# is not a mana ability, so it makes one 1/1 white Zombie on turn 4. Bot2 casts the Circle on turn 2 with Mox Pearl and Mox Jet and
+# activates it on turn 4 with Mox Pearl; the Circle is itself a white source, so Bot2 chooses it. Bot1 casts its Mentor on turn 3
+# with two Plains.
+
+[Bot1 Deck]
+Plains
+Plains
+Wizened Mentor
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Circle of Protection: White
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Circle of Protection: White.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wizened Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Circle of Protection: White.Activate
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Circle of Protection: White)
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Zombie Token.Power = 1
+Bot1.Battlefield.Zombie Token.Colors = White
+Bot1.Battlefield.Zombie Token#2 = (absent)

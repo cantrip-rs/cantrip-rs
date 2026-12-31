@@ -1,0 +1,8 @@
+{
+  "name": "Wizened Mentor",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Zombie Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever an opponent activates an ability of a permanent that isn't a mana ability, you create a 1/1 white Zombie creature token. This ability triggers only once each turn."
+}

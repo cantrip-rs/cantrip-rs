@@ -1,0 +1,66 @@
+# Wizened Mentor (CR 605.1a, 603.2): an opponent's loyalty ability is not a mana ability, even when it adds mana, so Chandra's +1
+# ("Add {R}{R}") on turn 4 makes one 1/1 white Zombie. Bot2 casts Chandra on turn 2 with four Moxen. Bot1 casts its Mentor on turn 3
+# with two Plains.
+
+[Bot1 Deck]
+Plains
+Plains
+Wizened Mentor
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Pearl
+Chandra, Torch of Defiance
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wizened Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Chandra, Torch of Defiance.Activate(Ability: Add)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Zombie Token.Power = 1
+Bot1.Battlefield.Zombie Token.Colors = White
+Bot1.Battlefield.Zombie Token#2 = (absent)

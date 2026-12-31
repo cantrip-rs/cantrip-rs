@@ -1,0 +1,58 @@
+# Wizened Mentor (CR 603.2, 605.1a): "an ability of a permanent that isn't a mana ability" and "This ability triggers only once each
+# turn." On turn 4 Bot2 taps a Mox for mana, which triggers nothing, then makes Mishra's Factory a creature twice: only the first makes
+# a Zombie. On turn 6 the Factory's ability makes the second one, for the limit is counted anew each turn.
+
+[Bot1 Deck]
+Plains
+Plains
+Wizened Mentor
+Island x20
+
+[Bot2 Deck]
+Mishra's Factory
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mishra's Factory.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wizened Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+? Stack.Count = 0
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Zombie Token.Power = 1
+? Bot1.Battlefield.Zombie Token#2 = (absent)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Token#2.Power = 1
+Bot1.Battlefield.Zombie Token#3 = (absent)
