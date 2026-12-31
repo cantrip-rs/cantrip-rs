@@ -1,0 +1,89 @@
+# General Kudro of Drannith: other Humans you control get +1/+1 (not himself, not Bot2's); he and each other Human you control
+# entering exiles a card from Bot2's graveyard (not Bot2's Human, not Bot1's Memnite); and "{2}, Sacrifice two Humans" - he is
+# one of the two (the 2020-04-17 ruling) - destroys Bot2's Alpine Grizzly (power exactly 4), with Bot2's Eager Cadet refused.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Jet
+Mox Emerald
+General Kudro of Drannith
+Eager Cadet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Jet
+Alpine Grizzly
+Eager Cadet
+One with Nothing
+Memnite
+Craw Wurm
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Eager Cadet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.General Kudro of Drannith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.General Kudro of Drannith.Power = 3
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Eager Cadet.Power = 2
+? Bot2.Battlefield.Eager Cadet.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.General Kudro of Drannith.Activate(Bot2.Battlefield.Eager Cadet)
+Bot1.Battlefield.General Kudro of Drannith.Activate(Bot2.Battlefield.Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Alpine Grizzly = (absent)
+Bot1.Battlefield.General Kudro of Drannith = (absent)
+Bot1.Battlefield.Eager Cadet = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Exile.Count = 2

@@ -363,8 +363,9 @@ def draft_content(name, index):
         for face in faces:
             print(f"{face['name']}  {face.get('mana_cost', '')}  {face.get('type_line', '')}\n{face['oracle_text']}\n")
         sys.exit(1)
-    slug = re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", card["name"])
-                                     .encode("ascii", "ignore").decode().lower().replace("'", ""))).strip("-")
+    # The name the loader requires (`ContentLibrary`): accents folded, apostrophes dropped, anything else a hyphen (Ratonhnhaké꞉ton).
+    folded = "".join(c for c in unicodedata.normalize("NFKD", card["name"]) if not unicodedata.combining(c))
+    slug = re.sub(r"[^a-z0-9]+", "-", folded.lower().replace("'", "").replace("’", "")).strip("-")
     path = os.path.join(CONTENT, "mtg", "cards", slug + ".json")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(card, indent=2, ensure_ascii=False) + "\n")

@@ -1,0 +1,83 @@
+# Crackling Drake's power is a characteristic-defining ability that works in all zones (CR 604.3; the ruling): in the hand it
+# counts Lightning Bolt and Divination in Bot1's graveyard and Think Twice, exiled by its flashback; not the Saw It Coming
+# foretold face down (CR 406.3a), nor Bot2's Healing Salve. Cast, it enters with that power and draws a card.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Divination
+Saw It Coming
+Think Twice
+Mountain
+Crackling Drake
+Mountain x20
+
+[Bot2 Deck]
+Healing Salve
+Black Lotus
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Saw It Coming.Activate(Ability: Foretell)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Hand.Crackling Drake.Power = 3
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Crackling Drake.Cast
+? Bot1.Mana =
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crackling Drake.Power = 3
+Bot1.Battlefield.Crackling Drake.Toughness = 4
+Bot1.Battlefield.Crackling Drake.Keywords = Flying
+Bot1.Hand.Count = 6

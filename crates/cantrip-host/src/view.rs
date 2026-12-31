@@ -1821,9 +1821,11 @@ impl<'a> Projector<'a> {
             let name = self.game.cards.get(self.game.state.obj(by.object).card).name;
             text.push_str(&format!(", one card exiled with {name}"));
         }
-        // "One of those cards" (`PlayGrant::one_of`): the first of them played by it ends it for the rest.
-        if grant.one_of.is_some() {
-            text.push_str(", only one of the cards it was given for");
+        // "One of those cards", "up to two of those cards" (`PlayGrant::among`): how many of them may still be played by it.
+        match grant.among.map(|among| among.left.get()) {
+            None => {}
+            Some(1) => text.push_str(", only one of the cards it was given for"),
+            Some(left) => text.push_str(&format!(", up to {left} of the cards it was given for")),
         }
         if grant.adventure_only {
             text.push_str(", as an Adventure");
@@ -3630,21 +3632,22 @@ mod tests {
     }
 
     /// "You may cast a spell from among those cards" (`PlayGrant::one_of`) says that only one of them may be, where a permission
-    /// for each of them does not.
+    /// for each of them does not, and "up to two of those cards" how many are left.
     #[test]
     fn a_permission_for_one_of_several_cards_says_so() {
         let cards = cantrip_engine::cards();
         let you = PlayerId(0);
-        for grouped in [true, false] {
+        for (among, words) in [(Some(Among::one as fn(ObjectId) -> Among), ", only one of the cards"), (Some(Among::up_to_two), ", up to 2 of the cards"), (None, "")] {
             let mut game = cantrip_engine::Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
             let bolt = game.state.push_obj(Obj::new(cards.find("Lightning Bolt").expect("the card"), you, Zone::graveyard(you)));
             game.state.zone_push(Zone::graveyard(you), bolt);
-            let grant = PlayGrant { one_of: grouped.then_some(bolt), expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+            let grant = PlayGrant { among: among.map(|of| of(bolt)), expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
             game.state.permission_push(PlayPermission { what: Playable::Card(bolt), player: you, grant, by: Grant::new(bolt, AbilityRef::default()), turn: 0, timestamp: 0 });
             let mut handles = HandleSpace::new();
             let view = player_view(&game, you, &mut handles, &["Alice".into(), "Bob".into()], &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
             let seen = view.objects.iter().find(|o| o.handle == handles.handle(bolt)).expect("the Bolt");
-            assert_eq!(seen.play_permissions[0].text.contains("only one of the cards"), grouped, "{}", seen.play_permissions[0].text);
+            let text = &seen.play_permissions[0].text;
+            assert!(text.contains(words) && text.contains("of the cards") == among.is_some(), "{text}");
         }
     }
 

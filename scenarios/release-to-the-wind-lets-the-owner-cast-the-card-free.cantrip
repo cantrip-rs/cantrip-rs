@@ -1,0 +1,42 @@
+# Release to the Wind (CR 118.9): Bot2's Hill Giant is exiled; Bot2 may cast it without paying its mana cost, but only at
+# the time a creature spell may be cast (not on Bot1's turn). Bot1 may not.
+
+[Bot1 Deck]
+Black Lotus
+Release to the Wind
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Release to the Wind.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Exile = Hill Giant
+! Bot2.Exile.Hill Giant.Cast
+! Bot1.Exile.Hill Giant.Cast
+[T4 Bot2.Main1]
+? Bot2.Mana =
+Bot2.Exile.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile =
+Bot2.Battlefield = Hill Giant; Mountain
