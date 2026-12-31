@@ -327,6 +327,22 @@ pub fn second_spell_you_cast_each_turn_costs_less<const N: u8>(q: &dyn Query, so
     if q.history().casts_by(player).count() == 1 { CostDelta::less(N as u32) } else { CostDelta::NONE }
 }
 
+/// "Spells your opponents cast that target this [permanent] cost {`N`} more to cast", as an ability `source` gives permanents its
+/// controller controls (CR 601.2f, 613.1f), asked of all of them at once: {`N`} for each one the spell targets that has the ability,
+/// one targeted twice once. What `source` gives is `mark`, one of its card's `delayed` abilities, which does nothing itself; a permanent
+/// that has lost its abilities has lost this one. Callaphe, Beloved of the Sea ({1}) and Jubilant Skybonder ({2}) print it.
+pub fn opponents_spells_cost_more_for_each_target_with<const N: u32>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, targets: &[Target], mark: &'static AbilityDef) -> CostDelta {
+    let you = q.controller(source);
+    if !matches!(costed, Costed::Spell(_)) || !q.state().opponents(you).any(|p| p == player) {
+        return CostDelta::NONE;
+    }
+    let has_it = |id: ObjectId| q.chars(id).abilities.iter().flatten().any(|&ability| std::ptr::eq(q.card_table().ability(ability), mark));
+    let mut taxed: Vec<ObjectId> = targets.iter().filter_map(|t| t.object()).filter(|&id| q.is_on_battlefield(id) && q.controller(id) == you && has_it(id)).collect();
+    taxed.sort_unstable();
+    taxed.dedup();
+    CostDelta::more(N * taxed.len() as u32)
+}
+
 /// "[What] your opponents [cast or activate] that target a [`counts`] you control cost {`N`} more" (CR 601.2f, 602.2b): {`N`} once,
 /// however many of them are among the targets, for an opponent of `source`'s controller. `counts` is asked of a permanent that player
 /// controls, `source` itself included; a spell or a card elsewhere is not one (CR 109.2). Which costs it is about is the caller's to
@@ -339,4 +355,15 @@ pub fn more_if_an_opponent_targets_your<const N: u32>(q: &dyn Query, source: Obj
     } else {
         CostDelta::NONE
     }
+}
+
+/// "Spells your opponents cast that target this creature cost {N} more to cast" (CR 601.2c, 601.2f): a cost change of a permanent.
+/// The caster is an opponent of its controller, and the spell's chosen targets include it. An activated ability is no spell and
+/// is not taxed. Charix, the Raging Isle (2) and Pursued Whale (3) print it.
+pub fn spells_your_opponents_cast_that_target_this_cost_more<const N: u32>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, targets: &[Target]) -> CostDelta {
+    let Costed::Spell(_) = costed else { return CostDelta::NONE };
+    if !q.state().opponents(q.controller(source)).any(|p| p == player) || !targets.contains(&Target::Object(source)) {
+        return CostDelta::NONE;
+    }
+    CostDelta::more(N)
 }
