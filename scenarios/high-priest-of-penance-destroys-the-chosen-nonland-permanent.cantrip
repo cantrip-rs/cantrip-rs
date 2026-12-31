@@ -1,0 +1,43 @@
+# Bot2's Shock kills High Priest of Penance (1/1), and its trigger still resolves. Bot2's Mountain is refused as the target; Bot1 chooses
+# Bot2's Mox Ruby, accepts the "you may", and it is destroyed.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+High Priest of Penance
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.High Priest of Penance.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.High Priest of Penance)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Graveyard = High Priest of Penance
+Bot1.Battlefield = Mox Jet; Mox Pearl
+Bot2.Battlefield = Mountain
+Bot2.Graveyard = Mox Ruby; Shock
+Stack.Count = 0
