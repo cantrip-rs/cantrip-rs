@@ -53,3 +53,19 @@ pub static TAP_GIVER: PayRule = PayRule {
     words: |q, p| giver_words(q, p, "Tap"),
     ..PayRule::NOTHING
 };
+
+/// "Unattach [the card that gives this ability]" (CR 201.5a, 701.3d): Shuriken's "{T}, Unattach Shuriken", which the Shuriken
+/// gives the equipped creature. Whoever controls it, while it is attached to something still there: a cost that would change
+/// nothing can't be paid.
+pub static UNATTACH_GIVER: PayRule = PayRule {
+    does: Does::new(Act::Unattach, Zones::NONE, Zones::NONE).to(What::Giver),
+    takes: |q, p| Take::given(giver_there(q, p).filter(|&g| q.attached_to(g).is_some())),
+    pay: |g, _, given| {
+        for &it in given {
+            g.unattach(it);
+        }
+        Ok(Some(given.to_vec()))
+    },
+    words: |q, p| giver_words(q, p, "Unattach"),
+    ..PayRule::NOTHING
+};
