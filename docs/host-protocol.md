@@ -278,7 +278,8 @@ verdict, whose `Addable` never offers an attack past a cap and whose `Free` is f
 creature that can't attack alone (CR 508.1c: Pet Sehlat) is eligible - declared with no other attacker it is refused, and
 another attacker beside it mends that. The prompt's
 `Requirements` are one per source, for showing the player - an `Attacker` that must attack (`TargetPlayer` `0`,
-`TargetPermanent` `0`), that must attack a seat or permanent, or that must attack a player other than `OtherThan` (a goad's,
+`TargetPermanent` `0`; so is one that must attack any of several players, tied for the most life say, which only the
+`Verdict` tells apart), that must attack a seat or permanent, or that must attack a player other than `OtherThan` (a goad's,
 two per goader) - with `MostRequirements`, the engine's own declaration `Suggested`, and the `Verdict` on no attacks
 (`Complete`, `Issue`, `Addable`, `Cost`). Any other declaration is asked with `CheckAttacksMessage { RequestId, Attacks }`,
 answered with `AttacksVerdictMessage { RequestId, Attacks, Verdict }`. `GameClient.Answer` settles every declaration of

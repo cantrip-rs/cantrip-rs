@@ -1120,7 +1120,8 @@ pub struct BlockMessage {
 #[serde(rename_all = "PascalCase")]
 pub struct AttackRequirementMessage {
     pub attacker: ViewHandle,
-    /// The seat it must attack, or 0: with `target_permanent` none as well, it must attack, whatever it attacks.
+    /// The seat it must attack, or 0: with `target_permanent` none as well, it must attack, whatever it attacks or one of
+    /// several players (Galactus, Devourer of Worlds, with opponents tied for the most life), which the verdict judges.
     pub target_player: i32,
     /// The planeswalker or battle it must attack, or none.
     pub target_permanent: ViewHandle,

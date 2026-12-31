@@ -5130,6 +5130,15 @@ pub type GoadRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// instead; a resolved spell or ability's requirement is `LastingRuleKind::MustAttack`.
 pub type AttackRequirement = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that requires creatures to attack certain players if able (CR 508.1d): asked, while the object that has it is
+/// on the battlefield with its abilities, of each creature that could be declared an attacker and each player it could attack, as
+/// attackers are declared. The players it is true of make one requirement on that creature, obeyed by an attack on any one of
+/// them - never on a planeswalker they control or a battle they protect - and none where it is true of none. "[This creature] attacks an
+/// opponent with the most life among your opponents each combat if able" (Galactus, Devourer of Worlds) is true of the creature
+/// that is the source, and of each opponent tied for the most. One that names no player is an `AttackRequirement`; a resolved
+/// effect's "attacks that player this combat if able" is `EffectKind::MustAttackAt`.
+pub type AttackRequirementOnPlayers = fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool;
+
 /// A static ability that requires a player to attack something with at least one creature if able (CR 508.1d): asked, while the
 /// object that has it is on the battlefield with its abilities, of the attacking player and each player, planeswalker and battle
 /// they could attack; those it is true of make one requirement on the whole declaration, obeyed once by any one attack on any of
@@ -5596,6 +5605,9 @@ pub struct CardDef {
     /// battlefield with its abilities: "if a creature an opponent controls attacks, all creatures that opponent controls attack
     /// if able" (War's Toll). One requirement on each creature it is true of, binding only a declaration with an attacker in it.
     pub attack_requirements_if_any: &'static [AttackRequirement],
+    /// Its static abilities that require creatures to attack one of certain players (CR 508.1d), while it is on the battlefield
+    /// with its abilities (`AttackRequirementOnPlayers`).
+    pub attack_requirements_on_players: &'static [AttackRequirementOnPlayers],
     /// Count restrictions on complete attack/block declarations.
     pub combat_groups: &'static [CombatGroupRule],
     /// Its static abilities that make attacking cost something (CR 508.1d, 508.1h), while it is on the battlefield. An {X}
@@ -6034,6 +6046,7 @@ impl CardDef {
         attack_requirements: &[],
         attack_demands: &[],
         attack_requirements_if_any: &[],
+        attack_requirements_on_players: &[],
         combat_groups: &[],
         attack_costs: &[],
         attack_cost_rules: &[],
@@ -6526,8 +6539,10 @@ rule_lists! {
         AbilityAlternatives => |d| d.ability_alternatives.len(),
         InstantActivation => |d| d.instant_activation.len(),
         BlockRequirements => |d| d.block_requirements.len() + d.blocks_each_combat.len(),
-        // The demands counted after the requirements, then those that bind only a declaration with an attacker.
-        AttackRequirements => |d| d.attack_requirements.len() + d.attack_demands.len() + d.attack_requirements_if_any.len(),
+        // The demands counted after the requirements, then those that bind only a declaration with an attacker, then those that name players.
+        AttackRequirements => |d| {
+            d.attack_requirements.len() + d.attack_demands.len() + d.attack_requirements_if_any.len() + d.attack_requirements_on_players.len()
+        },
         MustBeBlocked => |d| d.must_be_blocked.len(),
         MustBeBlockedByExactlyOne => |d| d.must_be_blocked_by_exactly_one.len(),
         SkipSteps => |d| d.skip_steps.len(),

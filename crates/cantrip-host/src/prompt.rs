@@ -1965,7 +1965,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                     .iter()
                     .map(|r| {
                         let (target_player, target_permanent, other_than) = match r.aim {
-                            AttackAim::Anything => (0, ViewHandle::NONE, 0),
+                            // One of several players is no one seat to show: whom it may attack is the verdict's to say.
+                            AttackAim::Anything | AttackAim::AnyPlayerOf(_) => (0, ViewHandle::NONE, 0),
                             AttackAim::At(t) => (t.player().map_or(0, seat), t.object().map_or(ViewHandle::NONE, |o| handles.handle(o)), 0),
                             AttackAim::PlayerOtherThan(p) => (0, ViewHandle::NONE, seat(p)),
                         };

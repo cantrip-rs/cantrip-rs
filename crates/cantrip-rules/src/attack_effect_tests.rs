@@ -409,3 +409,122 @@ fn a_rule_that_creatures_attack_this_permanent_asks_for_an_attack_on_it_alone_wh
         assert_eq!(seen, vec![(2, P1, u32::from(!leaves)), (4, P1, 0)], "leaves: {leaves}");
     }
 }
+
+/// "[This creature] attacks an opponent with the most life among your opponents each combat if able" (Galactus, Devourer of Worlds).
+static HUNGRY: CardDef = CardDef {
+    name: "Attack Effect Test Hungry",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    attack_requirements_on_players: &[|q, me, creature, player| {
+        let life = |p| q.state().player(p).life;
+        creature == me.source && q.state().opponents(me.controller).all(|p| life(p) <= life(player))
+    }],
+    ..CardDef::BLANK
+};
+/// "Creatures can't attack you unless their controller pays {2} for each."
+static TAX: CardDef = CardDef {
+    name: "Attack Effect Test Tax",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    attack_costs: &[|_, me, _, at| (at == Target::Player(me.controller)).then_some(ManaCost { generic: 2, ..ManaCost::ZERO })],
+    ..CardDef::BLANK
+};
+
+/// P0's first declaration of attackers in a game of three with the Hungry creature and P0's Bear, P1's planeswalker, P0 at 50 life
+/// and P1 and P2 at `life`, once `also` has been done to the Hungry creature: the most requirements to obey, whether it may stay
+/// home, and what it may attack alone. None when no attackers are declared, nothing being able to attack.
+fn hungry(life: [i32; 2], bear: bool, also: impl Fn(&mut Game, ObjectId)) -> Option<(u32, bool, Vec<Target>)> {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &WALKER, &HUNGRY, &TAX])));
+    let deck = vec![table.id_of(&FILLER); 30];
+    let mut g = Game::new(table, &Setup { decks: vec![deck.clone(), deck.clone(), deck], ..Default::default() });
+    g.verify = true;
+    let hungry = put_for(&mut g, &HUNGRY, P0);
+    if bear {
+        put_for(&mut g, &BEAR, P0);
+    }
+    let walker = put_for(&mut g, &WALKER, P1);
+    {
+        let mut cx = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        crate::counters::put(&mut cx, walker, CounterKind::Loyalty, 5, P1, crate::counters::How::Effect);
+    }
+    for (player, life) in [(P0, 50), (P1, life[0]), (P2, life[1])] {
+        g.state.update_player(player, |p| p.life = life);
+    }
+    also(&mut g, hungry);
+    for _ in 0..200 {
+        g.run();
+        let request = g.pending().cloned().expect("a question");
+        if g.state.turn.number > 1 {
+            return None;
+        }
+        if let RequestKind::DeclareAttackers { eligible, players, planeswalkers, requirements, costs, .. } = &request.kind {
+            let targets: Vec<Target> = players.iter().map(|&p| Target::Player(p)).chain(planeswalkers.iter().map(|&w| Target::Object(w))).collect();
+            let legal = |attacks: &[(ObjectId, Target)]| requirements.judge(eligible, &targets, costs, attacks, false).complete;
+            return Some((requirements.most, legal(&[]), targets.iter().copied().filter(|&at| legal(&[(hungry, at)])).collect()));
+        }
+        let answer = match &request.kind {
+            RequestKind::Priority { .. } => Answer::Pass,
+            RequestKind::DiscardToHandSize { count, hand } => Answer::Cards(hand.iter().copied().take(*count as usize).collect()),
+            other => panic!("unexpected question {other:?}"),
+        };
+        g.answer(request.id, request.player, answer).unwrap();
+    }
+    panic!("no declaration of attackers and no second turn");
+}
+
+fn put_for(g: &mut Game, def: &'static CardDef, player: PlayerId) -> ObjectId {
+    let id = g.state.push_obj(Obj::new(g.cards.id_of(def), player, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, id);
+    id
+}
+
+fn under(g: &mut Game, affected: ObjectId, controller: PlayerId, kind: EffectKind) {
+    let timestamp = g.state.timestamp();
+    g.state.effect_push(ContinuousEffect { source: affected, controller, timestamp, affected, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+}
+
+const ON_P1: Target = Target::Player(P1);
+const ON_P2: Target = Target::Player(P2);
+
+/// CR 508.1d: the opponent with the most life must be attacked, not another, nor that player's planeswalker; tied, either will do,
+/// and it is one requirement. The creature beside it is asked nothing, and P0's own 50 life is no opponent's.
+#[test]
+fn a_creature_that_attacks_an_opponent_with_the_most_life_may_attack_any_of_those_tied() {
+    assert_eq!(hungry([20, 21], true, |_, _| ()), Some((1, false, vec![ON_P2])));
+    assert_eq!(hungry([21, 20], true, |_, _| ()), Some((1, false, vec![ON_P1])));
+    assert_eq!(hungry([20, 20], true, |_, _| ()), Some((1, false, vec![ON_P1, ON_P2])));
+}
+
+/// Goaded besides (CR 701.15b): each attack obeys what it obeys, and only the most will do.
+#[test]
+fn a_creature_that_attacks_an_opponent_with_the_most_life_and_is_goaded_obeys_the_most_of_all_it_is_under() {
+    // Tied, goaded by P1: P2 obeys all three - attack, not P1, one of the two; P1 obeys two.
+    assert_eq!(hungry([20, 20], false, |g, id| under(g, id, P1, EffectKind::Goaded)), Some((3, false, vec![ON_P2])));
+    // P1, who goaded it, has the most: attacking P1 obeys "attack" and "P1", attacking P2 "attack" and "not P1".
+    assert_eq!(hungry([21, 20], false, |g, id| under(g, id, P1, EffectKind::Goaded)), Some((2, false, vec![ON_P1, ON_P2])));
+    // Goaded by both, tied: either obeys "attack" twice, "not the other" and the named player.
+    let both = |g: &mut Game, id| [P1, P2].into_iter().for_each(|p| under(g, id, p, EffectKind::Goaded));
+    assert_eq!(hungry([20, 20], false, both), Some((4, false, vec![ON_P1, ON_P2])));
+}
+
+/// A cost to attack is never paid to obey a requirement (CR 508.1d): with P1 taxed and alone at the most life nothing is required,
+/// and with P2 tied, untaxed, an attack is - on P2, or on P1 for whoever pays.
+#[test]
+fn a_creature_that_attacks_an_opponent_with_the_most_life_need_not_pay_to_attack_them() {
+    let tax = |g: &mut Game, _| {
+        put_for(g, &TAX, P1);
+    };
+    let (most, home, on) = hungry([21, 20], false, tax).unwrap();
+    assert_eq!((most, home, on.len()), (0, true, 3));
+    assert_eq!(hungry([20, 20], false, tax), Some((1, false, vec![ON_P1, ON_P2])));
+}
+
+/// Kept from attacking it is asked nothing (CR 508.1c-d); without its abilities the requirement is gone, its own as it
+/// is (CR 613.1f); and a player who has left the game, whatever their life was, is no opponent any more (CR 800.4a).
+#[test]
+fn a_creature_that_attacks_an_opponent_with_the_most_life_is_asked_nothing_it_cannot_do() {
+    assert_eq!(hungry([20, 21], false, |g, id| under(g, id, P1, EffectKind::CantAttack)), None);
+    let (most, home, on) = hungry([20, 21], false, |g, id| under(g, id, P1, EffectKind::LoseAllAbilities)).unwrap();
+    assert_eq!((most, home, on.len()), (0, true, 3));
+    assert_eq!(hungry([40, 20], false, |g, _| g.state.update_player(P1, |p| p.put_path_add(10, 0, 0, 0, 0))), Some((1, false, vec![ON_P2])));
+}

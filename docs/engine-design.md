@@ -4853,7 +4853,8 @@ Requirements on a declaration of attackers are counted as CR 508.1d says, as blo
 one `RequiredAttack` per source in the question's `AttackRules` - each instance of "attacks each combat if able"
 (`Chars::must_attack` counts them, printed or gained in layer 6), one for each static ability of another permanent that says so
 of the creature and gives it no ability (CR 613.11, `CardDef::attack_requirements`, read by `static_rules::attack_requirements`
-only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature), two for each player who goaded the creature (attack; attack
+only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature; one that names whom to attack, `CardDef::attack_requirements_on_players`, is one
+requirement an attack on any of those players obeys, `AttackAim::AnyPlayerOf`: Galactus, Devourer of Worlds), two for each player who goaded the creature (attack; attack
 a player other than that one, CR 701.15b-d - goad is an effect, read from the effects, so losing abilities keeps it), and one
 per "attacks [that player or permanent] if able" (`LastingRuleKind::MustAttackThis`, a rule about all of a player's creatures:
 Gideon Jura; `EffectKind::MustAttackAt`: Ursine Monstrosity's player this combat,
