@@ -1,0 +1,48 @@
+# Meloku's ability returns a land you control as a cost, so with no land on the battlefield it cannot be activated even though Bot1 has
+# mana for the {1} (CR 118.8, 602.2b). Bot1 keeps a Swamp in hand, unplayed, and no Illusion token is made; its hand holds the Swamp and the Island drawn on turn 3 (two cards).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Meloku the Clouded Mirror
+Swamp
+Island x10
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Meloku the Clouded Mirror.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Meloku the Clouded Mirror.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Illusion Token = (absent)
+Bot1.Battlefield.Meloku the Clouded Mirror.Power = 2
+Bot1.Hand.Count = 2
