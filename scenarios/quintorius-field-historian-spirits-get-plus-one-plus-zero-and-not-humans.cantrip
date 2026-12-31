@@ -1,0 +1,41 @@
+# Quintorius, Field Historian: "Spirits you control get +1/+0." Bot1's Spectral Shepherd (a 2/2 Spirit) is 3/2 on turn 3. Bot2's
+# Templar Knight (a Human, not a Spirit) stays 3/1 even though it is cast on turn 2, after Quintorius is out.
+
+[Bot1 Deck]
+Black Lotus x3
+Quintorius, Field Historian
+Spectral Shepherd
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Templar Knight
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Quintorius, Field Historian.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Templar Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spectral Shepherd.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Spectral Shepherd.Power = 3
+? Bot1.Battlefield.Spectral Shepherd.Toughness = 2
+? Bot2.Battlefield.Templar Knight.Power = 3
+? Bot2.Battlefield.Templar Knight.Toughness = 1

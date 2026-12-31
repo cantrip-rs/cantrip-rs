@@ -1,0 +1,33 @@
+# Quintorius, Field Historian: "Whenever one or more cards leave your graveyard, create a 3/2 red and white Spirit creature token."
+# Bot1 casts two Black Lotus and sacrifices both for mana, so both sit in its graveyard. On turn 1 it spends them on Quintorius
+# (3 red and 3 white cover {3}{R}{W}). Tormod's Crypt then exiles Bot1's graveyard, so the two Lotuses leave together: one trigger,
+# one 3/2 Spirit token (4/2 with Quintorius's own +1/+0 to Spirits), not two.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tormod's Crypt
+Quintorius, Field Historian
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Quintorius, Field Historian.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 2
+? Bot1.Battlefield.Spirit Token.Power = 4
+? Bot1.Battlefield.Spirit Token.Toughness = 2
+? Bot1.Graveyard =

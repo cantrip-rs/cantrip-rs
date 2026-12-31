@@ -1,0 +1,52 @@
+# Quintorius, Field Historian gives +1/+0 to Spirits you control: Bot1's Lantern Bearer is 2/1, Bot2's stays 1/1. Artificial Evolution
+# changes the word "Spirit" on Quintorius to "Construct" (CR 612.2): now Bot1's Memnite is 2/1 and its Lantern Bearer 1/1 again.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Mox Pearl
+Quintorius, Field Historian
+Lantern Bearer
+Memnite
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Island
+Lantern Bearer
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Quintorius, Field Historian.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lantern Bearer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Lantern Bearer.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Lantern Bearer.Power = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Lantern Bearer.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Quintorius, Field Historian)
+Bot1.Modes(Spirit)
+Bot1.Modes(Construct)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Lantern Bearer.Power = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
