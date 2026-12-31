@@ -1,0 +1,134 @@
+# Octavia, Living Thesis: "Magecraft — Whenever you cast or copy an instant or sorcery spell, target creature has base power and
+# toughness 8/8 until end of turn" (CR 207.2c, 603.2, 613.4b, 611.2a). Bot2's Grizzly Bears (2/2) is the target on turn 17, so it is an
+# 8/8 that turn and back to a 2/2 on turn 18. Casting Octavia itself (a creature spell, turn 15) is not an instant or sorcery and does
+# not trigger it, so the Bears stay 2/2 then. The bolt goes to Bot2's face.
+# The cost-reduction setup is the same as the sibling scenario: seven instants in the graveyard before turn 15, eight after it.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Octavia, Living Thesis
+Island
+Island
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Island
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Octavia, Living Thesis.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T16 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T17 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 8
+? Bot2.Battlefield.Grizzly Bears.Toughness = 8
+? Bot2.Life = 5
+Bot1.Pass
+Bot2.Pass
+[T18 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+
+[Expect]
+Turn = 18
+Bot2.Life = 5
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2

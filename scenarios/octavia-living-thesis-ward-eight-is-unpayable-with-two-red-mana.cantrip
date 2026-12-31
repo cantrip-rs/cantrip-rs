@@ -1,0 +1,158 @@
+# Octavia, Living Thesis: "Ward {8}" (CR 702.21a). Turn 16: Bot2 has eight lands and taps them all. One Mountain's {R} pays the Bolt's cost,
+# leaving seven mana in the pool. Seven cannot pay the ward's {8}, so the payment is refused and the ward counters the Bolt (a ward of {7}
+# would be paid, and the refusal line would fail). Turn 18: Bot2 has nine lands and a second Bolt. The Bolt's {R} comes from one Mountain,
+# so eight mana remain and pay the ward's {8} exactly; the Bolt resolves and deals 3 to Octavia (a ward of {9} would be unpaid and the Bolt
+# would be countered). The Bolt schedule brings Octavia onto the battlefield on turn 15.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Octavia, Living Thesis
+Island
+Island
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island x8
+Lightning Bolt
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Octavia, Living Thesis.Cast
+Bot1.Pass
+Bot2.Pass
+[T16 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+Bot2.Battlefield.Island#5.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Octavia, Living Thesis)
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost (Cost: short)
+Bot2.Decline
+? Bot1.Battlefield.Octavia, Living Thesis.Damage = 0
+[T16 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T17 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T18 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+Bot2.Battlefield.Island#5.Activate
+Bot2.Battlefield.Island#6.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Octavia, Living Thesis)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+[T18 Bot2.Main2]
+
+[Expect]
+Turn = 18
+Stack.Count = 0
+Bot1.Life = 8
+Bot2.Life = 8
+Bot1.Battlefield.Octavia, Living Thesis.Power = 8
+Bot1.Battlefield.Octavia, Living Thesis.Damage = 3
