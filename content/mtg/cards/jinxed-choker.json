@@ -1,0 +1,6 @@
+{
+  "name": "Jinxed Choker",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your end step, target opponent gains control of this artifact and puts a charge counter on it.\nAt the beginning of your upkeep, this artifact deals damage to you equal to the number of charge counters on it.\n{3}: Put a charge counter on this artifact or remove one from it."
+}

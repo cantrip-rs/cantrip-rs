@@ -1,0 +1,76 @@
+# Jinxed Choker: "At the beginning of your end step, target opponent gains control of this artifact and puts a charge counter on it."
+# "At the beginning of your upkeep, this artifact deals damage to you equal to the number of charge counters on it."
+# "{3}: Put a charge counter on this artifact or remove one from it." Bot1 casts the Choker for {3} on T5; at its end step Bot2
+# gains control and gets one counter. Bot2's T6 upkeep deals 1 to Bot2 (20 -> 19); Bot2 then pays {3} and accepts putting a counter (2).
+# "At the beginning of your end step" fires at every controller's end step, so the Choker keeps moving: Bot2's T6 end step gives it to
+# Bot1 (3); Bot1's T7 upkeep deals 3 to Bot1 (20 -> 17); Bot1's T7 end step gives it to Bot2 (4); Bot2's T8 upkeep deals 4 to Bot2
+# (19 -> 15); Bot2's T8 end step gives it to Bot1 (5); Bot1's T9 upkeep deals 5 to Bot1 (17 -> 12); Bot1's T9 end step, where the
+# final [Bot1.End] stops, gives it to Bot2 with a sixth counter.
+
+[Bot1 Deck]
+Jinxed Choker
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Jinxed Choker.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Jinxed Choker.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[Bot1.End]
+
+[Expect]
+Bot1.Life = 12
+Bot2.Life = 15
+Bot2.Battlefield = Island; Island; Island; Jinxed Choker;
+Bot2.Battlefield.Count = 4
+Bot2.Battlefield.Jinxed Choker.Counters.Charge = 6
