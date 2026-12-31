@@ -1,0 +1,53 @@
+# Two Shurikens on one Memnite give it two abilities, and in each "Shuriken" is the one that gave it (CR 201.5a). Activating the second
+# unattaches only the second, and that one goes to Bot2; the first stays on the Memnite.
+
+[Bot1 Deck]
+Memnite
+Shuriken
+Shuriken
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shuriken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Shuriken.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shuriken.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shuriken#2.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Memnite.Activate(Ability: #2; Target: Bot2.Battlefield.Memnite)
+? Bot1.Battlefield.Shuriken#1.AttachedTo = Memnite
+? Bot1.Battlefield.Shuriken#2.AttachedTo = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shuriken.AttachedTo = Memnite
+Bot1.Battlefield.Shuriken#2 = (absent)
+Bot2.Battlefield = Shuriken
+Bot2.Graveyard = Memnite

@@ -1,0 +1,47 @@
+# Bot2 takes Bot1's equipped Memnite with Act of Treason. The Shuriken is still Bot1's and still attached, and unattaching it has no "you
+# control" limit, so Bot2 activates the Memnite's ability. Its target is the Memnite itself, which dies: the player who controlled it
+# last was Bot2 (CR 608.2h), and Bot2 gains control of the Shuriken.
+
+[Bot1 Deck]
+Memnite
+Shuriken
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shuriken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Shuriken.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Shuriken.AttachedTo = Memnite
+Bot2.Battlefield.Memnite.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Battlefield.Shuriken.AttachedTo = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby
+Bot2.Battlefield = Shuriken
