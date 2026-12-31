@@ -1,0 +1,110 @@
+# The Revelations of Ezio. I: destroys a tapped creature of Bot2's (a Memnite that attacked), not Bot1's own Llanowar Elves,
+# tapped to cast the Saga. II: the attacking Hired Blade (Assassin) gets a counter, the Elves nothing. III: Bot1's Royal Assassin
+# card returns with a counter; the Grizzly Bears card is refused.
+
+[Bot1 Deck]
+Gleemox x4
+Hired Blade
+Llanowar Elves
+Royal Assassin
+Grizzly Bears
+The Revelations of Ezio
+Royal Assassin
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Memnite
+Memnite
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Royal Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Royal Assassin)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Hired Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.The Revelations of Ezio.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Hired Blade > Bot2; Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hired Blade.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+[T7 Bot1.Main2]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Royal Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Royal Assassin)
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Royal Assassin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Royal Assassin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.The Revelations of Ezio = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite#2 = (absent)
