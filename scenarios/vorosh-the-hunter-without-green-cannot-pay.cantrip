@@ -1,0 +1,68 @@
+# Vorosh, the Hunter: "you may pay {2}{G}" (CR 118.3, 119.1). On turn 3 Bot1 casts Mox Ruby (free) and has Mox Pearl, Mox Sapphire and Mox
+# Ruby untapped: three mana, none of it green. The pay is refused (the {G} is short), Bot1 declines, and Vorosh stays 6/6 with no
+# counters, Bot2 at 14. Mox Emerald is left untapped and unused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Vorosh, the Hunter
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vorosh, the Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vorosh, the Hunter.Power = 6
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Vorosh, the Hunter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.PayCost
+Bot1.Decline
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Vorosh, the Hunter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vorosh, the Hunter.Power = 6
+Bot1.Battlefield.Mox Emerald.Tapped = false
