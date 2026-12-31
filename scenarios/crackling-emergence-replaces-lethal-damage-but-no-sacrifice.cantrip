@@ -1,0 +1,46 @@
+# Three damage would destroy the 3/3 land: the Aura is sacrificed instead (the ruling). The second one is sacrificed with its own
+# Strip Mine for a cost, which nothing replaces: the Aura goes with it. Bot2's Swamp is no
+# land you control and can't be enchanted.
+
+[Bot1 Deck]
+Strip Mine
+Black Lotus x2
+Crackling Emergence x2
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Swamp
+Island x15
+
+[Actions]
+Bot1.Hand.Strip Mine.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crackling Emergence.Cast(Strip Mine)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Strip Mine)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Strip Mine
+? Bot1.Battlefield.Strip Mine.Keywords = Indestructible
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Crackling Emergence.Cast(Swamp)
+Bot1.Hand.Crackling Emergence.Cast(Strip Mine)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Strip Mine.Activate(Swamp; Ability: Destroy target land)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield =
+Bot1.Graveyard.Count = 5
+Bot2.Battlefield = Mox Ruby
