@@ -1,0 +1,52 @@
+# Deathgorge Scavenger (3/2) is cast on turn 1 with three Moxen, while no card is in any graveyard, so its enters trigger has no target.
+# Bot2's Lightning Bolt goes to Bot2's graveyard on turn 2. On turn 3 Deathgorge attacks: its attack trigger exiles the Bolt (a noncreature
+# card), so it gets +1/+1 until end of turn (4/3) and deals 4 unblocked damage: Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Deathgorge Scavenger
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deathgorge Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Deathgorge Scavenger > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 16
+Bot1.Battlefield.Deathgorge Scavenger.Power = 3
+Bot1.Battlefield.Deathgorge Scavenger.Toughness = 2
+Exile = Lightning Bolt
