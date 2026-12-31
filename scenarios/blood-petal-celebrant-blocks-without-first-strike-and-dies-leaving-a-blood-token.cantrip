@@ -1,0 +1,44 @@
+# Blood Petal Celebrant ({1}{R}, 2/1): first strike only while it attacks. Bot1 casts it on turn 3. On turn 4 Bot2's Memnite (1/1) attacks
+# and the Celebrant blocks: with no first strike both deal damage together, the Celebrant dies to the 1 damage, and its death trigger
+# makes a Blood token. A Celebrant with first strike while blocking would have killed the Memnite first and lived.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Blood Petal Celebrant
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Blood Petal Celebrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Blood Petal Celebrant > Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Blood Petal Celebrant = (absent)
+Bot1.Battlefield.Blood Token.Subtypes = Blood
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Life = 20
