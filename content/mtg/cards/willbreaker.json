@@ -1,0 +1,8 @@
+{
+  "name": "Willbreaker",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever a creature an opponent controls becomes the target of a spell or ability you control, gain control of that creature for as long as you control this creature."
+}
