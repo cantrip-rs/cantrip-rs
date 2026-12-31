@@ -1,0 +1,128 @@
+# Zaffai, Thunder Conductor: "If that spell's mana value is 10 or greater, Zaffai deals 10 damage to an opponent chosen at random" (CR 120.3,
+# 202.3). Fireball X = 8 is mana value 9 (the edge below): a token, no damage. Fireball X = 9 is mana value 10 (the edge): Zaffai deals 10
+# to Bot2, the only opponent. Fireball aims at Bot1 so that Bot2's life moves only from Zaffai. Lands: 2 Moxes plus one land a turn.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Island
+Zaffai, Thunder Conductor
+Fireball
+Mountain
+Forest
+Plains
+Island
+Plains
+Island
+Island
+Plains
+Fireball
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Zaffai, Thunder Conductor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Fireball.Cast(X: 8)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Fireball)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Life = 12
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fireball.Cast(X: 9)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10
+Bot1.Life = 3
+Stack.Count = 0

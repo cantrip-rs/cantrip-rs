@@ -1,0 +1,64 @@
+# Zaffai, Thunder Conductor: "Whenever you cast or copy an instant or sorcery spell, scry 1. If that spell's mana value is 5 or greater,
+# create a 4/4 blue and red Elemental creature token." (CR 207.2c, 603.2, 701.22a, 202.3). Zaffai's own cast is a creature spell and does
+# not trigger it. Turn 3 casts Zaffai (no scry). Turn 5 casts Fireball for X = 3: mana value 4 (X counts on the stack, CR 202.3). The scry
+# looks at Island, which goes to the bottom, so Plains is the new top card. No token, and Bot2 takes 3 (edge below 5).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Island
+Zaffai, Thunder Conductor
+Fireball
+Mountain
+Forest
+Plains
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Zaffai, Thunder Conductor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Fireball.Cast(X: 3)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 6
+Bot1.Library.Top = Plains
+Stack.Count = 0
