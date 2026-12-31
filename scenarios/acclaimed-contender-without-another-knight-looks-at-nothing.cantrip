@@ -1,0 +1,28 @@
+# Acclaimed Contender: its enters trigger is conditional on "if you control another Knight" (CR 603.4). Bot1 has no other Knight, so the
+# trigger does not go on the stack, nothing is looked at, and no card is taken: the Plains-and-Agent top of the library is left alone.
+
+[Bot1 Deck]
+Acclaimed Contender
+Black Lotus
+Plains x5
+Agent of Stromgald
+Plains x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Acclaimed Contender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Count = 1
+? Bot1.Battlefield.Acclaimed Contender.Power = 3
+? Stack.Count = 0
+? Bot1.Library = Agent of Stromgald; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains

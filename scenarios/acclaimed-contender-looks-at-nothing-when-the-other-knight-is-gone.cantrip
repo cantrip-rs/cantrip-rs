@@ -1,0 +1,41 @@
+# Acclaimed Contender's condition is checked again as its trigger resolves (CR 603.4): Bot2 answers the trigger with Lightning Bolt on
+# Agent of Stromgald, the only other Knight, so Bot1 looks at no card and Templar Knight stays on top of its library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Agent of Stromgald
+Acclaimed Contender
+Plains x3
+Templar Knight
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Agent of Stromgald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Acclaimed Contender.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Agent of Stromgald)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Hand = Plains; Plains; Plains; Templar Knight
+Bot1.Library.Count = 20
+Bot1.Battlefield = Mox Ruby; Acclaimed Contender

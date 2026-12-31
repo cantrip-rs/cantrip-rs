@@ -1,0 +1,42 @@
+# Acclaimed Contender: "When this creature enters, if you control another Knight, look at the top five cards of your library. You may reveal
+# a Knight, Aura, Equipment, or legendary artifact card from among them and put it into your hand. Put the rest on the bottom in a random order."
+# Bot1 casts Agent of Stromgald (a Knight) with Mox Ruby, then the Contender with a Black Lotus (white). The top five cards are Plains, Agent of
+# Stromgald, Plains, Plains, Plains: the Agent is taken into the hand and the four Plains go to the bottom.
+
+[Bot1 Deck]
+Mox Ruby
+Agent of Stromgald
+Acclaimed Contender
+Black Lotus
+Plains x3
+Plains
+Agent of Stromgald
+Plains x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Agent of Stromgald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Acclaimed Contender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Plains | Agent of Stromgald; Plains; Plains; Plains)
+Bot1.Arrange(Agent of Stromgald | Plains; Plains; Plains; Plains)
+
+? Bot1.Battlefield.Count = 3
+? Bot1.Battlefield.Acclaimed Contender.Power = 3
+? Bot1.Hand.Agent of Stromgald.Power = 1
+? Stack.Count = 0
