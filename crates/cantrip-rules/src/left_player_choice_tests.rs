@@ -45,7 +45,7 @@ fn pending(g: &Game, at: usize) -> (PlayerId, RequestKind) {
 #[test]
 fn a_cost_asked_of_a_player_who_left_is_not_paid() {
     let (mut g, trinket, at) = game(3);
-    let pays = Selection { pays: Some("Exile Trinket and craft materials".into()), ..Selection::new(Count::Exactly(1)) };
+    let pays = Selection { pays: Some("Exile craft materials".into()), ..Selection::new(Count::Exactly(1)) };
     let craft = RequestKind::ChooseCards { source: trinket, purpose: Purpose::Craft, cards: vec![trinket], rule: Box::new(pays) };
     assert_eq!(cx(&mut g, at).ask_core(B, craft, false).ok(), Some(Answer::Pass));
     assert!(g.state.agenda[at].pending.is_none(), "someone was asked to pay it");
@@ -123,7 +123,7 @@ fn a_staged_question_of_a_player_who_left_follows_the_same_rules() {
     assert_eq!(g.state.agenda[at].next_stage, 7, "the question does not continue where it would have");
 
     let (mut g, trinket, at) = game(3);
-    let pays = Selection { pays: Some("Exile Trinket and craft materials".into()), ..Selection::new(Count::Exactly(1)) };
+    let pays = Selection { pays: Some("Exile craft materials".into()), ..Selection::new(Count::Exactly(1)) };
     let craft = RequestKind::ChooseCards { source: trinket, purpose: Purpose::Craft, cards: vec![trinket], rule: Box::new(pays) };
     let _ = cantrip_api::Game::ask_then(&mut cx(&mut g, at), 5, B, craft);
     let f = &g.state.agenda[at];

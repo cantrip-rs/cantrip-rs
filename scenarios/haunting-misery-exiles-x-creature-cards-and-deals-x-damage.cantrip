@@ -1,0 +1,50 @@
+# Haunting Misery: "exile X creature cards from your graveyard", and X damage to the target player. One with Nothing puts two
+# Memnites, an Ornithopter and a Swamp into Bot1's graveyard, and Bot2 discards a Memnite of its own. On turn 3 X is 2: two of
+# Bot1's three creature cards are exiled (Bot2's card and the Swamp are not creature cards of Bot1's), and Bot2 takes 2 damage.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+One with Nothing
+Memnite
+Memnite
+Ornithopter
+Swamp
+Haunting Misery
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Haunting Misery.Cast(Bot2; X: 2)
+Bot1.Choose(Memnite#1; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Memnite; Ornithopter
+Bot1.Graveyard.Count = 5
+Bot2.Graveyard.Count = 7

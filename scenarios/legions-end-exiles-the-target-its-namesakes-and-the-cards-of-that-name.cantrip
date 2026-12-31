@@ -1,0 +1,82 @@
+# Legion's End: the target creature an opponent controls (mana value 2 or less), all other creatures that player controls with its
+# name, then the cards of that name in that player's hand and graveyard. Bot2 ends up with two Walking Corpses on the
+# battlefield, one Corpse in hand and one in the graveyard (Bolted). Bot1's own Corpse stays and is refused as a target, as is
+# Bot2's Nyxborn Courser, of mana value 3.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Walking Corpse
+Legion's End
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Walking Corpse
+Walking Corpse
+Walking Corpse
+Walking Corpse
+Island
+Nyxborn Courser
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Nyxborn Courser.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Walking Corpse#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Legion's End.Cast(Bot1.Battlefield.Walking Corpse)
+! Bot1.Hand.Legion's End.Cast(Bot2.Battlefield.Nyxborn Courser)
+Bot1.Hand.Legion's End.Cast(Bot2.Battlefield.Walking Corpse#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Corpse.Power = 2
+Bot2.Battlefield.Walking Corpse = (absent)
+Bot2.Battlefield.Nyxborn Courser.Power = 2
+Bot2.Graveyard = Black Lotus; Black Lotus
+Exile = Walking Corpse; Walking Corpse; Walking Corpse; Walking Corpse

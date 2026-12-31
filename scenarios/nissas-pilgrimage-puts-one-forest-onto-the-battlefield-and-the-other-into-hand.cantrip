@@ -1,0 +1,31 @@
+# Nissa's Pilgrimage without spell mastery: up to two basic Forest cards, one onto the battlefield tapped, the other into the
+# hand, both revealed, then a shuffle. An Island is no Forest.
+
+[Bot1 Deck]
+Black Lotus
+Nissa's Pilgrimage
+Island x5
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Nissa's Pilgrimage.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Forest; Forest; Forest)
+Bot1.Search(Forest; Forest)
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Shuffles = 1
+Bot1.Revealed.Count = 2

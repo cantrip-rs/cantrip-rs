@@ -1,0 +1,6 @@
+{
+  "name": "Liliana's Defeat",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target black creature or black planeswalker. If that permanent was a Liliana planeswalker, her controller loses 3 life."
+}

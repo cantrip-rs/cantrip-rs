@@ -24,6 +24,24 @@ pub static EMERGE: PayRule = PayRule {
 /// sacrificed for it (`EMERGE`): "Emerge {5}{B}{B}" is `way(mana("{5}{B}{B}"), filters::creature, "Emerge {5}{B}{B}")`, "Emerge from
 /// artifact" `filters::artifact`. `text` is the keyword as printed.
 pub const fn way(mana: ManaCost, filter: ObjectFilter, text: &'static str) -> WayDef {
-    let cost = Cost { mana, parts: PayParts::one_filtered(&EMERGE, 1, filter), ..Cost::NONE };
-    cantrip_api::way(cost, ZoneKind::Hand, text).kind(WayKind::Emerge)
+    cantrip_api::way(cost_of(mana, filter), ZoneKind::Hand, text).kind(WayKind::Emerge)
+}
+
+const fn cost_of(mana: ManaCost, filter: ObjectFilter) -> Cost {
+    Cost { mana, parts: PayParts::one_filtered(&EMERGE, 1, filter), ..Cost::NONE }
+}
+
+/// Emerge a permanent gives to spells, its cost "equal to its mana cost" (CR 702.119a, 118.9, 604): "each creature spell you cast has
+/// emerge" (Herigast, Erupting Nullkite), "each sea monster spell you cast has emerge" (Xeketh, Revenist Faithful). `applies` says
+/// which spells have it, of the spell itself and no zone (`SpellAlternative::applies`): it stands beside every cast its caster may make
+/// for the mana cost, from any zone, and beside an emerge cost of the spell's own, one of them to choose. The cost is the caster's
+/// from the moment it is chosen, so what gives it may itself be the creature sacrificed. `text` is what the menu calls it.
+pub const fn granted(applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool, text: &'static str) -> SpellAlternative {
+    SpellAlternative {
+        text,
+        applies,
+        cost: InsteadOfManaCost::ItsManaCost(cost_of(ManaCost::ZERO, crate::targets::filters::creature)),
+        kind: WayKind::Emerge,
+        ..SpellAlternative::PLAIN
+    }
 }

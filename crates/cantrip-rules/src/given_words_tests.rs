@@ -7,6 +7,8 @@ use crate::{layers, Cx, Game, Setup};
 use cantrip_api::*;
 use cantrip_mechanics::lands;
 use cantrip_state::{Frame, FrameKind};
+use std::collections::HashMap;
+use std::sync::{Mutex, OnceLock};
 
 pub(crate) const YOU: PlayerId = PlayerId(0);
 
@@ -91,13 +93,26 @@ fn game() -> Game {
     game_with(&[])
 }
 
+/// The table of every card, the test cards and `more`, in that order: made once for each `more`, as hundreds of cases ask for the same one,
+/// and each is some 9 MB.
+fn table_with(more: &[&'static CardDef]) -> &'static CardTable {
+    type Tables = HashMap<Vec<usize>, &'static OnceLock<CardTable>>;
+    static TABLES: Mutex<Option<Tables>> = Mutex::new(None);
+    let which = more.iter().map(|&def| std::ptr::from_ref(def).addr()).collect();
+    // Made outside the lock: another table is not waited for.
+    let table = *TABLES.lock().expect("nothing panics under it").get_or_insert_default().entry(which).or_insert_with(|| Box::leak(Box::default()));
+    table.get_or_init(|| {
+        CardTable::new(
+            cantrip_cards::all().into_iter().filter(|c| c.name != SWAMP.name && c.name != ISLAND.name)
+                .chain([&FILLER, &BEAR, &OTHER, &LORD, &MOURNER, &TRAINER, &TEACHER, &SWAMP, &GHAST, &DIVER, &ISLAND, &MARTYR])
+                .chain(more.iter().copied()),
+        )
+    })
+}
+
 /// A game of every card, the test cards and `more`, its main phase reached.
 pub(crate) fn game_with(more: &[&'static CardDef]) -> Game {
-    let cards: &'static CardTable = Box::leak(Box::new(CardTable::new(
-        cantrip_cards::all().into_iter().filter(|c| c.name != SWAMP.name && c.name != ISLAND.name)
-            .chain([&FILLER, &BEAR, &OTHER, &LORD, &MOURNER, &TRAINER, &TEACHER, &SWAMP, &GHAST, &DIVER, &ISLAND, &MARTYR])
-            .chain(more.iter().copied()),
-    )));
+    let cards = table_with(more);
     let deck = || vec![cards.id_of(&FILLER); 20];
     let mut g = Game::new(cards, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {

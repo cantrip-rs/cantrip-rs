@@ -1,0 +1,6 @@
+{
+  "name": "Firespout",
+  "manaCost": "{2}{R/G}",
+  "type": "Sorcery",
+  "oracleText": "Firespout deals 3 damage to each creature without flying if {R} was spent to cast this spell and 3 damage to each creature with flying if {G} was spent to cast this spell. (Do both if {R}{G} was spent.)"
+}

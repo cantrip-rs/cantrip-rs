@@ -1,0 +1,6 @@
+{
+  "name": "Soul Rend",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature if it's white. A creature destroyed this way can't be regenerated.\nDraw a card at the beginning of the next turn's upkeep."
+}

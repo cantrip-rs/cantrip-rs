@@ -1,0 +1,60 @@
+# "Exiled with Yggdrasil" (CR 607.2a, 400.7): the first Yggdrasil exiles Grizzly Bears; a second is cast and kept by the legend
+# rule. It has nothing exiled with it, so its "{4}, {T}" puts nothing onto the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Grizzly Bears
+One with Nothing
+Yggdrasil, Rebirth Engine
+Yggdrasil, Rebirth Engine
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Yggdrasil, Rebirth Engine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Yggdrasil, Rebirth Engine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Yggdrasil, Rebirth Engine#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Yggdrasil, Rebirth Engine.Activate(Ability: Put a creature)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Yggdrasil, Rebirth Engine.Tapped = true

@@ -1,0 +1,6 @@
+{
+  "name": "Whispers of Emrakul",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent discards a card at random.\nDelirium — If there are four or more card types among cards in your graveyard, that player discards two cards at random instead."
+}

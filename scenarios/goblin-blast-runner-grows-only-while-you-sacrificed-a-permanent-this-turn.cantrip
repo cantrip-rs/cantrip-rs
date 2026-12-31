@@ -1,0 +1,55 @@
+# Goblin Blast-Runner: "+2/+0 and has menace as long as you sacrificed a permanent this turn." Bot1 sacrifices a Mountain to
+# Shard Volley before casting the Runner: it enters a 3/2 with menace (the 2022-10-14 ruling: it need not have been there). On
+# turn 3 a new turn, so it is a 1/2 without menace until Bot1 sacrifices again, and Bot2's one Memnite can't block it then.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Shard Volley x2
+Mountain
+Goblin Blast-Runner
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shard Volley.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Blast-Runner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Blast-Runner.Power = 3
+? Bot1.Battlefield.Goblin Blast-Runner.Keywords = Menace
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Goblin Blast-Runner.Power = 1
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shard Volley.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Goblin Blast-Runner > Bot2)
+! Bot2.Block(Memnite > Goblin Blast-Runner)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Goblin Blast-Runner.Power = 3
+Bot1.Battlefield.Goblin Blast-Runner.Toughness = 2

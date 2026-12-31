@@ -73,6 +73,7 @@ Bot1.Battlefield.Mox Emerald.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Battlefield.Mox Jet.Activate
+Bot1.Choose(Exile Tetzin, Gnome Champion)
 Bot1.Choose(Mox Sapphire; Mox Ruby; Mox Pearl; Mox Jet; Mox Emerald; Graveyard.Black Lotus)
 ! Bot1.Target(Mycosynth Lattice)
 ! Bot1.Target(Fang, Fearless l'Cie)

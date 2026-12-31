@@ -1,0 +1,56 @@
+# Hazoret the Fervent: indestructible, haste; "can't attack or block unless you have one or fewer cards in hand"; "{2}{R},
+# Discard a card: Hazoret deals 2 damage to each opponent." With an empty hand she attacks at once. With two cards on turn 5
+# she can't (Memnite may, so attackers are asked); playing one Island and discarding the other through the ability lets her
+# attack on turn 7.
+
+[Bot1 Deck]
+Gleemox x5
+Hazoret the Fervent
+Memnite
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hazoret the Fervent.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hazoret the Fervent.Keywords = Haste; Indestructible
+Bot1.Attack(Hazoret the Fervent > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 15
+[T5 Bot1.Main1]
+! Bot1.Attack(Hazoret the Fervent > Bot2)
+[T5 Bot1.Main2]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Hazoret the Fervent.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+[T7 Bot1.Main1]
+Bot1.Attack(Hazoret the Fervent > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
+Bot1.Graveyard = Island

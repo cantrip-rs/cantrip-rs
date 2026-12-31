@@ -204,7 +204,8 @@ fn game() -> Game {
 
 /// A game whose table holds every card of the engine too.
 fn game_with_real_cards() -> Game {
-    game_of(Box::leak(Box::new(CardTable::new(cantrip_cards::all().into_iter().chain(CARDS)))))
+    static TABLE: std::sync::OnceLock<CardTable> = std::sync::OnceLock::new();
+    game_of(TABLE.get_or_init(|| CardTable::new(cantrip_cards::all().into_iter().chain(CARDS))))
 }
 
 fn real(g: &Game, name: &str) -> &'static CardDef {

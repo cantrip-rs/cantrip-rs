@@ -1,0 +1,8 @@
+{
+  "name": "Kemba, Kha Enduring",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Cat Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever Kemba or another Cat you control enters, attach up to one target Equipment you control to that creature.\nEquipped creatures you control get +1/+1.\n{3}{W}{W}: Create a 2/2 white Cat creature token."
+}

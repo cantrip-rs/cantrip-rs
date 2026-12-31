@@ -674,7 +674,7 @@ public sealed class GameSession : IDisposable
         SelectionVerdictView verdict;
         try
         {
-            verdict = _rules.CheckSelection(message.RequestId, from.Value, message.Selected);
+            verdict = _rules.CheckSelection(message.RequestId, from.Value, message.Selected, message.Players);
         }
         catch (RulesRejectedException refused)
         {
@@ -684,7 +684,7 @@ public sealed class GameSession : IDisposable
 
         if (_outbox.TryGetValue(from, out Queue<ServerMessage>? queue))
         {
-            queue.Enqueue(new SelectionVerdictMessage { RequestId = message.RequestId, Selected = message.Selected, Verdict = verdict });
+            queue.Enqueue(new SelectionVerdictMessage { RequestId = message.RequestId, Selected = message.Selected, Players = message.Players, Verdict = verdict });
         }
     }
 

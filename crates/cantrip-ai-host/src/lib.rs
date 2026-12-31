@@ -123,6 +123,8 @@ enum Command {
         seat: i32,
         #[serde(rename = "Selected", default)]
         selected: Vec<cantrip_host::protocol::ViewHandle>,
+        #[serde(rename = "Players", default)]
+        players: Vec<i32>,
     },
     CheckBlocks {
         #[serde(rename = "GameId")]
@@ -613,8 +615,8 @@ impl AiHost {
                 }
             }
             Command::Concede { game_id, seat } => self.mirror(game_id, |s| s.concede(seat)),
-            Command::Check { game_id, request_id, seat, selected } => {
-                self.mirror(game_id, |s| s.check(request_id, seat, &selected))
+            Command::Check { game_id, request_id, seat, selected, players } => {
+                self.mirror(game_id, |s| s.check(request_id, seat, &selected, &players))
             }
             Command::CheckBlocks { game_id, request_id, seat, blocks } => {
                 self.mirror(game_id, |s| s.check_blocks(request_id, seat, &blocks))
