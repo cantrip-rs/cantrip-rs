@@ -1,0 +1,58 @@
+# Vraan, Executioner Thane: "other creatures" means Vraan's own death never triggers it. On turn 3 one Forest gives only {G} of the {1}{B}
+# cost, so the cast is refused as short. (The engine offers a cast without checking colour, so an exact-amount wrong-colour refusal
+# is not expressible here.) On turn 5 Bot1 plays a Swamp and casts Vraan with Swamp and Forest. On
+# turn 6 Bot2's Lightning Bolt kills Vraan itself: no trigger, so Bot1 stays at 20 and Bot2 at 20. Bot1's Memnite survives.
+
+[Bot1 Deck]
+Forest x2
+Swamp
+Memnite
+Vraan, Executioner Thane
+Island x20
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Vraan, Executioner Thane.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vraan, Executioner Thane.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vraan, Executioner Thane)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Vraan, Executioner Thane = (absent)
+Bot1.Battlefield.Memnite.Power = 1
