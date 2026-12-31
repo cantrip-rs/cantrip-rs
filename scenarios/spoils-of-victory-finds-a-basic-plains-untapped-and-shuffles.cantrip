@@ -1,0 +1,35 @@
+# Spoils of Victory, paid exactly with Black Lotus (GGG for {2}{G}). Bot1 searches its library for a Plains card: the Plains goes
+# onto the battlefield untapped, then the library is shuffled. Spoils and Black Lotus are in the graveyard; the five Islands in hand
+# are untouched. CR 701.23, 701.24a.
+
+[Bot1 Deck]
+Spoils of Victory
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spoils of Victory.Cast
+Bot1.Pass
+Bot1.Search(Plains)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Plains
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Graveyard = Spoils of Victory; Black Lotus
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1
