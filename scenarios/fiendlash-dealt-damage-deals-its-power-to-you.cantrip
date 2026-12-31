@@ -1,0 +1,85 @@
+# Fiendlash: same board as the opponent scenario (Juggernaut 7/3 with reach, equipped on turn 5, Bot2 at 8 after its attack). On turn 6
+# Bot2 Shocks Juggernaut for 2: it survives, and the Fiendlash trigger targets you (Bot1), so Juggernaut deals its power, 7, to you:
+# 20 -> 13. Bot2 stays at 8, since the trigger does not reach it.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Juggernaut
+Fiendlash
+Island
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fiendlash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fiendlash.Activate(Juggernaut)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Juggernaut.Power = 7
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Juggernaut)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 8
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Juggernaut)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 6
+? Bot1.Life = 13
+? Bot2.Life = 8
+
+[Expect]
+Turn = 6
+Bot1.Life = 13
+Bot2.Life = 8

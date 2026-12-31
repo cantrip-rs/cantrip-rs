@@ -1,0 +1,79 @@
+# Fiendlash: Juggernaut (5/3) is not equipped. Fiendlash is cast on turn 3 and never equipped, so the trigger only watches the attached
+# creature: when Bot2 Shocks Juggernaut on turn 6 for 2 (it survives, toughness 3), nothing is targeted and Bot2 loses no life.
+# Juggernaut hits Bot2 for 5 on turn 3 and again on turn 5 (no equip): 20 -> 15 -> 10, and stays at 10 after the Shock.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Juggernaut
+Fiendlash
+Island
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fiendlash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Life = 15
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Juggernaut)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 10
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Juggernaut)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 6
+? Bot2.Life = 10
+? Bot1.Battlefield.Juggernaut.Keywords = (absent)
+
+[Expect]
+Turn = 6
+Bot2.Life = 10
