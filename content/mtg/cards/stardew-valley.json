@@ -1,0 +1,5 @@
+{
+  "name": "Stardew Valley",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}, Tap an untapped creature you control: Create a Food token.\n{3}, {T}: Choose target permanent you control. Draw a card, then another player of your choice may gain control of that permanent. Activate only as a sorcery."
+}
