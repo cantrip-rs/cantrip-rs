@@ -119,6 +119,18 @@ pub static SPACECRAFT_ILLUSION: CardDef = CardDef {
     ..token!(Spacecraft Illusion)
 };
 
+/// The 1/1 blue Illusion creature token with flying (CR 111.1, 111.4). Moonblade Shinobi and Meloku the Clouded Mirror make it. The
+/// Theorist's Illusion has no flying, so it is not this token.
+pub static ILLUSION_1_1_BLUE_FLYING: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Illusion)
+};
+
 /// A 1/1 colorless Borg artifact creature token (CR 111). Antagonist Incorporator, Assembly Specialist, Locutus of Borg,
 /// Conquest Mission and Join the Collective create this exact token.
 pub static BORG: CardDef = CardDef {
@@ -695,6 +707,17 @@ pub static KOMAS_COIL: CardDef = CardDef {
     power: Some(3),
     toughness: Some(3),
     ..CardDef::BLANK
+};
+
+/// The 0/0 black Horror creature token (CR 111.1), sized by the card with `create_sized` (CR 707.2). Flesh Carver's "create an X/X
+/// black Horror creature token, where X is this creature's power" and Spoils of Blood's "create an X/X black Horror creature token,
+/// where X is the number of creatures that died this turn" both make it.
+pub static BLACK_HORROR_0_0: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(0),
+    ..token!(Horror)
 };
 
 /// A 2/2 white Knight creature token (CR 111.4). Battle Menu and Dion, Bahamut's Dominant make it.
@@ -3836,7 +3859,8 @@ pub static ELEMENTAL_3_1_RED_HASTE: CardDef = CardDef {
     ..token!(Elemental)
 };
 
-/// The 3/3 blue and red Elemental creature token with flying. Campus Composer's Aqueous Aria and Muse's Encouragement make it.
+/// The 3/3 blue and red Elemental creature token with flying. Campus Composer's Aqueous Aria, Muse's Encouragement and Furygale
+/// Flocking make it.
 pub static ELEMENTAL_3_3_BLUE_RED: CardDef = CardDef {
     colors: Some(ColorSet(ColorSet::of(Color::Blue).0 | ColorSet::of(Color::Red).0)),
     types: TypeSet::of(&[CardType::Creature]),
