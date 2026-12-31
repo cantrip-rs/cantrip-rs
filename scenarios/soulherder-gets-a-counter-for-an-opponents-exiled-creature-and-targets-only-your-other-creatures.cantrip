@@ -1,0 +1,70 @@
+# Soulherder: "whenever a creature is exiled from the battlefield" is about anyone's creature, so Bot1's Swords to Plowshares on Bot2's
+# Crimson Kobolds (a creature that is no artifact) gives it a counter, and Bot2's Ornithopter, which dies, gives none. At the end step the target must be another creature Bot1
+# controls: Bot2's Memnite and Soulherder are refused. Bot1 targets its Ornithopter, which is exiled and returned, for a second counter.
+
+[Bot1 Deck]
+Gleemox x3
+Soulherder
+Swords to Plowshares
+Memnite
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Crimson Kobolds
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Soulherder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Crimson Kobolds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Soulherder.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter = (absent)
+? Stack.Count = 0
+? Bot1.Battlefield.Soulherder.Counters.PlusOnePlusOne = 1
+[T3 Bot1.End]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Soulherder)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Soulherder.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Memnite.Power = 1

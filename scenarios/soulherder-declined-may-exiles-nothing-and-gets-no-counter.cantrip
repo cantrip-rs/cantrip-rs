@@ -1,0 +1,44 @@
+# Soulherder: "you may exile another target creature you control". Bot1 targets its Memnite at its turn 1 end step and declines the
+# "may": nothing is exiled, so no creature is exiled from the battlefield (CR 603.10a), Soulherder gets no counter and stays a 1/1,
+# and the Memnite stays where it is.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Soulherder
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soulherder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soulherder.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Soulherder.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
+Stack.Count = 0
