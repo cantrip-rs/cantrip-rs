@@ -1004,6 +1004,9 @@ pub struct Setup {
     pub opening_chooser: Option<PlayerId>,
     /// Whether this is a Commander game (CR 903).
     pub commander: bool,
+    /// Whether this is a Brawl game (CR 903.12), which is a Commander game whether `commander` says so or not: 25 life, or 30
+    /// with three or more players, a free first mulligan and no loss to commander damage.
+    pub brawl: bool,
     /// Each seat's designated commander cards, separate from its library deck.
     pub commanders: Vec<Vec<CardId>>,
     /// What a variant sets of each seat's start (CR 103.4, 103.5, 402.2, 902.3): its starting life, its hand sizes and
@@ -1017,7 +1020,7 @@ pub struct Setup {
 /// What a variant sets of one seat's start, each where it differs from the format's (CR 103.4, 103.5a, 902.3-902.5).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct SeatVariant {
-    /// The seat's starting life total (CR 103.4): otherwise 20, or 40 in Commander (CR 103.4c).
+    /// The seat's starting life total (CR 103.4): otherwise 20, or 40 in Commander (CR 103.4c) and 25 or 30 in Brawl (CR 903.12f).
     pub starting_life: Option<i32>,
     /// The seat's starting hand size, the cards it draws for its opening hand and each mulligan (CR 103.5, 103.5a):
     /// otherwise seven. At most `Player::MOST_STARTING_HAND_SIZE`.
@@ -1048,6 +1051,7 @@ impl Default for Setup {
             shuffle: false,
             opening_chooser: None,
             commander: false,
+            brawl: false,
             commanders: Vec::new(),
             variant: Vec::new(),
             manual_mana: Vec::new(),
@@ -1087,12 +1091,20 @@ impl Game {
     pub fn new(cards: &'static CardTable, setup: &Setup) -> Game {
         let players = setup.decks.len();
         let mut state = GameState::new(players, setup.seed);
-        state.commander = setup.commander;
-        if setup.commander {
+        let commander = setup.commander || setup.brawl;
+        state.commander = commander;
+        state.brawl = setup.brawl;
+        if commander {
+            // CR 903.7, 903.12f.
+            let life = match setup.brawl {
+                false => 40,
+                true if players >= 3 => 30,
+                true => 25,
+            };
             for seat in 0..players {
                 state.update_player(PlayerId(seat as u8), |player| {
-                    player.life = 40;
-                    player.starting_life = 40;
+                    player.life = life;
+                    player.starting_life = life;
                 });
             }
         }
@@ -1141,7 +1153,7 @@ impl Game {
                 state.zone_push(Zone::sideboard(p), id);
                 companions.push((p, id));
             }
-            for &card in setup.commanders.get(seat).into_iter().flatten().filter(|_| setup.commander) {
+            for &card in setup.commanders.get(seat).into_iter().flatten().filter(|_| commander) {
                 let mut commander = Obj::new(card, p, Zone::COMMAND);
                 commander.commander = true;
                 let id = state.push_obj(commander);

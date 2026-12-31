@@ -20,6 +20,8 @@ pub use given::GivenAbility;
 pub struct GameState {
     /// Commander format rules apply to this game (CR 903).
     pub commander: bool,
+    /// This Commander game is a Brawl game (CR 903.12): the first mulligan is free and commander damage loses no one the game.
+    pub brawl: bool,
     pub players: Vec<Player>,
     /// Restricted mana in the players' pools (CR 106.6), in the order each player's restrictions first came; an entry
     /// whose mana is all spent is gone. Empty in nearly every position.
@@ -605,6 +607,7 @@ impl GameState {
         debug_assert!(players <= MAX_SEATS, "a game of {players} seats: at most {MAX_SEATS} are dealt");
         GameState {
             commander: false,
+            brawl: false,
             players: vec![Player::starting(20); players],
             restricted_mana: Vec::new(),
             mana_from: Vec::new(),

@@ -21,10 +21,16 @@ static HAND_EXILE: CardDef = CardDef {
 };
 
 fn game() -> Game {
+    game_of(false)
+}
+
+/// A Commander game, or a Brawl game.
+fn game_of(brawl: bool) -> Game {
     let cards = Box::leak(Box::new(CardTable::new([&LEADER, &MERGED_TOP, &HAND_EXILE])));
     Game::new(cards, &Setup {
         decks: vec![Vec::new(), Vec::new()],
-        commander: true,
+        commander: !brawl,
+        brawl,
         commanders: vec![vec![cards.id_of(&LEADER)], Vec::new()],
         ..Default::default()
     })
@@ -43,7 +49,20 @@ fn commander_setup_sets_life_and_designates_a_physical_command_zone_card() {
 
 #[test]
 fn commander_damage_counts_only_actual_combat_damage_by_that_commander() {
-    let mut game = game();
+    assert_eq!(loss_to_21_commander_damage(game()), Some(LossReason::CommanderDamage));
+}
+
+#[test]
+fn brawl_has_a_commander_and_no_loss_to_its_damage() {
+    // CR 903.12h: a Brawl game does not use the state-based action of CR 704.6c.
+    let game = game_of(true);
+    let commander = game.state.zone(Zone::COMMAND)[0];
+    assert_eq!(game.state.obj(commander).commander_id, Some(commander));
+    assert_eq!(loss_to_21_commander_damage(game), None);
+}
+
+/// Why THEM loses once YOU's commander has dealt them 21 combat damage, and more that is not combat damage.
+fn loss_to_21_commander_damage(mut game: Game) -> Option<LossReason> {
     let commander = game.state.zone(Zone::COMMAND)[0];
     let known = crate::ops::last_known_of(&mut Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }, commander);
     let known = game.state.last_known_push(known);
@@ -64,7 +83,7 @@ fn commander_damage_counts_only_actual_combat_damage_by_that_commander() {
     assert_eq!(game.commander_damage(commander, YOU), 0);
     game.state.update_player(THEM, |player| player.drew_from_empty = false);
     let cx = Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
-    assert_eq!(crate::ops::loses_to_state_based_actions(&cx, THEM), Some(LossReason::CommanderDamage));
+    crate::ops::loses_to_state_based_actions(&cx, THEM)
 }
 
 #[test]

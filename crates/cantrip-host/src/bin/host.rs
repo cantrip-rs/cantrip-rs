@@ -78,6 +78,7 @@ impl Host {
                         basic_lands_outside: basic_lands_outside.clone(),
                         minimum_deck_size: minimum_deck_size.unwrap_or_default(),
                         commander,
+                        brawl: false,
                         commanders: seats.iter().map(|s| s.commanders.clone()).collect(),
                         shuffle,
                         opening_chooser: opening.map(|p| p.0),

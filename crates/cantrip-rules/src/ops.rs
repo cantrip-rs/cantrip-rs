@@ -9606,9 +9606,9 @@ pub fn loses_to_state_based_actions(cx: &Cx, player: PlayerId) -> Option<LossRea
 }
 
 /// The players dealt 21 or more combat damage by one commander (CR 903.10a), for `loses_to_state_based_actions_given`: none
-/// outside a Commander game, where the history is not read for it.
+/// outside a Commander game and in a Brawl game, which has no such loss (CR 903.12h), where the history is not read for it.
 pub fn dealt_21_by_a_commander(cx: &Cx) -> Vec<PlayerId> {
-    if cx.s().commander { cx.history().players_dealt_21_by_a_commander(cx.s()) } else { Vec::new() }
+    if cx.s().commander && !cx.s().brawl { cx.history().players_dealt_21_by_a_commander(cx.s()) } else { Vec::new() }
 }
 
 /// `loses_to_state_based_actions`, with the players `dealt_21_by_a_commander` read once for a whole check.
