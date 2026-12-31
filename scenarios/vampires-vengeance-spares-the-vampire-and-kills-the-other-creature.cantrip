@@ -1,0 +1,64 @@
+# Vampires' Vengeance {2}{R} deals 2 damage to each non-Vampire creature and creates a Blood token. On Bot2's board Memnite (1/1)
+# dies and Blood Hypnotist (3/3 Vampire) is dealt no damage and survives. Bot1 also gets a Blood token; no player takes damage.
+
+[Bot1 Deck]
+Vampires' Vengeance
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Blood Hypnotist
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Blood Hypnotist.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Vampires' Vengeance.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Blood Token
+Bot2.Battlefield = Mountain; Mountain; Mountain; Blood Hypnotist
+Bot1.Life = 20
+Bot2.Life = 20

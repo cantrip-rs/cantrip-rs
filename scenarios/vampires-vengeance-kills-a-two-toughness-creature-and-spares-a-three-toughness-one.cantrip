@@ -1,0 +1,70 @@
+# Bot2 casts Bold Impaler (2/2 Vampire), Atog (2/2, not a Vampire) and Academy Instructor (0/3, not a Vampire). Vampires' Vengeance on
+# turn 7 deals 2: Atog dies, Academy Instructor (0/3) survives with 2 damage, and Bold Impaler, a Vampire, is not dealt damage.
+
+[Bot1 Deck]
+Vampires' Vengeance
+Mountain x20
+
+[Bot2 Deck]
+Bold Impaler
+Atog
+Academy Instructor
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Bold Impaler.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Atog.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Academy Instructor.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Vampires' Vengeance.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Blood Token
+Bot2.Battlefield = Mountain; Mountain; Mountain; Bold Impaler; Academy Instructor
+Bot2.Life = 20

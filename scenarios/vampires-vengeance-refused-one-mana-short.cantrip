@@ -1,0 +1,30 @@
+# Vampires' Vengeance {2}{R} is refused on turn 3 with only two Mountains: two mana, one short of three. Nothing is dealt and no
+# Blood token is created; Bot2 keeps its life total.
+
+[Bot1 Deck]
+Vampires' Vengeance
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Vampires' Vengeance.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain
+Bot1.Life = 20
+Bot2.Life = 20
+? Stack.Count = 0
