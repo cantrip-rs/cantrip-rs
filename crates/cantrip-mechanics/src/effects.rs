@@ -5765,6 +5765,18 @@ pub fn may_pay_to_gain_life(g: &mut dyn Game, item: &StackItem, cost: Cost) -> R
     Ok(())
 }
 
+const PAY_TO_DEAL_TWO_DAMAGE: Question = Question::new("DealDamage", "pay {cost} to deal 2 damage to the target?", "", "Pay {cost}", "Don't pay");
+
+/// "You may pay [cost]. If you do, [this permanent] deals 2 damage to any target." (CR 608.2d, 118.12, 120.3) as the ability resolves:
+/// its controller is asked whether to pay `cost`, and the ability's source deals the damage to the first target, chosen as the ability
+/// went on the stack, only if they did. Furnace Celebration and Lightning Rift print it.
+pub fn may_pay_to_deal_two_damage_to_first_target(g: &mut dyn Game, item: &StackItem, cost: Cost) -> Result<(), Suspend> {
+    if g.may_pay(g.item_asker(item, item.controller), item.object, cost, &PAY_TO_DEAL_TWO_DAMAGE)? {
+        crate::damage_target(g, item, 0, 2);
+    }
+    Ok(())
+}
+
 const PAY_TO_GAIN_FLYING: Question = Question::new("GainFlying", "pay {cost} for flying until end of turn?", "", "Pay {cost}", "Don't pay").no_default();
 
 /// "You may pay [cost]. If you do, [this creature] gains flying until end of turn." (CR 608.2d, 118.12, 702.9) as the ability
@@ -7593,6 +7605,19 @@ pub fn exile_first_target_players_graveyard(g: &mut dyn Game, item: &StackItem) 
         let cards: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
         g.exile_with(&cards, g.linked(item), false);
     }
+    Ok(())
+}
+
+/// "Exile target player's graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way" (CR 701.13a, 122.1a,
+/// 608.2c): the whole graveyard of the first target player is exiled together, and the creature cards among what was exiled are
+/// counted. Malanthrope prints it, and Grey Host Reinforcements in other words ("a number of +1/+1 counters equal to").
+pub fn exile_first_target_players_graveyard_then_grow_per_creature_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let cards: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
+    let exiled = g.exile_all(&cards);
+    g.end_sentence();
+    let creatures = exiled.iter().filter(|&&card| g.chars(card).is(CardType::Creature)).count();
+    g.add_counters(item.object, CounterKind::PlusOne, creatures as i32);
     Ok(())
 }
 
