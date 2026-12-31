@@ -1,0 +1,58 @@
+# A Raging Goblin that would die is exiled with an ice counter (CR 614.1a). It is cast from exile only when a creature spell may be
+# cast (ruling), for {R}: a plain Island's mana can't pay it, a Snow-Covered Forest's can (CR 609.4b).
+
+[Bot1 Deck]
+Draugr Necromancer
+Black Lotus
+Island
+Mox Jet
+Disfigure
+Snow-Covered Forest
+Island x8
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Mountain x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Draugr Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Exile = Raging Goblin
+? Bot2.Exile.Raging Goblin.Counters.Ice = 1
+? Bot2.Graveyard =
+Bot2.Pass
+! Bot1.Exile.Raging Goblin.Cast
+[T3 Bot1.Main1]
+! Bot1.Exile.Raging Goblin.Cast(Cost: short)
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+? Bot1.Mana = {G}
+Bot1.Exile.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield = Draugr Necromancer; Island; Mox Jet; Raging Goblin; Snow-Covered Forest
+? Exile =
+
+[Expect]
+Bot1.Battlefield.Count = 5
