@@ -1,0 +1,60 @@
+# Galea, Kindler of Hope: once Galea's ability has resolved, the Bonesplitter on the stack has "When this Equipment enters, attach it to
+# target creature you control" for itself (CR 611.2a). Bot2 kills Galea with Doom Blade while Bonesplitter is still on the stack.
+# It resolves, its own ability triggers, and it is attached to Memnite.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Galea, Kindler of Hope
+Island
+Island
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Doom Blade
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Galea, Kindler of Hope.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Library.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Galea, Kindler of Hope)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Galea, Kindler of Hope
+Bot1.Battlefield.Bonesplitter.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 3
