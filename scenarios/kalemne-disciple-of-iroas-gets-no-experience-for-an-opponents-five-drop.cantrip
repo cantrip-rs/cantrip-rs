@@ -1,0 +1,84 @@
+# Kalemne, Disciple of Iroas triggers only on a creature spell its controller casts with mana value 5 or more (CR 603.2). Bot2 casts
+# Darksteel Juggernaut (mana value 5) on turn 10 with five Mountains, which is an opponent's spell, so Bot1 gets no experience counter and
+# Kalemne stays 3/3 (CR 613.4c). Kalemne was cast on turn 1 with four Moxes, as in the five-drop scenario.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Kalemne, Disciple of Iroas
+Island
+Island x20
+
+[Bot2 Deck]
+Darksteel Juggernaut
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kalemne, Disciple of Iroas.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Darksteel Juggernaut.Cast
+? Stack.Count = 1
+? Bot1.Experience = (absent)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Experience = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 10
+Bot1.Experience = (absent)
+Bot1.Battlefield.Kalemne, Disciple of Iroas.Power = 3
+Bot1.Battlefield.Kalemne, Disciple of Iroas.Toughness = 3

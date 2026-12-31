@@ -1,0 +1,72 @@
+# Kalemne, Disciple of Iroas (3/3, double strike, vigilance; +1/+1 for each experience counter you have): on turn 3 Bot1 casts Ghave,
+# Guru of Spores (mana value 5). The cast triggers Kalemne and Bot1 gets an experience counter, so Kalemne is a 4/4 with double
+# strike and vigilance (CR 603.2, 122.1, 613.4c). Kalemne was cast on turn 1 with four Moxes.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Kalemne, Disciple of Iroas
+Ghave, Guru of Spores
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kalemne, Disciple of Iroas.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghave, Guru of Spores.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Experience = 1
+Bot1.Battlefield.Kalemne, Disciple of Iroas.Power = 4
+Bot1.Battlefield.Kalemne, Disciple of Iroas.Toughness = 4
+Bot1.Battlefield.Kalemne, Disciple of Iroas.Keywords = DoubleStrike; Vigilance
