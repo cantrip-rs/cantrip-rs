@@ -1,0 +1,6 @@
+{
+  "name": "Violet Pall",
+  "manaCost": "{4}{B}",
+  "type": "Kindred Instant — Faerie",
+  "oracleText": "Destroy target nonblack creature. Create a 1/1 black Faerie Rogue creature token with flying."
+}
