@@ -1,0 +1,57 @@
+# Drake is a creature type word in Alandra's text (CR 612.2). Changed to Construct, her fifth-card ability pumps Memnite: +4/+4 for the four
+# cards in hand, once for Alandra too.
+
+[Bot1 Deck]
+Gleemox x5
+Alandra, Sky Dreamer
+Artificial Evolution
+Ancestral Recall
+Memnite
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Alandra, Sky Dreamer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Alandra, Sky Dreamer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Drake)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Battlefield.Alandra, Sky Dreamer.Power = 6
