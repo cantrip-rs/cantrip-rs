@@ -1,0 +1,65 @@
+# The Fifth Doctor: at the beginning of Bot1's end step, each creature Bot1 controls that didn't attack or enter this turn gets a
+# +1/+1 counter. Turn 1: the Doctor (cast with three Moxen and a Plains) and Memnite enter this turn, so neither gets a counter at
+# that end step. Turn 3: Memnite attacks and is tapped, so it gets nothing; the Doctor, which entered on an earlier turn and did not
+# attack, gets one (Power 3). Bot2's Memnite is not Bot1's creature and gets nothing at Bot1's end step.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+The Fifth Doctor
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Fifth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Fifth Doctor.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.End]
+? Bot1.Battlefield.Memnite.Tapped = True
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.The Fifth Doctor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.The Fifth Doctor.Power = 3
+Bot1.Battlefield.The Fifth Doctor.Tapped = False
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Tapped = True
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0
