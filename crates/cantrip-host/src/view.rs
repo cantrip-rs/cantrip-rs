@@ -160,19 +160,28 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         // form a card prints (`ManaRestriction::is_known`), and its spells alone (`ManaRestriction::only_to_cast_spells`).
         ManaRestriction::Subtypes(s) if s.colorless => {
             subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
-            match (s.creature, s.abilities, s.equip, s.unlock) {
-                (false, Some(AbilitiesOf::Permanents), false, false) => ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents,
-                (false, None, false, false) => ManaSpendFilterView::ColorlessSubtypeSpells,
+            match (s.creature, s.abilities, s.besides) {
+                (false, Some(AbilitiesOf::Permanents), Besides::Nothing) => ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents,
+                (false, None, Besides::Nothing) => ManaSpendFilterView::ColorlessSubtypeSpells,
+                _ => panic!("a mana restriction the wire has no word for: {}", restriction.name()),
+            }
+        }
+        // Spells of the subtypes or with freerunning, with abilities of sources of them or alone (`ManaRestriction::is_known`).
+        ManaRestriction::Subtypes(s) if s.freerunning => {
+            subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
+            match s.abilities {
+                Some(AbilitiesOf::Sources) if restriction.is_known() => ManaSpendFilterView::SubtypeSpellsOrFreerunningSpellsOrAbilities,
+                None if restriction.is_known() => ManaSpendFilterView::SubtypeSpellsOrFreerunningSpells,
                 _ => panic!("a mana restriction the wire has no word for: {}", restriction.name()),
             }
         }
         // Equipment spells or equip abilities: the equip abilities come with no other kind of ability or creature limit.
-        ManaRestriction::Subtypes(s) if s.equip && !s.creature && s.abilities.is_none() => {
+        ManaRestriction::Subtypes(s) if s.besides == Besides::EquipAbilities && !s.creature && s.abilities.is_none() => {
             subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
             ManaSpendFilterView::SubtypeSpellsOrEquipAbilities
         }
         // Room spells and unlocking doors: the unlock comes with no other kind of ability or creature limit.
-        ManaRestriction::Subtypes(s) if s.unlock && !s.creature && s.abilities.is_none() && !s.equip => {
+        ManaRestriction::Subtypes(s) if s.besides == Besides::UnlockingDoors && !s.creature && s.abilities.is_none() => {
             subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
             ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors
         }
@@ -244,6 +253,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         r if r == ManaRestriction::SPELLS_FROM_YOUR_GRAVEYARD => ManaSpendFilterView::SpellsFromYourGraveyard,
         ManaRestriction::FlashbackSpellsFromGraveyards => ManaSpendFilterView::FlashbackSpellsFromGraveyards,
         ManaRestriction::KickedSpells => ManaSpendFilterView::KickedSpells,
+        ManaRestriction::DevoidSpells => ManaSpendFilterView::DevoidSpells,
         ManaRestriction::MulticoloredSpells => ManaSpendFilterView::MulticoloredSpells,
         ManaRestriction::SpellsYouDontOwn => ManaSpendFilterView::SpellsYouDontOwn,
         ManaRestriction::PowerUpAbilities => ManaSpendFilterView::PowerUpAbilities,
@@ -331,6 +341,8 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
             | ManaSpendFilterView::ColorlessSubtypeSpells
             | ManaSpendFilterView::SubtypeSpellsOrInstantOrSorcerySpells
             | ManaSpendFilterView::SubtypeCreatureSpellsOrLegendaryCreatureSpells
+            | ManaSpendFilterView::SubtypeSpellsOrFreerunningSpellsOrAbilities
+            | ManaSpendFilterView::SubtypeSpellsOrFreerunningSpells
     ) {
         let mut named = SubtypeSet::NONE;
         for name in subtypes {
@@ -352,10 +364,16 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
             },
             colorless: matches!(filter, ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents | ManaSpendFilterView::ColorlessSubtypeSpells),
             uncounterable: effect == ManaSpendEffectView::CantBeCountered,
-            equip: filter == ManaSpendFilterView::SubtypeSpellsOrEquipAbilities,
-            unlock: filter == ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors,
+            besides: match filter {
+                ManaSpendFilterView::SubtypeSpellsOrEquipAbilities => Besides::EquipAbilities,
+                ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors => Besides::UnlockingDoors,
+                _ => Besides::Nothing,
+            },
+            freerunning: matches!(filter, ManaSpendFilterView::SubtypeSpellsOrFreerunningSpellsOrAbilities | ManaSpendFilterView::SubtypeSpellsOrFreerunningSpells),
             abilities: match filter {
-                ManaSpendFilterView::SubtypeSpellsOrAbilities | ManaSpendFilterView::SubtypeCreatureSpellsOrAbilities => Some(AbilitiesOf::Sources),
+                ManaSpendFilterView::SubtypeSpellsOrAbilities
+                | ManaSpendFilterView::SubtypeCreatureSpellsOrAbilities
+                | ManaSpendFilterView::SubtypeSpellsOrFreerunningSpellsOrAbilities => Some(AbilitiesOf::Sources),
                 ManaSpendFilterView::SubtypeSpellsOrAbilitiesOfPermanents | ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents => {
                     Some(AbilitiesOf::Permanents)
                 }
@@ -486,7 +504,7 @@ pub fn hexproof_from_text(qualities: HexproofFrom) -> String {
 }
 
 /// The keywords as a card's text words them, for the ones an effect gave an object or took from it.
-const KEYWORD_WORDS: [(Keyword, &str); 93] = [
+const KEYWORD_WORDS: [(Keyword, &str); 94] = [
     (Keyword::Flying, "Flying"),
     (Keyword::Haste, "Haste"),
     (Keyword::Vigilance, "Vigilance"),
@@ -580,6 +598,7 @@ const KEYWORD_WORDS: [(Keyword, &str); 93] = [
     (Keyword::MayAssignDamageAsThoughUnblocked, "You may have this creature assign its combat damage as though it weren't blocked."),
     (Keyword::Suspend, "Suspend"),
     (Keyword::Rebound, "Rebound"),
+    (Keyword::Devoid, "Devoid"),
 ];
 
 /// A rules line without its parenthesized reminder text, trimmed.
@@ -1765,6 +1784,11 @@ impl<'a> Projector<'a> {
         protection_words(c, self.names)
     }
 
+    /// "Your", or a player's name in the possessive.
+    fn whose(&self, player: PlayerId) -> String {
+        if player == self.viewer { "your".to_string() } else { format!("{}'s", self.names.get(player.index()).cloned().unwrap_or_default()) }
+    }
+
     /// A standing permission to play a card, as the viewer reads it: who may, what, and until when.
     fn permission_text(&self, permission: &PlayPermission, card: ObjectId) -> String {
         let mine = permission.player == self.viewer;
@@ -1780,9 +1804,10 @@ impl<'a> Projector<'a> {
             Expiry::EndOfTurn => "this turn".to_string(),
             Expiry::EndOfYourNextTurn => format!("until {whose} next turn ends"),
             Expiry::EndOfCombatOnYourNextTurn => format!("until end of combat on {whose} next turn"),
-            Expiry::UntilYourNextEndStep => format!("until {whose} next end step"),
+            Expiry::UntilNextEndStepOf(player) if player == permission.player => format!("until {whose} next end step"),
+            Expiry::UntilNextEndStepOf(player) => format!("until {} next end step", self.whose(player)),
             Expiry::UntilYourNextStep(step) => format!("until {whose} next {} begins", step.name()),
-            Expiry::UntilNextTurnOf(player) => format!("until {} next turn", if player == self.viewer { "your".to_string() } else { format!("{}'s", self.names.get(player.index()).cloned().unwrap_or_default()) }),
+            Expiry::UntilNextTurnOf(player) => format!("until {} next turn", self.whose(player)),
             // Named as the permanent is now: a transformed one by its other face (CR 712.15).
             Expiry::WhileControls(source) => {
                 let name = self.game.cards.get(self.game.chars(source).card).name;
@@ -1822,9 +1847,11 @@ impl<'a> Projector<'a> {
             let name = self.game.cards.get(self.game.state.obj(by.object).card).name;
             text.push_str(&format!(", one card exiled with {name}"));
         }
-        // "One of those cards" (`PlayGrant::one_of`): the first of them played by it ends it for the rest.
-        if grant.one_of.is_some() {
-            text.push_str(", only one of the cards it was given for");
+        // "One of those cards", "up to two of those cards" (`PlayGrant::among`): how many of them may still be played by it.
+        match grant.among.map(|among| among.left.get()) {
+            None => {}
+            Some(1) => text.push_str(", only one of the cards it was given for"),
+            Some(left) => text.push_str(&format!(", up to {left} of the cards it was given for")),
         }
         if grant.adventure_only {
             text.push_str(", as an Adventure");
@@ -3451,6 +3478,16 @@ mod tests {
         let (filter, effect, subtypes, mana_value) = restriction_view(ronin);
         assert_eq!((filter, subtypes.as_slice()), (ManaSpendFilterView::SubtypeSpellsOrEquipAbilities, ["Equipment".to_string()].as_slice()));
         assert_eq!(restriction_of(filter, effect, &subtypes, mana_value, ObjectId::NONE), Some(ronin));
+        // Brotherhood Headquarters', and what is left of it as mana only to cast spells (Piracy's).
+        let headquarters = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Assassin).or_freerunning_spells().or_abilities());
+        for (restriction, word) in [
+            (headquarters, ManaSpendFilterView::SubtypeSpellsOrFreerunningSpellsOrAbilities),
+            (headquarters.only_to_cast_spells(), ManaSpendFilterView::SubtypeSpellsOrFreerunningSpells),
+        ] {
+            let (filter, effect, subtypes, mana_value) = restriction_view(restriction);
+            assert_eq!((filter, subtypes.as_slice()), (word, ["Assassin".to_string()].as_slice()));
+            assert_eq!(restriction_of(filter, effect, &subtypes, mana_value, ObjectId::NONE), Some(restriction));
+        }
         // Ice Cauldron's: one card, which goes beside the filter (`restriction_card`) and comes back as the card
         // (`tests/scenarios_at_a_table.rs` plays it at a table).
         let cauldron = ManaRestriction::Card(ObjectId(7));
@@ -3628,24 +3665,33 @@ mod tests {
             assert!(lines[0].contains(words), "{lines:?}");
             assert_eq!(lines[0].contains("exiled"), exile_instead == ExileInstead::Spell, "{lines:?}");
         }
+        // Whose end step ends it is said, its holder's or another player's (Rocco, Street Chef).
+        for (of, words) in [(you, "until your next end step"), (PlayerId(1), "until Bob's next end step")] {
+            game.state.permissions.clear();
+            let grant = PlayGrant { expiry: Expiry::UntilNextEndStepOf(of), ..PlayGrant::CAST };
+            game.state.permission_push(PlayPermission { what: Playable::Card(bolt), player: you, grant, by: Grant::new(bolt, AbilityRef::default()), turn: 0, timestamp: 0 });
+            let lines = text(&game);
+            assert!(lines.len() == 1 && lines[0].contains(words), "{lines:?}");
+        }
     }
 
     /// "You may cast a spell from among those cards" (`PlayGrant::one_of`) says that only one of them may be, where a permission
-    /// for each of them does not.
+    /// for each of them does not, and "up to two of those cards" how many are left.
     #[test]
     fn a_permission_for_one_of_several_cards_says_so() {
         let cards = cantrip_engine::cards();
         let you = PlayerId(0);
-        for grouped in [true, false] {
+        for (among, words) in [(Some(Among::one as fn(ObjectId) -> Among), ", only one of the cards"), (Some(Among::up_to_two), ", up to 2 of the cards"), (None, "")] {
             let mut game = cantrip_engine::Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
             let bolt = game.state.push_obj(Obj::new(cards.find("Lightning Bolt").expect("the card"), you, Zone::graveyard(you)));
             game.state.zone_push(Zone::graveyard(you), bolt);
-            let grant = PlayGrant { one_of: grouped.then_some(bolt), expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+            let grant = PlayGrant { among: among.map(|of| of(bolt)), expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
             game.state.permission_push(PlayPermission { what: Playable::Card(bolt), player: you, grant, by: Grant::new(bolt, AbilityRef::default()), turn: 0, timestamp: 0 });
             let mut handles = HandleSpace::new();
             let view = player_view(&game, you, &mut handles, &["Alice".into(), "Bob".into()], &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
             let seen = view.objects.iter().find(|o| o.handle == handles.handle(bolt)).expect("the Bolt");
-            assert_eq!(seen.play_permissions[0].text.contains("only one of the cards"), grouped, "{}", seen.play_permissions[0].text);
+            let text = &seen.play_permissions[0].text;
+            assert!(text.contains(words) && text.contains("of the cards") == among.is_some(), "{text}");
         }
     }
 

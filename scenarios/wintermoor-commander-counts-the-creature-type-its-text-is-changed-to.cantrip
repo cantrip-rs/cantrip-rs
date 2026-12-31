@@ -1,0 +1,35 @@
+# CR 612.2, 604.3: Artificial Evolution changes Wintermoor Commander's "Knights" to "Constructs", so its toughness counts the two Memnites Bot1
+# controls and itself (its type line changes too), where a count of Knights would now be 0.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Wintermoor Commander
+Memnite
+Memnite
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wintermoor Commander.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+? Bot1.Battlefield.Wintermoor Commander.Toughness = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Wintermoor Commander)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Knight)
+Bot1.Modes(Construct)
+
+[Expect]
+Bot1.Battlefield.Wintermoor Commander.Toughness = 3

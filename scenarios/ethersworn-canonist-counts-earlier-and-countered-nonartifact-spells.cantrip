@@ -1,0 +1,63 @@
+# Ethersworn Canonist (CR 101.2). Turn 1: Bot1 casts Ritual (nonartifact), then the Canonist (an artifact creature, allowed)
+# and is then refused a second nonartifact spell though the first was before the Canonist came; artifacts stay free. Turn 3:
+# Bot1 casts a Bolt which Bot2 counters - it still counts for Bot1, and Bot2 has used its one too.
+
+[Bot1 Deck]
+Black Lotus
+Dark Ritual
+Ethersworn Canonist
+Mox Ruby
+Mox Pearl
+Lightning Bolt
+Lightning Bolt
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Counterspell x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ethersworn Canonist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+! Bot2.Hand.Counterspell.Cast(Stack.Black Lotus)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Ethersworn Canonist.Tapped = false

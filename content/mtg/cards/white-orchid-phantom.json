@@ -1,0 +1,12 @@
+{
+  "name": "White Orchid Phantom",
+  "manaCost": "{W}{W}",
+  "type": "Creature — Spirit Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, first strike\nWhen this creature enters, destroy up to one target nonbasic land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "keywords": [
+    "Flying",
+    "FirstStrike"
+  ]
+}

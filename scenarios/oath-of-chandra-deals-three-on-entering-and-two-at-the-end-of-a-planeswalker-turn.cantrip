@@ -1,0 +1,64 @@
+# Oath of Chandra: 3 damage to an opponent's creature as it enters (not your own: refused), and at each end step 2 damage to each
+# opponent if a planeswalker entered under your control this turn. On turn 3 no planeswalker: Bot2 stays at 20. On turn 5 Bot1
+# casts Jace Beleren: 2 damage at that end step. Bot2's end step on turn 6 deals none (Jace entered on turn 5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Oath of Chandra
+Mox Sapphire
+Island
+Mox Jet
+Jace Beleren
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Oath of Chandra.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+[T3 Bot1.End]
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T6 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18

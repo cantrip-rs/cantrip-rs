@@ -1,0 +1,36 @@
+# Ulvenwald Hydra: the search is declined, so nothing moves and the library isn't shuffled; the Hydra is as big as the one
+# Forest.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ulvenwald Hydra
+Forest
+Plains x3
+Tropical Island
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Ulvenwald Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Forest; Ulvenwald Hydra
+Bot1.Battlefield.Ulvenwald Hydra.Power = 1
+Bot1.Shuffles = 0

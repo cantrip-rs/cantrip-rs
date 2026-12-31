@@ -1,0 +1,62 @@
+# Bot1 takes Bot2's commander, Isamaru, with Act of Treason and attacks Bot3 with it and with Kediss. Only the commander
+# triggers Kediss (ruling): Isamaru deals 2 noncombat damage to Bot2, the other opponent of Bot1, though Bot2 owns it. Back
+# under Bot2's control the next turn, it hits Bot3 again and Kediss does nothing.
+
+[Format]
+Commander
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Kediss, Emberclaw Familiar
+Black Lotus
+Act of Treason
+Mountain x14
+
+[Bot2 Deck]
+Plains x20
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kediss, Emberclaw Familiar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Isamaru, Hound of Konda > Bot3; Kediss, Emberclaw Familiar > Bot3)
+[T4 Bot1.Main2]
+? Bot3.Life = 37
+? Bot2.Life = 38
+[T5 Bot2.Main1]
+Bot2.Attack(Isamaru, Hound of Konda > Bot3)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot3.Life = 35
+Bot2.Life = 38
+Bot1.Life = 40

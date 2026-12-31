@@ -1,0 +1,11 @@
+{
+  "name": "Lossarnach Captain",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "First strike\nWhenever this creature or another Human you control enters, tap target creature an opponent controls.\nAt the beginning of your upkeep, create a 1/1 white Human Soldier creature token.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

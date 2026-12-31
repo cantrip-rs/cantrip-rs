@@ -1,0 +1,52 @@
+# With Shelob out, Giant Spider has ward {2} and deathtouch: Bot2's Lightning Bolt targeting it is countered when Bot2 does not
+# pay (CR 702.21a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Giant Spider
+Black Lotus
+Shelob, Child of Ungoliant
+Mox Emerald
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Plains x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shelob, Child of Ungoliant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giant Spider.Keywords = Deathtouch; Reach
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Giant Spider)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Bot1.Battlefield.Giant Spider.Damage = 0
+Bot2.Graveyard = Lightning Bolt; Black Lotus

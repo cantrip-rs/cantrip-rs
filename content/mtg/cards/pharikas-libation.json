@@ -1,0 +1,6 @@
+{
+  "name": "Pharika's Libation",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Target opponent sacrifices a creature of their choice.\n• Target opponent sacrifices an enchantment of their choice."
+}

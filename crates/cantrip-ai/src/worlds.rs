@@ -632,7 +632,8 @@ pub(crate) fn secrets_from(game: &Game, seat: PlayerId) -> Vec<SecretChoice> {
 /// Physical-card ancestry (CR 731.2-3), distinct from `became`: a mutating spell
 /// follows the existing permanent as an object, but is still a separate deck
 /// card. On separation each new row follows its own component's card, not the
-/// merged permanent's topmost card. Ordinary games retain the old fast path.
+/// merged permanent's topmost card. Ordinary games retain the old fast path. A countered
+/// spell's card put onto the battlefield is linked too (`link_countered_cards`).
 fn physical_card_links(game: &Game) -> (HashMap<ObjectId, ObjectId>, HashMap<ObjectId, ObjectId>) {
     let s = &game.state;
     let links = |merged: &HashSet<ObjectId>| -> HashMap<ObjectId, ObjectId> {
@@ -648,7 +649,9 @@ fn physical_card_links(game: &Game) -> (HashMap<ObjectId, ObjectId>, HashMap<Obj
             .collect()
     };
     if s.merges.is_empty() {
-        return (links(&HashSet::new()), HashMap::new());
+        let mut from = links(&HashSet::new());
+        link_countered_cards(s, &mut from, &HashSet::new());
+        return (from, HashMap::new());
     }
     struct Components {
         cards: Vec<ObjectId>,
@@ -716,6 +719,7 @@ fn physical_card_links(game: &Game) -> (HashMap<ObjectId, ObjectId>, HashMap<Obj
     }
     let mut from = links(&spells);
     from.extend(separated);
+    link_countered_cards(s, &mut from, &spells);
     // A move can already have changed the objects at a tree node before its batch's history is appended.
     // The merged permanent's new object is its top component's card, including a card merged over a token.
     for (permanent, parts) in &merged {
@@ -729,6 +733,31 @@ fn physical_card_links(game: &Game) -> (HashMap<ObjectId, ObjectId>, HashMap<Obj
         .flat_map(|(id, parts)| parts.cards.into_iter().skip(1).map(move |card| (card, id)))
         .collect();
     (from, components)
+}
+
+/// Links the card of a countered spell that was put onto the battlefield (Desertion) to that spell. By the rules it is an
+/// object with no memory of the spell (CR 400.7), so the engine ends the spell's row and begins the card's own on the
+/// stack, neither naming the other; it is the same card of its owner's deck all the same. A card's row that begins on the
+/// stack comes from nowhere else, and begins as the spell's ends: it is linked to the last row of that card that ended there
+/// and has no other after it. `merged`: the mutating spells, which are parts of a permanent.
+fn link_countered_cards(s: &GameState, from: &mut HashMap<ObjectId, ObjectId>, merged: &HashSet<ObjectId>) {
+    let begun = |(i, o): (usize, &Obj)| {
+        let id = ObjectId(i as u32);
+        (o.zone.is(ZoneKind::Stack) && !o.token && !o.card_copy && !from.contains_key(&id)).then_some(id)
+    };
+    let begun: Vec<ObjectId> = s.objects.iter().enumerate().filter_map(begun).collect();
+    let mut linked: HashSet<ObjectId> = HashSet::new();
+    for id in begun {
+        let card = s.obj(id);
+        let spell = (0..id.0).rev().map(ObjectId).find(|before| {
+            let o = s.obj(*before);
+            o.zone.is(ZoneKind::Gone) && o.became.is_none() && !o.token && !o.card_copy && (o.card, o.owner) == (card.card, card.owner) && !merged.contains(before) && !linked.contains(before)
+        });
+        if let Some(spell) = spell {
+            linked.insert(spell);
+            from.insert(id, spell);
+        }
+    }
 }
 
 /// The cards dealt into a zone: its rows that no other row became, tokens and copies left out, and the components a merged

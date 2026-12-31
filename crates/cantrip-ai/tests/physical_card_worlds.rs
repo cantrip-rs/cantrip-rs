@@ -154,3 +154,28 @@ fn repeated_mutations_and_token_components_keep_their_origins_after_separation()
         }
     }
 }
+
+/// The cards of two countered spells put onto the battlefield (Desertion) are new objects, which nothing in the engine links
+/// to the spells (CR 400.7). Each is still one card of the deck it was dealt in: here both of a deck's two of one name.
+#[test]
+fn a_countered_spells_card_put_onto_the_battlefield_is_still_its_owners() {
+    const DESERTION: &str = include_str!("../../../scenarios/desertion-a-kicked-creature-enters-unkicked.cantrip");
+    let text = DESERTION.split("[T5 Bot1.Main1]").next().unwrap();
+    let two_alike = text
+        .replace("Chalice of the Void\nIsland x30", "Vodalian Mindsinger\nIsland x30")
+        .replace("Bot2.Hand.Chalice of the Void.Cast(X: 2)", "Bot2.Hand.Vodalian Mindsinger.Cast")
+        .replace("Cast(Stack.Chalice of the Void)", "Cast(Stack.Vodalian Mindsinger)")
+        .replace("? Bot1.Battlefield.Chalice of the Void.Counters.Charge = (absent)\n", "");
+    for (text, names) in [(text, ["Vodalian Mindsinger", "Chalice of the Void"]), (&two_alike, ["Vodalian Mindsinger"; 2])] {
+        let script = GameScript::parse(&format!("{text}\n[T5 Bot1.Main1]\n[Handover Bot1.Pass]\n"), "countered-card-world").unwrap();
+        let result = cantrip_script::run(&script).unwrap_or_else(|f| panic!("{}\n{}", f.message, f.report));
+        assert!(result.handed_over);
+        let game = result.game;
+        let taken: Vec<String> = game.state.battlefield().iter().filter(|&&id| {
+            let o = game.state.obj(id);
+            o.owner == PlayerId(1) && o.controller == PlayerId(0)
+        }).map(|&id| game.name(id).to_string()).collect();
+        assert_eq!(taken, names);
+        check(&game);
+    }
+}

@@ -1,0 +1,88 @@
+# Howlpack Resurgence, flashed in at Bot2's end step: Bot1's Watchwolf (a Wolf), Scorned Villager (a Werewolf) and Woodland
+# Changeling (both) each get +1/+1 once and trample. Grizzly Bears and Bot2's Watchwolf get nothing.
+
+[Variant]
+Bot1: hand 18; maximum 40
+
+[Bot1 Deck]
+Mox Emerald x10
+Mox Pearl
+Watchwolf
+Scorned Villager
+Woodland Changeling
+Grizzly Bears
+Howlpack Resurgence
+Island x20
+
+[Bot2 Deck]
+Mox Emerald x2
+Mox Pearl
+Watchwolf
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Scorned Villager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Battlefield.Mox Emerald#5.Activate
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#6.Activate
+Bot1.Battlefield.Mox Emerald#7.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Mox Emerald#8.Activate
+Bot1.Battlefield.Mox Emerald#9.Activate
+Bot1.Battlefield.Mox Emerald#10.Activate
+Bot1.Hand.Howlpack Resurgence.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+
+[Expect]
+Bot1.Battlefield.Watchwolf.Power = 4
+Bot1.Battlefield.Watchwolf.Toughness = 4
+Bot1.Battlefield.Watchwolf.Keywords = Trample
+Bot1.Battlefield.Scorned Villager.Power = 2
+Bot1.Battlefield.Scorned Villager.Keywords = Trample
+Bot1.Battlefield.Woodland Changeling.Power = 3
+Bot1.Battlefield.Woodland Changeling.Toughness = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Battlefield.Watchwolf.Power = 3
+Bot2.Battlefield.Watchwolf.Keywords = (absent)

@@ -1,0 +1,35 @@
+# Cursed Scroll with a hand of Islands: naming Forest does nothing, naming Island deals 2 to the target chosen on activation.
+
+[Bot1 Deck]
+Mox Ruby
+Sol Ring
+Cursed Scroll
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cursed Scroll.Cast
+Bot1.Battlefield.Sol Ring.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cursed Scroll.Activate(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Forest)
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+Bot1.Battlefield.Cursed Scroll.Activate(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Island)
+
+[Expect]
+Bot2.Life = 18

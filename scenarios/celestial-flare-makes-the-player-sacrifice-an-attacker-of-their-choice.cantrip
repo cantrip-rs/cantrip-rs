@@ -1,0 +1,42 @@
+# Bot2 attacks with Grizzly Bears and Hill Giant while its Memnite stays back. Celestial Flare on Bot2: Bot2 chooses which
+# attacker to sacrifice and may not choose the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Celestial Flare
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Hill Giant > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Celestial Flare.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Memnite)
+Bot2.Choose(Hill Giant)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Grizzly Bears; Memnite
+Bot2.Graveyard = Hill Giant; Black Lotus; Black Lotus
+Bot1.Life = 18

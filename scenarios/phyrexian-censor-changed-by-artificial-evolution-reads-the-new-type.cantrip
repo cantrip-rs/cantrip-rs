@@ -1,0 +1,53 @@
+# Artificial Evolution replaces Phyrexian with Elf in Phyrexian Censor's text (CR 612.1, 612.2): "non-Elf spell", "Non-Elf
+# creatures". The Evolution on turn 3 is itself the one non-Elf spell of that turn, so the Memnite waits for turn 5: no Elf, it
+# enters tapped and is that turn's one non-Elf spell, so the Ornithopter is refused. Silhana Ledgewalker, an Elf, is still cast
+# and enters untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Phyrexian Censor
+Artificial Evolution
+Memnite
+Ornithopter
+Silhana Ledgewalker
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phyrexian Censor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Phyrexian Censor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Phyrexian)
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Silhana Ledgewalker.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Silhana Ledgewalker.Tapped = false

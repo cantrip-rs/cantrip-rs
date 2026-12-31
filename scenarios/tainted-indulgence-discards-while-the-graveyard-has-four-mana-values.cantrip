@@ -1,0 +1,53 @@
+# Tainted Indulgence: "Draw two cards. Then discard a card unless there are five or more mana values among cards in your
+# graveyard." Bot1's graveyard holds mana values 0 (Island, Plains), 1 (One with Nothing), 3 (Alaborn Trooper) and 4 (Hill
+# Giant): four, so it discards after drawing. The spell itself (mana value 2) is on the stack and counts for nothing, and
+# Bot2's graveyard (a Craw Wurm, mana value 6) isn't Bot1's.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+One with Nothing
+Alaborn Trooper
+Hill Giant
+Island
+Plains
+Tainted Indulgence
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Craw Wurm
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tainted Indulgence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+
+[Expect]
+Turn = 3
+Bot1.Hand = Forest
+Bot1.Graveyard.Count = 7

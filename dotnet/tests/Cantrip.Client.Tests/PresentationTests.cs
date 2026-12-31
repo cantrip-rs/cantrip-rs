@@ -757,10 +757,14 @@ public sealed class PromptPresentationTests
         Assert.Equal("kicked spells", Caption(ManaSpendFilterView.KickedSpells));
         Assert.Equal("instants, sorceries & kicked spells", Caption(ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells));
         Assert.Equal("multicolored spells", Caption(ManaSpendFilterView.MulticoloredSpells));
+        Assert.Equal("devoid spells", Caption(ManaSpendFilterView.DevoidSpells));
         Assert.Equal("power-up abilities", Caption(ManaSpendFilterView.PowerUpAbilities));
         // Thran Turbine's: what it can't pay, not what it can.
         Assert.Equal("not spells", Caption(ManaSpendFilterView.NotSpells));
         Assert.Equal("colorless spells & abilities", Caption(ManaSpendFilterView.ColorlessSpellsOrAnyAbility));
+        // Brotherhood Headquarters', and what Piracy leaves of it.
+        Assert.Equal("assassin & freerunning spells, assassin abilities", Caption(ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities, "Assassin"));
+        Assert.Equal("assassin & freerunning spells", Caption(ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells, "Assassin"));
         Assert.Equal("spells you don't own", Caption(ManaSpendFilterView.SpellsYouDontOwn));
         // What Piracy's "only to cast spells" leaves of a land's own restriction, and what the mana still does.
         Assert.Equal("spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.CantBeCountered, [], 0));
@@ -889,6 +893,54 @@ public sealed class PromptPresentationTests
         var client = new GameClient(new FixtureTransport(PromptFixtures.Build(fixture)));
         client.Pump();
         return client;
+    }
+
+    /// <summary>
+    /// Two permanents of one name whose "once each turn" cost is each its own (CR 113.2c): the rows they give one card, alike in all else, say
+    /// whose each is, and so do the modes of a cost chosen as an effect resolves. A giver with no rival isn't named.
+    /// </summary>
+    [Fact]
+    public void Rows_two_permanents_of_one_name_give_say_whose_they_are()
+    {
+        GameClient client = Client("priority");
+        var priority = Assert.IsType<PriorityPromptMessage>(client.Prompt!.Prompt);
+        ViewHandle card = priority.Options.First(option => option.Kind == ActionKindView.CastSpell).Source;
+        ObjectView[] mine = [.. client.Battlefield().Where(permanent => permanent.Controller == client.Seat).Take(2)];
+        foreach (ObjectView permanent in mine)
+        {
+            permanent.Name = "As Foretold";
+            permanent.Counters = [];
+        }
+
+        mine[1].Counters = [new CounterView { Name = "time", Count = 1 }];
+        ActionOptionMessage By(params ViewHandle[] givers) => new()
+        {
+            Kind = ActionKindView.CastSpell, Source = card, Affordable = true, AbilityIndex = 1, Description = "Once each turn", Givers = [.. givers],
+        };
+
+        ActionOptionMessage first = By(mine[0].Handle), second = By(mine[1].Handle), pair = By(mine[0].Handle, mine[1].Handle);
+        string name = client.Object(card)!.Name;
+        priority.Options.Clear();
+        priority.Options.Add(first);
+        Assert.Equal($"Cast {name} — Once each turn", CardActions.Describe(client, first));
+
+        priority.Options.AddRange([second, pair]);
+        Assert.Equal($"Cast {name} — Once each turn (As Foretold #1)", CardActions.Describe(client, first));
+        Assert.Equal($"Cast {name} — Once each turn (As Foretold #2, 1 time)", CardActions.Describe(client, second));
+        Assert.Equal($"Cast {name} — Once each turn (As Foretold #1, for the cost of As Foretold #2, 1 time)", CardActions.Describe(client, pair));
+
+        // One of them a copy that keeps its own name: the rows still read alike, so each says whose it is.
+        mine[1].Name = "Sakashima the Impostor";
+        Assert.Equal($"Cast {name} — Once each turn (As Foretold #1)", CardActions.Describe(client, first));
+        Assert.Equal($"Cast {name} — Once each turn (Sakashima the Impostor #1, 1 time)", CardActions.Describe(client, second));
+        second.Description = "Something else";
+        priority.Options.Remove(pair);
+        Assert.Equal($"Cast {name} — Once each turn", CardActions.Describe(client, first));
+        mine[1].Name = "As Foretold";
+
+        var modes = new ChooseModesPromptMessage { Modes = ["Pay its mana cost", "Once each turn"], Givers = [ViewHandle.None, mine[1].Handle] };
+        Assert.Equal("Pay its mana cost", Givers.Mode(client, modes, 0));
+        Assert.Equal("Once each turn (As Foretold #2, 1 time)", Givers.Mode(client, modes, 1));
     }
 
     [Fact]

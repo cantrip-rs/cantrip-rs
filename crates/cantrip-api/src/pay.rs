@@ -425,6 +425,12 @@ pub struct PayRule {
     /// (CR 601.2b, 601.2f by way of 602.2b), and an {X} of it is 0 (CR 107.3g). The objects chosen then are the ones it takes, as
     /// `Less::fixed` says. It takes only what has a mana cost (CR 118.6).
     pub more_mana: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> cantrip_state::ManaCost>,
+    /// The total its activated ability divides among its targets, where what it takes sets it ("Unattach an Equipment from Captain
+    /// America: He deals damage equal to that Equipment's mana value divided as you choose"). The division is announced before
+    /// any cost is paid (CR 601.2d by way of 602.2b), considering the objects that will pay it (CR 601.5), so what it takes is
+    /// chosen as the cost is announced; the objects chosen then are the ones it takes, as `Less::fixed` says. Its ability's
+    /// `Divide` is of `TargetSpec::COUNTED`.
+    pub divides: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> u32>,
     /// What it pays of the total cost's mana, where its objects pay for mana (`ForMana`): such a part is paid with the mana, by the
     /// core's mana step, never as a step of its own.
     pub for_mana: Option<ForMana>,
@@ -459,15 +465,16 @@ impl PayRule {
         less: None,
         less_mana: None,
         more_mana: None,
+        divides: None,
         for_mana: None,
         reveals: None,
         rolls: false,
     };
 
-    /// Whether what it takes is chosen as its cost is announced, before the total it changes is determined (CR 601.2b, 601.2f):
-    /// `less` and `more_mana`.
+    /// Whether what it takes is chosen as its cost is announced: before the total it changes is determined (CR 601.2b, 601.2f:
+    /// `less` and `more_mana`), or before the division it sets the total of is announced (CR 601.5: `divides`).
     pub const fn announced(&self) -> bool {
-        self.less.is_some() || self.more_mana.is_some()
+        self.less.is_some() || self.more_mana.is_some() || self.divides.is_some()
     }
 
     /// `most` for a rule that takes as many objects as its number (`Does::counts`): as many as there are to take.
@@ -1104,6 +1111,11 @@ impl PayParts {
     /// Whether what one of them takes adds its mana to the total cost (`PayRule::more_mana`).
     pub fn adds_mana(&self) -> bool {
         self.iter().any(|p| p.rule.more_mana.is_some())
+    }
+
+    /// Whether what one of them takes sets the total its ability divides (`PayRule::divides`).
+    pub fn sets_division(&self) -> bool {
+        self.iter().any(|p| p.rule.divides.is_some())
     }
 
     /// Whether one of them takes something off the total cost (`lessening`).

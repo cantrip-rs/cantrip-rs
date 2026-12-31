@@ -1,0 +1,29 @@
+# Blackmail (CR 608.2d, 701.9a): Bot2 chooses which three cards to reveal and keeps Grizzly Bears hidden; Bot1 chooses Lightning Bolt
+# among the three revealed, and nothing else leaves the hand.
+
+[Bot1 Deck]
+Mox Jet
+Blackmail
+Swamp x20
+
+[Bot2 Deck]
+Lightning Bolt
+Grizzly Bears
+Shock
+Memnite
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blackmail.Cast(Bot2)
+Bot2.Choose(Lightning Bolt; Shock; Memnite)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand.Count = 6

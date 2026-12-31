@@ -493,6 +493,14 @@ pub enum ManaSpendFilterView {
     /// Only to cast colorless spells or to activate abilities of any source: "spend this mana only to cast a colorless spell or to
     /// activate an ability" (Sage of the Unknowable).
     ColorlessSpellsOrAnyAbility,
+    /// Spells with one of the subtypes named beside it, spells that have freerunning, or abilities of sources with one of the subtypes
+    /// (CR 106.6, 702.173a; Brotherhood Headquarters' Assassins).
+    SubtypeSpellsOrFreerunningSpellsOrAbilities,
+    /// Spells with one of the subtypes named beside it or spells that have freerunning: Brotherhood Headquarters' mana that may be
+    /// spent only to cast spells too (Piracy).
+    SubtypeSpellsOrFreerunningSpells,
+    /// Only to cast spells with devoid, never another colorless one (CR 106.6, 702.114a; Corrupted Crossroads).
+    DevoidSpells,
     /// Only to cast spells another player owns: "spend this mana only to cast spells you don't own" (CR 106.6, 108.3; Thieving Varmint).
     SpellsYouDontOwn,
 }
@@ -993,6 +1001,11 @@ pub struct ActionOptionMessage {
     /// work out (`Cantrip.Client.LooksPayable`). Empty for anything else.
     #[serde(default)]
     pub cost: OptionCostView,
+    /// For a cast or a land play: the permanents whose permission it is made by and whose alternative cost it pays, where it
+    /// matters which of several alike is used - each As Foretold's "once each turn" is its own (CR 113.2c). Two options that
+    /// differ only in these are two choices.
+    #[serde(default)]
+    pub givers: Vec<ViewHandle>,
 }
 
 /// What an option costs, for a client's own naive look at whether it can pay it (`Cantrip.Client.LooksPayable`): the mana of
@@ -1076,6 +1089,7 @@ impl ActionOptionMessage {
             source_was: String::new(),
             produces_alternatives: Vec::new(),
             cost: OptionCostView::default(),
+            givers: Vec::new(),
         }
     }
 }
@@ -1122,7 +1136,8 @@ pub struct BlockMessage {
 #[serde(rename_all = "PascalCase")]
 pub struct AttackRequirementMessage {
     pub attacker: ViewHandle,
-    /// The seat it must attack, or 0: with `target_permanent` none as well, it must attack, whatever it attacks.
+    /// The seat it must attack, or 0: with `target_permanent` none as well, it must attack, whatever it attacks or one of
+    /// several players (Galactus, Devourer of Worlds, with opponents tied for the most life), which the verdict judges.
     pub target_player: i32,
     /// The planeswalker or battle it must attack, or none.
     pub target_permanent: ViewHandle,
@@ -1799,6 +1814,10 @@ pub struct ChooseModesPrompt {
     /// most pawprints the modes chosen may add up to, any number of modes may be chosen, none among them, and the same mode
     /// more than once. Empty for every other choice of modes.
     pub pawprints: Vec<i32>,
+    /// Index for index with `modes`, the permanent that gives that option, where another gives the same one and it matters which is
+    /// used (`ActionOptionMessage::givers`); 0 for an option that is not told apart so. Empty where none is.
+    #[serde(default)]
+    pub givers: Vec<ViewHandle>,
 }
 
 /// A bounded scalar choice, used when enumerating every number would exceed the small modes presentation.

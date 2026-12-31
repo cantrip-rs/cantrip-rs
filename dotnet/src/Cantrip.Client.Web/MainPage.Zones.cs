@@ -857,9 +857,15 @@ public sealed partial class MainPage
             ManaSpendFilterView.KickedSpells => "Spend this mana only to cast kicked spells.",
             ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells => "Spend this mana only to cast an instant or sorcery spell or a kicked spell.",
             ManaSpendFilterView.MulticoloredSpells => "Spend this mana only to cast a multicolored spell.",
+            ManaSpendFilterView.DevoidSpells => "Spend this mana only to cast a spell with devoid.",
             ManaSpendFilterView.PowerUpAbilities => "Spend this mana only to activate power-up abilities.",
             ManaSpendFilterView.NotSpells => "This mana can't be spent to cast spells.",
             ManaSpendFilterView.ColorlessSpellsOrAnyAbility => "Spend this mana only to cast a colorless spell or to activate an ability.",
+            ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities =>
+                $"Spend this mana only to cast {CardActions.Subtypes(subtypes)} spells or spells that have freerunning, or to activate abilities of "
+                + $"{CardActions.Subtypes(subtypes)} sources.",
+            ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells =>
+                $"Spend this mana only to cast {CardActions.Subtypes(subtypes)} spells or spells that have freerunning.",
             ManaSpendFilterView.SpellsYouDontOwn => "Spend this mana only to cast spells you don't own.",
             ManaSpendFilterView.Nothing => "This mana can't be spent on anything: what restricts it leaves nothing it may pay for.",
             ManaSpendFilterView.NotGenericCosts => "This mana can't be spent to pay generic mana costs.",

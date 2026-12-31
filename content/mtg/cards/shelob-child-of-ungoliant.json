@@ -1,0 +1,11 @@
+{
+  "name": "Shelob, Child of Ungoliant",
+  "manaCost": "{4}{B}{G}",
+  "type": "Legendary Creature — Spider Demon",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Deathtouch, ward {2}\nOther Spiders you control have deathtouch and ward {2}.\nWhenever another creature dealt damage this turn by a Spider you controlled dies, create a token that's a copy of that creature, except it's a Food artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life,\" and it loses all other card types.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

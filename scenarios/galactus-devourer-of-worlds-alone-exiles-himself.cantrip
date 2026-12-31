@@ -1,0 +1,26 @@
+# Galactus's trigger must have a target if there is one, and he is a permanent: reanimated onto an empty battlefield, he is the only
+# one and is exiled (CR 603.3d, 115.1).
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Reanimate
+Swamp x10
+Galactus, Devourer of Worlds
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Galactus, Devourer of Worlds)
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Galactus, Devourer of Worlds)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 10
+Bot1.Battlefield.Count = 0
+Exile = Galactus, Devourer of Worlds

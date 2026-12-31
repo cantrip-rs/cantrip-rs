@@ -1,0 +1,46 @@
+# Ulvenwald Hydra: with a Forest, its enters trigger fetches a Tropical Island (a land card, not a basic one), which enters
+# tapped, so the Hydra is 2/2. Bot2's lands don't count; reach is read.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ulvenwald Hydra
+Forest
+Plains x3
+Tropical Island
+Grizzly Bears
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Ulvenwald Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Tropical Island)
+? Bot1.Battlefield.Tropical Island.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Forest; Tropical Island; Ulvenwald Hydra
+Bot1.Battlefield.Ulvenwald Hydra.Power = 2
+Bot1.Battlefield.Ulvenwald Hydra.Toughness = 2
+Bot1.Battlefield.Ulvenwald Hydra.Keywords = Reach
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

@@ -1453,7 +1453,7 @@ public sealed partial class MainPage
             int times = _pickedModes.Count(picked => picked == mode);
             string text = pawprints && !prompt.Modes[mode].StartsWith("{P}", StringComparison.Ordinal)
                 ? $"{string.Concat(Enumerable.Repeat("{P}", prompt.Weight(mode)))} {prompt.Modes[mode]}"
-                : prompt.Modes[mode];
+                : Givers.Mode(client, prompt, mode);
             return times == 0 ? text : $"×{times}  {text}";
         }
 
