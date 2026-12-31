@@ -1,0 +1,11 @@
+{
+  "name": "Akroan Horse",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Horse",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\nWhen this creature enters, an opponent gains control of it.\nAt the beginning of your upkeep, each opponent creates a 1/1 white Soldier creature token.",
+  "keywords": [
+    "Defender"
+  ]
+}

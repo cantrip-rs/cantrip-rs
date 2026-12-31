@@ -1,0 +1,41 @@
+# Akroan Horse: at the beginning of its controller's upkeep, each opponent creates a 1/1 white Soldier (CR 111.1). Bot2 controls the
+# Horse from turn 7; on turn 8 Bot2's upkeep makes one Soldier under Bot1's control. Bot2 makes none for itself.
+
+[Bot1 Deck]
+Akroan Horse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Akroan Horse.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Soldier Token
+Bot2.Battlefield = Akroan Horse
