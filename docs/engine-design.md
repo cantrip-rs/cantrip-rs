@@ -2166,7 +2166,8 @@ or sorcery spell", Arvinox, the Mind Flail's "permanent spells", Vivien, Champio
 among those cards"), judged of the spell the card would be cast as - the face, a bestowed creature, one cast face down - and not of the card.
 The spells it casts may cost less generic mana (`PlayGrant::less`, CR 601.2f, 118.7a: Urianger Augurelt's "spells you cast this way cost
 {2} less to cast"): an effect of its own among the spell's cost changes (`Game::cast_changes`), of that permission's casts alone. So is the
-affinity for artifacts one gives the spell (`PlayGrant::affinity_for_artifacts`, CR 702.41a-b: Chiss-Goria, Forge Tyrant).
+affinity for artifacts one gives the spell (`PlayGrant::affinity_for_artifacts`, CR 702.41a-b: Chiss-Goria, Forge Tyrant), and the undaunted
+(`PlayGrant::undaunted`, CR 702.125a: Durnan of the Yawning Portal).
 "You may play one of those cards" and "up to two of those cards" (March of Reckless Joy) are a permission for each card, which name
 their group and how many of it may still be played (`PlayGrant::among`): a play by one of them takes one off for the group
 (`GameState::permission_group_played`, undone with the journal as the cast is), and the last ends the rest.
