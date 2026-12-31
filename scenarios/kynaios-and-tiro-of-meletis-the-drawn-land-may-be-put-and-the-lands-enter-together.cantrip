@@ -1,0 +1,46 @@
+# Kynaios and Tiro of Meletis in a game of three: Bot1 may not put both its lands, and puts the Forest it has just drawn;
+# Bot2 chooses an Island and Bot3 declines. The lands enter together once all have chosen. Bot3, the one opponent
+# who didn't put a land, draws a card.
+
+[Bot1 Deck]
+Gleemox x4
+Kynaios and Tiro of Meletis
+Lightning Bolt
+Lightning Bolt
+Island
+Forest
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Kynaios and Tiro of Meletis.Cast
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Forest; Island)
+Bot1.Choose(Forest)
+Bot2.Choose(Island#1)
+? Bot1.Battlefield.Count = 5
+? Bot2.Battlefield.Count = 0
+Bot3.Choose()
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Hand = Lightning Bolt; Lightning Bolt; Island
+Bot2.Battlefield = Island
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 8

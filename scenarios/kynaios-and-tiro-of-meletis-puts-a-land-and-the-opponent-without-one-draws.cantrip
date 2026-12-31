@@ -1,0 +1,40 @@
+# Kynaios and Tiro of Meletis, end step: Bot1 draws a card, then each player may put a land from hand onto the battlefield.
+# Bot1 puts the Island (the drawn Lightning Bolt stays in hand). Bot2 has no land in hand, so no choice is offered and Bot2
+# is an opponent who didn't put a land: Bot2 draws a card. Bot1 hand: Forest + Bolt = 2; Bot1 library 13 -> 12.
+
+[Bot1 Deck]
+Island
+Forest
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Kynaios and Tiro of Meletis
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Lightning Bolt x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kynaios and Tiro of Meletis.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 12
+Bot2.Hand.Count = 8
