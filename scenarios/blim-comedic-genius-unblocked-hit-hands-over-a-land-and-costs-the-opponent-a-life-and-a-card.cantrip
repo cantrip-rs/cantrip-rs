@@ -1,0 +1,50 @@
+# Blim (4/3 flying) is cast on turn 3 with Black Lotus (red) and a Swamp. It attacks Bot2 unblocked on turn 5 and deals 4 combat damage.
+# Its trigger makes Bot2 gain control of a land Bot1 controls (the first candidate, a Swamp). Bot2 then controls one permanent it does not
+# own, so it loses 1 life and discards 1 card (the newest, by default). Bot1 owns everything it controls, so it loses nothing.
+# Bot2: 20 - 4 - 1 = 15 life; 7 cards at turn 5 (start 7, draws on turns 2 and 4, Islands played on turns 2 and 4), 6 after the discard.
+
+[Bot1 Deck]
+Blim, Comedic Genius
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Blim, Comedic Genius.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Blim, Comedic Genius > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Bot1.Battlefield.Count = 2
+Bot2.Battlefield.Count = 3
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Blim, Comedic Genius.Keywords = Flying
