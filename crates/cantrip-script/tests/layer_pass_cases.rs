@@ -652,6 +652,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the Auras attached to it, and the synthetic boards hold no attachments; its scenario shows +2/+2 for the one Aura attached to it and nothing for an Aura on another creature",
     ),
     (
+        "Aura Gnarlid",
+        "its effect counts the Auras on the battlefield, and the synthetic boards hold none; its scenarios show +1/+1 for a Pacifism on the battlefield, and that a blocker of smaller power cannot block it",
+    ),
+    (
         "Knowledge Is Power",
         "its effect counts the cards its controller has drawn this turn, and the synthetic histories hold no draw; its scenarios show +X/+X for its controller's draws, none of the opponent's, and nothing again on the next turn",
     ),
@@ -700,8 +704,16 @@ const INERT: &[(&str, &str)] = &[
         "its effect reads the mana values of its controller's commanders, and no synthetic object is a commander; its scenarios show the greatest among them in any zone, none of an opponent's, not a phased-out one, and +0/+0 with none",
     ),
     (
+        "Kalemne, Disciple of Iroas",
+        "its effect counts the experience counters its controller has, and the synthetic boards give no player any; its scenarios show a counter for a five-drop, none for a four-drop, and none for an opponent's five-drop",
+    ),
+    (
         "Rolling Hamsphere",
         "its effect counts the Hamsters its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each of six Hamsters",
+    ),
+    (
+        "Crash of Rhino Beetles",
+        "its effect gives +10/+10 while its controller controls ten or more lands, and the synthetic boards hold fewer; its scenarios show 5/5 with nine lands, 15/15 with ten, and trample over a blocking Ornithopter",
     ),
     (
         "Vishgraz, the Doomhive",
@@ -710,6 +722,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Umbris, Fear Manifest",
         "its effect counts the cards its controller's opponents own in exile, and the synthetic boards hold none; its scenarios show +1/+1 for each card there",
+    ),
+    (
+        "Yavimaya Enchantress",
+        "its effect counts the enchantments on the battlefield, and the synthetic boards hold none; its scenarios show +1/+1 for a Pacifism on the battlefield, and 2/2 with no enchantment on the battlefield",
     ),
     (
         "Rampant Frogantua",
