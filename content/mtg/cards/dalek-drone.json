@@ -1,0 +1,12 @@
+{
+  "name": "Dalek Drone",
+  "manaCost": "{3}{B}{B}",
+  "type": "Artifact Creature — Dalek",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying, menace\nExterminate! — When this creature enters, destroy target creature an opponent controls. That player loses 3 life.",
+  "keywords": [
+    "Flying",
+    "Menace"
+  ]
+}

@@ -1,0 +1,52 @@
+# Dalek Drone's enters trigger destroys Bot2's Grizzly Bears and Bot2 (the creature's controller) loses 3: 20 to 17 (Oracle text;
+# CR 701.8a, 119.3). Five mana from four moxes and a Swamp ({3}{B}{B}) is cast on turn 3. The only legal target is auto-chosen.
+[Bot1 Deck]
+Mox Jet
+Swamp
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Dalek Drone
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dalek Drone.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot2.Graveyard = Grizzly Bears
