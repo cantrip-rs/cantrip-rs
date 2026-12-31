@@ -1,0 +1,49 @@
+# Dragonlord Ojutai: Black Lotus (white) and an Island and a Plains pay {3}{W}{U} on turn 3; the Dragon attacks on turn 5 with no
+# blocker. Bot1 looks at Tidings, Mountain and Swamp, takes Tidings, bottoms the other two. Bot2 takes 5 (20 -> 15).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Black Lotus
+Dragonlord Ojutai
+Plains
+Island
+Island
+Tidings
+Mountain
+Swamp
+Island x4
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Dragonlord Ojutai.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Attack(Dragonlord Ojutai > Bot2)
+! Bot1.Arrange(Tidings; Mountain | Swamp)
+! Bot1.Arrange( | Tidings; Mountain; Swamp)
+Bot1.Arrange(Tidings | Swamp; Mountain)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 6
+Bot1.Library = Island; Island; Island; Island; Swamp; Mountain
+Bot1.Revealed = (absent)

@@ -1,0 +1,69 @@
+# Dragonlord Ojutai has hexproof as long as it's untapped (CR 702.11): on turn 4 Bot2's Lightning Bolt cannot target it, so the cast is
+# refused. On turn 5 the Dragon attacks and is tapped; in Bot1's second main phase the Bolt may target it, and it survives with 3
+# damage. The attack connects for 5 (20 -> 15) and the trigger looks at the top three as in the walker scenario.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Black Lotus
+Dragonlord Ojutai
+Plains
+Island
+Island
+Tidings
+Mountain
+Swamp
+Island x4
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Mountain
+Forest x11
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Dragonlord Ojutai.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#2.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dragonlord Ojutai)
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Dragonlord Ojutai > Bot2)
+Bot1.Arrange(Tidings | Mountain; Swamp)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dragonlord Ojutai)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 6
+Bot2.Graveyard = Lightning Bolt

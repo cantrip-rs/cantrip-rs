@@ -1,0 +1,51 @@
+# Dragonlord Ojutai has flying: Bot2's Phyrexian Walker (no flying or reach) cannot block it, so on turn 5 the Dragon connects for 5
+# (20 -> 15) and the trigger looks at the top three cards. Bot1 takes Tidings, the Mountain and Swamp are bottomed. Hand 5 + Tidings
+# = 6, library 9 - 2 draws - 3 looked at + 2 bottomed = 6.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Black Lotus
+Dragonlord Ojutai
+Plains
+Island
+Island
+Tidings
+Mountain
+Swamp
+Island x4
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Dragonlord Ojutai.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Dragonlord Ojutai > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Phyrexian Walker > Dragonlord Ojutai)
+Bot1.Arrange(Tidings | Mountain; Swamp)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 6
+Bot2.Battlefield = Phyrexian Walker
