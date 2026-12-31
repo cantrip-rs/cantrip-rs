@@ -1,0 +1,40 @@
+# Akroan Horse with three players: "an opponent gains control of it" is its controller's choice (CR 608.2d), so Bot1 is refused as
+# the player and Bot3 is chosen. In Bot3's upkeep "each opponent" is each opponent of Bot3: Bot1 and Bot2 create a Soldier each.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Akroan Horse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Akroan Horse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+? Bot3.Battlefield = Akroan Horse
+[T3 Bot3.Upkeep]
+? Stack.Count = 1
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Soldier Token
+Bot2.Battlefield = Soldier Token
+Bot3.Battlefield = Akroan Horse

@@ -1,0 +1,38 @@
+# Akroan Horse: when it enters, an opponent gains control of it (CR 611.2a, indefinitely). Bot1 casts the {4} Horse on turn 7 with four
+# Islands; Bot2 is the only opponent, so no choice is asked. Bot2 controls the 0/4 defender; Bot1 keeps only its four Islands.
+
+[Bot1 Deck]
+Akroan Horse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Akroan Horse.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island
+Bot2.Battlefield = Akroan Horse
+Bot2.Battlefield.Akroan Horse.Keywords = Defender
