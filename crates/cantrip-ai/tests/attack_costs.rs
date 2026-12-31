@@ -4,7 +4,8 @@
 //! declaration taken back (CR 508.1h-j, `turn.rs`) and is asked again - the same answer forever.
 
 use cantrip_ai::eval::{Evaluator, FeatureBatch, Outputs};
-use cantrip_ai::net::{self, Choice};
+use cantrip_ai::cancel::board_hash;
+use cantrip_ai::net::{self, Choice, Payment};
 use cantrip_ai::record::table;
 use cantrip_ai::{EvalError, Knowledge};
 use cantrip_engine::*;
@@ -352,4 +353,136 @@ fn a_cost_to_attack_whose_x_the_text_defines_is_asked_as_what_it_comes_to() {
     let request = game.pending().cloned().expect("the payment");
     let RequestKind::PayCosts { total, remaining, .. } = &request.kind else { panic!("not the payment: {request:?}") };
     assert_eq!((*total, *remaining), (one, one), "{{1}}, no {{X}} left on it");
+}
+
+/// Bot1 can pay Ghostly Prison's {2} for its Memnite and gives the payment up each time it is asked.
+const GIVEN_UP: &str = "\
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Island x16
+
+[Bot2 Deck]
+Plains
+Ghostly Prison
+Mox Pearl
+Mox Jet
+Plains x14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ghostly Prison.Cast
+[T3 Bot1.Main1]
+[Handover Bot1.Attack]
+
+[Expect]
+Turn = 3
+Step = Attackers
+";
+
+/// Bot2 can pay Hipparion's {1} to block Bot1's Kalonian Tusker and gives the payment up each time it is asked; blocking
+/// Elite Vanguard costs nothing.
+const BLOCK_GIVEN_UP: &str = "\
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Kalonian Tusker
+Elite Vanguard
+Island x16
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Hipparion
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kalonian Tusker.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hipparion.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Elite Vanguard > Bot2; Kalonian Tusker > Bot2)
+[Handover Bot2.Block]
+
+[Expect]
+Turn = 3
+";
+
+/// Plays `script` on from its handover to the end of turn 3, every seat a `Payment` declaring all it may (`Eager`) and giving
+/// up each payment of a declaration. Returns the declarations of attackers or blockers that weren't empty, as the names of each
+/// pair's creatures (a player attacked is "a player"), and the payments given up.
+fn plays_on_giving_up(script: &str, name: &str) -> (Vec<Vec<(&'static str, &'static str)>>, usize) {
+    let script = GameScript::parse(script, name).expect("the script parses");
+    let result = cantrip_script::run(&script).unwrap_or_else(|f| panic!("{}\n{}", f.message, f.report));
+    assert!(result.handed_over, "handed over at the declaration");
+    let mut game = result.game;
+    let mut seats = [Payment::default(), Payment::default()];
+    let (mut declared, mut given_up) = (Vec::new(), 0);
+    for _ in 0..200 {
+        if game.state.turn.number > 3 {
+            return (declared, given_up);
+        }
+        let request = game.pending().cloned().expect("a request");
+        let seat = &mut seats[request.player.index()];
+        let board = board_hash(&game.state);
+        let combat = matches!(&request.kind, RequestKind::PayCosts { .. }) && game.state.stack.is_empty();
+        let answer = if combat {
+            given_up += 1;
+            Answer::Cancel
+        } else {
+            let knowledge = Knowledge::of(&game, request.player);
+            seat.answer_by(&game, &request, &knowledge, InfoMode::Full, table(), &Eager, Choice::Best, None).expect("an answer").answer
+        };
+        let named = |target: &Target| match *target {
+            Target::Object(id) => game.name(id),
+            _ => "a player",
+        };
+        match &answer {
+            Answer::Attack(attacks) if !attacks.is_empty() => declared.push(attacks.iter().map(|(a, t)| (game.name(*a), named(t))).collect()),
+            Answer::Block(blocks) if !blocks.is_empty() => declared.push(blocks.iter().map(|&(b, a)| (game.name(b), game.name(a))).collect()),
+            _ => {}
+        }
+        seat.played(&game, board, &request, &answer);
+        game.answer(request.id, request.player, answer).expect("the answer is taken");
+        game.run();
+    }
+    panic!("the turn never ended: declared {declared:?}, gave up {given_up}");
+}
+
+/// A declaration whose payment the seat gave up is taken back and asked again (CR 508.1j, 734.1), and the seat then declares
+/// only attacks that cost nothing (`AttackRules::taken_back`): it would otherwise give up the same one forever.
+#[test]
+fn a_seat_that_gives_up_paying_to_attack_does_not_declare_the_same_attack_again() {
+    assert_eq!(plays_on_giving_up(GIVEN_UP, "attack-cost-given-up"), (vec![vec![("Memnite", "a player")]], 1));
+}
+
+/// So with a block that costs something (CR 509.1d-f, `BlockRequirements::taken_back`): asked again, the seat makes the block
+/// that costs nothing.
+#[test]
+fn a_seat_that_gives_up_paying_to_block_makes_only_a_block_that_costs_nothing() {
+    let (declared, given_up) = plays_on_giving_up(BLOCK_GIVEN_UP, "block-cost-given-up");
+    assert_eq!((declared, given_up), (vec![vec![("Hipparion", "Kalonian Tusker")], vec![("Hipparion", "Elite Vanguard")]], 1));
 }

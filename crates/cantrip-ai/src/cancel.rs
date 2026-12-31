@@ -143,6 +143,40 @@ fn cancels(answer: &Answer) -> bool {
     }
 }
 
+/// `request` without the attacks or blocks that cost something, where it asks again for a declaration taken back because its
+/// costs were not paid (`AttackRules::taken_back`, `BlockRequirements::taken_back`): a seat that answers alike each time
+/// would declare the same creatures, give up the same payment and be asked again forever. A cost is never a requirement
+/// (CR 508.1d, 509.1c), so a declaration that pays nothing is always legal - but for the attacks of a group another player
+/// chose (Master Warcraft, `AttackRules::for_the_group`), all of which attack. Where no declaration of the group is free the
+/// question stays as it is: a group given up is not chosen again (`AttackRules::refused`), so that ends by itself. `None` for
+/// that and for any other request.
+fn without_costs(request: &Request) -> Option<Request> {
+    match &request.kind {
+        RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, .. } if requirements.taken_back => {
+            if requirements.chosen_by.is_some() && !requirements.only_who {
+                let targets = attack_targets(players, planeswalkers, battles);
+                if requirements.solve(eligible, &targets, costs).0 < requirements.most {
+                    return None;
+                }
+            }
+            let mut free = request.clone();
+            if let RequestKind::DeclareAttackers { requirements, .. } = &mut free.kind {
+                // Every attack that costs anything, mana or not, has its entry in `costs`, once.
+                requirements.barred.extend(costs.iter().map(|c| (c.attacker, c.target)));
+            }
+            Some(free)
+        }
+        RequestKind::DeclareBlockers { requirements, .. } if requirements.taken_back => {
+            let mut free = request.clone();
+            if let RequestKind::DeclareBlockers { allowed, requirements, .. } = &mut free.kind {
+                allowed.retain(|&(blocker, attacker)| requirements.free(blocker, attacker));
+            }
+            Some(free)
+        }
+        _ => None,
+    }
+}
+
 /// A seat's cancelled actions and what it is in the middle of (docs/ai-player-plan.md, "Answers"). The network keeps
 /// one around each answer (`crate::net::Payment`); the search keeps one per line and per seat (`crate::search`).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -194,7 +228,7 @@ impl CancelGuard {
     /// rollovers that make the guard current for this request.
     pub fn filtered(&mut self, game: &Game, request: &Request) -> Request {
         if self.is_empty() {
-            return request.clone();
+            return without_costs(request).unwrap_or_else(|| request.clone());
         }
         // The board is hashed only where a board the guard holds could be this one: `filtered_on` compares it with the
         // boards cancelled on, and at a priority with the board the pending action began on, and a board of another
@@ -249,6 +283,9 @@ impl CancelGuard {
 
     /// `request` with the actions cancelled on `board` filtered out, without changing the guard.
     pub(crate) fn filtered_at(&self, game: &Game, request: &Request, board: u64) -> Request {
+        if let Some(free) = without_costs(request) {
+            return free;
+        }
         let board_names: &[&str] = self
             .cancelled
             .iter()
@@ -702,5 +739,53 @@ mod tests {
             2,
             "the board it was begun on does not filter it"
         );
+    }
+
+    fn declaration(eligible: Vec<ObjectId>, requirements: AttackRules, costs: Vec<AttackCost>) -> Request {
+        let players = vec![PlayerId(1), PlayerId(2)];
+        let kind = RequestKind::DeclareAttackers { eligible, players, planeswalkers: vec![], battles: vec![], requirements, costs, can_pay: 0, can_pay_total: AttackMana::default() };
+        Request { id: 1, player: PlayerId(0), kind, may_cancel: false, words: None }
+    }
+
+    fn tax(attacker: ObjectId, player: u8, generic: u32) -> AttackCost {
+        AttackCost { attacker, target: Target::Player(PlayerId(player)), cost: ManaCost { generic, ..ManaCost::ZERO }, source: ObjectId(9), contains_x: false }
+    }
+
+    /// Whether the seat may declare `attacks` of what it is asked again (`without_costs`).
+    fn declares(asked: &Request, attacks: &[(ObjectId, Target)]) -> bool {
+        let RequestKind::DeclareAttackers { eligible, players, requirements, costs, .. } = &asked.kind else { panic!("attackers") };
+        requirements.judge(eligible, &attack_targets(players, &[], &[]), costs, attacks, false).complete
+    }
+
+    /// A creature that must attack, with attacking one player costing {2} and another nothing (CR 508.1d): after a payment
+    /// given up only the free attack is left, and it is still compulsory. With a price on both it may stay home.
+    #[test]
+    fn a_declaration_asked_again_keeps_its_free_attacks_and_its_requirements() {
+        let a = ObjectId(1);
+        let (one, two) = (Target::Player(PlayerId(1)), Target::Player(PlayerId(2)));
+        let must = |most| AttackRules { required: vec![RequiredAttack { attacker: a, aim: AttackAim::Anything }], most, taken_back: true, ..AttackRules::default() };
+        let asked = without_costs(&declaration(vec![a], must(1), vec![tax(a, 1, 2)])).expect("asked again");
+        assert!(declares(&asked, &[(a, two)]) && !declares(&asked, &[(a, one)]) && !declares(&asked, &[]));
+        let asked = without_costs(&declaration(vec![a], must(0), vec![tax(a, 1, 2), tax(a, 2, 3)])).expect("asked again");
+        assert!(declares(&asked, &[]) && !declares(&asked, &[(a, one)]) && !declares(&asked, &[(a, two)]));
+        let first = declaration(vec![a], AttackRules { taken_back: false, ..must(1) }, vec![tax(a, 1, 2)]);
+        assert!(without_costs(&first).is_none(), "the first time it is asked, every attack is offered");
+    }
+
+    /// Every creature of a group another player chose attacks (Master Warcraft): where each of its attacks costs something, all
+    /// stay offered, as nothing else is legal; where it may attack for nothing, only that is.
+    #[test]
+    fn a_group_chosen_by_another_player_that_cannot_attack_for_nothing_is_still_asked_whole() {
+        let a = ObjectId(1);
+        let (one, two) = (Target::Player(PlayerId(1)), Target::Player(PlayerId(2)));
+        let rules = || {
+            let rules = AttackRules { taken_back: true, chosen_by: Some(PlayerId(1)), ..AttackRules::default() };
+            rules.for_the_group(&[a], vec![(a, one)])
+        };
+        let priced = declaration(vec![a], rules(), vec![tax(a, 1, 2), tax(a, 2, 2)]);
+        assert!(!declares(&priced, &[]) && declares(&priced, &[(a, one)]));
+        assert!(without_costs(&priced).is_none());
+        let asked = without_costs(&declaration(vec![a], rules(), vec![tax(a, 1, 2)])).expect("asked again");
+        assert!(declares(&asked, &[(a, two)]) && !declares(&asked, &[(a, one)]));
     }
 }
