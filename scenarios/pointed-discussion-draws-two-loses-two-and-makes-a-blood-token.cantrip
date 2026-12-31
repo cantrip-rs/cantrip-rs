@@ -1,0 +1,37 @@
+# Pointed Discussion {2}{B} sorcery: "You draw two cards, lose 2 life, then create a Blood token." Black Lotus pays exactly
+# {2}{B} (BBB), so the pool is empty after the cast. Cards 8 and 9 of the library are Grizzly Bears and Mountain.
+# Life 20 becomes 18, the hand gains the two draws (6 cards), and the one Blood token is the only new permanent.
+
+[Bot1 Deck]
+Pointed Discussion
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Mountain
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Pointed Discussion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield = Island; Blood Token
+Bot1.Hand = Island; Island; Island; Island; Grizzly Bears; Mountain
+Bot1.Graveyard = Pointed Discussion; Black Lotus
+? Stack.Count = 0
