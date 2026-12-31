@@ -1,0 +1,52 @@
+# Xathrid Necromancer: "Whenever this creature or another Human creature you control dies, create a tapped 2/2 black Zombie." Vigilante
+# Justice's trigger from Xathrid's entering deals 1 damage to Bot1's own Templar Knight (3/1, a Human) when it enters on turn 3, killing
+# it, and Xathrid makes a tapped Zombie.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Vigilante Justice
+Xathrid Necromancer
+Templar Knight
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vigilante Justice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Xathrid Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Templar Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Zombie Token.Tapped = true
+? Bot1.Battlefield.Zombie Token.Power = 2
+? Bot1.Battlefield.Count = 3
