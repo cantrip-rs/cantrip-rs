@@ -1,0 +1,51 @@
+# Slayer of the Wicked (CR 603.5): "you may destroy target Vampire, Werewolf, or Zombie." Bot2's Bloodghast (Creature — Vampire Spirit, 2/1) is a legal
+# Vampire target, so Bot1 accepts on turn 3 and it is destroyed. Its landfall return needs a land entering under Bot2's control, which never happens here.
+
+[Bot1 Deck]
+Slayer of the Wicked
+Mountain
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Bloodghast
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bloodghast.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Slayer of the Wicked.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Slayer of the Wicked.Power = 3
+Bot2.Graveyard = Bloodghast
+Bot2.Battlefield.Count = 2
+Stack.Count = 0

@@ -1,0 +1,55 @@
+# Slayer of the Wicked (CR 603.5): "you may destroy target Vampire, Werewolf, or Zombie." Bot2's Bird Admirer (Creature — Human Archer Werewolf, 1/4) is a legal
+# Werewolf target. Bot2 casts it on turn 4 for three mana (Mox Emerald and two Forests); Bot1 casts Slayer on turn 5 and accepts.
+
+[Bot1 Deck]
+Slayer of the Wicked
+Mountain
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Forest
+Bird Admirer
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Bird Admirer.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Slayer of the Wicked.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Slayer of the Wicked.Power = 3
+Bot2.Graveyard = Bird Admirer
+Bot2.Battlefield.Count = 3
+Stack.Count = 0
