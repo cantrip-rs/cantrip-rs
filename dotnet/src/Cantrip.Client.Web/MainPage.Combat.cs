@@ -50,7 +50,6 @@ public sealed partial class MainPage
         }
 
         int assigned = DividedAssigned;
-        int targeted = DividedTargeted;
         bool counters = divide.Text.Contains("counter", StringComparison.OrdinalIgnoreCase);
 
         foreach (TargetMessage candidate in divide.Candidates)
@@ -62,7 +61,7 @@ public sealed partial class MainPage
 
             int handle = candidate.Object.Value;
             int share = _dividedShares.GetValueOrDefault(handle);
-            bool room = assigned < divide.Total && (share > 0 || divide.MaxTargets == 0 || targeted < divide.MaxTargets);
+            bool room = assigned < divide.Total && MayTakeShare(client, divide, candidate, share);
 
             _wornShares[candidate.Object] = new WornShare(
                 share,

@@ -1407,10 +1407,14 @@ fn graveyard_order_read(cx: &Cx) -> bool {
 /// Whether `attach` would attach `attachment` to `host` now (CR 701.3a-b): both are the permanents they were on the
 /// battlefield, it is not already attached there, and the host is one it could legally be attached to (`host_allows`).
 pub fn attachable(cx: &Cx, attachment: ObjectId, host: ObjectId) -> bool {
+    attachable_how(cx, attachment, host, crate::attach::How::Attaching)
+}
+
+fn attachable_how(cx: &Cx, attachment: ObjectId, host: ObjectId, how: crate::attach::How) -> bool {
     live(cx.s(), attachment)
         && cx.s().obj(attachment).zone.is(ZoneKind::Battlefield)
         && cx.s().obj(attachment).attached_to != Some(host)
-        && crate::attach::host_allows(cx, attachment, host, true)
+        && crate::attach::host_allows_how(cx, attachment, host, how)
         && cx.s().obj(host).zone.is(ZoneKind::Battlefield)
 }
 
@@ -1419,7 +1423,11 @@ pub fn attachable(cx: &Cx, attachment: ObjectId, host: ObjectId) -> bool {
 /// attached. Attaching reassigns its timestamp (CR 701.3c, 613.7e), in the order they are named, and each has become attached
 /// (`Event::Attached`); whether any did.
 pub fn attach_all(cx: &mut Cx, attaching: &[(ObjectId, ObjectId)]) -> bool {
-    let attaching: Vec<(ObjectId, ObjectId)> = attaching.iter().copied().filter(|&(attachment, host)| attachable(cx, attachment, host)).collect();
+    attach_all_how(cx, attaching, crate::attach::How::Attaching)
+}
+
+fn attach_all_how(cx: &mut Cx, attaching: &[(ObjectId, ObjectId)], how: crate::attach::How) -> bool {
+    let attaching: Vec<(ObjectId, ObjectId)> = attaching.iter().copied().filter(|&(attachment, host)| attachable_how(cx, attachment, host, how)).collect();
     // Moving one off what it was on unattaches it from that first (CR 701.3d).
     let left: Vec<Event> = attaching.iter().filter_map(|&(attachment, _)| {
         let from = cx.s().obj(attachment).attached_to?;
@@ -1472,6 +1480,11 @@ fn emit_together(cx: &mut Cx, events: &[Event]) {
 /// `attach_all` of one attachment.
 pub fn attach(cx: &mut Cx, attachment: ObjectId, host: ObjectId) -> bool {
     attach_all(cx, &[(attachment, host)])
+}
+
+/// `attach` of an Equipment to `host` "as though [it] were a creature" (`Game::attach_as_though_to_a_creature`).
+pub fn attach_as_though_to_a_creature(cx: &mut Cx, attachment: ObjectId, host: ObjectId) -> bool {
+    attach_all_how(cx, &[(attachment, host)], crate::attach::How::AttachingAsThoughToACreature)
 }
 
 /// Attaches an Aura to a player (CR 701.3a), as `attach` does to a permanent: not one they already are enchanted by, and not
@@ -4856,7 +4869,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         toxic: c.toxic,
         // Every quality, whichever Auras an instance spares (`Chars::as_known`).
         protection: c.protection_colors(),
-        protection_colorless: c.protection_colorless,
+        protection_color_counts: c.protection_color_counts,
         protection_players: c.protection_players,
         protection_types: c.protection_card_types(),
         protection_subtypes: c.protection_subtypes,
@@ -4866,7 +4879,6 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         spell: c.spell,
         protection_colored_spells: c.protection_colored_spells,
         protection_spell_types: c.protection_spell_types,
-        protection_multicolored: c.protection_multicolored,
         protection_snow: c.protection_snow,
         corrupted: c.corrupted,
         protection_corrupted: c.protection_corrupted,
@@ -5442,7 +5454,7 @@ fn each_token_entry(
             let chars = prospective.chars;
             let allowed = host.is_some_and(|host| {
                 cx.s().obj(host).zone.is(ZoneKind::Battlefield)
-                    && crate::attach::host_allows_as(&*cx, id, (&prospective).into(), entering.controller, || prospective.mana_value, host, true)
+                    && crate::attach::host_allows_as(&*cx, id, (&prospective).into(), entering.controller, || prospective.mana_value, host, crate::attach::How::Attaching)
             });
             if chars.has_subtype(Subtype::Aura) {
                 if !allowed {
@@ -5987,7 +5999,7 @@ fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: Pl
                     let replacing = Retargeting { index: index as u32, current, copy: copy.then_some(item.kind) };
                     let ask = RequestKind::ChooseTarget { replacing: Some(replacing), label, slot_player, source: asked_about,
                         purpose: Purpose::Targets, candidates, optional: true, least: 0, count: 1,
-                        any_number: false, together: None, ability };
+                        any_number: false, together: None, ability, obliged: None };
                     match cx.ask_anew(chooser, ask, false)? {
                         Some(Answer::Targets(chosen)) => targets[index] = chosen.first().copied().unwrap_or(current),
                         Some(_) => {}
@@ -6173,7 +6185,7 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget)
                     optional: false,
                     least: 1,
                     count: 1,
-                    any_number: false,
+                    any_number: false, obliged: None,
                 };
                 match cx.ask_anew(chooser, ask, false)? {
                     None => continue 'anew,
@@ -6277,7 +6289,7 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
                 optional: false,
                 least: 1,
                 count: 1,
-                any_number: false,
+                any_number: false, obliged: None,
             };
             match cx.ask_anew(chooser, ask, false)? {
                 // What can be changed is worked out again, as in `change_target`.
@@ -8487,7 +8499,7 @@ pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
         candidates,
         optional: true,
             least: 0,
-        any_number: true,
+        any_number: true, obliged: None,
     };
     let Answer::Targets(chosen) = cx.ask_core(player, ask, false)? else {
         cx.emit(Event::Proliferated { player });
@@ -8948,7 +8960,7 @@ pub(crate) fn choose_entering_combat(cx: &mut Cx, id: ObjectId, controller: Play
                 optional: false,
                 least: 1,
                 count: 1,
-                any_number: false,
+                any_number: false, obliged: None,
             };
             match cx.ask_rule(controller, ask) {
                 Ok(Some(Answer::Targets(t))) => Some(t.first().copied().unwrap_or(first)),

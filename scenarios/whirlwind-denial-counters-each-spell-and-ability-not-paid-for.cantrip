@@ -1,0 +1,64 @@
+# Whirlwind Denial: "For each spell and ability your opponents control, counter it unless its controller pays {4}." Bot2 has
+# an activated ability (Seal of Fire) and a Shock on the stack and pays for the Shock alone: the ability is countered, the
+# Shock deals its 2.
+
+[Bot1 Deck]
+Gleemox x3
+Whirlwind Denial
+Island x3
+Island x8
+
+[Bot2 Deck]
+Gleemox x6
+Shock
+Seal of Fire
+Island x8
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Seal of Fire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Battlefield.Seal of Fire.Activate(Bot1)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Whirlwind Denial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.PayCost
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard = Shock; Seal of Fire
+Stack.Count = 0

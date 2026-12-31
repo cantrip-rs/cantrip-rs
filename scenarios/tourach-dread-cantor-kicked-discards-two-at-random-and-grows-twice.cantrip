@@ -1,0 +1,42 @@
+# Tourach, Dread Cantor kicked ({1}{B} + {B}{B}): "protection from white", "target opponent discards two cards at random",
+# and "Whenever an opponent discards a card, put a +1/+1 counter on Tourach" triggers for each of the two.
+
+[Bot1 Deck]
+Gleemox x4
+Tourach, Dread Cantor
+Island x2
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Tourach, Dread Cantor.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Tourach, Dread Cantor.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Tourach, Dread Cantor.Power = 4
+Bot1.Battlefield.Tourach, Dread Cantor.ProtectionFrom = White

@@ -1,0 +1,38 @@
+# "Target player loses 2 life and you gain 2 life. Create two Blood tokens.": once at Bot2, once at Bot1 itself (no net
+# life), so four Blood and 18 against 22.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+Vampire's Kiss
+Vampire's Kiss
+Swamp
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vampire's Kiss.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Vampire's Kiss.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.Blood Token#1.Types = Artifact
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 0

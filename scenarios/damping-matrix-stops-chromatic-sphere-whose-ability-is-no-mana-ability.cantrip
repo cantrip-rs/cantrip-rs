@@ -1,0 +1,39 @@
+# Chromatic Sphere's ability adds mana but moves a card out of a library, so it is no mana ability (CR 605.1a, the Sphere's
+# 2026 ruling), and Damping Matrix stops it; the mana ability of the Mox beside it is still activated.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Chromatic Sphere
+Damping Matrix
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chromatic Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Damping Matrix.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Chromatic Sphere.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Chromatic Sphere.Activate
+
+[Expect]
+Bot1.Battlefield.Chromatic Sphere.Tapped = False
+Bot1.Graveyard = Black Lotus

@@ -1,0 +1,5 @@
+{
+  "name": "Sandstone Bridge",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nWhen this land enters, target creature gets +1/+1 and gains vigilance until end of turn.\n{T}: Add {W}."
+}

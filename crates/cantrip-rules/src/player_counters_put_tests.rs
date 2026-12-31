@@ -515,3 +515,57 @@ fn contract_counters_are_given_replaced_proliferated_and_removed() {
     cantrip_api::Game::give_contract(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, THEM, 1);
     assert_eq!(g.state.player(THEM).contract(), 1, "Solemnity's ban holds for contract counters");
 }
+
+/// Suncleanser's effects (CR 101.2, 611.2b), of a resolved ability: the object, or the player, gets no counters of any kind, from an
+/// effect or from damage that is still dealt (its 2018-07-13 rulings), and no other object or player is held; both end the moment their
+/// source leaves the battlefield, and neither begins once it has.
+#[test]
+fn a_resolved_effect_bars_counters_while_its_source_stays() {
+    use cantrip_api::Game as _;
+    let during = Duration::WhileSourceOnBattlefield;
+    let put_on = |g: &mut Game, id, kind| {
+        counters::put(&mut cx(g), id, kind, 1, THEM, counters::How::Effect);
+        g.state.obj(id).counters(kind)
+    };
+    let banned_player = |g: &mut Game| !cx(g).can_get_counters(THEM, PlayerCounter::Energy);
+    let mut g = game();
+    let [source, held, free] = [YOU, THEM, THEM].map(|p| put(&mut g, &BEAR, p));
+    let blighter = put(&mut g, &BLIGHTER, YOU);
+    cx(&mut g).add_effect(source, held, EffectKind::CantHaveCounters, during);
+    cx(&mut g).add_player_effect(YOU, source, EffectKind::PlayerCantGetCounters(THEM), during);
+
+    for kind in [CounterKind::PlusOne, CounterKind::MinusOne, CounterKind::Charge] {
+        assert!(cx(&mut g).counters_banned(held, THEM, kind));
+        assert_eq!((put_on(&mut g, held, kind), put_on(&mut g, free, kind)), (0, 1), "{kind:?}");
+    }
+    let life = g.state.player(THEM).life;
+    ops::damage_together(&mut cx(&mut g), &[(blighter, Target::Object(held), 1), (blighter, Target::Player(THEM), 3)]);
+    assert_eq!((g.state.obj(held).counters(CounterKind::MinusOne), g.state.obj(held).damage), (0, 0));
+    assert_eq!((g.state.player(THEM).poison(), g.state.player(THEM).life), (0, life));
+    assert_eq!(g.log.iter().filter(|r| matches!(r.event, Event::Damage { .. })).count(), 2, "dealt all the same");
+    for kind in PlayerCounter::ALL {
+        assert!(!cx(&mut g).can_get_counters(THEM, kind) && cx(&mut g).can_get_counters(YOU, kind), "{kind:?}");
+    }
+    assert!(announced(&g).is_empty());
+
+    ops::exile_all(&mut cx(&mut g), &[source]);
+    assert_eq!(put_on(&mut g, held, CounterKind::PlusOne), 1);
+    assert!(!banned_player(&mut g));
+    // Its source gone, neither begins.
+    cx(&mut g).add_effect(source, free, EffectKind::CantHaveCounters, during);
+    cx(&mut g).add_player_effect(YOU, source, EffectKind::PlayerCantGetCounters(THEM), during);
+    assert_eq!(put_on(&mut g, free, CounterKind::PlusOne), 2);
+    assert!(!banned_player(&mut g) && g.state.effects.is_empty());
+}
+
+/// The object back from another zone is a new one, which the effect knows nothing of (CR 400.7).
+#[test]
+fn an_object_barred_from_counters_that_changes_zones_is_free_of_it() {
+    let mut g = game();
+    let [source, held] = [YOU, THEM].map(|p| put(&mut g, &BEAR, p));
+    cantrip_api::Game::add_effect(&mut cx(&mut g), source, held, EffectKind::CantHaveCounters, Duration::WhileSourceOnBattlefield);
+    let exiled = ops::exile_all(&mut cx(&mut g), &[held])[0];
+    let back = ops::move_to(&mut cx(&mut g), exiled, Zone::BATTLEFIELD);
+    counters::put(&mut cx(&mut g), back, CounterKind::PlusOne, 1, THEM, counters::How::Effect);
+    assert_eq!(g.state.obj(back).counters(CounterKind::PlusOne), 1);
+}

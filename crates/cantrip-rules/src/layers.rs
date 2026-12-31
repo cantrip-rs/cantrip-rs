@@ -2089,7 +2089,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         // CR 612.4: a color word of a token's text is the text's that made it.
         protection: words.colors(def.protection),
         protection_spared: SparedProtection::NONE,
-        protection_colorless: false,
+        protection_color_counts: ColorCounts::NONE,
         protection_players: 0,
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
@@ -2099,7 +2099,6 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         spell: false,
         protection_colored_spells: false,
         protection_spell_types: TypeSet::NONE,
-        protection_multicolored: false,
         protection_snow: false,
         corrupted: false,
         protection_corrupted: false,
@@ -3565,10 +3564,9 @@ fn fields(c: &Chars) -> [(&'static str, Field); 25] {
         (
             "protections",
             bits(
-                u64::from(c.protection_colorless)
-                    | u64::from(c.protection_colored_spells) << 1
+                u64::from(c.protection_colored_spells) << 1
                     | u64::from(c.protection_everything) << 2
-                    | u64::from(c.protection_multicolored) << 3
+                    | u64::from(c.protection_color_counts.0) << 8
                     | u64::from(c.protection_spells) << 4
                     | u64::from(c.protection_cast_this_turn) << 5
                     | u64::from(c.protection_spell_types.0) << 16,
@@ -3728,10 +3726,11 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     // name
     vary(&|c| c.name = "Another Name");
     // the other protections and attack requirement
-    vary(&|c| c.protection_colorless = !c.protection_colorless);
+    vary(&|c| c.protection_color_counts.0 ^= ColorCounts::COLORLESS.0);
+    vary(&|c| c.protection_color_counts.0 ^= ColorCounts::MONOCOLORED.0);
     vary(&|c| c.protection_colored_spells = !c.protection_colored_spells);
     vary(&|c| c.protection_spell_types = TypeSet::of(&[CardType::Instant]));
-    vary(&|c| c.protection_multicolored = !c.protection_multicolored);
+    vary(&|c| c.protection_color_counts.0 ^= ColorCounts::MULTICOLORED.0);
     vary(&|c| c.protection_snow = true);
     vary(&|c| c.protection_corrupted = true);
     vary(&|c| c.protection_ring_bearers = true);
@@ -4376,14 +4375,13 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         EffectKind::SetColors(_) | EffectKind::AddColors(_) => Layer::Color,
         EffectKind::LoseAllAbilities
         | EffectKind::Protection(_)
-        | EffectKind::ProtectionFromColorless
+        | EffectKind::ProtectionFromColorCounts(_)
         | EffectKind::ProtectionFromTypes(_)
         | EffectKind::ProtectionFromSubtype(_)
         | EffectKind::ProtectionFromCreaturesWithout(_)
         | EffectKind::ProtectionFromManaValues(_)
         | EffectKind::ProtectionFromColoredSpells
         | EffectKind::ProtectionFromSpellTypes(_)
-        | EffectKind::ProtectionFromMulticolored
         | EffectKind::ProtectionFromSnow
         | EffectKind::ProtectionFromCorrupted
         | EffectKind::ProtectionFromRingBearers
@@ -4572,14 +4570,13 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             // CR 613.1f: every kind of ability goes, at this effect's timestamp: what is granted after it is kept.
             (Layer::Ability, EffectKind::LoseAllAbilities) => chars.lose_all_abilities(),
             (Layer::Ability, EffectKind::Protection(colors)) => chars.protection = ColorSet(chars.protection.0 | colors.0),
-            (Layer::Ability, EffectKind::ProtectionFromColorless) => chars.protection_colorless = true,
+            (Layer::Ability, EffectKind::ProtectionFromColorCounts(counts)) => chars.protection_color_counts = chars.protection_color_counts.union(counts),
             (Layer::Ability, EffectKind::ProtectionFromTypes(types)) => chars.protection_types = TypeSet(chars.protection_types.0 | types.0),
             (Layer::Ability, EffectKind::ProtectionFromSubtype(t)) => chars.protection_subtypes = chars.protection_subtypes.with(t),
             (Layer::Ability, EffectKind::ProtectionFromCreaturesWithout(t)) => chars.protection_creatures_without = chars.protection_creatures_without.with(t),
             (Layer::Ability, EffectKind::ProtectionFromManaValues(values)) => chars.protect_from_mana_values(values),
             (Layer::Ability, EffectKind::ProtectionFromColoredSpells) => chars.protection_colored_spells = true,
             (Layer::Ability, EffectKind::ProtectionFromSpellTypes(types)) => chars.protection_spell_types = TypeSet(chars.protection_spell_types.0 | types.0),
-            (Layer::Ability, EffectKind::ProtectionFromMulticolored) => chars.protection_multicolored = true,
             (Layer::Ability, EffectKind::ProtectionFromSnow) => chars.protection_snow = true,
             (Layer::Ability, EffectKind::ProtectionFromCorrupted) => chars.protection_corrupted = true,
             (Layer::Ability, EffectKind::ProtectionFromRingBearers) => chars.protection_ring_bearers = true,
@@ -5391,7 +5388,7 @@ mod tests {
             keywords: Keywords::NONE,
             protection: ColorSet::NONE,
             protection_spared: SparedProtection::NONE,
-            protection_colorless: false,
+            protection_color_counts: ColorCounts::NONE,
             protection_players: 0,
             protection_types: TypeSet::NONE,
             protection_subtypes: SubtypeSet::NONE,
@@ -5401,7 +5398,6 @@ mod tests {
             spell: false,
             protection_colored_spells: false,
             protection_spell_types: TypeSet::NONE,
-            protection_multicolored: false,
             protection_snow: false,
             corrupted: false,
             protection_corrupted: false,

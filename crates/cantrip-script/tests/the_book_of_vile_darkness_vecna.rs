@@ -94,8 +94,7 @@ Bot1.Hand.Hand of Vecna.Cast
 Bot1.Pass
 Bot2.Pass
 Bot1.Battlefield.The Book of Vile Darkness.Activate
-Bot1.Choose(Eye of Vecna)
-Bot1.Choose(Hand of Vecna)
+Bot1.Choose(Eye of Vecna; Hand of Vecna)
 ? Exile.Count = 3
 ? Bot1.Battlefield.Count = 0
 Bot1.Pass
@@ -141,8 +140,7 @@ Bot1.Hand.Hand of Vecna.Cast
 Bot1.Pass
 Bot2.Pass
 Bot1.Battlefield.The Book of Vile Darkness.Activate
-Bot1.Choose(Eye of Vecna)
-Bot1.Choose(Hand of Vecna)
+Bot1.Choose(Eye of Vecna; Hand of Vecna)
 ",
         "Turn = 3
 Bot2.Battlefield = Hand of Vecna

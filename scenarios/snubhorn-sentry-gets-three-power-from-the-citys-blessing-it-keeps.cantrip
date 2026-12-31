@@ -1,0 +1,50 @@
+# Snubhorn Sentry with nine permanents is 0/3; the tenth, Mox Emerald, gives the city's blessing and +3/+0. Cracking Black
+# Lotus afterwards leaves nine permanents, and the blessing stays.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Memnite
+Ornithopter
+Snubhorn Sentry
+Ancestral Recall
+Mox Jet
+Mox Ruby
+Plains
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Snubhorn Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Snubhorn Sentry.Power = 0
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Snubhorn Sentry.Power = 0
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snubhorn Sentry.Power = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+
+[Expect]
+Bot1.Battlefield.Black Lotus = (absent)
+Bot1.Battlefield.Snubhorn Sentry.Power = 3
+Bot1.Battlefield.Snubhorn Sentry.Toughness = 3

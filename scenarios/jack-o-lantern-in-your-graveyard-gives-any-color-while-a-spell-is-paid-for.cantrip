@@ -1,0 +1,66 @@
+# Browser
+# Jack-o'-Lantern: "{1}, Exile this card from your graveyard: Add one mana of any color", a mana ability (CR 605.1a) used from the
+# graveyard while a spell is paid for (CR 605.3a). Bot1 has no red but the Lantern's: casting Shock, it activates the Lantern, pays its
+# {1} with the Plains and has {R}. The Lantern is exiled as that cost is paid. The one still in Bot1's hand has no such ability to
+# use there. With priority and nothing to pay it works too: Bot2 turns {B} into {G}, which stays in its pool, with nothing on the stack.
+
+[Variant]
+Bot1: hand 12; maximum 20
+Bot2: hand 12; maximum 20
+
+[Bot1 Deck]
+Jack-o'-Lantern
+Jack-o'-Lantern
+Thoughtseize
+Swamp
+Plains
+Plains
+Shock
+Gleemox
+Plains x20
+
+[Bot2 Deck]
+Jack-o'-Lantern
+Gleemox
+Thoughtseize
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Jack-o'-Lantern)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Thoughtseize.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Jack-o'-Lantern)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Jack-o'-Lantern.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Graveyard.Jack-o'-Lantern.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+? Stack.Count = 1
+? Exile = Jack-o'-Lantern
+? Bot2.Graveyard = Thoughtseize; Jack-o'-Lantern
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Graveyard.Jack-o'-Lantern.Activate(Color: Green)
+Bot2.Battlefield.Swamp.Activate
+? Bot2.Mana = {G}
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 16
+Exile = Jack-o'-Lantern; Jack-o'-Lantern
+Bot2.Graveyard = Thoughtseize
+Bot1.Graveyard = Shock; Thoughtseize
+Bot1.Battlefield = Swamp; Plains
