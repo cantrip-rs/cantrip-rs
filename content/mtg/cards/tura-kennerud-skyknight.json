@@ -1,0 +1,11 @@
+{
+  "name": "Tura Kennerüd, Skyknight",
+  "manaCost": "{2}{W}{U}{U}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast an instant or sorcery spell, create a 1/1 white Soldier creature token.",
+  "keywords": [
+    "Flying"
+  ]
+}
