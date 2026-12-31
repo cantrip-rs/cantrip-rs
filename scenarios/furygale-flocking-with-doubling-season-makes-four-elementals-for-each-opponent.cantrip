@@ -1,0 +1,63 @@
+# Doubling Season makes twice the Elementals (CR 614.1a), and both made for one place attack that place's opponent (CR 508.1d): with two
+# opponents eight tokens are made, four for Bot2 and four for Bot3, all with haste. Each opponent takes 12.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Doubling Season
+Furygale Flocking
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Furygale Flocking.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Elemental Token#1.MustAttack = Bot2
+? Bot1.Battlefield.Elemental Token#2.MustAttack = Bot2
+? Bot1.Battlefield.Elemental Token#3.MustAttack = Bot3
+? Bot1.Battlefield.Elemental Token#4.MustAttack = Bot3
+? Bot1.Battlefield.Elemental Token#5.MustAttack = Bot2
+? Bot1.Battlefield.Elemental Token#8.MustAttack = Bot3
+? Bot1.Battlefield.Elemental Token#8.Keywords = Flying; Haste
+? Bot1.Battlefield.Elemental Token#9 = (absent)
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Elemental Token#1 > Bot2; Elemental Token#2 > Bot2; Elemental Token#3 > Bot3; Elemental Token#4 > Bot3; Elemental Token#5 > Bot2; Elemental Token#6 > Bot2; Elemental Token#7 > Bot3; Elemental Token#8 > Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
+Bot3.Life = 8
