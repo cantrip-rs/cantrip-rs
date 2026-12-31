@@ -1,0 +1,30 @@
+# Wild Dogs: with no unique life leader the intervening-if is false, so the upkeep trigger is never put on the stack and the Dogs
+# stay with their controller (CR 603.4). Nobody attacks, so both players sit on 20 at Bot1's turn 5 upkeep.
+
+[Bot1 Deck]
+Wild Dogs
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Wild Dogs.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Wild Dogs.Power = 2
