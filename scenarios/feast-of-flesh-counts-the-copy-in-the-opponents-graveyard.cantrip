@@ -1,0 +1,39 @@
+# Feast of Flesh counts the copies in all graveyards. Bot2's Feast kills Memnite on turn 2 and lies in Bot2's graveyard, so on turn 3
+# Bot1's Feast has X = 1 + 1: Phyrexian Walker (0/3) has 2 damage and Bot1 gains 2 life (20 to 22).
+
+[Bot1 Deck]
+Swamp
+Memnite
+Feast of Flesh
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Phyrexian Walker
+Feast of Flesh
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Feast of Flesh.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+? Bot2.Life = 21
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Feast of Flesh.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 21
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Graveyard = Feast of Flesh

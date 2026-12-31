@@ -1,0 +1,53 @@
+# Feast of Flesh, second copy: the first Feast (X = 1) goes to Bot1's graveyard, so the second one has X = 1 + 1 = 2. Bot1 casts the
+# first copy on turn 5 (Memnite #1 dies, life 20 to 21) and the second on turn 7 at Memnite #2 (2 damage, life 21 to 23). Turn 3 shows the
+# refusal: with only Islands in play the {B} cost cannot be paid (Mana: short).
+
+[Bot1 Deck]
+Island
+Feast of Flesh
+Feast of Flesh
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Feast of Flesh.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Feast of Flesh.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Feast of Flesh.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Feast of Flesh; Feast of Flesh
