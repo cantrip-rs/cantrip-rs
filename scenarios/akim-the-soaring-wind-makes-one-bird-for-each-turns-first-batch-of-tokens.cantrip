@@ -1,0 +1,82 @@
+# Akim, the Soaring Wind (CR 111.2, 603.2c, 603.2d): "Whenever you create one or more tokens for the first time each turn, create a
+# 1/1 white Bird creature token with flying." Bot1 casts Akim on turn 1 with four Moxes and Plains (five mana, one of each colour). On
+# turn 3 Raise the Alarm makes two Soldiers, which is one batch and so one Bird. On turn 5 a second Raise the Alarm is the first
+# token-making of that turn again, so a second Bird.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Akim, the Soaring Wind
+Raise the Alarm
+Raise the Alarm
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Akim, the Soaring Wind.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Akim, the Soaring Wind.Power = 3
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raise the Alarm.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Bird Token.Power = 1
+? Bot1.Battlefield.Bird Token.Toughness = 1
+? Bot1.Battlefield.Bird Token.Colors = White
+? Bot1.Battlefield.Bird Token.Keywords = Flying
+? Bot1.Battlefield.Bird Token.Token = true
+? Bot1.Battlefield.Count = 9
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Bird Token#2.Power = 1
+? Bot1.Battlefield.Count = 12
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Count = 12
