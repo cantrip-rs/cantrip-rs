@@ -1,0 +1,52 @@
+# Towashi's draw ability costs {1} less for each modified creature (CR 601.2f, 700.9). On turn 1 Memnite and Phyrexian Walker are cast,
+# then Towashi (paid with Black Lotus and Mox Pearl) enters and its counter goes on Memnite, the first creature. Phyrexian Walker stays
+# unmodified. On turn 3 the draw costs {3}: Bot1 has two mana (Island and Mox Pearl), so the draw is refused for want of mana. A count
+# that wrongly included the Walker would cost {2} and be payable. The Island played that turn makes the draw payable; the hand holds 2
+# (the drawn Forest and the drawn Island).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Phyrexian Walker
+Towashi Guide-Bot
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Towashi Guide-Bot.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Towashi Guide-Bot.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Towashi Guide-Bot.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Memnite.Power = 2
