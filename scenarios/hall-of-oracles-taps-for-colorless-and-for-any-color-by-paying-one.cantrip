@@ -1,0 +1,35 @@
+# Hall of Oracles: {T}: Add {C} (turn 1, the Hall alone). Then {1}, {T}: Add one mana of any color, its {1} paid by a Mountain's red
+# mana from the pool on turn 3 (blue here). Refused where nothing can pay the {1} (the Hall alone on turn 1 after it tapped, and on
+# turn 3 before any Mountain is on the battlefield); tapped, it cannot pay again.
+[Bot1 Deck]
+Hall of Oracles
+Ornithopter
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Hall of Oracles.Play
+Bot1.Battlefield.Hall of Oracles.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+! Bot1.Battlefield.Hall of Oracles.Activate(Ability: any color; Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Hall of Oracles.Activate(Ability: any color; Color: Blue; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hall of Oracles.Activate(Ability: any color; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Hall of Oracles.Tapped = true

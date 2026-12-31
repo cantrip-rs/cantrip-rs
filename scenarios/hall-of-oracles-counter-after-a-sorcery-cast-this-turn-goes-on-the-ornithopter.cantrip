@@ -1,0 +1,42 @@
+# "Cast an instant or sorcery spell this turn": on turn 3 Bot1 casts Wild Ride, a sorcery, on its Ornithopter (+3/+0 until end of turn),
+# then the Hall's counter is allowed in the same main phase. At the end of the turn Wild Ride's bonus is gone and the counter stays:
+# the Ornithopter is 1/3. Its base is 0/2.
+[Bot1 Deck]
+Hall of Oracles
+Ornithopter
+Wild Ride
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Hall of Oracles.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wild Ride.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hall of Oracles.Activate(Bot1.Battlefield.Ornithopter; Ability: counter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3

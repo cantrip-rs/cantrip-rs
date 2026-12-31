@@ -1,0 +1,5 @@
+{
+  "name": "Hall of Oracles",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{T}: Put a +1/+1 counter on target creature. Activate only as a sorcery and only if you've cast an instant or sorcery spell this turn."
+}
