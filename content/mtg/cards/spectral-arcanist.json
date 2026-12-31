@@ -1,0 +1,11 @@
+{
+  "name": "Spectral Arcanist",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Spirit Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, you may cast an instant or sorcery spell with mana value less than or equal to the number of Spirits you control from a graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.",
+  "keywords": [
+    "Flying"
+  ]
+}
