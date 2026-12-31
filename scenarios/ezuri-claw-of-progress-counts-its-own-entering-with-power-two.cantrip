@@ -1,0 +1,33 @@
+# Ezuri, Claw of Progress: "a creature you control" includes Ezuri itself. Under Night of Souls' Betrayal it enters as a 2/2, so Bot1 gets an
+# experience counter.
+
+[Bot1 Deck]
+Gleemox x4
+Night of Souls' Betrayal
+Ezuri, Claw of Progress
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Night of Souls' Betrayal.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Ezuri, Claw of Progress.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ezuri, Claw of Progress.Power = 2
+Bot1.Experience = 1
