@@ -1,0 +1,8 @@
+{
+  "name": "Wild Mammoth",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elephant",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, if a player controls more creatures than each other player, the player who controls the most creatures gains control of this creature."
+}

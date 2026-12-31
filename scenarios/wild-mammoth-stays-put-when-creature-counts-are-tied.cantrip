@@ -1,0 +1,39 @@
+# Wild Mammoth: with a tie for most creatures there is no unique leader, so the intervening-if is false and the upkeep trigger
+# never goes on the stack (CR 603.4). Bot2 has one Llanowar Elves and Bot1 has the Mammoth: one creature each.
+
+[Bot1 Deck]
+Wild Mammoth
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Wild Mammoth.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Wild Mammoth.Power = 3
+Bot2.Battlefield.Llanowar Elves.Power = 1
