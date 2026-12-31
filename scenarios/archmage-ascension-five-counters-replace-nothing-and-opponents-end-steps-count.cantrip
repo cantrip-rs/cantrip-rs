@@ -1,0 +1,86 @@
+# With five quest counters nothing is replaced: Opt draws as usual on turn 3. The counter of that end step is declined. On turn 4 Bot2's
+# Ancestral Recall has Bot1 draw three cards, and "each end step" is Bot2's too: a sixth counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Archmage Ascension
+Ancestral Recall
+Island
+Flux Channeler
+Mox Jet
+Mox Pearl
+Mox Ruby
+Opt
+Forest
+Plains
+Plains x10
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Archmage Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flux Channeler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension)
+? Bot1.Battlefield.Archmage Ascension.Counters.Quest = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | )
+? Bot1.Hand = Forest; Plains
+? Bot1.Shuffles = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Archmage Ascension.Counters.Quest = 5
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Archmage Ascension.Counters.Quest = 6
