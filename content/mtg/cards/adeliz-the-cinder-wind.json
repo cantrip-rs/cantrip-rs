@@ -1,0 +1,12 @@
+{
+  "name": "Adeliz, the Cinder Wind",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, haste\nWhenever you cast an instant or sorcery spell, Wizards you control get +1/+1 until end of turn.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

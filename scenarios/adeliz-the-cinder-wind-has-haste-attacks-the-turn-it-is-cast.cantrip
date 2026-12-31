@@ -1,0 +1,44 @@
+# Adeliz, the Cinder Wind has haste: cast from hand on turn 1 with the three Moxen, it is not summoning sick (CR 302.6, 702.10)
+# and attacks that same turn, so Bot2 takes 2. Without haste it would be summoning sick.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Adeliz, the Cinder Wind
+Memnite
+Lightning Bolt
+Island
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Adeliz, the Cinder Wind.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Adeliz, the Cinder Wind.Power = 2
+? Bot1.Battlefield.Adeliz, the Cinder Wind.SummoningSick = false
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Adeliz, the Cinder Wind > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18

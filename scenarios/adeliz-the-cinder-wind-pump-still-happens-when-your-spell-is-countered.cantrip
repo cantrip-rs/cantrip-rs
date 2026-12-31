@@ -1,0 +1,55 @@
+# Adeliz, the Cinder Wind: the ability resolves before the spell that caused it to trigger, so Bot2's Force of Will (pitching
+# Ancestral Recall, paying 1 life) counters Bot1's Lightning Bolt and Adeliz is still 3/3 this turn (ruling 2018-04-27).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Adeliz, the Cinder Wind
+Memnite
+Lightning Bolt
+Island
+Mountain x14
+
+[Bot2 Deck]
+Force of Will
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Adeliz, the Cinder Wind.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Stack.Lightning Bolt; Ability: exile a blue card)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Adeliz, the Cinder Wind.Power = 3
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Adeliz, the Cinder Wind.Power = 3
+Bot1.Battlefield.Adeliz, the Cinder Wind.Toughness = 3
