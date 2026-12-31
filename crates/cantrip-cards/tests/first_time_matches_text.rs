@@ -1,8 +1,9 @@
 //! A triggered ability whose trigger condition says "for the first time" ("whenever you gain life for the first time each turn",
 //! "whenever this creature attacks for the first time each turn") triggers once for the events of one time that are the first
 //! (CR 603.2, 603.2c; Vanguard Seraph's and Cat Collector's rulings): its trigger condition is made with
-//! `Trigger::for_the_first_time`. Held here to the words, so a matcher that only asks the history whether anything came before,
-//! which several events at one time each answer alike, fails here rather than triggering once for each of them.
+//! `Trigger::for_the_first_time`, or with `when_dealt_damage`, which adds up the damage of one time by itself. Held here to the
+//! words, so a matcher that only asks the history whether anything came before, which several events at one time each answer
+//! alike, fails here rather than triggering once for each of them.
 
 use cantrip_api::*;
 
@@ -38,7 +39,8 @@ fn for_the_first_time_is_one_trigger_for_the_events_of_one_time() {
             // A chapter ability's text may quote the delayed one it creates, which is listed on its own.
             if t.chapter == 0 && says_for_the_first_time(t.text) {
                 found += 1;
-                if !t.once_per_batch {
+                // What is dealt to one recipient at once is one trigger event already (`when_dealt_damage`, CR 603.2c).
+                if !t.once_per_batch && t.dealt.is_none() {
                     wrong.push(format!("{}: \"{}\"", card.name, t.text));
                 }
             }
