@@ -1,0 +1,51 @@
+# Slayer of the Wicked's trigger is refused on Bot2's Llanowar Elves, which is no Vampire, Werewolf or Zombie. Bot1 chooses one of Bot2's two
+# Diregraf Ghouls (Zombies), accepts the "you may", and it is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Slayer of the Wicked
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Diregraf Ghoul x2
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Slayer of the Wicked.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Diregraf Ghoul#1)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Diregraf Ghoul; Black Lotus
+Bot2.Battlefield = Diregraf Ghoul; Llanowar Elves; Mox Emerald
+Stack.Count = 0

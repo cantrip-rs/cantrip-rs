@@ -1,0 +1,8 @@
+{
+  "name": "Slayer of the Wicked",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may destroy target Vampire, Werewolf, or Zombie."
+}
