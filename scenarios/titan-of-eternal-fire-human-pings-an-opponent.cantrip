@@ -1,0 +1,45 @@
+# Titan of Eternal Fire ({5}{R}): each Human creature you control has "{R}, {T}: This creature deals 1 damage to any target." Turn 1 pays the six mana with Black Lotus, two Moxes and a Mountain. Turn 3 casts Akroan Crusader (a Human). On turn 5 the Crusader, no longer summoning sick, pays {R} and taps to deal 1 damage to the opponent (CR 613.1f, 602.2, 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Titan of Eternal Fire
+Akroan Crusader
+Mountain
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Titan of Eternal Fire.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Akroan Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Akroan Crusader.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Akroan Crusader.Tapped = true
