@@ -1,0 +1,89 @@
+# The counter can be taken from an opponent, whose controller of the ability chooses the kind (the ruling): Bot2 has a
+# poison counter from Plague Stinger and two energy from Attune with Aether, and Bot1 takes an energy counter, then on the
+# next hit the poison counter. The third hit takes the
+# last energy counter with no question of which kind, and the fourth asks nothing: Bot2 has no counter left.
+
+[Bot1 Deck]
+Gleemox x4
+Etched Slith
+Plague Stinger
+Island
+Island x8
+
+[Bot2 Deck]
+Gleemox
+Attune with Aether
+Island x5
+Island x8
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Etched Slith.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Plague Stinger.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Attune with Aether.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search()
+[T3 Bot1.Main1]
+Bot1.Attack(Plague Stinger > Bot2; Etched Slith > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(Energy counter)
+[T3 Bot1.Main2]
+? Bot2.Energy = 1
+? Bot2.Poison = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Etched Slith > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(Poison counter)
+[T5 Bot1.Main2]
+? Bot2.Poison = 0
+[T7 Bot1.Main1]
+Bot1.Attack(Etched Slith > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Main2]
+? Bot2.Energy = 0
+[T9 Bot1.Main1]
+Bot1.Attack(Etched Slith > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 0
+Bot2.Energy = 0
+Bot1.Battlefield.Etched Slith.Power = 5
