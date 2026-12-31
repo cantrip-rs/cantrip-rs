@@ -1,0 +1,64 @@
+# Darksteel Juggernaut is indestructible (CR 702.12): with only itself as an artifact it is 1/1, and Bot2's Lightning Bolt deals 3 to it on
+# turn 10. Lethal damage would destroy it (CR 704.5g), but indestructible keeps it on the battlefield (CR 702.12b). Bolt goes to the graveyard.
+# Bot2 holds unplayed Islands and discards three to hand size at cleanup (CR 514.1), so Bot2's graveyard is counted (Bolt plus three Islands).
+
+[Bot1 Deck]
+Darksteel Juggernaut
+Mountain x5
+Mountain x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Darksteel Juggernaut.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Darksteel Juggernaut)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Darksteel Juggernaut.Toughness = 1
+? Bot1.Battlefield.Count = 6
+? Bot2.Graveyard.Count = 4
+
+[Expect]
+Bot1.Battlefield.Darksteel Juggernaut.Power = 1
+Bot1.Battlefield.Darksteel Juggernaut.Toughness = 1
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 4
+Bot2.Life = 20
