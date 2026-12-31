@@ -1,0 +1,12 @@
+{
+  "name": "Kelsien, the Plague",
+  "manaCost": "{R}{W}{B}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance, haste\nKelsien gets +1/+1 for each experience counter you have.\n{T}: Kelsien deals 1 damage to target creature you don't control. When that creature dies this turn, you get an experience counter.",
+  "keywords": [
+    "Vigilance",
+    "Haste"
+  ]
+}
