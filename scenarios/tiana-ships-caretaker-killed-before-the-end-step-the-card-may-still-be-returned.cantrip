@@ -1,0 +1,62 @@
+# Tiana, Ship's Caretaker: Bot1's Bonesplitter is destroyed on turn 3 with Tiana on the battlefield, then Bot2 kills Tiana with
+# Lightning Bolt. At the end step Bot1 may still return Bonesplitter to its owner's hand, and does.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Tiana, Ship's Caretaker
+Bonesplitter
+Disenchant
+Island x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tiana, Ship's Caretaker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tiana, Ship's Caretaker)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 3
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Bonesplitter
+
+[Expect]
+Turn = 3
+Bot1.Hand = Bonesplitter
+Bot1.Graveyard.Count = 2

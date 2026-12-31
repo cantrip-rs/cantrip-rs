@@ -1,0 +1,78 @@
+# Tiana, Ship's Caretaker: "Whenever an Aura or Equipment you control is put into a graveyard from the battlefield, you may return that card
+# to its owner's hand at the beginning of the next end step" (CR 603.6c, 603.7c, 400.7). Turn 1 Bot1 casts five moxen and Bonesplitter,
+# paid with Mox Pearl's W. Disenchant is the top card of the library, drawn on turn 3, and Tiana is cast on turn 3 with all five moxen.
+# On turn 5 Disenchant destroys Bot1's own Bonesplitter. At turn 5's own end step, the next that occurs, Bot1 is asked and accepts, and
+# Bonesplitter is in Bot1's hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Tiana, Ship's Caretaker
+Bonesplitter
+Disenchant
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bonesplitter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tiana, Ship's Caretaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tiana, Ship's Caretaker.Power = 3
+? Bot1.Hand = Disenchant
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Disenchant; Bonesplitter
+? Bot1.Hand = Island
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Bonesplitter
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Battlefield.Tiana, Ship's Caretaker.Power = 3
+Bot1.Battlefield.Tiana, Ship's Caretaker.Keywords = FirstStrike; Flying
+Bot1.Battlefield.Bonesplitter = (absent)
+Bot1.Hand = Island; Bonesplitter
+Bot1.Graveyard = Disenchant
+Bot1.Library.Count = 12

@@ -1,0 +1,76 @@
+# Tiana, Ship's Caretaker: the same turns as the accepting scenario, but Bot1 declines the "you may" as it is asked at turn 5's end step.
+# Bonesplitter stays in Bot1's graveyard and is not in Bot1's hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Tiana, Ship's Caretaker
+Bonesplitter
+Disenchant
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bonesplitter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tiana, Ship's Caretaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tiana, Ship's Caretaker.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Disenchant; Bonesplitter
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Turn = 6
+? Stack.Count = 0
+? Bot1.Library.Count = 12
+? Bot1.Hand = Island
+? Bot1.Graveyard = Disenchant; Bonesplitter
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Battlefield.Tiana, Ship's Caretaker.Power = 3
+Bot1.Battlefield.Bonesplitter = (absent)
+Bot1.Hand = Island
+Bot1.Graveyard = Disenchant; Bonesplitter
+Bot1.Library.Count = 12
