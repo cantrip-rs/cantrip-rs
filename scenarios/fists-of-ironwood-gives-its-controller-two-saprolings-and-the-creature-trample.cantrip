@@ -1,0 +1,31 @@
+# Fists of Ironwood on Bot2's Grizzly Bears: Bot1 gets the two Saprolings (the 2017-03-14 ruling) and Bot2's creature has trample.
+
+[Bot1 Deck]
+Black Lotus
+Fists of Ironwood
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fists of Ironwood.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Fists of Ironwood; Saproling Token; Saproling Token
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Saproling Token#1.Colors = Green
+Bot2.Battlefield.Grizzly Bears.Keywords = Trample
