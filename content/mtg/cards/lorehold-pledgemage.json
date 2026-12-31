@@ -1,0 +1,11 @@
+{
+  "name": "Lorehold Pledgemage",
+  "manaCost": "{1}{R/W}{R/W}",
+  "type": "Creature — Kor Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike\nMagecraft — Whenever you cast or copy an instant or sorcery spell, this creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
