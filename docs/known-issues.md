@@ -128,8 +128,23 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-201](#ki-201-reverse-the-sands-shows-a-life-total-below-zero-as-0) | Reverse the Sands shows a life total below zero as 0 | Pri-2 | Open |
 | [KI-373](#ki-373-a-choice-of-cards-asked-in-a-cards-own-words-is-captioned-to-keep) | A choice of cards asked in a card's own words is captioned "to keep" | Pri-2 | Open |
 | [KI-444](#ki-444-the-order-of-a-costs-parts-is-asked-where-it-cant-matter-and-again-after-each-mana-paid) | The order of a cost's parts is asked where it can't matter, and again after each mana paid | Pri-2 | Open |
+| [KI-505](#ki-505-what-looks-payable-misses-mana-false-dawn-makes-white-and-what-mavinda-adds-for-the-targets) | What looks payable misses mana False Dawn makes white, and what Mavinda adds for the targets | Pri-2 | Open |
 
 ## Issues
+
+### KI-505: What looks payable misses mana False Dawn makes white, and what Mavinda adds for the targets
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-2 | Open | engine (`crates/cantrip-rules/src/advice.rs`, `looks_payable`) | 2026-12-31, review of pull request 5266 |
+
+**Notes.** Only the hint of what looks payable (KI-191, KI-192): what may be cast and what is paid are right. Under False Dawn the guess
+counts the extra mana of a triggered mana ability (Utopia Sprawl), mana "in any combination" and mana added to another player's pool in
+the color it had, so it can show too little as payable. A spell cast by Mavinda, Students' Advocate's permission is judged before its
+targets are chosen, without the {8} more it costs where none of them is a creature its caster controls.
+
+**Scenarios.** `mavinda-students-advocate-asks-eight-more-of-a-spell-targeting-your-noncreature-artifact` casts Shatter with
+`Looks: payable` and cannot pay it. None yet for False Dawn.
 
 ### KI-444: The order of a cost's parts is asked where it can't matter, and again after each mana paid
 
