@@ -1,0 +1,49 @@
+# Dire Fleet Ravager with menace may be blocked by two creatures (CR 702.110b). Deathtouch (CR 702.2b): 1 damage is lethal to each
+# Memnite, so the Ravager's 4 damage kills both blockers, and two 1-power blockers deal 2 damage: the 4/4 survives. Both players are
+# at 13 after the ETB, and no damage reaches Bot2 because all of it is blocked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Dire Fleet Ravager
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dire Fleet Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Dire Fleet Ravager > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite#1 > Dire Fleet Ravager; Memnite#2 > Dire Fleet Ravager)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 13
+Bot2.Life = 13
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Memnite; Memnite

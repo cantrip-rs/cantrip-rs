@@ -1,0 +1,55 @@
+# Dire Fleet Ravager (menace, deathtouch): Bot2 blocks with Memnite (1/1), Ornithopter (0/2) and Ornithopter (0/2), total toughness 5. Without
+# deathtouch the 4 damage kills only the two Ornithopters (2 + 2) and the Memnite lives; with deathtouch 1 damage is lethal to each blocker,
+# so all three die. The ETB takes a third from each player: 20 -> 13.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Dire Fleet Ravager
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dire Fleet Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Dire Fleet Ravager > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Dire Fleet Ravager; Ornithopter#1 > Dire Fleet Ravager; Ornithopter#2 > Dire Fleet Ravager)
+Bot1.AssignDamage(Dire Fleet Ravager > Memnite: 1; Dire Fleet Ravager > Ornithopter#1: 1; Dire Fleet Ravager > Ornithopter#2: 2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 13
+Bot2.Life = 13
+Bot2.Graveyard = Ornithopter; Ornithopter; Memnite

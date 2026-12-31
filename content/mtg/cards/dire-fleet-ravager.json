@@ -1,0 +1,12 @@
+{
+  "name": "Dire Fleet Ravager",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Orc Pirate Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Menace, deathtouch\nWhen this creature enters, each player loses a third of their life, rounded up.",
+  "keywords": [
+    "Menace",
+    "Deathtouch"
+  ]
+}
