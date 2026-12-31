@@ -1,0 +1,62 @@
+# Ethersworn Adjudicator on turn 5 destroys Bot2's Storm Crow for {1}{W}{B} and taps, then pays {2}{U} to untap itself in the
+# same main phase (six mana: three moxes, an Island, a Plains and a Forest). It ends untapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Island
+Plains
+Ethersworn Adjudicator
+Forest x21
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Storm Crow
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ethersworn Adjudicator.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ethersworn Adjudicator.Activate(Bot2.Battlefield.Storm Crow; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Ethersworn Adjudicator.Activate(Ability: Untap)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Storm Crow
+Bot1.Battlefield.Ethersworn Adjudicator.Tapped = false

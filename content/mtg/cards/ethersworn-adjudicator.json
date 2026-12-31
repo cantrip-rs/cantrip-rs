@@ -1,0 +1,11 @@
+{
+  "name": "Ethersworn Adjudicator",
+  "manaCost": "{4}{U}",
+  "type": "Artifact Creature — Vedalken Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\n{1}{W}{B}, {T}: Destroy target creature or enchantment.\n{2}{U}: Untap this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
