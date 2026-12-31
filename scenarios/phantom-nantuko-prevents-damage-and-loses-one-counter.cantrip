@@ -1,0 +1,42 @@
+# Phantom Nantuko {2}{G} 0/0 trample: "This creature enters with two +1/+1 counters on it" (CR 614.1c, 122.6) and "If damage would be
+# dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature" (CR 615.1, 615.5). Bot2's Lightning Bolt
+# is prevented entirely: Bot1 stays at 20, and the Nantuko, which had two counters, is a 1/1 with one.
+
+[Bot1 Deck]
+Black Lotus
+Phantom Nantuko
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Phantom Nantuko.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phantom Nantuko.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phantom Nantuko)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Phantom Nantuko.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phantom Nantuko.Power = 1
+Bot1.Battlefield.Phantom Nantuko.Toughness = 1
+Bot2.Graveyard.Count = 2

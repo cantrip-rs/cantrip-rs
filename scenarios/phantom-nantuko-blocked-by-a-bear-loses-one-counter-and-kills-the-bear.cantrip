@@ -1,0 +1,45 @@
+# Phantom Nantuko attacks as a 2/2 trample on turn 3. Bot2's Grizzly Bears block it: the Nantuko assigns its 2 power as lethal damage
+# to the Bears (CR 702.19), which die, and the Bears' 2 damage to the Nantuko is prevented, costing it one counter, so it is a 1/1.
+# Bot1 is not damaged.
+
+[Bot1 Deck]
+Black Lotus
+Phantom Nantuko
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Phantom Nantuko.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phantom Nantuko > Bot2)
+Bot2.Block(Grizzly Bears > Phantom Nantuko)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Phantom Nantuko.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phantom Nantuko.Power = 1
+Bot2.Battlefield.Grizzly Bears = (absent)
