@@ -1,0 +1,8 @@
+{
+  "name": "Slimefoot, the Stowaway",
+  "manaCost": "{1}{B}{G}",
+  "type": "Legendary Creature — Fungus",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever a Saproling you control dies, Slimefoot deals 1 damage to each opponent and you gain 1 life.\n{4}: Create a 1/1 green Saproling creature token."
+}
