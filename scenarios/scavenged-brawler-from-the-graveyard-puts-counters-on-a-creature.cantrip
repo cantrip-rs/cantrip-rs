@@ -1,0 +1,56 @@
+# Scavenged Brawler is surveilled into the graveyard by Consider (the Brawler is the top card, binned). Then {5}, exile it from the
+# graveyard, sorcery speed: four +1/+1 counters and flying, vigilance, trample and lifelink counters go on the Ornithopter, which
+# becomes a 4/6 with the counters. The Brawler is exiled; Black Lotus is sacrificed for its mana, and the moxen only tap.
+
+[Bot1 Deck]
+Island
+Consider
+Ornithopter
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Scavenged Brawler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Consider.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Scavenged Brawler)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Scavenged Brawler.Activate(Ability: Choose target creature; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 4
+Bot1.Battlefield.Ornithopter.Toughness = 6
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Ornithopter.Counters.Lifelink = 1
+Bot1.Graveyard = Black Lotus; Consider
+Bot1.Battlefield.Ornithopter.Counters.Flying = 1
+Bot1.Battlefield.Ornithopter.Counters.Vigilance = 1
+Bot1.Battlefield.Ornithopter.Counters.Trample = 1

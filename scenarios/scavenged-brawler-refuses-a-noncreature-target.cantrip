@@ -1,0 +1,50 @@
+# Scavenged Brawler's graveyard ability targets a creature (CR 115.1): with the Brawler binned by Consider and {5} paid, the Mox Ruby
+# on the battlefield is refused as a target, and the Ornithopter is the one that gets the counters.
+
+[Bot1 Deck]
+Island
+Consider
+Ornithopter
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Scavenged Brawler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Consider.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Scavenged Brawler)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Scavenged Brawler.Activate(Ability: Choose target creature; Bot1.Battlefield.Mox Ruby)
+Bot1.Graveyard.Scavenged Brawler.Activate(Ability: Choose target creature; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Mox Ruby.Tapped = false
