@@ -1,0 +1,55 @@
+# Bot1's Hornet Nest (0/2, defender) is cast on turn 5. Bot2's Lightning Bolt deals 3 to it on turn 6: it is dealt 3 at once, so
+# three 1/1 green Insect tokens with flying and deathtouch are made (not two, not four), and the Nest dies.
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Hornet Nest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x25
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Island#1.Activate(Ability: {U})
+Bot1.Battlefield.Island#2.Activate(Ability: {U})
+Bot1.Hand.Hornet Nest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate(Ability: {R})
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hornet Nest)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Insect Token#1.Power = 1
+Bot1.Battlefield.Insect Token#1.Toughness = 1
+Bot1.Battlefield.Insect Token#1.Colors = Green
+Bot1.Battlefield.Insect Token#1.Keywords = Deathtouch; Flying
+Bot1.Battlefield.Insect Token#3.Keywords = Deathtouch; Flying
+Bot1.Battlefield.Insect Token#4 = (absent)
+Bot1.Battlefield.Hornet Nest = (absent)
