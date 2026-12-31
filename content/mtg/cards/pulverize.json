@@ -1,0 +1,6 @@
+{
+  "name": "Pulverize",
+  "manaCost": "{4}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "You may sacrifice two Mountains rather than pay this spell's mana cost.\nDestroy all artifacts."
+}
