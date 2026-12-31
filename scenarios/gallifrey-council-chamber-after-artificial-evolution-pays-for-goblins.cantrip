@@ -1,0 +1,37 @@
+# "Alien" is a word of Gallifrey Council Chamber's text (CR 612.2). Artificial Evolution changes it to Goblin, so the colored mana
+# casts Mons's Goblin Raiders and no longer helps to cast PuPu UFO, an Alien.
+
+[Bot1 Deck]
+Gallifrey Council Chamber
+Mox Sapphire
+Mox Ruby
+Artificial Evolution
+Mons's Goblin Raiders
+PuPu UFO
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gallifrey Council Chamber.Play
+Bot1.Arrange(| Island)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Gallifrey Council Chamber)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Alien)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Gallifrey Council Chamber.Activate(Ability: any color; Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.PuPu UFO.Cast(Mana: short)
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gallifrey Council Chamber; Mox Sapphire; Mox Ruby; Mons's Goblin Raiders
