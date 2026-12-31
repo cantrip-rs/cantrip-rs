@@ -1,0 +1,36 @@
+# Midnight Charm, third mode: tap target creature. Bot2 has Memnite, Ornithopter and Black Lotus. The Lotus, no creature, is refused as the
+# target; the Memnite is tapped and the Ornithopter is not. Life totals are unchanged.
+
+[Bot1 Deck]
+Swamp
+Midnight Charm
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Midnight Charm.Cast
+Bot1.Modes(3)
+! Bot1.Target(Bot2.Battlefield.Black Lotus)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
