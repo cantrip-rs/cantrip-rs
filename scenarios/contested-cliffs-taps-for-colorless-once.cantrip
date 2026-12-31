@@ -1,0 +1,25 @@
+# Contested Cliffs: "{T}: Add {C}." Bot1 plays the Cliffs on turn one and taps it for colorless on turn three: the mana pool holds {C}, and
+# the tapped Cliffs cannot tap again (CR 605.1a, 106.4). The first activation is the one that works; the second is refused.
+
+[Bot1 Deck]
+Contested Cliffs
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Contested Cliffs.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Contested Cliffs.Activate
+? Bot1.Mana = {C}
+! Bot1.Battlefield.Contested Cliffs.Activate
+? Bot1.Battlefield.Contested Cliffs.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Contested Cliffs.Tapped = true
