@@ -1700,6 +1700,13 @@ fn planeswalker_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
 /// "Target planeswalker" (CR 115.1): a planeswalker on the battlefield, whoever controls it. Casualties of War and Urgent
 /// Necropsy print it.
 pub const PLANESWALKER: TargetSpec = target(planeswalker_filter);
+
+fn planeswalker_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    planeswalker_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "Target planeswalker you control" (CR 115.1, 109.5). Equip planeswalker (Luxior, Giada's Gift) and Compel Brutality print it.
+pub const PLANESWALKER_YOU_CONTROL: TargetSpec = target(planeswalker_you_control_filter);
 /// "Target artifact or creature you control" (CR 115.1, 205.2a). Concerted Care, Oko, Thief of Crowns (the permanent it exchanges),
 /// Ozolith, the Shattered Spire and Three Steps Ahead print it.
 pub const ARTIFACT_OR_CREATURE_YOU_CONTROL: TargetSpec = target(artifact_or_creature_you_control_filter);

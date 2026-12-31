@@ -5357,6 +5357,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::attach_all(self, &[(attachment, host)])
     }
 
+    fn attach_as_though_to_a_creature(&mut self, equipment: ObjectId, host: ObjectId) -> bool {
+        ops::attach_as_though_to_a_creature(self, equipment, host)
+    }
+
     fn attach_all(&mut self, attaching: &[(ObjectId, ObjectId)]) -> bool {
         ops::attach_all(self, attaching)
     }
@@ -6360,6 +6364,9 @@ mod shared_exile_helpers_tests;
 
 #[cfg(test)]
 mod non_target_attachment_tests;
+
+#[cfg(test)]
+mod attach_as_though_tests;
 
 #[cfg(test)]
 mod copy_retarget_tests;
