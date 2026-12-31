@@ -1,0 +1,8 @@
+{
+  "name": "Quandrix Pledgemage",
+  "manaCost": "{1}{G/U}{G/U}",
+  "type": "Creature — Merfolk Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, put a +1/+1 counter on this creature."
+}
