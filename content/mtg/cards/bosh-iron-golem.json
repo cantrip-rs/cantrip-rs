@@ -1,0 +1,11 @@
+{
+  "name": "Bosh, Iron Golem",
+  "manaCost": "{8}",
+  "type": "Legendary Artifact Creature — Golem",
+  "power": 6,
+  "toughness": 7,
+  "oracleText": "Trample\n{3}{R}, Sacrifice an artifact: Bosh deals damage equal to the sacrificed artifact's mana value to any target.",
+  "keywords": [
+    "Trample"
+  ]
+}
