@@ -1,0 +1,41 @@
+# Raving Dead in a game of three. In the combat of turn 4 the random choice falls on Bot3, so it may not attack Bot2. Bot3 is at 13: 2 combat damage
+# leaves 11, and half of that, rounded down, is 5, so Bot3 ends at 6. The first die is for the combat of turn 1, when Raving Dead cannot attack.
+
+[Life]
+Bot3: 13
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Raving Dead
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+1
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Raving Dead.Cast
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack(Raving Dead > Bot2)
+Bot1.Attack(Raving Dead > Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot3.Life = 6
+Bot1.Battlefield.Raving Dead.Keywords = Deathtouch
