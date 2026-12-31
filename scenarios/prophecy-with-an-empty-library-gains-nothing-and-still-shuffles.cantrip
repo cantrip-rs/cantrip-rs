@@ -1,0 +1,26 @@
+# Prophecy on Bot2, whose seven cards are all in hand: the library is empty, there is no card to reveal and Bot1 gains nothing (20). Bot2
+# still shuffles.
+
+[Bot1 Deck]
+Plains
+Prophecy
+Island x18
+
+[Bot2 Deck]
+Island x7
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+? Bot2.Library.Count = 0
+Bot1.Hand.Prophecy.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Shuffles = 1
+Bot1.Graveyard = Prophecy

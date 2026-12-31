@@ -1,0 +1,36 @@
+# Prophecy on Bot2 (two players): the top card of Bot2's library is the eighth card listed, a Plains, which is revealed before the shuffle, so
+# Bot1 gains 1 (20 to 21). Bot1 draws at the beginning of the next turn's upkeep (turn 2, Bot2's turn), so Bot1's library goes from 13 to 12.
+# Bot2 draws its turn-2 card, so its library is 12 too. The target-only refusal: Prophecy cannot target its caster.
+
+[Bot1 Deck]
+Plains
+Prophecy
+Island x18
+
+[Bot2 Deck]
+Island x7
+Plains
+Island x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Prophecy.Cast(Bot1)
+Bot1.Hand.Prophecy.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Library.Count = 12
+Bot2.Library.Count = 12
+Bot2.Revealed = Plains
+Bot2.Shuffles = 1

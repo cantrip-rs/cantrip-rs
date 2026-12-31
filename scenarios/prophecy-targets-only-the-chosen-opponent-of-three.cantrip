@@ -1,0 +1,40 @@
+# Prophecy with three players: Bot1 targets Bot3, whose top card (the eighth listed, a Plains) is a land, so Bot1 gains 1 (20 to 21). Bot2's
+# library is not revealed or shuffled by this spell, and Bot2 gets nothing (20 stays 20). Bot3 stays at 20 too: Prophecy does not drain it.
+
+[Bot1 Deck]
+Plains
+Prophecy
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x7
+Plains
+Island x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Prophecy.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20
+Bot3.Life = 20
+Bot2.Shuffles = 0
+Bot3.Revealed = Plains
+Bot3.Shuffles = 1
