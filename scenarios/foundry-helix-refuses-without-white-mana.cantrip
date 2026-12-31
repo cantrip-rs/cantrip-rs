@@ -1,0 +1,38 @@
+# Foundry Helix: with three lands that are all wrong for {W} (Mountain, Island, Island) the cast is refused even though the amount
+# of mana is exact. Bot1 has no Plains in its deck, so the Helix is never castable here; Memnite stays on the battlefield and no
+# life changes.
+
+[Bot1 Deck]
+Memnite
+Mountain
+Island
+Island
+Foundry Helix
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Foundry Helix.Cast(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
