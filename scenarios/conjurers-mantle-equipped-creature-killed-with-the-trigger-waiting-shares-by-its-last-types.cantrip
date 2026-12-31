@@ -1,0 +1,64 @@
+# The ruling: "If the equipped creature is no longer on the battlefield as the triggered ability resolves, use its creature types from when it
+# was last on the battlefield." Bot2 Bolts the attacking Ornithopter in response: it was a Thopter, so Bot1 takes the other Ornithopter, and
+# Grizzly Bears is refused.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Ornithopter
+Conjurer's Mantle
+Plains
+Island
+Island
+Island
+Forest
+Grizzly Bears
+Mountain
+Ornithopter
+Forest
+Mountain
+Island x6
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Conjurer's Mantle.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Conjurer's Mantle.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Grizzly Bears | Ornithopter; Forest; Mountain; Forest; Mountain)
+Bot1.Arrange(Ornithopter | Forest; Grizzly Bears; Mountain; Forest; Mountain)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11
