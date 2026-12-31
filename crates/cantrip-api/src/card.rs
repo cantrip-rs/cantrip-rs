@@ -3135,8 +3135,9 @@ pub enum InsteadOfManaCost {
     LifeForManaValue,
     /// "The blitz cost is equal to its mana cost" (Henzie "Toolbox" Torre): the mana cost of the face cast, as an alternative cost
     /// (CR 118.9), its {X} announced as the mana cost's would be (CR 107.3a). No spell with no mana cost is cast for it (CR 118.6).
-    /// `cost_for` gives it; `mana` and `cost`, which know no spell, give none of it.
-    ItsManaCost,
+    /// With it goes what else the keyword has paid: nothing for blitz, the creature sacrificed for emerge (Herigast, Erupting Nullkite;
+    /// CR 702.119a). `cost_for` gives the whole; `mana` and `cost`, which know no spell, give only what goes with the mana cost.
+    ItsManaCost(Cost),
 }
 
 impl InsteadOfManaCost {
@@ -3146,10 +3147,9 @@ impl InsteadOfManaCost {
             InsteadOfManaCost::WithoutPaying
             | InsteadOfManaCost::Energy(_)
             | InsteadOfManaCost::LifeForManaValue
-            | InsteadOfManaCost::XIsManaValue
-            | InsteadOfManaCost::ItsManaCost => ManaCost::ZERO,
+            | InsteadOfManaCost::XIsManaValue => ManaCost::ZERO,
             InsteadOfManaCost::Mana(mana) => mana,
-            InsteadOfManaCost::Cost(cost) => cost.mana,
+            InsteadOfManaCost::Cost(cost) | InsteadOfManaCost::ItsManaCost(cost) => cost.mana,
         }
     }
 
@@ -3158,7 +3158,7 @@ impl InsteadOfManaCost {
     pub const fn cost(self) -> Cost {
         match self {
             InsteadOfManaCost::Energy(n) => Cost::pay_energy(n as u32),
-            InsteadOfManaCost::Cost(cost) => cost,
+            InsteadOfManaCost::Cost(cost) | InsteadOfManaCost::ItsManaCost(cost) => cost,
             other => Cost::mana(other.mana()),
         }
     }
@@ -3169,11 +3169,11 @@ impl InsteadOfManaCost {
     }
 
     /// The whole of what is paid rather than `mana_cost`, the mana cost of the face cast (CR 601.2f): its {X} defined as that
-    /// cost's mana value (`XIsManaValue`), or that cost itself (`ItsManaCost`).
+    /// cost's mana value (`XIsManaValue`), or that cost itself and what goes with it (`ItsManaCost`).
     pub fn cost_for(self, mana_cost: ManaCost) -> Cost {
         match self {
             InsteadOfManaCost::XIsManaValue => Cost::mana(ManaCost::defined_x(mana_cost.mana_value())),
-            InsteadOfManaCost::ItsManaCost => Cost::mana(mana_cost),
+            InsteadOfManaCost::ItsManaCost(and) => Cost { mana: mana_cost.plus(&and.mana), ..and },
             other => other.cost(),
         }
     }

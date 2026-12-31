@@ -3507,7 +3507,8 @@ owner's graveyard only, CR 702.34a) and each `Label::AlternativeCost` that appli
 per offer, and only once something could be cast.
 A keyword with an alternative cost that a permanent gives to spells wherever they are cast from is one too, `kind` naming the
 keyword: Amazing Spider-Man's web-slinging, and "each creature spell you cast with mana value 4 or greater has blitz. The blitz
-cost is equal to its mana cost" (Henzie "Toolbox" Torre, `blitz::granted`). That cost is announced as the mana cost is, its {X}
+cost is equal to its mana cost" (Henzie "Toolbox" Torre, `blitz::granted`; Herigast, Erupting Nullkite's emerge, `emerge::granted`, whose `ItsManaCost` holds the
+sacrifice that goes with it). That cost is announced as the mana cost is, its {X}
 too, so the card is offered where some X would give it the mana value, and the cast is taken back when the one announced doesn't
 (CR 601.4, 202.3e). What the keyword does to the spell comes of the giver's `delayed` abilities, as a `GrantedWay`'s does: `gains`
 (haste and the draw) is given as the spell is cast and stays with the permanent whatever becomes of the giver (CR 611.3d);

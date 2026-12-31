@@ -893,7 +893,7 @@ pub(crate) fn cast(
     // And so is one cast for a cost that is its mana cost, which the X announced for it leaves without the quality that gave it that
     // cost (CR 601.4, 202.3e: Henzie "Toolbox" Torre's "each creature spell you cast with mana value 4 or greater has blitz").
     if let Some((paid, instance)) = by.paid_by.filter(|_| x_symbols > 0)
-        && named_alternative(&*cx, cx.cards(), paid).is_some_and(|a| matches!(a.what.cost, InsteadOfManaCost::ItsManaCost))
+        && named_alternative(&*cx, cx.cards(), paid).is_some_and(|a| matches!(a.what.cost, InsteadOfManaCost::ItsManaCost(_)))
         && still_gives_alternative(cx, paid, AbilityInstance::new(paid.ability, instance).acquisition, player, spell).is_none()
     {
         return Err(Stop::Cancel);
