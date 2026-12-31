@@ -1,0 +1,43 @@
+# Wake of Destruction is refused on Bot2's Memnite. Cast on Bot2's Forest, it also destroys Bot1's own Forest. Bot2's Snow-Covered Forest is a
+# Forest too, but it has another name and stays.
+
+[Bot1 Deck]
+Black Lotus x2
+Forest
+Wake of Destruction
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Snow-Covered Forest
+Mox Ruby x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T4 Bot2.Main1]
+Bot2.Hand.Snow-Covered Forest.Play
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Wake of Destruction.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Wake of Destruction.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield = Snow-Covered Forest; Memnite
+Bot2.Graveyard = Forest

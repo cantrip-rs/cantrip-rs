@@ -1,0 +1,6 @@
+{
+  "name": "Wake of Destruction",
+  "manaCost": "{3}{R}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land and all other lands with the same name as that land."
+}
