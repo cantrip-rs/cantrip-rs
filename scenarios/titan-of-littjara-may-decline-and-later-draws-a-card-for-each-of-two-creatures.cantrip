@@ -1,0 +1,48 @@
+# Entering as a Construct with one Memnite in play, Bot1 declines: no card is drawn and none is discarded. On turn 3, with two Memnites, the
+# attack draws a card for each of them, two, and one is discarded.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Memnite
+Titan of Littjara
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Titan of Littjara.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand.Count = 0
+? Bot1.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Titan of Littjara > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 2
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island
+Bot1.Graveyard = Island; Black Lotus
