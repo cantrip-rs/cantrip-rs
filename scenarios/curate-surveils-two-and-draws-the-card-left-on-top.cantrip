@@ -1,0 +1,32 @@
+# Curate {1}{U} "Surveil 2. Draw a card." (CR 701.25a): Bot1 looks at Lightning Bolt and Counterspell, puts Lightning Bolt into the
+# graveyard and keeps Counterspell on top, so the draw takes Counterspell and not Mana Leak, which proves the surveil finished first.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Curate
+Island x4
+Lightning Bolt
+Counterspell
+Mana Leak
+Island x10
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Curate.Cast
+Bot2.Pass
+Bot1.Arrange(Counterspell | Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Curate; Lightning Bolt
+Bot1.Hand = Island; Island; Island; Island; Counterspell
+Bot1.Library.Count = 11
