@@ -940,6 +940,16 @@ pub fn creatures_died_in(history: History<'_>, state: &GameState, under: Option<
         .count()
 }
 
+/// "Each creature put into your graveyard from the battlefield this turn" (CR 603.10a, 608.2h, 404.1): every move this turn from the
+/// battlefield to `owner`'s graveyard of an object that was a creature as it left, whoever controlled it and wherever it is now, so a
+/// token that has ceased to exist and a card since gone from the graveyard still count; only nontoken ones with `nontoken`. Fresh Meat
+/// counts them all, Caller of the Claw the nontoken ones.
+pub fn creatures_put_into_graveyard_this_turn(q: &dyn Query, owner: PlayerId, nontoken: bool) -> u32 {
+    let moved = EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).to(ZoneKind::Graveyard).this_turn();
+    let counts = |old| q.state().last_known(old).is_some_and(|l| l.types.has(CardType::Creature)) && !(nontoken && q.obj(old).token);
+    count_u32(q.history().select(moved).filter(|r| matches!(r.event, Event::ZoneChange { old, to, .. } if to == Zone::graveyard(owner) && counts(old))).count())
+}
+
 /// "Each [subtype] that died this turn" (CR 700.4): every permanent put into a graveyard from the battlefield this turn that was of
 /// `subtype` as it last existed there (CR 608.2h), whoever controlled it. The subtype alone is any permanent of the type (CR 109.2), so
 /// a kindred artifact with changeling counts though it is no creature. The count of each Zubera's dies trigger, itself included.
