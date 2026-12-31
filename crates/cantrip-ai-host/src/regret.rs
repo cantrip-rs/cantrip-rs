@@ -448,9 +448,9 @@ pub fn luck(trace: &Trace, position: &Position, evaluator: &dyn Evaluator) -> Re
     for (j, step) in trace.steps.iter().enumerate().skip(position.at) {
         let Some(request) = game.pending().cloned() else { break };
         let answer = seats.step(&game, &request, step).map_err(|e| format!("answer {j}: {e}"))?;
-        let before = game.log.len();
+        let before = game.recorded();
         game.answer(request.id, request.player, answer).map_err(|Rejected(why)| format!("answer {j}: refused: {why}"))?;
-        let draws: Vec<(PlayerId, ObjectId)> = game.log[before.min(game.log.len())..].iter().filter_map(|r| match r.event {
+        let draws: Vec<(PlayerId, ObjectId)> = game.recorded_from(before).iter().filter_map(|r| match r.event {
             Event::Drew { player, card } => Some((player, card)),
             _ => None,
         }).collect();

@@ -1673,4 +1673,6 @@ Asked of any other - in a duel, the starting player once the other has kept - th
 no first turn until it is answered, and the clock runs for the player asked. So they can tell that the player holds such a card, even when
 they decline. The game's rules are followed, and the card is not named. No stop of the game explains the pause: the first question of
 an ordinary game is the starting player's in the upkeep, which would have to be told before what the opening hands do. A fix
-could ask every player whether they have anything to do before the first turn, at the cost of a click in every game.
+could ask every player whether they have anything to do before the first turn, at the cost of a click in every game. The same pause, before
+the opening hands, says that a player of a game Karn Liberated restarted has a companion their deck allows in their sideboard, which they
+may not have revealed in the game before (CR 103.2b, 728.1; `asks_for_companion`).

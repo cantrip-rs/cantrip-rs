@@ -2469,7 +2469,7 @@ fn greedy_distribution(prompt: &DistributeCardsPrompt) -> Vec<Vec<ViewHandle>> {
 
 // --- Events (Messages.cs, GameEventView) ---
 
-/// Something that happened, as a viewer may be told it: one of 33 kinds, each the C# class of the
+/// Something that happened, as a viewer may be told it: one of 34 kinds, each the C# class of the
 /// same name.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "$type")]
@@ -2507,6 +2507,7 @@ pub enum GameEventView {
     ScriedEvent(ScriedEvent),
     SurveilledEvent(SurveilledEvent),
     ChoiceMadeEvent(ChoiceMadeEvent),
+    GameRestartedEvent(GameRestartedEvent),
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -2696,6 +2697,13 @@ pub struct DieRolledEvent {
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "PascalCase")]
 pub struct TurnEndedEvent {
+    pub player: i32,
+}
+
+/// An effect `player` controls restarted the game (CR 728): what is told after it is of the new game.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "PascalCase")]
+pub struct GameRestartedEvent {
     pub player: i32,
 }
 

@@ -98,10 +98,11 @@ public sealed class GameJournal
 
     private void Lay(GameClient client, LogEntryView entry)
     {
-        // Lines from before the first turn - the opening hands - are under no heading.
+        // Lines from before the first turn - the opening hands - are under no heading, but those of a game that was restarted (CR 728).
         if (entry.Turn != _writtenTurn)
         {
-            _lines.Add(new LogLine(LogLineKind.Turn, $"{NameOf(client, entry.ActivePlayer)} Turn {entry.Turn}") { Turn = entry.Turn });
+            string heading = entry.Turn == 0 ? "New game" : $"{NameOf(client, entry.ActivePlayer)} Turn {entry.Turn}";
+            _lines.Add(new LogLine(LogLineKind.Turn, heading) { Turn = entry.Turn });
             _writtenTurn = entry.Turn;
 
             // A new turn means the step header has to be written again even if the step name has not changed.

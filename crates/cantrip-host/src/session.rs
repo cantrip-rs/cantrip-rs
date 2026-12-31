@@ -83,7 +83,8 @@ pub struct Session {
     /// One handle space per seat, index 0 for seat 1.
     handles: Vec<HandleSpace>,
     tracker: Tracker,
-    /// How far through the engine's log everything has been published.
+    /// How far through what the engine recorded (`Game::recorded`: the games before a restart, then the present one's log)
+    /// everything has been published.
     published: usize,
     /// The choices (`Event::Chose`) told ahead of the log around them, which was still to be published: told once, however
     /// often the run that makes them again is redone.
@@ -140,10 +141,16 @@ struct Scenario {
 /// drawn that has miracle (CR 702.94a), whether to reveal it, and which of its miracle abilities with.
 fn asked_in_secret(request: &Request) -> bool {
     match &request.kind {
-        RequestKind::May { purpose, .. } => matches!(purpose, Purpose::RevealForMiracle(_)),
+        RequestKind::May { purpose, .. } => matches!(purpose, Purpose::RevealForMiracle(_)) || asks_for_companion(request),
         RequestKind::ChooseModes { modes, .. } => modes.iter().any(|label| matches!(label, Label::Miracle(_))),
         _ => false,
     }
+}
+
+/// Whether `request` is whether to reveal a companion as a restarted game begins (CR 103.2b, 728.1): that it is asked says that its
+/// player's sideboard holds one their deck may have.
+fn asks_for_companion(request: &Request) -> bool {
+    matches!(&request.kind, RequestKind::May { purpose: Purpose::Ask(question), .. } if question.verb == REVEAL_COMPANION.verb)
 }
 
 /// Whether the question outstanding is what a player may do with a card of their opening hand, once every hand is kept (CR 103.6:
@@ -650,7 +657,7 @@ impl Session {
     /// (`poses_as_stop`).
     fn publishable(&self) -> usize {
         match self.game.state.agenda.last() {
-            Some(frame) if poses_as_stop(&self.game) => (frame.log_kept as usize).min(self.game.log.len()),
+            Some(frame) if poses_as_stop(&self.game) => (self.game.past.len() + frame.log_kept as usize).min(self.game.recorded()),
             _ => publishable(&self.game),
         }
     }
@@ -689,33 +696,34 @@ impl Session {
         view
     }
 
-    /// The choices from the log's entry `from` on, up to where it is to be published (`bound`), that were told before; and of
+    /// The choices from the log's entry `from` on, up to where it is to be published (`bound` more), that were told before; and of
     /// those past it the ones to tell now.
-    fn untold_choices(&mut self, from: usize, bound: usize) -> (HashSet<u32>, Vec<Record>) {
-        let chosen: Vec<Record> = self.game.log[from..].iter().filter(|r| matches!(r.event, Event::Chose { .. })).copied().collect();
+    /// `records` are the entries from `from` on, and those told are named by their place among them.
+    fn untold_choices(&mut self, records: &[Record], bound: usize) -> (HashSet<usize>, Vec<Record>) {
+        let chosen: Vec<(usize, Record)> = records.iter().copied().enumerate().filter(|(_, r)| matches!(r.event, Event::Chose { .. })).collect();
         let asks = matches!(self.pending(), Some(Request { kind, .. }) if !matches!(kind, RequestKind::Priority { .. }));
         let told = &mut self.told_choices;
-        if told.now.len() > chosen.len() || told.now.iter().zip(&chosen).any(|(event, r)| *event != r.event) {
+        if told.now.len() > chosen.len() || told.now.iter().zip(&chosen).any(|(event, (_, r))| *event != r.event) {
             told.earlier.append(&mut told.now);
-        } else if !asks || bound > from && !self.game.log[from..bound].iter().any(|r| matches!(r.event, Event::GameLost { .. })) {
+        } else if !asks || bound > 0 && !records[..bound].iter().any(|r| matches!(r.event, Event::GameLost { .. })) {
             told.earlier.clear();
         }
         // One question's answer is told whole, as one event, or not at all.
-        let question = |r: &Record| match r.event {
+        let question = |(_, r): &(usize, Record)| match r.event {
             Event::Chose { player, source, to, .. } => (player, source, to),
             _ => unreachable!("a choice"),
         };
         let (known, new) = chosen.split_at(told.now.len());
-        let mut before: HashSet<u32> = known.iter().map(|r| r.serial).collect();
+        let mut before: HashSet<usize> = known.iter().map(|&(at, _)| at).collect();
         for answer in new.chunk_by(|a, b| question(a) == question(b)) {
-            if let Some(at) = told.earlier.windows(answer.len()).position(|w| w.iter().zip(answer).all(|(event, r)| *event == r.event)) {
+            if let Some(at) = told.earlier.windows(answer.len()).position(|w| w.iter().zip(answer).all(|(event, (_, r))| *event == r.event)) {
                 told.earlier.drain(at..at + answer.len());
-                before.extend(answer.iter().map(|r| r.serial));
+                before.extend(answer.iter().map(|&(at, _)| at));
             }
         }
-        let ahead = || chosen.iter().filter(|r| r.serial as usize >= bound);
-        told.now = ahead().map(|r| r.event).collect();
-        let tell = ahead().filter(|r| !before.contains(&r.serial)).copied().collect();
+        let ahead = || chosen.iter().filter(|&&(at, _)| at >= bound);
+        told.now = ahead().map(|(_, r)| r.event).collect();
+        let tell = ahead().filter(|(at, _)| !before.contains(at)).map(|&(_, r)| r).collect();
         (before, tell)
     }
 
@@ -746,17 +754,27 @@ impl Session {
     /// Everything one advance of the game produced: the events since the last step as each seat hears them, each seat's
     /// view, and the question outstanding.
     pub fn step(&mut self) -> Value {
-        let from = self.published.min(self.game.log.len());
+        let from = self.published.min(self.game.recorded());
         let held = self.held();
         let bound = if held { from } else { self.publishable().max(from) };
-        let (told, choices) = if held { Default::default() } else { self.untold_choices(from, bound) };
-        let records: Vec<Record> = self.game.log[from..bound].iter().filter(|r| !told.contains(&r.serial)).copied().collect();
+        let mut records = self.game.recorded_from(from);
+        let (told, choices) = if held { Default::default() } else { self.untold_choices(&records, bound - from) };
+        records.truncate(bound - from);
+        let records: Vec<Record> = records.into_iter().enumerate().filter(|(at, _)| !told.contains(at)).map(|(_, r)| r).collect();
         self.published = bound;
         let mut protos = if held { Vec::new() } else { std::mem::take(&mut self.told) };
         let next = self.sequence + 1 + protos.len() as u64;
         if !held {
             protos.extend(self.tracker.collect(&self.game, &records, next));
             protos.extend(self.tracker.choices(&self.game, &choices));
+        }
+        // A seat waiting on another's run keeps the view it was last sent (`view_for`), but never one of a game that is over (CR
+        // 728): as when a game is dealt, it is shown the opening as it stands.
+        if protos.iter().any(|p| matches!(p, Proto::Restarted { .. })) {
+            self.sent.fill(None);
+            if let Some(public) = &mut self.public {
+                public.sent = None;
+            }
         }
 
         let pending = self.pending();

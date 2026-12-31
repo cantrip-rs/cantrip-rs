@@ -112,6 +112,8 @@ public static class LogWriter
             // CR 725.1: the stack is exiled (the lines after this one) and the turn goes straight to its cleanup step.
             TurnEndedEvent ended => $"{(ended.Player == seat ? "Your" : $"{NameOf(ended.Player)}'s")} turn ends.",
 
+            GameRestartedEvent restarted => $"{Does(restarted.Player, "restart", "restarts")} the game.",
+
             // CR 701.22, 701.25: told once the scry or surveil is done, so it follows the cards a surveil put away.
             ScriedEvent scried => $"{Does(scried.Player, "scry", "scries")} {scried.Count}.",
 

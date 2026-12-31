@@ -2557,6 +2557,10 @@ public sealed partial class MainPage
                 Ask($"Begin the game with {Named("that card")} on the battlefield?", "If you don't, it stays in your opening hand", "Put it out", "Keep it in hand");
                 return;
 
+            case "RevealCompanion":
+                Ask($"Reveal {Named("that card")} as your companion?", "It stays outside the game either way. Revealed, you may put it into your hand later", "Reveal it", "Don't reveal it");
+                return;
+
             case "ProtectFromColorless":
                 Ask($"{source}: protection from colorless?", "If you don't, you choose a color instead", "From colorless", "Choose a color");
                 return;

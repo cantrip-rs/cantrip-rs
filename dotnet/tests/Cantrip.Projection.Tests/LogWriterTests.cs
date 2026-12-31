@@ -85,6 +85,15 @@ public sealed class LogWriterTests
     }
 
     [Fact]
+    public void A_restarted_game_names_who_restarted_it()
+    {
+        // CR 728.1: Karn Liberated. Nobody has won or lost.
+        Assert.Equal(
+            ["You restart the game.", "Bot 2 restarts the game."],
+            Lines(new GameRestartedEvent { Player = Me }, new GameRestartedEvent { Player = Rival }));
+    }
+
+    [Fact]
     public void Becoming_the_monarch_is_read_out_for_the_player_it_happened_to()
     {
         // The designation belongs to a player (CR 726.1), so unlike day and night the line names one, and names the

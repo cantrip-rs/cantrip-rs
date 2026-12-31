@@ -297,7 +297,8 @@ impl Trace {
     /// trace holds: then the replay is the game up to there and still going.
     pub fn replays_into(&self, game: &Game) -> bool {
         self.replay(self.steps.len()).is_ok_and(|(g, _)| {
-            game.log.starts_with(&g.log) && (!self.complete || g.log == game.log || (game.is_over() && !g.is_over()))
+            let (all, replayed) = (game.recorded_from(0), g.recorded_from(0));
+            all.starts_with(&replayed) && (!self.complete || replayed == all || (game.is_over() && !g.is_over()))
         })
     }
 

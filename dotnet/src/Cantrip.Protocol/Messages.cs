@@ -165,6 +165,7 @@ public sealed class EventsMessage : ServerMessage
 [Union(30, typeof(ScriedEvent))]
 [Union(31, typeof(SurveilledEvent))]
 [Union(32, typeof(ChoiceMadeEvent))]
+[Union(33, typeof(GameRestartedEvent))]
 public abstract class GameEventView;
 
 /// <summary>The seat chosen at random decided who takes the first turn (CR 103.1).</summary>
@@ -219,6 +220,18 @@ public sealed class CoinFlippedEvent : GameEventView
 /// </summary>
 [MessagePackObject]
 public sealed class TurnEndedEvent : GameEventView
+{
+    [Key(0)]
+    public int Player { get; set; }
+}
+
+/// <summary>
+/// An effect <see cref="Player"/> controls restarted the game (CR 728): that game is over, with nobody having won or lost it, and
+/// they start a new one with the cards of the last. What is told after it is of the new game, from its opening hands and turn 1.
+/// It is the same game of a match. Public.
+/// </summary>
+[MessagePackObject]
+public sealed class GameRestartedEvent : GameEventView
 {
     [Key(0)]
     public int Player { get; set; }

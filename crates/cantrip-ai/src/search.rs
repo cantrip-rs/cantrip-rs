@@ -645,7 +645,7 @@ impl Kept {
                     cancel::board_hash(&w.game.state),
                     std::mem::discriminant(&p.request.kind),
                     p.request.player,
-                    w.game.log.len(),
+                    w.game.recorded(),
                     window,
                     p.turn,
                 ));
@@ -669,7 +669,7 @@ impl Kept {
                 w.game.goto(w.positions[i].node);
                 let mut at = i;
                 while let Some(&up) = parent[wi].get(&at) {
-                    let quiet = w.game.log[facts[up].3.min(f.3)..f.3]
+                    let quiet = w.game.recorded_from(facts[up].3)
                         .iter()
                         .all(|r| matches!(r.event, Event::StepBegan { .. }));
                     if !quiet || facts[up].5 != f.5 {
@@ -2228,7 +2228,8 @@ impl Search<'_> {
         let mut shape = Shape::default();
         let mut line = true;
         for w in self.forks.worlds.iter().filter(|w| !w.dead) {
-            let turns = |n: usize| w.positions[self.nodes[n].pos].turn - w.root_turn;
+            // A line into a game restarted (CR 728) is on an earlier turn than its root.
+            let turns = |n: usize| w.positions[self.nodes[n].pos].turn.saturating_sub(w.root_turn);
             let below = |n: usize, e: &Edge| match e.child {
                 Child::Node(c) if e.n > 0 => Some((c, usize::from(self.nodes[c].pos != self.nodes[n].pos))),
                 _ => None,

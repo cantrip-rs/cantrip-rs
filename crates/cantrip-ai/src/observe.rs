@@ -334,14 +334,14 @@ impl View<'_> {
         }
     }
 
-    /// A player's cards as dealt: those that began in their library, which no other object became.
+    /// A player's cards as dealt: those that began the present game in their library (`worlds::began_in_library`), which no other
+    /// object became.
     fn roots(&self, p: PlayerId) -> impl Iterator<Item = ObjectId> + '_ {
         let s = &self.game.state;
         let became: HashSet<ObjectId> = s.objects.iter().filter_map(|o| o.became).collect();
-        let library = Zone::library(p);
-        (0..s.objects.len() as u32).map(ObjectId).filter(move |&id| {
+        (s.began.objects..s.objects.len() as u32).map(ObjectId).filter(move |&id| {
             let o = s.obj(id);
-            o.zone == library && !o.token && !o.card_copy && !became.contains(&id)
+            o.owner == p && crate::worlds::began_in_library(s, id) && !o.token && !o.card_copy && !became.contains(&id)
         })
     }
 

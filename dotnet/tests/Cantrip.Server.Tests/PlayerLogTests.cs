@@ -31,6 +31,38 @@ public sealed class PlayerLogTests
         Assert.Equal(alike, ThirdSeat(Plains, Mountain));
     }
 
+    /// <summary>
+    /// The lines after a restart (CR 728) are from before the first turn of the new game, whatever turn the old one was in,
+    /// and in a later batch too; then the new game's turns count from 1.
+    /// </summary>
+    [Fact]
+    public void Lines_after_a_restart_are_of_a_new_game()
+    {
+        var log = new PlayerLog();
+        LogEntryView[] first =
+        [
+            .. log.Write(2, View(2),
+            [
+                (10, new StepBeganEvent { Turn = 9, ActivePlayer = Owner, Step = TurnStepView.PrecombatMain }),
+                (11, new GameRestartedEvent { Player = Owner }),
+                (12, new MulliganTakenEvent { Player = Owner }),
+            ]).Added,
+        ];
+        LogEntryView[] second =
+        [
+            .. log.Write(2, View(2),
+            [
+                (13, new HandKeptEvent { Player = 2, Cards = 7 }),
+                (14, new StepBeganEvent { Turn = 1, ActivePlayer = Owner, Step = TurnStepView.Upkeep }),
+                (15, Put(Mountain)),
+            ]).Added,
+        ];
+
+        Assert.Equal([(9, (TurnStepView?)TurnStepView.PrecombatMain), (0, null)], first.Select(line => (line.Turn, line.Step)));
+        Assert.Equal("Alice restarts the game.", first[0].Text);
+        Assert.Equal([(0, null), (1, (TurnStepView?)TurnStepView.Upkeep)], second.Select(line => (line.Turn, line.Step)));
+    }
+
     private static PlayerView View(int seat) => new()
     {
         Viewer = seat,

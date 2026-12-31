@@ -856,3 +856,10 @@ mode, index for index, 0 for a mode not told apart so, and the list is empty whe
 every spell (Omniscience) is one row however many permanents give it, and names none. A client names the giver where two rows of a
 card have givers of one name, or read the same (`Cantrip.Client.Givers`): "(As Foretold #2, 1 time)", its place among its controller's permanents of
 that name and its counters.
+
+**Restarted.** Protocol 285 adds `GameRestartedEvent` (union key 33; `Player`, the seat whose effect did it): the game was restarted (CR
+728). It is the same game of the match, which nobody has won, lost or drawn. The events after it, their sequence going on, are of the new
+game: opening hands and mulligans, asked as at the start of any game, then turn 1. The views show it from its beginning too: turn 0
+until its first turn, every handle a new one. A player with a companion their deck
+allows is asked whether to reveal it with a `MayPromptMessage` of verb `RevealCompanion`, a question nobody else may know of (above); asked
+after another seat's answer it is a pause before the opening hands (`docs/known-issues.md`, KI-419).

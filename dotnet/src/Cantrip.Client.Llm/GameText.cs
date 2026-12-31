@@ -385,6 +385,9 @@ public static class GameText
             TurnEndedEvent ended => (ended.Player == client.Seat ? "Your" : $"{Seat(client, ended.Player)}'s")
                 + " turn was ended: the stack was exiled and the turn went straight to its cleanup step.",
 
+            GameRestartedEvent restarted => $"{Seat(client, restarted.Player)} restarted the game: a new one begins with everyone's cards back in "
+                + "their decks, starting life totals and new opening hands, and that player takes its first turn.",
+
             ExtraTurnAddedEvent extra => $"{Seat(client, extra.Player)} takes {extra.Count} extra turn(s).",
 
             PlayerLostEvent lost => $"{Seat(client, lost.Player)} lost the game ({Loss(lost.Reason)}).",
