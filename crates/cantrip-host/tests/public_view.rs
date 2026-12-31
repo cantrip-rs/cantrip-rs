@@ -267,6 +267,27 @@ fn a_looked_at_card_is_not_shown_to_the_public() {
     assert!(looked);
 }
 
+/// Arthur, Marigold Knight looks at six cards and puts Hill Giant onto the battlefield (CR 701.20e): the player who controls it is
+/// told what the six are, the opponent and the public only that they looked, and neither is ever shown one of the other five.
+#[test]
+fn the_cards_arthur_marigold_knight_looks_at_are_its_controllers_alone() {
+    let mut looked = 0;
+    play("arthur-marigold-knight-puts-a-creature-attacking-and-returns-it-at-end-of-combat", |step, public, seats| {
+        for e in of_type(step["Events"]["1"].as_array().unwrap(), "CardsLookedAtEvent") {
+            looked += e["Cards"].as_array().unwrap().iter().filter(|h| h.as_u64() != Some(0)).count();
+        }
+        for e in of_type(step["Events"]["2"].as_array().unwrap(), "CardsLookedAtEvent") {
+            assert!(e["Cards"].as_array().unwrap().iter().all(|h| h.as_u64() == Some(0)), "the opponent is told a card: {e}");
+        }
+        for view in [&seats[&2], &public.view] {
+            for name in ["Shock", "Grizzly Bears"] {
+                assert!(!view.objects.iter().any(|o| o.name == name), "{name} was looked at, never revealed");
+            }
+        }
+    });
+    assert_eq!(looked, 6);
+}
+
 /// Delver of Secrets looks at the top of its library and may reveal it (CR 701.20a): a card revealed is shown to the public,
 /// one kept hidden never is. In the first game Bot1 reveals an Island and keeps a Lightning Bolt hidden; in the second it
 /// reveals the Bolt.

@@ -1,0 +1,60 @@
+# Three players. Arthur and Memnite attack Bot2, and Bot1 has the Hill Giant it finds attack Bot3 (the ruling of 2024-07-26). Bot3's own Hill
+# Giant blocks it and both die: at end of combat there is no creature to return, and the card stays in Bot1's graveyard (CR 603.7c).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Arthur, Marigold Knight
+Memnite
+Island x2
+Island x4
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Gleemox
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Arthur, Marigold Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Hand.Hill Giant.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Arthur, Marigold Knight > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Hill Giant)
+Bot1.Target(Bot3)
+? Combat.Attackers = Arthur, Marigold Knight > Bot2; Hill Giant > Bot3; Memnite > Bot2
+Bot3.Block(Hill Giant > Bot1.Battlefield.Hill Giant)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 15
+Bot3.Life = 20
+Bot3.Graveyard = Hill Giant; Black Lotus
+Bot1.Graveyard = Hill Giant; Black Lotus
