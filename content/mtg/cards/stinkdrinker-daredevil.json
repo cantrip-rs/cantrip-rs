@@ -1,0 +1,8 @@
+{
+  "name": "Stinkdrinker Daredevil",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Giant spells you cast cost {2} less to cast."
+}
