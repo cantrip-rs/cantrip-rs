@@ -3727,7 +3727,8 @@ counters are none (CR 118.3): a loyalty ability's (CR 606.4), "put a page counte
 (CR 701.68a) go through the replacements with `effect` false (`counters::How::Cost`), as does the lore counter a player puts on each
 Saga as their precombat main phase begins (CR 715.3c, a turn-based action). So Doubling Season doubles a planeswalker's entering
 loyalty and not its +1, and Innkeeper's Talent doubles both. A cost that would put counters a static ability forbids (CR 101.2,
-`CardDef::counter_bans`: Solemnity, Melira) can't be paid (CR 118.3, Solemnity's ruling): such a loyalty ability, counter cost or
+`CardDef::counter_bans`: Solemnity, Melira), or a resolved effect on the object (`EffectKind::CantHaveCounters`, and for a player
+`PlayerCantGetCounters`: Suncleanser, both read in `static_rules::counters_banned` and `player_counters_banned`), can't be paid (CR 118.3, Solemnity's ruling): such a loyalty ability, counter cost or
 blight is not offered. Whether damage's -1/-1 counters (infect, CR 120.3d) are an effect's has no ruling; they are put as one.
 
 Read ahead (CR 702.155, `Keyword::ReadAhead`) is a core keyword, since it changes how a Saga enters and when its chapters

@@ -5777,7 +5777,12 @@ impl cantrip_api::Game for Cx<'_> {
         debug_assert!(kind.outlives_affected(), "a player's effect is about the player, not an object");
         let timestamp = self.g.state.timestamp();
         let words = self.granting_words(source, kind);
-        self.g.state.effect_push(ContinuousEffect { source, controller, timestamp, affected: source, kind, duration, words });
+        let effect = ContinuousEffect { source, controller, timestamp, affected: source, kind, duration, words };
+        // "For as long as [the source] remains on the battlefield" is over before it begins once the source has left (CR 611.2b).
+        if ops::source_departed(self.s(), &effect) {
+            return;
+        }
+        self.g.state.effect_push(effect);
         self.state_changed();
     }
 
