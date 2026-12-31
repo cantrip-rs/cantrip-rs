@@ -1,0 +1,23 @@
+# Song-Mad Ruins, the back face of Song-Mad Treachery, is played as a land from hand (the front is a sorcery). It enters tapped
+# (CR 614.1d) and taps for {R} (CR 305.6) once it is untapped on turn 3.
+
+[Bot1 Deck]
+Song-Mad Treachery
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Song-Mad Treachery.Play
+? Bot1.Battlefield.Song-Mad Ruins.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Song-Mad Ruins.Activate
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Song-Mad Ruins
+Bot1.Battlefield.Song-Mad Ruins.Tapped = true
+Bot1.Hand.Song-Mad Treachery = (absent)
+Bot1.Life = 20

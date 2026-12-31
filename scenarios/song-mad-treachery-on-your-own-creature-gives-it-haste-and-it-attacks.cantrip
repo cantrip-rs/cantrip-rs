@@ -1,0 +1,51 @@
+# Song-Mad Treachery "can target any creature, even one that's untapped or one you already control" (its ruling). Bot1 casts
+# Llanowar Elves on turn 1 (Forest) and on turn 7 casts Song-Mad Treachery on it: Bot1 already controls it, so nothing changes
+# hands, but it is untapped and gains haste (CR 613.1b, 702.10), and it attacks Bot2 for 1. Bot2 has no creature, so the attack
+# lands. The Elves stays Bot1's, and it is tapped from attacking when turn 8 begins (Bot1 untaps on turn 9).
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Llanowar Elves
+Song-Mad Treachery
+Mountain
+Mountain
+Mountain
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Song-Mad Treachery.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot1.Battlefield = Mox Ruby; Forest; Mountain; Mountain; Mountain; Llanowar Elves
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Graveyard = Song-Mad Treachery
+Bot2.Life = 19

@@ -1,0 +1,56 @@
+# Song-Mad Treachery: "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of
+# turn." (CR 613.1b, 611.2a, 702.10). Bot2's Llanowar Elves is untapped on Bot1's turn 7, so Bot1 takes it, untaps it (a no-op
+# here), and it gains haste: it attacks Bot2 for 1 on the turn it came under Bot1's control (CR 302.6).
+# When the turn ends the control effect ends (CR 514.2): the Elves is Bot2's again, and Bot2's untap step on turn 8 untaps it.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Song-Mad Treachery
+Mountain x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Song-Mad Treachery.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Turn = 8
+Bot1.Battlefield = Mox Ruby; Mountain; Mountain; Mountain; Mountain
+Bot1.Graveyard = Song-Mad Treachery
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Life = 19
