@@ -1,0 +1,49 @@
+# Rapid Augmenter on the battlefield, then Reanimate returns Grizzly Bears (base power 2). The Bears were not cast, so the
+# Augmenter's second ability counts them: one +1/+1 counter, and the Augmenter can't be blocked this turn. The first ability needs base
+# power 1, so the Bears get no haste (CR 603.6a).
+
+[Bot1 Deck]
+Island
+Mountain
+Mox Jet
+Swamp
+Entomb
+Reanimate
+Rapid Augmenter
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rapid Augmenter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Rapid Augmenter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Rapid Augmenter.Power = 2
+Bot1.Battlefield.Rapid Augmenter.Keywords = Haste
