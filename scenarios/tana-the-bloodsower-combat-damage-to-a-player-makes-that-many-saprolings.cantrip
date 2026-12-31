@@ -1,0 +1,42 @@
+# Tana, the Bloodsower: "Whenever Tana deals combat damage to a player, create that many 1/1 green Saproling creature tokens."
+# On turn 1 Bot1 casts four Moxen and Tana with their mana. On turn 3 Tana attacks Bot2, who has no creatures, and deals 2 combat
+# damage: Bot2 goes to 18 and Bot1 creates two 1/1 green Saproling tokens, not one.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Tana, the Bloodsower
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tana, the Bloodsower.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tana, the Bloodsower > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Saproling Token; Saproling Token; Tana, the Bloodsower
+Bot1.Battlefield.Saproling Token#1.Colors = Green
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Saproling Token#1.Toughness = 1
+Bot1.Battlefield.Saproling Token#2.Colors = Green
+Bot1.Battlefield.Saproling Token#2.Power = 1
