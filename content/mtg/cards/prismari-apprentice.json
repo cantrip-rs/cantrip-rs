@@ -1,0 +1,8 @@
+{
+  "name": "Prismari Apprentice",
+  "manaCost": "{U}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature can't be blocked this turn. If that spell has mana value 5 or greater, put a +1/+1 counter on this creature."
+}
