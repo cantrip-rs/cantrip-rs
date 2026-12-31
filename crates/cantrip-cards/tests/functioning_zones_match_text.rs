@@ -180,6 +180,8 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
         if !put_into.contains(zone)
             && (text.contains(&format!("this card from {words}")) || text.contains(&format!("this card is in {words}"))
                 || text.contains(&format!("this creature is in {words}"))
+                // CR 113.6b: it says it can be cast from there (Sproutback Trudge).
+                || text.contains(&format!("cast this creature from {words}"))
                 || zone == ZoneKind::Exile
                     && ["if this card is exiled", "if this card is suspended", "from this card while it's exiled"].iter().any(|w| text.contains(w)))
         {
@@ -224,6 +226,7 @@ fn the_reader_reads_the_printed_forms() {
         ("Whenever you cast a spell, if it's the second creature spell you cast this turn, you may return this card from your graveyard to the battlefield.", "Vengevine", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if this card is in your graveyard, you may pay 1 life. If you do, return it to your hand.", "Master of Death", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if Firemane Angel is in your graveyard or on the battlefield, you may gain 1 life.", "Firemane Angel", ZoneKinds(IN_A_GRAVEYARD.0 | ON_THE_BATTLEFIELD.0)),
+        ("At the beginning of your end step, if you gained life this turn, you may cast this creature from your graveyard.", "Sproutback Trudge", IN_A_GRAVEYARD),
         // Another object on the battlefield is no zone of this one's.
         ("At the beginning of your upkeep, if your commander is on the battlefield or if this card is in your graveyard, you gain 1 life.", "Test", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if Firemane Angel is in your graveyard, you may gain 1 life.", "Firemane Angel", IN_A_GRAVEYARD),
