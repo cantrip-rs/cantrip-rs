@@ -1,0 +1,46 @@
+# Departed Deckhand's {3}{U} ability (CR 602.2, 509.1b): on turn 3 Bot1 pays four mana for "Another target creature you control can't be
+# blocked this turn except by Spirits" on Grizzly Bears. Bot2's Memnite cannot block it, so Bot2 takes 2 (20 -> 18).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Departed Deckhand
+Grizzly Bears
+Island x25
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Departed Deckhand.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Departed Deckhand.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Grizzly Bears)
+[T4 Bot2.Main1]
+? Bot2.Life = 18

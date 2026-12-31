@@ -1,0 +1,53 @@
+# Departed Deckhand and the Memnite its ability chose can both be blocked by Spirits and by nothing else: Bot2's Soldier tokens can
+# block neither, its two Lantern Bearers block one each. The ability needs another creature, so the Deckhand can't choose itself.
+
+[Bot1 Deck]
+Gleemox x4
+Departed Deckhand
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Lantern Bearer x2
+Raise the Alarm
+Mountain x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Departed Deckhand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Lantern Bearer.Cast
+Bot2.Hand.Lantern Bearer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Raise the Alarm.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+! Bot1.Battlefield.Departed Deckhand.Activate(Bot1.Battlefield.Departed Deckhand)
+Bot1.Battlefield.Departed Deckhand.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Departed Deckhand > Bot2; Memnite > Bot2)
+! Bot2.Block(Soldier Token#1 > Departed Deckhand)
+! Bot2.Block(Soldier Token#1 > Memnite)
+Bot2.Block(Lantern Bearer#1 > Departed Deckhand; Lantern Bearer#2 > Memnite)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Graveyard = Lantern Bearer; Lantern Bearer; Raise the Alarm; Black Lotus; Black Lotus

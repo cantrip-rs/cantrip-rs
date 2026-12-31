@@ -1,0 +1,30 @@
+# Departed Deckhand "can't be blocked except by Spirits" (CR 509.1b): Bot2's Memnite (an untapped artifact creature, not a Spirit)
+# cannot block the Deckhand, so Bot2 takes its 2 damage (20 -> 18).
+
+[Bot1 Deck]
+Mox Sapphire
+Departed Deckhand
+Island x25
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Departed Deckhand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Departed Deckhand > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Departed Deckhand)
+[T4 Bot2.Main1]
+? Bot2.Life = 18

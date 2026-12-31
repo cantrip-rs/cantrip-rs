@@ -1,0 +1,31 @@
+# Departed Deckhand (CR 603.1, 701.21a): Bot2's Giant Growth targets it. The trigger goes on the stack above the spell and sacrifices it;
+# Giant Growth then has no creature to pump, so the 2/2 is in Bot1's graveyard, not on the battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Departed Deckhand
+Island x25
+
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Departed Deckhand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Departed Deckhand)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot1.Graveyard.Departed Deckhand.Power = 2
+? Bot1.Battlefield.Count = 2
+? Stack.Count = 0

@@ -1,0 +1,27 @@
+# Departed Deckhand is sacrificed when a spell targets it, not when an ability does: Bone Saw's equip ability targets it and it stays, a
+# 3/2 with the Saw on it.
+
+[Bot1 Deck]
+Black Lotus
+Departed Deckhand
+Bone Saw
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Bone Saw.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Departed Deckhand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bone Saw.Activate(Bot1.Battlefield.Departed Deckhand)
+? Stack.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Bone Saw; Departed Deckhand
+Bot1.Battlefield.Departed Deckhand.Power = 3
