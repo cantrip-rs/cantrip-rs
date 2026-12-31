@@ -1,0 +1,6 @@
+{
+  "name": "Soul's Majesty",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery",
+  "oracleText": "Draw cards equal to the power of target creature you control."
+}
