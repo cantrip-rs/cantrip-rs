@@ -12,11 +12,6 @@ fn other_modified_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, af
     other_creatures_you_control(q, source, affected, so_far) && is_modified_in_layers(q, affected)
 }
 
-/// "Target Aura or Equipment card from your graveyard" (CR 115.1, 303.4, 301.5).
-fn aura_or_equipment_card(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::subtype_card_in_your_graveyard(q, asker, t, &[Subtype::Aura, Subtype::Equipment])
-}
-
 pub static CARD: CardDef = CardDef {
     // "Other modified creatures you control have vigilance and trample." (CR 604.1)
     statics: &[static_ability(
@@ -31,6 +26,6 @@ pub static CARD: CardDef = CardDef {
         effects::return_first_target_to_hand,
         "Cosmo Memory — When Red XIII enters, return target Aura or Equipment card from your graveyard to your hand.",
     )
-    .targets(&[target(aura_or_equipment_card)])],
+    .targets(&[target(targets::aura_or_equipment_card_in_your_graveyard)])],
     ..oracle::RED_XIII_PROUD_WARRIOR
 };
