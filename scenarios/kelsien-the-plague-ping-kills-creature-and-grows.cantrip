@@ -1,0 +1,59 @@
+# Kelsien, the Plague ({R}{W}{B}, 2/2, haste): "{T}: Kelsien deals 1 damage to target creature you don't control. When that creature
+# dies this turn, you get an experience counter." Kelsien gets +1/+1 for each experience counter its controller has. Turn 1 Bot1 casts
+# Kelsien with three Moxen (R, W, B). Turn 3 Kelsien pings Bot2's Llanowar Elves (1/1): it dies, Bot1 gets an experience counter, and
+# Kelsien is 3/3 (CR 603.7a, 122.1, 613.4c).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Kelsien, the Plague
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kelsien, the Plague.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kelsien, the Plague.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Llanowar Elves
+? Bot1.Battlefield.Kelsien, the Plague.Power = 3
+? Bot1.Battlefield.Kelsien, the Plague.Toughness = 3
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Kelsien, the Plague.Power = 3
+Bot1.Battlefield.Kelsien, the Plague.Toughness = 3

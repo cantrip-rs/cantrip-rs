@@ -1,0 +1,55 @@
+# Kelsien, the Plague: its 1 damage to Bot2's Ornithopter (0/2) does not kill it, so the "dies this turn" trigger never fires and Bot1
+# gets no experience counter. Kelsien stays 2/2 (CR 603.7a, 122.1, 613.4c). Ornithopter is still on the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Kelsien, the Plague
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kelsien, the Plague.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kelsien, the Plague.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Kelsien, the Plague.Power = 2
+? Bot1.Battlefield.Kelsien, the Plague.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Kelsien, the Plague.Keywords = Haste; Vigilance
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Kelsien, the Plague.Power = 2
+Bot1.Battlefield.Kelsien, the Plague.Toughness = 2
