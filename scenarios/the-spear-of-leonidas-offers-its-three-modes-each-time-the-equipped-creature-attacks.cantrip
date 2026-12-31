@@ -1,0 +1,62 @@
+# The Spear of Leonidas on a Memnite. Turn 3 Revelation with one card in hand (the ruling): it is discarded and two are drawn.
+# Turn 5 Summon: Phobos, a legendary 3/2 red Horse. Turn 7 Bull Rush: double strike, so the Memnite deals 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Memnite
+The Spear of Leonidas
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.The Spear of Leonidas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.The Spear of Leonidas.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 1
+Bot1.Attack(Memnite > Bot2)
+Bot1.Modes(Revelation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Hand.Count = 2
+? Bot1.Graveyard.Count = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Modes(Summon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phobos.Power = 3
+? Bot1.Battlefield.Phobos.Toughness = 2
+? Bot1.Battlefield.Phobos.Colors = Red
+? Bot1.Battlefield.Phobos.Types = Creature
+? Bot1.Battlefield.Phobos.Subtypes = Horse
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Modes(Bull Rush)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
