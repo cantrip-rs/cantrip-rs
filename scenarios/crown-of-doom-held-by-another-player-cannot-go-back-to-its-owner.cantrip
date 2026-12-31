@@ -1,0 +1,48 @@
+# Crown of Doom: "Target player other than this artifact's owner gains control of it." The limit is about its owner, not its
+# controller. Bot2 has been given Bot1's Crown and may not target Bot1, though Bot1 is an opponent; it may target Bot3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Crown of Doom
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crown of Doom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Crown of Doom.Activate(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Battlefield.Crown of Doom.Activate(Target: Bot1)
+Bot2.Battlefield.Crown of Doom.Activate(Target: Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot2.Battlefield = Mox Jet; Mox Ruby
+Bot3.Battlefield = Crown of Doom
