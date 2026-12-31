@@ -1,0 +1,36 @@
+# Shimmer Dragon: "Tap two untapped artifacts you control: Draw a card." Two Black Lotuses pay for the Dragon, so Mox Jet and Mox Ruby are the
+# only artifacts Bot1 controls: both are tapped for the ability, and Bot1 draws a card (10 cards in the library -> 9). It can't be paid again.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Mox Ruby
+Shimmer Dragon
+Island x2
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Shimmer Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Shimmer Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Shimmer Dragon.Activate(Cost: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Library.Count = 9

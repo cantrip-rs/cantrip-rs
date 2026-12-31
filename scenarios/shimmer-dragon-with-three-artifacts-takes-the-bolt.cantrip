@@ -1,0 +1,65 @@
+# Shimmer Dragon with three artifacts has no hexproof: the same Bolt that is refused with four artifacts is cast at it. Bot1 has
+# three Moxes and three Islands, so the Dragon is cast on turn 5 (six mana, one blue from Mox Sapphire, one from an Island).
+# Bot2 casts Lightning Bolt at it on turn 5 and deals 3 damage (it is a 5/6, so it survives). The Bolt is Bot2's card: Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Island
+Shimmer Dragon
+Island x10
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Shimmer Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Shimmer Dragon)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Shimmer Dragon.Damage = 3
+Bot2.Graveyard = Lightning Bolt
+Bot2.Life = 20
