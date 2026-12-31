@@ -1,0 +1,39 @@
+# Tivash, Gloom Summoner (CR 603.4): "if you gained life this turn". Tivash's lifelink gains 4 on turn 3, so the ability triggers in that
+# end step and Bot1 declines to pay. On turn 5 Tivash stays home, and the life gained on turn 3 does not count: nothing triggers.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Tivash, Gloom Summoner
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tivash, Gloom Summoner.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tivash, Gloom Summoner > Bot2)
+[T3 Bot1.End]
+? Bot1.Life = 24
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 24
+Bot1.Battlefield.Demon Token = (absent)
