@@ -7651,6 +7651,17 @@ pub fn exile_all_graveyards(g: &mut dyn Game) {
     g.exile_all(&cards);
 }
 
+/// "Target player exiles a card from their graveyard" (CR 608.2b, 608.2d, 701.13a): the first target, if still legal, chooses
+/// exactly one card of their own graveyard as the ability resolves - the chooser is that player, not the controller - and it is
+/// exiled; with an empty graveyard nothing is. Merrow Bonegnawer and Relic of Progenitus print it.
+pub fn target_player_exiles_a_card_from_their_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let graveyard = g.state().graveyard_cards(player).collect();
+    let chosen = crate::choose::select(g, player, item.object, Purpose::Exile, graveyard, crate::select::cards(crate::select::exactly(1)))?;
+    g.exile_all(&chosen);
+    Ok(())
+}
+
 /// "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn." (CR 613.1b,
 /// 611.2a, 702.10): the resolving spell's first target, if it is still legal (CR 608.2b), which it returns. Act of Treason
 /// and Vengeful Possession print it (Threaten untaps first: `untap_gain_control_and_haste`); one the caster already controls is
