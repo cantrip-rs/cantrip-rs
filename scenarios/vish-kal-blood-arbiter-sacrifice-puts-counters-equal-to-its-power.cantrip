@@ -1,0 +1,72 @@
+# Vish Kal, Blood Arbiter (5/5 flying, lifelink). Bot1 casts Vish Kal on turn 9 with seven Gleemox (W, B, B and four more) and sacrifices
+# two Memnites (power 1 each) to its first ability: one counter, then two, so Vish Kal is a 7/7; an Ornithopter (power 0) adds none. A Gleemox is a noncreature artifact, so
+# it is refused as the sacrifice (the Choose line). Bot2 has no plays but Islands.
+[Bot1 Deck]
+Vish Kal, Blood Arbiter
+Memnite
+Memnite
+Ornithopter
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vish Kal, Blood Arbiter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Activate(Ability: #1)
+! Bot1.Choose(Gleemox)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vish Kal, Blood Arbiter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Activate(Ability: #1)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Activate(Ability: #1)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Power = 7
+Bot1.Battlefield.Vish Kal, Blood Arbiter.Toughness = 7
+Bot1.Graveyard = Ornithopter; Memnite; Memnite
