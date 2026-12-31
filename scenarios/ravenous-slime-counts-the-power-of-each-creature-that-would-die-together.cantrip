@@ -1,0 +1,49 @@
+# Ravenous Slime: Lightning Bolt on a Grizzly Bears makes it a 3/3. Pyroclasm would then destroy Bot2's other Grizzly Bears (2/2) and Memnite (1/1)
+# together: both are exiled, and the Slime gets 2 + 1 more counters, a 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Ravenous Slime
+Lightning Bolt
+Pyroclasm
+Mox Ruby
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Grizzly Bears x2
+Black Lotus
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ravenous Slime.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ravenous Slime.Power = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyroclasm.Cast
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Exile = Grizzly Bears; Grizzly Bears; Memnite
+Bot2.Graveyard = Black Lotus
+Bot1.Battlefield.Ravenous Slime.Power = 6
+Bot1.Battlefield.Ravenous Slime.Toughness = 6
