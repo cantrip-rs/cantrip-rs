@@ -1,0 +1,39 @@
+# Luxa River Shrine's second ability ("{T}: You gain 2 life. Activate only if there are three or more brick counters on this artifact.") is
+# refused (`!`) with no brick counters: the Shrine is untapped but has no counters. Its first ability is refused too, with all three moxen
+# already spent on the Shrine and `Mana: short`, so nothing is gained and nothing is tapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Luxa River Shrine
+Forest x13
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Luxa River Shrine.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Battlefield.Luxa River Shrine.Activate(Ability: gain 2 life)
+! Bot1.Battlefield.Luxa River Shrine.Activate(Ability: gain 1 life; Mana: short)
+? Bot1.Battlefield.Luxa River Shrine.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Luxa River Shrine.Tapped = false
+Bot1.Battlefield.Luxa River Shrine.Counters.Brick = (absent)
+Bot1.Life = 20

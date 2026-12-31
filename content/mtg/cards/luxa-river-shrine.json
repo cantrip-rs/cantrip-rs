@@ -1,0 +1,6 @@
+{
+  "name": "Luxa River Shrine",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: You gain 1 life. Put a brick counter on this artifact.\n{T}: You gain 2 life. Activate only if there are three or more brick counters on this artifact."
+}
