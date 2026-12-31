@@ -2,11 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{fight, targets};
 use cantrip_oracle as oracle;
 
-/// "Target planeswalker you control" (CR 115.1): a planeswalker on the battlefield under the caster's control.
-fn planeswalker_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if q.controller(id) == asker.controller && (targets::PERMANENT.filter)(q, asker, t) && q.chars(id).is(CardType::Planeswalker))
-}
-
 /// "Target planeswalker you control deals damage equal to its loyalty to target creature or planeswalker an opponent
 /// controls." (CR 120.3, 306.5b, 609.7.) One-sided, the planeswalker the source. Its loyalty is the loyalty counters on it as
 /// the spell resolves (CR 608.2c); if either target is illegal then no damage is dealt (CR 608.2b). A planeswalker with no
@@ -25,7 +20,7 @@ static MODAL: ModalDef = modes(&[
         targets::CREATURE_OR_PLANESWALKER_AN_OPPONENT_CONTROLS.labelled("Creature or planeswalker an opponent controls to be dealt that damage"),
     ]),
     mode(loyalty_bite, "Target planeswalker you control deals damage equal to its loyalty to target creature or planeswalker an opponent controls.").targets(&[
-        target(planeswalker_you_control).labelled("Planeswalker you control to deal damage equal to its loyalty"),
+        targets::PLANESWALKER_YOU_CONTROL.labelled("Planeswalker you control to deal damage equal to its loyalty"),
         targets::CREATURE_OR_PLANESWALKER_AN_OPPONENT_CONTROLS.labelled("Creature or planeswalker an opponent controls to be dealt that damage"),
     ]),
 ]);

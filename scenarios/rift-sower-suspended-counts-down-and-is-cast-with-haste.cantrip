@@ -1,0 +1,25 @@
+# Rift Sower, Suspend 2-{G} (CR 702.62a): suspended on turn 1 off a Mox with two time counters, one comes off at turn 3's
+# upkeep and the last at turn 5's, when it is cast without paying its mana cost, with haste.
+
+[Bot1 Deck]
+Mox Emerald
+Rift Sower
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rift Sower.Suspend
+? Bot1.Exile.Rift Sower.Counters.Time = 2
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rift Sower.Keywords = Haste; Suspend
+Exile.Count = 0

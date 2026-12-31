@@ -1,0 +1,6 @@
+{
+  "name": "Infernal Reckoning",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Exile target colorless creature. You gain life equal to its power."
+}

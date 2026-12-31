@@ -1,0 +1,6 @@
+{
+  "name": "Last Rites",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Discard any number of cards. Target player reveals their hand, then you choose a nonland card from it for each card discarded this way. That player discards those cards."
+}

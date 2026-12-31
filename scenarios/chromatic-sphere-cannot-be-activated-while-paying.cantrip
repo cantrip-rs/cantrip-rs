@@ -1,0 +1,36 @@
+# Not a mana ability: with one Mox Jet untapped beside the Sphere, a {G} spell cannot be cast - the Sphere could not be
+# activated while paying. Activated first, it pays.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Chromatic Sphere
+Llanowar Elves
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chromatic Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Llanowar Elves.Cast(Mana: short)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Chromatic Sphere.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3

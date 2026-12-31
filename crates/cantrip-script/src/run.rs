@@ -2257,6 +2257,10 @@ impl<'s> Run<'s> {
                 Answer::Modes(modes.into_iter().take(*count as usize).collect())
             }
             RequestKind::ChooseNumber { least, .. } => Answer::Announce(*least),
+            // Targets an effect demands something of (CR 601.2c): the first the rules let be taken one after another.
+            RequestKind::ChooseTarget { obliged: Some(_), .. } | RequestKind::ChooseDividedTargets { obliged: Some(_), .. } => {
+                cantrip_engine::first_obliged_answer(&self.game, request).unwrap_or(Answer::Targets(Vec::new()))
+            }
             // The fewest it takes; for a slot whose targets together are judged ("with total mana value X or less"), the first
             // of them that its rule allows together.
             RequestKind::ChooseTarget { source, candidates, least, together, .. } if together.is_some() => Answer::Targets(
@@ -3036,7 +3040,7 @@ impl<'s> Run<'s> {
                     return fail(format!("line {line} says {text} must not be a division the question accepts, but it is"));
                 }
             }
-            RequestKind::ChooseTarget { candidates, least, count, .. } => {
+            RequestKind::ChooseTarget { candidates, least, count, obliged, .. } => {
                 // `! Bot1.Target(Count: 2)`: the question does not take that many targets (CR 601.2c), though it has the
                 // candidates for it; `Count: 0` is choosing none.
                 if let Some(wanted) = action.named("Count") {
@@ -3056,8 +3060,9 @@ impl<'s> Run<'s> {
                 let named: Vec<Option<Target>> = action.positional().map(|spec| self.target(action, spec.trim(), candidates)).collect::<R<_>>()?;
                 // A lone name that is a candidate is one answer too when the slot takes more than one target (`! Bot1.Target(A)` for
                 // "two target creatures"): too few, which the question must refuse.
-                let too_few = named.len() == 1 && *least > 1;
-                if (named.len() > 1 || too_few) && named.iter().all(Option::is_some) {
+                // So it is where an effect demands another target of the set (CR 601.2c): "at least one Flagbearer".
+                let alone = named.len() == 1 && (*least > 1 || obliged.is_some());
+                if (named.len() > 1 || alone) && named.iter().all(Option::is_some) {
                     let repeated = named.iter().enumerate().any(|(i, t)| named[..i].contains(t));
                     if repeated
                         && let RequestKind::ChooseTarget { least, count, .. } = &request.kind

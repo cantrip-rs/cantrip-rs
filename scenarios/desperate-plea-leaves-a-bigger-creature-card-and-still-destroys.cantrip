@@ -1,0 +1,47 @@
+# Desperate Plea sacrificing Memnite (power 1) with Trained Armodon (power 3) in the graveyard: it stays there, and the
+# other mode still destroys Bot2's Grizzly Bears. The first mode's "if" is no targeting restriction.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Trained Armodon
+Memnite
+Lightning Bolt
+Desperate Plea
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Trained Armodon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Trained Armodon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Desperate Plea.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Trained Armodon = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard = Grizzly Bears; Black Lotus

@@ -217,7 +217,7 @@ fn choose_copy_of_one_of(
             optional: false,
             least: 1,
             count: 1,
-            any_number: false,
+            any_number: false, obliged: None,
         };
         match g.ask(controller, ask)? {
             Answer::Targets(t) => t.first().and_then(|t| t.object()).unwrap_or(candidates[0]),
