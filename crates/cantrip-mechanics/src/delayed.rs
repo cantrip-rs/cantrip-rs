@@ -304,7 +304,8 @@ pub fn watch_for_the_next<const ABILITY: u8>(g: &mut dyn Game, item: &StackItem)
 /// the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else." (CR 603.7c, 614.1a, 400.7): the
 /// delayed exile (the card's delayed ability 0, `exile_subject`) and the replacement belong to the effect, not to abilities of the
 /// creature, and end with that object. The target gone (CR 608.2b), or the card not on the battlefield afterwards, nothing more
-/// happens. Whip of Erebos and Gruesome Encore print it.
+/// happens. Whip of Erebos, Gruesome Encore and Moira and
+/// Teshar print it.
 pub fn return_first_target_with_haste_until_the_next_end_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
     let returned = g.put_onto_battlefield(card, item.controller, false)?;
