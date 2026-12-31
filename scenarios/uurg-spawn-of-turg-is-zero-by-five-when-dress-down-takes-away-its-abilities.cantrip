@@ -1,0 +1,65 @@
+# Uurg, Spawn of Turg: its power is the number of land cards in Bot1's graveyard, with printed toughness 5 (CR 208.2a, 604.3). With no land
+# card there it is a 0/5. Bot2's Dress Down ("Creatures lose all abilities", CR 613.1f) on turn 4 removes that characteristic-defining
+# ability, so Uurg becomes its lost values, 0 power and 5 toughness (CR 208.5). It stays on the battlefield: toughness 5 is above zero.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Uurg, Spawn of Turg
+Forest
+Swamp
+Mountain
+Forest x8
+
+[Bot2 Deck]
+Island
+Island
+Dress Down
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Uurg, Spawn of Turg.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Uurg, Spawn of Turg.Power = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dress Down.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot1.Battlefield.Uurg, Spawn of Turg.Power = 0
+Bot1.Battlefield.Uurg, Spawn of Turg.Toughness = 5
