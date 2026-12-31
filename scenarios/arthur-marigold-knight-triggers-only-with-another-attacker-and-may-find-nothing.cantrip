@@ -1,0 +1,50 @@
+# "Whenever Arthur and at least one other creature attack": Memnite and Ornithopter attacking without Arthur trigger nothing on turn 3, and
+# neither does Arthur alone on turn 5. On turn 7 Arthur attacks with Memnite and Bot1 puts no creature card onto the battlefield, though
+# Hill Giant is among the six: nothing enters, and all six cards stay in the library.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Arthur, Marigold Knight
+Memnite
+Ornithopter
+Island
+Island x3
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Arthur, Marigold Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Arthur, Marigold Knight > Bot2)
+? Stack.Count = 0
+[T7 Bot1.DeclareAttackers]
+? Bot1.Library.Count = 21
+Bot1.Attack(Arthur, Marigold Knight > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Arthur, Marigold Knight; Gleemox; Gleemox; Memnite; Ornithopter
+Bot1.Library.Count = 21
+Bot2.Life = 10
