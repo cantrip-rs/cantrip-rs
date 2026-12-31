@@ -1,0 +1,11 @@
+{
+  "name": "Crackling Drake",
+  "manaCost": "{U}{U}{R}{R}",
+  "type": "Creature — Drake",
+  "power": "*",
+  "toughness": 4,
+  "oracleText": "Flying\nCrackling Drake's power is equal to the total number of instant and sorcery cards you own in exile and in your graveyard.\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

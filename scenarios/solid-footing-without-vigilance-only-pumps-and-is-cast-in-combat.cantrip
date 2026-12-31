@@ -1,0 +1,34 @@
+# Darksteel Myr (0/1, no vigilance) deals 1, its power after +1/+1, not 2; flash: the Aura is cast after blockers.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Darksteel Myr
+Solid Footing
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Darksteel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Darksteel Myr > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Solid Footing.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Darksteel Myr.Toughness = 2

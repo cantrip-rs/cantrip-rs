@@ -1,0 +1,8 @@
+{
+  "name": "Treasonous Ogre",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Ogre Shaman",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)\nPay 3 life: Add {R}."
+}

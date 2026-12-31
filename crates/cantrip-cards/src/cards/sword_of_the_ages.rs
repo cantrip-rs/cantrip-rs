@@ -5,6 +5,11 @@ use cantrip_oracle as oracle;
 /// Where the part that sacrifices the creatures is among the cost's: after {T} and "Sacrifice this artifact".
 const SACRIFICED: usize = 2;
 
+/// "Any number of creatures you control" beside "this artifact" (CR 118.3): a Sword that is a creature is sacrificed as this artifact.
+fn creature_besides_this(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    id != asker.source && targets::filters::creature(q, asker, id)
+}
+
 /// The sacrificed creatures' total power is read as they last existed (CR 608.2h); negative
 /// powers contribute to the sum before it is clamped to zero (CR 107.1b). The source itself, which
 /// the cost sacrificed (the ability's object, a copy's too), counts if it was a creature when sacrificed. Keep the first arrivals before dealing damage,
@@ -29,7 +34,7 @@ fn damage_then_exile(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
 pub static CARD: CardDef = CardDef {
     enters: Some(mana::enters_tapped),
     abilities: &[ability(
-        TAP.and(SACRIFICE_THIS).and(measured(&pay::chosen::SACRIFICE, targets::filters::creature)),
+        TAP.and(SACRIFICE_THIS.along_with(measured(&pay::chosen::SACRIFICE, creature_besides_this))),
         damage_then_exile,
         "{T}, Sacrifice this artifact and any number of creatures you control: This artifact deals X damage to any target, where X is the total power of the creatures sacrificed this way, then exile this artifact and those creature cards.",
     ).targets(&[targets::ANY])],

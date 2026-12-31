@@ -1,0 +1,6 @@
+{
+  "name": "Dryad's Favor",
+  "manaCost": "{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has forestwalk. (It can't be blocked as long as defending player controls a Forest.)"
+}

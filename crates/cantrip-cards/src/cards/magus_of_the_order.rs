@@ -27,7 +27,7 @@ fn search_green_creature_to_battlefield(g: &mut dyn Game, item: &StackItem) -> R
 
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(
-        cost("{G}, {T}").and(SACRIFICE_THIS).and(sacrifice(1, another_green_creature)),
+        cost("{G}, {T}").and(SACRIFICE_THIS.along_with(sacrifice(1, another_green_creature))),
         search_green_creature_to_battlefield,
         "{G}, {T}, Sacrifice this creature and another green creature: Search your library for a green creature card, put it onto the battlefield, then shuffle.",
     )],

@@ -1,0 +1,6 @@
+{
+  "name": "Fade Away",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "For each creature, its controller sacrifices a permanent of their choice unless they pay {1}."
+}

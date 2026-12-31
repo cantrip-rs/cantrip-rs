@@ -1,0 +1,6 @@
+{
+  "name": "Essence Harvest",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player loses X life and you gain X life, where X is the greatest power among creatures you control."
+}

@@ -1,0 +1,49 @@
+# Achilles Davenport: "Freerunning {U}{B}" after Bot1's Hired Poisoner (an Assassin) dealt combat damage (CR 702.173a); refused
+# before. "Other Assassins you control get +1/+1": the Poisoner is 2/2, Achilles stays 3/3, Bot2's Poisoner stays 1/1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Hired Poisoner
+Achilles Davenport
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Hired Poisoner
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Hired Poisoner.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Achilles Davenport.Cast(Ability: Freerunning)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Achilles Davenport.Cast(Ability: Freerunning)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Achilles Davenport.Power = 3
+Bot1.Battlefield.Achilles Davenport.Keywords = Menace
+Bot1.Battlefield.Hired Poisoner.Power = 2
+Bot1.Battlefield.Hired Poisoner.Toughness = 2
+Bot2.Battlefield.Hired Poisoner.Power = 1

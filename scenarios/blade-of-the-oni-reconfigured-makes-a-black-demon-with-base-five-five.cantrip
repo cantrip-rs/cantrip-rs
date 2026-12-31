@@ -1,0 +1,88 @@
+# Blade of the Oni reconfigured onto Grizzly Bears stops being a creature (CR 702.151b) and gives the Bears base 5/5 (layer 7b),
+# menace and black Demon besides green Bear (CR 613.1d-g): Giant Growth still adds +3/+3 on top. A lone blocker is refused.
+# It unattaches again as a creature with its own menace.
+
+[Bot1 Deck]
+Blade of the Oni
+Grizzly Bears
+Mox Jet
+Mox Emerald
+Mox Pearl
+Black Lotus
+Black Lotus
+Giant Growth
+Swamp x20
+
+[Bot2 Deck]
+Hill Giant
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blade of the Oni.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Blade of the Oni.Activate(Grizzly Bears; Ability: Attach)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+? Bot1.Battlefield.Grizzly Bears.Keywords = Menace
+? Bot1.Battlefield.Grizzly Bears.Colors = Black; Green
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Demon
+? Bot1.Battlefield.Blade of the Oni.Types = Artifact
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 8
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Hill Giant > Grizzly Bears)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blade of the Oni.Activate(Ability: Unattach)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear
+Bot1.Battlefield.Grizzly Bears.Colors = Green
+Bot1.Battlefield.Blade of the Oni.Power = 3
+Bot1.Battlefield.Blade of the Oni.Toughness = 1
+Bot1.Battlefield.Blade of the Oni.Keywords = Menace
+Bot1.Battlefield.Blade of the Oni.Subtypes = Demon; Equipment

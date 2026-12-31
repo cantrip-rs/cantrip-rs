@@ -2257,6 +2257,10 @@ impl<'s> Run<'s> {
                 Answer::Modes(modes.into_iter().take(*count as usize).collect())
             }
             RequestKind::ChooseNumber { least, .. } => Answer::Announce(*least),
+            // Targets an effect demands something of (CR 601.2c): the first the rules let be taken one after another.
+            RequestKind::ChooseTarget { obliged: Some(_), .. } | RequestKind::ChooseDividedTargets { obliged: Some(_), .. } => {
+                cantrip_engine::first_obliged_answer(&self.game, request).unwrap_or(Answer::Targets(Vec::new()))
+            }
             // The fewest it takes; for a slot whose targets together are judged ("with total mana value X or less"), the first
             // of them that its rule allows together.
             RequestKind::ChooseTarget { source, candidates, least, together, .. } if together.is_some() => Answer::Targets(
@@ -2981,6 +2985,9 @@ impl<'s> Run<'s> {
                 // A mode named by its text that the question does not have at all is not offered, which is what the line
                 // says (a fused cast over a mana-value limit, `! Bot1.Modes(Fuse)`) - but only a mode the source could
                 // offer somewhere (`modes_the_source_could_offer`): a name it never could is a typo, and fails.
+                if action.named("By").is_some() {
+                    return fail(format!("line {line}: By: says which of two alike a mode chosen is; a refused one is named by its text alone"));
+                }
                 let mut absent = false;
                 let could = modes_the_source_could_offer(&self.game, *source);
                 for spec in action.positional() {
@@ -3036,7 +3043,7 @@ impl<'s> Run<'s> {
                     return fail(format!("line {line} says {text} must not be a division the question accepts, but it is"));
                 }
             }
-            RequestKind::ChooseTarget { candidates, least, count, .. } => {
+            RequestKind::ChooseTarget { candidates, least, count, obliged, .. } => {
                 // `! Bot1.Target(Count: 2)`: the question does not take that many targets (CR 601.2c), though it has the
                 // candidates for it; `Count: 0` is choosing none.
                 if let Some(wanted) = action.named("Count") {
@@ -3056,8 +3063,9 @@ impl<'s> Run<'s> {
                 let named: Vec<Option<Target>> = action.positional().map(|spec| self.target(action, spec.trim(), candidates)).collect::<R<_>>()?;
                 // A lone name that is a candidate is one answer too when the slot takes more than one target (`! Bot1.Target(A)` for
                 // "two target creatures"): too few, which the question must refuse.
-                let too_few = named.len() == 1 && *least > 1;
-                if (named.len() > 1 || too_few) && named.iter().all(Option::is_some) {
+                // So it is where an effect demands another target of the set (CR 601.2c): "at least one Flagbearer".
+                let alone = named.len() == 1 && (*least > 1 || obliged.is_some());
+                if (named.len() > 1 || alone) && named.iter().all(Option::is_some) {
                     let repeated = named.iter().enumerate().any(|(i, t)| named[..i].contains(t));
                     if repeated
                         && let RequestKind::ChooseTarget { least, count, .. } = &request.kind
@@ -3390,11 +3398,20 @@ impl<'s> Run<'s> {
 
     fn modes(&self, step: &ActionStep, modes: &[Label], eligible: &[u8], count: u8, most: u8) -> R<Answer> {
         let mut chosen = Vec::new();
+        // `By: As Foretold#2`: the mode that permanent gives, where several give the same (`Label::GivenBy`).
+        let given = match step.named("By") {
+            Some(giver) => {
+                let givers: Vec<ObjectId> = modes.iter().filter_map(|m| if let Label::GivenBy(by, _) = m { Some(*by) } else { None }).collect();
+                Some(self.objects(step, giver, &givers)?)
+            }
+            None => None,
+        };
+        let by_the_named = |m: &Label| given.as_ref().is_none_or(|named| matches!(m, Label::GivenBy(by, _) if named.contains(by)));
         // `Modes()` chooses none, where none may be chosen (CR 700.2i).
         for spec in step.positional().filter(|s| !s.trim().is_empty()) {
             let index = match spec.trim().parse::<usize>() {
                 Ok(n) if n >= 1 => n - 1,
-                _ => match modes.iter().position(|m| label_text_in(self.game.cards, m).to_lowercase().contains(&spec.trim().to_lowercase())) {
+                _ => match modes.iter().position(|m| by_the_named(m) && label_text_in(self.game.cards, m).to_lowercase().contains(&spec.trim().to_lowercase())) {
                     Some(i) => i,
                     None => return fail(format!("line {}: no mode reads \"{spec}\"", step.line)),
                 },
@@ -3873,10 +3890,22 @@ impl<'s> Run<'s> {
                     text.to_lowercase().contains(&needle)
                 });
             }
-        } else if kind == ActionKind::CastSpell && !every_cost {
+        } else if kind == ActionKind::CastSpell && !every_cost && step.named("By").is_none() {
             // A cast named without its way is the card's for its mana cost: by the rules or a permission, not for an
             // alternative cost another object gives nor by a way a permanent gives (which say themselves).
             offered.retain(|o| o.index == 0 && o.paid_by.is_none() && !o.granted_by.is_some_and(|by| g.cards.get(by.ability.card).permanent_way(by.ability).is_some()));
+        }
+        // `By: As Foretold#2`: by that permanent's permission, or for the alternative cost it gives, where several give the same.
+        if let Some(giver) = step.named("By") {
+            let all: Vec<ObjectId> = (0..g.state.objects.len()).map(|i| ObjectId(i as u32)).collect();
+            let named = self.objects(step, giver, &all)?;
+            if named.is_empty() && every_cost {
+                return fail(format!("line {}: {} proves nothing: nothing is named {giver}", step.line, step.text));
+            }
+            let by_the_named = |by: Option<Grant>| by.is_some_and(|by| named.contains(&by.object));
+            // The cost it gives before the permission: a free cast off the library's top may be by one copy and paid by another.
+            let pays = offered.iter().any(|o| by_the_named(o.paid_by));
+            offered.retain(|o| by_the_named(if pays { o.paid_by } else { o.granted_by }));
         }
         // A refused `Activate(Color: Green)` is offered only where green is among the colors the ability may add; a
         // refused `Activate(Color: Colorless)`, only where colorless is among the mana it may add.
@@ -4083,15 +4112,15 @@ fn times_of(step: &ActionStep) -> R<Option<u32>> {
     }
 }
 
-/// Whether two lines name the same cast or activation: the verb, the card, its zone, which copy of it and the `Ability:`
-/// way it is cast or activated (the X, kicks and targets aside).
+/// Whether two lines name the same cast or activation: the verb, the card, its zone, which copy of it, the `Ability:`
+/// way it is cast or activated and whose that is, `By:` (the X, kicks and targets aside).
 fn same_cast(a: &ActionStep, b: &ActionStep) -> bool {
     let same = |x: Option<&str>, y: Option<&str>| match (x, y) {
         (Some(x), Some(y)) => x.trim().eq_ignore_ascii_case(y.trim()),
         (None, None) => true,
         _ => false,
     };
-    a.verb == b.verb && a.zone == b.zone && a.copy == b.copy && same(a.card.as_deref(), b.card.as_deref()) && same(a.named("Ability"), b.named("Ability"))
+    a.verb == b.verb && a.zone == b.zone && a.copy == b.copy && same(a.card.as_deref(), b.card.as_deref()) && same(a.named("Ability"), b.named("Ability")) && same(a.named("By"), b.named("By"))
 }
 
 /// The number a line announces: its `X:`, else its `Kicked:`.

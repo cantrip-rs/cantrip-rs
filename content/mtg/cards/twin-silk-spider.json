@@ -1,0 +1,11 @@
+{
+  "name": "Twin-Silk Spider",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Spider",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Reach\nWhen this creature enters, create a 1/2 green Spider creature token with reach.",
+  "keywords": [
+    "Reach"
+  ]
+}

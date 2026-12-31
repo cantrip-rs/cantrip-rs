@@ -1,0 +1,6 @@
+{
+  "name": "Blow Your House Down",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Up to three target creatures can't block this turn. Destroy any of them that are Walls."
+}

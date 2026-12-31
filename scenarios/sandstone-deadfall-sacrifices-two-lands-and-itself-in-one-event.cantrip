@@ -1,0 +1,39 @@
+# Sandstone Deadfall: "Sacrifice two lands and this artifact" is one sacrifice of three permanents (CR 701.21a, 603.2c): Nefarious
+# Imp's "whenever one or more permanents you control leave the battlefield" triggers once.
+
+[Bot1 Deck]
+Black Lotus x2
+Sandstone Deadfall
+Nefarious Imp
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Sandstone Deadfall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nefarious Imp.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Sandstone Deadfall.Activate(Bot2.Battlefield.Memnite)
+Bot1.Choose(Plains#1; Plains#2)
+? Stack.Count = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Nefarious Imp

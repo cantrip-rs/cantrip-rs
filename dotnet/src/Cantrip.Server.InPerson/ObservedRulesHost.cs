@@ -64,8 +64,8 @@ public sealed class ObservedRulesHost : IRulesHost
 
     public RulesStep Answer(int requestId, int seat, AnswerPayload answer) => Observed(_inner.Answer(requestId, seat, answer));
 
-    public SelectionVerdictView CheckSelection(int requestId, int seat, IReadOnlyList<ViewHandle> selected) =>
-        _inner.CheckSelection(requestId, seat, selected);
+    public SelectionVerdictView CheckSelection(int requestId, int seat, IReadOnlyList<ViewHandle> selected, IReadOnlyList<int> players) =>
+        _inner.CheckSelection(requestId, seat, selected, players);
 
     public BlockVerdictView CheckBlocks(int requestId, int seat, IReadOnlyList<BlockMessage> blocks) =>
         _inner.CheckBlocks(requestId, seat, blocks);

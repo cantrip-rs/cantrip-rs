@@ -139,11 +139,16 @@ fn each_candidate(
         }
         return true;
     }
-    let s = q.state();
-    let cx = &crate::resolve::Given { q, earlier, subject, slot_player, gift, x, data, text, chosen: None, members: cantrip_state::Span::default() };
+    let cx = &crate::resolve::Given { q, earlier, reads_earlier: Default::default(), subject, slot_player, gift, x, data, text, chosen: None, members: cantrip_state::Span::default() };
+    each_target(q.state(), asker, |t| !((spec.filter)(cx, asker, t) && cx.can_target(asker, t)) || visit(t))
+}
+
+/// Every object and player that may be a target at all of what `asker` is (CR 115.1, 115.5), whatever a slot asks for, in the order
+/// `target_candidates` keeps, to `visit`, until it returns false: false when it stopped.
+#[inline]
+pub(crate) fn each_target(s: &GameState, asker: &Asker, mut visit: impl FnMut(Target) -> bool) -> bool {
     for p in s.seats() {
-        let t = Target::Player(p);
-        if (spec.filter)(cx, asker, t) && cx.can_target(asker, t) && !visit(t) {
+        if !visit(Target::Player(p)) {
             return false;
         }
     }
@@ -160,20 +165,13 @@ fn each_candidate(
             if id == asker.source && (zone.is(ZoneKind::Stack) || asker.is_spell()) {
                 continue;
             }
-            let t = Target::Object(id);
-            if (spec.filter)(cx, asker, t) && cx.can_target(asker, t) && !visit(t) {
+            if !visit(Target::Object(id)) {
                 return false;
             }
         }
     }
     // Abilities on the stack (CR 115.1), oldest first.
-    for item in s.stack.iter().filter(|i| i.kind != StackKind::Spell) {
-        let t = Target::Ability(item.serial);
-        if (spec.filter)(cx, asker, t) && cx.can_target(asker, t) && !visit(t) {
-            return false;
-        }
-    }
-    true
+    s.stack.iter().filter(|i| i.kind != StackKind::Spell).all(|item| visit(Target::Ability(item.serial)))
 }
 
 /// Whether the targets are announced with the action (a single slot for one target), rather than asked slot by
@@ -291,11 +289,13 @@ pub(crate) fn targets_with_cast(cards: &CardTable, def: &'static CardDef) -> boo
 /// way gives it other targets than its own (`CardTable::targets_of_way`: awaken's land, CR 702.113b; cleave's wider words, CR
 /// 702.148a) is asked for them slot by slot, whatever its own are; and one with {X} in its mana cost chooses its target after X (CR 601.2b-c) where the mana value X gives it (CR 202.3e) decides what it
 /// may target (`layers::targeting_reads_mana_value`: Mistmeadow Skulk's protection). Nothing else announced before the targets
-/// changes what a spell is (its mana value, colors or types): the face it is cast as is its way's.
-pub(crate) fn targets_with_way(cx: &Cx, card: CardId, def: &'static CardDef, way: u8) -> bool {
+/// changes what a spell is (its mana value, colors or types): the face it is cast as is its way's. Nor are they while an effect says
+/// what `player` must choose and a card spliced onto it could choose it (`target_demands::wait_for_splice`).
+pub(crate) fn targets_with_way(cx: &Cx, player: PlayerId, card: CardId, def: &'static CardDef, way: u8) -> bool {
     cx.cards().targets_of_way(card, way).is_none()
         && targets_with_cast(cx.cards(), def)
         && !(def.cost.x > 0 && crate::layers::targeting_reads_mana_value(cx.cards(), cx.s(), &cx.g.log))
+        && !crate::target_demands::wait_for_splice(cx, player, def)
 }
 
 /// Fills in a spell option's targets, or checks that its modes and targets could be announced: a modal spell needs
@@ -372,9 +372,10 @@ pub(crate) fn choose_slots(cx: &mut Cx, player: PlayerId, source: ObjectId, abil
     choose_slots_after(cx, player, source, ability, specs, counted, paid, x, by, &[], 0)
 }
 
-/// Announce slots after a divided slot, preserving the earlier targets for filters that read them.
+/// `choose_slots` of slots numbered on from `first_spec`: those after a divided slot, whose targets are `earlier`, for the filters
+/// that read them, or a spliced card's, whose filters read no other text's. What was chosen before them is set on the item.
 #[allow(clippy::too_many_arguments)]
-fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Option<AbilityInstance>, specs: &[TargetSpec], counted: u32, paid: u32, x: Option<u32>, by: Option<Linked>, earlier: &[Target], first_spec: u8) -> R<(Vec<Target>, Vec<u8>)> {
+pub(crate) fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Option<AbilityInstance>, specs: &[TargetSpec], counted: u32, paid: u32, x: Option<u32>, by: Option<Linked>, earlier: &[Target], first_spec: u8) -> R<(Vec<Target>, Vec<u8>)> {
     let asker = Asker::asking(source, player, ability.map_or(Asking::Spell, Asking::Ability), by);
     let slots = crate::resolve::expand_specs(cx.s(), player, specs);
     let mut targets = earlier.to_vec();
@@ -386,13 +387,14 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: 
         // 601.2c: "if the gift was promised, instead choose ...", the gift announced before the targets (CR 702.174m).
         let spec = &spec.when_paid(paid).when_promised(ability.is_none() && cx.s().obj(source).gift.is_some());
         let before = targets.len();
+        let own_player = *slot_player;
         'slot: loop {
             // "Of an opponent's choice" (CR 601.7, 602.3): the opponent who chooses is decided first, and the slot's filter asks
             // about them ("they control", Preacher).
             let slot_player = if spec.opponent_chooses { Some(opponent_choosing(cx, &asker, spec, &targets, counted, x)?) } else { slot_player.or(modes_opponent) };
             let candidates = target_candidates_given(cx, &asker, spec, &targets, Target::None, slot_player, x);
-            let (candidates, together) = within_together(cx, &asker, spec, counted, candidates);
-            let (least, most) = spec.bounds(counted);
+            let (mut candidates, together) = within_together(cx, &asker, spec, counted, candidates);
+            let (mut least, most) = spec.bounds(counted);
             // Fewer legal targets than the slot's minimum is not a legal announcement (CR 601.2c, 602.2b): given up whole.
             if !enough_together(cx, &asker, &together, &candidates, least) {
                 return Err(Stop::Cancel);
@@ -421,6 +423,15 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: 
                 crate::takeback::paid(cx.g, from);
                 break 'slot;
             }
+            // What effects say must be among the targets their controller chooses (CR 601.2c): an "up to" slot may have none left.
+            let obliged = if spec.opponent_chooses {
+                None
+            } else {
+                crate::target_demands::narrow(cx, player, (first_spec + at, own_player), (&targets[start..], &of[start..]), &mut candidates, &mut least, most)
+            };
+            if candidates.is_empty() {
+                break 'slot;
+            }
             // No more than there are candidates to choose (CR 601.2c: each target is a different object or player).
             let count = most.min(cantrip_state::count_u32(candidates.len()));
             let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: spec.label, slot_player,
@@ -433,6 +444,7 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: 
                 // "Any number of targets" (CR 115.1d) is said so, not as "up to" the candidates there are.
                 any_number: spec.is_any_number(),
                 together,
+                obliged,
             };
             // "Of an opponent's choice" (CR 601.7, 602.3): that opponent chooses them, and can't take back the controller's
             // announcement.
@@ -526,6 +538,13 @@ pub(crate) enum Divided {
     Impossible,
 }
 
+/// The total `item`, a spell or activated ability being announced, divides (CR 601.2d): from the X announced or the game
+/// (`Divide::total_for`), or what its cost takes set it to (`PayRule::divides`), which it was announced with (`StackItem::counted`).
+pub(crate) fn divided_total(q: &dyn Query, divide: Divide, asker: &Asker, item: &StackItem) -> u32 {
+    let by_cost = item.kind == StackKind::Activated && matches!(q.card_table().ability(item.ability), AbilityDef::Activated(def) if def.cost.parts.sets_division());
+    divide.total_for(q, asker, if by_cost { item.counted } else { item.x })
+}
+
 /// The targets of a spell or activated ability being announced (the top of the stack) whose first slot divides a total
 /// (CR 601.2c-d, 602.2b): the total read as the division is announced, the slot's targets and their shares in one question,
 /// then the slots after it, which keep their own numbers and may reuse a target of the divided slot (CR 115.3). Set on the
@@ -534,7 +553,7 @@ pub(crate) enum Divided {
 pub(crate) fn announce_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, divide: Divide, specs: &[TargetSpec], item: &StackItem, counted: u32, by: Option<Linked>) -> R<(Vec<Target>, Vec<u8>)> {
     let x = announced_x(item);
     let ability = (!spell).then_some(AbilityInstance { ability: item.ability, acquisition: item.instance });
-    let total = divide.total_for(&*cx, &Asker::asking(source, player, ability.map_or(Asking::Spell, Asking::Ability), by), item.x);
+    let total = divided_total(&*cx, divide, &Asker::asking(source, player, ability.map_or(Asking::Spell, Asking::Ability), by), item);
     let mut targets = Vec::new();
     match ask_divided(cx, player, source, ability, &specs[0], total, false, x, true, by, None)? {
         Divided::Chosen(chosen, shares) => {
@@ -570,8 +589,12 @@ pub(crate) fn divided_slots(specs: &[TargetSpec], total: u32) -> Option<Vec<Targ
 
 /// Whether activating an ability that divides a total could be announced (CR 601.2c-d by way of 602.2b): its required slots
 /// have targets, and, where the total is read now and not from an X yet to be announced, it has something to give a target
-/// its slot requires. An X that comes to too little is taken back as it is announced.
+/// its slot requires, or its cost could set one that has (`PayRule::divides`). An X, or a choice of what pays the cost, that comes
+/// to too little is taken back as it is announced.
 pub(crate) fn divided_activation_possible(cx: &Cx, asker: &Asker, def: &ActivatedDef, divide: Divide) -> bool {
+    if def.cost.parts.sets_division() {
+        return slots_satisfiable(cx, asker, def.targets) && crate::cast::cost::can_set_division(cx, *asker, &def.cost);
+    }
     let announces_x = def.cost.mana.x > 0 || def.cost.parts.has_x() || !def.cost_choice.is_empty();
     slots_satisfiable(cx, asker, def.targets)
         && (announces_x || !def.targets.first().is_some_and(TargetSpec::required) || divide.total_for(cx, asker, 0) > 0)
@@ -589,13 +612,19 @@ pub(crate) fn ask_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, abili
         return Ok(if spec.required() { Divided::Impossible } else { Divided::Skipped });
     }
     let asker = Asker::asking(source, player, ability.map_or(Asking::Spell, Asking::Ability), by);
-    let candidates = target_candidates_given(cx, &asker, spec, &[], Target::None, None, x);
+    let mut candidates = target_candidates_given(cx, &asker, spec, &[], Target::None, None, x);
     if candidates.is_empty() {
         return Ok(if spec.min == 0 { Divided::Skipped } else { Divided::Impossible });
     }
     // 0 is no limit but the candidates: a slot counted by X (the total divided is X too) or of any number of targets.
     let max_targets = if spec.max >= TargetSpec::ANY_NUMBER { 0 } else { spec.max };
-    let ask = RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional: spec.min == 0, trigger };
+    // What effects say must be among the targets of a spell or an activated ability (CR 601.2c), not of a triggered ability.
+    let mut least = u32::from(spec.min > 0);
+    let obliged = if may_cancel { crate::target_demands::narrow(cx, player, (0, None), (&[], &[]), &mut candidates, &mut least, spec.max.min(total)) } else { None };
+    if candidates.is_empty() {
+        return Ok(Divided::Skipped);
+    }
+    let ask = RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional: least == 0, trigger, obliged };
     match cx.ask_core(player, ask, may_cancel)? {
         Answer::Divided(shares) if shares.is_empty() => Ok(Divided::Skipped),
         Answer::Divided(shares) => Ok(Divided::Chosen(

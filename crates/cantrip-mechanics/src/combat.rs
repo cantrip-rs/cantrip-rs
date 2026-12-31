@@ -269,7 +269,7 @@ pub fn choose_among(g: &mut dyn Game, you: PlayerId, source: ObjectId, candidate
                 optional: false,
                 least: 1,
                 count: 1,
-                any_number: false,
+                any_number: false, obliged: None,
             };
             match g.ask(you, ask)? {
                 Answer::Targets(t) => t.first().copied().or(Some(candidates[0])),
@@ -536,7 +536,7 @@ pub fn may_reselect_among(
         optional: true,
         least: 0,
         count: 1,
-        any_number: false,
+        any_number: false, obliged: None,
     };
     let Answer::Targets(chosen) = g.ask(item.controller, ask)? else { return Ok(()) };
     if let Some(&defender) = chosen.first() {

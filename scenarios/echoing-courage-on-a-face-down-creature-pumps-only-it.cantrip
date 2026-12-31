@@ -1,0 +1,43 @@
+# A face-down creature has no name, so it shares none with another face-down one (the 2018-03-16 ruling). Each player casts a
+# Willbender face down (a nameless 2/2); Echoing Courage on Bot2's pumps it alone.
+
+[Bot1 Deck]
+Black Lotus
+Willbender
+Black Lotus
+Echoing Courage
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Willbender
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Willbender.Cast(Ability: Morph)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Willbender.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Echoing Courage.Cast(Bot2.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield..Power = 2
+Bot1.Battlefield..Toughness = 2
+Bot2.Battlefield..Power = 4
+Bot2.Battlefield..Toughness = 4

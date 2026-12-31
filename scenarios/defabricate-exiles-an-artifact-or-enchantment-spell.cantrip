@@ -1,0 +1,55 @@
+# Defabricate, first mode: "Counter target artifact or enchantment spell. If that spell is countered this way, exile it
+# instead of putting it into its owner's graveyard." An instant on the stack is neither, so with only a Shock there the
+# spell can't be cast at all. A Memnite (artifact) and a Seal of Fire (enchantment) are each exiled.
+
+[Bot1 Deck]
+Gleemox x4
+Defabricate
+Defabricate
+Memnite
+Shock
+Seal of Fire
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Defabricate.Cast
+Bot1.Modes(Counter target artifact)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Defabricate.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Seal of Fire.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Defabricate.Cast
+Bot1.Modes(Counter target artifact)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Seal of Fire; Memnite
+Bot1.Graveyard = Defabricate; Shock; Defabricate
+Bot2.Life = 18

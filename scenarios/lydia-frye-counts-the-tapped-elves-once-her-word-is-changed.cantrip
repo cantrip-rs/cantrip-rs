@@ -1,0 +1,54 @@
+# Lydia Frye: "the number of tapped Assassins you control" read through a text change (CR 612): Artificial Evolution makes it Elf,
+# so Lydia (now a Human Elf) and two tapped Willow Elves are three and she surveils 3, where the printed word would give 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Lydia Frye
+Willow Elf
+Willow Elf
+Artificial Evolution
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Lydia Frye.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Willow Elf.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Willow Elf.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+[T7 Bot1.Main1]
+Bot1.Attack(Lydia Frye > Bot2; Willow Elf#1 > Bot2; Willow Elf#2 > Bot2)
+[T7 Bot1.Main2]
+Bot1.Hand.Artificial Evolution.Cast(Lydia Frye)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Elf)
+[T7 Bot1.End]
+Bot1.Arrange(| Island; Island; Island)
+
+[Expect]
+Bot1.Graveyard.Count = 4

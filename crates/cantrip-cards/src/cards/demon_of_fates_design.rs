@@ -1,15 +1,14 @@
 use cantrip_api::*;
-use cantrip_mechanics::{history, pump, targets::filters};
+use cantrip_mechanics::{pump, targets::filters};
 use cantrip_oracle as oracle;
 
 /// "Once during each of your turns, you may cast an enchantment spell by paying life equal to its mana value rather than paying its
-/// mana cost" (CR 118.9): the spell is an enchantment spell its controller casts on their own turn, and the once each turn is the
-/// permission this ability has not yet used this turn (history).
+/// mana cost" (CR 118.9): the spell is an enchantment spell its controller casts on their own turn, once
+/// each turn (`SpellAlternative::once_each_turn`).
 fn once_each_of_your_turns_for_an_enchantment(q: &dyn Query, asker: &Asker, spell: ObjectId, player: PlayerId) -> bool {
     player == asker.controller
         && q.state().turn.active == player
         && q.chars(spell).is(CardType::Enchantment)
-        && !history::permission_used_this_turn(q, asker)
 }
 
 /// "Another enchantment" for the cost's sacrifice: the card's "another" excludes the Demon itself, and the sacrificed permanent is one its controller controls (CR 701.21a).
@@ -34,6 +33,7 @@ pub static CARD: CardDef = CardDef {
     spell_alternatives: &[SpellAlternative {
         text: "Once during each of your turns, you may cast an enchantment spell by paying life equal to its mana value rather than paying its mana cost.",
         applies: once_each_of_your_turns_for_an_enchantment,
+        once_each_turn: true,
         cost: InsteadOfManaCost::LifeForManaValue,
         flash: false,
         ..SpellAlternative::PLAIN

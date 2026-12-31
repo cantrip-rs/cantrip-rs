@@ -1,0 +1,6 @@
+{
+  "name": "Shadow of Doubt",
+  "manaCost": "{U/B}{U/B}",
+  "type": "Instant",
+  "oracleText": "({U/B} can be paid with either {U} or {B}.)\nPlayers can't search libraries this turn.\nDraw a card."
+}

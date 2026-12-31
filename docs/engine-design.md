@@ -398,6 +398,19 @@ and Secret Tunnel's rulings). Every part is downward-closed
 keep the choice legal. The client keeps a total's running total in the caption (`Tally`), shows the rule's words, and offers
 only the candidates the host's verdict on those picked says may be added.
 
+"While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player
+must choose at least one Flagbearer on the battlefield if able" (CR 601.2c, 602.2b) is `CardDef::target_demands`: which
+permanents one must be chosen of. It binds the whole announcement, not a slot, so `target_demands::Announcement` lays out every
+slot of the item on the stack - its modes', a divided one's, each opponent's, each spliced card's - and searches them: an announcement
+is acceptable if no other with as many targets in each slot (the numbers are announced first) obeys more such effects, the most
+that can be being obeyed (`acceptable`, the one place that says so). As `targets::choose_slots` and `ask_divided` reach a slot,
+`narrow` leaves it the candidates some acceptable announcement has beside what was chosen, and a question for several targets
+carries what is asked and what the slots before it chose (`Obliged`), by which the validator (`target_verdict`) says of any part of a choice whether it
+is an answer and what may be added. A filter that read the earlier slots' choices is told by `Given::reads_earlier`, so only slots that
+do are searched target by target. A target announced with the action is narrowed as the action is offered (`narrow_options`), and asked for after the
+splicing instead where a spliced card could be what obeys (`wait_for_splice`). A triggered ability's targets, a copy's new ones and changed ones (CR
+115.7) go other ways and are never held to it. With no such ability on the battlefield all of it is one look at the layers' sources.
+
 "Target [thing] of an opponent's choice" (CR 601.7, 602.3) is `TargetSpec::of_an_opponents_choice`: the slot is never
 announced with the action (`targets_with_action`), and as `targets::choose_slots` reaches it the controller's opponent is
 asked it - the one the controller picks where there are several (CR 601.7a, 602.3a, `opponent_choosing`), who cannot take
@@ -556,7 +569,7 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   "protection from [color]" (`CardDef::protection`, White Knight) and a basic landwalk (`Keyword::Islandwalk` ...,
   702.14: Bog Wraith's swampwalk to Magical Hack's plainswalk); an ability another permanent grants reads the word through
   its source's text instead (Lord of Atlantis's islandwalk). Protection (702.16) is a set of qualities on `Chars`: colors,
-  colorless, card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons),
+  numbers of colors (`protection_color_counts`: colorless, monocolored, multicolored), card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons),
   creatures without a type (`protection_creatures_without`: Harbinger of Spring's non-Spirit creatures), mana values
   (`protection_mana_values`, a `ManaValueSet`: Mistmeadow Skulk's 3 or greater), players, colored spells and everything; `Chars::protected_from_by` judges a
   source against them for targeting, damage, blocking and attaching, reading the source's mana value (a closure, worked out only
@@ -2146,6 +2159,9 @@ among those cards"), judged of the spell the card would be cast as - the face, a
 The spells it casts may cost less generic mana (`PlayGrant::less`, CR 601.2f, 118.7a: Urianger Augurelt's "spells you cast this way cost
 {2} less to cast"): an effect of its own among the spell's cost changes (`Game::cast_changes`), of that permission's casts alone. So is the
 affinity for artifacts one gives the spell (`PlayGrant::affinity_for_artifacts`, CR 702.41a-b: Chiss-Goria, Forge Tyrant).
+"You may play one of those cards" and "up to two of those cards" (March of Reckless Joy) are a permission for each card, which name
+their group and how many of it may still be played (`PlayGrant::among`): a play by one of them takes one off for the group
+(`GameState::permission_group_played`, undone with the journal as the cast is), and the last ends the rest.
 One ability may give two permissions for one card on terms that differ, told apart by `Grant::nth`: Nahiri, Forged in Fury's "you may play
 that card" and "you may cast Equipment spells this way without paying their mana costs" are two ways to cast an Equipment card.
 A spell cast by a permission may be paid for with life equal to its mana value rather than its mana cost
@@ -2822,6 +2838,16 @@ artifact (CR 118.3). A permanent chosen before the mana (emerge's, offering's or
 judged again once it is paid (the step's `objects`, each still one its part may take): one a mana ability sacrificed or tapped meanwhile can't pay the cost,
 and the cast or activation is taken back (CR 734.1), never paid with less.
 
+One instruction is one part and one event, however many objects it names ("whenever one or more ..." sees it once, CR 603.2c, and
+what leaves together sees each other go, CR 603.10a). "Sacrifice a creature and a Swamp" is one choice of two with a rule of the
+group (`sacrifice_together`); "sacrifice this creature and another green creature" is `SACRIFICE_THIS.along_with(..)`: the source's
+part and the part of the others (`PayPart::with_source`) stay two in the cost, for its offer and its receipts, and are one step of
+the payment. Two instructions ("Sacrifice a creature, Discard a card", craft's two exiles) are two parts and two events. The order
+of two steps is the payer's where it could matter (`order_matters`): where one changes what the other may be paid with, or where
+what triggers on the other hangs on a permanent the one takes away (`sees`). Sacrificed before the life is paid, or before another
+permanent becomes tapped for the {T} or for convoke, a permanent doesn't see it, and one that makes such an ability trigger again
+(CR 603.2d) doubles nothing. A sacrifice paid before the source's own {T} never takes the source (`leaves_the_source`).
+
 What is chosen later is paid with what there is by then. Every cast or activation is offered whatever it costs; one whose cost
 can't be paid with what is there, where the mana abilities of its payment could change what the cost hangs on
 (`payable_by_then`, `unsure::may_change_by_then`), is not guessed unpayable but unsure, and the payment, which chooses what the
@@ -2872,7 +2898,7 @@ scenario's `[Auto Mana]`) and by an action the seat takes with priority that say
 client's setting with each action), written in that action's run, so that the game-log tree, every replay of the run and a
 take-back carry it as they carry the action; it then holds for every payment of the seat's until another action says
 otherwise, a cost to attack or block and a cast an effect makes included. A window is asked only where a mana ability can
-be activated in it, one that works from the hand included (Simian Spirit Guide's), and closes by itself where none can;
+be activated in it, one that works from the hand or the graveyard included (Simian Spirit Guide's), and closes by itself where none can;
 the owner ruled on 2026-12-06 that asking only when a mana ability is available, hand included, is not treated as a leak
 of the hand. An "unless pays" payment (`RequestKind::UnlessPays`) offers its mana abilities beside `PayCost`, the
 payer paying when they are done.
@@ -3313,7 +3339,8 @@ sent elsewhere or under another player's control, and which is what Torpor Orb s
 
 **The history records provenance.** `Cast::by` (read with `Cast::granted_by()`) and `Event::LandPlayed { land, player, way, granted_by }` keep what
 each cast and land play was made by, so "once during each of your turns" is a history question
-(`cantrip_mechanics::history::permission_used_this_turn`, which Lurrus and Serra Paragon share) and "if you cast it this
+(`cantrip_api::history::permission_used_this_turn`, which Lurrus and Serra Paragon share, and which the core asks for an
+alternative cost that says `once_each_turn`) and "if you cast it this
 way" can be one. The question is asked of the ability, not of its object (CR 113.2c): the core asks a static ability that
 lets cards be cast, or gives a cost for them, with an `Asker` whose `instance` names it, and a record of what an ability did
 (`AbilityActivated`, `Resolved`, `ModesChosen`, `Done`, `Cast`, `LandPlayed`, `PaidAlternative`) is followed by an
@@ -3415,7 +3442,9 @@ not have it. `Query::has_granted_way` is the question (Jasmine Boreal of the Sev
 Yawgmoth's Will, is a spell without it. So while a cast is judged before it is made (`judging_cast`, the offer's and a
 resolving effect's), the question is answered for the spell that cast would make, not for the card where it is. Web-slinging a
 permanent gives the spells its controller casts is an ability of each of them, whatever it is cast for (CR 113.6d,
-`SpellAlternative::kind`), judged on the face it is cast as: a legendary card cast face down is no legendary spell.
+`SpellAlternative::kind`), judged on the face it is cast as: a legendary card cast face down is no legendary spell. So is prowl or
+freerunning it gives, whether or not that cost may be paid now: `SpellAlternative::applies` says which spells have it, and
+`SpellAlternative::condition` when its cost may be paid.
 
 A way a permanent is given rather than prints is a `GrantedWay` held as an ability: `AbilityDef::GrantedWay` in its card's
 `delayed` list (`granted_way`), given by a static ability or an `EffectKind::AddAbility` as any ability is, as a given play
@@ -3464,7 +3493,7 @@ mana cost for spells that you cast" (Jodah, Archmage Eternal; Fist of Suns), "yo
 Zombie creature spells you cast" (Rooftop Storm), "you may cast spells from your hand without paying their mana costs"
 (Omniscience) and "you may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If
 you cast a spell this way, you may cast it as though it had flash" (Primal Prayers) are `CardDef::spell_alternatives`
-(`SpellAlternative`: `applies(q, asker, spell, player)`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
+(`SpellAlternative`: `applies(q, asker, spell, player)`, `condition`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
 107.14), life equal to the mana value of the face cast (Access Maze, CR 119.4), an {X} that is the spell's mana value (CR 107.3c; Kentaro, the Smiling Cat) or the mana cost itself (`ItsManaCost`, below), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
 cast the player may already make of a face for that face's mana cost - from a hand, a graveyard (Yawgmoth's Will, the card's
 own say-so, aftermath, retrace, Lurrus), exile (an Adventure, `ExileCast`, a `PlayPermission`), a library's top - as an
@@ -3484,7 +3513,8 @@ owner's graveyard only, CR 702.34a) and each `Label::AlternativeCost` that appli
 per offer, and only once something could be cast.
 A keyword with an alternative cost that a permanent gives to spells wherever they are cast from is one too, `kind` naming the
 keyword: Amazing Spider-Man's web-slinging, and "each creature spell you cast with mana value 4 or greater has blitz. The blitz
-cost is equal to its mana cost" (Henzie "Toolbox" Torre, `blitz::granted`). That cost is announced as the mana cost is, its {X}
+cost is equal to its mana cost" (Henzie "Toolbox" Torre, `blitz::granted`; Herigast, Erupting Nullkite's emerge, `emerge::granted`, whose `ItsManaCost` holds the
+sacrifice that goes with it). That cost is announced as the mana cost is, its {X}
 too, so the card is offered where some X would give it the mana value, and the cast is taken back when the one announced doesn't
 (CR 601.4, 202.3e). What the keyword does to the spell comes of the giver's `delayed` abilities, as a `GrantedWay`'s does: `gains`
 (haste and the draw) is given as the spell is cast and stays with the permanent whatever becomes of the giver (CR 611.3d);
@@ -3595,13 +3625,13 @@ permanent at once remove each other.
 
 ### Craft
 
-Craft with [materials] [cost] (CR 702.167a) is an activated ability whose cost exiles its source and its materials
-(`craft::cost`: "exile this" and a part of `craft::EXACTLY`, `OR_MORE` or a card's own, `PayPart::crafts`): `count`
+Craft with [materials] [cost] (CR 702.167a) is an activated ability whose cost exiles its source, and its materials
+(`craft::cost`: "exile this", and a part of `craft::EXACTLY`, `OR_MORE` or a card's own, `PayPart::crafts`): `count`
 objects, or `count` or more, from among the permanents the activator controls and the cards in their graveyard, the
 source apart, each passing the materials' filter, which reads where the object is (a type alone is a permanent or a card
 of that type, CR 702.167b). They are chosen as the part is paid, a choice of cards (`ChooseCards`, `Purpose::Craft`),
-and exiled together with the source in one move, the source first, so the history holds the source's exile and then the
-materials' just before the activation; the cost's "exile this" is left to that part. The ability is
+and exiled in one move. The source's exile is another cost, so another event, before or after it as the payer chooses where
+it could matter (CR 601.2h, `order_matters`). The ability is
 `cantrip_mechanics::craft`'s: it returns the card the cost exiled transformed under its owner's
 control (CR 712.11a; a token, or a card that was only a copy of a craft card, stays where it is). Before it moves, the
 materials, the part's receipts, are linked to the craft card in exile as exiled with it
@@ -3704,7 +3734,8 @@ counters are none (CR 118.3): a loyalty ability's (CR 606.4), "put a page counte
 (CR 701.68a) go through the replacements with `effect` false (`counters::How::Cost`), as does the lore counter a player puts on each
 Saga as their precombat main phase begins (CR 715.3c, a turn-based action). So Doubling Season doubles a planeswalker's entering
 loyalty and not its +1, and Innkeeper's Talent doubles both. A cost that would put counters a static ability forbids (CR 101.2,
-`CardDef::counter_bans`: Solemnity, Melira) can't be paid (CR 118.3, Solemnity's ruling): such a loyalty ability, counter cost or
+`CardDef::counter_bans`: Solemnity, Melira), or a resolved effect on the object (`EffectKind::CantHaveCounters`, and for a player
+`PlayerCantGetCounters`: Suncleanser, both read in `static_rules::counters_banned` and `player_counters_banned`), can't be paid (CR 118.3, Solemnity's ruling): such a loyalty ability, counter cost or
 blight is not offered. Whether damage's -1/-1 counters (infect, CR 120.3d) are an effect's has no ruling; they are put as one.
 
 Read ahead (CR 702.155, `Keyword::ReadAhead`) is a core keyword, since it changes how a Saga enters and when its chapters
@@ -4140,7 +4171,8 @@ spells from your hand", Mm'menon's "only to cast a spell from anywhere other tha
 `FlashbackSpellsFromGraveyards` only for casting a spell whose card had flashback in the graveyard it was cast from
 (`ManaPayment::Spell::flashback`, read as the cast begins: Altar of the Lost),
 `KickedSpells` only for casting a spell a printed kicker was paid for (`ManaPayment::Spell::kicked`, CR 702.33d: Elfhame Druid; `Obj::kicked`
-counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `MulticoloredSpells` only for one of two or more
+counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `DevoidSpells` only for a spell with devoid (`Keyword::Devoid` of its
+characteristics, from the card's text by `CardDef::devoid`; never its lack of colors: Corrupted Crossroads), `MulticoloredSpells` only for one of two or more
 colors (CR 105.2b: Pillar of the Paruns), `PowerUpAbilities` only for a power-up ability (`ActivatedDef::power_up`: Quinjet Technician),
 `NotSpells` for anything but casting a spell (Thran Turbine),
 `Subtypes(SubtypeSpells)` only for casting a spell with one of up to two subtypes, a creature spell where it says so,
@@ -4151,7 +4183,10 @@ CR 105.2c: Eldrazi Temple's "colorless Eldrazi"; `ManaPayment::Spell` and `ManaP
 the spell's on the stack - a devoid card's none, an effect's color counted - and the source's as the ability is activated),
 and where it says so also for a spell of some card types, legendary ones only if it says so, whatever its subtypes
 (`SubtypeSpells::or_spells`, a set of types in one byte: Séance Board's instants and sorceries, The Ringhart Crest's legendary
-creatures, which are paid for though no type was chosen)
+creatures, which are paid for though no type was chosen),
+and where it says so also for a spell that has freerunning, whatever it is cast for (`SubtypeSpells::freerunning`, CR 702.173a:
+Brotherhood Headquarters' Assassins; `ManaPayment::Spell::freerunning`, printed on the face or given to the spell, worked out only
+where some mana at hand asks it, `ManaRestriction::reads_freerunning`)
 (Desolation of Smaug and Sarkhan, Fireblood's Dragon spells, Maelstrom of the Spirit
 Dragon's Dragon or Omen spells, Unclaimed Territory, Pillar of Origins and Cavern of Souls' creature spell of the chosen
 type), `NonSpells(types)` only for casting a spell with none of the card types (Chandra, Chill of Compliance and Narset
@@ -4226,6 +4261,11 @@ choice exists. That frame asks each such player in APNAP order before any pool e
 on to the next step. Without a choice the pools empty with no frame, as before. An explicit loss asks from the frame resolving
 it, and is replayed with the answer (`Cx::ask_core`).
 
+Losing unspent mana may cost its player that much life (Yurlok of Scorch Thrash: `CardDef::lost_mana_costs_life`), however many
+permanents say so. It is part of losing the mana: `Game::empty_mana_pool` has the player lose the life as the pool empties, and as
+a step or phase ends the `FrameKind::EmptyMana` frame, pushed whenever some player has mana to lose, takes every player's life
+in one event (`ops::lose_life_together`). Mana that is kept or becomes other mana costs none.
+
 A mana ability without {T} may be activated again for as long as its cost can be paid (CR 602.2, 605): where that cost is
 one permanent sacrificed (`mana::available::Repeat`), the advice counts it once for each permanent it could sacrifice. One that
 leaves its source and every other permanent as they are - it costs mana, life, counters from its source (Cryptic Trilobite)
@@ -4276,9 +4316,12 @@ the other's mana: where the helper's could take a permanent, the caster's cost i
 pay is judged as the caster may be told it (CR 400.2): a face-down permanent of theirs that a mana ability could take leaves it
 unknown, whatever its card is.
 
-The mana abilities of the cards in a player's hand (Elvish Spirit Guide) are sources as permanents are (`hand_sources`), each
-used once, and not for that card itself being cast, which has left the hand (CR 601.2a). Another player's are told to nobody
-(CR 400.2): where one could pay with assist, each card of their hand counts as a mana, whatever it is (`assist_could_pay`).
+The mana abilities of the cards in a player's hand (Elvish Spirit Guide) and graveyard (Jack-o'-Lantern) are sources as permanents
+are (`card_sources`, over `card_mana_abilities`, which the menu of mana abilities reads too), each used once, and not for that card
+itself being cast, which has left its zone (CR 601.2a). Those of another player's hand are told to nobody (CR 400.2): where one
+could pay with assist, each card of their hand counts as a mana, whatever it is (`assist_could_pay`); a graveyard is public. No
+seat pays with one by itself: the engine's automatic payment spends the pool alone, and the AI player's (`cantrip_ai::pay`) leaves a
+card in a graveyard out of the sources it picks from.
 
 A mana ability whose whole cost is one permanent taken (`Repeat::Take`: sacrificed to Ashnod's Altar, exiled for Food Chain) is
 activated once for each there is. Each permanent is one source with its own uses and those of the abilities that could take it, each
@@ -4822,7 +4865,8 @@ Requirements on a declaration of attackers are counted as CR 508.1d says, as blo
 one `RequiredAttack` per source in the question's `AttackRules` - each instance of "attacks each combat if able"
 (`Chars::must_attack` counts them, printed or gained in layer 6), one for each static ability of another permanent that says so
 of the creature and gives it no ability (CR 613.11, `CardDef::attack_requirements`, read by `static_rules::attack_requirements`
-only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature), two for each player who goaded the creature (attack; attack
+only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature; one that names whom to attack, `CardDef::attack_requirements_on_players`, is one
+requirement an attack on any of those players obeys, `AttackAim::AnyPlayerOf`: Galactus, Devourer of Worlds), two for each player who goaded the creature (attack; attack
 a player other than that one, CR 701.15b-d - goad is an effect, read from the effects, so losing abilities keeps it), and one
 per "attacks [that player or permanent] if able" (`LastingRuleKind::MustAttackThis`, a rule about all of a player's creatures:
 Gideon Jura; `EffectKind::MustAttackAt`: Ursine Monstrosity's player this combat,
@@ -5019,11 +5063,15 @@ abilities ends it, and it outlives its source. `LastingRule` also captures its c
 `AttackingDoesntCauseTap` (CR 508.1f) is read as a declaration taps its attackers, of each of them before any is tapped, beside
 vigilance (CR 702.20b) but no ability: Johan's "attacking doesn't cause creatures you control to tap this combat if Johan is
 untapped", whose set asks whether Johan is still the untapped permanent it was.
-Two kinds are about what the player named may do (`LastingRuleKind::about_plays`), and so are shown beside that player and on no
+Four kinds are about what players may do (`LastingRuleKind::about_plays`), and so are shown beside that player and on no
 object. `CantBeCast` (CR 101.2, 601.3e) is read by `static_rules::spell_bans` beside the static `CardDef::spell_rules`, its set
 asked of the spell as it would be cast, face and face-down form included: Ranger-Captain of Eos's and Hope of Ghirapur's
 "can't cast noncreature spells". `CantBePlayedAsLand` (CR 305.1) is read as a land play is offered (`static_rules::land_play_barred`),
 of the face that would be played, so a modal double-faced card is still cast: Pardic Miner's "can't play lands".
+`YouChooseEachVote` and `CantSearch` are about players alone, their set asked of nothing. `CantSearch` (CR 101.2, 701.23) is read by
+`Game::may_search` beside the static `CardDef::cause_rules`, so every search, "you may search" question and search under way follows
+it: Shadow of Doubt's "players can't search libraries this turn". It bars the searcher whatever causes the search, where a
+`cause_rules` entry is asked who does.
 `AtMostOneBlocks` (CR 509.1b) is about its whole set at once and so on no one object: as blocks are declared, `static_rules::combat_groups`
 makes one group of the eligible blockers its set takes in, at most one of which may block, beside the static group rules (Mirri,
 Weatherlight Duelist's "each opponent can't block with more than one creature this combat", one rule for each opponent).
@@ -5571,6 +5619,14 @@ delayed ability that triggers any number of times for as long as its subject sta
 "Claim the prize!" (CR 702.159b) is `attractions::claim_the_prize`, which records `Event::PrizeClaimed` once the prize is done.
 
 ### Actions with an opening hand
+
+Mulligans are taken as CR 103.5 has it (`turn::opening`): the players who haven't kept declare in turn order, then every hand to be
+replaced is shuffled away and drawn again, then each of those players in turn order puts their cards on the bottom
+(`mulligan_to_the_bottom`), and the next round begins. Before a player declares they may do what a card in their hand lets them
+"any time [they] could mulligan" (CR 103.5b): `CardDef::mulligan_time` is its question and what it does, asked as a "you may" of that card
+(`act_before_declaring`), again for the hand it leaves. That the question is asked says what the hand holds, so the host shows it to
+the other seats as the declaration that follows it (`poses_as_declaration`). The questions of an opening hand below say as much, and
+the host holds them where it can (`asked_of_opening_hand`, `docs/host-protocol.md`).
 
 After the mulligans and before the first turn, each player in turn order takes the actions their opening hand allows (CR
 103.6; `turn::opening`). `CardDef::opening_hand` is a card that may begin the game on the battlefield (CR 103.6a: the

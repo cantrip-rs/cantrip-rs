@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, history, targets, triggers};
+use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
 pub static CRAMPED_VENTS: CardDef = CardDef {
@@ -13,18 +13,18 @@ pub static CRAMPED_VENTS: CardDef = CardDef {
 };
 
 /// "Once during each of your turns, you may cast a spell from your hand" for this alternative cost (CR 118.9): used up by a spell
-/// cast for it this turn, which the history records as paid for by this ability.
+/// cast for it this turn, `SpellAlternative::once_each_turn`.
 fn once_each_of_your_turns(q: &dyn Query, asker: &Asker, spell: ObjectId, player: PlayerId) -> bool {
     player == asker.controller
         && q.state().turn.active == player
         && q.obj(spell).zone == Zone::hand(player)
-        && !history::permission_used_this_turn(q, asker)
 }
 
 pub static ACCESS_MAZE: CardDef = CardDef {
     spell_alternatives: &[SpellAlternative {
         text: "Once during each of your turns, you may cast a spell from your hand by paying life equal to its mana value rather than paying its mana cost.",
         applies: once_each_of_your_turns,
+        once_each_turn: true,
         cost: InsteadOfManaCost::LifeForManaValue,
         flash: false,
         ..SpellAlternative::PLAIN

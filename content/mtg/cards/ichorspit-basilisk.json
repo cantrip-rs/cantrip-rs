@@ -1,0 +1,12 @@
+{
+  "name": "Ichorspit Basilisk",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Phyrexian Basilisk",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Deathtouch\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)",
+  "keywords": [
+    "Deathtouch",
+    "Toxic 1"
+  ]
+}

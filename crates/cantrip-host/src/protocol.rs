@@ -493,6 +493,14 @@ pub enum ManaSpendFilterView {
     /// Only to cast colorless spells or to activate abilities of any source: "spend this mana only to cast a colorless spell or to
     /// activate an ability" (Sage of the Unknowable).
     ColorlessSpellsOrAnyAbility,
+    /// Spells with one of the subtypes named beside it, spells that have freerunning, or abilities of sources with one of the subtypes
+    /// (CR 106.6, 702.173a; Brotherhood Headquarters' Assassins).
+    SubtypeSpellsOrFreerunningSpellsOrAbilities,
+    /// Spells with one of the subtypes named beside it or spells that have freerunning: Brotherhood Headquarters' mana that may be
+    /// spent only to cast spells too (Piracy).
+    SubtypeSpellsOrFreerunningSpells,
+    /// Only to cast spells with devoid, never another colorless one (CR 106.6, 702.114a; Corrupted Crossroads).
+    DevoidSpells,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -991,6 +999,11 @@ pub struct ActionOptionMessage {
     /// work out (`Cantrip.Client.LooksPayable`). Empty for anything else.
     #[serde(default)]
     pub cost: OptionCostView,
+    /// For a cast or a land play: the permanents whose permission it is made by and whose alternative cost it pays, where it
+    /// matters which of several alike is used - each As Foretold's "once each turn" is its own (CR 113.2c). Two options that
+    /// differ only in these are two choices.
+    #[serde(default)]
+    pub givers: Vec<ViewHandle>,
 }
 
 /// What an option costs, for a client's own naive look at whether it can pay it (`Cantrip.Client.LooksPayable`): the mana of
@@ -1074,6 +1087,7 @@ impl ActionOptionMessage {
             source_was: String::new(),
             produces_alternatives: Vec::new(),
             cost: OptionCostView::default(),
+            givers: Vec::new(),
         }
     }
 }
@@ -1120,7 +1134,8 @@ pub struct BlockMessage {
 #[serde(rename_all = "PascalCase")]
 pub struct AttackRequirementMessage {
     pub attacker: ViewHandle,
-    /// The seat it must attack, or 0: with `target_permanent` none as well, it must attack, whatever it attacks.
+    /// The seat it must attack, or 0: with `target_permanent` none as well, it must attack, whatever it attacks or one of
+    /// several players (Galactus, Devourer of Worlds, with opponents tied for the most life), which the verdict judges.
     pub target_player: i32,
     /// The planeswalker or battle it must attack, or none.
     pub target_permanent: ViewHandle,
@@ -1466,6 +1481,8 @@ pub struct SelectionVerdictView {
     /// In a prompt's first verdict, for a question that takes one card at most: the `addable` cards that are, picked alone, an
     /// answer. A client may send such a pick at once, without asking the host (`Check`); empty otherwise.
     pub complete_alone: Vec<ViewHandle>,
+    /// For a choice of targets (CR 601.2c): the players, by seat, that may be added.
+    pub addable_players: Vec<i32>,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -1795,6 +1812,10 @@ pub struct ChooseModesPrompt {
     /// most pawprints the modes chosen may add up to, any number of modes may be chosen, none among them, and the same mode
     /// more than once. Empty for every other choice of modes.
     pub pawprints: Vec<i32>,
+    /// Index for index with `modes`, the permanent that gives that option, where another gives the same one and it matters which is
+    /// used (`ActionOptionMessage::givers`); 0 for an option that is not told apart so. Empty where none is.
+    #[serde(default)]
+    pub givers: Vec<ViewHandle>,
 }
 
 /// A bounded scalar choice, used when enumerating every number would exceed the small modes presentation.
@@ -1900,6 +1921,12 @@ pub struct ChooseDividedTargetsPrompt {
     /// "Distribute up to that many": the shares may add up to less than `total` (CR 601.2d).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub up_to: bool,
+    /// What an effect asks of the targets together, as `ChooseTargetPrompt::words` (CR 601.2c: "with at least one Flagbearer").
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub words: Vec<String>,
+    /// With `words`: the verdict on no target chosen, as `ChooseTargetPrompt::verdict`; every other choice of them is checked.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub verdict: Option<SelectionVerdictView>,
 }
 
 /// Remove `Total` counters, of any kinds, from among permanents (CR 122.1): as part of a cost (CR 118.3), "remove three
@@ -2367,7 +2394,7 @@ impl PromptPayload {
                 } else if let Some(verdict) = &p.verdict {
                     // A rule of the targets together: the first that may be picked, as many as it takes; one asking more of
                     // them together is settled by asking the host as they are picked (`Check`).
-                    p.candidates.iter().filter(|c| c.player != 0 || verdict.addable.contains(&c.object)).take(p.count.max(0) as usize).cloned().collect()
+                    p.candidates.iter().filter(|c| if c.player != 0 { verdict.addable_players.contains(&c.player) } else { verdict.addable.contains(&c.object) }).take(p.count.max(0) as usize).cloned().collect()
                 } else {
                     p.candidates.iter().take(p.count.max(0) as usize).cloned().collect()
                 },
@@ -2857,7 +2884,7 @@ mod tests {
             cards: vec![ViewHandle(3), ViewHandle(4), ViewHandle(5)],
             count: 2,
             count_kind: CountKindView::UpTo,
-            verdict: SelectionVerdictView { complete: true, addable: vec![ViewHandle(3), ViewHandle(4), ViewHandle(5)], complete_alone: vec![] },
+            verdict: SelectionVerdictView { complete: true, addable: vec![ViewHandle(3), ViewHandle(4), ViewHandle(5)], ..Default::default() },
             mana_values: vec![3, 2, 1],
             maximum_total_mana_value: Some(4),
             ..Default::default()

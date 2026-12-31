@@ -37,7 +37,7 @@ fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     spell: spell(&[], spell_effect),
     abilities: &[ability(
-        EXILE_THIS.and(exile_from_graveyard_of(2, card_named_say_its_name)),
+        EXILE_THIS.along_with(exile_from_graveyard_of(2, card_named_say_its_name)),
         search,
         "Exile this card and two other cards named Say Its Name from your graveyard: Search your graveyard, hand, and/or library for a card named Altanak, the Thrice-Called and put it onto the battlefield. If you search your library this way, shuffle. Activate only as a sorcery.",
     )

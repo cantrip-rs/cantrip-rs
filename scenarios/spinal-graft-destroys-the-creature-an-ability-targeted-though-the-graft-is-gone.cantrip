@@ -1,0 +1,66 @@
+# Spinal Graft triggers when an ability targets the enchanted creature too: Bot2's Prodigal Sorcerer at Bot1's Grizzly Bears
+# (CR 603.2). Bot2 then Disenchants the Graft with the trigger on the stack, and "that creature" is still destroyed (CR 113.7a).
+# The Graft's own spell, not attached to anything yet, triggered nothing.
+
+[Bot1 Deck]
+Spinal Graft
+Grizzly Bears
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Prodigal Sorcerer
+Black Lotus
+Mox Pearl
+Mox Ruby
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spinal Graft.Cast(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Grizzly Bears)
+? Stack.Count = 2
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disenchant.Cast(Spinal Graft)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Spinal Graft
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Grizzly Bears; Spinal Graft

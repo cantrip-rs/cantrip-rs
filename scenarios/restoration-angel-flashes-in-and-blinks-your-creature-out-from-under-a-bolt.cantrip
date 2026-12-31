@@ -1,0 +1,48 @@
+# Restoration Angel has flash and flying (CR 702.8a, 702.9): in response to Bot2's Lightning Bolt on Memnite it enters and blinks Memnite,
+# which comes back a new object the Bolt no longer targets (CR 400.7, 608.2b). Serra Angel, an Angel, and Bot2's Ornithopter can't be chosen.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Memnite
+Serra Angel
+Ornithopter
+Restoration Angel
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Phyrexian Walker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Restoration Angel.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Restoration Angel)
+! Bot1.Target(Phyrexian Walker)
+Bot1.Target(Memnite)
+Bot1.Accept
+? Bot1.Battlefield.Restoration Angel.Keywords = Flash; Flying
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Graveyard = Lightning Bolt

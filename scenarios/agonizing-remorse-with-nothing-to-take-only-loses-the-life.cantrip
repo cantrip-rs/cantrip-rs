@@ -1,0 +1,27 @@
+# Agonizing Remorse's ruling: with no nonland card in the hand and no card in the graveyard, you just lose 1 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Agonizing Remorse
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Agonizing Remorse.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Exile =
+Bot2.Hand.Count = 7
+Stack.Count = 0

@@ -1,0 +1,13 @@
+{
+  "name": "Galactus, Devourer of Worlds",
+  "manaCost": "{10}",
+  "type": "Legendary Creature — Elder Alien",
+  "power": 12,
+  "toughness": 12,
+  "oracleText": "Flying, trample, indestructible\nWhen Galactus enters, exile target permanent.\nInsatiable Hunger — Galactus attacks an opponent with the most life among your opponents each combat if able unless you control a creature named Silver Surfer, Galactus's Herald.",
+  "keywords": [
+    "Flying",
+    "Trample",
+    "Indestructible"
+  ]
+}

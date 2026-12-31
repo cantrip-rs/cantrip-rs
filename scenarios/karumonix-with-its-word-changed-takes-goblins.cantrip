@@ -1,0 +1,52 @@
+# Karumonix under Artificial Evolution (Rat to Goblin) while still a spell (CR 612, 400.7a): the enters trigger takes Goblin Piker
+# and not Muck Rats, and "other Goblins you control have toxic 1": the Piker connects for one poison counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Karumonix, the Rat King
+Artificial Evolution
+Island
+Muck Rats
+Goblin Piker
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Karumonix, the Rat King.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Karumonix, the Rat King)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rat)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Muck Rats)
+Bot1.Choose(Goblin Piker)
+[T3 Bot1.Main1]
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+Bot1.Attack(Goblin Piker > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Poison = 1

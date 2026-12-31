@@ -2223,7 +2223,7 @@ pub fn mill_a_card_and_play_it_this_turn(g: &mut dyn Game, item: &StackItem) -> 
 /// and it ends as `player`'s next end step begins (CR 500.4). The cards still in exile. Dragonhawk, Fate's Tempest (X cards),
 /// Inti, Seneschal of the Sun (one) and Questing Druid's Seek the Beast (two) print it.
 pub fn exile_top_play_until_your_next_end_step(g: &mut dyn Game, player: PlayerId, count: usize) -> Vec<ObjectId> {
-    let grant = PlayGrant { lands: true, expiry: Expiry::UntilYourNextEndStep, ..PlayGrant::CAST };
+    let grant = PlayGrant { lands: true, expiry: Expiry::UntilNextEndStepOf(player), ..PlayGrant::CAST };
     exile_top_may_play(g, player, count, player, grant)
 }
 
@@ -3028,10 +3028,26 @@ pub const fn exile_top_cost(n: u32) -> Cost {
 /// but not both, so the land is chosen from the rest. The cards taken go to the hand revealed; the others go to the graveyard
 /// together. In the Presence of Ages, Relentless Pursuit and Kiora, Master of the Depths print it.
 pub fn reveal_four_and_take_a_creature_and_or_a_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creature = crate::select::creature_cards(crate::select::up_to(1));
+    reveal_top_take_a_card_and_or_a_card(g, item, 4, creature, crate::select::land_cards(crate::select::up_to(1)))
+}
+
+/// "Reveal the top `count` cards of your library. You may put a [first] card and/or a [second] card from among them into your
+/// hand. Put the rest into your graveyard." (CR 701.20a, 608.2d, 404.3): up to one of each, both chosen with every card in view
+/// before either moves (`choose::a_card_and_or_a_card`: a card that is both kinds is one or the other), the cards taken moved to
+/// the hand revealed and the rest to the graveyard together. A short library shows what it has (CR 609.3). Benefaction of Rhonas
+/// (five, a creature and an enchantment) and `reveal_four_and_take_a_creature_and_or_a_land`'s cards print it.
+pub fn reveal_top_take_a_card_and_or_a_card(
+    g: &mut dyn Game,
+    item: &StackItem,
+    count: usize,
+    first: Selection,
+    second: Selection,
+) -> Result<(), Suspend> {
     let you = item.controller;
-    let revealed = top_of_library(g, you, 4);
+    let revealed = top_of_library(g, you, count);
     g.reveal(you, &revealed);
-    let taken = crate::choose::a_creature_card_and_or_a_land_card(g, you, item.object, Purpose::PutIntoHand, revealed.clone())?;
+    let taken = crate::choose::a_card_and_or_a_card(g, you, item.object, Purpose::PutIntoHand, revealed.clone(), first, second)?;
     g.return_to_hand_revealed(&taken);
     let rest: Vec<ObjectId> = revealed.into_iter().filter(|card| !taken.contains(card)).collect();
     g.put_into_graveyard(&rest);

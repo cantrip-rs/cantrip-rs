@@ -18,8 +18,26 @@ use crate::{Cx, R, ops};
 /// (CR 303.4, `layers::enchanting_forbidden`): "can't be enchanted by other Auras" attaching or attached alike, "can't be
 /// enchanted" that "doesn't remove Auras already attached" only attaching.
 pub fn host_allows(q: &dyn Query, attachment: ObjectId, host: ObjectId, attaching: bool) -> bool {
+    host_allows_how(q, attachment, host, if attaching { How::Attaching } else { How::Attached })
+}
+
+/// `host_allows`, asked as `how`.
+pub(crate) fn host_allows_how(q: &dyn Query, attachment: ObjectId, host: ObjectId, how: How) -> bool {
     let ac = q.chars(attachment);
-    host_allows_as(q, attachment, (&ac).into(), q.controller(attachment), || q.mana_value(attachment), host, attaching)
+    host_allows_as(q, attachment, (&ac).into(), q.controller(attachment), || q.mana_value(attachment), host, how)
+}
+
+/// What a host is judged for.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum How {
+    /// Keeping what is attached to it, as the state-based actions judge it (CR 704.5m-n).
+    Attached,
+    /// Having it attached (CR 701.3a-b).
+    Attaching,
+    /// Having it attached by an effect that does so "as though [the host] were a creature": equip planeswalker (Luxior, Giada's Gift's
+    /// ruling). It says so of that one attachment, not of what the Equipment may be attached to, so the state-based actions
+    /// judge it as they do any other (`Attached`).
+    AttachingAsThoughToACreature,
 }
 
 /// What an attachment is judged as: its characteristics, and the words each of its enchant abilities is read in
@@ -46,7 +64,7 @@ impl<'a> From<&'a ops::WouldExist> for Judged<'a> {
 /// `host_allows` for `attachment` judged as `it` (and the mana value `mana_value` gives) under `controller`:
 /// as it is (`host_allows`), or as it would exist on the battlefield when it is about to enter (CR 614.12,
 /// `enters_attachable`).
-pub(crate) fn host_allows_as(q: &dyn Query, attachment: ObjectId, it: Judged, controller: PlayerId, mana_value: impl FnOnce() -> u32, host: ObjectId, attaching: bool) -> bool {
+pub(crate) fn host_allows_as(q: &dyn Query, attachment: ObjectId, it: Judged, controller: PlayerId, mana_value: impl FnOnce() -> u32, host: ObjectId, how: How) -> bool {
     let ac = it.chars;
     if attachment == host || !live(q.state(), host) {
         return false;
@@ -58,7 +76,7 @@ pub(crate) fn host_allows_as(q: &dyn Query, attachment: ObjectId, it: Judged, co
     // creature card in a graveyard that an Aura enchants (Animate Dead's "enchant creature card in a graveyard") has none.
     let protected = if !q.is_on_battlefield(host) {
         false
-    } else if !attaching {
+    } else if how == How::Attached {
         hc.protection_removes(attachment, ac, mana_value, controller, || q.history().attached_since(attachment, host))
     } else {
         hc.protected_from_by(ac, mana_value, controller)
@@ -66,13 +84,14 @@ pub(crate) fn host_allows_as(q: &dyn Query, attachment: ObjectId, it: Judged, co
     if protected || q.is_on_battlefield(host) && cast_this_turn_barred(&hc, q.state(), || q.history(), attachment) {
         return false;
     }
-    kinds_allow(q, it, attachment, controller, Target::Object(host), attaching)
+    kinds_allow(q, it, attachment, controller, Target::Object(host), how)
 }
 
 /// Each subtype restricts attachment independently; Battles cannot be attached
 /// at all (CR 310.10). Used for current and prospective objects and player hosts.
-fn kinds_allow(q: &dyn Query, it: Judged, source: ObjectId, controller: PlayerId, host: Target, attaching: bool) -> bool {
+fn kinds_allow(q: &dyn Query, it: Judged, source: ObjectId, controller: PlayerId, host: Target, how: How) -> bool {
     let ac = it.chars;
+    let attaching = how != How::Attached;
     if ac.is(CardType::Battle) {
         return false;
     }
@@ -83,7 +102,7 @@ fn kinds_allow(q: &dyn Query, it: Judged, source: ObjectId, controller: PlayerId
         // The ability is of its text box (CR 612.5), and lost with its others (CR 613.1f).
         let creature_ok = attaching && !ac.lost_all && q.card(ac.text).reconfigure;
         if (ac.is(CardType::Creature) && !creature_ok)
-            || !host.object().is_some_and(|id| q.is_on_battlefield(id) && q.chars(id).is(CardType::Creature)) {
+            || !host.object().is_some_and(|id| q.is_on_battlefield(id) && (how == How::AttachingAsThoughToACreature || q.chars(id).is(CardType::Creature))) {
             return false;
         }
     }
@@ -112,7 +131,7 @@ pub(crate) fn enters_attachable<'a>(cx: &Cx, id: ObjectId, it: impl Into<Judged<
         aura_hosts(cx, id, it, controller, mana_value, entering).contains(&Target::Object(host))
     } else {
         (it.chars.has_subtype(Subtype::Equipment) || it.chars.has_subtype(Subtype::Fortification))
-            && host_allows_as(cx, id, it, controller, || mana_value, host, true)
+            && host_allows_as(cx, id, it, controller, || mana_value, host, How::Attaching)
     }
 }
 
@@ -170,7 +189,7 @@ fn player_allows_as(cx: &Cx, aura: ObjectId, it: Judged, controller: PlayerId, m
     {
         return false;
     }
-    kinds_allow(cx, it, aura, controller, Target::Player(player), false)
+    kinds_allow(cx, it, aura, controller, Target::Player(player), How::Attached)
 }
 
 /// Whether an Aura about to enter the battlefield attached to `player` - an Aura spell resolving, which names the player it
@@ -198,7 +217,7 @@ pub(crate) fn aura_hosts<'a>(cx: &Cx, aura: ObjectId, it: impl Into<Judged<'a>>,
     for zone in zones {
         for &id in state.zone(zone) {
             let target = Target::Object(id);
-            if entering.contains(&id) || !host_allows_as(cx, aura, it, controller, || mana_value, id, true) {
+            if entering.contains(&id) || !host_allows_as(cx, aura, it, controller, || mana_value, id, How::Attaching) {
                 continue;
             }
             hosts.push(target);
@@ -296,7 +315,7 @@ pub(crate) fn choose_among_hosts(cx: &mut Cx, aura: ObjectId, controller: Player
                 optional: false,
                 least: 1,
                 count: 1,
-                any_number: false,
+                any_number: false, obliged: None,
             };
             match cx.ask_told(controller, ask)? {
                 Answer::Targets(t) if t.len() == 1 => HostChoice::Host(t[0]),

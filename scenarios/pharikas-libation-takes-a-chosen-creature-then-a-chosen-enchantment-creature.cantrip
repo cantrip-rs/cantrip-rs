@@ -1,0 +1,65 @@
+# Pharika's Libation, both modes (CR 701.21a): Bot2 chooses the creature (the enchantment, which is no creature, is refused)
+# and then the enchantment, where the enchantment creature Nyxborn Courser counts and the Ornithopter doesn't.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Pharika's Libation
+Pharika's Libation
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Glorious Anthem
+Nyxborn Courser
+Ornithopter
+Memnite
+Plains x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Nyxborn Courser.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Pharika's Libation.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Glorious Anthem)
+Bot2.Choose(Ornithopter)
+? Bot2.Battlefield = Glorious Anthem; Nyxborn Courser
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Pharika's Libation.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Nyxborn Courser)
+
+[Expect]
+Bot2.Battlefield = Glorious Anthem
+Bot2.Graveyard = Nyxborn Courser; Ornithopter; Black Lotus; Black Lotus

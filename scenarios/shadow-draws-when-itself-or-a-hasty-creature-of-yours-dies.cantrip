@@ -1,0 +1,89 @@
+# Raging Goblin (haste) and Spectral Sailor (flash) dying draw a card each, Memnite and Bot2's own Raging Goblin don't, and
+# Shadow's own death draws one (CR 603.10a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Shadow the Hedgehog
+Black Lotus
+Raging Goblin
+Spectral Sailor
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Black Lotus
+Lightning Bolt
+Raging Goblin
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shadow the Hedgehog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 1
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1.Battlefield.Spectral Sailor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 2
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 2
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt#1.Cast(Bot2.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 2
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Shadow the Hedgehog)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Shadow the Hedgehog; Memnite; Spectral Sailor; Raging Goblin; Black Lotus; Black Lotus; Black Lotus

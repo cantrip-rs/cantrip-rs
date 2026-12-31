@@ -1,0 +1,68 @@
+# Phyrexian Vindicator (CR 615.5, 603.12). Bot2's Lightning Bolt is prevented and the Vindicator deals 3 damage to Bot2; it is
+# not itself a legal target. Turn 3: two Storm Crows block it; their 2 damage is prevented at once, making one trigger of 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Phyrexian Vindicator
+Island x20
+
+[Bot2 Deck]
+Black Lotus x3
+Lightning Bolt
+Storm Crow x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Vindicator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Vindicator)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Phyrexian Vindicator)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Phyrexian Vindicator.Damage = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Phyrexian Vindicator > Bot2)
+Bot1.Pass
+Bot2.Block(Storm Crow#1 > Phyrexian Vindicator; Storm Crow#2 > Phyrexian Vindicator)
+[T3 Bot1.CombatDamage]
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Phyrexian Vindicator.Damage = 0

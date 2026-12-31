@@ -1,0 +1,53 @@
+# Cast from the hand it takes one card and puts the other two on the bottom in the chosen order. Snapcaster Mage gives it
+# flashback; cast from the graveyard it takes all three.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Black Lotus
+See the Truth
+Snapcaster Mage
+Island
+Grizzly Bears
+Memnite
+Plains
+Forest
+Swamp
+Mountain
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.See the Truth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Memnite | Plains; Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Snapcaster Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Graveyard.See the Truth.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Island; Memnite; Mountain; Swamp
+Exile = See the Truth
+Bot1.Library = Island; Island; Island; Plains; Grizzly Bears

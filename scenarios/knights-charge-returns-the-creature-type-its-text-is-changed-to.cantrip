@@ -1,0 +1,55 @@
+# CR 612.2: Artificial Evolution changes Knights' Charge's "Knight" to "Construct", so its sacrifice returns the Memnite card and leaves
+# the White Knight card Bot1 discarded beside it to Mind Rot.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mind Rot
+Knights' Charge
+White Knight
+Memnite
+Mox Sapphire
+Mox Jet
+Artificial Evolution
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mind Rot.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(White Knight; Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Knights' Charge.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Knights' Charge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Knight)
+Bot1.Modes(Construct)
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Knights' Charge.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.White Knight = (absent)

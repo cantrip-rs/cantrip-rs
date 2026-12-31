@@ -1,0 +1,43 @@
+# Brotherhood Headquarters: "Spend this mana only to cast an Assassin spell or a spell that has freerunning, or to activate an
+# ability of an Assassin source" (CR 106.6). Eagle Vision, a sorcery with freerunning {1}{U}, is cast for its mana cost {4}{U} with
+# the land's {U}: no player was dealt combat damage this turn, so its freerunning cost can't be paid, and it has freerunning all
+# the same (the ruling of 2024-07-05). Ponder, a {U} sorcery without it, is refused that {U}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Eagle Vision
+Ponder
+Brotherhood Headquarters
+Swamp
+Mountain
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Brotherhood Headquarters.Play
+Bot1.Battlefield.Brotherhood Headquarters.Activate(Ability: Add one mana of any color; Color: Blue)
+? Bot1.Mana = {U} (AssassinSpellsOrFreerunningSpellsOrAbilities)
+! Bot1.Hand.Ponder.Cast(Mana: short)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Eagle Vision.Cast(Ability: Freerunning)
+Bot1.Hand.Eagle Vision.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Eagle Vision
+Bot1.Hand = Ponder; Swamp; Mountain; Lightning Bolt

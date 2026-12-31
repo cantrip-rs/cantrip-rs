@@ -1,5 +1,5 @@
-# CR 103.5, the London mulligan. Bot1 plays first and mulligans once: its seven go back, it draws seven more, and on
-# keeping it puts one of them of its choosing on the bottom. Bot2 keeps its first seven. Each deck is a single card
+# CR 103.5, the London mulligan. Bot1 plays first and mulligans once: its seven go back, it draws seven more, and
+# puts one of them of its choosing on the bottom, all as it takes the mulligan and before it declares again. Bot2 keeps its first seven. Each deck is a single card
 # over and over, so the mulligan's shuffle cannot change what is expected: the counts are the point.
 #
 # The starting player declares first; Bot2 then keeps without waiting on Bot1's second hand.
@@ -17,8 +17,9 @@ Forest x20
 Bot1.PlayFirst
 Bot1.Mulligan
 Bot2.Keep
-Bot1.Keep
 Bot1.Choose(Island)
+? Bot1.Hand.Count = 6
+Bot1.Keep
 [T1 Bot1.Main1]
 
 [Expect]

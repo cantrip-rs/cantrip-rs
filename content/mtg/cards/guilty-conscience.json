@@ -1,0 +1,6 @@
+{
+  "name": "Guilty Conscience",
+  "manaCost": "{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhenever enchanted creature deals damage, this Aura deals that much damage to that creature."
+}

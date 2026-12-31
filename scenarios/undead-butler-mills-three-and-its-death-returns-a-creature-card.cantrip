@@ -1,0 +1,54 @@
+# Undead Butler mills three as it enters and, when it dies, may exile itself: only then does the reflexive ability trigger (CR
+# 603.12) and return a creature card from Bot1's graveyard, chosen as it goes on the stack. Lightning Bolt, a noncreature
+# card, is not a candidate; Hill Giant is, and stays.
+
+[Bot1 Deck]
+Undead Butler
+Mox Jet
+Mox Pearl
+Swamp
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Hill Giant
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Undead Butler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Undead Butler)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+! Bot1.Target(Lightning Bolt)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Undead Butler
+Bot1.Hand = Grizzly Bears; Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard = Lightning Bolt; Hill Giant

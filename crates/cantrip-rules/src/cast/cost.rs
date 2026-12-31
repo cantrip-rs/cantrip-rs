@@ -61,8 +61,8 @@ pub(crate) fn at_least(mut cost: ManaCost, least: u8) -> ManaCost {
 /// The objects whose static abilities change costs where they are (CR 601.2f, 113.6): the permanents on the battlefield
 /// whose cards have such abilities there, then the objects in the command zone that have them there - an emblem, all of
 /// whose abilities function there (CR 113.6p), or a card (a commander) whose cost changes say they function there (CR
-/// 113.6b: eminence, `CardDef::cost_changes_function_in`). A permanent that was given a cost change as an ability
-/// (`AbilityDef::CostChange`, CR 613.1f) is one of them, whatever its card prints. Found from the board and the command zone, not
+/// 113.6b: eminence, `CardDef::cost_changes_function_in`) - and the spells on the stack whose cost changes say they do. A permanent that was given a cost change as an ability
+/// (`AbilityDef::CostChange`, CR 613.1f) is one of them, whatever its card prints. Found from those zones, not
 /// from the card table (which holds every card), and empty, so unallocated, in nearly every game.
 pub(crate) fn cost_change_sources(cx: &Cx) -> Vec<ObjectId> {
     cost_changers(cx.cards(), cx).collect()
@@ -79,7 +79,11 @@ pub(crate) fn cost_changers<'a>(cards: &'a CardTable, q: &'a dyn Query) -> impl 
         let emblem = cards.is_emblem(obj);
         cards.texts(s, obj).any(|c| cards.command_cost_changes[c.0 as usize] || (emblem && cards.cost_changes[c.0 as usize])) && !q.lost_all_abilities(id)
     });
-    on_battlefield.chain(in_command_zone)
+    // A spell's ability that says it functions on the stack (CR 113.6b), a copy's too (CR 707.10): Kaervek's Torch.
+    let on_stack = s.stack.iter().filter(|i| i.kind == StackKind::Spell).map(|i| i.object).filter(move |&id| {
+        cards.texts(s, s.obj(id)).any(|c| cards.stack_cost_changes[c.0 as usize]) && !q.lost_all_abilities(id)
+    });
+    on_battlefield.chain(in_command_zone).chain(on_stack)
 }
 
 /// Whether `id` has among its abilities a cost change it was given (`AbilityDef::CostChange`, CR 613.1f).
@@ -106,12 +110,12 @@ pub(crate) fn given_cost_changes(cx: &Cx, source: ObjectId, given: bool) -> Vec<
 
 /// The texts of `source`, one `cost_changers` found, whose cost changes, additions and options function where `source` is, each
 /// with its link (`CardTable::texts_linked`): in the command zone those of a card there that says so, or of an emblem (CR 113.6b,
-/// 113.6p); else those that function on the battlefield. None of one that lost its abilities, which is a source for a cost
+/// 113.6p); on the stack those of a spell that says so (CR 113.6b); else those that function on the battlefield. None of one that lost its abilities, which is a source for a cost
 /// change it was given since (CR 613.7): asked only where one could have been (`given`).
 fn cost_change_texts<'a>(cx: &'a Cx, source: ObjectId, given: bool) -> impl Iterator<Item = (CardId, Option<Linked>)> + 'a {
     let obj = cx.s().obj(source);
     let emblem = cx.cards().is_emblem(obj);
-    let zone = if obj.zone.is(ZoneKind::Command) { ZoneKind::Command } else { ZoneKind::Battlefield };
+    let zone = [ZoneKind::Command, ZoneKind::Stack].into_iter().find(|&z| obj.zone.is(z)).unwrap_or(ZoneKind::Battlefield);
     let lost = given && cx.lost_all_abilities(source);
     cx.cards().texts_linked(cx.s(), source).filter(move |&(card, _)| !lost && (emblem || cx.card(card).cost_changes_function_in.contains(zone)))
 }
@@ -1674,6 +1678,17 @@ pub(crate) fn mana_more(cx: &Cx, asker: Asker, paid: Option<CostFor>, cost: &Cos
         }
     }
     each
+}
+
+/// Whether a part of `cost`, that of the ability `asker` is, may take now an object that sets the total the ability divides
+/// (`PayRule::divides`) to something: a total of nothing gives no target its share (CR 601.2d).
+pub(crate) fn can_set_division(cx: &Cx, asker: Asker, cost: &Cost) -> bool {
+    cost.parts.iter().any(|part| {
+        let Some(divides) = part.rule.divides else { return false };
+        let paying = pay::Payment::of(asker, None, &part, &[]);
+        let take = crate::pay::bans::takes(cx, Some(CostFor::Ability), &paying, part.rule);
+        take.rule.among.unwrap_or(take.from).into_iter().any(|c| divides(cx, &paying, &[c]) > 0)
+    })
 }
 
 /// Whether a part of `cost` takes mana of each type off the total (`PayRule::less_mana`).

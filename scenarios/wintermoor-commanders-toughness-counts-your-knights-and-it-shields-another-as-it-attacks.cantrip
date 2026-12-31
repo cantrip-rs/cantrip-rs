@@ -1,0 +1,59 @@
+# Wintermoor Commander: toughness is the number of Knights Bot1 controls (1 alone, 3 with two more; Bot2's Knight Errant not counted, CR
+# 604.3). Its attack trigger gives another target Knight Bot1 controls indestructible until end of turn, never itself or Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Wintermoor Commander
+Knight Errant
+Knight of New Benalia
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Knight Errant
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wintermoor Commander.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Wintermoor Commander.Toughness = 1
+? Bot1.Battlefield.Wintermoor Commander.Power = 2
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Knight Errant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Knight Errant.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Knight of New Benalia.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wintermoor Commander.Toughness = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wintermoor Commander > Bot2)
+! Bot1.Target(Wintermoor Commander)
+! Bot1.Target(Memnite)
+Bot1.Target(Knight Errant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight Errant.Keywords = Indestructible
+? Bot1.Battlefield.Knight of New Benalia.Keywords = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Knight Errant.Keywords = (absent)

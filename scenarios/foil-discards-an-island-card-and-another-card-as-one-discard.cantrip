@@ -1,0 +1,44 @@
+# Foil for its alternative cost: a Tundra (an Island card by its subtype) and Memnite are discarded to counter Lightning
+# Bolt. They are one discard: Rielle, the Everwise's "that many cards" is two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rielle, the Everwise
+Foil
+Tundra
+Memnite
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rielle, the Everwise.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Hand.Foil.Cast(Stack.Lightning Bolt; Ability: Island)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Tundra)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard = Lightning Bolt; Black Lotus
