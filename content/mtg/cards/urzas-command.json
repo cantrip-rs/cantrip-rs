@@ -1,0 +1,6 @@
+{
+  "name": "Urza's Command",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Choose two —\n• Creatures you don't control get -2/-0 until end of turn.\n• Create a tapped Powerstone token.\n• Create a tapped 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\n• Scry 1, then draw a card."
+}
