@@ -1,0 +1,58 @@
+# Falkenrath Exterminator (1/1) is cast on turn 3 and attacks unblocked on turn 5: Bot2 goes 20 to 19 and the combat-damage trigger puts a
+# +1/+1 counter on it (Power 2). Post-combat, {2}{R} deals damage equal to its one counter to Bot2's Llanowar Elves (1/1), which dies
+# (Oracle text; CR 510.2, 120.3, 608.2h). Three Mountains pay the ability on turn 5.
+[Bot1 Deck]
+Falkenrath Exterminator
+Mountain x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Falkenrath Exterminator.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Falkenrath Exterminator > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Falkenrath Exterminator.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Battlefield.Falkenrath Exterminator.Power = 2
+Bot2.Battlefield.Llanowar Elves = (absent)
