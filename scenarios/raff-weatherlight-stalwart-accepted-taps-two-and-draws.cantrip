@@ -1,0 +1,51 @@
+# Raff, Weatherlight Stalwart: "Whenever you cast an instant or sorcery spell, you may tap two untapped creatures you control. If you do,
+# draw a card." On turn 5 Bot1 casts Lightning Bolt; Raff's trigger resolves first, Bot1 accepts, taps Memnite and Raff (the only two
+# creatures), and draws one card (hand 3 -> 4 with the Bolt gone). The Bolt then takes Bot2 from 20 to 17.
+
+[Bot1 Deck]
+Plains
+Island
+Memnite
+Raff, Weatherlight Stalwart
+Lightning Bolt
+Mountain
+Island
+Plains
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Raff, Weatherlight Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Raff, Weatherlight Stalwart.Tapped = true
+Bot1.Hand.Count = 4
