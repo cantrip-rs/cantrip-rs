@@ -1,0 +1,11 @@
+{
+  "name": "Drove of Elves",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Hexproof\nDrove of Elves's power and toughness are each equal to the number of green permanents you control.",
+  "keywords": [
+    "Hexproof"
+  ]
+}
