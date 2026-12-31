@@ -1,0 +1,72 @@
+# Akim, the Soaring Wind (CR 602.2, 107.4, 500.4): "{3}{U}{R}{W}: Creature tokens you control gain double strike until end of turn."
+# Bot1 casts Akim on turn 3 with Mox Sapphire, the only blue source. On turn 5 Mox Sapphire taps for {U} in main phase 1; that mana
+# empties at the end of the phase, and Sapphire stays tapped. In the beginning of combat six non-blue sources make {3}{R}{W} and {B}
+# but no {U}, so the ability is refused. A blue-for-black substitution would pay that {U} with Mox Jet and wrongly allow it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Plains
+Mountain
+Mox Sapphire
+Akim, the Soaring Wind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Akim, the Soaring Wind.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akim, the Soaring Wind.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Akim, the Soaring Wind.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akim, the Soaring Wind.Keywords = Flying
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
