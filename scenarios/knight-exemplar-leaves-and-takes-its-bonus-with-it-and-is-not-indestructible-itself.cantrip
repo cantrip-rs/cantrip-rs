@@ -1,0 +1,38 @@
+# Knight Exemplar does not give itself indestructible or +1/+1 ("other"): a Lightning Bolt kills it (2 damage to a 2/2).
+# Once it is gone, Templar Knight loses the +1/+1 and the indestructible, so it is a 3/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Knight Exemplar
+Templar Knight
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Knight Exemplar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Knight Exemplar)
+Bot2.Pass
+Bot1.Pass
+
+? Bot1.Battlefield = Templar Knight
+? Bot1.Battlefield.Templar Knight.Power = 3
+? Bot1.Battlefield.Templar Knight.Toughness = 1
+? Bot1.Graveyard.Count = 3
