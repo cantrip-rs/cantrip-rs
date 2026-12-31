@@ -1,0 +1,33 @@
+# Junktown's ability costs {4}{R} besides its own tap. Black Lotus gives three red and one Mountain one more: four mana, one short,
+# and Junktown cannot tap for its own cost. The activation is refused, so Junktown stays on the battlefield untapped and no
+# Junk token is made.
+
+[Bot1 Deck]
+Junktown
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Junktown.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Junktown.Activate(Ability: {4}{R}; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Junktown; Mountain
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Junktown.Tapped = false
