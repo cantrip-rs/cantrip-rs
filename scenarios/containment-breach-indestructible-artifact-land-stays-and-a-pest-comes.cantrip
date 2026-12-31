@@ -1,0 +1,40 @@
+# Containment Breach asks for the mana value of its target, not whether it was destroyed: Bot2's Darksteel Citadel (an artifact land, mana
+# value 0) is indestructible and stays, and Bot1 still makes a Pest. Savannah Lions, neither an artifact nor an enchantment, is refused.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Containment Breach
+Island x20
+
+[Bot2 Deck]
+Darksteel Citadel
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Containment Breach.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Hand.Containment Breach.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Darksteel Citadel.Tapped = false
+Bot1.Battlefield = Forest; Mox Jet; Mox Ruby; Pest Token
+Bot2.Battlefield.Savannah Lions.Power = 2
