@@ -1,0 +1,60 @@
+# Gargoyle Flock (CR 603.4): the end-step trigger needs a creature to have entered under Bot1's control this turn. Flock itself
+# entering on turn 1 counts, so Bot1 gets one flying 1/1 blue Tyranid Gargoyle at its turn 1 end step. Bot2's Memnite entering
+# on turn 2 does not count for Bot1, and on turn 3 nothing of Bot1's enters, so no second Gargoyle is made.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gargoyle Flock
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gargoyle Flock.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tyranid Gargoyle Token.Power = 1
+? Bot1.Battlefield.Tyranid Gargoyle Token.Toughness = 1
+? Bot1.Battlefield.Tyranid Gargoyle Token.Colors = Blue
+? Bot1.Battlefield.Tyranid Gargoyle Token.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 0
+? Bot1.Battlefield.Tyranid Gargoyle Token#2 = (absent)
+
+[Expect]
+Bot1.Battlefield.Tyranid Gargoyle Token.Keywords = Flying
+Bot1.Battlefield.Gargoyle Flock.Keywords = Flying
