@@ -2158,7 +2158,8 @@ or sorcery spell", Arvinox, the Mind Flail's "permanent spells", Vivien, Champio
 among those cards"), judged of the spell the card would be cast as - the face, a bestowed creature, one cast face down - and not of the card.
 The spells it casts may cost less generic mana (`PlayGrant::less`, CR 601.2f, 118.7a: Urianger Augurelt's "spells you cast this way cost
 {2} less to cast"): an effect of its own among the spell's cost changes (`Game::cast_changes`), of that permission's casts alone. So is the
-affinity for artifacts one gives the spell (`PlayGrant::affinity_for_artifacts`, CR 702.41a-b: Chiss-Goria, Forge Tyrant).
+affinity for artifacts one gives the spell (`PlayGrant::affinity_for_artifacts`, CR 702.41a-b: Chiss-Goria, Forge Tyrant), and the undaunted
+(`PlayGrant::undaunted`, CR 702.125a: Durnan of the Yawning Portal).
 One ability may give two permissions for one card on terms that differ, told apart by `Grant::nth`: Nahiri, Forged in Fury's "you may play
 that card" and "you may cast Equipment spells this way without paying their mana costs" are two ways to cast an Equipment card.
 A spell cast by a permission may be paid for with life equal to its mana value rather than its mana cost

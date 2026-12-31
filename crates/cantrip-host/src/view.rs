@@ -1871,6 +1871,9 @@ impl<'a> Projector<'a> {
         if grant.affinity_for_artifacts && spell {
             text.push_str(", a spell has affinity for artifacts");
         }
+        if grant.undaunted && spell {
+            text.push_str(", a spell has undaunted");
+        }
         if grant.life_for_mana_value && spell {
             text.push_str(", a spell for life equal to its mana value");
         }

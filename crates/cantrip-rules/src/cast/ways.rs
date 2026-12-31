@@ -1009,6 +1009,8 @@ impl Way {
         } else {
             0
         };
+        // The undaunted it gives the spell (CR 702.125a-b).
+        let undaunted = if route.terms.undaunted { q.state().opponents(player).count() as u32 } else { 0 };
         let terms = CastTerms {
             instead,
             less: less.unwrap_or(0),
@@ -1016,7 +1018,7 @@ impl Way {
             any_color: route.terms.any_color,
             colorless_as_any_color: route.terms.colorless_as_any_color,
             more: u32::from(route.terms.more),
-            reduced: u32::from(route.terms.less) + affinity,
+            reduced: u32::from(route.terms.less) + affinity + undaunted,
             // A flashback a permission gives (Snapcaster Mage, CR 702.34a).
             flashback: route.terms.flashback,
             // A harmonize a permission gives (Songcrafter Mage, CR 702.180a).
@@ -1717,6 +1719,20 @@ pub(crate) mod tests {
             let option = ActionOption { granted_by: grant, ..ActionOption::on(ActionKind::CastSpell, ids[0], 0) };
             let said = crate::advice::cast_total(&crate::advice::Advice::new(&game), ME, &option).map(|(_, total, _)| total);
             assert_eq!(said, total.map(mana), "{artifacts} artifacts, {{{less}}} less");
+        }
+    }
+
+    /// CR 702.125a, 601.2f: a permission that gives the spell cast by it undaunted takes {1} off for the one opponent, beside the generic
+    /// mana it takes off itself.
+    #[test]
+    fn the_undaunted_a_permission_gives_counts_its_players_opponents() {
+        for (undaunted, less, total) in [(false, 1, "{5}{R}{R}"), (true, 0, "{5}{R}{R}"), (true, 2, "{3}{R}{R}")] {
+            let (mut game, ids) = table(&[(&DRAGON, Zone::exile(ME), ME)]);
+            game.state.permission_push(permission(ids[0], PlayGrant { less, undaunted, ..PlayGrant::CAST }));
+            let grant = Some(Grant::new(ids[0], AbilityRef::default()));
+            let option = ActionOption { granted_by: grant, ..ActionOption::on(ActionKind::CastSpell, ids[0], 0) };
+            let said = crate::advice::cast_total(&crate::advice::Advice::new(&game), ME, &option).map(|(_, total, _)| total);
+            assert_eq!(said, Some(mana(total)), "undaunted: {undaunted}, {{{less}}} less");
         }
     }
 
