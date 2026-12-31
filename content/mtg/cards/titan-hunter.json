@@ -1,0 +1,8 @@
+{
+  "name": "Titan Hunter",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Human Warrior",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "At the beginning of each player's end step, if no creatures died this turn, this creature deals 4 damage to that player.\n{1}{B}, Sacrifice a creature: You gain 4 life."
+}
