@@ -1,0 +1,57 @@
+# Spell Satchel's magecraft trigger puts a book counter on it whenever Bot1 casts an instant or sorcery (CR 603.2, 207.2c). Mox Sapphire is an
+# artifact spell, so casting it with Satchel out adds no counter. Lightning Bolt is an instant: its cast puts one counter on Satchel, and the
+# Bolt resolves to Bot2 (Life 17) after the trigger.
+
+[Bot1 Deck]
+Island
+Mountain
+Spell Satchel
+Mox Sapphire
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spell Satchel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spell Satchel.Counters.Book = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spell Satchel.Counters.Book = (absent)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spell Satchel.Counters.Book = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Spell Satchel.Counters.Book = 1
+Bot1.Graveyard = Lightning Bolt
