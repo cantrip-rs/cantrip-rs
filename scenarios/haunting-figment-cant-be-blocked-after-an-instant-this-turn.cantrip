@@ -1,0 +1,47 @@
+# Haunting Figment: an instant (Opt, {U}) cast this turn also makes it unblockable, not only a sorcery. T5: Opt is cast with Island#1,
+# then the Ornithopter cannot block Figment.
+[Bot1 Deck]
+Haunting Figment
+Opt
+Island x5
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Haunting Figment.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+? Stack.Count = 0
+Bot1.Attack(Haunting Figment > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Haunting Figment)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Opt
