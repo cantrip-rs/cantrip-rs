@@ -1,0 +1,46 @@
+# Nothing dies this turn: Bot1 casts Fresh Meat on its own turn 3 with two Forests and two Moxen, and both Ornithopters are still on
+# the battlefield. Fresh Meat counts no creature put into the graveyard from the battlefield, so it makes no Beast.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Ruby
+Ornithopter
+Ornithopter
+Fresh Meat
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Fresh Meat.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Fresh Meat
