@@ -1,0 +1,76 @@
+# Herald of Anguish: "{1}{B}, Sacrifice an artifact: Target creature gets -2/-2 until end of turn." On turn 7 Bot1 has eight sources
+# (four Swamps, four Moxes), pays {1}{B} from two Swamps and sacrifices Mox Ruby, an artifact, as the cost; a Swamp is refused. Its target is itself, a
+# 5/5 that becomes 3/3 (CR 118.3, 701.21a, 611.2a). Mox Ruby is in the graveyard. Bot2 discarded on turn 5's end step (7 to 6), then
+# drew on turn 6 (7 by turn 7).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Herald of Anguish
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Herald of Anguish.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Herald of Anguish.Activate(Target: Bot1.Battlefield.Herald of Anguish)
+! Bot1.Choose(Swamp#3)
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Herald of Anguish.Power = 3
+Bot1.Battlefield.Herald of Anguish.Toughness = 3
+Bot1.Graveyard = Mox Ruby
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Herald of Anguish.Keywords = Flying

@@ -1,0 +1,66 @@
+# Herald of Anguish ({5}{B}{B}, 5/5 flying, improvise): Bot1 pays 7 sources on turn 5 with three Swamps and four Moxes. At the beginning
+# of Bot1's end step on turn 5 Bot2 discards the Island it chooses, so Bot2 holds 6 cards (7 after a turn-2 and turn-4 draw, one land
+# played each turn, one discard) and its graveyard holds one card (CR 603.2, 701.9a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Herald of Anguish
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Herald of Anguish.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Bot1.Battlefield.Herald of Anguish.Power = 5
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 1
+Bot1.Life = 20
+Bot2.Life = 20
