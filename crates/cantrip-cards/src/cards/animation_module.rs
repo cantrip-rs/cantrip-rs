@@ -26,11 +26,6 @@ fn may_pay_one_to_create_a_servo(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
-/// "Target permanent or player" (CR 115.1): a permanent on the battlefield, or any player.
-fn permanent_or_player(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    (targets::PERMANENT.filter)(q, asker, t) || (targets::PLAYER.filter)(q, asker, t)
-}
-
 /// "{3}, {T}: Choose a counter on target permanent or player. Give that permanent or player another counter of that kind." (CR 122.1,
 /// 608.2d): a permanent's kind is chosen among the counters it has; a player's among the kinds of
 /// player counter it has, each then given one more of the same kind. A target with no counters gets nothing.
@@ -86,7 +81,7 @@ pub static CARD: CardDef = CardDef {
             give_another_counter_of_a_chosen_kind,
             "{3}, {T}: Choose a counter on target permanent or player. Give that permanent or player another counter of that kind.",
         )
-        .targets(&[target(permanent_or_player)]),
+        .targets(&[targets::PERMANENT_OR_PLAYER]),
     ],
     ..oracle::ANIMATION_MODULE
 };

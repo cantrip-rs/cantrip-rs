@@ -1,6 +1,6 @@
 //! Putting counters on a creature its controller chooses as an effect resolves, and counting those on a permanent.
 
-use crate::{choose, select};
+use crate::{choose, select, targets};
 use cantrip_api::*;
 
 /// "Put a [kind] counter on each of [up to] N target creatures" (CR 122.1, 601.2c, 608.2b), `KIND` being `CounterKind::X as usize`: one on
@@ -243,6 +243,42 @@ pub fn remove_a_counter_from_target(g: &mut dyn Game, item: &StackItem) -> Resul
     let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
     let Some(kind) = g.choose_counter_kind(item.controller, item.object, permanent)? else { return Ok(()) };
     g.remove_counters(permanent, kind, 1);
+    Ok(())
+}
+
+/// "For each kind of counter on target permanent or player, give that permanent or player another counter of that kind." (CR 122.1,
+/// 122.6, 608.2b): one more of every kind it has as the ability resolves, each kind counted once however many counters of it there
+/// are; a player's counters are poison, energy, experience, rad and contract (CR 122.1). The permanent's are put on at once as one
+/// placement, and the player's by this ability's controller, who gives them (CR 122.6a). A target that is gone, or has no counters,
+/// gets none. Skyship Plunderer and Powerful Broker print it.
+pub fn give_target_another_of_each_kind(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(object) = targets::object(g, item, 0) {
+        let have = g.obj(object).counter_array();
+        let puts: Vec<(ObjectId, CounterKind, i32)> =
+            CounterKind::ALL.into_iter().filter(|&kind| have[kind as usize] > 0).map(|kind| (object, kind, 1)).collect();
+        g.add_counters_together(&puts);
+        return Ok(());
+    }
+    let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
+    let (poison, energy, experience, rad, contract) = {
+        let counters = g.state().player(player);
+        (counters.poison() > 0, counters.energy() > 0, counters.experience() > 0, counters.rad() > 0, counters.contract() > 0)
+    };
+    if poison {
+        g.give_poison(player, 1);
+    }
+    if energy {
+        g.change_energy(player, 1);
+    }
+    if experience {
+        g.give_experience(player, 1);
+    }
+    if rad {
+        g.give_rad(player, 1);
+    }
+    if contract {
+        g.give_contract(player, 1);
+    }
     Ok(())
 }
 

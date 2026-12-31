@@ -1805,6 +1805,12 @@ pub fn artifact_creature_or_enchantment_an_opponent_controls_filter(q: &dyn Quer
 pub const ARTIFACT_CREATURE_OR_ENCHANTMENT_AN_OPPONENT_CONTROLS: TargetSpec = target(artifact_creature_or_enchantment_an_opponent_controls_filter);
 /// "Target permanent". Alpha Deathclaw and Argentum Armor print it.
 pub const PERMANENT: TargetSpec = target(permanent_filter);
+fn permanent_or_player_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    permanent_filter(q, asker, t) || player_filter(q, asker, t)
+}
+/// "Target permanent or player" (CR 115.1): any permanent on the battlefield, or any player. Ardenn, Intrepid Archaeologist and
+/// Skyship Plunderer print it.
+pub const PERMANENT_OR_PLAYER: TargetSpec = target(permanent_or_player_filter);
 fn noncreature_permanent_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if q.is_on_battlefield(id) && !q.chars(id).is(CardType::Creature))
 }
