@@ -1,0 +1,31 @@
+# Eladamri's Vineyard: at each player's first main phase that player adds {G}{G} (CR 505.1a): the opponent gets it on their turn, not the
+# Vineyard's controller, and it is no second trigger at their second main phase. The controller gets it on their own turn.
+
+[Bot1 Deck]
+Mox Emerald
+Eladamri's Vineyard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eladamri's Vineyard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {G}{G}
+? Bot1.Mana =
+[T2 Bot2.Main2]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Turn = 3

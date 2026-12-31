@@ -1,0 +1,6 @@
+{
+  "name": "Eladamri's Vineyard",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each player's first main phase, that player adds {G}{G}."
+}
