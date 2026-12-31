@@ -1,0 +1,43 @@
+# Thought Sponge in a game of three: on turn 2 Bot2 draws for the turn and three more with Ancestral Recall, then concedes. Bot3 has
+# drawn none this turn. The greatest number of cards an opponent has drawn this turn is still Bot2's four, though Bot2 has left the
+# game (CR 800.4i; the ruling of 2019-08-23), so the Sponge enters with four counters.
+
+[Bot1 Deck]
+Gleemox x4
+Thought Sponge
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Ancestral Recall
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Concede
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Thought Sponge.Cast
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Thought Sponge.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Thought Sponge.Power = 5
