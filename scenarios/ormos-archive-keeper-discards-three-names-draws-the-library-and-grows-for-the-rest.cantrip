@@ -1,0 +1,63 @@
+# Ormos, Archive Keeper: on turn 7 Bot1 may not discard Memnite, Memnite and Shock, nor only two cards; Memnite, Shock and Opt have
+# different names. Of the five draws the last two cards of the library are drawn first, and each of the other three puts five +1/+1
+# counters on Ormos (the ruling): a 20/20 with flying, which attacks and wins.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ormos, Archive Keeper
+Mox Sapphire
+Island
+Memnite
+Shock
+Island
+Memnite
+Opt
+Plains
+Swamp
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ormos, Archive Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+? Bot1.Library.Count = 2
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Ormos, Archive Keeper.Activate
+! Bot1.Choose(Memnite; Memnite; Shock)
+! Bot1.Choose(Memnite; Shock)
+Bot1.Choose(Memnite; Shock; Opt)
+? Bot1.Graveyard.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Memnite; Plains; Swamp
+? Bot1.Library.Count = 0
+? Bot1.Battlefield.Ormos, Archive Keeper.Counters.PlusOnePlusOne = 15
+? Bot1.Battlefield.Ormos, Archive Keeper.Power = 20
+? Bot1.Battlefield.Ormos, Archive Keeper.Keywords = Flying
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Ormos, Archive Keeper > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Result = Bot1 won
