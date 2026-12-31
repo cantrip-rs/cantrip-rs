@@ -1,0 +1,9 @@
+{
+  "name": "Smoke Bomb",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Flash\nAll creatures have shroud. (They can't be the targets of spells or abilities.)\nAt the beginning of your upkeep, sacrifice this artifact. When you do, target creature you control can't be blocked this turn.",
+  "keywords": [
+    "Flash"
+  ]
+}
