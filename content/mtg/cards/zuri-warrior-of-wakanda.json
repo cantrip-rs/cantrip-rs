@@ -1,0 +1,11 @@
+{
+  "name": "Zuri, Warrior of Wakanda",
+  "manaCost": "{1}{G}",
+  "type": "Legendary Creature — Human Warrior Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample\nWhenever you cast an artifact spell with mana value 4 or greater, put a +1/+1 counter on each creature you control.",
+  "keywords": [
+    "Trample"
+  ]
+}
