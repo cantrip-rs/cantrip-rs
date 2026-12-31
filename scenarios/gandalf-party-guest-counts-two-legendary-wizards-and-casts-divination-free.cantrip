@@ -1,0 +1,71 @@
+# Gandalf, Party Guest (3/4, {1}{U}{R}{W}) at the beginning of combat on your turn may cast an instant or sorcery with mana value X or
+# less from hand free, X twice the legendary Wizards you control. On turn 1 Gandalf alone makes X 2, so Divination (mana value 3, CR 202.3)
+# is refused, and Tomik, Izzet Sparkmage (a creature, mana value 2) is refused too: only instants and sorceries are offered. The trigger is
+# declined. On turn 3 Tomik makes two Wizards, X 4, and Divination is cast free for no mana (CR 118.9a) and draws two cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Gandalf, Party Guest
+Divination
+Tomik, Izzet Sparkmage
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gandalf, Party Guest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Divination)
+! Bot1.Choose(Tomik, Izzet Sparkmage)
+Bot1.Choose()
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tomik, Izzet Sparkmage.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Divination
+Bot1.Hand.Count = 2
