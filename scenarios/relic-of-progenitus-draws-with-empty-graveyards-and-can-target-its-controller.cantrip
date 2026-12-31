@@ -1,0 +1,38 @@
+# Relic of Progenitus. Turn 1: the first ability is aimed at Bot1 itself (any player), whose graveyard holds a Black Lotus. The
+# untapped Relic of turn 3 then exiles all graveyards and draws with none of them holding a card (the ruling).
+
+[Bot1 Deck]
+Relic of Progenitus
+Black Lotus
+Mox Ruby
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Relic of Progenitus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Relic of Progenitus.Activate(Bot1; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Black Lotus)
+? Bot1.Graveyard =
+? Exile = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Relic of Progenitus.Activate(Ability: Exile this)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard =
+Bot2.Graveyard =
