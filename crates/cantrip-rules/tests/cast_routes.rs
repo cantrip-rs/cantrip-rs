@@ -2698,18 +2698,18 @@ static BLADE: CardDef = CardDef { name: "Route Blade", subtypes: SubtypeSet::of(
 fn a_permission_for_some_spells_judges_the_spell_the_card_is_cast_as() {
     let red = SpellsAllowed::OfColor(Color::Red);
     // Each case: the card, the way it is cast, and whether "red spells", "an instant or sorcery spell", "permanent spells", "a creature
-    // spell", "an artifact spell" and "Equipment spells" let it be cast.
+    // spell", "an artifact spell", "Equipment spells" and "noncreature spells" let it be cast.
     let cases = [
-        ("Route Probe", 0, [false, true, false, false, false, false]),
-        ("Route Red Bear", 0, [true, false, true, true, false, false]),
-        ("Route Red Adventure Creature", 0, [false, false, true, true, false, false]),
-        ("Route Red Adventure Creature", WAY_ADVENTURE, [true, true, false, false, false, false]),
-        ("Route Overloader", WAY_OVERLOAD, [false, true, false, false, false, false]),
-        ("Route Bestower", WAY_BESTOW, [false, false, true, false, false, false]),
-        ("Route Relic", 0, [false, false, true, false, true, false]),
-        ("Route Blade", 0, [false, false, true, false, true, true]),
+        ("Route Probe", 0, [false, true, false, false, false, false, true]),
+        ("Route Red Bear", 0, [true, false, true, true, false, false, false]),
+        ("Route Red Adventure Creature", 0, [false, false, true, true, false, false, false]),
+        ("Route Red Adventure Creature", WAY_ADVENTURE, [true, true, false, false, false, false, true]),
+        ("Route Overloader", WAY_OVERLOAD, [false, true, false, false, false, false, true]),
+        ("Route Bestower", WAY_BESTOW, [false, false, true, false, false, false, true]),
+        ("Route Relic", 0, [false, false, true, false, true, false, true]),
+        ("Route Blade", 0, [false, false, true, false, true, true, true]),
     ];
-    for (name, way, [as_red, as_instant_or_sorcery, as_permanent, as_creature, as_artifact, as_equipment]) in cases {
+    for (name, way, [as_red, as_instant_or_sorcery, as_permanent, as_creature, as_artifact, as_equipment, as_noncreature]) in cases {
         let terms = [
             (SpellsAllowed::Any, true),
             (red, as_red),
@@ -2718,6 +2718,7 @@ fn a_permission_for_some_spells_judges_the_spell_the_card_is_cast_as() {
             (SpellsAllowed::Creature, as_creature),
             (SpellsAllowed::Artifact, as_artifact),
             (SpellsAllowed::Equipment, as_equipment),
+            (SpellsAllowed::Noncreature, as_noncreature),
             (SpellsAllowed::None, false),
         ];
         for (spells, open) in terms {

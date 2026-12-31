@@ -1882,6 +1882,7 @@ impl<'a> Projector<'a> {
             SpellsAllowed::InstantOrSorcery => text.push_str(", as an instant or sorcery spell"),
             SpellsAllowed::Permanent => text.push_str(", as a permanent spell"),
             SpellsAllowed::Creature => text.push_str(", as a creature spell"),
+            SpellsAllowed::Noncreature => text.push_str(", as a noncreature spell"),
             SpellsAllowed::Artifact => text.push_str(", as an artifact spell"),
             SpellsAllowed::Equipment => text.push_str(", as an Equipment spell"),
             SpellsAllowed::None => text.push_str(", as a land only"),

@@ -1291,6 +1291,7 @@ impl Allows {
             Allows::Spells(SpellsAllowed::InstantOrSorcery) => q.chars(card).is(CardType::Instant) || q.chars(card).is(CardType::Sorcery),
             Allows::Spells(SpellsAllowed::Permanent) => !q.chars(card).is(CardType::Instant) && !q.chars(card).is(CardType::Sorcery),
             Allows::Spells(SpellsAllowed::Creature) => q.chars(card).is(CardType::Creature),
+            Allows::Spells(SpellsAllowed::Noncreature) => !q.chars(card).is(CardType::Creature),
             Allows::Spells(SpellsAllowed::Artifact) => q.chars(card).is(CardType::Artifact),
             Allows::Spells(SpellsAllowed::Equipment) => q.chars(card).has_subtype(Subtype::Equipment),
             Allows::Spells(SpellsAllowed::None) => false,

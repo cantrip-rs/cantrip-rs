@@ -3496,6 +3496,8 @@ pub enum SpellsAllowed {
     Permanent,
     /// "You may cast it if it's a creature spell": Vivien, Champion of the Wilds.
     Creature,
+    /// "You may cast noncreature spells from among those cards": Narset, Enlightened Master.
+    Noncreature,
     /// "You may cast an artifact spell from among them": Chiss-Goria, Forge Tyrant.
     Artifact,
     /// "You may cast Equipment spells this way": Nahiri, Forged in Fury.
