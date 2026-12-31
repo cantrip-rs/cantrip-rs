@@ -1,0 +1,11 @@
+{
+  "name": "Triskelavus",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Construct",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature enters with three +1/+1 counters on it.\n{1}, Remove a +1/+1 counter from this creature: Create a 1/1 colorless Triskelavite artifact creature token with flying. It has \"Sacrifice this token: This token deals 1 damage to any target.\"",
+  "keywords": [
+    "Flying"
+  ]
+}
