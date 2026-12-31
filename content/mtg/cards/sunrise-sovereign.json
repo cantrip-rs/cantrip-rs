@@ -1,0 +1,8 @@
+{
+  "name": "Sunrise Sovereign",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Giant Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Other Giant creatures you control get +2/+2 and have trample."
+}
