@@ -1,0 +1,8 @@
+{
+  "name": "Radiant Scrollwielder",
+  "manaCost": "{2}{R}{W}",
+  "type": "Creature — Dwarf Cleric",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Instant and sorcery spells you control have lifelink.\nAt the beginning of your upkeep, exile an instant or sorcery card at random from your graveyard. You may cast it this turn. If a spell cast this way would be put into your graveyard, exile it instead."
+}
