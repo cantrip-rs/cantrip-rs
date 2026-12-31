@@ -1,0 +1,53 @@
+# Biomathematician (CR 122.1): "Put a +1/+1 counter on each Fractal you control." The second Biomathematician, cast on turn 3, makes a
+# second Fractal and puts a counter on it and on the first one, which goes from 1/1 to 2/2. Bot1 pays with the same three Moxes each turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Biomathematician
+Biomathematician
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Biomathematician.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fractal Token.Power = 1
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Biomathematician.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Fractal Token#1.Power = 2
+? Bot1.Battlefield.Fractal Token#2.Power = 1
+? Bot1.Battlefield.Fractal Token#2.Toughness = 1
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Count = 7

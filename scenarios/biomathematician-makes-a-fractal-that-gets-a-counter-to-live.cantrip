@@ -1,0 +1,40 @@
+# Biomathematician (CR 111.1, 122.1, 704.5f): "When this creature enters, create a 0/0 green and blue Fractal creature token. Put a +1/+1
+# counter on each Fractal you control." Bot1 pays {1}{G}{U} with Mox Emerald, Mox Sapphire and Mox Jet on turn 1. The 0/0 Fractal is
+# a 1/1 after the counter is put on it, so it survives.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Biomathematician
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Biomathematician.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Fractal Token.Power = 1
+? Bot1.Battlefield.Fractal Token.Toughness = 1
+? Bot1.Battlefield.Fractal Token.Colors = Blue; Green
+? Bot1.Battlefield.Fractal Token.Token = true
+? Bot1.Battlefield.Biomathematician.Power = 2
+
