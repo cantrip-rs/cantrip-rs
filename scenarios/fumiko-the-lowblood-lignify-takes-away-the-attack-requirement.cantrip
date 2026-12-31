@@ -1,0 +1,72 @@
+# Fumiko the Lowblood makes her controller's opponents' creatures attack each combat if able (CR 508.1d). Bot2 casts Lignify on Fumiko on
+# turn 8: she loses all abilities, that rule among them (CR 613.1f), and is a 0/4, so Bot2's Ornithopter may stay home and the empty
+# declaration is accepted.
+
+[Bot1 Deck]
+Fumiko the Lowblood
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Lignify
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fumiko the Lowblood.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Lignify.Cast(Bot1.Battlefield.Fumiko the Lowblood)
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Fumiko the Lowblood.Power = 0
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack()
+
+[Expect]
+Turn = 8
+Bot1.Life = 20
+Bot1.Battlefield.Fumiko the Lowblood.Power = 0
+Bot1.Battlefield.Fumiko the Lowblood.Toughness = 4
+Bot2.Battlefield.Ornithopter.Tapped = false
