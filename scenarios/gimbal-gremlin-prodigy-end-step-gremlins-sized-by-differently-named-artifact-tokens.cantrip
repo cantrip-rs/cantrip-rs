@@ -1,0 +1,79 @@
+# Gimbal, Gremlin Prodigy (CR 608.2h, the 2023 ruling): X is the number of differently named artifact tokens Bot1 controls, counted as
+# the end step ability resolves; the Gremlin it makes counts itself. Turn 1: one Gremlin, X = 1. Turn 3: Bot1 casts Zhentarim Bandit
+# (paying with Moxes Jet and Emerald); its end step makes a second Gremlin, and that name is already counted, so X is still 1.
+# Turn 5: the Bandit attacks, and Bot1 pays 1 life for a Treasure. Turn 5 end step: the Treasure and the Gremlin Token are two differently
+# named artifact tokens, so X = 2 and the third Gremlin is 2/2. Bot2's end step on turn 2 makes nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gimbal, Gremlin Prodigy
+Zhentarim Bandit
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gimbal, Gremlin Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gremlin Token.Power = 1
+? Bot1.Battlefield.Gremlin Token.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zhentarim Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gremlin Token#1.Power = 1
+? Bot1.Battlefield.Gremlin Token#2.Power = 1
+? Bot1.Battlefield.Gremlin Token#2.Toughness = 1
+? Bot1.Battlefield.Gremlin Token#3 = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Zhentarim Bandit > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Bot1.Life = 19
+? Bot1.Battlefield.Treasure Token.Token = true
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Gremlin Token#3.Power = 2
+? Bot1.Battlefield.Gremlin Token#3.Toughness = 2
+? Bot1.Battlefield.Gremlin Token#1.Power = 1
+? Bot1.Battlefield.Gremlin Token#2.Power = 1
