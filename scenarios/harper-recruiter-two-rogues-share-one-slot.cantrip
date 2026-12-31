@@ -1,0 +1,49 @@
+# Harper Recruiter attacks on turn 3 and looks at the top four: Ali Baba and Agent of Kotis are both Rogues, Ana Disciple is a Wizard and
+# Anointed Chorister a Cleric. Two Rogues fill one slot, so choosing both is refused; Ali Baba, Ana Disciple and Anointed Chorister
+# (one card of each of three kinds) is accepted. Agent of Kotis goes to the bottom.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Harper Recruiter
+Island x4
+Ali Baba
+Agent of Kotis
+Ana Disciple
+Anointed Chorister
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Harper Recruiter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Harper Recruiter > Bot2)
+! Bot1.Choose(Ali Baba; Agent of Kotis)
+Bot1.Choose(Ali Baba; Ana Disciple; Anointed Chorister)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Ali Baba; Ana Disciple; Anointed Chorister; Island; Island; Island; Island

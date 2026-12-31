@@ -1,0 +1,48 @@
+# Harper Recruiter (flying 3/1) is cast on turn 1 with two Moxen and a Plains, then attacks on turn 3. Its trigger looks at the top four:
+# Ali Baba (a Rogue), Plains (a decoy, no kind), Ana Disciple (a Wizard) and Anointed Chorister. Bot1 takes the Rogue and the Wizard;
+# the Plains and the Cleric go to the bottom. Bot2 takes 3.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Harper Recruiter
+Island x4
+Ali Baba
+Plains
+Ana Disciple
+Anointed Chorister
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Harper Recruiter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Harper Recruiter > Bot2)
+Bot1.Choose(Ali Baba; Ana Disciple)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Ali Baba; Ana Disciple; Island; Island; Island; Island
