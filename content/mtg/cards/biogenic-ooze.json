@@ -1,0 +1,8 @@
+{
+  "name": "Biogenic Ooze",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Ooze",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a 2/2 green Ooze creature token.\nAt the beginning of your end step, put a +1/+1 counter on each Ooze you control.\n{1}{G}{G}{G}: Create a 2/2 green Ooze creature token."
+}
