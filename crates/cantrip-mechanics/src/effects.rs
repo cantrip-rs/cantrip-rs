@@ -7668,6 +7668,19 @@ pub fn exile_first_target_players_graveyard(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
+/// "Exile target player's graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way" (CR 701.13a, 122.1a,
+/// 608.2c): the whole graveyard of the first target player is exiled together, and the creature cards among what was exiled are
+/// counted. Malanthrope prints it, and Grey Host Reinforcements in other words ("a number of +1/+1 counters equal to").
+pub fn exile_first_target_players_graveyard_then_grow_per_creature_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let cards: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
+    let exiled = g.exile_all(&cards);
+    g.end_sentence();
+    let creatures = exiled.iter().filter(|&&card| g.chars(card).is(CardType::Creature)).count();
+    g.add_counters(item.object, CounterKind::PlusOne, creatures as i32);
+    Ok(())
+}
+
 /// "Exile any number of target players' graveyards" (CR 406.2, 608.2b): every card in the graveyard of each of the ability's
 /// target players still legal, in one move. With no targets, or none still legal, nothing happens. The Death of Gwen
 /// Stacy's chapter III and Stonespeaker Crystal print it.
