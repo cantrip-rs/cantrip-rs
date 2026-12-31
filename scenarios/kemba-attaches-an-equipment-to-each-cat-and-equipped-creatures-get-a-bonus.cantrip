@@ -1,0 +1,58 @@
+# Kemba, Kha Enduring: "Whenever Kemba or another Cat you control enters, attach up to one target Equipment you control to that
+# creature", "Equipped creatures you control get +1/+1", and the Cat token ability. Kemba enters and takes the Bonesplitter
+# (+2/+0): 5/3. The token for {3}{W}{W} then takes it from Kemba: the token is 5/3, Kemba 2/2.
+
+[Bot1 Deck]
+Bonesplitter
+Mox Pearl
+Mox Jet
+Black Lotus
+Kemba, Kha Enduring
+Black Lotus
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kemba, Kha Enduring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kemba, Kha Enduring.Power = 5
+? Bot1.Battlefield.Kemba, Kha Enduring.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Kemba, Kha Enduring.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bonesplitter.AttachedTo = Cat Token
+Bot1.Battlefield.Cat Token.Power = 5
+Bot1.Battlefield.Cat Token.Toughness = 3
+Bot1.Battlefield.Kemba, Kha Enduring.Power = 2
+Bot1.Battlefield.Kemba, Kha Enduring.Toughness = 2
