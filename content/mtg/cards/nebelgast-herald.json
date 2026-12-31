@@ -1,0 +1,12 @@
+{
+  "name": "Nebelgast Herald",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flash\nFlying\nWhenever this creature or another Spirit you control enters, tap target creature an opponent controls.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
