@@ -1,0 +1,11 @@
+{
+  "name": "Highcliff Felidar",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Cat Beast",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Vigilance\nWhen this creature enters, for each opponent, choose a creature with the greatest power among creatures that player controls. Destroy those creatures.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
