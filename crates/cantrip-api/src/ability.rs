@@ -72,6 +72,9 @@ pub const EXILE_GIVER: Cost = part(&crate::pay::given::EXILE_GIVER, 1);
 /// "Tap [the card that gives this ability]" in an ability another permanent gives (CR 201.5a, 701.26a): Fishing Pole's.
 pub const TAP_GIVER: Cost = part(&crate::pay::given::TAP_GIVER, 1);
 
+/// "Unattach [the card that gives this ability]" in an ability another permanent gives (CR 201.5a, 701.3d): Shuriken's.
+pub const UNATTACH_GIVER: Cost = part(&crate::pay::given::UNATTACH_GIVER, 1);
+
 /// "Discard your hand" (CR 701.9): a part of its own (`pay::chosen::DISCARD_HAND`).
 pub const DISCARD_HAND: Cost = part(&crate::pay::chosen::DISCARD_HAND, 1);
 

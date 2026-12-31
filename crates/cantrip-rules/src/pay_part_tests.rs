@@ -650,6 +650,23 @@ fn the_tap_symbol_of_a_summoning_sick_creature_cant_be_paid() {
     assert!(judged(&mut b, &TAP, creature, None), "its abilities may be activated as though it had haste");
 }
 
+/// CR 201.5a, 701.3d, 118.3: "Unattach [the card that gives this ability]" can't be paid with a giver that is attached to nothing,
+/// or when no permanent gave the ability.
+#[test]
+fn the_giver_is_unattached_only_while_it_is_attached() {
+    use cantrip_api::pay::given::UNATTACH_GIVER;
+    let judged = |b: &mut Board, giver: Option<ObjectId>| {
+        let p = Payment::new(b.g.ability_asker(b.source, YOU, 0), None, 1, &[]).given_by(giver);
+        crate::pay::bans::payable(&cx(&mut b.g), Some(CostFor::Ability), &p, &UNATTACH_GIVER)
+    };
+    let mut b = board(&ONE, &[&HASTY], &[], &[]);
+    let (creature, giver) = (b.source, b.creatures[0]);
+    assert!(!judged(&mut b, None), "no permanent gave the ability");
+    assert!(!judged(&mut b, Some(giver)), "attached to nothing");
+    b.g.state.update_obj(giver, |o| o.attached_to = Some(creature));
+    assert!(judged(&mut b, Some(giver)), "attached to a permanent still there");
+}
+
 /// CR 107.6, 302.6: {Q} untaps its source. "A permanent that's already untapped can't be untapped again to pay the cost", one
 /// kept from becoming untapped can't be at all, and a summoning-sick creature pays it no more than {T}.
 #[test]
