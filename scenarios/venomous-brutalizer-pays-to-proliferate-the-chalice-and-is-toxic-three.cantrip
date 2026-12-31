@@ -1,0 +1,91 @@
+# Venomous Brutalizer (4/4, Toxic 3): "When it enters, you may pay {1}{G}. If you do, proliferate." On turn 3 Bot1 pays {1}{G} with
+# Mox Emerald and Mox Ruby, so the proliferate adds a charge counter to the kicked Everflowing Chalice (1 to 2). On turn 5 the
+# Brutalizer deals 4 combat damage to Bot2: Bot2 goes from 20 to 16 life and gets 3 poison counters from Toxic 3 (CR 702.164, 701.34a).
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Everflowing Chalice
+Venomous Brutalizer
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Venomous Brutalizer.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Venomous Brutalizer > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot2.Life = 16
+Bot2.Poison = 3

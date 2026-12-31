@@ -1,0 +1,69 @@
+# Venomous Brutalizer: the {1}{G} payment is optional ("you may pay"). On turn 3 Bot1 declines it, so no proliferate happens and the
+# kicked Everflowing Chalice keeps its one charge counter (CR 118.12, 608.2d). The Brutalizer is a 4/4 (its printed P/T).
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Everflowing Chalice
+Venomous Brutalizer
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Venomous Brutalizer.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot1.Battlefield.Venomous Brutalizer.Power = 4
+Bot1.Battlefield.Venomous Brutalizer.Toughness = 4
