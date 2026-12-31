@@ -5577,7 +5577,8 @@ replaced is shuffled away and drawn again, then each of those players in turn or
 (`mulligan_to_the_bottom`), and the next round begins. Before a player declares they may do what a card in their hand lets them
 "any time [they] could mulligan" (CR 103.5b): `CardDef::mulligan_time` is its question and what it does, asked as a "you may" of that card
 (`act_before_declaring`), again for the hand it leaves. That the question is asked says what the hand holds, so the host shows it to
-the other seats as the declaration that follows it (`poses_as_declaration`).
+the other seats as the declaration that follows it (`poses_as_declaration`). The questions of an opening hand below say as much, and
+the host holds them where it can (`asked_of_opening_hand`, `docs/host-protocol.md`).
 
 After the mulligans and before the first turn, each player in turn order takes the actions their opening hand allows (CR
 103.6; `turn::opening`). `CardDef::opening_hand` is a card that may begin the game on the battlefield (CR 103.6a: the

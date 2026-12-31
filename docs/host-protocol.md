@@ -76,6 +76,11 @@ Whether to use a card that may be used any time its player could mulligan (CR 10
 declare, and is hidden the same way: to every other seat and the public it is that declaration (`poses_as_declaration`), and
 the declaration that follows it is told to nobody.
 
+Whether to reveal a card of an opening hand, or to begin the game with it on the battlefield (CR 103.6: the Chancellors, the
+Leylines; `asked_of_opening_hand`), is held as the second kind above is, where the seat asked gave the last answer: the others are
+not told even that it kept its hand until it has answered. Asked after another seat's answer it is a pause between the last hand
+kept and the first turn, which nothing explains (`docs/known-issues.md`, KI-419).
+
 A step that asks or follows such a question names in `"Silent"` the seats for which it changes nothing, `[2]`, and its
 `Public` part says `"Silent":true` for the public; absent otherwise. The server sends those nothing of the step
 (`GameSession.Publish`, `InPersonRelay`), not even the view again, since a message more is a question more. Their clocks say
