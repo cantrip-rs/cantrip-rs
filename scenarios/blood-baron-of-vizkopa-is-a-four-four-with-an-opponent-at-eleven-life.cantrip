@@ -1,0 +1,59 @@
+# Blood Baron of Vizkopa with Bot2 at 11 life: the opponent has 11, not "10 or less", so the +6/+6 and flying do not apply and the
+# creature is its printed 4/4 with lifelink (CR 613.4c, 613.1f). Bot1 at 30 is the other half of the condition and does not help alone.
+
+[Life]
+Bot1: 30
+Bot2: 11
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Blood Baron of Vizkopa
+Swamp x10
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Blood Baron of Vizkopa.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 11
+Bot1.Battlefield.Blood Baron of Vizkopa.Power = 4
+Bot1.Battlefield.Blood Baron of Vizkopa.Toughness = 4
+Bot1.Battlefield.Blood Baron of Vizkopa.Keywords = Lifelink

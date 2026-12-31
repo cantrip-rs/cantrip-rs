@@ -1,0 +1,80 @@
+# Blood Baron of Vizkopa: protection from white and from black (CR 702.16b, 702.16e). On turn 10 Bot2 has the mana for Swords to
+# Plowshares (white) and Murder (black), and both are refused as targets of the Baron; Lightning Bolt (red) is allowed, deals 3 to
+# the 4/4, and the Baron survives. The Baron was cast on turn 9 with five lands (three Plains, two Swamps).
+
+[Bot1 Deck]
+Plains x3
+Swamp x2
+Blood Baron of Vizkopa
+Mountain
+Island x20
+
+[Bot2 Deck]
+Swords to Plowshares
+Murder
+Lightning Bolt
+Plains
+Swamp x2
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blood Baron of Vizkopa.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Blood Baron of Vizkopa)
+! Bot2.Hand.Murder.Cast(Bot1.Battlefield.Blood Baron of Vizkopa)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Blood Baron of Vizkopa)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 10
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Blood Baron of Vizkopa.Power = 4
+Bot1.Battlefield.Blood Baron of Vizkopa.Toughness = 4
