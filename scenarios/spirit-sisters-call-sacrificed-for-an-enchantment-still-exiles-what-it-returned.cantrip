@@ -1,0 +1,56 @@
+# Spirit-Sister's Call sacrificed itself returns Glorious Anthem, which shares its card type. With the Call gone, the Anthem
+# is still exiled instead of going to the graveyard when Emerald Charm destroys it (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Faithless Looting
+Glorious Anthem
+Spirit-Sister's Call
+Emerald Charm
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Glorious Anthem; Black Lotus)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Spirit-Sister's Call.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Target(Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Spirit-Sister's Call)
+? Bot1.Battlefield.Glorious Anthem.Types = Enchantment
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Emerald Charm.Cast
+Bot1.Modes(Destroy target non-Aura enchantment)
+Bot1.Target(Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Glorious Anthem
