@@ -1,0 +1,8 @@
+{
+  "name": "Herd Baloth",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever one or more +1/+1 counters are put on this creature, you may create a 4/4 green Beast creature token."
+}
