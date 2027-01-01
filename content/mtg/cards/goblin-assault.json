@@ -1,0 +1,6 @@
+{
+  "name": "Goblin Assault",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, create a 1/1 red Goblin creature token with haste.\nGoblin creatures attack each combat if able."
+}
