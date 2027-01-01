@@ -23,13 +23,13 @@ const SHED_ORDER: [CounterKind; 13] = [
     CounterKind::Indestructible,
 ];
 
-fn counter_to_shed(q: &dyn Query, permanent: ObjectId) -> Option<CounterKind> {
-    let o = q.obj(permanent);
-    SHED_ORDER.into_iter().find(|&k| o.counters(k) > 0).or_else(|| CounterKind::ALL.into_iter().find(|&k| o.counters(k) > 0))
+/// The first of them she has that can be removed.
+fn counter_to_shed(g: &dyn Game, permanent: ObjectId) -> Option<CounterKind> {
+    SHED_ORDER.into_iter().chain(CounterKind::ALL).find(|&k| g.obj(permanent).counters(k) > 0 && g.can_remove_counters(permanent, k))
 }
 
 /// "You may remove a counter from her. When you do, destroy target artifact or enchantment that player controls." Not
-/// offered when she has no counter. The reflexive trigger (CR 603.12) is queued once the counter is off.
+/// offered when she has none that can be removed. The reflexive trigger (CR 603.12) is queued once the counter is off.
 fn remove_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let me = item.object;
     if !targets::permanent(g, me) {

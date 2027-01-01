@@ -20,7 +20,7 @@ pub static CARD: CardDef = CardDef {
             "Heroic \u{2014} Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.",
         ),
         ability(
-            part(&REMOVE_ALL_PLUS_ONE_COUNTERS, 1),
+            part(&REMOVE_ALL_PLUS_ONE_COUNTERS, 0),
             an_extra_turn_for_each_five_removed,
             "Remove all +1/+1 counters from this creature: For each five counters removed this way, take an extra turn after this one.",
         )

@@ -23,7 +23,7 @@ fn remove_a_counter_to_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
             continue;
         }
         for kind in CounterKind::ALL {
-            if g.obj(object).counters(kind) > 0 {
+            if g.obj(object).counters(kind) > 0 && g.can_remove_counters(object, kind) {
                 pools.push(CounterPool { object, kind, count: 1 });
             }
         }

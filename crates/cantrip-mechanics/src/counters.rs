@@ -33,7 +33,8 @@ pub fn on_this<const KIND: usize>(q: &dyn Query, asker: &Asker) -> u32 {
 }
 
 /// "Remove all [kind] counters from this [permanent]" as a cost (CR 118.3, 122.1), `KIND` being `CounterKind::X as usize`: every one there is,
-/// with no number to announce; with none on it the cost removes none, and is paid. `words` says it with the kind. How many were removed is
+/// with no number to announce; with none on it the cost removes none, and is paid. Its part's number is
+/// 0, as no counter has to be there, or be one that can be removed, for it to be paid. `words` says it with the kind. How many were removed is
 /// `on_this` as the ability's `counted_by`. Essence Bottle (elixir) and Sage of Hours (+1/+1) print it.
 pub const fn remove_all_from_this<const KIND: usize>(words: fn(&dyn Query, &pay::Payment) -> String) -> pay::PayRule {
     pay::PayRule {
@@ -186,13 +187,13 @@ pub fn put_and_say_on_which(g: &mut dyn Game, puts: &[(PlayerId, ObjectId, Count
 }
 
 /// "Move a counter from target [permanent] onto a second target [permanent]" (CR 122.5, 608.2d): the kind is chosen as the
-/// ability resolves, among the kinds on the first (the rulings), and one counter of it is removed from the first and put onto
+/// ability resolves, among the kinds on the first (the rulings) that can be moved, and one counter of it is removed from the first and put onto
 /// the second. If either target is illegal by now, no counter is removed or put (the rulings, CR 608.2b); a first permanent
 /// with no counters has nothing to move. Which permanents the two targets may be is the card's own. Nesting Grounds and Leech
 /// Bonder print it.
 pub fn move_a_counter_from_first_target_onto_second(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let (Some(from), Some(onto)) = (crate::targets::object(g, item, 0), crate::targets::object(g, item, 1)) else { return Ok(()) };
-    let Some(kind) = g.choose_counter_kind(item.controller, item.object, from)? else { return Ok(()) };
+    let Some(kind) = g.choose_counter_kind_to_remove(item.controller, item.object, from, Some(onto))? else { return Ok(()) };
     g.move_counters(from, onto, kind, 1);
     Ok(())
 }
@@ -237,11 +238,11 @@ pub fn kinds_on_permanents_of(q: &dyn Query, player: PlayerId) -> Vec<CounterKin
 }
 
 /// "Remove a counter from target [permanent]" (CR 122.1, 608.2d): the kind is chosen as the ability resolves, among the kinds
-/// on the permanent; one with no counters, or an illegal target (CR 608.2b), has nothing removed. Which permanents the target
+/// on the permanent that can be removed; one with no counters, or an illegal target (CR 608.2b), has nothing removed. Which permanents the target
 /// may be is the card's own. Spinal Parasite and Thrull Parasite print it.
 pub fn remove_a_counter_from_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
-    let Some(kind) = g.choose_counter_kind(item.controller, item.object, permanent)? else { return Ok(()) };
+    let Some(kind) = g.choose_counter_kind_to_remove(item.controller, item.object, permanent, None)? else { return Ok(()) };
     g.remove_counters(permanent, kind, 1);
     Ok(())
 }

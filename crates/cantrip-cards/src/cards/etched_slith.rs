@@ -32,8 +32,8 @@ fn grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// (the ruling), and nothing is asked of a target with no counter.
 fn remove_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(permanent) = targets::object(g, item, 0) {
-        if CounterKind::ALL.iter().any(|&k| g.obj(permanent).counters(k) > 0) && effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
-            if let Some(kind) = g.choose_counter_kind(item.controller, item.object, permanent)? {
+        if CounterKind::ALL.iter().any(|&k| g.obj(permanent).counters(k) > 0 && g.can_remove_counters(permanent, k)) && effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
+            if let Some(kind) = g.choose_counter_kind_to_remove(item.controller, item.object, permanent, None)? {
                 g.remove_counters(permanent, kind, 1);
             }
         }

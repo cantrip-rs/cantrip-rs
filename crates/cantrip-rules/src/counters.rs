@@ -510,10 +510,12 @@ pub fn remove_one_from_among(cx: &mut Cx, player: PlayerId, source: ObjectId, pe
 /// Chooses a kind of counter already on `object`, removing none (CR 122.1): the only kind it has with no question, or the
 /// player's choice among several. For an effect (CR 608.2d; Dathon, His Heart Open), `cost` false: no kind is `None`, and
 /// the question can't be cancelled. For a cost that removes "a counter of any kind" from its source (CR 118.3, 601.2b),
-/// `cost` true: only a kind that may be removed is one (`removable`), and the question is asked as part of the cost, so the
-/// player may back out of it (`Stop::Cancel`).
-pub fn choose_kind(cx: &mut Cx, player: PlayerId, source: ObjectId, object: ObjectId, cost: bool) -> crate::R<Option<CounterKind>> {
-    let kinds: Vec<CounterKind> = cx.s().obj(object).counter_kinds().map(|(kind, _)| kind).filter(|&kind| !cost || removable(cx, object, kind)).collect();
+/// `cost` true: the question is asked as part of the cost, so the player may back out of it (`Stop::Cancel`). Only a kind that is
+/// `possible` is one: for a counter that comes off, one that may be removed (`removable`).
+pub fn choose_kind(
+    cx: &mut Cx, player: PlayerId, source: ObjectId, object: ObjectId, cost: bool, possible: impl Fn(&Cx, CounterKind) -> bool,
+) -> crate::R<Option<CounterKind>> {
+    let kinds: Vec<CounterKind> = cx.s().obj(object).counter_kinds().map(|(kind, _)| kind).filter(|&kind| possible(cx, kind)).collect();
     if kinds.len() <= 1 {
         return Ok(kinds.first().copied());
     }

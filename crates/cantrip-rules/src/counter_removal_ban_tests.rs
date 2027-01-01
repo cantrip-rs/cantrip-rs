@@ -74,12 +74,14 @@ fn a_banned_counter_is_not_moved() {
     assert_eq!((moved, counts(&g, theirs), counts(&g, yours)), (1, (1, 0), (1, 2)));
 }
 
-/// Only the counters that may come off are offered (CR 608.2d): the +1/+1 counter is the lone kind to choose for a cost, and with
+/// Only the counters that may come off are offered (CR 608.2d): the +1/+1 counter is the lone kind to choose for a cost or an effect, and with
 /// it gone nothing is asked.
 #[test]
 fn a_choice_of_counters_offers_none_that_must_stay() {
     let (mut g, _, theirs, _) = stunned();
-    assert_eq!(counters::choose_kind(&mut cx(&mut g), YOU, theirs, theirs, true), Ok(Some(CounterKind::PlusOne)));
+    assert_eq!(cantrip_api::Game::choose_counter_kind_to_pay(&mut cx(&mut g), YOU, theirs, theirs), Ok(Some(CounterKind::PlusOne)));
+    assert_eq!(cantrip_api::Game::choose_counter_kind_to_remove(&mut cx(&mut g), YOU, theirs, theirs, None), Ok(Some(CounterKind::PlusOne)));
+    assert!(!cantrip_api::Game::can_remove_counters(&cx(&mut g), theirs, CounterKind::Stun));
     counters::remove(&mut cx(&mut g), theirs, CounterKind::PlusOne, 1);
     assert_eq!(counters::remove_up_to(&mut cx(&mut g), YOU, theirs, theirs, 3), Ok(0));
     assert_eq!(counts(&g, theirs), (1, 0));

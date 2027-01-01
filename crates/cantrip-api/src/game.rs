@@ -1936,6 +1936,10 @@ pub trait Game: Query {
     /// of a permanent entering as its own replacement is applied, it is judged as it would exist on the battlefield
     /// (CR 614.12), which is how riot learns that the +1/+1 counter it chose can't be put on it (its ruling).
     fn counters_banned(&self, object: ObjectId, controller: PlayerId, kind: CounterKind) -> bool;
+    /// Whether counters of `kind` may be removed from `object` right now (CR 101.2, 122.1, `CardDef::counter_removal_bans`: Fear of
+    /// Sleep Paralysis). A card that offers counters to take off offers only those that may be (CR 608.2d); what comes off is
+    /// what `remove_counters` says.
+    fn can_remove_counters(&self, object: ObjectId, kind: CounterKind) -> bool;
     /// Whether `player` can't draw `n` more cards right now (CR 121.2b, 121.3, 614.17): a static ability of a permanent with its
     /// abilities, or of an emblem, says so (`CardDef::cant_draw`), each rules text of a merged permanent included (CR
     /// 702.140e). With `n` of 1 it is about the card about to be drawn, which then is not drawn and which no replacement
@@ -3146,6 +3150,10 @@ pub trait Game: Query {
     /// Chooses one kind of counter already on `object`, without removing it (CR 122.1, 608.2d). No choice when the object
     /// has changed zones, phased out, or has no counters; otherwise the sole kind is automatic and several kinds are asked.
     fn choose_counter_kind(&mut self, player: PlayerId, source: ObjectId, object: ObjectId) -> Result<Option<CounterKind>, Suspend>;
+    /// `choose_counter_kind` for an effect that removes the counter chosen from `object`, or moves it onto `onto`: only among the
+    /// kinds for which that is possible (CR 608.2d, 122.5) - one that may be removed (`can_remove_counters`), and that `onto` can have
+    /// put on it (`counters_banned`).
+    fn choose_counter_kind_to_remove(&mut self, player: PlayerId, source: ObjectId, object: ObjectId, onto: Option<ObjectId>) -> Result<Option<CounterKind>, Suspend>;
     /// `choose_counter_kind` for a cost that removes a counter of any kind from `object` (CR 118.3, `pay::source::REMOVE_A_COUNTER`):
     /// the payer may give the payment up instead (CR 734.1), and `None` is that or no counter there.
     fn choose_counter_kind_to_pay(&mut self, player: PlayerId, source: ObjectId, object: ObjectId) -> Result<Option<CounterKind>, Suspend>;

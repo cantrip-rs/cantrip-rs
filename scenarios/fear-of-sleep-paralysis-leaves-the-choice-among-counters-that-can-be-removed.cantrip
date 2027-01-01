@@ -1,0 +1,59 @@
+# Bot2's Walking Ballista has a +1/+1 counter and a stun counter that can't be removed: Thrull Parasite's "remove a counter" can't choose
+# the stun counter (CR 608.2d, 101.2), so the +1/+1 counter comes off with nothing asked, and the Ballista dies as a 0/0.
+
+[Bot1 Deck]
+Gleemox x6
+Fear of Sleep Paralysis
+Island x20
+
+[Bot2 Deck]
+Gleemox x6
+Walking Ballista
+Thrull Parasite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Thrull Parasite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Fear of Sleep Paralysis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Walking Ballista.Counters.Stun = 1
+Bot2.Battlefield.Thrull Parasite.Activate(Bot2.Battlefield.Walking Ballista)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Walking Ballista
+Bot2.Life = 18

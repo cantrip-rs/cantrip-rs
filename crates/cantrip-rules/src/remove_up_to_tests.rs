@@ -96,6 +96,6 @@ fn choosing_the_only_counter_kind_leaves_it_on_the_permanent() {
     let target = bear(&mut game);
     let mut cx = cx(&mut game);
     counters::put(&mut cx, target, CounterKind::PlusOne, 1, YOU, counters::How::Effect);
-    assert_eq!(counters::choose_kind(&mut cx, YOU, source, target, false), Ok(Some(CounterKind::PlusOne)));
+    assert_eq!(counters::choose_kind(&mut cx, YOU, source, target, false, |_, _| true), Ok(Some(CounterKind::PlusOne)));
     assert_eq!(cx.s().obj(target).counters(CounterKind::PlusOne), 1);
 }

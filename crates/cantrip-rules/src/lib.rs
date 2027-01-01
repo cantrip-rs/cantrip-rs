@@ -4983,6 +4983,10 @@ impl cantrip_api::Game for Cx<'_> {
         static_rules::counters_banned(self, self.cards(), object, controller, kind)
     }
 
+    fn can_remove_counters(&self, object: ObjectId, kind: CounterKind) -> bool {
+        counters::removable(self, object, kind)
+    }
+
     fn cant_draw(&self, player: PlayerId, n: u32) -> bool {
         static_rules::cant_draw(self, self.cards(), player, n)
     }
@@ -5946,11 +5950,22 @@ impl cantrip_api::Game for Cx<'_> {
         if !layers::live(self.s(), object) || self.s().obj(object).zone.is(ZoneKind::PhasedOut) {
             return Ok(None);
         }
-        counters::choose_kind(self, player, source, object, false).map_err(|_| Suspend)
+        counters::choose_kind(self, player, source, object, false, |_, _| true).map_err(|_| Suspend)
+    }
+
+    fn choose_counter_kind_to_remove(&mut self, player: PlayerId, source: ObjectId, object: ObjectId, onto: Option<ObjectId>) -> Result<Option<CounterKind>, Suspend> {
+        if !layers::live(self.s(), object) || self.s().obj(object).zone.is(ZoneKind::PhasedOut) {
+            return Ok(None);
+        }
+        let possible = |cx: &Cx, kind| {
+            counters::removable(cx, object, kind)
+                && onto.is_none_or(|onto| !static_rules::counters_banned(cx, cx.cards(), onto, cx.s().obj(onto).controller, kind))
+        };
+        counters::choose_kind(self, player, source, object, false, possible).map_err(|_| Suspend)
     }
 
     fn choose_counter_kind_to_pay(&mut self, player: PlayerId, source: ObjectId, object: ObjectId) -> Result<Option<CounterKind>, Suspend> {
-        match counters::choose_kind(self, player, source, object, true) {
+        match counters::choose_kind(self, player, source, object, true, |cx, kind| counters::removable(cx, object, kind)) {
             Ok(kind) => Ok(kind),
             Err(Stop::Cancel) => Ok(None),
             Err(Stop::Suspend) => Err(Suspend),

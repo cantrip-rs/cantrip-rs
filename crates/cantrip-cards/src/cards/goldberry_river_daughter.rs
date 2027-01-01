@@ -19,7 +19,7 @@ fn move_the_kinds_goldberry_lacks(g: &mut dyn Game, item: &StackItem) -> Result<
 
 /// "Move one or more counters from Goldberry onto another target permanent you control. If you do, draw a card." (CR 122.5,
 /// 608.2d, 118.12): her controller chooses which of her counters, any kinds and numbers, at least one where one can be moved.
-/// A kind the target can't have put on it isn't offered. The first counter is asked for alone, so that none can't be chosen,
+/// A kind the target can't have put on it, or that can't be removed from her, isn't offered. The first counter is asked for alone, so that none can't be chosen,
 /// then any number more; all move together. A card is drawn only if a counter moved.
 fn move_one_or_more_counters_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(onto) = targets::object(g, item, 0) else { return Ok(()) };
@@ -32,7 +32,7 @@ fn move_one_or_more_counters_and_draw(g: &mut dyn Game, item: &StackItem) -> Res
         .into_iter()
         .filter_map(|kind| {
             let count = g.obj(from).counters(kind);
-            (count > 0 && !g.counters_banned(onto, receiver, kind)).then_some(CounterPool { object: from, kind, count: count as u32 })
+            (count > 0 && !g.counters_banned(onto, receiver, kind) && g.can_remove_counters(from, kind)).then_some(CounterPool { object: from, kind, count: count as u32 })
         })
         .collect();
     if pools.is_empty() {
