@@ -1,0 +1,13 @@
+{
+  "name": "Inferno of the Star Mounts",
+  "manaCost": "{4}{R}{R}",
+  "type": "Legendary Creature — Dragon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "This spell can't be countered.\nFlying, haste\n{R}: Inferno of the Star Mounts gets +1/+0 until end of turn. When its power becomes 20 this way, it deals 20 damage to any target.",
+  "keywords": [
+    "Flying",
+    "Haste",
+    "CantBeCountered"
+  ]
+}

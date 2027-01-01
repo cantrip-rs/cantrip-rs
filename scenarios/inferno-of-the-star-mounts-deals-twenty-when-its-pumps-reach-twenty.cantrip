@@ -1,0 +1,108 @@
+# Bot2's Counterspell doesn't counter Inferno of the Star Mounts, which has haste. Might of Oaks makes it 13/13, six activations leave
+# it at 19 with nothing triggered, the seventh makes it 20 and it deals 20 damage to Bot2 (CR 603.12). Disfigure takes it to 18, and two
+# more activations make it 20 again, which triggers again (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Inferno of the Star Mounts
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Black Lotus
+Black Lotus
+Might of Oaks
+Disfigure
+Mountain x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x22
+
+[Life]
+Bot2: 50
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T7 Bot1.Main1]
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Inferno of the Star Mounts.Cast
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Inferno of the Star Mounts)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inferno of the Star Mounts.Keywords = CantBeCountered; Flying; Haste
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Might of Oaks.Cast(Inferno of the Star Mounts)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Inferno of the Star Mounts.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Inferno of the Star Mounts.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Inferno of the Star Mounts.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Inferno of the Star Mounts.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Inferno of the Star Mounts.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Inferno of the Star Mounts.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inferno of the Star Mounts.Power = 19
+? Stack.Count = 0
+Bot1.Battlefield.Inferno of the Star Mounts.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 30
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Inferno of the Star Mounts)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inferno of the Star Mounts.Power = 18
+Bot1.Battlefield.Inferno of the Star Mounts.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Inferno of the Star Mounts.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10
