@@ -1,0 +1,67 @@
+# The rulings (CR 608.2b): with the first target gone, each modified creature its caster has still deals its damage to the
+# other; with the second gone, the counter is still put on the first.
+
+[Bot1 Deck]
+Signature Slam
+Signature Slam
+Memnite
+Memnite
+Lightning Bolt
+Mox Ruby
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Hand.Signature Slam.Cast
+Bot1.Target(Bot1.Battlefield.Memnite#1)
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Signature Slam.Cast
+Bot1.Target(Bot1.Battlefield.Memnite#2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite = (absent)
