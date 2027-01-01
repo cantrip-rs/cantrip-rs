@@ -203,3 +203,28 @@ fn its_choice_is_made_within_what_attaches_it() {
     assert_eq!(charges(&g, bear), 3);
     assert_eq!(g.state.player(YOU).life, life + 1);
 }
+
+/// Attached together, those of two players ask their controllers in turn order (CR 101.4), whatever order they are named in.
+#[test]
+fn two_players_choose_in_turn_order() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+    let (theirs, mine) = (put(&mut g, &ASKER, Zone::BATTLEFIELD), put(&mut g, &ASKER, Zone::BATTLEFIELD));
+    g.state.update_obj(theirs, |o| (o.owner, o.controller) = (THEM, THEM));
+    let spell = put(&mut g, &ARM, Zone::STACK);
+    let ability = AbilityRef { card: g.cards.id_of(&ARM), index: 0 };
+    g.state.stack_push(crate::actions::stack_item(StackKind::Spell, spell, ability, YOU, &[]));
+    let mut asked = Vec::new();
+    while !g.state.stack.is_empty() {
+        let r = next(&mut g);
+        if matches!(r.kind, RequestKind::Priority { .. }) {
+            g.answer(r.id, r.player, Answer::Pass).expect("a legal answer");
+        } else {
+            asked.push(r.player);
+            g.answer(r.id, r.player, Answer::Modes(vec![0])).expect("a legal answer");
+        }
+        g.run();
+    }
+    assert_eq!(asked, [YOU, THEM]);
+    assert_eq!((g.state.obj(theirs).attached_to, g.state.obj(mine).attached_to), (Some(bear), Some(bear)));
+}

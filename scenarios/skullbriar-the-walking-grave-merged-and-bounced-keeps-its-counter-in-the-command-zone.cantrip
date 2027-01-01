@@ -1,0 +1,51 @@
+# CR 731.3, 903.9c: Gemrazer merged with the commander Skullbriar is returned to hand, and the commander component goes to the command
+# zone instead. The counter remains on it there, and is still on it as it is cast again.
+
+[Format]
+Commander
+[Bot1 Commander]
+Skullbriar, the Walking Grave
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Gemrazer
+Black Lotus
+Mox Sapphire
+Unsummon
+Forest x30
+[Bot2 Deck]
+Island x36
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Skullbriar, the Walking Grave.Cast
+Bot1.Attack(Skullbriar, the Walking Grave > Bot2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Skullbriar, the Walking Grave.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gemrazer.Cast(Skullbriar, the Walking Grave; Ability: Mutate)
+Bot1.Modes(1)
+Bot1.Pass
+? Bot1.Battlefield.Gemrazer.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Gemrazer)
+Bot1.Accept
+
+? Bot1.Command = Skullbriar, the Walking Grave
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Command.Skullbriar, the Walking Grave.Cast
+
+[Expect]
+Bot1.Battlefield.Skullbriar, the Walking Grave.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Skullbriar, the Walking Grave.Power = 2
+Bot1.Hand.Gemrazer.Power = 4

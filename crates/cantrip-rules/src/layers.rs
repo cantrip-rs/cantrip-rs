@@ -53,7 +53,7 @@ thread_local! {
     static WATCHED: std::cell::Cell<ObjectId> = const { std::cell::Cell::new(ObjectId::NONE) };
     /// For each of the watched object's ability slots, the object whose effect put the ability there.
     static GIVERS: std::cell::Cell<[Giver; cantrip_state::MAX_ABILITIES]> = const { std::cell::Cell::new([Giver::NONE; cantrip_state::MAX_ABILITIES]) };
-    /// Whether the counters on the card judged as a spell (`chars_as_face`) would remain on that spell (`counters_remain_as_spell`).
+    /// Whether the counters on the card judged as a spell (`chars_as_face`) would remain on that spell (`counters_remain`).
     static COUNTERS_REMAIN: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
@@ -549,7 +549,7 @@ fn watching_givers(view: &View, id: ObjectId, giver: Giver, chars: &mut Chars, f
 /// applies only to the card (CR 400.7), its counters among those unless they would remain on the
 /// spell. Where the stack itself must be read, `ops::as_cast` puts it there.
 pub fn chars_as_face(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, face: CardId) -> Chars {
-    let remain = COUNTERS_REMAIN.with(|c| c.replace(counters_remain_as_spell(cards, state, log, id)));
+    let remain = COUNTERS_REMAIN.with(|c| c.replace(counters_remain(cards, state, log, id)));
     let was = state.judged_as.replace(Some((id, face)));
     let chars = chars(cards, state, log, id);
     state.judged_as.set(was);
@@ -1751,9 +1751,10 @@ fn counters_off_the_battlefield(state: &GameState) -> impl Iterator<Item = &cant
     })
 }
 
-/// Whether the counters on a card would remain on the spell it is cast as (`CardDef::counters_remain`), which is asked of the card
-/// as it is where it is (`counters::remain`).
-fn counters_remain_as_spell(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId) -> bool {
+/// Whether `id` has counters and the ability by which they remain on it as it moves (`CardDef::counters_remain`), as it is where it
+/// is: `counters::remain` of a move, and of the spell a card would be cast as, turned face up first if it is face down in exile
+/// (CR 406.3a).
+pub(crate) fn counters_remain(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId) -> bool {
     let obj = state.obj(id);
     if !obj.has_counters() || !cards.texts(state, obj).any(|text| cards.get(text).counters_remain) {
         return false;
@@ -2788,7 +2789,7 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
             for &id in state.zone(zone) {
                 let obj = state.obj(id);
                 if obj.became.is_none() && obj.has_counters() {
-                    CounterKind::KEYWORDS.into_iter().for_each(|kind| counter(id, kind));
+                    CounterKind::KEYWORDS.into_iter().filter(|&kind| obj.counters(kind) > 0).for_each(|kind| counter(id, kind));
                 }
             }
         }

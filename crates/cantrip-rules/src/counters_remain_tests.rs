@@ -279,3 +279,43 @@ fn the_spell_it_would_be_is_judged_with_them() {
         assert_eq!(on(&cx, card), COUNTERS, "the question changes nothing");
     }
 }
+
+/// A card exiled face down has no abilities (CR 406.3a), so one that leaves exile so loses its counters. It is turned face up
+/// before it is cast, and is judged as the spell it would be with them.
+#[test]
+fn a_card_exiled_face_down_loses_them_unless_it_is_cast() {
+    let mut game = game();
+    let mut cx = cx(&mut game);
+    let grave = grown(&mut cx, &GRAVE);
+    let hidden = ops::move_to(&mut cx, grave, Zone::exile(YOU));
+    cx.st().update_obj(hidden, |o| o.face_down = true);
+    let spell = ops::as_cast(&mut cx, hidden, None, None, YOU, |cx| cx.chars(hidden));
+    assert_eq!((spell.power, spell.keywords.has(Keyword::Flying)), (Some(3), true));
+    let gone = ops::move_to(&mut cx, hidden, Zone::graveyard(YOU));
+    assert_eq!(on(&cx, gone), []);
+}
+
+/// Every counter that gives an ability gives it wherever its card is: one named for a keyword (trample over planeswalkers among
+/// them) and one that is hexproof from a quality (CR 122.1b), on the battlefield and as it remains in a graveyard and in exile.
+#[test]
+fn every_kind_of_keyword_counter_gives_its_ability_where_it_remains() {
+    let mut game = game();
+    let mut cx = cx(&mut game);
+    for &kind in CounterKind::ALL.iter().filter(|k| k.keyword().is_some() || k.hexproof_from().is_some()) {
+        let mut grave = put(&mut cx, &GRAVE, Zone::BATTLEFIELD);
+        counters::put(&mut cx, grave, kind, 1, YOU, counters::How::Effect);
+        for to in [None, Some(Zone::graveyard(YOU)), Some(Zone::exile(YOU))] {
+            if let Some(to) = to {
+                grave = ops::move_to(&mut cx, grave, to);
+            }
+            let chars = cx.chars(grave);
+            if let Some(keyword) = kind.keyword() {
+                assert!(chars.keywords.has(keyword), "{kind:?} in {to:?}");
+            }
+            if let Some(quality) = kind.hexproof_from() {
+                assert!(chars.hexproof_from.has(quality), "{kind:?} in {to:?}");
+            }
+        }
+    }
+    assert_eq!(CounterKind::TrampleOverPlaneswalkers.keyword(), Some(Keyword::TrampleOverPlaneswalkers));
+}

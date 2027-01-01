@@ -615,20 +615,24 @@ pub fn place_arrived(cx: &mut Cx, id: ObjectId, counts: [i32; CounterKind::COUNT
     }
 }
 
-/// Whether the counters on `id` remain on it as it moves to a zone of the kind `to`, the exception some cards make to CR 122.2
-/// (`CardDef::counters_remain`): asked of it as it is where it is, before anything moves, so an effect that takes its abilities
-/// there (Yixlid Jailer's in a graveyard, Humility's on the battlefield) takes this one.
-pub(crate) fn remain(cx: &Cx, id: ObjectId, to: ZoneKind) -> bool {
-    may_remain(cx, id)
-        && !matches!(to, ZoneKind::Hand | ZoneKind::Library)
-        && !cx.s().obj(id).face_down_card()
-        && !crate::layers::lost_all_abilities(cx.cards(), cx.s(), &cx.g.log, id)
+/// Whether the counters on `id` remain on it as it moves (`remain_in` says to which zones), the exception some cards make to CR
+/// 122.2 (`CardDef::counters_remain`): asked of it as it is where it is, before anything moves, so an effect that takes its
+/// abilities there (Yixlid Jailer's in a graveyard, Humility's on the battlefield) takes this one. A card exiled face down has no
+/// abilities (CR 406.3a).
+pub(crate) fn remain(cx: &Cx, id: ObjectId) -> bool {
+    !cx.s().obj(id).face_down_card() && crate::layers::counters_remain(cx.cards(), cx.s(), &cx.g.log, id)
 }
 
 /// Whether `id` has counters and its card says they remain on it as it moves, lost though that ability may be.
 pub(crate) fn may_remain(cx: &Cx, id: ObjectId) -> bool {
     let obj = cx.s().obj(id);
     obj.has_counters() && cx.cards().texts(cx.s(), obj).any(|text| cx.card(text).counters_remain)
+}
+
+/// "Any zone other than a player's hand or library": where counters that `remain` are kept. Asked of each object a merged permanent
+/// becomes, since they can go to different zones (CR 731.3, 903.9c).
+pub(crate) fn remain_in(to: ZoneKind) -> bool {
+    !matches!(to, ZoneKind::Hand | ZoneKind::Library)
 }
 
 /// Has the counters on `was` remain on `new`, the object it is after its move (`remain`), before those it arrives with are put on
