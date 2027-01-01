@@ -1,0 +1,41 @@
+# Danitha takes a Holy Strength that Careful Study put in the graveyard; Wild Growth, which enchants only lands, couldn't enchant her
+# and is no choice (the ruling).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Careful Study
+Danitha, Benalia's Hope
+Holy Strength
+Wild Growth
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength; Wild Growth)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Danitha, Benalia's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Wild Growth)
+Bot1.Choose(Holy Strength)
+
+[Expect]
+Bot1.Battlefield.Holy Strength.AttachedTo = Danitha, Benalia's Hope
+Bot1.Battlefield.Danitha, Benalia's Hope.Toughness = 6
+Bot1.Graveyard = Black Lotus; Careful Study; Wild Growth

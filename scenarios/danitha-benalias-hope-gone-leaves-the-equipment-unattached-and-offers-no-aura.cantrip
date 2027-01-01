@@ -1,0 +1,45 @@
+# Danitha is exiled in response to her trigger: the Holy Strength can't be put onto the battlefield (no choice), the Bonesplitter
+# still may, and enters unattached (the rulings).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Mox Sapphire
+Danitha, Benalia's Hope
+Bonesplitter
+Holy Strength
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Danitha, Benalia's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Danitha, Benalia's Hope)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Holy Strength)
+Bot1.Choose(Bonesplitter)
+
+[Expect]
+Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)
+Bot1.Hand = Holy Strength; Island

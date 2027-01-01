@@ -1,0 +1,34 @@
+# Danitha: "you may put an Aura or Equipment card from your hand or graveyard onto the battlefield attached to Danitha". The Bonesplitter
+# in hand attaches to her; a creature card in hand is no choice.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Mox Sapphire
+Danitha, Benalia's Hope
+Bonesplitter
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Danitha, Benalia's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Bonesplitter)
+
+[Expect]
+Bot1.Battlefield.Bonesplitter.AttachedTo = Danitha, Benalia's Hope
+Bot1.Battlefield.Danitha, Benalia's Hope.Power = 6
+Bot1.Battlefield.Danitha, Benalia's Hope.Keywords = FirstStrike; Lifelink; Vigilance

@@ -1,0 +1,30 @@
+# Danitha: "you may", so nothing need be chosen and the Bonesplitter stays in hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Mox Sapphire
+Danitha, Benalia's Hope
+Bonesplitter
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Danitha, Benalia's Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand = Bonesplitter; Island
+Bot1.Battlefield.Danitha, Benalia's Hope.Power = 4
