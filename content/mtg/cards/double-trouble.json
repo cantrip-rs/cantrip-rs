@@ -1,0 +1,6 @@
+{
+  "name": "Double Trouble",
+  "manaCost": "{4}{R}",
+  "type": "Instant",
+  "oracleText": "Double the power of each creature you control until end of turn."
+}
