@@ -1,0 +1,62 @@
+# Kassandra, Eagle Bearer: entering, one search of graveyard, hand and library. A Spear in the graveyard (a public zone) may not be
+# left unfound (CR 701.23b): an empty find is refused, the Spear goes onto the battlefield and the library is shuffled. Bot2's
+# Spear in its graveyard is not searched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+The Spear of Leonidas
+Disenchant
+Memnite
+Kassandra, Eagle Bearer
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+The Spear of Leonidas
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Spear of Leonidas.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Disenchant.Cast(The Spear of Leonidas)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kassandra, Eagle Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search()
+Bot1.Search(The Spear of Leonidas)
+
+[Expect]
+Bot1.Battlefield.The Spear of Leonidas.Types = Artifact
+Bot1.Shuffles = 1
+Bot1.Graveyard.Count = 2

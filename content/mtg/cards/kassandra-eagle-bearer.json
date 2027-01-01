@@ -1,0 +1,11 @@
+{
+  "name": "Kassandra, Eagle Bearer",
+  "manaCost": "{1}{R}{W}",
+  "type": "Legendary Creature — Human Assassin Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nWhen Kassandra enters, search your graveyard, hand, and library for a card named The Spear of Leonidas, put it onto the battlefield, then shuffle.\nWhenever a creature you control with a legendary Equipment attached to it deals combat damage to a player, draw a card.",
+  "keywords": [
+    "Haste"
+  ]
+}
