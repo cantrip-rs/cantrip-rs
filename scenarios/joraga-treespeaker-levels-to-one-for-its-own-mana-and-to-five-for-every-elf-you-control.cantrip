@@ -1,0 +1,79 @@
+# Joraga Treespeaker (CR 702.87, 711.2): level 0 is a 1/1 with no mana ability; levels 1-4 make it 1/2 with "{T}: Add {G}{G}.";
+# level 5+ makes it 1/4 and gives every Elf Bot1 controls that ability, itself among them (the ruling). Bot2's Elves don't get it.
+
+[Bot1 Deck]
+Forest
+Joraga Treespeaker
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Joraga Treespeaker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Joraga Treespeaker.Toughness = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Joraga Treespeaker.Activate(Ability: {G}{G})
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Joraga Treespeaker.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Joraga Treespeaker.Power = 1
+? Bot1.Battlefield.Joraga Treespeaker.Toughness = 2
+Bot1.Battlefield.Joraga Treespeaker.Activate(Ability: {G}{G})
+? Bot1.Mana = {G}{G}{G}
+Bot1.Battlefield.Joraga Treespeaker.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Joraga Treespeaker.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Joraga Treespeaker.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Joraga Treespeaker.Counters.Level = 4
+? Bot1.Battlefield.Joraga Treespeaker.Toughness = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Joraga Treespeaker.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Joraga Treespeaker.Power = 1
+? Bot1.Battlefield.Joraga Treespeaker.Toughness = 4
+! Bot2.Battlefield.Llanowar Elves.Activate(Ability: {G}{G})
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate(Ability: {G}{G})
+? Bot1.Mana = {G}{G}
+Bot1.Battlefield.Joraga Treespeaker.Activate(Ability: {G}{G})
+? Bot1.Mana = {G}{G}{G}{G}
+
+[Expect]
+Bot1.Battlefield.Joraga Treespeaker.Counters.Level = 5
+Bot1.Battlefield.Joraga Treespeaker.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Tapped = true
