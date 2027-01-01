@@ -1,0 +1,32 @@
+# Sinister Sabotage: the bolt is countered and Bot1 then surveils 1, putting the top card into the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Sinister Sabotage
+Island x5
+Memnite
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Sinister Sabotage.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Memnite)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Surveilled = 1 requested, 1 looked
+Bot1.Graveyard = Sinister Sabotage; Memnite; Black Lotus

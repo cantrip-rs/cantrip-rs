@@ -1,0 +1,38 @@
+# Sinister Sabotage: Rending Volley can't be countered; it is still a legal target, and Bot1 still surveils (the card's ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Savannah Lions
+Sinister Sabotage
+Island x3
+Memnite
+Island x10
+
+[Bot2 Deck]
+Mountain
+Rending Volley
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Rending Volley.Cast(Savannah Lions)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Sinister Sabotage.Cast(Stack.Rending Volley)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Surveilled = 1 requested, 1 looked
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot1.Graveyard = Savannah Lions; Sinister Sabotage; Memnite; Black Lotus

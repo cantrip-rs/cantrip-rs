@@ -1,0 +1,6 @@
+{
+  "name": "Sinister Sabotage",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell.\nSurveil 1. (Look at the top card of your library. You may put it into your graveyard.)"
+}
