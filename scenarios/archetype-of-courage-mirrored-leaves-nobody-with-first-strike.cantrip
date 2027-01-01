@@ -1,0 +1,33 @@
+# Both players control an Archetype of Courage: no creature of either has first strike, not even White Knight's own (the ruling, CR 113.11).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Archetype of Courage
+White Knight
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Archetype of Courage
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Archetype of Courage.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.White Knight.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.White Knight.Keywords = FirstStrike
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Archetype of Courage.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.White Knight.Keywords = (absent)
+Bot1.Battlefield.Archetype of Courage.Keywords = (absent)
+Bot2.Battlefield.Archetype of Courage.Keywords = (absent)

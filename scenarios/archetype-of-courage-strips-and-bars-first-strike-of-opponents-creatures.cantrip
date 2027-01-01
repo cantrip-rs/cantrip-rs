@@ -1,0 +1,59 @@
+# Archetype of Courage: its controller's Grizzly Bears has first strike; Bot2's White Knight loses it, and a Kindled Fury cast on Bot2's
+# Bears gives it +1/+0 but no first strike, even after the Archetype is destroyed later that turn (the rulings) - while the Knight's own
+# first strike resumes.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Archetype of Courage
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+White Knight
+Grizzly Bears
+Black Lotus
+Kindled Fury
+Doom Blade
+Black Lotus
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Archetype of Courage.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.White Knight.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike
+? Bot2.Battlefield.White Knight.Keywords = (absent)
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Kindled Fury.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 3
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Archetype of Courage)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.White Knight.Keywords = FirstStrike
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 3
