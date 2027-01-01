@@ -4959,6 +4959,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         mana_value: cantrip_api::mana_value_of(&|card| cx.cards().get(card), cx.s(), id, c),
         abilities: c.abilities,
         words: cantrip_api::words(cx.cards(), cx.s(), id),
+        madness: crate::static_rules::has_madness(cx, cx.cards(), id),
     }
 }
 

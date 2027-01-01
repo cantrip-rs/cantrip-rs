@@ -1952,6 +1952,11 @@ pub fn madness(q: &dyn Query, cards: &CardTable, card: ObjectId) -> Vec<Madness>
     all
 }
 
+/// `Query::has_madness`: whether `card` has madness where it is, or had it as it left (CR 608.2h, `LastKnown::madness`).
+pub fn has_madness(q: &dyn Query, cards: &CardTable, card: ObjectId) -> bool {
+    q.state().last_known(card).map_or_else(|| !madness(q, cards, card).is_empty(), |known| known.madness)
+}
+
 /// Whether `player` can't draw `n` more cards right now (CR 121.2b, 121.3, 614.17, `Game::cant_draw`): "each player can't
 /// draw more than one card each turn" (`CardDef::cant_draw`: Spirit of the Labyrinth).
 pub fn cant_draw(q: &dyn Query, cards: &'static CardTable, player: PlayerId, n: u32) -> bool {

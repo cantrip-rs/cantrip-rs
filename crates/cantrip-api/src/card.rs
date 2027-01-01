@@ -3504,6 +3504,11 @@ impl Madness {
             Some((granter, i)) => q.card(granter).granted_madness.get(i as usize).and_then(|grant| (grant.cost)(q, card)),
         }
     }
+
+    /// The life `card` has beside the mana of this cost (CR 119.4): its own madness's (`CardDef::madness_life`), never one it was given.
+    pub fn life(&self, q: &dyn Query, card: CardId) -> u8 {
+        if self.granter.is_none() { q.card(card).madness_life } else { 0 }
+    }
 }
 
 /// A cost reduced by `less` generic mana (CR 118.7a): its generic mana comes off first, never below nothing, and colored mana
@@ -8884,14 +8889,14 @@ fn madness_resolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !in_exile(g) {
         return Ok(());
     }
-    let cost = Madness::of_data(item.data).cost(g, g.obj(card).card);
+    let madness = Madness::of_data(item.data);
+    let cost = madness.cost(g, g.obj(card).card);
     // Nobody is asked about a card that could not be cast at all (a land, no legal target): it is simply not cast.
     if let Some(cost) = cost
         && g.could_cast_during_resolution(card)
         && matches!(g.ask(item.controller, RequestKind::May { source: card, purpose: Purpose::CastForMadness })?, Answer::Yes)
     {
-        // The life a printed madness cost has beside its mana is part of that cost (`CardDef::madness_life`, CR 119.4).
-        let life = g.card(g.obj(card).card).madness_life;
+        let life = madness.life(g, g.obj(card).card);
         g.cast_during_resolution_as(card, CastTerms { instead: Some(cost), life, ..CastTerms::default() })?;
     }
     // "If that player doesn't, they put this card into their graveyard": still in exile means it was not cast.

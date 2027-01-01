@@ -1,0 +1,49 @@
+# Faithless Looting discards Anje's Ravager, which has madness, and Bot1 puts it on top of its library unrevealed with Library of Leng: its characteristics are undefined, its
+# madness among them (CR 701.9c), so Anje Falkenrath, tapped, does not trigger.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Library of Leng
+Anje Falkenrath
+Faithless Looting
+Anje's Ravager
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Library of Leng.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Anje Falkenrath.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Anje Falkenrath.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Anje's Ravager; Island)
+Bot1.Replace(Library of Leng)
+Bot1.Accept
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Battlefield.Anje Falkenrath.Tapped = true
+Bot1.Library.Anje's Ravager.Power = 3

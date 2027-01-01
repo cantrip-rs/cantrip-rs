@@ -792,7 +792,7 @@ impl Query for Reader<'_> {
     }
 
     fn has_madness(&self, card: ObjectId) -> bool {
-        !crate::static_rules::madness(self, self.cards, card).is_empty()
+        crate::static_rules::has_madness(self, self.cards, card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {

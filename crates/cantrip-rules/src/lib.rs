@@ -1866,6 +1866,7 @@ impl Game {
                     mana_value,
                     abilities: c.abilities,
                     words: Words::NONE,
+                    madness: self.cards.get(c.card).madness.is_some(),
                 };
                 (id, row)
             })
@@ -3868,7 +3869,7 @@ impl Query for Game {
     }
 
     fn has_madness(&self, card: ObjectId) -> bool {
-        !static_rules::madness(self, self.cards, card).is_empty()
+        static_rules::has_madness(self, self.cards, card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
@@ -4005,7 +4006,7 @@ impl Query for Cx<'_> {
     }
 
     fn has_madness(&self, card: ObjectId) -> bool {
-        !static_rules::madness(self, self.cards(), card).is_empty()
+        static_rules::has_madness(self, self.cards(), card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {

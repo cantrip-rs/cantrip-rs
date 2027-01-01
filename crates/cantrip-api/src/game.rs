@@ -1576,7 +1576,8 @@ pub trait Query {
     fn has_granted_way(&self, card: ObjectId) -> bool;
 
     /// Whether `card` has madness where it is (CR 702.35a): its own (`CardDef::madness`), or one a permanent gives it
-    /// (`CardDef::granted_madness`: Falkenrath Gorger). "Whenever you discard a card, if it has madness" (Anje Falkenrath).
+    /// (`CardDef::granted_madness`: Falkenrath Gorger). Of a card that has left that zone, whether it had madness as it did (CR 608.2h).
+    /// "Whenever you discard a card, if it has madness" (Anje Falkenrath).
     fn has_madness(&self, card: ObjectId) -> bool;
 
     /// Whether `card`, in a graveyard, has flashback an effect gives it there (CR 702.34a): a resolved spell's or ability's

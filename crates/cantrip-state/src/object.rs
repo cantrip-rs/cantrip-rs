@@ -4246,6 +4246,9 @@ pub struct LastKnown {
     pub abilities: [Option<AbilityRef>; MAX_ABILITIES],
     /// The words of its text as it last had them (CR 612): an ability of it that resolves after it has gone reads them.
     pub words: Words,
+    /// Whether it had madness as it left where it was (CR 702.35a, 608.2h), its own or one a permanent gave it, which may have left
+    /// since: "if it has madness" of a card discarded and then cast asks this (`Query::has_madness`).
+    pub madness: bool,
 }
 
 /// A player (CR 102).

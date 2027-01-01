@@ -24,6 +24,8 @@ static BEAR: CardDef = CardDef {
 };
 /// The same with madness {1}.
 static MAD: CardDef = CardDef { name: "Given Madness Test Mad", madness: Some(generic(1)), text: "Madness {1}", ..BEAR };
+/// The same with madness—{1}, Pay 3 life.
+static MAD_FOR_LIFE: CardDef = CardDef { name: "Given Madness Test Mad For Life", madness_life: 3, text: "Madness—{1}, Pay 3 life.", ..MAD };
 /// A creature card with no mana cost.
 static COSTLESS: CardDef = CardDef { name: "Given Madness Test Costless", has_cost: false, cost: ManaCost::ZERO, ..BEAR };
 
@@ -68,6 +70,20 @@ static DISCARD: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Exile each enchantment."
+static BE_GONE: CardDef = CardDef {
+    name: "Given Madness Test Be Gone",
+    spell: spell(&[], |g, _| {
+        for id in g.state().battlefield().to_vec() {
+            if g.chars(id).is(CardType::Enchantment) {
+                g.exile(id);
+            }
+        }
+        Ok(())
+    }),
+    ..DISCARD
+};
+
 struct Table {
     g: RulesGame,
     cards: &'static CardTable,
@@ -80,7 +96,7 @@ impl Table {
     /// hand.
     fn new(board: &[&'static CardDef], owner: PlayerId, card: &'static CardDef) -> Table {
         let cards: &'static CardTable =
-            Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &MAD, &COSTLESS, &GIVER, &DEARER, &DISCARD])));
+            Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &MAD, &MAD_FOR_LIFE, &COSTLESS, &GIVER, &DEARER, &DISCARD, &BE_GONE])));
         let deck = || vec![cards.id_of(&FILLER); 20];
         let mut g = RulesGame::new(cards, &Setup { decks: vec![deck(), deck()], ..Default::default() });
         g.verify = true;
@@ -101,6 +117,7 @@ impl Table {
         }
         table.put(card, owner, Zone::hand(owner));
         table.put(&DISCARD, YOU, Zone::hand(YOU));
+        table.put(&BE_GONE, YOU, Zone::hand(YOU));
         table
     }
 
@@ -144,25 +161,34 @@ impl Table {
     /// Casts the discard spell and resolves it: the madness ability, if the card has one, is on the stack.
     fn discard(&mut self, madness: &str) {
         self.g.run();
-        let r = self.g.pending().cloned().expect("a question");
-        let RequestKind::Priority { options } = &r.kind else { panic!("not priority: {:?}", r.kind) };
-        let cast = options.iter().find(|o| o.kind == ActionKind::CastSpell && o.source.is_some_and(|s| self.is(s, &DISCARD)));
-        self.answer(Answer::Act(Action::of(cast.expect("the discard spell is offered"))));
-        self.settle(madness);
-        self.pass_until(madness, false);
+        self.cast(&DISCARD, madness);
     }
 
-    /// Passes until the discard spell has resolved, or everything on the stack has.
-    fn pass_until(&mut self, madness: &str, all: bool) {
-        let discard = |t: &Table| t.g.state.stack.iter().any(|i| t.is(i.object, &DISCARD));
-        while discard(self) || (all && !self.g.state.stack.is_empty()) {
+    /// Every permanent that gives madness is exiled by a spell.
+    fn givers_leave(&mut self) {
+        self.cast(&BE_GONE, "");
+        assert_eq!(self.count(Zone::BATTLEFIELD, &GIVER), 0);
+    }
+
+    /// Casts `spell` from your hand and passes until it has resolved.
+    fn cast(&mut self, spell: &'static CardDef, madness: &str) {
+        let r = self.g.pending().cloned().expect("a question");
+        let RequestKind::Priority { options } = &r.kind else { panic!("not priority: {:?}", r.kind) };
+        let cast = options.iter().find(|o| o.kind == ActionKind::CastSpell && o.source.is_some_and(|s| self.is(s, spell)));
+        self.answer(Answer::Act(Action::of(cast.expect("the spell is offered"))));
+        self.settle(madness);
+        self.pass_while(madness, |t| t.g.state.stack.iter().any(|i| t.is(i.object, spell)));
+    }
+
+    fn pass_while(&mut self, madness: &str, more: impl Fn(&Table) -> bool) {
+        while more(self) {
             self.answer(Answer::Pass);
             self.settle(madness);
         }
     }
 
     fn resolve_all(&mut self) {
-        self.pass_until("", true);
+        self.pass_while("", |t| !t.g.state.stack.is_empty());
     }
 
     fn is(&self, id: ObjectId, def: &'static CardDef) -> bool {
@@ -201,6 +227,38 @@ fn the_owner_chooses_between_its_own_madness_and_a_given_one() {
     }
 }
 
+/// The life a card's own madness cost has is no part of the cost of one it was given (CR 119.4, 607.5).
+#[test]
+fn the_life_of_its_own_madness_is_not_paid_for_a_given_one() {
+    for (choice, left, life) in [("its madness cost", 3, 17), ("The giver's", 2, 20)] {
+        let mut t = Table::new(&[&GIVER], YOU, &MAD_FOR_LIFE);
+        t.discard(choice);
+        t.resolve_all();
+        assert_eq!((t.count(Zone::BATTLEFIELD, &MAD_FOR_LIFE), t.mana(), t.g.state.player(YOU).life), (1, left, life), "{choice}");
+    }
+}
+
+/// A card that has left exile had madness as it did (CR 608.2h), whatever becomes of the giver afterwards.
+#[test]
+fn a_card_that_left_exile_had_the_madness_it_had_there() {
+    for giver_leaves_first in [false, true] {
+        let mut t = Table::new(&[&GIVER], YOU, &BEAR);
+        t.discard("");
+        let exiled = t.g.state.zone(Zone::exile(YOU))[0];
+        assert!(t.g.has_madness(exiled));
+        if giver_leaves_first {
+            t.givers_leave();
+            assert!(!t.g.has_madness(exiled));
+        }
+        t.resolve_all();
+        if !giver_leaves_first {
+            t.givers_leave();
+        }
+        assert_eq!(t.count(Zone::BATTLEFIELD, &BEAR), 1);
+        assert_eq!(t.g.has_madness(exiled), !giver_leaves_first);
+    }
+}
+
 /// Two permanents that give the same madness are no choice; two that give different ones are.
 #[test]
 fn the_same_madness_given_twice_is_no_choice() {
@@ -219,10 +277,7 @@ fn the_same_madness_given_twice_is_no_choice() {
 fn it_is_cast_for_the_given_cost_once_the_giver_has_left() {
     let mut t = Table::new(&[&GIVER], YOU, &MAD);
     t.discard("The giver's");
-    let giver = t.g.state.battlefield().iter().copied().find(|&id| t.is(id, &GIVER)).expect("the giver");
-    t.g.state.zone_remove(Zone::BATTLEFIELD, giver);
-    t.g.state.update_obj(giver, |o| o.zone = Zone::GONE);
-    t.g.state.see_statics();
+    t.givers_leave();
     t.resolve_all();
     assert_eq!((t.count(Zone::BATTLEFIELD, &MAD), t.mana()), (1, 2));
 }
