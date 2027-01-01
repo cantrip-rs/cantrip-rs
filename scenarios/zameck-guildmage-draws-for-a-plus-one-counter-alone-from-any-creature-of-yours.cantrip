@@ -1,0 +1,80 @@
+# Zameck Guildmage: the first ability reaches creature tokens (CR 614.12): Raise the Alarm's Soldiers enter 2/2. The second, "Remove a +1/+1
+# counter from a creature you control": Bot1 may take one from the Guildmage itself, never from Joraga Treespeaker, which has only
+# a level counter (CR 122.1), nor from Bot2's Memnite.
+
+[Bot1 Deck]
+Gleemox x5
+Zameck Guildmage
+Island
+Joraga Treespeaker
+Battlegrowth
+Raise the Alarm
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Battlegrowth
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Zameck Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Battlegrowth.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Joraga Treespeaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Joraga Treespeaker.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Zameck Guildmage)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Zameck Guildmage.Activate(Ability: This turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token#1.Power = 2
+? Bot1.Battlefield.Soldier Token#2.Counters.PlusOnePlusOne = 1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Zameck Guildmage.Activate(Ability: Draw)
+! Bot1.RemoveCounters(Joraga Treespeaker: 1)
+! Bot1.RemoveCounters(Bot2.Battlefield.Memnite: 1)
+Bot1.RemoveCounters(Zameck Guildmage: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zameck Guildmage.Power = 2
+Bot1.Battlefield.Joraga Treespeaker.Counters.Level = 1
+Bot2.Battlefield.Memnite.Power = 2
+Bot1.Library.Count = 18

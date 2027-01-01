@@ -1,0 +1,72 @@
+# Zameck Guildmage: the first ability resolves twice, so the Memnite Bot1 casts after enters with two +1/+1 counters (the ruling);
+# Zameck, already there, gets none (the ruling), and Bot2's flashed-in Ashcoat Bear none. Next turn the effect is gone. Then {G}{U}
+# and a counter off a creature Bot1 controls draws a card.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Zameck Guildmage
+Black Lotus
+Black Lotus
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Ashcoat Bear
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zameck Guildmage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Zameck Guildmage.Activate(Ability: This turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zameck Guildmage.Power = 2
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Zameck Guildmage.Activate(Ability: This turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ashcoat Bear.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ashcoat Bear.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(1)
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Memnite.Power = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Zameck Guildmage.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 17
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Battlefield.Zameck Guildmage.Power = 2
