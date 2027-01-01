@@ -1,0 +1,8 @@
+{
+  "name": "Quickbeam, Upstart Ent",
+  "manaCost": "{4}{G}{G}",
+  "type": "Legendary Creature — Treefolk",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Whenever Quickbeam or another Treefolk you control enters, up to two target creatures each get +2/+2 and gain trample until end of turn."
+}
