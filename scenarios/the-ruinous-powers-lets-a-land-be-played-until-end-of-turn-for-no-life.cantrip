@@ -1,0 +1,44 @@
+# The Ruinous Powers: a land exiled is played, no life is lost; a card left in exile can't be played on a later turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+The Ruinous Powers
+Island x10
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Mountain
+Island
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Ruinous Powers.Cast
+[T3 Bot1.Main1]
+Bot1.Exile.Mountain.Play
+? Bot1.Battlefield.Mountain.Types = Land
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+[T7 Bot1.Main1]
+! Bot1.Exile.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Mountain.Types = Land

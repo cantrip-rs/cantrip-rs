@@ -1,0 +1,60 @@
+# The Ruinous Powers: Bot2's top card, a Blaze, is exiled at Bot1's upkeep. The enchantment is then destroyed, and Bot1 casts
+# Blaze with X=2 from blue mana alone: Bot2, its owner, loses its mana value, 3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+The Ruinous Powers
+Black Lotus
+Disenchant
+Island x10
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Blaze
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Ruinous Powers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Exile = Blaze
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Disenchant.Cast(The Ruinous Powers)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Ruinous Powers = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Exile.Blaze.Cast(Bot1; X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 17
+Bot2.Graveyard = Blaze; Island

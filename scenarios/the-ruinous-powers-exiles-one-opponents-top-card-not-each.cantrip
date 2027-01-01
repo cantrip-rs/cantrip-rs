@@ -1,0 +1,26 @@
+# The Ruinous Powers with two opponents: one of them, chosen at random, has the top card of their library exiled, so there is one card in
+# exile whoever it was; Bot1's own library loses only its draws of turns 1 and 4 (CR 103.8c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+The Ruinous Powers
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Ruinous Powers.Cast
+[T4 Bot1.Main1]
+
+[Expect]
+Exile = Island
+Bot1.Library.Count = 4

@@ -1,0 +1,6 @@
+{
+  "name": "The Ruinous Powers",
+  "manaCost": "{2}{B}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, choose an opponent at random. Exile the top card of that player's library. Until end of turn, you may play that card and you may spend mana as though it were mana of any color to cast it. When you cast a spell this way, its owner loses life equal to its mana value."
+}
