@@ -1,0 +1,41 @@
+# Angelic Intervention on a planeswalker Bot2's Memnite is attacking, accepting colorless: the colorless combat damage is prevented (CR
+# 702.16e), and it gets no counter (it is no creature).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Jace Beleren
+Angelic Intervention
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Jace Beleren)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Angelic Intervention.Cast(Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
+Bot1.Battlefield.Jace Beleren.Counters.PlusOnePlusOne = (absent)
