@@ -4,12 +4,6 @@ use cantrip_oracle as oracle;
 
 // "Choose a Background" (CR 702.124k) does nothing in play: the deck rules read it from the Oracle text, as for Gut, True Soul Zealot.
 
-/// "Another creature or an artifact" (CR 701.21a): "another" is said of the creature alone, so a Sivriss that is an artifact may
-/// be sacrificed to its own ability.
-fn another_creature_or_an_artifact(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
-    filters::another_creature(q, asker, id) || q.chars(id).is(CardType::Artifact)
-}
-
 static PAY_QUESTION: Question = Question::new(
     "Pay",
     "pay {cost}, or let {subject} return to its owner's hand?",
@@ -40,7 +34,7 @@ fn mill_and_return_for_each_opponent(g: &mut dyn Game, item: &StackItem) -> Resu
 
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(
-        TAP.and(sacrifice(1, another_creature_or_an_artifact)),
+        TAP.and(sacrifice(1, filters::another_creature_or_an_artifact)),
         mill_and_return_for_each_opponent,
         "{T}, Sacrifice another creature or an artifact: For each opponent, you mill a card, then return that card from your graveyard to your hand unless that player pays 3 life.",
     )],

@@ -3076,6 +3076,12 @@ pub mod filters {
     pub fn another_creature_or_artifact(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
         id != asker.source && artifact_or_creature(q, asker, id)
     }
+    /// "Another creature or an artifact" (CR 701.21a), where "another" is said of the creature alone: any artifact, the source itself
+    /// included while it is one, or a creature other than the source. Not `another_creature_or_artifact`, whose one article leaves the
+    /// source out whatever it is. Gut, True Soul Zealot, Mold Folk and Sivriss, Nightmare Speaker sacrifice one.
+    pub fn another_creature_or_an_artifact(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+        another_creature(q, asker, id) || q.chars(id).is(CardType::Artifact)
+    }
     /// "A creature or planeswalker" (CR 701.21a): a permanent that is either, as a cost's "Sacrifice a creature or planeswalker" takes
     /// it, the source included. Silence the Echo and Spark Reaper sacrifice one.
     pub fn creature_or_planeswalker(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
