@@ -1,0 +1,71 @@
+# Ancient Animus. Isamaru, Hound of Konda (legendary 2/2) gets the counter before it fights, so as a 3/3 it kills the
+# Hill Giant (3/3) and dies too; without the counter first the Giant would live. Bot2's creature can't be the first target
+# nor Bot1's the second.
+
+[Bot1 Deck]
+Gleemox x3
+Isamaru, Hound of Konda
+Ancient Animus
+Grizzly Bears
+Forest
+Forest x20
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Ancient Animus.Cast
+! Bot1.Target(Hill Giant)
+Bot1.Target(Isamaru, Hound of Konda)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant
+Bot1.Graveyard = Isamaru, Hound of Konda; Ancient Animus
