@@ -1,0 +1,57 @@
+# Elturel Survivors attacking Bot2, who has two Islands, is 2/4; its myriad token attacking Bot3, who has one, is 1/4
+# (each counts its own defending player's lands, not Bot1's). It is 0/4 again after combat and the token is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Elturel Survivors
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Elturel Survivors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Elturel Survivors.Power = 0
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Elturel Survivors > Bot2)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Elturel Survivors#1.Power = 2
+? Bot1.Battlefield.Elturel Survivors#2.Power = 1
+? Bot1.Battlefield.Elturel Survivors#2.Toughness = 4
+[T7 Bot1.Main2]
+? Bot2.Life = 18
+? Bot3.Life = 19
+
+[Expect]
+Bot1.Battlefield.Elturel Survivors.Power = 0
+Bot1.Battlefield = Elturel Survivors; Island; Island; Mox Jet
