@@ -1,0 +1,60 @@
+# Whose mana a doubler's is (CR 106.3): Mana Reflection makes Llanowar Elves itself produce {G}{G} (the 2020-08-07 ruling), which casts Myr
+# Superion. What Kinnan, Bonder Prodigy's trigger adds is mana a creature produced though an artifact was tapped for it: two Gleemox
+# make {U}{U}{U}{U}, Kinnan {U}{U} that casts a second Myr Superion, and Gleemox's four stay in the pool.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Gleemox x7
+Llanowar Elves
+Mana Reflection
+Kinnan, Bonder Prodigy
+Myr Superion x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Mana Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Myr Superion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}{U}{U}{U}{U}
+Bot1.Hand.Myr Superion.Cast
+? Bot1.Mana = {U}{U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Myr Superion#2.Power = 5
