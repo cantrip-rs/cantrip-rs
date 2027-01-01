@@ -1,0 +1,6 @@
+{
+  "name": "Vat of Rebirth",
+  "manaCost": "{B}",
+  "type": "Artifact",
+  "oracleText": "Whenever another artifact or creature you control is put into a graveyard from the battlefield, put an oil counter on this artifact.\n{2}{B}, {T}, Remove four oil counters from this artifact: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery."
+}

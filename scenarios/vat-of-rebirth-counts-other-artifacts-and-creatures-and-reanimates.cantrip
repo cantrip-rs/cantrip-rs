@@ -1,0 +1,76 @@
+# Vat of Rebirth gets an oil counter for each other artifact or creature of Bot1's put into a graveyard: Memnite (an artifact
+# creature, once), Black Lotus, Ornithopter; not Bot2's Memnite. With three it can't be activated; with four it can't be at instant speed, and
+# on Bot1's own turn returns a Memnite.
+[Bot1 Deck]
+Vat of Rebirth
+Ashnod's Altar
+Black Lotus
+Black Lotus
+Memnite
+Memnite
+Mox Jet
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vat of Rebirth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vat of Rebirth.Counters.Oil = 1
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vat of Rebirth.Counters.Oil = 3
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Vat of Rebirth.Counters.Oil = 3
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vat of Rebirth.Activate(Memnite; Cost: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vat of Rebirth.Counters.Oil = 4
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Vat of Rebirth.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Vat of Rebirth.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Vat of Rebirth.Counters.Oil = 1
+Bot1.Battlefield.Vat of Rebirth.Tapped = true
