@@ -1,0 +1,94 @@
+# The Capitoline Triad: four historic cards in Bot1's graveyard (not Hill Giant, not One with Nothing, not Bot2's Black Lotus) make
+# it cost {6}. Its ability takes historic cards of total mana value 30 or more: 29 is too little and Hill Giant isn't historic.
+# The emblem overwrites an earlier Turn to Frog on Memnite, a later one overwrites the emblem, and Giant Growth still adds to it
+# (the rulings). Bot2's Memnite stays 1/1.
+
+[Bot1 Deck]
+Mox Jet
+Memnite
+One with Nothing
+Memnarch, the Warden
+Ulamog, the Ceaseless Hunger
+Stratadon
+Bygone Colossus
+Hill Giant
+Black Lotus
+Black Lotus
+The Capitoline Triad
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Memnite
+Turn to Frog
+Turn to Frog
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.The Capitoline Triad.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.The Capitoline Triad.Activate
+! Bot1.Choose(Memnarch, the Warden; Ulamog, the Ceaseless Hunger; Bygone Colossus)
+! Bot1.Choose(Memnarch, the Warden; Ulamog, the Ceaseless Hunger; Hill Giant)
+Bot1.Choose(Memnarch, the Warden; Ulamog, the Ceaseless Hunger; Stratadon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 9
+? Bot1.Battlefield.Memnite.Toughness = 9
+? Bot1.Battlefield.The Capitoline Triad.Power = 9
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 12
+Bot1.Battlefield.Memnite.Toughness = 12
+Bot1.Battlefield.The Capitoline Triad.Power = 9
+Bot1.Exile.Memnarch, the Warden.Power = 8
+Bot1.Exile.Ulamog, the Ceaseless Hunger.Power = 10
+Bot1.Exile.Stratadon.Power = 5
+Bot1.Exile.Bygone Colossus = (absent)
