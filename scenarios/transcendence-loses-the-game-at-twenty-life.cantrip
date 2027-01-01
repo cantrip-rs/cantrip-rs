@@ -1,0 +1,43 @@
+# At 19 nothing happens; Bolting itself takes Bot1 to 16, Transcendence gains 6 to 22, and with 20 or more life it loses (CR 603.8).
+[Life]
+Bot1: 19
+
+[Bot1 Deck]
+Transcendence
+Lightning Bolt
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Hand.Transcendence.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 19
+? Result = InProgress
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Result = Bot2 won
+Bot1.LostTo = Effect
