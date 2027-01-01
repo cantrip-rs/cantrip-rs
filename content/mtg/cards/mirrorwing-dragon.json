@@ -1,0 +1,11 @@
+{
+  "name": "Mirrorwing Dragon",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever a player casts an instant or sorcery spell that targets only this creature, that player copies that spell for each other creature they control that the spell could target. Each copy targets a different one of those creatures.",
+  "keywords": [
+    "Flying"
+  ]
+}
