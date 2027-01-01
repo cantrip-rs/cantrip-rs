@@ -1,0 +1,42 @@
+# Whip Silk: the enchanted Memnite has reach and blocks Bot2's flying Ornithopter; {G} returns the Aura to its owner's hand (it
+# leaves the battlefield and does not go to the graveyard) and the reach goes with it.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Whip Silk
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Whip Silk.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Reach
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Memnite > Ornithopter)
+[T4 Bot2.Main2]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Whip Silk.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield = Memnite; Mox Emerald
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 20
