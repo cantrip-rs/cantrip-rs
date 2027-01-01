@@ -1,0 +1,74 @@
+# Finale of Promise with X = 1: of the cards in the graveyard Shock and Lava Spike have mana value 1, and Searing Spear and Volcanic Hammer,
+# with 2, are no targets. The two are cast for nothing, Lava Spike first, and not copied, and each is exiled.
+
+[Variant]
+Bot1: hand 16; maximum 60
+Bot2: hand 7; maximum 60
+
+[Bot1 Deck]
+Gleemox x11
+Shock
+Lava Spike
+Searing Spear
+Volcanic Hammer
+Finale of Promise
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Searing Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Hand.Finale of Promise.Cast(X: 1)
+Bot1.Choose(Confirm X)
+! Bot1.Target(Bot1.Graveyard.Searing Spear)
+Bot1.Target(Bot1.Graveyard.Shock)
+! Bot1.Target(Bot1.Graveyard.Volcanic Hammer)
+Bot1.Target(Bot1.Graveyard.Lava Spike)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lava Spike)
+Bot1.Target(Bot2)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+? Stack = Shock; Lava Spike
+? Bot2.Life = 9
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 4
+Exile = Lava Spike; Shock

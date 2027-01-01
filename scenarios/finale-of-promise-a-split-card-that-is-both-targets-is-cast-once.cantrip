@@ -1,0 +1,65 @@
+# Finale of Promise with X = 10: Carnival // Carnage is an instant card and a sorcery card, so it is both targets (the ruling). Bot1 casts Carnage (Carnival has no target);
+# the card can't be cast a second time, and the one spell is copied twice: 9 damage, and Bot2 discards six cards.
+
+[Variant]
+Bot1: hand 15; maximum 60
+Bot2: hand 7; maximum 60
+
+[Bot1 Deck]
+Gleemox x13
+Thought Scour
+Finale of Promise
+Carnival // Carnage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Red)
+Bot1.Hand.Finale of Promise.Cast(X: 10)
+Bot1.Choose(Confirm X)
+Bot1.Target(Bot1.Graveyard.Carnival // Carnage)
+Bot1.Target(Bot1.Graveyard.Carnival // Carnage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Carnival // Carnage)
+Bot1.Target(Bot2)
+? Stack = Carnage; Carnage; Carnage
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot2.Hand.Count = 1
+Exile = Carnival // Carnage
+Bot1.Graveyard = Finale of Promise; Thought Scour; Island

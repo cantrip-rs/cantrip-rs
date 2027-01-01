@@ -1,0 +1,72 @@
+# Finale of Promise with X = 10 and both targets there, but only Shock cast: "those spells" is the one, copied twice with nothing to order. Lava
+# Spike, not cast, stays in the graveyard.
+
+[Variant]
+Bot1: hand 17; maximum 60
+Bot2: hand 7; maximum 60
+
+[Bot1 Deck]
+Gleemox x14
+Shock
+Lava Spike
+Finale of Promise
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Red)
+Bot1.Hand.Finale of Promise.Cast(X: 10)
+Bot1.Choose(Confirm X)
+Bot1.Target(Bot1.Graveyard.Shock)
+Bot1.Target(Bot1.Graveyard.Lava Spike)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+Bot1.Choose()
+Bot1.Target()
+Bot1.Target()
+? Stack = Shock; Shock; Shock
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 9
+Exile = Shock
+Bot1.Graveyard = Finale of Promise; Lava Spike

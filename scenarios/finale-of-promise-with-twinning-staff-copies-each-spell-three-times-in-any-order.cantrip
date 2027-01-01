@@ -1,0 +1,91 @@
+# Twinning Staff, "if you would copy a spell one or more times, instead copy it that many times plus an additional time", applies to each of the
+# two spells Finale of Promise copies twice: three copies of each, which may still be mixed.
+
+[Variant]
+Bot1: hand 20; maximum 60
+Bot2: life 30; hand 7; maximum 60
+
+[Bot1 Deck]
+Gleemox x16
+Twinning Staff
+Shock
+Lava Spike
+Finale of Promise
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Twinning Staff.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Red)
+Bot1.Hand.Finale of Promise.Cast(X: 10)
+Bot1.Choose(Confirm X)
+Bot1.Target(Bot1.Graveyard.Shock)
+Bot1.Target(Bot1.Graveyard.Lava Spike)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+Bot1.Choose(Lava Spike)
+Bot1.Target(Bot2)
+Bot1.Target(Stack.Shock)
+Bot1.Target(Stack.Lava Spike)
+Bot1.Target(Stack.Lava Spike)
+Bot1.Target(Stack.Shock)
+Bot1.Target(Stack.Lava Spike)
+Bot1.Target()
+Bot1.Target()
+Bot1.Target()
+Bot1.Target()
+Bot1.Target()
+Bot1.Target()
+? Stack = Shock; Lava Spike; Shock; Lava Spike; Lava Spike; Shock; Lava Spike; Shock
+? Bot2.Life = 25
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 5

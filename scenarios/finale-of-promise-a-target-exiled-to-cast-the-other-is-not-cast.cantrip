@@ -1,0 +1,84 @@
+# Finale of Promise with X = 10: Draconic Intervention is cast for nothing, and the other target, Shock, is exiled to pay its additional cost (the
+# ruling). Shock is no longer there to be cast, and "those spells" is Draconic Intervention alone: it and its two copies, for which the same
+# cost counts as paid, deal 1 damage each to Hill Giant, which would die and is exiled.
+
+[Variant]
+Bot1: hand 20; maximum 60
+Bot2: hand 7; maximum 60
+
+[Bot1 Deck]
+Gleemox x17
+Thought Scour
+Finale of Promise
+Hill Giant
+Shock
+Draconic Intervention
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#15.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#16.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#17.Activate(Color: Red)
+Bot1.Hand.Finale of Promise.Cast(X: 10)
+Bot1.Choose(Confirm X)
+Bot1.Target(Bot1.Graveyard.Shock)
+Bot1.Target(Bot1.Graveyard.Draconic Intervention)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Draconic Intervention)
+Bot1.Choose(Shock)
+? Exile = Shock
+? Stack = Draconic Intervention; Draconic Intervention; Draconic Intervention
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Damage = 2
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Exile = Draconic Intervention; Hill Giant; Shock
+Bot1.Graveyard = Finale of Promise; Thought Scour
