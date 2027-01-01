@@ -1,0 +1,58 @@
+# Trickster's Elk (CR 702.103, 613.1d-f, 613.4b; its rulings of 2024-06-07): bestowed on Serra Angel it makes it a 3/3 green Elk with no
+# flying or vigilance. When the Angel is exiled the Elk is a creature.
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Trickster's Elk
+Forest
+Swords to Plowshares
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Serra Angel
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Trickster's Elk.Cast(Bot2.Battlefield.Serra Angel; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serra Angel.Power = 3
+? Bot2.Battlefield.Serra Angel.Toughness = 3
+? Bot2.Battlefield.Serra Angel.Colors = Green
+? Bot2.Battlefield.Serra Angel.Subtypes = Elk
+? Bot2.Battlefield.Serra Angel.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Trickster's Elk.Power = 3
+Bot1.Battlefield.Trickster's Elk.Subtypes = Elk
+Bot1.Battlefield.Trickster's Elk.Types = Enchantment; Creature
+Exile = Serra Angel
