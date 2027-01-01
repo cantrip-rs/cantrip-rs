@@ -1,0 +1,46 @@
+# Fraying Omnipotence with zeroes: Bot1, its hand empty once the spell is cast, discards nothing and is asked nothing; neither
+# player has a creature to sacrifice. Bot2 discards four of seven cards, and each loses 10 of 20 life.
+
+[Bot1 Deck]
+Fraying Omnipotence
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fraying Omnipotence.Cast
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Plains#1; Plains#2; Plains#3; Plains#4)
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 10
+Bot1.Hand.Count = 0
+Bot2.Hand = Island; Island; Island
+Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Count = 5
