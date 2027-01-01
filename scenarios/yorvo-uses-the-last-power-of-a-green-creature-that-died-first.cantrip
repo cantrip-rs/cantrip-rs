@@ -1,0 +1,45 @@
+# Yorvo's ruling (2019-10-04): Panther Warriors (6/3) enters, and Bot2 bolts it with the trigger waiting. Its last power, 6, is
+# greater than Yorvo's 5 after the first counter, so Yorvo gets a second one.
+
+[Bot1 Deck]
+Yorvo, Lord of Garenbrig
+Black Lotus
+Black Lotus
+Black Lotus
+Panther Warriors
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Yorvo, Lord of Garenbrig.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Panther Warriors.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Panther Warriors)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Yorvo, Lord of Garenbrig.Power = 6
+Bot1.Battlefield.Panther Warriors = (absent)
