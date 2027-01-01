@@ -2466,11 +2466,15 @@ fn declare_blockers(cx: &mut Cx) -> R<()> {
 /// `events`, announced with every defending player's (`declare_blockers`).
 fn declare_blocks_of(cx: &mut Cx, defender: PlayerId, events: &mut Vec<Event>) -> R<()> {
     let mut taken_back = false;
+    let mut refused: Vec<Vec<(ObjectId, ObjectId)>> = Vec::new();
     // Each declaration asked is of the game as it is then, as of attackers (`declare_attackers`).
     let blocks = loop {
-        match ask_blocks(cx, defender, taken_back)? {
+        match ask_blocks(cx, defender, taken_back, &refused)? {
             Asked::Declared(blocks) => break blocks,
-            Asked::TakenBack => taken_back = true,
+            Asked::TakenBack { chosen_by_another } => {
+                taken_back = true;
+                refused.extend(chosen_by_another);
+            }
             Asked::Anew => {}
         }
     };
@@ -2482,15 +2486,16 @@ fn declare_blocks_of(cx: &mut Cx, defender: PlayerId, events: &mut Vec<Event>) -
 enum Asked {
     /// The blocks declared, none where nothing can block.
     Declared(Vec<(ObjectId, ObjectId)>),
-    /// Its cost was not paid, and it was taken back (CR 509.1, 734): blockers are declared again.
-    TakenBack,
+    /// Its cost was not paid, and it was taken back (CR 509.1, 734): blockers are declared again. Where a player chose it for the
+    /// defending player, it is not chosen again (`BlockRequirements::refused`).
+    TakenBack { chosen_by_another: Option<Vec<(ObjectId, ObjectId)>> },
     /// A player left the game as it was asked (CR 104.3a): what can block what is worked out again without what left with them
     /// (CR 800.4a, 509.1b-c).
     Anew,
 }
 
 /// `defender`'s blocks, as whoever declares them does, of the attackers and blockers there are now (`declare_blocks_of`).
-fn ask_blocks(cx: &mut Cx, defender: PlayerId, taken_back: bool) -> R<Asked> {
+fn ask_blocks(cx: &mut Cx, defender: PlayerId, taken_back: bool, refused: &[Vec<(ObjectId, ObjectId)>]) -> R<Asked> {
     let attackers: Vec<ObjectId> = cx.s().attackers.iter().filter(|a| a.defending == defender).map(|a| a.id).collect();
     let eligible: Vec<ObjectId> = cx
         .s()
@@ -2545,6 +2550,9 @@ fn ask_blocks(cx: &mut Cx, defender: PlayerId, taken_back: bool) -> R<Asked> {
     // The defending player declares, or the player an effect has choose the blocks ("you choose which creatures block this
     // combat and how those creatures block", Melee).
     let declarer = blocks_chosen_by(cx, defender).unwrap_or(defender);
+    if declarer != defender {
+        requirements.refused = refused.to_vec();
+    }
     if !requirements.costs.is_empty() {
         return declare_paid_blocks(cx, declarer, defender, eligible, attackers, allowed, requirements);
     }
@@ -2613,8 +2621,8 @@ fn make_blocks(cx: &mut Cx, defender: PlayerId, blocks: Vec<(ObjectId, ObjectId)
 ///
 /// The declaration is `declarer`'s - the defending player's, or the player an effect has choose the blocks
 /// (`EffectKind::ChoosesBlocks`) - and the payment always the defending player's, whose creatures block: under such an effect
-/// the defending player decides whether to pay, and if they don't, the chooser declares again (Odric, Master Tactician's
-/// ruling; CR 509.1d-f, 101.1).
+/// the defending player decides whether to pay, and if they don't, the chooser declares again, and not the same (Odric, Master
+/// Tactician's ruling; CR 509.1d-f, 101.1, 733.3: `BlockRequirements::refused`).
 fn declare_paid_blocks(
     cx: &mut Cx, declarer: PlayerId, defender: PlayerId, eligible: Vec<ObjectId>, attackers: Vec<ObjectId>,
     allowed: Vec<(ObjectId, ObjectId)>, requirements: BlockRequirements,
@@ -2653,7 +2661,7 @@ fn declare_paid_blocks(
         }
         Err(Stop::Cancel) => {
             crate::takeback::take_back(cx, mark, log_mark, since);
-            Ok(Asked::TakenBack)
+            Ok(Asked::TakenBack { chosen_by_another: (declarer != defender).then_some(blocks) })
         }
         Err(stop) => Err(stop),
     }
@@ -2757,7 +2765,7 @@ fn block_limits(cx: &Cx, attackers: &[ObjectId], allowed: &[(ObjectId, ObjectId)
     // A creature blocking one member of an attacking band blocks every member (CR 702.22h), so blocking any member obeys a
     // requirement to block another, and one block may obey two.
     let bands = cx.s().attackers.iter().filter(|a| a.band != 0).map(|a| (a.id, a.band)).collect();
-    BlockRequirements { groups: Vec::new(), required: Vec::new(), most: 0, suggested: Vec::new(), bands, limits, costs: Vec::new(), taken_back: false, capacities }
+    BlockRequirements { groups: Vec::new(), required: Vec::new(), most: 0, suggested: Vec::new(), bands, limits, costs: Vec::new(), taken_back: false, capacities, refused: Vec::new() }
 }
 
 /// The most of `rules`' requirements a declaration among `allowed` that obeys every restriction can obey, with one that does

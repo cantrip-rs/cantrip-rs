@@ -5246,7 +5246,9 @@ of Tithes' "for each of those creatures" counts blocking creatures, not blocks);
 counts free blocks only, since no requirement is obeyed by paying (CR 509.1c). A declaration that costs something is paid as
 a cost to attack's mana is (`turn::declare_paid_blocks`, `pay::executor::pay_combat_costs`: the total locked in, mana abilities, then
 all of it, CR 509.1d-f), the payment naming its blockers (`RequestKind::PayCosts::blockers`); given up, it is taken back (CR
-734) and asked again with `BlockRequirements::taken_back`. Only a chosen creature still controlled by the defending player
+734) and asked again with `BlockRequirements::taken_back`. Where another player chose those blocks, the declaration goes into
+`BlockRequirements::refused`, as a group of attackers does into `AttackRules::refused`, and may not be chosen again (Odric, Master
+Tactician's ruling; CR 733.3); the same creatures blocking otherwise are another declaration. Only a chosen creature still controlled by the defending player
 then becomes a blocking creature (CR 509.1g) - one a mana ability sacrificed while paying does not - and the attacker it was
 declared blocking is blocked all the same (CR 509.1h). Camouflage's procedure, which declares and pays nothing, makes no block
 that costs something. `turn::block_rules` puts the requirements, each attacker's fewest and most

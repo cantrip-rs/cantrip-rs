@@ -1,0 +1,69 @@
+# Under Melee, Bot1 has Bot2's Ornithopter block the Archangel of Tithes and its Grizzly Bears block the Memnite. While the Archangel attacks,
+# each creature blocks only for {1} (CR 509.1d), and Bot2 doesn't pay the {2}: Bot1 "must propose a new set of blocking creatures" (Odric,
+# Master Tactician's ruling), not the same blocks (CR 733.3). The two of them blocking the Memnite is another declaration, whose cost is
+# Bot2's to refuse again; then neither is chosen again, and Bot2 pays {1} for the Grizzly Bears alone.
+
+[Bot1 Deck]
+Gleemox x4
+Archangel of Tithes
+Memnite
+Melee
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Archangel of Tithes.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Attack(Archangel of Tithes > Bot2; Memnite > Bot2)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Melee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Block(Ornithopter > Archangel of Tithes; Grizzly Bears > Memnite)
+? Combat.BlockCost = {2}
+Bot2.Cancel
+! Bot1.Block(Ornithopter > Archangel of Tithes; Grizzly Bears > Memnite)
+Bot1.Block(Ornithopter > Memnite; Grizzly Bears > Memnite)
+? Combat.BlockCost = {2}
+Bot2.Cancel
+! Bot1.Block(Ornithopter > Archangel of Tithes; Grizzly Bears > Memnite)
+! Bot1.Block(Grizzly Bears > Memnite; Ornithopter > Memnite)
+Bot1.Block(Grizzly Bears > Memnite)
+? Combat.BlockCost = {1}
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Gleemox#4.Tapped = false
+Bot1.Graveyard = Memnite; Melee
+Bot2.Battlefield.Grizzly Bears.Damage = 1

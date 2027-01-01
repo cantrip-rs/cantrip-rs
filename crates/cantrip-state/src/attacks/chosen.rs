@@ -33,7 +33,7 @@ impl AttackRules {
             return none.judge(group, targets, costs, &[], false).complete.then(Vec::new);
         }
         let forced = self.forced(group);
-        if self.refused.iter().any(|r| r.len() == group.len() && r.iter().all(|a| group.contains(a))) {
+        if crate::chosen_before(&self.refused, group) {
             return forced.solve_within(group, targets, costs, true);
         }
         forced.declaration_within(group, targets, costs)

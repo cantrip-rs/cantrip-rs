@@ -1429,6 +1429,18 @@ pub struct BlockRequirements {
     /// Each creature offered that can block more than one attacker (CR 509.1a, `BlockCapacity`), with how many it can block
     /// (`u32::MAX` for any number); one not listed blocks one at most. Empty where no creature can block more than one.
     pub capacities: Vec<(ObjectId, u32)>,
+    /// The declarations another player has already chosen for the blocking creatures' controller in this step, who would not pay for them
+    /// (CR 509.1c-f: no player has to pay a cost to block). The player choosing the blocks chooses another ("you must propose a new set of
+    /// blocking creatures", Odric, Master Tactician's ruling; CR 733.3): the same creatures blocking otherwise are another, whose cost is
+    /// theirs to pay or not anew. One of these that costs nothing any more may be chosen again. What `AttackRules::refused` is of attacks.
+    /// Empty where the defending player declares.
+    pub refused: Vec<Vec<(ObjectId, ObjectId)>>,
+}
+
+/// Whether `proposed` is one of the declarations `refused`, in whatever order they are named: what a player choosing attackers
+/// (`AttackRules::refused`) or blocks (`BlockRequirements::refused`) for another may not choose again once it isn't paid for.
+pub(crate) fn chosen_before<T: PartialEq>(refused: &[Vec<T>], proposed: &[T]) -> bool {
+    refused.iter().any(|r| r.len() == proposed.len() && r.iter().all(|x| proposed.contains(x)))
 }
 
 /// How many creatures a creature can block, past the one every creature can (CR 509.1a): "can block any number of

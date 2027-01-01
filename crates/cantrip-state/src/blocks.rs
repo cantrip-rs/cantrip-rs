@@ -69,21 +69,56 @@ impl BlockRequirements {
             allowed
                 .iter()
                 .copied()
-                .filter(|&(b, a)| {
-                    count_u32(blocks.iter().filter(|x| x.0 == b).count()) < self.capacity_of(b)
-                        && !blocks.iter().any(|x| x.0 == b && self.blocks_through(x.1, a))
-                        && count_u32(blocks.iter().filter(|x| x.1 == a).count()) < self.limits_of(a).1
-                        && {
-                            let mut more = blocks.to_vec();
-                            more.push((b, a));
-                            self.issue(allowed, &more).is_none() || self.solve(allowed, &more, Some(self.most), false).is_some()
-                        }
+                .filter(|&block| {
+                    self.fits_beside(blocks, block) && {
+                        let more = [blocks, &[block]].concat();
+                        self.issue(allowed, &more).is_none() || self.extends(allowed, &more)
+                    }
                 })
                 .collect()
         } else {
             Vec::new()
         };
         BlockVerdict { complete, addable, issue, cost: self.total_cost(blocks) }
+    }
+
+    /// Whether the blocker of `block` can block its attacker beside `blocks`: no more attackers than it can, this one not already, and no
+    /// more blockers than the attacker may have (CR 509.1a-b).
+    fn fits_beside(&self, blocks: &[(ObjectId, ObjectId)], (b, a): (ObjectId, ObjectId)) -> bool {
+        count_u32(blocks.iter().filter(|x| x.0 == b).count()) < self.capacity_of(b)
+            && !blocks.iter().any(|x| x.0 == b && self.blocks_through(x.1, a))
+            && count_u32(blocks.iter().filter(|x| x.1 == a).count()) < self.limits_of(a).1
+    }
+
+    /// Whether `blocks` are a declaration not paid for (`refused`) that costs something still: one that has come to cost nothing may be made.
+    fn was_refused(&self, blocks: &[(ObjectId, ObjectId)]) -> bool {
+        crate::chosen_before(&self.refused, blocks) && blocks.iter().any(|&(b, a)| !self.free(b, a))
+    }
+
+    /// Whether some legal declaration has all of `blocks`, of `allowed` ones. One found that was `refused` is set aside, and the others
+    /// looked through in parts that share none: those with its blocks up to one and without that one, for each it adds to `blocks`, and
+    /// those with all of its blocks and one more, without the ones more tried before it. So each refused is met once at most.
+    fn extends(&self, allowed: &[(ObjectId, ObjectId)], blocks: &[(ObjectId, ObjectId)]) -> bool {
+        let Some((_, found)) = self.solve(allowed, blocks, Some(self.most), false) else { return false };
+        if !self.was_refused(&found) {
+            return true;
+        }
+        let without = |from: &[(ObjectId, ObjectId)], p| -> Vec<(ObjectId, ObjectId)> { from.iter().copied().filter(|&x| x != p).collect() };
+        let mut kept = blocks.to_vec();
+        for &p in found.iter().filter(|p| !blocks.contains(p)) {
+            if self.extends(&without(allowed, p), &kept) {
+                return true;
+            }
+            kept.push(p);
+        }
+        let mut left = allowed.to_vec();
+        for &p in allowed.iter().filter(|p| !found.contains(p)) {
+            if self.fits_beside(&found, p) && self.extends(&left, &[&found[..], &[p]].concat()) {
+                return true;
+            }
+            left = without(&left, p);
+        }
+        false
     }
 
     /// The first thing that keeps `blocks` from being declared as it is, if anything does, and whether blocks added to it could
@@ -144,6 +179,9 @@ impl BlockRequirements {
                 (None, Some(a)) => issue(a, "must be blocked".into(), None, "509.1c", true),
                 (None, None) => None,
             };
+        }
+        if self.was_refused(blocks) {
+            return issue(blocks.first().map_or(ObjectId::NONE, |x| x.0), "can't block this way again: the cost was not paid".into(), None, "509.1d", true);
         }
         None
     }
@@ -941,6 +979,7 @@ mod tests {
             seed ^= seed << 17;
             seed % n
         };
+        let mut refusals = 0;
         for _ in 0..1000 {
             let blockers: Vec<ObjectId> = (0..1 + next(4)).map(|i| ObjectId(10 + i as u32)).collect();
             let attackers: Vec<ObjectId> = (0..1 + next(3)).map(|i| ObjectId(1 + i as u32)).collect();
@@ -1018,6 +1057,16 @@ mod tests {
             assert_eq!(r.most, most, "{r:?} over {allowed:?}");
             let legal = |d: &[(ObjectId, ObjectId)]| fits(d) && plain.obeyed(d) >= most;
             let legal_ones: Vec<&Vec<(ObjectId, ObjectId)>> = all.iter().filter(|l| legal(l)).collect();
+            // Half the time, up to four of them were chosen for the blockers' controller and not paid for; those that cost nothing now may
+            // be made all the same.
+            let costs = |d: &[(ObjectId, ObjectId)]| d.iter().any(|&(b, a)| !plain.free(b, a));
+            if next(2) == 0 {
+                r.refused = (0..1 + next(4)).map(|_| legal_ones[next(legal_ones.len() as u64) as usize].iter().rev().copied().collect()).collect();
+                refusals += u32::from(r.refused.iter().any(|d| costs(d)));
+            }
+            let same = |x: &[(ObjectId, ObjectId)], y: &[(ObjectId, ObjectId)]| x.len() == y.len() && x.iter().all(|p| y.contains(p));
+            let legal = |d: &[(ObjectId, ObjectId)]| legal(d) && !(costs(d) && r.refused.iter().any(|x| same(x, d)));
+            let legal_ones: Vec<&Vec<(ObjectId, ObjectId)>> = all.iter().filter(|l| legal(l)).collect();
             for d in all.iter().filter(|d| d.len() <= 2) {
                 let verdict = r.judge(&allowed, d, true);
                 assert_eq!(verdict.complete, legal(d), "{d:?} under {r:?}");
@@ -1029,5 +1078,6 @@ mod tests {
                 assert_eq!(verdict.addable, wanted, "addable to {d:?} under {r:?} over {allowed:?}");
             }
         }
+        assert!(refusals > 100, "{refusals} sets of rules with a declaration refused");
     }
 }

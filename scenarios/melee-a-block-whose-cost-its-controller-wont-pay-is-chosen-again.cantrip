@@ -52,6 +52,7 @@ Bot2.Pass
 Bot1.Block(Hipparion > Kalonian Tusker)
 ? Combat.BlockCost = {1}
 Bot2.Cancel
+! Bot1.Block(Hipparion > Kalonian Tusker)
 Bot1.Block(Hipparion > Memnite)
 ? Combat.Blocks = Hipparion > Memnite
 [T3 Bot1.Main2]
