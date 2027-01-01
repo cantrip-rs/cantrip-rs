@@ -1,0 +1,11 @@
+{
+  "name": "Poison-Blade Mentor",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever this creature attacks, another target Assassin you control gains deathtouch until end of turn.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
