@@ -1,0 +1,6 @@
+{
+  "name": "Wash Out",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return all permanents of the color of your choice to their owners' hands."
+}

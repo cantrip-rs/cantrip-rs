@@ -1,0 +1,62 @@
+# Wash Out, choosing blue: both players' blue permanents return to their owners' hands - the blue and black Lich Lord of Unx
+# too, and its token, which ceases to exist. Red Gray Ogre, colorless Memnite and the Moxen stay.
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Mox Jet
+Lich Lord of Unx
+Wash Out
+Memnite
+Gray Ogre
+Forest x20
+[Bot2 Deck]
+Black Lotus
+Aegis Turtle
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lich Lord of Unx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lich Lord of Unx.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Wizard Token.Power = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wash Out.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+[Expect]
+Bot1.Battlefield = Gray Ogre; Memnite; Mox Jet; Mox Sapphire
+Bot1.Hand = Lich Lord of Unx
+Bot2.Battlefield =
+Bot2.Hand.Aegis Turtle.Power = 0
