@@ -44,9 +44,25 @@ static SOURCE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn plus_foretold_cards(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let n = foretell::foretold_cards_in_exile(q.state(), q.controller(source)) as i32;
+    chars.power = chars.power.map(|v| v + n);
+}
+
+/// "This creature gets +1/+0 for each foretold card you own in exile", as Alrund, God of the Cosmos counts them.
+static COUNTER: CardDef = CardDef {
+    name: "Foretell Probe Counter",
+    oracle: true,
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(1),
+    statics: &[static_ability(Layer::PtModify, cantrip_mechanics::statics::itself, plus_foretold_cards, "This creature gets +1/+0 for each foretold card you own in exile.")],
+    ..CardDef::BLANK
+};
+
 fn table() -> &'static CardTable {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
-    TABLE.get_or_init(|| CardTable::new([&SPELL, &COSTLESS, &FORETELLER, &LAND, &SOURCE]))
+    TABLE.get_or_init(|| CardTable::new([&SPELL, &COSTLESS, &FORETELLER, &LAND, &SOURCE, &COUNTER]))
 }
 
 /// A game in which the first player has priority in `step` of `active`'s turn, holding `card` among lands, with two colorless
@@ -164,4 +180,27 @@ fn it_is_taken_any_time_in_ones_own_turn() {
     assert_eq!(foretells(&game("Foretell Probe Spell", &[ME], ME, Step::Upkeep).0).len(), 1);
     assert_eq!(foretells(&game("Foretell Probe Spell", &[ME], ME, Step::BeginCombat).0).len(), 1);
     assert!(foretells(&game("Foretell Probe Spell", &[ME], OPPONENT, Step::PrecombatMain).0).is_empty());
+}
+
+/// CR 702.143c-d, 611.3a: a card already in exile counts from the moment it becomes foretold, which writes nothing but the
+/// permission, and no longer than it is so; another player's count is their own.
+#[test]
+fn a_static_ability_counts_a_foretold_card_as_soon_as_it_is_one() {
+    let cards = table();
+    let (mut game, _) = game("Foretell Probe Spell", &[], ME, Step::PrecombatMain);
+    let [mine, theirs] = [ME, OPPONENT].map(|player| {
+        let id = game.state.push_obj(Obj::new(cards.find("Foretell Probe Counter").unwrap(), player, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, id);
+        id
+    });
+    game.state.see_statics();
+    let card = game.state.push_obj(Obj::new(cards.find("Foretell Probe Costless").unwrap(), ME, Zone::exile(ME)));
+    game.state.zone_push(Zone::exile(ME), card);
+    let powers = |game: &RulesGame| [game.chars(mine).power, game.chars(theirs).power];
+    assert_eq!(powers(&game), [Some(0), Some(0)]);
+    let grant = PlayGrant { foretell: Foretell::Printed, spells: SpellsAllowed::None, ..PlayGrant::CAST };
+    game.state.permission_push(PlayPermission { what: Playable::Card(card), player: ME, grant, by: Grant::new(card, AbilityRef::default()), turn: 0, timestamp: 0 });
+    assert_eq!(powers(&game), [Some(1), Some(0)]);
+    game.state.permissions_retain(|_| false);
+    assert_eq!(powers(&game), [Some(0), Some(0)]);
 }

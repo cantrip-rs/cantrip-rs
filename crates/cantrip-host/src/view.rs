@@ -1829,6 +1829,10 @@ impl<'a> Projector<'a> {
             (format!("{name}: "), "their".to_string())
         };
         let grant = permission.grant;
+        // A foretold card with no foretell cost (CR 702.143d): what it has says it is one, and lets nothing be cast.
+        if grant.foretell != Foretell::No && grant.spells == SpellsAllowed::None {
+            return format!("{prefix}Foretold, with no foretell cost to cast it for");
+        }
         let window = match grant.expiry {
             Expiry::Never => "while it stays here".to_string(),
             Expiry::EndOfTurn => "this turn".to_string(),
@@ -3721,6 +3725,23 @@ mod tests {
             let lines = text(&game);
             assert!(lines.len() == 1 && lines[0].contains(words), "{lines:?}");
         }
+    }
+
+    /// A card that became foretold with no foretell cost (CR 702.143d: a Clone that had copied The Foretold Soldier) is said to be
+    /// foretold, not to be castable or playable.
+    #[test]
+    fn a_foretold_card_with_no_foretell_cost_is_not_said_to_be_castable() {
+        let cards = cantrip_engine::cards();
+        let mut game = cantrip_engine::Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let you = PlayerId(0);
+        let clone = game.state.push_obj(Obj::new(cards.find("Clone").expect("the card"), you, Zone::exile(you)));
+        game.state.zone_push(Zone::exile(you), clone);
+        let grant = PlayGrant { foretell: Foretell::Printed, spells: SpellsAllowed::None, ..PlayGrant::CAST };
+        game.state.permission_push(PlayPermission { what: Playable::Card(clone), player: you, grant, by: Grant::new(clone, AbilityRef::default()), turn: 0, timestamp: 0 });
+        let mut handles = HandleSpace::new();
+        let view = player_view(&game, you, &mut handles, &["Alice".into(), "Bob".into()], &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
+        let seen = view.objects.iter().find(|o| o.handle == handles.handle(clone)).expect("the Clone");
+        assert_eq!(seen.play_permissions[0].text, "Foretold, with no foretell cost to cast it for");
     }
 
     /// "You may cast a spell from among those cards" (`PlayGrant::one_of`) says that only one of them may be, where a permission

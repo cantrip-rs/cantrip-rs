@@ -561,9 +561,10 @@ pub enum Undo {
 
 impl Undo {
     /// Whether the write could change what the layers work out (`GameState::chars_epoch`): anything of the objects, zones,
-    /// stack, effects, players, turn, combat or last-known information, which a static ability's reach or condition may read.
+    /// stack, effects, players, turn, combat or last-known information, which a static ability's reach or condition may read, and the play
+    /// permissions, one of which is what makes a card in exile a foretold card (CR 702.143c-d; Alrund, God of the Cosmos counts them).
     /// Not the rules' own bookkeeping - frames, the loop watch, pending and delayed triggers, the stack's arenas, mana's
-    /// sources, play permissions, the random generator and the timestamp counter - which no characteristic depends on.
+    /// sources, the random generator and the timestamp counter - which no characteristic depends on.
     pub fn layered(&self) -> bool {
         !matches!(
             self,
@@ -610,10 +611,6 @@ impl Undo {
                 | Undo::ManaFromRemoved(..)
                 | Undo::ManaFromInserted(_)
                 | Undo::ManaFromAll(_)
-                | Undo::PermissionPushed
-                | Undo::PermissionRemoved(..)
-                | Undo::PermissionInserted(_)
-                | Undo::PermissionSet(..)
         )
     }
 }
