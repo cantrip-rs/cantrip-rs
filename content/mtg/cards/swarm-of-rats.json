@@ -1,0 +1,8 @@
+{
+  "name": "Swarm of Rats",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat",
+  "power": "*",
+  "toughness": 1,
+  "oracleText": "Swarm of Rats's power is equal to the number of Rats you control."
+}

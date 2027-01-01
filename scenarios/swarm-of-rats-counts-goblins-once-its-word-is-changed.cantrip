@@ -1,0 +1,46 @@
+# Artificial Evolution changes "Rat" to "Goblin" in Swarm of Rats (CR 612.2), its type line too: it counts itself and Raging
+# Goblin, 2, and no longer the Typhoid Rats, which the printed words would count.
+
+[Bot1 Deck]
+Swarm of Rats
+Typhoid Rats
+Raging Goblin
+Artificial Evolution
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Island x21
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Swarm of Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swarm of Rats.Power = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Swarm of Rats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rat)
+Bot1.Modes(Goblin)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Swarm of Rats.Power = 2
+Bot1.Battlefield.Swarm of Rats.Subtypes = Goblin
