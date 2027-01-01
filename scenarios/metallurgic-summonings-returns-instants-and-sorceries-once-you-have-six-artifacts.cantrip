@@ -1,0 +1,72 @@
+# Metallurgic Summonings: each instant or sorcery its controller casts makes a Construct of its mana value (a Bolt, 1/1),
+# before that spell resolves. The last ability is refused with five artifacts and allowed with six, the Construct among them,
+# and returns every instant and sorcery card from the graveyard, the Bolt and a Lava Spike; the Black Lotus there stays.
+
+[Bot1 Deck]
+Metallurgic Summonings
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Sol Ring
+Lava Spike
+Mox Jet
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Metallurgic Summonings.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Metallurgic Summonings.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Construct Token.Power = 1
+? Bot1.Battlefield.Construct Token.Types = Artifact; Creature
+? Bot1.Battlefield.Construct Token.Colors = (absent)
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Battlefield.Metallurgic Summonings.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Lightning Bolt.Colors = Red
+Bot1.Hand.Lava Spike.Colors = Red
+Bot1.Graveyard = Black Lotus
+Exile = Metallurgic Summonings
