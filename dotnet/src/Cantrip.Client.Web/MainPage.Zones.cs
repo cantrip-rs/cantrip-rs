@@ -798,6 +798,7 @@ public sealed partial class MainPage
                 + $"{CardActions.Subtypes(subtypes)} permanents on the battlefield.",
             ManaSpendFilterView.CreatureSpells => "Spend this mana only to cast creature spells.",
             ManaSpendFilterView.ArtifactOrCreatureSpells => "Spend this mana only to cast artifact or creature spells.",
+            ManaSpendFilterView.CreatureOrEnchantmentSpells => "Spend this mana only to cast creature or enchantment spells.",
             ManaSpendFilterView.InstantOrSorcerySpells => "Spend this mana only to cast instant or sorcery spells.",
             ManaSpendFilterView.ActivatedAbilities => "Spend this mana only to activate abilities.",
             ManaSpendFilterView.LegendarySpells => "Spend this mana only to cast a legendary spell.",

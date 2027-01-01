@@ -530,6 +530,10 @@ spell with the ability, not any colorless one (its ruling of 2016-01-22). The po
 **Mana for spells you don't own** (CR 106.6, 108.3). `SpellsYouDontOwn` (75) is mana only for casting a spell another player owns, from
 whatever zone it is cast (Thieving Varmint). The pool chip reads "spells you don't own". Version 287.
 
+**Mana for creature or enchantment spells** (CR 106.6, 205.2a). `CreatureOrEnchantmentSpells` (76) is mana only for casting a spell
+with either card type (Open the Omenpaths), and never an ability of a creature or an enchantment. The pool chip reads "creatures &
+enchantments". Version 289.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -867,6 +871,9 @@ unchanged.
 
 Protocol 288 adds `AttackingPlayer` (key 15), `ChosenBy` (16) and `OnlyWho` (17) to `DeclareAttackersPromptMessage`, for Master Warcraft
 ("You choose which creatures attack this turn"). See "Two players declare attackers" above.
+
+Protocol 289 adds the mana spend filter `CreatureOrEnchantmentSpells` (76; CR 106.6, 205.2a), for Open the Omenpaths. Prior filter
+values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

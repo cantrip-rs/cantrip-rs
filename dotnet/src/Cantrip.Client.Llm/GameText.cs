@@ -510,7 +510,7 @@ public static class GameText
             or ManaSpendFilterView.KickedSpells or ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells or ManaSpendFilterView.MulticoloredSpells
             or ManaSpendFilterView.PowerUpAbilities or ManaSpendFilterView.NotSpells or ManaSpendFilterView.ColorlessSpellsOrAnyAbility
             or ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities or ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells
-            or ManaSpendFilterView.DevoidSpells or ManaSpendFilterView.SpellsYouDontOwn))
+            or ManaSpendFilterView.DevoidSpells or ManaSpendFilterView.SpellsYouDontOwn or ManaSpendFilterView.CreatureOrEnchantmentSpells))
         {
             string only = apart.Filter switch
             {
@@ -531,6 +531,7 @@ public static class GameText
                     $" (only for {string.Join(" or ", apart.SpendSubtypes)} spells, spells with freerunning and abilities of {string.Join(" or ", apart.SpendSubtypes)} sources)",
                 ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells => $" (only for {string.Join(" or ", apart.SpendSubtypes)} spells and spells with freerunning)",
                 ManaSpendFilterView.SpellsYouDontOwn => " (only for spells another player owns)",
+                ManaSpendFilterView.CreatureOrEnchantmentSpells => " (only for creature and enchantment spells)",
                 ManaSpendFilterView.Nothing => " (can't be spent on anything)",
                 ManaSpendFilterView.NotGenericCosts => " (can't pay generic costs)",
                 ManaSpendFilterView.SpellsNotGenericCosts => " (only for spells, and can't pay generic costs)",

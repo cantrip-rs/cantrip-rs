@@ -766,6 +766,7 @@ public sealed class PromptPresentationTests
         Assert.Equal("assassin & freerunning spells, assassin abilities", Caption(ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities, "Assassin"));
         Assert.Equal("assassin & freerunning spells", Caption(ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells, "Assassin"));
         Assert.Equal("spells you don't own", Caption(ManaSpendFilterView.SpellsYouDontOwn));
+        Assert.Equal("creatures & enchantments", Caption(ManaSpendFilterView.CreatureOrEnchantmentSpells));
         // What Piracy's "only to cast spells" leaves of a land's own restriction, and what the mana still does.
         Assert.Equal("spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.CantBeCountered, [], 0));
         Assert.Equal("spells · haste", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste, [], 0));

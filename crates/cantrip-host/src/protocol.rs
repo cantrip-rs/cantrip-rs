@@ -503,6 +503,8 @@ pub enum ManaSpendFilterView {
     DevoidSpells,
     /// Only to cast spells another player owns: "spend this mana only to cast spells you don't own" (CR 106.6, 108.3; Thieving Varmint).
     SpellsYouDontOwn,
+    /// Creature spells or enchantment spells: "creature or enchantment spells" (CR 106.6, 205.2a; Open the Omenpaths).
+    CreatureOrEnchantmentSpells,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

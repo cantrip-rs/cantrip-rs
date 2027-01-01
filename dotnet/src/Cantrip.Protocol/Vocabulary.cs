@@ -629,6 +629,8 @@ public enum ManaSpendFilterView
     DevoidSpells = 74,
     /// <summary>Only to cast spells another player owns (CR 106.6, 108.3): Thieving Varmint's.</summary>
     SpellsYouDontOwn = 75,
+    /// <summary>Only to cast creature or enchantment spells, a spell with either type (CR 106.6, 205.2a): Open the Omenpaths'.</summary>
+    CreatureOrEnchantmentSpells = 76,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

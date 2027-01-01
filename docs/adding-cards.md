@@ -629,7 +629,7 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   Quicksilver Elemental for "the activation costs of this creature's abilities"). Mana with a restriction on
   what it may be spent on (CR 106.6) is added by a mana ability with `.only_for(restriction)` (or `g.add_restricted_mana(..)`
   from an effect): `ManaRestriction::Spells(types)` is "spend this mana only to cast [type] spells" (`ARTIFACT_SPELLS`,
-  `INSTANT_OR_SORCERY_SPELLS`, `PLANESWALKER_SPELLS`, `CREATURE_SPELLS`, `ARTIFACT_OR_CREATURE_SPELLS`), `ManaRestriction::Abilities(types, of)` "spend this mana only to
+  `INSTANT_OR_SORCERY_SPELLS`, `PLANESWALKER_SPELLS`, `CREATURE_SPELLS`, `ARTIFACT_OR_CREATURE_SPELLS`, `CREATURE_OR_ENCHANTMENT_SPELLS`), `ManaRestriction::Abilities(types, of)` "spend this mana only to
   activate abilities [of [type] sources]" (`ABILITIES` for any source, `LAND_ABILITIES`, `ARTIFACT_ABILITIES`, `CREATURE_ABILITIES`)
   - with `AbilitiesOf::Permanents` for "of [type]s", which are permanents only (CR 109.2: `ABILITIES_OF_ARTIFACTS`, Soldevi
   Machinist) and `AbilitiesOf::Sources` for "of [type] sources" in any zone (CR 109.2c) -, `ManaRestriction::SpellsOrAbilities(types,
