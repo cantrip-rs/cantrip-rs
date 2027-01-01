@@ -1,0 +1,17 @@
+{
+  "name": "Toralf, God of Fury",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Creature — God",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\nWhenever a creature or planeswalker an opponent controls is dealt excess noncombat damage, Toralf deals damage equal to the excess to any target other than that permanent.",
+  "keywords": [
+    "Trample"
+  ],
+  "backFace": {
+    "name": "Toralf's Hammer",
+    "manaCost": "{1}{R}",
+    "type": "Legendary Artifact — Equipment",
+    "oracleText": "Equipped creature has \"{1}{R}, {T}, Unattach Toralf's Hammer: It deals 3 damage to any target. Return Toralf's Hammer to its owner's hand.\"\nEquipped creature gets +3/+0 as long as it's legendary.\nEquip {1}{R}"
+  }
+}
