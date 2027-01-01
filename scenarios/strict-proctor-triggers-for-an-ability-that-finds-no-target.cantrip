@@ -1,0 +1,32 @@
+# Strict Proctor: Bot2's Reclamation Sage triggers with no artifact or enchantment to target, and its ability is
+# removed as it is put on the stack (CR 603.3d). It triggered all the same: Strict Proctor's ability is on the stack,
+# with nothing to counter.
+
+[Bot1 Deck]
+Black Lotus
+Strict Proctor
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Reclamation Sage
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strict Proctor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Reclamation Sage.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Reclamation Sage

@@ -1,0 +1,31 @@
+# Strict Proctor: Show and Tell puts it and Bot2's Elvish Visionary onto the battlefield together, so it is there as
+# Elvish Visionary's ability triggers (CR 603.6a). Bot2 can't pay {2}, and draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Strict Proctor
+Island x20
+
+[Bot2 Deck]
+Elvish Visionary
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Strict Proctor)
+Bot2.Choose(Elvish Visionary)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot2.PayCost
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Elvish Visionary
+Bot2.Hand.Count = 6

@@ -1,0 +1,11 @@
+{
+  "name": "Strict Proctor",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever a permanent entering causes a triggered ability to trigger, counter that ability unless its controller pays {2}.",
+  "keywords": [
+    "Flying"
+  ]
+}

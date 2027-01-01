@@ -1,0 +1,58 @@
+# Strict Proctor: Bot1's second one enters and triggers Bot2's Soul Warden. Each Strict Proctor triggers once, for
+# that ability and not for the other's, which no permanent's entering caused (CR 603.2). Bot2 pays {2} for the first
+# and is asked again for the second; not paying that one, it gains no life.
+
+[Bot1 Deck]
+Black Lotus
+Strict Proctor
+Gleemox
+Gleemox
+Strict Proctor
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Soul Warden
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strict Proctor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Hand.Soul Warden.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Strict Proctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Strict Proctor; Strict Proctor)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.PayCost
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20

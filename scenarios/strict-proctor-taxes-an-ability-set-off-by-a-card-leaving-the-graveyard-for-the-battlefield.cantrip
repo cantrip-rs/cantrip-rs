@@ -1,0 +1,65 @@
+# Strict Proctor: Bot2's Unearth returns Ornithopter, whose leaving the graveyard triggers Syr Konrad, the Grim. Its
+# entering the battlefield is that same move, so it caused the ability to trigger: Bot2 doesn't pay, and Bot1 loses
+# life only for Ornithopter's earlier death.
+
+[Bot1 Deck]
+Black Lotus
+Strict Proctor
+Gleemox
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ornithopter
+Syr Konrad, the Grim
+Unearth
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strict Proctor.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot2.Hand.Syr Konrad, the Grim.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Hand.Unearth.Cast(Bot2.Graveyard.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Graveyard = Unearth

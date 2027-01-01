@@ -1,0 +1,29 @@
+# Strict Proctor: Bot2's History of Benalia enters with a lore counter, and its first chapter ability triggers on that counter being
+# put on it (CR 715.2b) and not on its entering. It is alone on the stack, and Bot2 creates a Knight.
+
+[Bot1 Deck]
+Black Lotus
+Strict Proctor
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+History of Benalia
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strict Proctor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.History of Benalia.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = History of Benalia; Knight Token

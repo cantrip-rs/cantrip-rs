@@ -1,0 +1,59 @@
+# Strict Proctor: Bot2's Elvish Visionary entering triggers its own ability and Bot1's Soul Warden's, and Strict
+# Proctor's ability triggers once for each, above both (CR 603.3b). Bot1 pays {2} for Soul Warden's and gains 1 life;
+# Bot2 doesn't pay for Elvish Visionary's and draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Strict Proctor
+Soul Warden
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Elvish Visionary
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strict Proctor.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Soul Warden.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Elvish Visionary.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Strict Proctor; Strict Proctor)
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.PayCost
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Hand.Count = 3
+Bot1.Battlefield.Strict Proctor.Keywords = Flying

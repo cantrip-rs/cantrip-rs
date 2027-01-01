@@ -1,0 +1,46 @@
+# Strict Proctor: Bot2's Raise the Alarm creates two Soldiers and triggers Mirkwood Bats twice. "Whenever you create a token"
+# triggers on the creation (CR 701.7a) and not on the tokens' entering, as "whenever you play a land" does not on a land's (the
+# ruling of Ancient Greenwarden): Strict Proctor's ability doesn't trigger, and Bot1 loses 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Strict Proctor
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Mirkwood Bats
+Raise the Alarm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strict Proctor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Hand.Mirkwood Bats.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Raise the Alarm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Triggers(Mirkwood Bats; Mirkwood Bats)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18

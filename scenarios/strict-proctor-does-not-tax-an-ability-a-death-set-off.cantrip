@@ -1,0 +1,47 @@
+# Strict Proctor: Bot2's Fecundity triggers as Ornithopter dies to Lightning Bolt, which no permanent's entering
+# caused: its ability is alone on the stack and Bot2 draws.
+
+[Bot1 Deck]
+Black Lotus
+Strict Proctor
+Gleemox
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Fecundity
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strict Proctor.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Fecundity.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 3
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+
+[Expect]
+Bot2.Hand.Count = 4

@@ -1,0 +1,53 @@
+# Strict Proctor: Bot2's Rancor enters attached to Siona, Captain of the Pyleas, and that entering is what triggers her "whenever an Aura
+# you control becomes attached to a creature you control" (CR 608.3c; her ruling: it triggers "whenever an Aura
+# enters the battlefield attached to a creature you control"). Strict Proctor's ability
+# triggers; Bot2 has no mana to pay with, and no Soldier is made.
+
+[Bot1 Deck]
+Black Lotus
+Strict Proctor
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Siona, Captain of the Pyleas
+Rancor
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Siona, Captain of the Pyleas.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strict Proctor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Rancor.Cast(Bot2.Battlefield.Siona, Captain of the Pyleas)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Siona, Captain of the Pyleas.Power = 4
+Bot2.Battlefield.Human Soldier Token = (absent)

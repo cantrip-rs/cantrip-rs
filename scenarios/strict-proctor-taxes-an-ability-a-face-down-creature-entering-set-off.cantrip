@@ -1,0 +1,44 @@
+# Strict Proctor: Bot2's Zombie Cutthroat enters face down and triggers Kadena, Slinking Sorcerer's "whenever a face-down
+# creature you control enters" (CR 603.6a): a permanent's entering caused it. Bot2 can't pay {2}, and draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Strict Proctor
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Kadena, Slinking Sorcerer
+Zombie Cutthroat
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strict Proctor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Hand.Kadena, Slinking Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot2.Hand.Count = 2
