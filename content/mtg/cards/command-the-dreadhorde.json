@@ -1,0 +1,6 @@
+{
+  "name": "Command the Dreadhorde",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose any number of target creature and/or planeswalker cards in graveyards. Command the Dreadhorde deals damage to you equal to the total mana value of those cards. Put them onto the battlefield under your control."
+}

@@ -1,0 +1,64 @@
+# Command the Dreadhorde takes Platinum Angel and Jace from Bot1's graveyard and Grizzly Bears from Bot2's, all under Bot1's
+# control, and deals 7 + 4 + 2 = 13 to Bot1, who is at 5: the Angel enters before Bot1 would lose (the ruling). Lightning
+# Bolt in the graveyard is no target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Faithless Looting
+Platinum Angel
+Jace, the Mind Sculptor
+Lightning Bolt
+Command the Dreadhorde
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Life]
+Bot1: 5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Platinum Angel; Jace, the Mind Sculptor)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Command the Dreadhorde.Cast
+! Bot1.Target(Lightning Bolt)
+Bot1.Target(Platinum Angel; Jace, the Mind Sculptor; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = -8
+Result = InProgress
+Bot1.Battlefield.Platinum Angel.Power = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 3
