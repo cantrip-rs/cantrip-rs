@@ -1,0 +1,19 @@
+# It can target a player with no cards in the graveyard, who still shuffles (the ruling, 2021-06-18).
+[Bot1 Deck]
+Blessed Respite
+Black Lotus
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Blessed Respite.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Shuffles = 1
+? Bot2.Graveyard.Count = 0
+? Bot1.Shuffles = 0
+[Expect]
+Bot2.Shuffles = 1
