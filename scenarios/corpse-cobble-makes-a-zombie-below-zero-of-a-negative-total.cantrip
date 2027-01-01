@@ -1,5 +1,5 @@
-# The total power of the creatures sacrificed for Corpse Cobble is that of Char-Rumbler alone, -1, and X is 0 (CR 107.1b): the
-# Zombie is made 0/0, and with Intangible Virtue, which gives creature tokens +1/+1, it is a 1/1 and lives.
+# The total power of the creatures sacrificed for Corpse Cobble is that of Char-Rumbler alone, -1. X sets the token's power and
+# toughness, so it stays -1 (CR 107.1b's exception): the Zombie is -1/-1, which Intangible Virtue's +1/+1 makes a 0/0, and it dies.
 
 [Variant]
 Bot1: hand 14; maximum 30
@@ -45,6 +45,6 @@ Bot1.Pass
 Bot2.Pass
 
 [Expect]
-Bot1.Battlefield.Zombie Token.Power = 1
-Bot1.Battlefield.Zombie Token.Toughness = 1
+Bot1.Battlefield.Zombie Token = (absent)
+Bot1.Battlefield.Intangible Virtue.Types = Enchantment
 Bot1.Graveyard = Corpse Cobble; Char-Rumbler

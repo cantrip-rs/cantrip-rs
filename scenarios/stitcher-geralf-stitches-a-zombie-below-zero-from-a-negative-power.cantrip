@@ -1,0 +1,55 @@
+# Stitcher Geralf exiles Char-Rumbler alone, whose power is -1. X sets the token's power and toughness, so it stays -1 (CR 107.1b's
+# exception): the Zombie is -1/-1, which Intangible Virtue's +1/+1 makes a 0/0, and it dies.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Stitcher Geralf
+Intangible Virtue
+Island
+Char-Rumbler
+Island x30
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Intangible Virtue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Stitcher Geralf.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Stitcher Geralf.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Char-Rumbler)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Char-Rumbler
+Bot1.Battlefield.Zombie Token = (absent)
+Bot1.Battlefield.Intangible Virtue.Types = Enchantment
