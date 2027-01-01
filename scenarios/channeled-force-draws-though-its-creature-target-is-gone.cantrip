@@ -1,0 +1,56 @@
+# Channeled Force: Bot2 bolts its own Bears in response; the other target still draws X cards (CR 608.2b, the card's ruling). With
+# X of 0 nothing is drawn or dealt.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mountain
+Channeled Force
+Channeled Force
+Memnite
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Grizzly Bears
+Lightning Bolt
+Mox Ruby
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Channeled Force.Cast(X: 1)
+Bot1.Target(Bot2)
+Bot1.Target(Grizzly Bears)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 5
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Channeled Force.Cast(X: 0)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot1.Graveyard.Count = 5

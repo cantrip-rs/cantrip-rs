@@ -1,0 +1,40 @@
+# Channeled Force: discarding two cards makes X two: Bot2 draws two and Grizzly Bears takes two damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Channeled Force
+Memnite
+Forest
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Channeled Force.Cast(X: 2)
+Bot1.Target(Bot2)
+Bot1.Target(Grizzly Bears)
+Bot1.Choose(Memnite; Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 8
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Channeled Force; Forest; Memnite; Black Lotus
