@@ -1,0 +1,44 @@
+# Teferi, Mage of Zhalfir (the rulings): with Bot1's Sudden Shock on the stack, split second stops it from casting Durkwood Baloth, so
+# it can't suspend it; on Bot2's turn, with no split second, it can (CR 702.62a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Teferi, Mage of Zhalfir
+Durkwood Baloth
+Sudden Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi, Mage of Zhalfir.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sudden Shock.Cast(Bot2)
+! Bot1.Hand.Durkwood Baloth.Suspend
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Durkwood Baloth.Suspend
+? Bot1.Exile.Durkwood Baloth.Counters.Time = 5
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Exile.Durkwood Baloth.Power = 5

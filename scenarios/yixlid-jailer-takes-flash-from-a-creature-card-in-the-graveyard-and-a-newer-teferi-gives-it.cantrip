@@ -1,0 +1,90 @@
+# Muldrotha lets Bot1 cast a creature spell from its graveyard each turn; flash lets it be in the upkeep (CR 702.8a). Ambush Viper is
+# cast so. Under Yixlid Jailer the Ashcoat Bear there has no flash, so it waits for the main phase (CR 601.2, 601.3). Teferi, Mage of
+# Zhalfir, newer than the Jailer, gives the Grizzly Bears there flash (CR 613.7): cast in the upkeep.
+
+[Bot1 Deck]
+Gleemox x6
+Muldrotha, the Gravetide
+Thought Scour
+Ambush Viper
+Ashcoat Bear
+Yixlid Jailer
+Thought Scour
+Grizzly Bears
+Island
+Teferi, Mage of Zhalfir
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Muldrotha, the Gravetide.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Graveyard.Ambush Viper.Cast(Ability: cast a creature spell)
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+? Bot1.Battlefield.Ambush Viper.Power = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+! Bot1.Graveyard.Ashcoat Bear.Cast(Ability: cast a creature spell)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Graveyard.Ashcoat Bear.Cast(Ability: cast a creature spell)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashcoat Bear.Power = 2
+[T9 Bot1.Upkeep]
+! Bot1.Graveyard.Grizzly Bears.Cast(Ability: cast a creature spell)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Teferi, Mage of Zhalfir.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Graveyard.Grizzly Bears.Cast(Ability: cast a creature spell)
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Grizzly Bears.Power = 2

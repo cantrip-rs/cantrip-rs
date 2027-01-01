@@ -1,0 +1,70 @@
+# Teferi, Mage of Zhalfir: cast at instant speed, it gives Bot1's Grizzly Bears card flash, not Divination. Bot2 casts Lightning Bolt
+# in its own main phase with an empty stack, but not in response to it, in its upkeep or on Bot1's turn - not even its flash
+# Ashcoat Bear (the rulings).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Teferi, Mage of Zhalfir
+Grizzly Bears
+Divination
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Ashcoat Bear
+Lightning Bolt
+Lightning Bolt
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Teferi, Mage of Zhalfir.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Teferi, Mage of Zhalfir.Power = 3
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot2.Hand.Ashcoat Bear.Cast
+Bot2.Pass
+! Bot1.Hand.Divination.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot2.Hand.Ashcoat Bear.Cast
+Bot2.Pass
+[T4 Bot2.Upkeep]
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ashcoat Bear.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield.Ashcoat Bear.Power = 2

@@ -1,0 +1,98 @@
+# Teferi, Mage of Zhalfir: flash reaches Bot1's creature cards wherever they may be cast from (CR 702.8a): its commander in the command
+# zone, which it couldn't cast in Bot2's upkeep before, and Squee, the Immortal in exile. Curious Pair and Sagu Wildling are cast
+# in Bot2's turn as creatures, never as the sorceries Treats to Share (CR 716.3a) and Roost Seek (CR 721.3a).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot2 Commander]
+Memnite
+
+[Bot1 Deck]
+Gleemox x5
+Teferi, Mage of Zhalfir
+Curious Pair
+Squee, the Immortal
+Sagu Wildling
+Island x40
+
+[Bot2 Deck]
+Gleemox
+Swords to Plowshares
+Island x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Command.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Teferi, Mage of Zhalfir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Command.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Squee, the Immortal.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Squee, the Immortal)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Hand.Curious Pair.Cast(Ability: Adventure)
+! Bot1.Hand.Sagu Wildling.Cast(Ability: Omen)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Exile.Squee, the Immortal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Curious Pair.Cast
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+[T8 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Sagu Wildling.Cast
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Squee, the Immortal.Power = 2
+Bot1.Battlefield.Curious Pair.Power = 1
+Bot1.Battlefield.Sagu Wildling.Power = 3

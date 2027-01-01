@@ -1,0 +1,43 @@
+# Teferi, Mage of Zhalfir gives Dryad Arbor, a creature card, flash: Bot1 may play it in its own upkeep, but not in Bot2's turn, nor a
+# second one without a land play left (Dryad Arbor's 2021-03-19 ruling; CR 305.2, 305.3). An Island, no creature card, waits for the
+# main phase.
+
+[Bot1 Deck]
+Gleemox x5
+Teferi, Mage of Zhalfir
+Dryad Arbor
+Dryad Arbor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Teferi, Mage of Zhalfir.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Hand.Dryad Arbor.Play
+[T5 Bot1.Upkeep]
+! Bot1.Hand.Island.Play
+Bot1.Hand.Dryad Arbor.Play
+! Bot1.Hand.Dryad Arbor.Play
+? Step = Upkeep
+? Bot1.Battlefield.Dryad Arbor.Power = 1
+[T5 Bot1.Main1]
+! Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 5
+Bot1.Hand = Dryad Arbor; Island
