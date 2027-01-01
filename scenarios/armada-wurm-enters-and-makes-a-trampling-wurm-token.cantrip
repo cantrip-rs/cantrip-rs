@@ -1,0 +1,27 @@
+# Armada Wurm: its enters trigger creates a 5/5 green Wurm creature token with trample, and the Wurm itself has trample.
+[Bot1 Deck]
+Black Lotus x2
+Armada Wurm
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Armada Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Wurm Token.Power = 5
+Bot1.Battlefield.Wurm Token.Toughness = 5
+Bot1.Battlefield.Wurm Token.Colors = Green
+Bot1.Battlefield.Wurm Token.Subtypes = Wurm
+Bot1.Battlefield.Wurm Token.Keywords = Trample
+Bot1.Battlefield.Armada Wurm.Keywords = Trample

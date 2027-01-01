@@ -1,0 +1,11 @@
+{
+  "name": "Armada Wurm",
+  "manaCost": "{2}{G}{G}{W}{W}",
+  "type": "Creature — Wurm",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nWhen this creature enters, create a 5/5 green Wurm creature token with trample.",
+  "keywords": [
+    "Trample"
+  ]
+}
