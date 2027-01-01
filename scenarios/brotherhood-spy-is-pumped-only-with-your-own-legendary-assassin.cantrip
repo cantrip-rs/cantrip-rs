@@ -1,0 +1,55 @@
+# Brotherhood Spy (CR 603.4): at Bot1's first combat only Bot2 has a legendary Assassin, and nothing happens. With Bot1's own Black Widow
+# the Spy is 2/3 and cannot be blocked (so Bot2's Memnite block is refused), and it is back to 1/3 in Bot2's turn.
+
+[Variant]
+Bot1: hand 9; maximum 20
+Bot2: hand 9; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+Brotherhood Spy
+Black Widow, Natasha Romanoff
+Island x30
+
+[Bot2 Deck]
+Gleemox x5
+Black Widow, Natasha Romanoff
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Brotherhood Spy.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Black Widow, Natasha Romanoff.Cast
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.Brotherhood Spy.Power = 1
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Black Widow, Natasha Romanoff.Cast
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brotherhood Spy.Power = 2
+? Bot1.Battlefield.Brotherhood Spy.Toughness = 3
+Bot1.Attack(Brotherhood Spy > Bot2)
+! Bot2.Block(Memnite > Brotherhood Spy)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Brotherhood Spy.Power = 1
+Bot2.Life = 18
