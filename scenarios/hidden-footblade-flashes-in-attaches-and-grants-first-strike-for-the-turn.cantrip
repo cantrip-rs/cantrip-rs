@@ -1,0 +1,47 @@
+# Hidden Footblade flashed in during Bot2's turn: it attaches to Bot1's Bears, which gets first strike until end of turn, +1/+0 and haste.
+# Equip moves it to the Memnite next turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Hidden Footblade
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hidden Footblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike; Haste
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Hidden Footblade.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
