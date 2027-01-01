@@ -1,0 +1,48 @@
+# Clackbridge Troll in a three-player game (ruling 2019-10-04): Bot2 and then Bot3 each sacrifice a creature, and Bot1
+# gains 3 life and draws one card, not two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Clackbridge Troll
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clackbridge Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Goat Token)
+Bot3.Choose(Memnite)
+
+[Expect]
+Turn = 4
+Bot1.Life = 23
+Bot1.Hand.Count = 5
+Bot3.Graveyard = Memnite
+Bot2.Battlefield = Goat Token; Goat Token

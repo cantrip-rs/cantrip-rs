@@ -1,0 +1,50 @@
+# Clackbridge Troll: Bot2 gets three 0/1 white Goats. At Bot1's first combat Bot2 declines: the hasty Troll attacks, and
+# a Goat blocking it lets 7 trample over. At the next, Bot2 sacrifices a Goat: the Troll is tapped, Bot1 gains 3 and draws.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Clackbridge Troll
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clackbridge Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Goat Token#1.Power = 0
+? Bot2.Battlefield.Goat Token#1.Toughness = 1
+? Bot2.Battlefield.Goat Token#1.Colors = White
+? Bot2.Battlefield.Goat Token#3.Subtypes = Goat
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose()
+? Bot1.Battlefield.Clackbridge Troll.Tapped = false
+? Bot1.Life = 20
+Bot1.Attack(Clackbridge Troll > Bot2)
+Bot2.Block(Goat Token#1 > Clackbridge Troll)
+[T3 Bot1.Main1]
+? Bot2.Life = 13
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Goat Token)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Clackbridge Troll.Tapped = true
+Bot1.Battlefield.Clackbridge Troll.Keywords = Haste; Trample
+Bot1.Life = 23
+Bot1.Hand.Count = 5
+Bot2.Battlefield = Goat Token
