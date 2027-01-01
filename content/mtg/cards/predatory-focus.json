@@ -1,0 +1,6 @@
+{
+  "name": "Predatory Focus",
+  "manaCost": "{3}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "You may have creatures you control assign their combat damage this turn as though they weren't blocked."
+}

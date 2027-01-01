@@ -1,0 +1,43 @@
+# Predatory Focus: Bot1 declines as it resolves, so nothing happens (the ruling): the blocked Grizzly Bears deals its damage to the
+# Wall of Wood and Bot2 loses nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Predatory Focus
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Predatory Focus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Wall of Wood > Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Wall of Wood.Damage = 2

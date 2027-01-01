@@ -1,0 +1,62 @@
+# Predatory Focus (CR 609.4, 510.1c): chosen on resolution, Bot1's creatures assign their combat damage as though unblocked: the
+# Grizzly Bears blocked by a Wall of Wood and the Raging Goblin that entered after it resolved (the ruling) both hit Bot2, or
+# the planeswalker it attacks (the ruling). The Wall takes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Predatory Focus
+Raging Goblin
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Wall of Wood
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Predatory Focus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2; Raging Goblin > Jace Beleren)
+Bot2.Block(Wall of Wood > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 2
+Bot2.Battlefield.Wall of Wood.Damage = 0
