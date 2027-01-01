@@ -1,0 +1,35 @@
+# Fraying Omnipotence, Hooded Blightfang, Exterminatus, Reconstruct History: with nine mana and none of it black, red or
+# white, none of them can be paid for.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Mana Vault
+Grim Monolith
+Fraying Omnipotence
+Hooded Blightfang
+Exterminatus
+Reconstruct History
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Grim Monolith.Cast
+[T5 Bot1.Main1]
+! Bot1.Hand.Fraying Omnipotence.Cast(Mana: short)
+! Bot1.Hand.Hooded Blightfang.Cast(Mana: short)
+! Bot1.Hand.Exterminatus.Cast(Mana: short)
+! Bot1.Hand.Reconstruct History.Cast(Mana: short)
+
+[Expect]
+Turn = 5

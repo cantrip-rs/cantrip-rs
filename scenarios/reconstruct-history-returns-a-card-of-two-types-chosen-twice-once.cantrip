@@ -1,0 +1,39 @@
+# Reconstruct History: Bow of Nylea, an artifact and an enchantment card, is chosen both as the artifact card and as the
+# enchantment card (CR 115.3), and returns to the hand once.
+
+[Bot1 Deck]
+Reconstruct History
+Tome Scour
+Mox Sapphire
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains
+Bow of Nylea
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reconstruct History.Cast
+Bot1.Target(Bow of Nylea)
+Bot1.Target(Bow of Nylea)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Bow of Nylea; Plains
+Bot1.Graveyard = Black Lotus; Tome Scour; Island; Island; Island; Island
+Exile = Reconstruct History
