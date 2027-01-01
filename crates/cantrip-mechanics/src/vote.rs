@@ -115,6 +115,12 @@ pub fn opponents_with_another_vote(item: &StackItem) -> u32 {
     item.data[1].count_ones()
 }
 
+/// "Each opponent who voted for a choice you didn't vote for", of the vote that triggered `item` (`PLAYERS_FINISH_VOTING`), in
+/// turn order: those still in the game. Grudge Keeper prints it.
+pub fn opponents_voting_otherwise(g: &dyn Game, item: &StackItem) -> Vec<PlayerId> {
+    g.state().apnap().filter(|&player| item.data[1] & bit(player) != 0).collect()
+}
+
 /// How many votes each of `n` choices got.
 fn tally(ballots: &[(PlayerId, Option<usize>)], n: usize) -> Vec<u32> {
     let mut votes = vec![0; n];
