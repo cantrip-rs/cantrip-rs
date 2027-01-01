@@ -1,0 +1,80 @@
+# Merchant Raiders taps up to one creature as it or another Pirate you control enters (Brazen Freebooter). The tapped creature
+# doesn't untap in its controller's untap step (CR 502.3, 611.2b) while Bot1 controls the Raiders. Bot2's Act of Treason takes
+# the Raiders until end of turn: from then on the effect is over for good, and though Bot1 has the Raiders back the creatures untap
+# in Bot2's next untap step (the ruling).
+[Bot1 Deck]
+Merchant Raiders
+Brazen Freebooter
+Mox Ruby
+Black Lotus
+Black Lotus
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Hill Giant
+Memnite
+Act of Treason
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merchant Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brazen Freebooter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Merchant Raiders)
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Merchant Raiders.Tapped = false
