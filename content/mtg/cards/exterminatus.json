@@ -1,0 +1,6 @@
+{
+  "name": "Exterminatus",
+  "manaCost": "{5}{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Nonland permanents your opponents control lose indestructible until end of turn.\nDestroy all nonland permanents."
+}
