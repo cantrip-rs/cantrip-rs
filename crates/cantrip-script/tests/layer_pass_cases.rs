@@ -795,6 +795,10 @@ const INERT: &[(&str, &str)] = &[
         "Gornog, the Red Reaper",
         "its power effect counts the Cowards its controller's opponents control, and the synthetic boards hold none; its scenarios show +1/+0 for one Coward, +2/+0 for two once its text names Elf, and nothing on a creature that is no Warrior",
     ),
+    (
+        "Greymond, Avacyn's Stalwart (Humans you control have each",
+        "its effect gives the pair its controller chose as it entered, and no synthetic object holds a chosen option; its scenarios show each of the three pairs",
+    ),
 ];
 
 /// The contract of every static ability's effect (`StaticApply`), across the whole card table: applied to synthetic objects
