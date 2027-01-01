@@ -1,0 +1,55 @@
+# Leaf-Crowned Elder: a top card sharing no type (Memnite) is not revealed even on a yes; a Treefolk Druid stays on top when
+# the look is declined (turn 5), the reveal declined (turn 7), or the play declined (turn 9). Each is drawn that turn.
+
+[Bot1 Deck]
+Leaf-Crowned Elder
+Black Lotus
+Mox Emerald
+Island
+Island
+Island
+Island
+Memnite
+Great Forest Druid
+Great Forest Druid
+Great Forest Druid
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Leaf-Crowned Elder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Decline
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Leaf-Crowned Elder; Mox Emerald
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Great Forest Druid; Great Forest Druid; Great Forest Druid; Island; Island; Island; Island; Memnite

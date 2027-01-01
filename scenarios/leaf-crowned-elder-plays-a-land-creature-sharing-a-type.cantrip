@@ -1,0 +1,45 @@
+# Leaf-Crowned Elder with Arcane Adaptation naming Treefolk: the Dryad Arbor on top is a Treefolk card in the library, and
+# "play" lets it be played as the turn's land (CR 305.1).
+
+[Bot1 Deck]
+Leaf-Crowned Elder
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Arcane Adaptation
+Dryad Arbor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Leaf-Crowned Elder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Treefolk)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Power = 1
+Bot1.Graveyard = Black Lotus
