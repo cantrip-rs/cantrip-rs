@@ -1,0 +1,56 @@
+# Cartographer's Hawk: "return it to its owner's hand. If you do, you may search your library for a Plains card ..." Whip of Erebos
+# returned the Hawk, and exiles it if it would leave the battlefield (CR 614.1a). "If you do" asks whether the return was begun,
+# regardless of what then happened (CR 118.12), so Bot1 still searches. Bot1 controls no land and Bot2 one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Whip of Erebos
+Entomb
+Plains
+Plains
+Plains
+Cartographer's Hawk
+Plains x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Cartographer's Hawk)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whip of Erebos.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Whip of Erebos.Activate(Bot1.Graveyard.Cartographer's Hawk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Cartographer's Hawk > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Plains)
+
+[Expect]
+Exile = Cartographer's Hawk
+Bot1.Battlefield = Mox Jet; Plains; Whip of Erebos
+Bot2.Life = 18

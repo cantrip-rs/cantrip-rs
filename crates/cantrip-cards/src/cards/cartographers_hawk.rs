@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::lands::may_search_for_a_plains_tapped;
-use cantrip_mechanics::{lands_you_control, triggers};
+use cantrip_mechanics::{effects, lands_you_control, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever this creature deals combat damage to a player who controls more lands than you" (CR 510.2, 603.2): the damage is
@@ -13,10 +13,13 @@ fn deals_combat_damage_to_a_player_with_more_lands(q: &dyn Query, asker: &Asker,
 }
 
 /// "return it to its owner's hand. If you do, you may search your library for a Plains card, put it onto the battlefield tapped,
-/// then shuffle" (CR 400.3, 701.23). The return is not optional; the search is asked, and only follows a return that happened.
-/// The Hawk is a new object in hand (CR 400.7), so only the search is about it.
+/// then shuffle" (CR 400.3, 701.23). The return is not optional; the search is asked, and only follows a return that was begun,
+/// wherever the Hawk ended up (CR 118.12; `effects::moved_this_way`): exiled instead by another effect, it still searches.
 fn return_this_then_may_search_for_a_plains(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if !g.return_to_hand(&[item.object]).is_empty() {
+    let returned = effects::moved_this_way(g, &[item.object], |g| {
+        g.return_to_hand(&[item.object]);
+    });
+    if !returned.is_empty() {
         may_search_for_a_plains_tapped(g, item)?;
     }
     Ok(())
