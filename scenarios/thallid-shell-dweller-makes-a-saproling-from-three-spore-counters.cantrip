@@ -1,0 +1,36 @@
+# Thallid Shell-Dweller: a spore counter at each of Bot1's upkeeps; with two it can't yet make a Saproling, with three it can,
+# removing them. Defender: it can't attack.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Thallid Shell-Dweller
+Memnite
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thallid Shell-Dweller.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Attack(Thallid Shell-Dweller > Bot2)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Thallid Shell-Dweller.Counters.Spore = 2
+! Bot1.Battlefield.Thallid Shell-Dweller.Activate(Cost: short)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Thallid Shell-Dweller.Counters.Spore = 3
+Bot1.Battlefield.Thallid Shell-Dweller.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Thallid Shell-Dweller.Counters.Spore = (absent)
+Bot1.Battlefield.Thallid Shell-Dweller.Toughness = 5
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Colors = Green
