@@ -1,0 +1,60 @@
+# Each of your commander creatures has both abilities: a commander enters with its own counter and one from the other, your
+# other creatures with one for each, the opponent's and your noncreature permanents with none; one that entered before has none (CR 614.1c, 614.12).
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+Rograkh, Son of Rohgahh
+[Bot1 Deck]
+Master Chef
+Black Lotus
+Ornithopter
+Memnite
+Mox Pearl
+Mox Jet
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Master Chef.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Master Chef.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Master Chef.Supertypes = Legendary
+? Bot1.Battlefield.Master Chef.Subtypes = Background
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = (absent)
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(1)
+? Bot1.Battlefield.Rograkh, Son of Rohgahh.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(1)
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 1
