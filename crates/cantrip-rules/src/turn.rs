@@ -2923,27 +2923,35 @@ fn assigns_as_though_unblocked(cx: &Cx, id: ObjectId) -> bool {
     crate::static_rules::lasting_rules_on(cx, cx.cards(), id, LastingRuleKind::AssignsDamageAsThoughUnblocked).next().is_some()
 }
 
-/// `attackers` as they assign their combat damage: each one whose controller chooses to have it assign as though it weren't
-/// blocked is an unblocked one here, and only here (CR 609.4), so that no division is asked of it and what it attacks is
-/// assigned all of it (CR 510.1b). A choice for each creature, made before any damage is assigned.
-fn attackers_as_they_assign(cx: &mut Cx, attackers: &[Attacker]) -> R<Vec<Attacker>> {
-    let mut assigning = attackers.to_vec();
-    for attacker in &mut assigning {
-        // One a resolved rule says assigns as though it weren't blocked does, with no choice of anyone's.
-        if live(cx.s(), attacker.id) && attacker.blocked && assigns_as_though_unblocked(cx, attacker.id) {
-            attacker.blocked = false;
-            continue;
-        }
-        if live(cx.s(), attacker.id) && may_assign_as_though_unblocked(cx, attacker) {
-            let ask = RequestKind::May { source: attacker.id, purpose: Purpose::Ask(&ASSIGN_AS_THOUGH_UNBLOCKED) };
-            if cx.ask_rule(cx.s().obj(attacker.id).controller, ask)? == Some(Answer::Yes) {
-                attacker.blocked = false;
+/// The player who chooses how `attacker`'s combat damage is assigned: its controller (CR 510.1c), or the defending player where a
+/// creature with banding blocks it (CR 702.22j).
+fn assigner_of(cx: &Cx, attacker: ObjectId) -> PlayerId {
+    let blockers = blockers_of(cx, attacker);
+    let by = if crate::banding::controls_assignment(cx, &blockers) { blockers[0] } else { attacker };
+    cx.s().obj(by).controller
+}
+
+/// Asks the players of `order` up to `player`, those not asked yet (`chose` have been), of each of `attackers` whose combat damage
+/// is theirs to assign (`assigner_of`; the ruling on Tornado Elemental) and that may assign it as though it weren't blocked. Each
+/// one they have do so is an unblocked one here, and only here (CR 609.4), so that no division is asked of it and what it attacks
+/// is assigned all of it (CR 510.1b). A choice for each creature, before that player divides any damage. Whether any was asked.
+fn choose_as_though_unblocked(cx: &mut Cx, attackers: &mut Vec<Attacker>, order: &[PlayerId], chose: &mut usize, player: PlayerId) -> R<bool> {
+    let mut asked = false;
+    while *chose < order.len() && !order[..*chose].contains(&player) {
+        for attacker in attackers.iter_mut() {
+            if live(cx.s(), attacker.id) && may_assign_as_though_unblocked(cx, attacker) && assigner_of(cx, attacker.id) == order[*chose] {
+                asked = true;
+                let ask = RequestKind::May { source: attacker.id, purpose: Purpose::Ask(&ASSIGN_AS_THOUGH_UNBLOCKED) };
+                if cx.ask_rule(order[*chose], ask)? == Some(Answer::Yes) {
+                    attacker.blocked = false;
+                }
             }
         }
+        *chose += 1;
     }
     // A player who left as they were asked took their creatures with them (CR 800.4a).
-    assigning.retain(|a| live(cx.s(), a.id));
-    Ok(assigning)
+    attackers.retain(|a| live(cx.s(), a.id));
+    Ok(asked)
 }
 
 /// The combat damage `attackers` and `blockers` assign (CR 510.1), each player announcing that of their creatures in APNAP order,
@@ -2952,21 +2960,31 @@ fn attackers_as_they_assign(cx: &mut Cx, attackers: &[Attacker]) -> R<Vec<Attack
 /// is dealt with the rest (CR 510.2), though its source has left - to whatever is still there to be dealt it
 /// (`ops::damage_source_order`). Each player knows the divisions announced before theirs (CR 101.4b, `Cx::at_once`).
 fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectId]) -> R<Vec<(ObjectId, Target, u32)>> {
-    let attackers = &attackers_as_they_assign(cx, attackers)?[..];
-    let divisions_now = |cx: &Cx| {
+    let mut attackers = attackers.to_vec();
+    // One a resolved rule says assigns as though it weren't blocked does, with no choice of anyone's.
+    for attacker in &mut attackers {
+        if attacker.blocked && live(cx.s(), attacker.id) && assigns_as_though_unblocked(cx, attacker.id) {
+            attacker.blocked = false;
+        }
+    }
+    let order: Vec<PlayerId> = cx.s().apnap().collect();
+    let mut chose = 0;
+    let active = cx.s().turn.active;
+    choose_as_though_unblocked(cx, &mut attackers, &order, &mut chose, active)?;
+    let divisions_now = |cx: &Cx, attackers: &[Attacker]| {
         let mut divisions = attacker_divisions(cx, attackers);
         divisions.extend(blocker_divisions(cx, blockers));
         divisions
     };
     let mut chosen: Vec<(ObjectId, Option<ObjectId>, u32)> = Vec::new();
-    let mut divisions = divisions_now(cx);
+    let mut divisions = divisions_now(cx, &attackers);
     // The creatures whose division has been announced.
     let mut divided: Vec<ObjectId> = Vec::new();
     // Once somebody has left: the creatures whose damage was assigned before, and that damage.
     let mut announced: Vec<ObjectId> = Vec::new();
     let mut assigned: Vec<(ObjectId, Target, u32)> = Vec::new();
     // What the attackers assign now: what was assigned before somebody left, and the rest as it is divided so far.
-    let attackers_assign = |cx: &Cx, assigned: &[(ObjectId, Target, u32)], announced: &[ObjectId], chosen: &[(ObjectId, Option<ObjectId>, u32)]| {
+    let attackers_assign = |cx: &Cx, attackers: &[Attacker], assigned: &[(ObjectId, Target, u32)], announced: &[ObjectId], chosen: &[(ObjectId, Option<ObjectId>, u32)]| {
         let attacking: Vec<Attacker> = attackers.iter().copied().filter(|a| live(cx.s(), a.id) && !announced.contains(&a.id)).collect();
         let mut all = assigned.to_vec();
         all.extend(combat_assignments(cx, &attacking, &[], chosen));
@@ -2981,22 +2999,30 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
         if cx.conceding_here().next().is_some() {
             // Those before them in that order have announced theirs, with a division or without.
             let before: Vec<PlayerId> = cx.s().apnap().take_while(|&p| p != player).collect();
-            let now = |id: ObjectId| {
-                let by = divisions.iter().find(|(_, d)| d.source == id).map_or(cx.s().obj(id).controller, |&(by, _)| by);
-                live(cx.s(), id) && before.contains(&by) && !announced.contains(&id)
-            };
-            let attacking: Vec<Attacker> = attackers.iter().copied().filter(|a| now(a.id)).collect();
-            let blocking: Vec<ObjectId> = blockers.iter().copied().filter(|&b| now(b)).collect();
+            let now = |id: ObjectId, by: PlayerId| live(cx.s(), id) && before.contains(&by) && !announced.contains(&id);
+            // An attacker whose assigner hasn't been asked yet whether it assigns as though it weren't blocked isn't announced.
+            let asked = &order[..chose];
+            let attacking: Vec<Attacker> = attackers
+                .iter()
+                .copied()
+                .filter(|a| live(cx.s(), a.id) && asked.contains(&assigner_of(cx, a.id)) && now(a.id, assigner_of(cx, a.id)))
+                .collect();
+            let divider = |id: ObjectId| divisions.iter().find(|(_, d)| d.source == id).map_or(cx.s().obj(id).controller, |&(by, _)| by);
+            let blocking: Vec<ObjectId> = blockers.iter().copied().filter(|&b| now(b, divider(b))).collect();
             assigned.extend(combat_assignments(cx, &attacking, &blocking, &chosen));
             announced.extend(attacking.iter().map(|a| a.id).chain(blocking));
             cx.concessions_here();
-            divisions = divisions_now(cx);
+            divisions = divisions_now(cx, &attackers);
             continue;
         }
         if past.is_none() && player != cx.s().turn.active {
-            let theirs = attackers_assign(cx, &assigned, &announced, &chosen);
-            past = Some(past_planeswalkers(cx, attackers, &theirs)?);
-            divisions = divisions_now(cx);
+            let theirs = attackers_assign(cx, &attackers, &assigned, &announced, &chosen);
+            past = Some(past_planeswalkers(cx, &attackers, &theirs)?);
+            divisions = divisions_now(cx, &attackers);
+            continue;
+        }
+        if choose_as_though_unblocked(cx, &mut attackers, &order, &mut chose, player)? {
+            divisions = divisions_now(cx, &attackers);
             continue;
         }
         let mine: Vec<DamageDivision> =
@@ -3022,10 +3048,14 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
     let past = match past {
         Some(past) => past,
         None => {
-            let theirs = attackers_assign(cx, &assigned, &announced, &chosen);
-            past_planeswalkers(cx, attackers, &theirs)?
+            let theirs = attackers_assign(cx, &attackers, &assigned, &announced, &chosen);
+            past_planeswalkers(cx, &attackers, &theirs)?
         }
     };
+    // Those who divide nothing may still have that choice to make.
+    if let Some(&last) = order.last() {
+        choose_as_though_unblocked(cx, &mut attackers, &order, &mut chose, last)?;
+    }
     let attacking: Vec<Attacker> = attackers.iter().copied().filter(|a| live(cx.s(), a.id) && !announced.contains(&a.id)).collect();
     let blocking: Vec<ObjectId> = blockers.iter().copied().filter(|&b| live(cx.s(), b) && !announced.contains(&b)).collect();
     assigned.extend(combat_assignments(cx, &attacking, &blocking, &chosen));
