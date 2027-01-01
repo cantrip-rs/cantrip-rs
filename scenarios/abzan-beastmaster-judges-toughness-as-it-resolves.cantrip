@@ -1,0 +1,44 @@
+# Abzan Beastmaster (the 2014-11-24 ruling): with Bot2's Grizzly Bears (toughness 2) the greatest as the upkeep begins, Bot1
+# Bolts it with the trigger waiting; as it resolves Bot1's creature has the greatest toughness, so a card is drawn.
+
+[Bot1 Deck]
+Abzan Beastmaster
+Black Lotus
+Lightning Bolt
+Mox Ruby
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Abzan Beastmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Battlefield.Count = 0
