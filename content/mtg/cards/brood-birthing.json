@@ -1,0 +1,6 @@
+{
+  "name": "Brood Birthing",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "If you control an Eldrazi Spawn, create three 0/1 colorless Eldrazi Spawn creature tokens. They have \"Sacrifice this token: Add {C}.\" Otherwise, create one of those tokens."
+}

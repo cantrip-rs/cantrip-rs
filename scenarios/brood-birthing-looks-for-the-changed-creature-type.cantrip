@@ -1,0 +1,39 @@
+# Artificial Evolution changes "Eldrazi" to "Goblin" in the second Brood Birthing (CR 612.2): the Eldrazi Spawn its caster
+# already has is no Goblin Spawn, so it makes only one token, and that one is a Goblin Spawn.
+
+[Bot1 Deck]
+Brood Birthing
+Brood Birthing
+Artificial Evolution
+Black Lotus
+Black Lotus
+Mox Sapphire
+Island x21
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Hand.Brood Birthing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Brood Birthing.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Brood Birthing)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Eldrazi)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Eldrazi Spawn Token; Goblin Spawn Token; Mox Sapphire
