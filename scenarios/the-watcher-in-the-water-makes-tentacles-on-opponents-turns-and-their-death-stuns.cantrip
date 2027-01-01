@@ -1,0 +1,76 @@
+# The Watcher in the Water enters tapped with nine stun counters. Ancestral Recall on Bot2's turn draws three cards and makes three
+# Tentacles (Bot2's draws and Bot1's own turn draws none). A Tentacle dying targets the Watcher, which loses a stun counter instead
+# of untapping (the ruling), and puts a stun counter on Bot2's Memnite. A second death takes no target at all, and Bot1's untap steps take a stun counter each.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+The Watcher in the Water
+Ancestral Recall
+Island
+Lightning Bolt
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Watcher in the Water.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Watcher in the Water.Counters.Stun = 9
+? Bot1.Battlefield.The Watcher in the Water.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Bot1.Battlefield.Tentacle Token = (absent)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tentacle Token#3.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Tentacle Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(The Watcher in the Water)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Watcher in the Water.Counters.Stun = 7
+? Bot1.Battlefield.The Watcher in the Water.Tapped = true
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Tentacle Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.The Watcher in the Water.Counters.Stun = 6
+Bot2.Battlefield.Memnite.Counters.Stun = 1

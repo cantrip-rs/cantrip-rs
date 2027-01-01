@@ -1,0 +1,8 @@
+{
+  "name": "The Watcher in the Water",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Creature — Kraken",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "The Watcher in the Water enters tapped with nine stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nWhenever you draw a card during an opponent's turn, create a 1/1 blue Tentacle creature token.\nWhenever a Tentacle you control dies, untap up to one target Kraken and put a stun counter on up to one target nonland permanent."
+}
