@@ -1,0 +1,38 @@
+# Oketra the True: with three other creatures she blocks, and Bot2 attacking with its Memnite loses it to her.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Memnite
+Memnite
+Oketra the True
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oketra the True.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Oketra the True > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield =
+Bot1.Life = 20

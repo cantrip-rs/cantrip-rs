@@ -1,0 +1,65 @@
+# Oketra the True: with two other creatures she can neither attack nor block; her {3}{W} makes the third, a vigilant Warrior.
+# Once attacking she stays in combat when Bot2 kills one of the others, and deals her double strike damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Memnite
+Memnite
+Oketra the True
+Mox Jet
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oketra the True.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Attack(Oketra the True > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Oketra the True > Memnite)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Oketra the True.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Warrior Token.Keywords = Vigilance
+? Bot1.Battlefield.Warrior Token.Colors = White
+Bot1.Attack(Oketra the True > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Oketra the True.Keywords = DoubleStrike; Indestructible
