@@ -1,0 +1,54 @@
+# Contamination: at Bot1's upkeep it is kept by sacrificing the Memnite. Lands tapped for mana, Bot2's Ancient Tomb included,
+# produce one {B} instead; Wild Growth's extra {G} is still added, and Mox Sapphire, no land, still makes {U}. Gaea's Cradle, tapped
+# with no creature to count, produces no mana, so there is nothing to replace (CR 106.12b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Memnite
+Wild Growth
+Contamination
+Gaea's Cradle
+Island x10
+
+[Bot2 Deck]
+Ancient Tomb
+Mox Sapphire
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wild Growth.Cast(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Contamination.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ancient Tomb.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Ancient Tomb.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+? Bot2.Mana = {U}{B}
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Hand.Gaea's Cradle.Play
+Bot1.Battlefield.Gaea's Cradle.Activate
+? Bot1.Battlefield.Gaea's Cradle.Tapped = true
+? Bot1.Mana =
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {B}{G}
+
+[Expect]
+Bot1.Battlefield.Contamination.Types = Enchantment
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Life = 18

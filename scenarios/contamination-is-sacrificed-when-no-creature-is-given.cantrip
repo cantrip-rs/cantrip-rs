@@ -1,0 +1,23 @@
+# Contamination: at the upkeep Bot1 declines to sacrifice its creature, so Contamination goes (chosen on resolution).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Contamination
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Contamination.Cast
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Contamination = (absent)
+Bot1.Battlefield.Memnite.Power = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Contamination",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, sacrifice this enchantment unless you sacrifice a creature.\nIf a land is tapped for mana, it produces {B} instead of any other type and amount."
+}
