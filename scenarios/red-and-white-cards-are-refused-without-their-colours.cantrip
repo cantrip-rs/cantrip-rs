@@ -1,0 +1,33 @@
+# Kargan Warleader, Ral's Reinforcements, Flaming Fist, Tuktuk Scrapper, Shaman of the Great Hunt: with six mana, only one of it
+# blue and the rest colourless, none of them can be paid for.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Mana Vault
+Kargan Warleader
+Ral's Reinforcements
+Flaming Fist
+Tuktuk Scrapper
+Shaman of the Great Hunt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+[T5 Bot1.Main1]
+! Bot1.Hand.Kargan Warleader.Cast(Mana: short)
+! Bot1.Hand.Ral's Reinforcements.Cast(Mana: short)
+! Bot1.Hand.Flaming Fist.Cast(Mana: short)
+! Bot1.Hand.Tuktuk Scrapper.Cast(Mana: short)
+! Bot1.Hand.Shaman of the Great Hunt.Cast(Mana: short)
+
+[Expect]
+Turn = 5

@@ -1,0 +1,11 @@
+{
+  "name": "Shaman of the Great Hunt",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Orc Shaman",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Haste\nWhenever a creature you control deals combat damage to a player, put a +1/+1 counter on it.\nFerocious — {2}{G/U}{G/U}: Draw a card for each creature you control with power 4 or greater.",
+  "keywords": [
+    "Haste"
+  ]
+}
