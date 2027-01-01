@@ -2778,6 +2778,13 @@ pub static FISH: CardDef = CardDef {
     ..token!(Fish)
 };
 
+/// A 1/1 blue Fish creature token with "This token can't be blocked." (CR 111.4, 509.1b). Exotic Pets and Expendable Lackey make it.
+pub static UNBLOCKABLE_FISH: CardDef = CardDef {
+    keywords: Keywords::of(&[Keyword::CantBeBlocked]),
+    text: "This token can't be blocked.",
+    ..FISH
+};
+
 /// "Create a 1/1 blue Fish creature token." (CR 111.1): one `FISH` under `item`'s controller, the card file listing it in its `EXTRA`.
 /// Knightfisher, Fountainport and Fishing Pole print it.
 pub fn create_a_fish(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
