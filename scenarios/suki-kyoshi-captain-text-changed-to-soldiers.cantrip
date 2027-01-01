@@ -1,0 +1,49 @@
+# Suki, Kyoshi Captain with "Warrior" changed to "Soldier" by Artificial Evolution (CR 612.2): the attacking Soldier (Aven Envoy,
+# 0/2 Bird Soldier) gets +1/+1 and double strike, the attacking Warrior (Elvish Warrior) neither.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Suki, Kyoshi Captain
+Aven Envoy
+Elvish Warrior
+Artificial Evolution
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Suki, Kyoshi Captain.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Warrior.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aven Envoy.Cast
+Bot1.Hand.Artificial Evolution.Cast(Suki, Kyoshi Captain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Soldier)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Attack(Elvish Warrior > Bot2; Aven Envoy > Bot2)
+? Bot1.Battlefield.Aven Envoy.Power = 1
+? Bot1.Battlefield.Elvish Warrior.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Suki, Kyoshi Captain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aven Envoy.Keywords = DoubleStrike; Flying
+? Bot1.Battlefield.Elvish Warrior.Keywords = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
