@@ -1,0 +1,30 @@
+# Sylvan Awakening with Artificial Evolution on it, Elemental to Goblin (CR 612.2): the Forest becomes a Goblin creature.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Sapphire
+Sylvan Awakening
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sylvan Awakening.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Sylvan Awakening)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Subtypes = Forest; Goblin

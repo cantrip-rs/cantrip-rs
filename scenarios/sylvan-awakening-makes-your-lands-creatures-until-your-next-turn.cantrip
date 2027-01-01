@@ -1,0 +1,42 @@
+# Sylvan Awakening: Bot1's Forest, there as it resolves, becomes a 2/2 Elemental with reach, indestructible and haste and
+# attacks; the Island played afterwards and Bot2's Forest stay plain lands. Still a creature on Bot2's turn, not on Bot1's next.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Sylvan Awakening
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sylvan Awakening.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Forest.Power = 2
+? Bot1.Battlefield.Forest.Toughness = 2
+? Bot1.Battlefield.Forest.Types = Land; Creature
+? Bot1.Battlefield.Forest.Subtypes = Elemental; Forest
+? Bot1.Battlefield.Forest.Keywords = Haste; Indestructible; Reach
+? Bot1.Battlefield.Island.Power = (absent)
+? Bot2.Battlefield.Forest.Power = (absent)
+Bot1.Attack(Forest > Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 18
+? Bot1.Battlefield.Forest.Power = 2
+[T5 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Forest.Power = (absent)
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Forest.Keywords = (absent)
