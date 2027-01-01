@@ -1,0 +1,65 @@
+# Monstrous Onslaught (CR 601.2d): X is Hill Giant's power, 3 - not Bot2's Craw Wurm's 6. Bot1 divides it 2 to the Wurm, 1 to Bot2's
+# Memnite. In response Bot2 bolts the Giant and unsummons the Memnite: X doesn't change, and the Memnite's share is not given to
+# the Wurm (the rulings). Wurm: 2 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Hill Giant
+Monstrous Onslaught
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Craw Wurm
+Memnite
+Lightning Bolt
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Craw Wurm.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Monstrous Onslaught.Cast
+Bot1.Divide(Craw Wurm: 2; Memnite: 1)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hill Giant = (absent)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Craw Wurm.Damage = 2
+Bot2.Battlefield.Memnite = (absent)
