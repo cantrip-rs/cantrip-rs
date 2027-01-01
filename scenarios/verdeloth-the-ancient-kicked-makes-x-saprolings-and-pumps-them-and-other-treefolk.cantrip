@@ -1,0 +1,57 @@
+# Verdeloth kicked with X=2 makes two Saprolings, which are 2/2 under it; Bot2's Ironroot Treefolk gets +1/+1 too, and
+# Verdeloth, a Treefolk, doesn't get it from itself.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Verdeloth the Ancient
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Ironroot Treefolk
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ironroot Treefolk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+? Bot2.Battlefield.Ironroot Treefolk.Power = 3
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Verdeloth the Ancient.Cast(X: 2; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Saproling Token; Saproling Token; Verdeloth the Ancient
+Bot1.Battlefield.Saproling Token#1.Power = 2
+Bot1.Battlefield.Saproling Token#1.Toughness = 2
+Bot1.Battlefield.Verdeloth the Ancient.Power = 4
+Bot1.Battlefield.Verdeloth the Ancient.Toughness = 7
+Bot2.Battlefield.Ironroot Treefolk.Power = 4
+Bot2.Battlefield.Ironroot Treefolk.Toughness = 6
