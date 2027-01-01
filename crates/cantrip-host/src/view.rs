@@ -1695,6 +1695,7 @@ impl<'a> Projector<'a> {
                     EffectKind::ProtectionFromTypes(types) => given.protection_types = TypeSet(given.protection_types.0 | types.0),
                     EffectKind::ProtectionFromSubtype(t) => given.protection_subtypes = given.protection_subtypes.with(t),
                     EffectKind::ProtectionFromCreaturesWithout(t) => given.protection_creatures_without = given.protection_creatures_without.with(t),
+                    EffectKind::ProtectionFromCreaturesOf(t) => given.protection_creatures_of = given.protection_creatures_of.with(t),
                     EffectKind::ProtectionFromManaValues(values) => given.protect_from_mana_values(values),
                     EffectKind::ProtectionFromColoredSpells => given.protection_colored_spells = true,
                     EffectKind::ProtectionFromSpellTypes(types) => given.protection_spell_types = TypeSet(given.protection_spell_types.0 | types.0),
@@ -2663,6 +2664,7 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     // A creature type keeps its capital, as printed: "from Dragons", "from Elves".
     words.extend(c.protection_subtypes.iter().map(|t| crate::text::plural(t.name())));
     words.extend(c.protection_creatures_without.iter().map(|t| format!("non-{} creatures", t.name())));
+    words.extend(c.protection_creatures_of.iter().map(|t| format!("{} creatures", t.name())));
     words.extend(c.protection_mana_values.phrases());
     if let Some(name) = c.protection_name {
         words.push(format!("the card name {name}"));
@@ -3777,6 +3779,9 @@ mod tests {
         c.protection_creatures_without = SubtypeSet::of(&[Subtype::Spirit]);
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from non-Spirit creatures"));
         c.protection_creatures_without = SubtypeSet::NONE;
+        c.protection_creatures_of = SubtypeSet::of(&[Subtype::Zombie]);
+        assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from Zombie creatures"));
+        c.protection_creatures_of = SubtypeSet::NONE;
         c.protection_snow = true;
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from snow"));
         c.protection_snow = false;

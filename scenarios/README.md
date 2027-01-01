@@ -909,7 +909,8 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   (CR 702.16a), printed or granted, absent when it has none
 - `BotN.Battlefield.<Name>.ProtectionFromSubtypes` (`Demon; Dragon`, sorted), the creature types it has protection from
   (CR 702.16a), absent when it has none; `ProtectionFromCreaturesWithout` (`Spirit`), the creature types of its
-  "protection from non-[type] creatures", absent when it has none; `ProtectionFromManaValue`, its protection from mana values ("mana value
+  "protection from non-[type] creatures", absent when it has none; `ProtectionFromCreaturesOf` (`Soldier`), those of its "protection from
+  creatures of the chosen type" (Riders of Gavony), absent when it has none; `ProtectionFromManaValue`, its protection from mana values ("mana value
   3 or greater" is `3`; any other set is its phrases, sorted: `each odd mana value`, `mana value 0; mana value 4`), absent when it has none; `ProtectionFromColoredSpells`, `true` for protection from spells that are
   one or more colors (Emrakul, the Aeons Torn), absent otherwise; `ProtectionFromSpellTypes` (`Instant; Sorcery`, sorted), the card types
   of its "protection from [type] spells" (Devoted Caretaker), absent when it has none

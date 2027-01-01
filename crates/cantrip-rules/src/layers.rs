@@ -2059,6 +2059,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
         protection_creatures_without: SubtypeSet::NONE,
+        protection_creatures_of: SubtypeSet::NONE,
         protection_mana_values: ManaValueSet::NONE,
         protection_name: None,
         spell: false,
@@ -3527,7 +3528,7 @@ enum Field {
     Plain(u64),
 }
 
-fn fields(c: &Chars) -> [(&'static str, Field); 25] {
+fn fields(c: &Chars) -> [(&'static str, Field); 26] {
     use std::hash::{Hash, Hasher};
     let plain = |v: &dyn Fn(&mut std::collections::hash_map::DefaultHasher)| {
         let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -3555,6 +3556,7 @@ fn fields(c: &Chars) -> [(&'static str, Field); 25] {
         ("protection from types", bits(c.protection_types.0.into())),
         ("protection from subtypes", Field::Bits(c.protection_subtypes.0.to_vec())),
         ("protection from creatures without", Field::Bits(c.protection_creatures_without.0.to_vec())),
+        ("protection from creatures of", Field::Bits(c.protection_creatures_of.0.to_vec())),
         ("protection from mana values", bits(c.protection_mana_values.bits())),
         // The card name (CR 702.16a) as a hash.
         ("protection from players, snow, corruption, Ring-bearers and a name", Field::Bits(vec![u64::from(c.protection_players) | u64::from(c.protection_snow) << 8 | u64::from(c.protection_corrupted) << 9 | u64::from(c.protection_ring_bearers) << 10, name_bits(c.protection_name)])),
@@ -3712,6 +3714,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protection_types = TypeSet::of(&[CardType::Creature]));
     vary(&|c| c.protection_subtypes = SubtypeSet::of(&[Subtype::Demon]));
     vary(&|c| c.protection_creatures_without = SubtypeSet::of(&[Subtype::Demon]));
+    vary(&|c| c.protection_creatures_of = SubtypeSet::of(&[Subtype::Demon]));
     vary(&|c| c.protection_mana_values = ManaValueSet::at_least(3));
     vary(&|c| c.protection_name = Some("Another Name"));
     vary(&|c| c.protection_players = 0b10);
@@ -4379,6 +4382,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::ProtectionFromTypes(_)
         | EffectKind::ProtectionFromSubtype(_)
         | EffectKind::ProtectionFromCreaturesWithout(_)
+        | EffectKind::ProtectionFromCreaturesOf(_)
         | EffectKind::ProtectionFromManaValues(_)
         | EffectKind::ProtectionFromColoredSpells
         | EffectKind::ProtectionFromSpellTypes(_)
@@ -4574,6 +4578,7 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::ProtectionFromTypes(types)) => chars.protection_types = TypeSet(chars.protection_types.0 | types.0),
             (Layer::Ability, EffectKind::ProtectionFromSubtype(t)) => chars.protection_subtypes = chars.protection_subtypes.with(t),
             (Layer::Ability, EffectKind::ProtectionFromCreaturesWithout(t)) => chars.protection_creatures_without = chars.protection_creatures_without.with(t),
+            (Layer::Ability, EffectKind::ProtectionFromCreaturesOf(t)) => chars.protection_creatures_of = chars.protection_creatures_of.with(t),
             (Layer::Ability, EffectKind::ProtectionFromManaValues(values)) => chars.protect_from_mana_values(values),
             (Layer::Ability, EffectKind::ProtectionFromColoredSpells) => chars.protection_colored_spells = true,
             (Layer::Ability, EffectKind::ProtectionFromSpellTypes(types)) => chars.protection_spell_types = TypeSet(chars.protection_spell_types.0 | types.0),
@@ -5393,6 +5398,7 @@ mod tests {
             protection_types: TypeSet::NONE,
             protection_subtypes: SubtypeSet::NONE,
             protection_creatures_without: SubtypeSet::NONE,
+            protection_creatures_of: SubtypeSet::NONE,
             protection_mana_values: ManaValueSet::NONE,
             protection_name: None,
             spell: false,

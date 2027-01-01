@@ -289,6 +289,33 @@ fn protection_from_creatures_without_a_subtype_covers_only_creatures_that_lack_i
     assert!(!judged(&mut game, plain), "CR 613.1f: what is granted before the loss goes with it");
 }
 
+/// Protection from creatures of a subtype (CR 702.16a, Riders of Gavony's "creatures of the chosen type"): a source with the subtype
+/// that is no creature, a Kindred card, is not covered, as protection from the subtype itself would cover it.
+#[test]
+fn protection_from_creatures_of_a_subtype_covers_creatures_alone() {
+    static DRAGON: CardDef = CardDef { name: "Dragon Test Creature", subtypes: SubtypeSet::of(&[Subtype::Dragon]), ..PLAIN_CREATURE };
+    static KINDRED: CardDef = CardDef {
+        name: "Kindred Dragon Test Enchantment",
+        types: TypeSet::of(&[CardType::Kindred, CardType::Enchantment]),
+        subtypes: SubtypeSet::of(&[Subtype::Dragon]),
+        ..CardDef::BLANK
+    };
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&PLAIN_CREATURE, &DRAGON, &KINDRED])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let [of_creatures, of_type] = [(); 2].map(|()| put(&mut game, &PLAIN_CREATURE, 0));
+    let [plain, dragon, kindred] = [&PLAIN_CREATURE, &DRAGON, &KINDRED].map(|def| put(&mut game, def, 1));
+    grant(&mut game, of_creatures, EffectKind::ProtectionFromCreaturesOf(Subtype::Dragon));
+    grant(&mut game, of_type, EffectKind::ProtectionFromSubtype(Subtype::Dragon));
+    let covered = |host: ObjectId, source: ObjectId| {
+        let source = game.chars(source);
+        let by = game.chars(host).protections_from(&source, 0, PlayerId(1));
+        assert_eq!(game.chars(host).protected_from(&source, || 0), !by.is_empty(), "the one answer, and the qualities it is from");
+        !by.is_empty()
+    };
+    assert_eq!([plain, dragon, kindred].map(|source| covered(of_creatures, source)), [false, true, false]);
+    assert_eq!([plain, dragon, kindred].map(|source| covered(of_type, source)), [false, true, true]);
+}
+
 /// Protection from snow (CR 702.16a): a source with the snow supertype is covered and one without it is not; what
 /// is granted goes with every ability before it (CR 613.1f).
 #[test]

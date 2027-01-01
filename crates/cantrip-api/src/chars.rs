@@ -17,6 +17,7 @@ pub enum ProtectionQuality {
     Type(u8),
     Subtype(Subtype),
     CreaturesWithout(Subtype),
+    CreaturesOf(Subtype),
     ManaValue,
     ColoredSpells,
     SpellType(u8),
@@ -72,6 +73,9 @@ pub struct Chars {
     /// Protection from creatures that lack a subtype (CR 702.16a), one instance for each subtype here: "protection from non-Spirit
     /// creatures". An instance covers a source that is a creature and doesn't have its subtype.
     pub protection_creatures_without: SubtypeSet,
+    /// Protection from creatures that have a subtype (CR 702.16a), one instance for each subtype here: "protection from creatures of
+    /// the chosen type". A source with the subtype that is no creature (a Kindred card) is not covered, as `protection_subtypes` covers it.
+    pub protection_creatures_of: SubtypeSet,
     /// Protection from objects with any of these mana values (CR 702.16a, 202.3): "protection from mana value 3 or greater",
     /// "from each mana value of the chosen quality" (odd or even), "from each mana value other than the chosen number", "from each
     /// mana value among artifacts you control".
@@ -497,6 +501,7 @@ impl Chars {
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
         protection_creatures_without: SubtypeSet::NONE,
+        protection_creatures_of: SubtypeSet::NONE,
         protection_mana_values: ManaValueSet::NONE,
         spell: false,
         protection_colored_spells: false,
@@ -562,6 +567,7 @@ impl Chars {
         self.protection_types = last.protection_types;
         self.protection_subtypes = last.protection_subtypes;
         self.protection_creatures_without = last.protection_creatures_without;
+        self.protection_creatures_of = last.protection_creatures_of;
         self.protection_mana_values = last.protection_mana_values;
         self.spell = last.spell;
         self.protection_colored_spells = last.protection_colored_spells;
@@ -643,6 +649,7 @@ impl Chars {
             || self.protection_types != TypeSet::NONE
             || self.protection_subtypes != SubtypeSet::NONE
             || !self.protection_creatures_without.is_empty()
+            || !self.protection_creatures_of.is_empty()
             || !self.protection_mana_values.is_empty()
             || self.protection_colored_spells
             || self.protection_spell_types != TypeSet::NONE
@@ -675,6 +682,7 @@ impl Chars {
             || types.0 & source.types.0 != 0
             || self.protection_subtypes.intersects(source.subtypes)
             || (source.is(CardType::Creature) && !self.protection_creatures_without.minus(source.subtypes).is_empty())
+            || (source.is(CardType::Creature) && self.protection_creatures_of.intersects(source.subtypes))
             || (!self.protection_mana_values.is_empty() && self.protection_mana_values.has(mana_value()))
             || (self.protection_colored_spells && source.spell && !source.colors.is_empty())
             || (source.spell && source.types.0 & self.protection_spell_types.0 != 0)
@@ -723,6 +731,9 @@ impl Chars {
         if source.is(CardType::Creature) {
             for s in self.protection_creatures_without.minus(source.subtypes).iter() {
                 covers(true, Q::CreaturesWithout(s));
+            }
+            for s in self.protection_creatures_of.iter() {
+                covers(source.subtypes.has(s), Q::CreaturesOf(s));
             }
         }
         covers(!self.protection_mana_values.is_empty() && self.protection_mana_values.has(mana_value), Q::ManaValue);
@@ -790,6 +801,7 @@ impl Chars {
         self.protection_types = TypeSet::NONE;
         self.protection_subtypes = SubtypeSet::NONE;
         self.protection_creatures_without = SubtypeSet::NONE;
+        self.protection_creatures_of = SubtypeSet::NONE;
         self.protection_mana_values = ManaValueSet::NONE;
         self.protection_colored_spells = false;
         self.protection_spell_types = TypeSet::NONE;

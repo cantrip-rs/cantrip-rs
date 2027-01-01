@@ -1115,6 +1115,12 @@ impl StateDump {
                         types.sort();
                         d.list(&format!("{key}.ProtectionFromCreaturesWithout"), types, true);
                     }
+                    // Its protection from creatures of a creature type (CR 702.16a), as the types' words: `Soldier`.
+                    if !c.protection_creatures_of.is_empty() {
+                        let mut types: Vec<String> = c.protection_creatures_of.iter().map(|s| s.name().to_string()).collect();
+                        types.sort();
+                        d.list(&format!("{key}.ProtectionFromCreaturesOf"), types, true);
+                    }
                     // Its protection from mana values (CR 702.16a): the least of "mana value N or greater", else the set in words.
                     if let Some(least) = c.protection_mana_values.and_greater() {
                         d.set(format!("{key}.ProtectionFromManaValue"), least);
@@ -1385,7 +1391,7 @@ const PERMANENT_KEYS: &[&str] = &[
     "ProtectionFromSpells",
     "ProtectionFromCastThisTurn",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
-    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenColors", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
+    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromCreaturesOf", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenColors", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
 ];
 
 /// The keys the dump writes of a card in a hand, a graveyard, a library, a sideboard or exile, after `BotN.<zone>.<name>.`,

@@ -1828,6 +1828,7 @@ impl Game {
                     protection_types: c.protection_card_types(),
                     protection_subtypes: c.protection_subtypes,
                     protection_creatures_without: c.protection_creatures_without,
+                    protection_creatures_of: c.protection_creatures_of,
                     protection_mana_values: c.protection_mana_values,
                     protection_name: c.protection_name,
                     spell: c.spell,

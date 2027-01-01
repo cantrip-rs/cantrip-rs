@@ -20,12 +20,12 @@ fn keywords() -> Vec<Keyword> {
 fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
     let (mut colors, mut types, mut subtypes, mut players) = (ColorSet::NONE, TypeSet::NONE, SubtypeSet::NONE, 0u8);
-    let mut without = SubtypeSet::NONE;
+    let (mut without, mut creatures_of) = (SubtypeSet::NONE, SubtypeSet::NONE);
     let (mut color_counts, mut colored_spells, mut everything) = (ColorCounts::NONE, false, false);
     let mut mana_values = ManaValueSet::NONE;
     // Protection is whatever the creatures are protected from: colors, numbers of colors, card types, creature types (Baneslayer
-    // Angel's Demons and Dragons), creatures without one (Harbinger of Spring's non-Spirit creatures), mana values, colored
-    // spells, players and everything. `Chars` cannot yet hold protection from type combinations (Tsabo
+    // Angel's Demons and Dragons), creatures without one (Harbinger of Spring's non-Spirit creatures) or
+    // creatures of one (Riders of Gavony's chosen type), mana values, colored spells, players and everything. `Chars` cannot yet hold protection from type combinations (Tsabo
     // Tavoc): whoever adds such a quality must extend this copy too.
     for &id in &creatures {
         let chars = g.chars(id);
@@ -33,6 +33,7 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         types = TypeSet(types.0 | chars.protection_card_types().0);
         subtypes = subtypes.union(chars.protection_subtypes);
         without = without.union(chars.protection_creatures_without);
+        creatures_of = creatures_of.union(chars.protection_creatures_of);
         players |= chars.protection_players;
         color_counts = color_counts.union(chars.protection_color_counts);
         colored_spells |= chars.protection_colored_spells;
@@ -82,6 +83,9 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             }
             for subtype in without.iter() {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromCreaturesWithout(subtype), Duration::EndOfTurn);
+            }
+            for subtype in creatures_of.iter() {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromCreaturesOf(subtype), Duration::EndOfTurn);
             }
             if !mana_values.is_empty() {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromManaValues(mana_values), Duration::EndOfTurn);

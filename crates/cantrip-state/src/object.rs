@@ -2304,6 +2304,9 @@ pub enum EffectKind {
     /// Protection from creatures that don't have this subtype (CR 702.16a): "protection from non-Spirit creatures", layer 6. One
     /// instance per subtype, each covering the creatures that lack its own (`Chars::protection_creatures_without`).
     ProtectionFromCreaturesWithout(Subtype),
+    /// Protection from creatures that have this subtype (CR 702.16a): "protection from creatures of the chosen type", layer 6. One
+    /// instance per subtype (`Chars::protection_creatures_of`).
+    ProtectionFromCreaturesOf(Subtype),
     /// Protection from objects with any of these mana values (CR 702.16a, 202.3): "protection from mana value 3 or greater",
     /// layer 6. Several instances add up (`Chars::protection_mana_values`).
     ProtectionFromManaValues(ManaValueSet),
@@ -2993,6 +2996,7 @@ impl EffectKind {
             EffectKind::SetCreatureType(s) => EffectKind::SetCreatureType(words.subtype(s)),
             EffectKind::ProtectionFromSubtype(s) => EffectKind::ProtectionFromSubtype(words.subtype(s)),
             EffectKind::ProtectionFromCreaturesWithout(s) => EffectKind::ProtectionFromCreaturesWithout(words.subtype(s)),
+            EffectKind::ProtectionFromCreaturesOf(s) => EffectKind::ProtectionFromCreaturesOf(words.subtype(s)),
             EffectKind::Protection(colors) => EffectKind::Protection(words.colors(colors)),
             EffectKind::PlayerProtection(colors) => EffectKind::PlayerProtection(words.colors(colors)),
             EffectKind::SetColors(colors) => EffectKind::SetColors(words.colors(colors)),
@@ -4111,6 +4115,8 @@ pub struct LastKnown {
     pub protection_subtypes: SubtypeSet,
     /// Its protection from creatures without a subtype as it last had it (`Chars::protection_creatures_without`).
     pub protection_creatures_without: SubtypeSet,
+    /// Its protection from creatures of a subtype as it last had it (`Chars::protection_creatures_of`).
+    pub protection_creatures_of: SubtypeSet,
     /// Its protection from mana values as it last had it (`Chars::protection_mana_values`).
     pub protection_mana_values: ManaValueSet,
     /// Its protection from a name, as it last had it (`Chars::protection_name`).

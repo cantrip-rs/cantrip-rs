@@ -106,6 +106,7 @@ mod tests {
                 protection_types: TypeSet::NONE,
                 protection_subtypes: SubtypeSet::NONE,
                 protection_creatures_without: SubtypeSet::NONE,
+                protection_creatures_of: SubtypeSet::NONE,
                 protection_mana_values: ManaValueSet::NONE,
                 protection_name: None,
                 spell: false,

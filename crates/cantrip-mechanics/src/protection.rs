@@ -33,6 +33,7 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_types = TypeSet(chars.protection_types.0 | theirs.protection_card_types().0);
     chars.protection_subtypes = chars.protection_subtypes.union(theirs.protection_subtypes);
     chars.protection_creatures_without = chars.protection_creatures_without.union(theirs.protection_creatures_without);
+    chars.protection_creatures_of = chars.protection_creatures_of.union(theirs.protection_creatures_of);
     chars.protection_players |= theirs.protection_players;
     chars.protection_color_counts = chars.protection_color_counts.union(theirs.protection_color_counts);
     chars.protection_colored_spells |= theirs.protection_colored_spells;
