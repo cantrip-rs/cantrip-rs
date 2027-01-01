@@ -1,0 +1,35 @@
+# You Find the Villains' Lair, Foil Their Scheme: Bot2's Grizzly Bears spell is countered and goes to its graveyard (CR 701.6a).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+You Find the Villains' Lair
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.You Find the Villains' Lair.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = You Find the Villains' Lair
