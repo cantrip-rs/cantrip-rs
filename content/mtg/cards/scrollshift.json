@@ -1,0 +1,6 @@
+{
+  "name": "Scrollshift",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Exile up to one target artifact, creature, or enchantment you control, then return it to the battlefield under its owner's control.\nDraw a card."
+}
