@@ -1,0 +1,72 @@
+# Surge to Victory exiles Lava Axe (mana value 5): Bot1's creatures get +5/+0 until end of turn (not Bot2's), and each of the two that
+# deals combat damage to Bot2 copies Lava Axe, cast as the ability resolves though it is a sorcery (rulings). Bot1 casts the first copy
+# and declines the second. Bears deal 7 twice: 5 (Axe) + 14 + 5 (copy) = 24 of 40.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Lava Axe
+Surge to Victory
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Island x22
+
+[Life]
+Bot2: 40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lava Axe.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Surge to Victory.Cast(Lava Axe)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#1.Power = 7
+? Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Attack(Grizzly Bears#1 > Bot2; Grizzly Bears#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Exile = Lava Axe
+Bot1.Battlefield.Grizzly Bears#1.Power = 2
