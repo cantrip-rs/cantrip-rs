@@ -100,9 +100,6 @@ fn damage_dealt_at_once_triggers_as_often_as_the_words_say() {
                 }
                 // "Deals N or more damage to a player" and an "if" asked with the event in the history add up what one recipient is
                 // dealt: their matchers make the recipient the subject.
-                // "Deals damage to you" has one recipient, so adding up what one source deals merges nothing that is apart
-                // (Azor's Elocutors: one trigger for each source).
-                Some(Reading::EachRecipient) if t.text.contains("damage to you,") => continue,
                 Some(Reading::EachRecipient) if t.sums_per_subject && t.sums_at_least == 0 && t.if_with_event.is_none() => {
                     "adds its damage up, and its words name a recipient"
                 }

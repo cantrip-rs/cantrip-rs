@@ -1,0 +1,71 @@
+# Garruk's Companion, 3/2 with trample, deals 2 to the blocking Ornithopter and 1 to Bot1, and Jade Monolith has the Ornithopter's 2 dealt
+# to Bot1 instead (CR 614.9): one source deals Bot1 3 damage at one time, which is one event (CR 120.2, 603.2c). Azor's Elocutors loses one
+# filibuster counter of three and Farsight Mask triggers once.
+
+[Bot1 Deck]
+Gleemox x5
+Ornithopter
+Azor's Elocutors
+Jade Monolith
+Farsight Mask
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Garruk's Companion
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Azor's Elocutors.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Garruk's Companion.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Jade Monolith.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Farsight Mask.Cast
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Azor's Elocutors.Counters.Filibuster = 3
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Garruk's Companion > Bot1)
+Bot1.Block(Ornithopter > Garruk's Companion)
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Jade Monolith.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Garruk's Companion)
+Bot2.AssignDamage(Garruk's Companion > Ornithopter: 2; Garruk's Companion > Bot1: 1)
+[T8 Bot2.CombatDamage]
+Bot2.Pass
+? Bot1.Life = 17
+? Bot1.Battlefield.Ornithopter.Damage = 0
+? Stack.Count = 2
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Azor's Elocutors.Counters.Filibuster = 2
