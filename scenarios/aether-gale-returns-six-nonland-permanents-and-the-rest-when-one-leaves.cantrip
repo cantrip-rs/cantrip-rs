@@ -1,0 +1,71 @@
+# Aether Gale needs six different nonland permanents: with five (and six lands) it can't be cast. With a sixth it returns
+# them to their owners' hands; Bot2 Shocks one of its Memnites in response and the other five still return (the ruling).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Aether Gale
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Ornithopter
+Ornithopter
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island#1.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Aether Gale.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Aether Gale.Cast
+Bot1.Target(Bot1.Battlefield.Mox Sapphire; Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite#2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Island
+Bot1.Hand = Island; Island; Island; Memnite; Mox Sapphire
+Bot2.Battlefield = Mountain
+Bot2.Graveyard = Memnite; Shock
