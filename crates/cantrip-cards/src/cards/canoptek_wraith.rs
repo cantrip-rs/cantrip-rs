@@ -22,7 +22,7 @@ fn may_pay_and_search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     g.end_sentence();
     let lands: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| g.chars(id).is(CardType::Land)).collect();
     let rule = match choose::select(g, you, item.object, Purpose::Choose, lands, select::cards(select::exactly(1)).called("land"))?.first() {
-        Some(&land) => select::basic_land_cards(select::up_to(2)).with(select::named(g.chars(land).card)),
+        Some(&land) => select::basic_land_cards(select::up_to(2)).with(select::same_name_as(land)),
         None => select::cards(select::up_to(0)),
     };
     library::find_to_battlefield(g, you, item.object, rule, true)?;

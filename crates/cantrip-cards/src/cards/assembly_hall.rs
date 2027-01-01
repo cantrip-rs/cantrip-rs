@@ -14,7 +14,7 @@ fn reveal_and_search_for_same_name(g: &mut dyn Game, item: &StackItem) -> Result
     let revealed = choose::select(g, you, item.object, Purpose::Reveal, creatures, select::creature_cards(select::exactly(1)))?;
     g.reveal(you, &revealed);
     let rule = match revealed.first() {
-        Some(&card) => select::cards(select::up_to(1)).with(select::named(g.chars(card).card)),
+        Some(&card) => select::cards(select::up_to(1)).with(select::same_name_as(card)),
         None => select::cards(select::up_to(0)),
     };
     library::find_to_hand(g, you, item.object, rule, true)?;

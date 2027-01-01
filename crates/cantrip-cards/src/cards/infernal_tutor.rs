@@ -16,8 +16,7 @@ fn infernal_tutor(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(&card) = revealed.first() else { return Ok(()) };
     g.reveal(you, &[card]);
     g.end_sentence();
-    let name = g.chars(card).card;
-    library::find_to_hand(g, you, item.object, select::cards(select::up_to(1)).with(select::named(name)), true)?;
+    library::find_to_hand(g, you, item.object, select::cards(select::up_to(1)).with(select::same_name_as(card)), true)?;
     Ok(())
 }
 

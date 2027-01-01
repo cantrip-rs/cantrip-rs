@@ -583,6 +583,18 @@ pub const fn named(card: CardId) -> Part {
     part(&(has_name as SelectFn), card.0 as u32, "named {card}")
 }
 
+fn shares_a_name_with(q: &dyn Query, choice: &Choice, object: u32) -> Verdict {
+    Verdict::each(choice, |card| crate::same_name(q, ObjectId(object), card))
+}
+
+/// "With the same name as that [card, spell or permanent]" (CR 201.2a), `object` being that one wherever it now is: a card shares a
+/// name with it if any name of one is a name of the other, so a split card's two halves both count, on either side (`named` asks for
+/// one printed name, which a split card's own is not). Infernal Tutor, Assembly Hall, Secret Salvage, Canoptek Wraith and
+/// Mishra, Artificer Prodigy search with it.
+pub const fn same_name_as(object: ObjectId) -> Part {
+    part(&(shares_a_name_with as SelectFn), object.0, "with the same name")
+}
+
 fn different_names(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     let chosen: Vec<Vec<&'static str>> = choice.selected.iter().map(|&c| crate::library::object_names(q, c)).collect();
     let apart = |a: &[&'static str], b: &[&'static str]| !a.iter().any(|name| b.contains(name));
