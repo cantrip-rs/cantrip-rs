@@ -1274,6 +1274,7 @@ impl StateDump {
             let one = match property.split_once('.') {
                 None => true,
                 Some(("Counters", kind)) => !kind.contains('.'),
+                Some(("ChosenBy", player)) => !player.contains('.'),
                 Some((p, "Count")) => !p.contains('.'),
                 Some(_) => false,
             };
@@ -1487,6 +1488,10 @@ fn writable(key: &str) -> bool {
         }
     }
     for zone in ["Battlefield", "PhasedOut"] {
+        // `ChosenBy.BotN`: what each player chose as the permanent entered.
+        if let Some((_, player)) = rest.strip_prefix(zone).and_then(|r| r.strip_prefix('.')).and_then(|r| r.rsplit_once(".ChosenBy.Bot")) {
+            return player.parse::<u8>().is_ok_and(|n| (1..=4).contains(&n));
+        }
         if let Some(p) = property(zone) {
             return PERMANENT_KEYS.contains(&p);
         }
@@ -1540,7 +1545,7 @@ mod tests {
                 let key = &piece[..piece.find(close).unwrap()];
                 checked += 1;
                 let sample = key.replace("{b}", "Bot1").replace("{owner_bot}", "Bot2").replace("{key}", "Bot1.Battlefield.Card").replace("{row}", "Battlefield").replace("{label}", "Card");
-                let sample = if key.contains(".DamageTo.") { sample.replace("{}", "Bot2") } else { sample.replace("{}", CounterKind::ALL[0].token()) };
+                let sample = if key.contains(".DamageTo.") || key.contains(".ChosenBy.") { sample.replace("{}", "Bot2") } else { sample.replace("{}", CounterKind::ALL[0].token()) };
                 if !writable(&sample) && !writable(&key.replace("{b}", "Bot1").replace("{key}", "Bot1.Graveyard.Card")) {
                     missing.push(key.to_string());
                 }
