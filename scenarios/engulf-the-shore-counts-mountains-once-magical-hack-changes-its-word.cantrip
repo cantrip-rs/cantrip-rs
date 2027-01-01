@@ -1,0 +1,54 @@
+# Magical Hack makes Engulf the Shore count Mountains instead of Islands (CR 612.1): its caster controls one Mountain and two
+# Islands, so the 1/1 returns and the 2/2 does not, which two Islands would have returned.
+
+[Bot1 Deck]
+Island
+Island
+Mountain
+Engulf the Shore
+Magical Hack
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Engulf the Shore.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Engulf the Shore)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
