@@ -1,0 +1,48 @@
+# Trample over planeswalkers is a variant of trample (CR 702.19c), had with it as Soulflayer's 2020-01-24 ruling has it for the same words:
+# Thrasta, Tempest's Roar, murdered by its controller, is exiled with a blood counter, and Rayami has both tramples and haste.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Gleemox x9
+Rayami, First of the Fallen
+Murder
+Thrasta, Tempest's Roar
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Rayami, First of the Fallen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Thrasta, Tempest's Roar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Thrasta, Tempest's Roar)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Thrasta, Tempest's Roar
+Bot1.Battlefield.Rayami, First of the Fallen.Keywords = Haste; Trample; TrampleOverPlaneswalkers

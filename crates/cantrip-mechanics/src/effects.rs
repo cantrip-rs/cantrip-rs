@@ -966,28 +966,13 @@ pub fn destroy_nonland_permanents_with_mana_value_at_most(g: &mut dyn Game, limi
 /// controller controls has as the ability resolves is granted to every creature that controller controls until end of
 /// turn. The list is the card's (Concerted Effort's, Odric, Lunarch Marshal's hexproof, indestructible, lifelink...);
 /// what a card's list holds beyond keywords, such as protection, is that card's own to hand out. A variant of a listed ability one of
-/// them has is gained as that variant (the 2020-01-24 ruling on Odric): "hexproof from [quality]" with hexproof (CR 702.11d),
-/// "trample over planeswalkers" with trample (CR 702.19c).
+/// them has is gained as that variant (`keywords_they_have`).
 pub fn creatures_you_control_gain_keywords_they_have(g: &mut dyn Game, item: &StackItem, keywords: &[Keyword]) {
+    let found = crate::keywords_they_have::of_creatures_controlled_by(g, item.controller, Keywords::of(keywords));
     let creatures: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
-    let over_planeswalkers = keywords.contains(&Keyword::Trample).then_some(Keyword::TrampleOverPlaneswalkers);
-    let listed = keywords.iter().copied().chain(over_planeswalkers);
-    let present: Vec<Keyword> = listed.filter(|&k| creatures.iter().any(|&id| g.chars(id).has(k))).collect();
-    let hexproof_from = if keywords.contains(&Keyword::Hexproof) {
-        creatures.iter().fold(HexproofFrom::NONE, |all, &id| all.and(g.chars(id).hexproof_from))
-    } else {
-        HexproofFrom::NONE
-    };
     instruction(g, |g| {
-        for keyword in present {
-            for &id in &creatures {
-                gain_until_end_of_turn(g, item.object, id, keyword);
-            }
-        }
-        if !hexproof_from.is_empty() {
-            for &id in &creatures {
-                g.add_effect(item.object, id, EffectKind::HexproofFrom(hexproof_from), Duration::EndOfTurn);
-            }
+        for id in creatures {
+            crate::keywords_they_have::gain_until_end_of_turn(g, item.object, id, found);
         }
     });
 }

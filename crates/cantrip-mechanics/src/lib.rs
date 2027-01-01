@@ -80,6 +80,7 @@ pub mod harness;
 pub mod haunt;
 pub mod hexproof_from;
 pub mod keep_creatures;
+pub mod keywords_they_have;
 pub mod job_select;
 pub mod jump_start;
 pub mod hideaway_play;
@@ -906,31 +907,6 @@ pub fn spell_mastery(q: &dyn Query, player: PlayerId) -> bool {
 /// Troopers and Klaw, Sonic Subjugator ask it against a limit.
 pub fn creature_cards_in_graveyard(q: &dyn Query, player: PlayerId) -> usize {
     q.graveyard_of(player).iter().filter(|&&card| q.chars(card).is(CardType::Creature)).count()
-}
-
-/// "If a creature card in your graveyard has flying. ... first strike, double strike, deathtouch, hexproof, indestructible, lifelink,
-/// menace, reach, trample, and vigilance" (CR 404.1, 702): which of those keywords the creature cards in `player`'s graveyard have, in
-/// that printed order, each once, and every quality of their "hexproof from [quality]", which is a hexproof ability (CR 702.11e).
-/// Trample over planeswalkers is a variant of trample (CR 702.19c) and comes as itself (the ruling on Bleeding Effect).
-/// Bleeding Effect gives them to creatures and Kathril, Aspect Warper puts counters of them.
-pub fn keywords_of_creature_cards_in_graveyard(q: &dyn Query, player: PlayerId) -> (Vec<Keyword>, HexproofFrom) {
-    const NAMED: [Keyword; 12] = [
-        Keyword::Flying,
-        Keyword::FirstStrike,
-        Keyword::DoubleStrike,
-        Keyword::Deathtouch,
-        Keyword::Hexproof,
-        Keyword::Indestructible,
-        Keyword::Lifelink,
-        Keyword::Menace,
-        Keyword::Reach,
-        Keyword::Trample,
-        Keyword::TrampleOverPlaneswalkers,
-        Keyword::Vigilance,
-    ];
-    let cards: Vec<Chars> = q.graveyard_of(player).iter().map(|&card| q.chars(card)).filter(|c| c.is(CardType::Creature)).collect();
-    let present = NAMED.into_iter().filter(|&k| cards.iter().any(|c| c.has(k))).collect();
-    (present, cards.iter().fold(HexproofFrom::NONE, |all, c| all.and(c.hexproof_from)))
 }
 
 /// How many land cards are in `player`'s graveyard (CR 404.1, 205.2): cards only, never tokens, counted as it is asked. Cavalier of

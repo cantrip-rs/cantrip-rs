@@ -1,0 +1,48 @@
+# Trample over planeswalkers is a variant of trample (CR 702.19c), and several variants of one keyword count once (the 2020-11-10 ruling on
+# Akroma, Vision of Ixidor): Thrasta, Tempest's Roar, 7/7 with haste, both tramples and the hexproof of the turn it entered, gets +3/+3.
+
+[Variant]
+Bot1: hand 11; maximum 20
+
+[Bot1 Deck]
+Gleemox x9
+Akroma, Vision of Ixidor
+Thrasta, Tempest's Roar
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Akroma, Vision of Ixidor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Thrasta, Tempest's Roar.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Thrasta, Tempest's Roar.Power = 10
+Bot1.Battlefield.Thrasta, Tempest's Roar.Toughness = 10

@@ -27,13 +27,20 @@ pub fn from_everything_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars)
     chars.protection_everything = true;
 }
 
+/// Whether a static ability's `text` is the keyword itself: "Protection from Demons", and "Void Shields — Protection from mana value
+/// 3 or less" (Reaver Titan), whose flavor word means nothing (CR 207.2d). "This creature has protection from ..." is an ability that
+/// gives it, which a card off the battlefield doesn't have.
+fn is_printed_protection(text: &str) -> bool {
+    text.rsplit(" — ").next().is_some_and(|ability| ability.starts_with("Protection from"))
+}
+
 /// "This has protection as long as [a card in exile] has protection": every protection `card` has, whatever it is from (CR 702.16a),
 /// added to `chars` in layer 6. Protection from anything but colors is printed as a static ability, which no layer applies to a card
 /// that is not on the battlefield, so the printed ones are applied here. A new kind of protection in `Chars` is added here, once.
 /// Death-Mask Duplicant prints it, and `gain_its_keywords` has it among others.
 pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &mut Chars) {
     let mut theirs = view.chars(card);
-    for printed in view.cards().get(view.text_of(card)).statics.iter().filter(|s| s.text.starts_with("Protection from")) {
+    for printed in view.cards().get(view.text_of(card)).statics.iter().filter(|s| is_printed_protection(s.text)) {
         (printed.apply)(view, card, &mut theirs);
     }
     chars.protection = ColorSet(chars.protection.0 | theirs.protection_colors().0);
@@ -56,10 +63,10 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
 
 /// "This has flying as long as [a card in exile] has flying. The same is true for first strike, double strike, deathtouch, haste,
 /// hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance" (CR 613.1f): each of these `card` has, as it
-/// is in exile, added to `chars` in layer 6 - protection and hexproof with whatever they are from (CR 702.11e, 702.16a). Wretched
-/// Bonemass (Altar of the Wretched) and Rayami, First of the Fallen print it.
+/// is in exile, added to `chars` in layer 6 - each with its variants (`keywords_they_have`), protection with whatever it is from (CR
+/// 702.16a). Wretched Bonemass (Altar of the Wretched) and Rayami, First of the Fallen print it.
 pub fn gain_its_keywords(view: &dyn LayerQuery, card: ObjectId, chars: &mut Chars) {
-    const SHARED: [Keyword; 12] = [
+    const SHARED: Keywords = Keywords::of(&[
         Keyword::Flying,
         Keyword::FirstStrike,
         Keyword::DoubleStrike,
@@ -72,14 +79,8 @@ pub fn gain_its_keywords(view: &dyn LayerQuery, card: ObjectId, chars: &mut Char
         Keyword::Reach,
         Keyword::Trample,
         Keyword::Vigilance,
-    ];
-    let theirs = view.chars(card);
-    for keyword in SHARED {
-        if theirs.keywords.has(keyword) {
-            chars.keywords = chars.keywords.with(keyword);
-        }
-    }
-    chars.hexproof_from = chars.hexproof_from.and(theirs.hexproof_from);
+    ]);
+    crate::keywords_they_have::has_those_of(&view.chars(card), SHARED, chars);
     gain_every_protection_of(view, card, chars);
 }
 
