@@ -1,0 +1,89 @@
+# Hero of Goma Fada's rally: its own entering and another Ally's give the creatures its controller has indestructible until
+# end of turn, never the opponent's. Ondu Cleric then gains life equal to the Allies its controller controls, two (the
+# opponent's creature is none); an opponent's Ally entering triggers neither, and its own controller declines the "may".
+# The indestructibility is gone by the opponent's next turn, where Wrath of God destroys every creature.
+
+[Bot1 Deck]
+Hero of Goma Fada
+Ondu Cleric
+Memnite
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Ondu Cleric
+Wrath of God
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hero of Goma Fada.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hero of Goma Fada.Keywords = Indestructible
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Stack.Count = 0
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ondu Cleric.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Decline
+? Bot2.Life = 20
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ondu Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Ondu Cleric; Hero of Goma Fada)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)

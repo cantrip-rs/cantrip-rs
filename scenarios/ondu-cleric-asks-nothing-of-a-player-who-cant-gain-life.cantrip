@@ -1,0 +1,40 @@
+# Ondu Cleric under the opponent's Everlasting Torment ("Players can't gain life"): its controller can't gain the life, so the
+# "may" is no choice as the ability resolves (CR 608.2d) and nothing is asked.
+
+[Bot1 Deck]
+Ondu Cleric
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Everlasting Torment
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Everlasting Torment.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ondu Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Ondu Cleric.Power = 1
