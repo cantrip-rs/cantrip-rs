@@ -46,6 +46,15 @@ public sealed class AttackDockTests
     }
 
     [Fact]
+    public void A_seat_that_only_chooses_who_attacks_is_told_the_cost_and_no_mana_as_another_player_pays()
+    {
+        DeclareAttackersPromptMessage prompt = Sphere();
+        prompt.OnlyWho = true;
+        Assert.Equal("  ·  attacking Bot2 costs {1} a creature", Note(prompt, [], null));
+        Assert.Equal("  ·  costs {1} to attack", Note(prompt, [At(Memnite)], new AttackVerdictView { Cost = "{1}", CanPayCosts = 0, CanPayXCosts = 4 }));
+    }
+
+    [Fact]
     public void With_nothing_selected_and_no_x_the_amount_for_a_total_without_x_is_said()
     {
         DeclareAttackersPromptMessage prompt = Sphere();

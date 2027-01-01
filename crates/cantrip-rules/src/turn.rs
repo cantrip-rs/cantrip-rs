@@ -1535,10 +1535,11 @@ impl Game {
     /// (`declaration_payment`): the most that may pay a total without {X} and with it, with those attackers that attacking
     /// taps tapped, and whether that declaration's own total could be paid (None where that could not be judged). Asked by a
     /// client of a declaration it proposes, before it is made; the game does not change. None where no declaration of
-    /// attackers is outstanding.
+    /// attackers is outstanding, or it asks another player who attacks (`AttackRules::only_who`): what the active player could pay may
+    /// come of cards hidden from that player (CR 400.2).
     pub fn attack_payment(&mut self, attacks: &[(ObjectId, Target)]) -> Option<(AttackMana, Option<bool>)> {
         let costs = match &self.pending()?.kind {
-            RequestKind::DeclareAttackers { costs, .. } => costs.clone(),
+            RequestKind::DeclareAttackers { costs, requirements, .. } if !requirements.only_who => costs.clone(),
             _ => return None,
         };
         let active = self.state.turn.active;
@@ -1662,6 +1663,7 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
     spend_next_turn_effects(cx);
     let active = cx.s().turn.active;
     let mut taken_back = false;
+    let mut refused: Vec<Vec<ObjectId>> = Vec::new();
     let attacks = loop {
         // An active player who has left controls nothing to attack with, and the turn goes on without them (CR 800.4j).
         cx.g.declaring.clear();
@@ -1672,6 +1674,7 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
         // A declaration taken back is asked again saying so (`AttackRules::taken_back`).
         if let RequestKind::DeclareAttackers { requirements, .. } = &mut kind {
             requirements.taken_back = taken_back;
+            requirements.refused.clone_from(&refused);
         }
         // A declaration whose costs are not paid is taken back (CR 508.1, 734): the game returns to the moment before it,
         // the mana abilities activated while paying undone but those that may not be (`takeback`), and the attackers are
@@ -1688,7 +1691,21 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
         if !could.is_empty() {
             cx.record_batch(&could);
         }
-        let Some(Answer::Attack(attacks)) = cx.ask_rule(active, kind)? else { return Ok(()) };
+        let chooser = attackers_chosen_by(cx, active);
+        let attacks = match chooser {
+            None => match cx.ask_rule(active, kind)? {
+                Some(Answer::Attack(attacks)) => attacks,
+                _ => return Ok(()),
+            },
+            // A player who left the game as they were asked leaves the declaration to be made again without them (CR 800.4a).
+            Some(chooser) => match ask_attackers_of_another(cx, chooser, active, kind)? {
+                Some(attacks) => attacks,
+                None => {
+                    crate::takeback::take_back(cx, mark, log_mark, since);
+                    continue;
+                }
+            },
+        };
         cx.g.declaring.extend(attacks.iter().map(|&(id, _)| id));
         // CR 508.1e: the bands among them, announced before they tap.
         let bands = declare_bands(cx, active, &attacks)?;
@@ -1723,6 +1740,10 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
                 Err(Stop::Cancel) => {
                     crate::takeback::take_back(cx, mark, log_mark, since);
                     taken_back = true;
+                    // Whoever chose who attacks chooses another group (`AttackRules::refused`).
+                    if chooser.is_some() {
+                        refused.push(attacks.iter().map(|&(id, _)| id).collect());
+                    }
                     continue;
                 }
                 Err(stop) => return Err(stop),
@@ -1779,6 +1800,65 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
     }
     cx.emit_batch(&events, None);
     Ok(())
+}
+
+/// The player an effect has choose which creatures attack, in place of the active player (CR 508.1a, 101.1): the controller of the
+/// `EffectKind::ChoosesAttackers` created last, of those still in the game (Master Warcraft's ruling); none where that is the active
+/// player, who chooses as ever.
+fn attackers_chosen_by(cx: &Cx, active: PlayerId) -> Option<PlayerId> {
+    let effects = cx.s().effects.iter().filter(|e| e.kind == EffectKind::ChoosesAttackers && cx.s().in_game(e.controller));
+    effects.max_by_key(|e| e.timestamp).map(|e| e.controller).filter(|&p| p != active)
+}
+
+/// The declaration `kind` made by two players (Master Warcraft's rulings, CR 508.1a-b): `chooser` chooses the complete group of creatures
+/// that attack, one some legal declaration has (`AttackRules::only_who`), and then the active player what each of them attacks, where
+/// there is more than one thing to attack. None where a player left the game as it was asked: the game is another then, and the
+/// declaration begins again.
+fn ask_attackers_of_another(cx: &mut Cx, chooser: PlayerId, active: PlayerId, kind: RequestKind) -> R<Option<Vec<(ObjectId, Target)>>> {
+    let RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, can_pay, can_pay_total } = kind else {
+        unreachable!("a declaration of attackers")
+    };
+    let targets = crate::validate::attack_targets(&players, &planeswalkers, &battles);
+    // The mana the active player has to pay with, as the chooser may know it (CR 400.2).
+    let (public, public_total) = if costs.is_empty() {
+        (0, AttackMana::default())
+    } else {
+        let a = mana::available::available_in_public(cx, active, chooser, SourceKinds::NONE);
+        (a.most_unrestricted(), attack_mana(&a))
+    };
+    let who = RequestKind::DeclareAttackers {
+        eligible: eligible.clone(),
+        players: players.clone(),
+        planeswalkers: planeswalkers.clone(),
+        battles: battles.clone(),
+        requirements: AttackRules { only_who: true, chosen_by: Some(chooser), ..requirements.clone() },
+        costs: costs.clone(),
+        can_pay: public,
+        can_pay_total: public_total,
+    };
+    let Some(Answer::Attack(chosen)) = cx.ask_rule(chooser, who)? else { return Ok(None) };
+    if cx.concessions_here() {
+        return Ok(None);
+    }
+    let group: Vec<ObjectId> = chosen.iter().map(|&(id, _)| id).collect();
+    let suggested = requirements.declaration_of(&group, &targets, &costs).expect("the answer was judged to have one");
+    if group.is_empty() || targets.len() == 1 {
+        return Ok(Some(suggested));
+    }
+    let what = RequestKind::DeclareAttackers {
+        requirements: AttackRules { chosen_by: Some(chooser), ..requirements.for_the_group(&group, suggested) },
+        costs: costs.into_iter().filter(|c| group.contains(&c.attacker)).collect(),
+        eligible: group,
+        players,
+        planeswalkers,
+        battles,
+        can_pay,
+        can_pay_total,
+    };
+    Ok(match cx.ask_rule(active, what)? {
+        Some(Answer::Attack(attacks)) => Some(attacks),
+        _ => None,
+    })
 }
 
 /// "You may exert this creature as it attacks" (CR 701.43d), asked of the attacking player for each instance an attacker has.
@@ -2212,7 +2292,7 @@ fn attack_rules(cx: &Cx, eligible: &[ObjectId], targets: &[Target], barred: Vec<
     let life = if costs.is_empty() { Vec::new() } else { crate::static_rules::attack_life(cx, eligible, targets) };
     let payable_life = if life.is_empty() { 0 } else { crate::pay::bans::payable_life_for(cx, cx.s().turn.active, None).max(0).unsigned_abs() };
     let demanded = crate::static_rules::attack_demands(cx, cx.s().turn.active, targets);
-    let mut rules = AttackRules { required, demanded, barred, groups: crate::static_rules::combat_groups(cx, CombatRole::Attacker, eligible), limits: crate::static_rules::attack_limits(cx, targets), most: 0, suggested: Vec::new(), sacrifices, life, payable_life, taken_back: false, if_any, if_any_most: 0 };
+    let mut rules = AttackRules { required, demanded, barred, groups: crate::static_rules::combat_groups(cx, CombatRole::Attacker, eligible), limits: crate::static_rules::attack_limits(cx, targets), most: 0, suggested: Vec::new(), sacrifices, life, payable_life, taken_back: false, only_who: false, chosen_by: None, refused: Vec::new(), if_any, if_any_most: 0 };
     if !rules.required.is_empty() || !rules.demanded.is_empty() {
         (rules.most, rules.suggested) = rules.solve(eligible, targets, costs);
     }

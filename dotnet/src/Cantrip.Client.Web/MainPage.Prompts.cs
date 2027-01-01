@@ -2709,10 +2709,18 @@ public sealed partial class MainPage
         // A cost to attack (CR 508.1h): what the attack chosen so far costs in all, paid once it is locked in - its mana and
         // the permanents it sacrifices (Flooded Woodlands), as the host's verdict adds them up. The dock's line says it, with
         // the mana there is for it (AttackDock); the button what locking it in pays.
-        string pay = AttackCostWords.Pay(verdict?.Cost ?? prompt.TotalCostText(declared), verdict?.Nonmana ?? prompt.TotalNonmanaText(declared));
+        // Where only who attacks is this seat's to choose, the attacking player pays.
+        string pay = prompt.OnlyWho
+            ? string.Empty
+            : AttackCostWords.Pay(verdict?.Cost ?? prompt.TotalCostText(declared), verdict?.Nonmana ?? prompt.TotalNonmanaText(declared));
 
         Prompt(
-            "Declare attackers",
+            prompt switch
+            {
+                { OnlyWho: true } => $"Choose which of {NameOf(client, prompt.AttackingPlayer)}'s creatures attack",
+                { ChosenBy: > 0 } => $"{NameOf(client, prompt.ChosenBy)} chose your attackers: choose what each attacks",
+                _ => "Declare attackers",
+            },
             unmet is not null
                 ? unmet
                 : _pending.Count > 0
@@ -2757,7 +2765,7 @@ public sealed partial class MainPage
             };
 
             AddButton("Attack with all", _attackAll).Tooltip =
-                "Send all " + prompt.Eligible.Count + " at " + NameOf(client, prompt.AttackablePlayers[0]) + Suffix(AttackAllKey);
+                (prompt.OnlyWho ? "Have all " + prompt.Eligible.Count + " attack" : "Send all " + prompt.Eligible.Count + " at " + NameOf(client, prompt.AttackablePlayers[0])) + Suffix(AttackAllKey);
         }
 
         if (_attacking.Count > 0)

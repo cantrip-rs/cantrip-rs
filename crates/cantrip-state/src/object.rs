@@ -2832,6 +2832,11 @@ pub enum EffectKind {
     /// those creatures block" (Brutal Hordechief): only the declarations of defending players who are the controller's opponents,
     /// as they are then. About the player, so it outlives its `affected` object, which is only the source.
     ChoosesBlocks { opponents_only: bool },
+    /// "You choose which creatures attack this turn" (CR 508.1a, 101.1): the effect's controller, not the active player, chooses the
+    /// whole group of attackers in each declaration while the effect lasts, one some legal declaration has (CR 508.1c-d); the active
+    /// player then chooses what each of them attacks and pays what that costs. Of several, the one created last decides (Master
+    /// Warcraft). About the player, as `ChoosesBlocks` is.
+    ChoosesAttackers,
     /// A regeneration shield (CR 701.19a, 614.8): the next time the permanent would be destroyed this turn, it is
     /// tapped, its damage removed and it is removed from combat instead. One effect for each shield.
     RegenerationShield,
@@ -3182,6 +3187,7 @@ impl EffectKind {
                 | EffectKind::LastingRule { .. }
                 | EffectKind::BlockersInstead { .. }
                 | EffectKind::ChoosesBlocks { .. }
+                | EffectKind::ChoosesAttackers
         ) || matches!(self, EffectKind::Prevention { to, .. } if to.object().is_none())
             || matches!(self, EffectKind::Replacement { to, into, .. } if to != Target::None || into != Target::None)
     }

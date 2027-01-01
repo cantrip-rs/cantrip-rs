@@ -42,6 +42,22 @@ public sealed class AttackCostsTests
     }
 
     /// <summary>
+    /// Another player chose who attacks (Master Warcraft), so a seat with no mana keeps none of them home: the declaration is the
+    /// whole group or it is refused. The player choosing who attacks still chooses only what can be paid for.
+    /// </summary>
+    [Fact]
+    public void A_group_another_player_chose_is_never_trimmed()
+    {
+        DeclareAttackersPromptMessage chosen = Prompt(takenBack: true);
+        chosen.AttackingPlayer = 1;
+        chosen.ChosenBy = 2;
+        Assert.Equal(2, AttackCosts.Within(chosen, Both(), 0).Count);
+
+        chosen.OnlyWho = true;
+        Assert.Equal(Knight, Assert.Single(AttackCosts.Within(chosen, Both(), 0)).Attacker);
+    }
+
+    /// <summary>
     /// Each attack costs {1}: the Elf's attack Sphere of Safety's {X} (CR 107.3c), the Knight's Propaganda-like {1}. The seat
     /// has no unrestricted mana and four for "costs that contain {X}" (Rosheen Meanderer's, CR 106.6), which pays a total
     /// with the Elf's attack in it, all of it (CR 508.1h), and no total without.

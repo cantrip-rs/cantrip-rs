@@ -167,7 +167,8 @@ public static class AttackCosts
         ArgumentNullException.ThrowIfNull(prompt);
         ArgumentNullException.ThrowIfNull(attacks);
 
-        if (prompt.Costs.Count == 0)
+        // Who attacks is already chosen by another player (Master Warcraft): none of them is this seat's to keep home.
+        if (prompt.Costs.Count == 0 || prompt is { ChosenBy: > 0, OnlyWho: false })
         {
             return attacks;
         }

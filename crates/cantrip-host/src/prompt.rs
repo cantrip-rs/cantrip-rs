@@ -1981,7 +1981,10 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 requirements: requirements
                     .required
                     .iter()
-                    .map(|r| {
+                    .enumerate()
+                    // That a creature another player chose attacks is said once, whatever it weighs (`AttackRules::for_the_group`).
+                    .filter(|(i, r)| requirements.chosen_by.is_none() || requirements.only_who || !requirements.required[..*i].contains(r))
+                    .map(|(_, r)| {
                         let (target_player, target_permanent, other_than) = match r.aim {
                             // One of several players is no one seat to show: whom it may attack is the verdict's to say.
                             AttackAim::Anything | AttackAim::AnyPlayerOf(_) => (0, ViewHandle::NONE, 0),
@@ -2017,6 +2020,9 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                     handles,
                 ),
                 taken_back: requirements.taken_back,
+                attacking_player: requirements.chosen_by.map_or(0, |_| seat(game.state.turn.active)),
+                chosen_by: requirements.chosen_by.map_or(0, seat),
+                only_who: requirements.only_who,
             })
         }
         RequestKind::AssignCombatDamage { divisions } => PromptPayload::AssignCombatDamagePromptMessage(AssignCombatDamagePrompt {

@@ -195,17 +195,20 @@ public sealed partial class MainPage
     /// </summary>
     private void PickUpWithin(GameClient client, SkiaSharp.SKRect box)
     {
-        SkiaSharp.SKRect? view = BoundsOf(_myHalf.Scroll, new Windows.Foundation.Rect(0, 0, _myHalf.Scroll.ActualWidth, _myHalf.Scroll.ActualHeight));
+        // Another player's creatures where this seat chooses which of them attack (Master Warcraft).
+        int whose = client.Prompt?.Prompt is DeclareAttackersPromptMessage { OnlyWho: true } chosen ? chosen.AttackingPlayer : client.Seat;
+        HalfViews half = whose == client.Seat ? _myHalf : _opponentHalf;
+        SkiaSharp.SKRect? view = BoundsOf(half.Scroll, new Windows.Foundation.Rect(0, 0, half.Scroll.ActualWidth, half.Scroll.ActualHeight));
         List<int> inside = [];
 
-        foreach (ObjectView card in client.BattlefieldOf(client.Seat))
+        foreach (ObjectView card in client.BattlefieldOf(whose))
         {
             int handle = card.Handle.Value;
             if (_eligible.Contains(handle)
                 && !_attacking.ContainsKey(handle)
                 && !_blocking.Exists(pair => pair.Blocker == handle)
                 && !_blockQueue.Contains(handle)
-                && BoundsOn(_myHalf.Board, card.Handle) is { } at
+                && BoundsOn(half.Board, card.Handle) is { } at
                 && at.IntersectsWith(box)
                 && (view is null || at.IntersectsWith(view.Value)))
             {

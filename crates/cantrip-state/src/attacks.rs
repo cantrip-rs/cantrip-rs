@@ -17,6 +17,8 @@ use std::collections::HashMap;
 #[cfg(test)]
 thread_local! { pub(crate) static GROUP_ATTACK_SEARCH_NODES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) }; }
 
+mod chosen;
+
 use crate::{AttackCost, ManaCost, ObjectId, PlayerId, Target, count_u32};
 
 /// What a requirement on a declaration of attackers asks of its attacker (CR 508.1d).
@@ -93,6 +95,17 @@ pub struct AttackRules {
     /// tapped for mana). Said so the player knows why they are asked again, and so a seat that answers alike each time
     /// may declare differently - only attacks that cost nothing, say - rather than make the same one forever.
     pub taken_back: bool,
+    /// Which creatures attack is all that is asked, of a player who chooses it for the attacking player (`EffectKind::ChoosesAttackers`,
+    /// Master Warcraft): each attack answered names its attacker, and what it names to attack is no part of the answer. The
+    /// attacking player then chooses that, by these rules for the group (`for_the_group`).
+    pub only_who: bool,
+    /// The player who chooses, or has chosen, which creatures attack in the attacking player's place; none where the attacking player makes
+    /// the whole declaration.
+    pub chosen_by: Option<PlayerId>,
+    /// The groups already chosen this declaration that the attacking player would not pay for (CR 508.1d: no player has to pay a cost to
+    /// attack). The player choosing who attacks chooses another (Odric, Master Tactician's ruling, of blocks: "you must propose a new set"),
+    /// or one of them only where it may attack for nothing.
+    pub refused: Vec<Vec<ObjectId>>,
 }
 
 /// A permanent part of what one attack costs (CR 508.1h): `count` of the attacking player's permanents, each one of
@@ -658,6 +671,9 @@ impl AttackRules {
     /// `judge`, with what the verdict says of the permanents attacks cost - its `nonmana` and why a declaration can't be
     /// paid - named as `read` has them (`SacrificeWords`): as the text asking reads them now, where a client is shown it.
     pub fn judge_in(&self, eligible: &[ObjectId], targets: &[Target], costs: &[AttackCost], attacks: &[(ObjectId, Target)], addable: bool, read: SacrificeWords) -> AttackVerdict {
+        if self.only_who {
+            return self.judge_who(eligible, targets, costs, attacks, addable, read);
+        }
         if !self.if_any.is_empty() {
             // CR 508.1d: what binds only a declaration with an attacker is among the requirements of any but the empty one, and
             // of any attack that may be added to that.
@@ -722,12 +738,10 @@ impl AttackRules {
         let gains = if short || (addable && mendable) { self.gains(eligible, targets) } else { Vec::new() };
         if short {
             // An attacker obeying fewer than it could, and a requirement its best attack obeys that its attack does not.
-            found = eligible
-                .iter()
-                .zip(&gains)
-                .find_map(|(&a, row)| {
+            let falls_short = |free_only: bool| {
+                eligible.iter().zip(&gains).find_map(|(&a, row)| {
                     let now = attacks.iter().find(|x| x.0 == a).map(|x| x.1);
-                    let (best, at) = best_of(row, a, targets, costs, true);
+                    let (best, at) = best_of(row, a, targets, costs, free_only);
                     let have = now.map_or(0, |t| self.gain(a, t));
                     let at = targets[at?];
                     (have < best).then(|| {
@@ -741,6 +755,10 @@ impl AttackRules {
                         }
                     })?
                 })
+            };
+            found = falls_short(true)
+                // A creature chosen to attack though every attack of its costs something (`for_the_group`).
+                .or_else(|| falls_short(false))
                 // Fewer obeyed than the most always leaves some attacker short of its best; should none be found, the
                 // declaration is still refused, never complete by accident.
                 .or_else(|| issue(attacks.first().map_or(ObjectId::NONE, |x| x.0), "must attack", None, "508.1d"));
@@ -1510,6 +1528,80 @@ mod tests {
         check_every_declaration_under(&[], creatures, targets, menu, caps, bars, alone, costs, partial);
     }
 
+    /// The choice of who attacks alone (`only_who`), and then of what (`for_the_group`), against every `legal` declaration: a group may be
+    /// chosen where some legal declaration has exactly it, and the attacking player may then declare each of those and nothing else. A
+    /// group refused may be chosen only where it attacks for nothing.
+    fn check_every_group(r: &AttackRules, creatures: &[ObjectId], targets: &[Target], costs: &[AttackCost], legal: &[&Vec<(ObjectId, Target)>]) {
+        let in_it = |mask: usize| -> Vec<ObjectId> { (0..creatures.len()).filter(|i| mask >> i & 1 == 1).map(|i| creatures[i]).collect() };
+        let of = |group: &[ObjectId]| -> Vec<&Vec<(ObjectId, Target)>> {
+            legal.iter().copied().filter(|d| d.len() == group.len() && d.iter().all(|x| group.contains(&x.0))).collect()
+        };
+        let free = |d: &[(ObjectId, Target)]| r.life_of(d) == 0 && d.iter().all(|&(a, t)| AttackCost::free(costs, a, t));
+        let groups = 1usize << creatures.len();
+        for refused in [None, Some(groups - 1), Some(1)] {
+            let who = AttackRules { only_who: true, refused: refused.into_iter().map(in_it).collect(), ..r.clone() };
+            let may = |mask: usize| of(&in_it(mask)).iter().any(|d| refused != Some(mask) || free(d));
+            for mask in 0..groups {
+                let group = in_it(mask);
+                let named: Vec<(ObjectId, Target)> = group.iter().map(|&a| (a, targets[0])).collect();
+                let verdict = who.judge(creatures, targets, costs, &named, true);
+                assert_eq!(verdict.complete, may(mask), "{who:?} {group:?}");
+                assert_eq!(verdict.issue.is_none(), verdict.complete);
+                for (i, a) in creatures.iter().enumerate().filter(|(i, _)| mask >> i & 1 == 0) {
+                    let want = (0..groups).any(|more| more & mask == mask && more >> i & 1 == 1 && may(more));
+                    assert_eq!(verdict.addable.iter().any(|x| x.0 == *a), want, "{who:?} {group:?} {a:?}");
+                }
+                if refused.is_some() || !verdict.complete {
+                    continue;
+                }
+                let suggested = r.declaration_of(&group, targets, costs).expect("a legal declaration");
+                assert!(of(&group).iter().any(|d| suggested.iter().all(|x| d.contains(x))), "{suggested:?}");
+                let what = r.for_the_group(&group, suggested);
+                for d in every_declaration(&group, targets) {
+                    assert_eq!(what.judge(&group, targets, costs, &d, false).complete, d.len() == group.len() && legal.contains(&&d), "{what:?} {d:?}");
+                }
+            }
+        }
+    }
+
+    /// The same with attacks that cost life and permanents, which a declaration must be able to pay whole (CR 508.1j), and with
+    /// requirements that bind only a declaration with an attacker (CR 508.1d).
+    #[test]
+    fn a_group_chosen_for_the_attacking_player_can_pay_what_its_attacks_cost_besides_mana() {
+        let (b, c) = (Target::Player(P2), Target::Player(P3));
+        let creatures = [U, V, Y];
+        let targets = [b, c, W];
+        let cost = |attacker, target| AttackCost { attacker, target, cost: ManaCost::ZERO, source: ObjectId(9), contains_x: false };
+        let life = vec![(U, b, 2), (V, b, 2), (Y, b, 2), (Y, c, 3)];
+        let costs: Vec<AttackCost> = life.iter().map(|l| cost(l.0, l.1)).collect();
+        let must = |attacker, aim| RequiredAttack { attacker, aim };
+        for payable_life in 0..=6 {
+            for limits in [vec![], vec![(c, 1)], vec![(c, 1), (W, 1)], vec![(c, 0), (W, 0)]] {
+                for required in [vec![], vec![must(U, AttackAim::Anything), must(V, AttackAim::At(W))]] {
+                    let mut r = AttackRules { life: life.clone(), payable_life, limits: limits.clone(), required, ..Default::default() };
+                    (r.most, r.suggested) = r.solve(&creatures, &targets, &costs);
+                    let declarations = every_declaration(&creatures, &targets);
+                    let legal: Vec<_> = declarations.iter().filter(|d| r.judge(&creatures, &targets, &costs, d, false).complete).collect();
+                    check_every_group(&r, &creatures, &targets, &costs, &legal);
+                }
+            }
+        }
+        // One land for two attackers: together they can't be paid for, each can.
+        let land = |attacker| AttackSacrifice { attacker, target: b, source: ObjectId(9), count: 1, candidates: vec![ObjectId(20)], one: "a land", many: "lands", to_hand: false, words: crate::Words::NONE };
+        let r = AttackRules { sacrifices: vec![land(U), land(V)], only_who: true, ..Default::default() };
+        let costs = [cost(U, b), cost(V, b)];
+        assert!(r.judge(&[U, V], &[b], &costs, &[(U, b)], false).complete);
+        let both = r.judge(&[U, V], &[b], &costs, &[(U, b), (V, b)], false);
+        assert_eq!(both.issue.map(|i| i.words).as_deref(), Some("can't attack with this group"));
+        // "If a creature attacks, all attack if able" (War's Toll): all or none.
+        let mut r = AttackRules { if_any: creatures.iter().map(|&a| must(a, AttackAim::Anything)).collect(), only_who: true, ..Default::default() };
+        (r.if_any_most, _) = r.with_an_attacker().solve(&creatures, &[b, c], &[]);
+        for (group, ok) in [(vec![], true), (vec![U], false), (vec![U, V], false), (vec![U, V, Y], true)] {
+            let named: Vec<_> = group.iter().map(|&a| (a, b)).collect();
+            assert_eq!(r.judge(&creatures, &[b, c], &[], &named, false).complete, ok, "{group:?}");
+        }
+    }
+
     /// `check_every_declaration` with the attacking player under `demanded` too.
     #[allow(clippy::too_many_arguments)]
     fn check_every_declaration_under(
@@ -1557,6 +1649,10 @@ mod tests {
                         if ok {
                             legal.push(d);
                         }
+                    }
+                    // One mix in seven, which takes each creature through all of them, keeps the test short.
+                    if x % 7 == 0 {
+                        check_every_group(&r, creatures, targets, costs, &legal);
                     }
                     // A creature forbidden to attack alone, declared alone, is a partial declaration another attacker mends.
                     for p in partial.iter().filter(|p| fits(p)) {

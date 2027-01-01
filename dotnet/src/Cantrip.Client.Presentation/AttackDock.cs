@@ -13,7 +13,8 @@ public static class AttackDock
     private const string Dot = "  ·  ";
 
     /// <summary>
-    /// The cost note that ends the dock's line, empty where nothing costs anything to attack.
+    /// The cost note that ends the dock's line, empty where nothing costs anything to attack. The mana there is for it is left
+    /// out for a seat that only chooses who attacks for another player, who pays (<see cref="DeclareAttackersPromptMessage.OnlyWho"/>).
     /// </summary>
     /// <param name="declared">The attacks chosen so far.</param>
     /// <param name="verdict">The host's verdict on <paramref name="declared"/>, null while it is on its way.</param>
@@ -41,7 +42,7 @@ public static class AttackDock
         string nonmana = verdict?.Nonmana ?? prompt.TotalNonmanaText(declared);
         if (mana.Length > 0 || nonmana.Length > 0)
         {
-            string have = mana.Length > 0 ? DeclarationMana(prompt, declared, verdict) : string.Empty;
+            string have = mana.Length > 0 && !prompt.OnlyWho ? DeclarationMana(prompt, declared, verdict) : string.Empty;
             return nonmana.Length > 0
                 ? $"{Dot}to attack, {AttackCostWords.Pay(mana, nonmana)}{have}"
                 : $"{Dot}costs {AttackCostWords.Of(mana, nonmana)} to attack{have}";
@@ -67,7 +68,7 @@ public static class AttackDock
             }
         }
 
-        return $"{Dot}{string.Join(", ", each)}{PromptMana(prompt)}";
+        return $"{Dot}{string.Join(", ", each)}{(prompt.OnlyWho ? string.Empty : PromptMana(prompt))}";
     }
 
     /// <summary>

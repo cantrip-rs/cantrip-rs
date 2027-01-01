@@ -5135,6 +5135,12 @@ whole allow (`solve`: menace, "can't be blocked by more than one creature"); onl
 the defending player asked which, through the ordinary `DeclareBlockers` question narrowed to those blocks. The blocks are then
 made and announced, and the unblocked attackers named (CR 509.1g-h), exactly as after a declaration.
 
+Another player choosing which creatures attack (CR 508.1a, 101.1: Master Warcraft) is `EffectKind::ChoosesAttackers`, of several the one
+created last. `turn::ask_attackers_of_another` asks `DeclareAttackers` twice: of the chooser with `AttackRules::only_who`, whose answer is
+a group of creatures that some legal declaration has as its attackers (`attacks/chosen.rs`), and then of the active player with
+`AttackRules::for_the_group`, for what each of them attacks. Costs stay the active player's to pay or not (CR 508.1d); a group not paid for
+goes into `AttackRules::refused`, and the chooser chooses another.
+
 Another player making the declaration (CR 509.1, 101.1: Melee's "you choose which creatures block this combat and how those
 creatures block"; Master Warcraft, Berserker's Frenzy and Odric, Master Tactician print it) is `EffectKind::ChoosesBlocks`, a
 player effect about no object, and "the attacking player chooses how each creature blocks each combat" (Invasion Plans) is

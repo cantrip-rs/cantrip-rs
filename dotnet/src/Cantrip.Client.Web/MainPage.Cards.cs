@@ -872,7 +872,12 @@ public sealed partial class MainPage
     /// for a creature an effect requires to attack a certain player, only those obeying as much - seats first.
     /// </summary>
     private static List<AttackChoice> AttackChoices(DeclareAttackersPromptMessage prompt, ViewHandle attacker) =>
-        [.. prompt.OfferedFor(attacker).Select(attack => new AttackChoice(attack.TargetPlayer, attack.TargetPermanent))];
+    [
+        .. prompt.OfferedFor(attacker)
+            // Where only who attacks is asked (Master Warcraft), any one stands for the attack.
+            .Take(prompt.OnlyWho ? 1 : int.MaxValue)
+            .Select(attack => new AttackChoice(attack.TargetPlayer, attack.TargetPermanent)),
+    ];
 
     /// <summary>Picks a creature up, or puts it back down, to be sent somewhere along with the others picked up.</summary>
     private void PickUp(int creature)
@@ -924,10 +929,11 @@ public sealed partial class MainPage
 
     /// <summary>
     /// Whether the attackers have a choice of what to attack: more than one seat, planeswalker or battle that some
-    /// creature may be sent at. With none, a click on a creature is all it takes (<see cref="CycleAttack"/>).
+    /// creature may be sent at. With none, or where the attacking player chooses it after who attacks is chosen for them, a click
+    /// on a creature is all it takes (<see cref="CycleAttack"/>).
     /// </summary>
     private static bool ChoosesWhatToAttack(DeclareAttackersPromptMessage prompt) =>
-        prompt.Eligible.Any(creature => prompt.AttacksFor(creature).Count > 1);
+        !prompt.OnlyWho && prompt.Eligible.Any(creature => prompt.AttacksFor(creature).Count > 1);
 
     /// <summary>
     /// A click on a creature able to attack. Where there is one thing to attack the creature is sent at it, and a
@@ -938,7 +944,10 @@ public sealed partial class MainPage
     {
         if (!ChoosesWhatToAttack(prompt))
         {
-            CycleAttack(handle, AttackChoices(prompt, new ViewHandle(handle)));
+            if (AttackChoices(prompt, new ViewHandle(handle)) is { Count: > 0 } choices)
+            {
+                CycleAttack(handle, choices);
+            }
         }
         else if (_attacking.Remove(handle))
         {

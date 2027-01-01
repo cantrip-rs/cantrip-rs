@@ -763,6 +763,31 @@ public sealed class Decisions
         // The creatures an effect requires to attack (CR 508.1d), as the host worked them out: the engine's own declaration's.
         List<ViewHandle> forced = [.. prompt.Suggested.Select(attack => attack.Attacker)];
 
+        // Which creatures attack is this seat's to choose for another player, who then chooses what each of them attacks (Master Warcraft).
+        if (prompt.OnlyWho)
+        {
+            answer.Attacks.AddRange(prompt.Suggested);
+            List<ViewHandle> others = [.. prompt.Eligible.Where(attacker => !forced.Contains(attacker))];
+
+            if (others.Count > 0)
+            {
+                foreach (int pick in Many(new Question
+                {
+                    Heading = $"You choose which creatures attack for {GameText.Player(client, prompt.AttackingPlayer)}. Which of them attack?",
+                    Note = Forced(client, prompt, forced) + "Their controller then chooses what each of them attacks."
+                        + (prompt.TakenBack ? " They didn't pay what the attack chosen before costs: the same creatures can't be chosen again." : string.Empty),
+                    Choices = [.. others.Select(attacker => GameText.Creature(client, attacker))],
+                    Picks = others.Count,
+                    UpTo = true,
+                }))
+                {
+                    answer.Attacks.Add(prompt.OfferedFor(others[pick]).FirstOrDefault() ?? prompt.AttacksFor(others[pick])[0]);
+                }
+            }
+
+            return answer;
+        }
+
         if (prompt.AttackablePlayers.Count == 1 && prompt.AttackablePlaneswalkers.Count == 0 && prompt.AttackableBattles.Count == 0
             && prompt.Forbidden.Count == 0)
         {

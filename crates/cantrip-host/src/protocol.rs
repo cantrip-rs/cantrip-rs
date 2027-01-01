@@ -1342,6 +1342,17 @@ pub struct DeclareAttackersPrompt {
     /// The declaration made before this one in the same step was taken back, its costs not all paid (CR 508.1j, 734.1).
     #[serde(default)]
     pub taken_back: bool,
+    /// The attacking player's seat, where another player's effect has two players make the declaration (Master Warcraft); 0 where
+    /// `player` attacks and makes it alone.
+    #[serde(default)]
+    pub attacking_player: i32,
+    /// The player who chose, or is asked to choose, which creatures attack for the attacking player; 0 with `attacking_player`.
+    #[serde(default)]
+    pub chosen_by: i32,
+    /// Which creatures attack is all that is asked, of the player `chosen_by`: what each attack names to attack is no part of the answer.
+    /// Not so, with `chosen_by` named, every creature of `eligible` attacks, and the attacking player chooses what.
+    #[serde(default)]
+    pub only_who: bool,
 }
 
 impl DeclareAttackersPrompt {

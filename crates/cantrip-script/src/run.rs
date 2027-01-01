@@ -1397,7 +1397,17 @@ impl<'s> Run<'s> {
         {
             return self.deliver(&request, Answer::Act(actual.clone()), None);
         }
-        if !self.same_but_for_interchangeable(&given, &decision.intent) {
+        // Where only which creatures attack is asked (`AttackRules::only_who`), what each is given to attack is no part of either answer.
+        let only_who = matches!(&request.kind, RequestKind::DeclareAttackers { requirements, .. } if requirements.only_who);
+        let who = |intent: &Intent| match intent {
+            Intent::Answer(Answer::Attack(pairs)) if only_who => {
+                let mut ids: Vec<ObjectId> = pairs.iter().map(|p| p.0).collect();
+                ids.sort_unstable();
+                Intent::Answer(Answer::Cards(ids))
+            }
+            other => other.clone(),
+        };
+        if !self.same_but_for_interchangeable(&who(&given), &who(&decision.intent)) {
             let what = match decision.line {
                 Some(step) => format!("line {}: {}", step.line, step.text),
                 None => "the default".to_string(),
@@ -2418,9 +2428,10 @@ impl<'s> Run<'s> {
                 }
             }
             (V::Discard, RequestKind::DiscardToHandSize { hand, count }) => Some(self.pick(step, hand, *count as usize, true)?),
-            (V::Attack, RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, .. }) => {
+            (V::Attack, RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, .. }) => {
                 let both: Vec<ObjectId> = planeswalkers.iter().chain(battles.iter()).copied().collect();
-                self.attack(step, eligible, players, &both)?
+                let who = requirements.only_who.then(|| attack_targets(players, planeswalkers, battles)[0]);
+                self.attack(step, eligible, players, &both, who)?
             },
             (V::Block, RequestKind::DeclareBlockers { eligible, attackers, allowed, requirements }) => {
                 self.block(step, eligible, attackers, allowed, requirements)?
@@ -2880,6 +2891,18 @@ impl<'s> Run<'s> {
                 if action.positional().next().is_none() {
                     if check_answer(&self.game, request, &Answer::Attack(Vec::new())).is_ok() {
                         return fail(format!("line {line} says {text} must not be allowed, but declaring no attackers is"));
+                    }
+                    return Ok(());
+                }
+                // Where only which creatures attack is asked (`AttackRules::only_who`), the group named is judged as a whole.
+                if requirements.only_who {
+                    let targets = attack_targets(players, planeswalkers, battles);
+                    let both: Vec<ObjectId> = planeswalkers.iter().chain(battles.iter()).copied().collect();
+                    let Some(Answer::Attack(pairs)) = self.attack(action, eligible, players, &both, Some(targets[0]))? else {
+                        return fail(format!("line {line}: {text} proves nothing: every attacker named must be one that could attack"));
+                    };
+                    if requirements.judge(eligible, &targets, costs, &pairs, false).complete {
+                        return fail(format!("line {line} says {text} must not be allowed, but it is"));
                     }
                     return Ok(());
                 }
@@ -3371,7 +3394,9 @@ impl<'s> Run<'s> {
         Ok(Some(Answer::Shares(shares)))
     }
 
-    fn attack(&self, step: &ActionStep, eligible: &[ObjectId], players: &[PlayerId], battles: &[ObjectId]) -> R<Option<Answer>> {
+    /// `Attack(Memnite > Bot2; ...)`. With `who`, the question is only which creatures attack (`AttackRules::only_who`): the line names them
+    /// alone, `Attack(Memnite; ...)`, and each is given `who` to attack, which is no part of the answer.
+    fn attack(&self, step: &ActionStep, eligible: &[ObjectId], players: &[PlayerId], battles: &[ObjectId], who: Option<Target>) -> R<Option<Answer>> {
         let mut attacks = Vec::new();
         for spec in step.positional() {
             let parts: Vec<&str> = spec.split('>').collect();
@@ -3379,7 +3404,12 @@ impl<'s> Run<'s> {
             let Some(attacker) = found.into_iter().find(|id| !attacks.iter().any(|(a, _)| a == id)) else {
                 return Ok(None);
             };
-            let defender = if parts.len() > 1 {
+            let defender = if let Some(any) = who {
+                if parts.len() > 1 {
+                    return fail(format!("line {}: only which creatures attack is asked: name {} alone", step.line, parts[0].trim()));
+                }
+                any
+            } else if parts.len() > 1 {
                 match bot_id(parts[1]) {
                     Some(b) if players.contains(&player_of(b)) => Target::Player(player_of(b)),
                     // A battle a defending player protects: named as any permanent is.

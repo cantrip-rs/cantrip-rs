@@ -3415,6 +3415,25 @@ public sealed class DeclareAttackersPromptMessage : PromptPayload
     public int CanPayXCosts { get; set; }
 
     /// <summary>
+    /// The attacking player's seat, where another player's effect has two players make the declaration (Master Warcraft); 0
+    /// where <see cref="Player"/> attacks and makes it alone.
+    /// </summary>
+    [Key(15)]
+    public int AttackingPlayer { get; set; }
+
+    /// <summary>The player who chose, or is asked to choose, which creatures attack for the attacking player; 0 with <see cref="AttackingPlayer"/>.</summary>
+    [Key(16)]
+    public int ChosenBy { get; set; }
+
+    /// <summary>
+    /// Which creatures attack is all that is asked, of <see cref="ChosenBy"/>: what each attack answered names to attack is no
+    /// part of the answer. Not so, with <see cref="ChosenBy"/> named, every creature of <see cref="Eligible"/> attacks, and the
+    /// attacking player chooses what.
+    /// </summary>
+    [Key(17)]
+    public bool OnlyWho { get; set; }
+
+    /// <summary>
     /// The most mana that could pay declaring <paramref name="attacks"/> as the mana is before anything attacks (advice, CR
     /// 508.1h-j): <see cref="CanPayXCosts"/> where some attack's cost contains {X}, else <see cref="CanPayCosts"/>; -1 when
     /// that is not known. Attacking may tap creatures whose mana it counts (CR 508.1f): what a declaration itself has is the

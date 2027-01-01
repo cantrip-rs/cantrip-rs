@@ -1,4 +1,4 @@
-use cantrip_engine::{PlayerId, RequestKind};
+use cantrip_engine::{PlayerId, RequestKind, Target};
 use cantrip_script::{Advance, GameScript, Scripted};
 
 fn script(actions: &str) -> String {
@@ -220,4 +220,59 @@ fn source_names_do_not_hide_distinct_additional_costs() {
     run_both("explicit-additional-cost-sources", text);
 }
 
+/// Who chooses another player's attackers (Master Warcraft) is told of that player's mana only what isn't hidden (CR 400.2): not the
+/// Elvish Spirit Guide in their hand, nor that it could pay for a group. The attacking player is told of it as ever.
+#[test]
+fn the_player_choosing_who_attacks_isnt_told_of_mana_in_the_attackers_hand() {
+    let asked = |cast: &str, step: &str| {
+        let text = format!(
+            r#"[Bot1 Deck]
+Gleemox
+Memnite
+Elvish Spirit Guide
+Island x20
 
+[Bot2 Deck]
+Gleemox x4
+Ghostly Prison
+Master Warcraft
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Ghostly Prison.Cast
+{cast}
+[T5 Bot1.Main1]
+{step}.Attack(Memnite)
+"#
+        );
+        let seats = [PlayerId(0), PlayerId(1)];
+        let mut driven = Scripted::deal(GameScript::parse(&text, "attackers-of-another").unwrap()).unwrap();
+        loop {
+            // Bot2's Gleemoxes are untapped again on turn 5.
+            let pending = driven.game().pending().cloned().filter(|_| driven.game().state.turn.number == 5);
+            if let Some(RequestKind::DeclareAttackers { eligible, can_pay, can_pay_total, .. }) = pending.as_ref().map(|r| &r.kind) {
+                let memnite = [(eligible[0], Target::Player(PlayerId(1)))];
+                let proposed = driven.game().attack_payment(&memnite).map(|(mana, payable)| (mana.without_x, payable));
+                return (pending.as_ref().unwrap().player, *can_pay, can_pay_total.without_x, proposed);
+            }
+            match driven.advance(&seats).unwrap_or_else(|e| panic!("{}", e.report)) {
+                Advance::Ask(ask) => driven.answered(ask.intent).unwrap_or_else(|e| panic!("{}", e.report)),
+                Advance::Check(_) => {}
+                Advance::Done => panic!("nobody was asked to declare attackers"),
+            }
+        }
+    };
+    assert_eq!(asked("", "Bot1"), (PlayerId(0), 2, 2, Some((2, Some(true)))));
+    let warcraft = "[T5 Bot1.Upkeep]\nBot2.Battlefield.Gleemox#1.Activate(Color: White)\nBot2.Battlefield.Gleemox#2.Activate(Color: Red)\nBot2.Battlefield.Gleemox#3.Activate(Color: Red)\nBot2.Battlefield.Gleemox#4.Activate(Color: Red)\nBot2.Hand.Master Warcraft.Cast";
+    assert_eq!(asked(warcraft, "Bot2"), (PlayerId(1), 1, 1, None));
+}

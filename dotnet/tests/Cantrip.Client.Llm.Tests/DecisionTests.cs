@@ -197,6 +197,36 @@ public sealed class DecisionTests
     }
 
     [Fact]
+    public void Chooses_which_of_another_players_creatures_attack_as_one_question_whatever_there_is_to_attack()
+    {
+        // Master Warcraft: what each of them attacks is no part of the answer, so a planeswalker to attack adds no question.
+        var chooser = new ScriptedChooser([1]);
+
+        AnswerPayload answer = new Decisions(chooser).Answer(
+            Seated(
+                Creature(1, "Grizzly Bears", 2, 2, Them),
+                Creature(2, "Llanowar Elves", 1, 1, Them),
+                Creature(3, "Juggernaut", 5, 3, Them)),
+            new DeclareAttackersPromptMessage
+            {
+                Player = Me,
+                AttackingPlayer = Them,
+                ChosenBy = Me,
+                OnlyWho = true,
+                Eligible = [Handle(1), Handle(2), Handle(3)],
+                AttackablePlayers = [Me],
+                AttackablePlaneswalkers = [Handle(9)],
+                Suggested = [new AttackMessage { Attacker = Handle(3), TargetPlayer = Me }],
+            });
+
+        var attacks = Assert.IsType<AttackersDeclaredAnswer>(answer);
+        Question asked = Assert.Single(chooser.Asked);
+        Assert.Contains("You choose which creatures attack for", asked.Heading, StringComparison.Ordinal);
+        Assert.Contains("Juggernaut", asked.Note, StringComparison.Ordinal);
+        Assert.Equal([Handle(3), Handle(2)], attacks.Attacks.Select(attack => attack.Attacker));
+    }
+
+    [Fact]
     public void Tells_an_attacker_what_attacking_costs_and_who_could_block()
     {
         // Neither fact can be read off the board, and both change whether an attack is good: a creature that attacks

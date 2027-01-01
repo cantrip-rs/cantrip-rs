@@ -320,3 +320,56 @@ fn a_creature_that_could_attack_in_any_combat_of_the_turn_could_attack() {
     assert_eq!(records(&g), vec![aurelia, elves, aurelia], "Aurelia (vigilance) at both, the Elves at the first");
     assert!(could(&g, elves));
 }
+
+/// Two players who each have "you choose which creatures attack this turn" (Master Warcraft): the last one counts, and as they leave the
+/// game as they are asked, the other chooses (CR 800.4a). Once who attacks is chosen, the active player is asked what each of them
+/// attacks, and nothing else of them may be answered; the one who chose leaves at that question, and the whole declaration is the active
+/// player's again, without them to attack. The creatures that could attack are recorded once for all of it.
+#[test]
+fn a_player_choosing_who_attacks_may_leave_as_either_half_of_the_declaration_is_asked() {
+    let mut g = game(4);
+    let bears = put(&mut g, "Grizzly Bears", P0);
+    let giant = put(&mut g, "Hill Giant", P0);
+    for controller in [P1, P2] {
+        let timestamp = g.state.timestamp();
+        g.state.effect_push(ContinuousEffect { source: bears, controller, timestamp, affected: bears, kind: EffectKind::ChoosesAttackers, duration: Duration::EndOfTurn, words: Words::NONE });
+    }
+    let declaration = |g: &mut Game| {
+        for _ in 0..100 {
+            g.run();
+            let request = g.pending().cloned().expect("a question");
+            if let RequestKind::DeclareAttackers { eligible, players, requirements, .. } = &request.kind {
+                return (request.clone(), eligible.clone(), players.clone(), requirements.clone());
+            }
+            g.answer(request.id, request.player, Answer::Pass).expect("a pass");
+        }
+        panic!("attackers were never asked for");
+    };
+    let at = Target::Player;
+    let p3 = PlayerId(3);
+    let (asked, eligible, _, rules) = declaration(&mut g);
+    assert_eq!((asked.player, rules.only_who, rules.chosen_by), (P2, true, Some(P2)));
+    assert_eq!(eligible, vec![bears, giant]);
+    g.concede(P2);
+
+    let (asked, _, players, rules) = declaration(&mut g);
+    assert_eq!((asked.player, rules.only_who, rules.chosen_by), (P1, true, Some(P1)));
+    assert_eq!(players, vec![P1, p3]);
+    g.answer(asked.id, P1, Answer::Attack(vec![(bears, at(P1))])).expect("the Bears attack");
+
+    let (asked, eligible, _, rules) = declaration(&mut g);
+    assert_eq!((asked.player, rules.only_who, rules.chosen_by), (P0, false, Some(P1)));
+    assert_eq!(eligible, vec![bears]);
+    for refused in [vec![], vec![(giant, at(p3))], vec![(bears, at(p3)), (giant, at(p3))]] {
+        assert!(g.answer(asked.id, P0, Answer::Attack(refused)).is_err());
+    }
+    g.concede(P1);
+
+    let (asked, eligible, players, rules) = declaration(&mut g);
+    assert_eq!((asked.player, rules.only_who, rules.chosen_by), (P0, false, None));
+    assert_eq!((eligible, players), (vec![bears, giant], vec![p3]));
+    g.answer(asked.id, P0, Answer::Attack(vec![(giant, at(p3))])).expect("the Giant attacks");
+    g.run();
+    assert_eq!(g.state.attackers.iter().map(|a| a.id).collect::<Vec<_>>(), vec![giant]);
+    assert_eq!(records(&g), vec![bears, giant]);
+}

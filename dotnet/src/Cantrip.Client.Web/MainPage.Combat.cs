@@ -119,7 +119,10 @@ public sealed partial class MainPage
         // Attacks being declared, before the server knows about them.
         foreach ((int attacker, AttackChoice choice) in _attacking.OrderBy(pair => pair.Key))
         {
-            Add(Describe(client, choice), new ViewHandle(attacker), []);
+            Add(
+                client.Prompt?.Prompt is DeclareAttackersPromptMessage { OnlyWho: true } ? "Chosen to attack" : Describe(client, choice),
+                new ViewHandle(attacker),
+                []);
         }
 
         foreach ((string label, List<(ViewHandle Attacker, List<ViewHandle> Blockers)> attackers) in groups)

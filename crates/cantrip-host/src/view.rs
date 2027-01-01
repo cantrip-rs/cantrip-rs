@@ -1125,6 +1125,16 @@ impl<'a> Projector<'a> {
                 let until = self.until_text(e.duration);
                 summary.pending_effects.push(format!("{whose}: The next time one or more creatures or planeswalkers enter{until}, they enter as copies of {copied}."));
             }
+            // "You choose which creatures attack this turn" (CR 508.1a: Master Warcraft), said in the same place.
+            if e.kind == EffectKind::ChoosesAttackers {
+                let name = self.game.name(e.source);
+                let until = self.until_text(e.duration);
+                summary.pending_effects.push(if p == self.viewer {
+                    format!("{name}: You choose which creatures attack{until}.")
+                } else {
+                    format!("Their {name}'s effect: They choose which creatures attack{until}.")
+                });
+            }
             // "You choose which creatures block this combat and how those creatures block" (CR 509.1: Melee): about no object,
             // said beside the life total of the player who chooses, named for the card that made it; or "how those creatures
             // block" of the creatures the player's opponents control (Brutal Hordechief).

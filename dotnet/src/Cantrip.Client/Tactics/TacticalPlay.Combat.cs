@@ -33,7 +33,8 @@ public sealed partial class TacticalPlay
     /// </summary>
     private AnswerPayload Attack(GameClient client, PlayerView view, DeclareAttackersPromptMessage prompt)
     {
-        if (prompt.Eligible.Count == 0 || prompt.AttackablePlayers.Count == 0)
+        // A declaration two players make (Master Warcraft) is the host's own: what follows plans an attack this seat alone makes.
+        if (prompt.Eligible.Count == 0 || prompt.AttackablePlayers.Count == 0 || prompt.ChosenBy > 0)
         {
             return prompt.Default();
         }

@@ -285,6 +285,17 @@ two per goader) - with `MostRequirements`, the engine's own declaration `Suggest
 answered with `AttacksVerdictMessage { RequestId, Attacks, Verdict }`. `GameClient.Answer` settles every declaration of
 attackers with the host as it does blocks, and a client offers the attacks the verdict does. Version 205.
 
+**Two players declare attackers.** Under an effect that has one player choose which creatures attack on another's turn (Master
+Warcraft), the declaration is asked in two steps (the card's rulings; CR 508.1a-b). First the player who chooses, `ChosenBy`, gets a
+`DeclareAttackersPromptMessage` with `OnlyWho` true, its `Eligible` the creatures of `AttackingPlayer`: the answer is the complete group
+that attacks, and what each attack in it names to attack is ignored (any legal one will do). The verdict judges the group: it is complete
+where some legal declaration has exactly these attackers. Then `AttackingPlayer` gets one with `OnlyWho` false and `ChosenBy` named, whose
+`Eligible` is the group, all of which must attack, to choose what each attacks; it is skipped with one thing to attack, or nobody
+attacking. What `ChosenBy` is told of the mana to pay with leaves out what is hidden from them (a card in `AttackingPlayer`'s hand, CR
+400.2), and the verdict on a group that costs mana is `Unjudged`. The attacking player pays what it costs, and need not (CR 508.1d): a payment given up takes the declaration back, and
+`ChosenBy` is asked again with `TakenBack` true. The group not paid for is then refused, unless it may attack for nothing. Where the
+attacking player declares alone, `AttackingPlayer` and `ChosenBy` are 0. Version 288.
+
 **Optional costs to attack.** Once a declaration of attackers is sent and its creatures tapped (CR 508.1f), the attacking
 seat is asked about each optional cost to attack its attackers have (CR 508.1g), one question at a time, before any cost is
 paid: enlist (CR 702.154a) as a `ChooseCardsPromptMessage` whose `Purpose` is `Enlist` and `Source` the attacker - up to
@@ -853,6 +864,9 @@ Piracy's. The pool chip reads "lasting haste". Prior effect values are unchanged
 
 Protocol 287 adds the mana spend filter `SpellsYouDontOwn` (75; CR 106.6, 108.3), for Thieving Varmint. Prior filter values are
 unchanged.
+
+Protocol 288 adds `AttackingPlayer` (key 15), `ChosenBy` (16) and `OnlyWho` (17) to `DeclareAttackersPromptMessage`, for Master Warcraft
+("You choose which creatures attack this turn"). See "Two players declare attackers" above.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have
