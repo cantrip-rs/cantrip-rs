@@ -816,19 +816,36 @@ pub fn copy_for_each_it_could_target(
     original: Target,
     counts: impl Fn(&dyn Query, Target) -> bool,
 ) -> Result<(), Suspend> {
+    copy_for_each_it_could_target_for(g, item, item.controller, original, counts)
+}
+
+/// `copy_for_each_it_could_target` where another player makes the copies ("that player copies that spell", CR 707.10, 707.10d):
+/// `copier` controls them and says the order they are put onto the stack. Mirrorwing Dragon prints it.
+pub fn copy_for_each_it_could_target_for(
+    g: &mut dyn Game,
+    item: &StackItem,
+    copier: PlayerId,
+    original: Target,
+    counts: impl Fn(&dyn Query, Target) -> bool,
+) -> Result<(), Suspend> {
     let mut others = g.things_it_could_target(original);
     others.retain(|&t| counts(&*g, t));
-    let ordered = in_the_order_copied(g, item, others, "target of the next copy, the last one resolving first")?;
-    g.copy_targeting_each(original, item.controller, &ordered)
+    let ordered = in_the_order_of(g, copier, item.object, others, "target of the next copy, the last one resolving first")?;
+    g.copy_targeting_each(original, copier, &ordered)
 }
 
 /// `things`, one for each copy the resolving `item` makes, in the order its controller says the copies are put onto the stack, the last
 /// one resolving first (CR 405.3, 608.2f; Display of Power's ruling: "you can put the copies on the stack in any order"): asked for each
 /// but the last, `label` saying what is chosen. Ulalek, Fused Atrocity orders the spells and the abilities it copies by it.
-pub fn in_the_order_copied(g: &mut dyn Game, item: &StackItem, mut things: Vec<Target>, label: &'static str) -> Result<Vec<Target>, Suspend> {
+pub fn in_the_order_copied(g: &mut dyn Game, item: &StackItem, things: Vec<Target>, label: &'static str) -> Result<Vec<Target>, Suspend> {
+    in_the_order_of(g, item.controller, item.object, things, label)
+}
+
+/// `in_the_order_copied`, `player` saying which comes when.
+fn in_the_order_of(g: &mut dyn Game, player: PlayerId, source: ObjectId, mut things: Vec<Target>, label: &'static str) -> Result<Vec<Target>, Suspend> {
     let mut ordered = Vec::new();
     while things.len() > 1 {
-        let Some(next) = crate::choose::one_target(g, item.controller, item.object, things.clone(), label)? else { break };
+        let Some(next) = crate::choose::one_target(g, player, source, things.clone(), label)? else { break };
         things.retain(|&t| t != next);
         ordered.push(next);
     }

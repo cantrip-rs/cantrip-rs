@@ -1815,14 +1815,15 @@ pub fn you_attack_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<F
 /// controller's control (`SUBTYPE` a `Subtype` as `u16`, `lands::sub`, read through the words of the source's text, CR 612.2),
 /// declared as an attacker of a player rather than a planeswalker or battle. Each player attacked is a batch of its own
 /// (`batch_by_data` on the defender), so the ability triggers once for each player they attack, whatever their number. A creature
-/// put onto the battlefield attacking was never declared as an attacker (CR 508.4) and triggers nothing. Attuma, Atlantean Warlord
-/// (Merfolk) and Meriadoc Brandybuck (Halflings) print it.
+/// put onto the battlefield attacking was never declared as an attacker (CR 508.4) and triggers nothing. The player attacked is
+/// the subject ("that player controls", `targets::controlled_by_that_player`). Attuma, Atlantean Warlord (Merfolk), Meriadoc
+/// Brandybuck (Halflings), Firkraag, Cunning Instigator (Dragons) and Gornog, the Red Reaper (Warriors) print it.
 pub fn one_or_more_of_subtype_you_control_attack_a_player<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Attacks { attacker, defender: Target::Player(player), .. }
             if q.controller(*attacker) == me.controller && q.chars(*attacker).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) =>
         {
-            Some(Fired { subject: Target::Object(*attacker), data: [0, player.0 as u32] })
+            Some(Fired { subject: Target::Player(*player), data: [0, player.0 as u32] })
         }
         _ => None,
     }

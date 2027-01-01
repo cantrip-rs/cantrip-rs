@@ -6581,6 +6581,18 @@ pub fn may_exile_first_target_with_this(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+/// "Defending player loses 1 life and you gain 1 life" (CR 508.5, 119.3) of "whenever [a creature] you control attacks": the defending
+/// player of the creature that attacked, the trigger's subject, not of the ability's source. The gain does not depend on the loss.
+/// Brutal Hordechief, Campaign of Vengeance and Fumulus, the Infestation print it.
+pub fn defending_player_of_attacker_loses_1_you_gain_1(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(attacker) = item.subject.object() else { return Ok(()) };
+    if let Some(defending) = g.defending_player(attacker) {
+        g.lose_life(defending, 1);
+    }
+    g.gain_life(item.controller, 1);
+    Ok(())
+}
+
 /// "Exile this [permanent]" (CR 701.13a) as the whole of an ability: its source, if it is still the permanent it was (CR 400.7), so one
 /// that has died since stays in the graveyard. Molten Firebird and Ivory Gargoyle print it.
 pub fn exile_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
