@@ -1,0 +1,57 @@
+# Desecration Demon, three players: Bot2 chooses Blood Artist, which is still there as Bot3 chooses a Memnite, and both are
+# sacrificed at once (CR 101.4). So the Artist sees both die and Bot2 gains 2. The Demon gets one counter, not two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Desecration Demon
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Blood Artist
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Blood Artist.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Desecration Demon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Blood Artist)
+? Bot2.Battlefield = Blood Artist
+Bot3.Choose(Memnite)
+Bot2.Target(Bot1)
+Bot2.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot2.Life = 22
+Bot1.Battlefield.Desecration Demon.Tapped = true
+Bot1.Battlefield.Desecration Demon.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Blood Artist; Black Lotus
+Bot3.Graveyard = Memnite

@@ -322,3 +322,20 @@ pub fn life_leader_gains_control_of_this(g: &mut dyn Game, item: &StackItem) -> 
     }
     Ok(())
 }
+
+/// "Any opponent may sacrifice a creature of their choice" (CR 101.4, 608.2c, 701.21a): each opponent of `item`'s controller in turn
+/// order chooses one of the creatures they can sacrifice, or none, knowing the choices made before theirs and whether or not an
+/// earlier opponent chose one, and then all the chosen creatures are sacrificed at once. Whether any was, for the "if a
+/// player does" or "if no one does" that follows. Innocent Traveler, Desecration Demon and Clackbridge Troll print it.
+pub fn any_opponent_may_sacrifice_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<bool, Suspend> {
+    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&player| player != item.controller).collect();
+    let mut sacrifices: Vec<(PlayerId, ObjectId)> = Vec::new();
+    each_in_turn(g, &opponents, |g, opponent| {
+        let creatures = crate::choose::creatures_of(g, opponent).into_iter().filter(|&id| g.can_sacrifice(opponent, id)).collect();
+        let rule = crate::select::creature_permanents(crate::select::up_to(1));
+        let chosen = crate::choose::select(g, opponent, item.object, Purpose::Sacrifice, creatures, rule)?;
+        sacrifices.extend(chosen.into_iter().map(|creature| (opponent, creature)));
+        Ok(())
+    })?;
+    Ok(!g.sacrifice_each(&sacrifices).is_empty())
+}

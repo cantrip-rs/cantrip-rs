@@ -1,23 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, players, select, statics::plus_pt, triggers};
+use cantrip_mechanics::{effects, players, statics::plus_pt, triggers};
 use cantrip_oracle as oracle;
 
-/// "Any opponent may sacrifice a creature of their choice. If no one does, transform this creature" (CR 101.4, 608.2c, 701.21a, 701.27a):
-/// each opponent in turn order chooses one of the creatures they can sacrifice or none, knowing the choices before theirs, and then all
-/// the chosen creatures are sacrificed together (ruling 2021-11-19).
+/// "Any opponent may sacrifice a creature of their choice. If no one does, transform this creature" (CR 101.4, 608.2c, 701.21a, 701.27a).
 fn any_opponent_may_sacrifice_or_transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&player| player != item.controller).collect();
-    let mut sacrifices: Vec<(PlayerId, ObjectId)> = Vec::new();
-    players::each_in_turn(g, &opponents, |g, opponent| {
-        let creatures = choose::creatures_of(g, opponent).into_iter().filter(|&id| g.can_sacrifice(opponent, id)).collect();
-        let rule = select::creature_permanents(select::up_to(1));
-        let chosen = choose::select(g, opponent, item.object, Purpose::Sacrifice, creatures, rule)?;
-        sacrifices.extend(chosen.into_iter().map(|creature| (opponent, creature)));
-        Ok(())
-    })?;
-    let sacrificed = g.sacrifice_each(&sacrifices);
+    let sacrificed = players::any_opponent_may_sacrifice_a_creature(g, item)?;
     g.end_sentence();
-    if sacrificed.is_empty() {
+    if !sacrificed {
         effects::transform_self(g, item)?;
     }
     Ok(())
