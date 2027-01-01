@@ -1,0 +1,87 @@
+# Last Laugh. Sacrificing a Black Lotus (a noncreature permanent) sets it off: 1 damage to each creature and player, then
+# again for the Memnite and again for the Grizzly Bears it kills, which leaves Blanchwood Treefolk (4/5) with 3. Lightning
+# Bolt finishes the Treefolk: one more trigger, and with no creatures left Last Laugh is sacrificed, which is not one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Blanchwood Treefolk
+Black Lotus
+Mox Jet
+Last Laugh
+Black Lotus
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Mox Emerald
+Memnite
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Blanchwood Treefolk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Last Laugh.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot2.Life = 17
+? Bot1.Battlefield.Blanchwood Treefolk.Damage = 3
+Bot1.Hand.Lightning Bolt.Cast(Blanchwood Treefolk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16
+Bot1.Battlefield.Last Laugh = (absent)
+Stack.Count = 0
