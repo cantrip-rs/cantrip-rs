@@ -1,0 +1,71 @@
+# Death Cloud with X = 3, more than Bot2's life (2), hand (1), creatures (2) and lands (1): Bot2, at -1 life, still discards and
+# sacrifices all it has before it loses the game (CR 101.3, 704.3), and keeps its Moxen. Bot1 too has fewer of each than X.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Death Cloud
+Memnite
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Jet
+Memnite
+Ornithopter
+Island
+Island x20
+
+[Life]
+Bot2: 2
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Death Cloud.Cast(X = 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = -1
+Bot1.Hand.Count = 0
+Bot2.Hand.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot2.Graveyard = Island; Ornithopter; Memnite; Island

@@ -1,0 +1,40 @@
+# Death Cloud with X = 1: Bot1 sacrifices Dryad Arbor as its creature; it is gone when lands are sacrificed (the ruling), so the
+# Island goes. Bot2, with no creature and no card in hand after its discard, does what it can.
+
+[Bot1 Deck]
+Dryad Arbor
+Black Lotus
+Mox Jet
+Memnite
+Death Cloud
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Cloud.Cast(X = 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot2.Choose(Island)
+Bot1.Choose(Dryad Arbor)
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield = Memnite; Mox Jet
+Bot2.Battlefield =

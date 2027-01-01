@@ -1,0 +1,74 @@
+# Death Cloud with X = 2 in a game of three, cast by Bot2: each player loses 2 life, then discards two cards, then sacrifices two
+# creatures, then two lands. The choices are asked in turn order from the active player, Bot2, Bot3, then Bot1. Bot3, with one
+# creature and one land, sacrifices those.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Memnite
+Ornithopter
+Hill Giant
+Island
+Island
+Plains
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Memnite
+Death Cloud
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot3 Deck]
+Memnite
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island#1.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Mountain.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Hand.Death Cloud.Cast(X = 2)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Choose(Mox Ruby; Mox Sapphire)
+Bot3.Choose(Island; Island)
+Bot1.Choose(Hill Giant; Forest)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield =
+Bot2.Battlefield = Mox Jet
+Bot3.Battlefield =

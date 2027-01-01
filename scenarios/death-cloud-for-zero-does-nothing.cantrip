@@ -1,0 +1,25 @@
+# Death Cloud with X = 0: nobody loses life, discards or sacrifices anything.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Island
+Death Cloud
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Death Cloud.Cast(X = 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Island; Memnite
+Bot1.Graveyard = Death Cloud; Black Lotus
