@@ -18,8 +18,8 @@ fn target_candidates_if_promised(cx: &Cx, asker: &Asker, spec: &TargetSpec) -> V
     candidates(cx, asker, spec, &[], Target::None, [u32::MAX; 2], None, None, true, None)
 }
 
-/// The candidates for a slot after the slots before it chose `earlier` (CR 601.2c); `slot_player` is the opponent the slot
-/// is for when it is one of a `TargetSpec::EACH_OPPONENT`, or the opponent who chooses a slot of an opponent's choice
+/// The candidates for a slot after the slots before it chose `earlier` (CR 601.2c); `slot_player` is the player the slot
+/// is for when it is one for each opponent or player (`TargetSpec::is_for_each`), or the opponent who chooses a slot of an opponent's choice
 /// (`StackItem::opponent_choosing`); `x` the X announced for the spell or ability they are for
 /// (`resolve::announced_x`), none before it is.
 pub fn target_candidates_given(
@@ -201,7 +201,7 @@ pub(crate) fn slots_satisfiable(cx: &Cx, asker: &Asker, specs: &[TargetSpec]) ->
 /// controls" (CR 603.3d). Several slots, where one could read an earlier choice, are searched without it.
 fn slots_satisfiable_on(cx: &Cx, asker: &Asker, specs: &[TargetSpec], on: &TriggeredOn) -> bool {
     // A slot for each opponent is several slots, each judged for its own opponent (`expand_specs`).
-    let several = specs.len() > 1 || specs.iter().any(|spec| spec.max == TargetSpec::EACH_OPPONENT);
+    let several = specs.len() > 1 || specs.iter().any(TargetSpec::is_for_each);
     if several && specs.iter().any(TargetSpec::required) {
         // Glyph of Delusion and Goblin Welder: a later slot may read the earlier choices. Asking each filter with
         // no earlier targets can both hide legal announcements and offer impossible ones. Reuse the ordered search.
@@ -644,12 +644,14 @@ fn set_item_shares(cx: &mut Cx, shares: &[u32]) {
 }
 
 /// Records the targets chosen for the item being announced, the top of the stack, each with the spec it was chosen for
-/// (`StackItem::spec_of`; none given is the first, a lone slot's).
+/// (`StackItem::spec_of`; none given is the first, a lone slot's) and the player it is for (`StackItem::slot_players`).
 pub(crate) fn set_item_targets(cx: &mut Cx, targets: &[Target], of: &[u8]) {
     let at = cx.s().stack.len() - 1;
     let mut with = cx.s().stack[at];
     let shares = cx.s().shares(&with).to_vec();
     cx.st().set_item_targets(&mut with, targets, of, &shares);
+    let players = crate::resolve::slot_players_as_chosen(cx.cards(), cx.s(), &with);
+    cx.st().set_slot_players(&mut with, &players);
     cx.st().stack_set(at, with);
 }
 

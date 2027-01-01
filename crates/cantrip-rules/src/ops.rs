@@ -5688,20 +5688,51 @@ impl CopyTargets {
     }
 }
 
+/// The targets of a spell or ability and the player each is for (`StackItem::slot_players`), as they are changed.
+type Retargeted = (Vec<Target>, Vec<Option<PlayerId>>);
+
+/// What target `slot` of `item` could be as its targets are changed or chosen anew (CR 115.7, 707.10c), the item's targets being
+/// `targets` for the players `players` and its filter reading `earlier`: each candidate of its slot with the player it would be for. A target
+/// of a slot for each opponent or player (`TargetSpec::is_for_each`) may become one for any of them that no other of the slot's targets is
+/// for - those of the item's controller now, whoever its targets were chosen for, since only the final set of targets is judged (CR
+/// 115.7e, 109.5; Commandeer's ruling).
+fn new_targets(q: &dyn Query, asker: &Asker, item: &StackItem, targets: &[Target], players: &[Option<PlayerId>], earlier: &[Target], slot: usize) -> Vec<(Target, Option<PlayerId>)> {
+    let (cards, s) = (q.card_table(), q.state());
+    let Some(spec) = crate::resolve::for_each_spec(cards, s, item, slot) else {
+        let Some((spec, slot_player)) = crate::resolve::slot_spec(cards, s, item, slot) else { return Vec::new() };
+        return crate::targets::item_target_candidates(q, asker, &spec, earlier, item, slot_player).into_iter().map(|t| (t, None)).collect();
+    };
+    let run = s.spec_targets(item, s.spec(item, slot) as usize);
+    let held = |p: PlayerId| run.clone().any(|other| other != slot && targets[other] != Target::None && players[other] == Some(p));
+    crate::resolve::players_for_each(s, &spec, item.controller)
+        .filter(|&p| !held(p))
+        .flat_map(|p| {
+            let spec = crate::resolve::players_slot(s, &spec, p);
+            crate::targets::item_target_candidates(q, asker, &spec, earlier, item, Some(p)).into_iter().map(move |t| (t, Some(p)))
+        })
+        .collect()
+}
+
 /// The targets of `item`, each one it has changed to `to`, if they are then all legal (CR 115.7a judges a change the same way).
-fn all_targets_changed_to(q: &crate::resolve::Reader, item: &StackItem, to: Target) -> Option<Vec<Target>> {
+fn all_targets_changed_to(q: &crate::resolve::Reader, item: &StackItem, to: Target) -> Option<Retargeted> {
     let changed: Vec<Target> = q.state.targets(item).iter().map(|&t| if t == Target::None { t } else { to }).collect();
     let of = q.state.spec_of(item);
     let chosen: Vec<usize> = (0..changed.len()).filter(|&slot| changed[slot] != Target::None).collect();
     let asker = crate::resolve::item_targeting_asker(q, item);
+    let mut players = q.state.slot_players(item);
     let legal = chosen.iter().all(|&slot| {
-        crate::resolve::slot_spec(q.cards, q.state, item, slot).is_some_and(|(spec, slot_player)| {
-            crate::targets::item_target_candidates(q, &asker, &spec, &changed[..slot], item, slot_player).contains(&to)
-                && fits_together(q, item, &changed, slot, &spec, to)
-        })
+        // Of one slot, no second target could be `to` too (`distinct`), so none of the others holds the player it is for.
+        let mut alone = vec![Target::None; changed.len()];
+        alone[slot] = to;
+        let Some((_, player)) = new_targets(q, &asker, item, &alone, &players, &changed[..slot], slot).into_iter().find(|&(t, _)| t == to) else { return false };
+        if player.is_some() {
+            players[slot] = player;
+        }
+        crate::resolve::for_each_spec(q.cards, q.state, item, slot).is_some()
+            || crate::resolve::slot_spec(q.cards, q.state, item, slot).is_some_and(|(spec, _)| fits_together(q, item, &changed, slot, &spec, to))
     });
     let distinct = chosen.iter().enumerate().all(|(n, &slot)| chosen[..n].iter().all(|&other| of[other] != of[slot]));
-    (!chosen.is_empty() && legal && distinct).then_some(changed)
+    (!chosen.is_empty() && legal && distinct).then_some((changed, players))
 }
 
 /// What a spell or ability "could target" (Radiant Performer, CR 707.10d): the permanents and players, its present targets
@@ -5713,10 +5744,12 @@ pub fn things_it_could_target(q: &crate::resolve::Reader, of: Target) -> Vec<Tar
     let Some(item) = copied_item(q.state, of) else { return Vec::new() };
     let current = q.state.targets(&item).to_vec();
     let Some(first) = current.iter().position(|&t| t != Target::None) else { return Vec::new() };
-    let Some((spec, slot_player)) = crate::resolve::slot_spec(q.cards, q.state, &item, first) else { return Vec::new() };
     let asker = crate::resolve::item_targeting_asker(q, &item);
-    crate::targets::item_target_candidates(q, &asker, &spec, &current[..first], &item, slot_player)
+    // Every target is changed, so none of the others holds a player.
+    let alone = vec![Target::None; current.len()];
+    new_targets(q, &asker, &item, &alone, &q.state.slot_players(&item), &current[..first], first)
         .into_iter()
+        .map(|(t, _)| t)
         .filter(|&t| match t {
             Target::Player(_) => true,
             Target::Object(id) => q.state.obj(id).zone.is(ZoneKind::Battlefield),
@@ -5792,12 +5825,11 @@ fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, copies: &[Cop
     for &targets in copies {
         let Some(mut item) = spell_copy(cx, spell, copier, values) else { return Ok(Vec::new()) };
         if let CopyTargets::This(to) = targets {
-            let Some(changed) = all_targets_changed_to(&cx.reader(), &item, to) else {
+            let Some((changed, players)) = all_targets_changed_to(&cx.reader(), &item, to) else {
                 cx.st().update_obj(item.object, |o| o.zone = Zone::GONE);
                 continue;
             };
-            let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
-            cx.st().set_item_targets(&mut item, &changed, &of, &shares);
+            cx.st().change_item_targets(&mut item, &changed, &players);
         }
         ready.push((item, matches!(targets, CopyTargets::MayChooseNew)));
     }
@@ -5894,7 +5926,12 @@ fn spell_copy(cx: &mut Cx, spell: ObjectId, copier: PlayerId, values: Option<Cop
 /// (CR 707.10c).
 fn put_spell_copy(cx: &mut Cx, mut item: StackItem, spell: ObjectId, copier: PlayerId, new_targets: bool) -> R<Option<ObjectId>> {
     let copy = item.object;
-    let copied = cx.s().targets(&item).to_vec();
+    let original = cx.s().targets(&item).to_vec();
+    // In the history before its targets are chosen, as an ability's copy is (`copy_ability_with`): they are judged as those of the spell it is a
+    // copy of (`History::original_spell`), which was cast where the copy never is. What triggers on it does once it is on the stack.
+    settle_at_once(cx);
+    let (copied, at) = (Event::Copied { copy, original: spell, player: copier }, cx.g.log.len());
+    cx.record(copied);
     if new_targets && cx.s().in_game(copier) {
         item.since = cx.g.log.len() as u32;
         item = retarget(cx, item, spell, copier)?;
@@ -5913,12 +5950,13 @@ fn put_spell_copy(cx: &mut Cx, mut item: StackItem, spell: ObjectId, copier: Pla
     let item = *cx.s().stack.last().expect("the copy was just put on the stack");
     let targets = cx.s().targets(&item).to_vec();
     // Those it keeps, no player chose for it (CR 707.10).
-    let chosen = targets != copied;
+    let chosen = targets != original;
     became_targets(cx, targets, &item);
     if chosen {
         targets_chosen(cx, &item);
     }
-    cx.emit(Event::Copied { copy, original: spell, player: copier });
+    crate::library_visibility::sync(cx);
+    crate::settle::collect_triggers(cx, &copied, None, at);
     Ok(Some(copy))
 }
 
@@ -5982,7 +6020,7 @@ fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets
     item.since = cx.g.log.len() as u32;
     item.tapped_since = item.since;
     // A copy that would target something it can't is not made, so nothing is recorded of one.
-    let (mut changed, of, shares) = (Vec::new(), cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
+    let mut changed = Retargeted::default();
     if let CopyTargets::This(to) = new_targets {
         let Some(targets) = all_targets_changed_to(&cx.reader(), &item, to) else { return Ok(None) };
         changed = targets;
@@ -6002,7 +6040,7 @@ fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets
                 return Ok(None);
             }
         }
-        CopyTargets::This(_) => cx.st().set_item_targets(&mut item, &changed, &of, &shares),
+        CopyTargets::This(_) => cx.st().change_item_targets(&mut item, &changed.0, &changed.1),
     }
     item.since = cx.g.log.len() as u32;
     item.tapped_since = item.since;
@@ -6027,12 +6065,10 @@ fn copy_ability_with(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets
 /// spell or ability is updated only after it returns. A player may leave the game at any of its questions (CR 104.3a): what
 /// is offered from there on is read anew, and nothing more is asked of a spell or ability that left with them (CR 800.4a).
 fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: PlayerId) -> R<StackItem> {
-    let specs = crate::resolve::spell_specs(cx.cards(), cx.s(), &item);
     // The chooser decides; the spell or ability's controller supplies "you"
     // and determines whose hexproof is relevant (CR 115.7d).
     let asker = crate::resolve::item_targeting_asker(&*cx, &item);
-    let original = cx.s().targets(&item).to_vec();
-    let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
+    let (original, of) = (cx.s().targets(&item).to_vec(), cx.s().spec_of(&item).to_vec());
     // Which ability the question is about, when it is one on the stack (CR 115.7d): its source alone does not say, since two
     // of its abilities may be there and it may have left (CR 113.7a). An ability copy whose targets are chosen as it is made
     // is on no stack yet (CR 707.10c), and is not the ability it copies: its question says the targets are the copy's. So
@@ -6048,40 +6084,40 @@ fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: Pl
     // object. Never put such an object into a target-candidate UI (CR 115.7d).
     let mut retry = false;
     loop {
-        let mut targets = original.clone();
-        for (at, spec) in specs.iter().enumerate() {
-            let run = cx.s().spec_targets(&item, at);
-            let parts: Vec<(std::ops::Range<usize>, TargetSpec, Option<PlayerId>)> = if spec.max == TargetSpec::EACH_OPPONENT {
-                let each = TargetSpec { min: 0, max: 1, ..*spec };
-                let opponents: Vec<PlayerId> = cx.s().seats().filter(|&p| p != item.controller).collect();
-                run.clone().zip(opponents).map(|(t, p)| (t..t + 1, each, Some(p))).collect()
-            } else { vec![(run, *spec, None)] };
-            for (run, spec, slot_player) in parts {
-                let mut indices = run.clone();
-                while let Some(index) = indices.next() {
-                    let current = original[index];
-                    if current == Target::None { continue; }
-                    let earlier = if item.target_count > 1 { &targets[..run.start] } else { &[][..] };
-                    let mut candidates = crate::targets::item_target_candidates(cx, &asker, &spec, earlier, &item, slot_player);
-                    candidates.retain(|candidate| *candidate != current && !targets[run.start..index].contains(candidate));
-                    if candidates.is_empty() { continue; }
-                    let label = match (retry, copy) {
-                        (true, false) => "Those targets can't be chosen together. Choose a new target or none to keep the current one.",
-                        (false, false) => "Choose a new target or none to keep the current one.",
-                        (true, true) => "Those targets can't be chosen together. Choose a new target for the copy, or none to keep the one it copied.",
-                        (false, true) => "Choose a new target for the copy, or none to keep the one it copied.",
-                    };
-                    let replacing = Retargeting { index: index as u32, current, copy: copy.then_some(item.kind) };
-                    let ask = RequestKind::ChooseTarget { replacing: Some(replacing), label, slot_player, source: asked_about,
-                        purpose: Purpose::Targets, candidates, optional: true, least: 0, count: 1,
-                        any_number: false, together: None, ability, obliged: None };
-                    match cx.ask_anew(chooser, ask, false)? {
-                        Some(Answer::Targets(chosen)) => targets[index] = chosen.first().copied().unwrap_or(current),
-                        Some(_) => {}
-                        None if left_with_a_player(cx.s(), &item) => return Ok(item),
-                        None => indices.start = index,
+        let (mut targets, mut players) = (original.clone(), cx.s().slot_players(&item));
+        let mut next = 0;
+        while let Some(&current) = original.get(next) {
+            let index = next;
+            next += 1;
+            if current == Target::None { continue; }
+            let run = cx.s().spec_targets(&item, of[index] as usize);
+            let mut candidates = new_targets(&*cx, &asker, &item, &targets, &players, &targets[..run.start], index);
+            candidates.retain(|(candidate, _)| *candidate != current && !targets[run.start..index].contains(candidate));
+            let Some(&(_, first)) = candidates.first() else { continue };
+            // The player the question is about, where every candidate is for the same one.
+            let slot_player = first.filter(|_| candidates.iter().all(|&(_, player)| player == first));
+            let label = match (retry, copy) {
+                (true, false) => "Those targets can't be chosen together. Choose a new target or none to keep the current one.",
+                (false, false) => "Choose a new target or none to keep the current one.",
+                (true, true) => "Those targets can't be chosen together. Choose a new target for the copy, or none to keep the one it copied.",
+                (false, true) => "Choose a new target for the copy, or none to keep the one it copied.",
+            };
+            let replacing = Retargeting { index: index as u32, current, copy: copy.then_some(item.kind) };
+            let ask = RequestKind::ChooseTarget { replacing: Some(replacing), label, slot_player, source: asked_about,
+                purpose: Purpose::Targets, candidates: candidates.iter().map(|&(t, _)| t).collect(), optional: true, least: 0, count: 1,
+                any_number: false, together: None, ability, obliged: None };
+            match cx.ask_anew(chooser, ask, false)? {
+                Some(Answer::Targets(chosen)) => {
+                    if let Some(&(to, player)) = chosen.first().and_then(|chosen| candidates.iter().find(|(t, _)| t == chosen)) {
+                        targets[index] = to;
+                        if player.is_some() {
+                            players[index] = player;
+                        }
                     }
                 }
+                Some(_) => {}
+                None if left_with_a_player(cx.s(), &item) => return Ok(item),
+                None => next = index,
             }
         }
         if targets == original { break; }
@@ -6094,7 +6130,7 @@ fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: Pl
             .collect();
         let mark = cx.s().mark();
         let mut trial = item;
-        cx.st().set_item_targets(&mut trial, &targets, &of, &shares);
+        cx.st().change_item_targets(&mut trial, &targets, &players);
         let distinct = (0..targets.len()).all(|at| targets[at] == Target::None ||
             (0..at).all(|other| of[other] != of[at] || targets[other] != targets[at]));
         let legal = distinct && (0..targets.len()).all(|at| {
@@ -6104,7 +6140,7 @@ fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: Pl
         });
         cx.st().revert(mark);
         if legal {
-            cx.st().set_item_targets(&mut item, &targets, &of, &shares);
+            cx.st().change_item_targets(&mut item, &targets, &players);
             break;
         }
         // The player can always leave every original target alone. Ask again
@@ -6197,7 +6233,7 @@ impl NewTarget {
 pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget) -> R<()> {
     // Where a player leaves the game as it is chosen (CR 104.3a), what can be changed to what is worked out again without what
     // left with them (CR 800.4a): a target already chosen may be gone, or have nowhere left to go.
-    let (at, mut item, changed) = 'anew: loop {
+    let (at, mut item, (changed, players)) = 'anew: loop {
         let Some(at) = named_on_stack(cx.s(), of) else { return Ok(()) };
         let item = cx.s().stack[at];
         let count = item.target_count as usize;
@@ -6222,34 +6258,53 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget)
             NewTarget::Any | NewTarget::Where(_) => all.clone(),
         };
         // Nobody is asked anything when some target has nowhere else to go, since then nothing changes at all.
-        let mut options: Vec<Vec<Target>> = Vec::with_capacity(count);
+        let mut options: Vec<Vec<(Target, Option<PlayerId>)>> = Vec::with_capacity(count);
+        // Every target is changed, so none holds the player it was for: which of a slot's targets is for whom is the final set's (CR
+        // 115.7e), each player's for one of them at most (`all_for_others`).
+        let nobody = vec![Target::None; count];
+        let mut players = cx.s().slot_players(&item);
         for slot in 0..count {
             // A slot that chose no target has none to change.
             if all[slot] == Target::None {
                 options.push(Vec::new());
                 continue;
             }
-            let Some((spec, slot_player)) = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot) else { return Ok(()) };
-            let others: Vec<Target> =
-                crate::targets::item_target_candidates(cx, &asker, &spec, &judged[..slot], &item, slot_player)
-                    .into_iter()
-                    .filter(|&t| t != all[slot] && new.allows(cx, t) && fits_together(&cx.reader(), &item, &judged, slot, &spec, t))
-                    .collect();
+            let together = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot).map(|(spec, _)| spec);
+            let others: Vec<(Target, Option<PlayerId>)> = new_targets(&*cx, &asker, &item, &nobody, &players, &judged[..slot], slot)
+                .into_iter()
+                .filter(|&(t, _)| t != all[slot] && new.allows(cx, t) && together.is_none_or(|spec| fits_together(&cx.reader(), &item, &judged, slot, &spec, t)))
+                .collect();
             if others.is_empty() {
                 return Ok(());
             }
             options.push(others);
         }
+        if !all_for_others(&options, &[]) {
+            return Ok(());
+        }
         if let NewTarget::This(_) = new {
-            break (at, item, judged);
+            for (slot, others) in options.iter().enumerate() {
+                if let Some(&(_, Some(player))) = others.first() {
+                    players[slot] = Some(player);
+                }
+            }
+            break (at, item, (judged, players));
         }
         let mut changed = all.clone();
-        for (slot, others) in options.into_iter().enumerate() {
+        // What the slots for each opponent or player before this one took, each for its player.
+        let mut taken: Vec<(Target, PlayerId)> = Vec::new();
+        for slot in 0..count {
+            let mut others = options[slot].clone();
+            // One for a player another target is for, or that leaves a later one nowhere to go, isn't in the final set.
+            others.retain(|&(t, player)| {
+                player.is_none_or(|p| !taken.iter().any(|&(other, held)| other == t || held == p) && all_for_others(&options[slot + 1..], &[&taken[..], &[(t, p)]].concat()))
+            });
             // A slot whose targets together are judged judges each new target with the ones already changed (CR 115.7a, 601.2c).
-            let others: Vec<Target> = match crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot) {
-                Some((spec, _)) if spec.together.is_some() => others.into_iter().filter(|&t| fits_together(&cx.reader(), &item, &changed, slot, &spec, t)).collect(),
-                _ => others,
-            };
+            if let Some((spec, _)) = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot).filter(|(spec, _)| spec.together.is_some()) {
+                others.retain(|&(t, _)| fits_together(&cx.reader(), &item, &changed, slot, &spec, t));
+            }
+            let others_for = others;
+            let others: Vec<Target> = others_for.iter().map(|&(t, _)| t).collect();
             if others.is_empty() {
                 continue;
             }
@@ -6274,11 +6329,14 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget)
                 }
             };
             changed[slot] = new;
+            if let Some(player) = others_for.iter().find(|&&(t, _)| t == new).and_then(|&(_, player)| player) {
+                players[slot] = Some(player);
+                taken.push((new, player));
+            }
         }
-        break (at, item, changed);
+        break (at, item, (changed, players));
     };
-    let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
-    cx.st().set_item_targets(&mut item, &changed, &of, &shares);
+    cx.st().change_item_targets(&mut item, &changed, &players);
     cx.st().stack_set(at, item);
     let any = changed.iter().any(|&t| t != Target::None);
     became_targets(cx, changed, &item);
@@ -6287,6 +6345,17 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget)
         targets_chosen(cx, &item);
     }
     Ok(())
+}
+
+/// Whether each of `options`, where the targets of slots for each opponent or player could go, can go somewhere at once: each for a
+/// player of its own, to an object of its own, none of them `taken` (CR 115.7a, 115.7e). A target for no player is always free to.
+fn all_for_others(options: &[Vec<(Target, Option<PlayerId>)>], taken: &[(Target, PlayerId)]) -> bool {
+    let Some((first, rest)) = options.split_first() else { return true };
+    if first.iter().all(|(_, player)| player.is_none()) {
+        return all_for_others(rest, taken);
+    }
+    let free = |t: Target, p: PlayerId| !taken.iter().any(|&(other, held)| other == t || held == p);
+    first.iter().any(|&(t, player)| player.is_some_and(|p| free(t, p) && all_for_others(rest, &[taken, &[(t, p)]].concat())))
 }
 
 /// "Change a target of target spell or ability to [object]" (CR 115.7b, 115.7a): one of the targets of the spell or ability on
@@ -6309,6 +6378,9 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
     let new = Target::Object(to);
     let all = cx.s().targets(&item).to_vec();
     let spec_of = cx.s().spec_of(&item).to_vec();
+    let mut players = cx.s().slot_players(&item);
+    // The player `to` would be for as target `slot`, or none where it isn't legal there by itself.
+    let as_target = |cx: &Cx, slot: usize| new_targets(cx, &asker, &item, &all, &players, &all[..slot], slot).into_iter().find(|&(t, _)| t == new);
     // Whether target `slot` of the item, its targets being `list`, is legal for its instance of "target", given the targets
     // before it.
     let legal = |cx: &Cx, list: &[Target], slot: usize| -> bool {
@@ -6328,7 +6400,8 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
             }
             let mut changed = all.clone();
             changed[slot] = new;
-            legal(cx, &changed, slot) && (slot + 1..count).all(|k| all[k] == Target::None || !legal(cx, &all, k) || legal(cx, &changed, k))
+            let fits = if players.get(slot).is_some_and(Option::is_some) { as_target(cx, slot).is_some() } else { legal(cx, &changed, slot) };
+            fits && (slot + 1..count).all(|k| all[k] == Target::None || !legal(cx, &all, k) || legal(cx, &changed, k))
         })
         .collect();
     let candidates: Vec<Target> = changeable.iter().map(|&s| all[s]).collect();
@@ -6384,7 +6457,12 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
             }
         }
     };
-    cx.st().set_item_target(&mut item, slot, new);
+    if let Some((_, Some(player))) = as_target(cx, slot) {
+        players[slot] = Some(player);
+    }
+    let mut changed = all;
+    changed[slot] = new;
+    cx.st().change_item_targets(&mut item, &changed, &players);
     cx.st().stack_set(at, item);
     became_targets(cx, [new], &item);
     Ok(())
@@ -6400,24 +6478,28 @@ pub fn reselect_targets_at_random(cx: &mut Cx, of: Target, allowed: &dyn Fn(&dyn
     let mut item = cx.s().stack[at];
     let asker = crate::resolve::item_targeting_asker(&*cx, &item);
     let all = cx.s().targets(&item).to_vec();
-    let (spec_of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
-    let mut changed = all.clone();
+    let spec_of = cx.s().spec_of(&item).to_vec();
+    let (mut changed, mut players) = (all.clone(), cx.s().slot_players(&item));
     for slot in 0..item.target_count as usize {
         if all[slot] == Target::None {
             continue;
         }
-        let Some((spec, slot_player)) = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot) else { continue };
-        let pool: Vec<Target> = crate::targets::item_target_candidates(cx, &asker, &spec, &changed[..slot], &item, slot_player)
+        let together = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot).map(|(spec, _)| spec);
+        let pool: Vec<(Target, Option<PlayerId>)> = new_targets(&*cx, &asker, &item, &changed, &players, &changed[..slot], slot)
             .into_iter()
             // One instance of "target" can't have it twice (CR 115.3).
-            .filter(|&t| !(0..changed.len()).any(|other| other != slot && spec_of[other] == spec_of[slot] && changed[other] == t))
-            .filter(|&t| allowed(&*cx, t) && fits_together(&cx.reader(), &item, &changed, slot, &spec, t))
+            .filter(|&(t, _)| !(0..changed.len()).any(|other| other != slot && spec_of[other] == spec_of[slot] && changed[other] == t))
+            .filter(|&(t, _)| allowed(&*cx, t) && together.is_none_or(|spec| fits_together(&cx.reader(), &item, &changed, slot, &spec, t)))
             .collect();
         if !pool.is_empty() {
-            changed[slot] = pool[cantrip_api::Game::choose_at_random(cx, pool.len())];
+            let (to, player) = pool[cantrip_api::Game::choose_at_random(cx, pool.len())];
+            changed[slot] = to;
+            if player.is_some() {
+                players[slot] = player;
+            }
         }
     }
-    cx.st().set_item_targets(&mut item, &changed, &spec_of, &shares);
+    cx.st().change_item_targets(&mut item, &changed, &players);
     cx.st().stack_set(at, item);
     let new: Vec<Target> = all.iter().zip(changed).filter(|(old, new)| **old != *new).map(|(_, new)| new).collect();
     became_targets(cx, new, &item);

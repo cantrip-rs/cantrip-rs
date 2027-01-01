@@ -333,13 +333,13 @@ impl GameState {
 fn moved_item(item: &StackItem, place: &dyn Fn(u32) -> u32) -> StackItem {
     let StackItem {
         kind, object, ability, controller, inline_targets, target_count, inline_spec_of, x, kicked, counted, paid, way, modes, choice, subject, data,
-        event_amount, members, serial, gift, opponent_choosing, shares, spill, exile_instead, flashback, attacking, since, tapped_since, copied,
+        event_amount, members, serial, gift, opponent_choosing, shares, slot_players, spill, exile_instead, flashback, attacking, since, tapped_since, copied,
         cast_known, acquired, instance, words, chosen, target_check,
     } = *item;
     let (since, tapped_since) = (place(since), place(tapped_since));
     StackItem {
         kind, object, ability, controller, inline_targets, target_count, inline_spec_of, x, kicked, counted, paid, way, modes, choice, subject, data,
-        event_amount, members, serial, gift, opponent_choosing, shares, spill, exile_instead, flashback, attacking, since, tapped_since, copied,
+        event_amount, members, serial, gift, opponent_choosing, shares, slot_players, spill, exile_instead, flashback, attacking, since, tapped_since, copied,
         cast_known, acquired, instance, words, chosen, target_check,
     }
 }

@@ -991,7 +991,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         // CR 603.10, 702.174b: what was true of the source as the ability triggered, for a gift triggered ability to
         // give its gift after the permanent has left.
         gift: cx.s().obj(trigger.source).gift,
-        shares: StackItem::NO_SHARES,
+        shares: StackItem::NO_SHARES, slot_players: StackItem::NO_SHARES,
         opponent_choosing: opponent,
         target_check: TargetCheck::NOT_MADE,
         spill: 0,
@@ -1012,6 +1012,8 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         return Ok(None);
     }
     cx.st().set_item_targets(&mut item, &targets, &of, &shares);
+    let players = crate::resolve::slot_players_as_chosen(cx.cards(), cx.s(), &item);
+    cx.st().set_slot_players(&mut item, &players);
     cx.st().stack_push(item);
     Ok(Some(targets))
 }

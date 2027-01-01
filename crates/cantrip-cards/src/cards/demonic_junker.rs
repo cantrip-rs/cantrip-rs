@@ -5,9 +5,8 @@ use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_mechanics::{affinity, effects};
 use cantrip_oracle as oracle;
 
-/// "For each player" is the controller (a slot of their own) and each opponent (a slot each, in seat order).
-const YOUR_OWN: TargetSpec = targets::CREATURE_YOU_CONTROL.between(0, 1).labelled("Creature you control to destroy");
-const FOR_EACH_OPPONENT: TargetSpec = targets::UP_TO_ONE_CREATURE_OF_EACH_OPPONENT.labelled("Creature {player} controls to destroy");
+/// "For each player, ... up to one target creature that player controls" (CR 601.2c, 115.1).
+const FOR_EACH_PLAYER: TargetSpec = targets::UP_TO_ONE_CREATURE_OF_EACH_OPPONENT.between(0, TargetSpec::EACH_PLAYER).labelled("Creature {player} controls to destroy");
 
 /// "... destroy up to one target creature that player controls. If a creature you controlled was destroyed this way, put two +1/+1
 /// counters on this Vehicle." The targets still legal are destroyed together (CR 608.2b, 701.8); only a creature that was destroyed
@@ -31,7 +30,7 @@ pub static CARD: CardDef = CardDef {
             destroy_for_each_player,
             "When this Vehicle enters, for each player, destroy up to one target creature that player controls. If a creature you controlled was destroyed this way, put two +1/+1 counters on this Vehicle.",
         )
-        .targets(&[YOUR_OWN, FOR_EACH_OPPONENT]),
+        .targets(&[FOR_EACH_PLAYER]),
         crew(2, "Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)"),
     ],
     ..oracle::DEMONIC_JUNKER

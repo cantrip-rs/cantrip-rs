@@ -3843,7 +3843,7 @@ mod tests {
             members: Default::default(),
             serial: 0,
             gift: None,
-            shares: StackItem::NO_SHARES,
+            shares: StackItem::NO_SHARES, slot_players: StackItem::NO_SHARES,
             opponent_choosing: None, target_check: Default::default(),
             spill: 0,
             exile_instead: ExileInsteads::NONE,
@@ -3879,7 +3879,7 @@ mod tests {
         let item = StackItem { chosen: None, event_amount: None, kind: StackKind::Spell, object: id, ability: AbilityRef::spell(card),
             controller: PlayerId(0), inline_targets: [Target::None; 16], target_count: 0, inline_spec_of: [0; 16], x: 0, kicked: 0,
             counted: 0, paid: 0, way: 0, modes: modal.with(0, 1), choice: 0, subject: Target::None, data: [0; 2],
-            members: Default::default(), serial: 0, gift: None, shares: StackItem::NO_SHARES, opponent_choosing: None, target_check: Default::default(), spill: 0,
+            members: Default::default(), serial: 0, gift: None, shares: StackItem::NO_SHARES, slot_players: StackItem::NO_SHARES, opponent_choosing: None, target_check: Default::default(), spill: 0,
             exile_instead: ExileInsteads::NONE, flashback: false, attacking: false, since: 0, tapped_since: 0, copied: false,
             cast_known: u32::MAX, acquired: Acquired::OWN, instance: AbilityAcquisition::OWN, words: Words::NONE };
         let names = vec!["A".to_string(), "B".to_string()];

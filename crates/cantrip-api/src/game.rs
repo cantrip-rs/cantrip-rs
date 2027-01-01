@@ -949,16 +949,15 @@ pub trait Query {
         &[]
     }
 
-    /// The opponent the target slot being chosen or checked is for, when it is one of a `TargetSpec::EACH_OPPONENT`
-    /// ("for each opponent, up to one target creature that player controls", CR 601.2c). `None` outside such a slot.
     /// Whether the targets are being judged as if the gift of the spell they are for were promised (CR 702.174m): asked of a
     /// gift spell with no target without it, to see whether the promise would give it one. `gift::promised` reads it.
     fn gift_assumed(&self) -> bool {
         false
     }
 
-    /// The opponent the target slot being judged is for: its opponent in a `TargetSpec::EACH_OPPONENT` slot, or the opponent
-    /// who chooses a slot of an opponent's choice (`TargetSpec::opponent_chooses`, CR 601.7a, 602.3a). None for any other.
+    /// The player the target slot being judged is for: its opponent in a `TargetSpec::EACH_OPPONENT` slot ("for each opponent, up to
+    /// one target creature that player controls", CR 601.2c), its player in a `TargetSpec::EACH_PLAYER` slot, or the opponent who chooses
+    /// a slot of an opponent's choice (`TargetSpec::opponent_chooses`, CR 601.7a, 602.3a). None for any other.
     fn slot_opponent(&self) -> Option<PlayerId> {
         None
     }

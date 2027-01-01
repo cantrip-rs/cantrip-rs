@@ -2903,7 +2903,7 @@ mod tests {
         let item = StackItem { chosen: None, event_amount: None, kind: StackKind::Spell, object: bolt,
             ability: AbilityRef { card: game.chars(bolt).card, index: 0 }, controller: me, inline_targets: [Target::None; 16],
             target_count: 0, inline_spec_of: [0; 16], x: 0, kicked: 0, counted: 0, paid: 0, way: 0, modes: 0, choice: 0,
-            subject: Target::None, data: [0; 2], members: Default::default(), serial: 7, gift: None, shares: StackItem::NO_SHARES,
+            subject: Target::None, data: [0; 2], members: Default::default(), serial: 7, gift: None, shares: StackItem::NO_SHARES, slot_players: StackItem::NO_SHARES,
             opponent_choosing: None, target_check: Default::default(), spill: 0, exile_instead: ExileInsteads::NONE, flashback: false, attacking: false, since: 0,
             tapped_since: 0, copied: false, cast_known: u32::MAX, acquired: Acquired::OWN, instance: AbilityAcquisition::OWN,
             words: Words::NONE };

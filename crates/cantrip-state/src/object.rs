@@ -2143,6 +2143,12 @@ pub struct StackItem {
     /// `targets`, starts in the game's share arena (`GameState::shares`); `StackItem::NO_SHARES` for an item with no share
     /// above 0, which is every other item.
     pub shares: u32,
+    /// For a spell or ability with a slot for each opponent or each player ("for each opponent, target permanent that player
+    /// controls", `TargetSpec::is_for_each`): where the player each target was chosen for, parallel to `targets`, starts in the
+    /// share arena (`GameState::slot_player`); `StackItem::NO_SHARES` for every other item. Recorded as the targets are chosen (CR
+    /// 601.2c), since who controls the item afterwards - a copy's controller (CR 707.10), one who took it over (CR 112.2) - says
+    /// nothing of it.
+    pub slot_players: u32,
     /// For an item with more than `INLINE_TARGETS` targets, where all `target_count` of them and their slots start in the
     /// game's target arena (`GameState::targets`); 0 otherwise.
     pub spill: usize,
@@ -2241,7 +2247,7 @@ impl StackItem {
         self.event_amount.unwrap_or(0)
     }
 
-    /// No shares: every target's is 0.
+    /// No shares: every target's is 0. No slot players: none of its targets was chosen for a player.
     pub const NO_SHARES: u32 = u32::MAX;
 
     /// The creature type chosen as the spell's cost was announced (`PayRule::announces`, CR 601.2b), kept in `choice` as its place

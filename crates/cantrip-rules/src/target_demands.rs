@@ -436,7 +436,7 @@ impl<'a> Announcement<'a> {
 fn chosen_by(slots: &[Slot], targets: &[(Target, u8)]) -> Vec<Vec<Target>> {
     let of = |(n, slot): (usize, &Slot)| {
         let its = targets.iter().filter(|&&(_, at)| at == slot.at).map(|&(t, _)| t);
-        // One slot for each opponent holds its place among theirs (`resolve::recorded_spec`).
+        // One slot for each opponent or player holds its place among theirs (`resolve::expand_specs`).
         let nth = slots[..n].iter().filter(|other| other.at == slot.at).count();
         let its: Vec<Target> = if slot.player.is_some() { its.skip(nth).take(1).collect() } else { its.collect() };
         its.into_iter().filter(|&t| t != Target::None).collect()

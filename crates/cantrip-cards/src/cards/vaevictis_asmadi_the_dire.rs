@@ -3,10 +3,9 @@ use cantrip_mechanics::targets;
 use cantrip_mechanics::triggers::THIS_ATTACKS;
 use cantrip_oracle as oracle;
 
-/// "For each player" is the controller and each opponent (a slot each, in seat order), and none may be left out: with a player who
+/// "For each player, choose target permanent that player controls": none may be left out: with a player who
 /// controls no legal target, the ability is removed from the stack (CR 601.2c, 603.3d, ruling 2018-07-13).
-const YOUR_OWN: TargetSpec = targets::PERMANENT_YOU_CONTROL.labelled("Permanent you control");
-const FOR_EACH_OPPONENT: TargetSpec = targets::PERMANENT_OF_EACH_OPPONENT.labelled("Permanent {player} controls");
+const FOR_EACH_PLAYER: TargetSpec = targets::PERMANENT_OF_EACH_OPPONENT.between(1, TargetSpec::EACH_PLAYER).labelled("Permanent {player} controls");
 
 /// The targets still legal are sacrificed together, each by the player who controls it (CR 701.21a, 608.2b). Then each player whose
 /// permanent was really sacrificed reveals the top card of their library (CR 701.20a), and the permanent cards among those revealed
@@ -35,6 +34,6 @@ pub static CARD: CardDef = CardDef {
         sacrifice_then_reveal,
         "Whenever Vaevictis Asmadi attacks, for each player, choose target permanent that player controls. Those players sacrifice those permanents. Each player who sacrificed a permanent this way reveals the top card of their library, then puts it onto the battlefield if it's a permanent card.",
     )
-    .targets(&[YOUR_OWN, FOR_EACH_OPPONENT])],
+    .targets(&[FOR_EACH_PLAYER])],
     ..oracle::VAEVICTIS_ASMADI_THE_DIRE
 };

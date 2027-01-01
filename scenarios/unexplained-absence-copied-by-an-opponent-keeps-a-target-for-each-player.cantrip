@@ -1,0 +1,66 @@
+# Unexplained Absence, "For each player, exile up to one target nonland permanent that player controls", copied by an opponent. Bot1 targets a
+# Memnite of each player; Bot3 copies it with Twincast and keeps them. Each is still one player's permanent, whoever controls the
+# copy (CR 707.10), so the copy exiles all three and each player cloaks a card. The spell's targets are then gone (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Unexplained Absence
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Bot3 Deck]
+Memnite
+Island
+Mox Sapphire
+Twincast
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Sapphire.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unexplained Absence.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Island.Activate
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Twincast.Cast(Stack.Unexplained Absence)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Target()
+Bot3.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+? Exile = Memnite; Memnite; Memnite
+? Bot1.Battlefield..FaceDownName = Island
+? Bot2.Battlefield..FaceDownName = Forest
+? Bot3.Battlefield..FaceDownName = Forest
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 2
+Bot2.Battlefield.Count = 1
+Bot3.Battlefield.Count = 3

@@ -1,0 +1,71 @@
+# Guff Rewrites History, "For each player, choose target nonenchantment, nonland permanent that player controls", copied by an opponent.
+# Bot1 targets its Memnite and Bot2's Ornithopter; Bot2 copies the spell with Twincast and keeps both. Each is still one player's
+# permanent, whoever controls the copy (CR 707.10), so the copy shuffles both away and each player casts the nonland card they find. The
+# spell's own targets are then gone, so it doesn't resolve (CR 608.2b).
+
+[Shuffles]
+Reverse
+Reverse
+
+[Bot1 Deck]
+Guff Rewrites History
+Memnite
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island x20
+Wind Drake
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Twincast
+Ornithopter
+Forest x20
+Grizzly Bears
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Guff Rewrites History.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twincast.Cast(Stack.Guff Rewrites History)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target()
+Bot2.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire; Wind Drake
+? Bot2.Battlefield = Grizzly Bears; Island; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Turn = 3
+Bot1.Graveyard = Guff Rewrites History
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire; Wind Drake
+Bot2.Battlefield = Grizzly Bears; Island; Mox Sapphire
+Exile =

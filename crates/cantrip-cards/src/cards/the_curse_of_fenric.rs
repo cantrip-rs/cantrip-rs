@@ -18,9 +18,8 @@ const LEGENDARY: Supertypes = Supertypes { basic: false, legendary: true, snow: 
 /// The name II gives and III looks for (CR 201.2).
 const FENRIC: &str = "Fenric";
 
-/// "For each player" is the controller (a slot of their own) and each opponent (a slot each, in seat order).
-const YOUR_OWN: TargetSpec = targets::CREATURE_YOU_CONTROL.between(0, 1).labelled("Creature you control to destroy");
-const FOR_EACH_OPPONENT: TargetSpec = targets::UP_TO_ONE_CREATURE_OF_EACH_OPPONENT.labelled("Creature {player} controls to destroy");
+/// "For each player, ... up to one target creature that player controls" (CR 601.2c, 115.1).
+const FOR_EACH_PLAYER: TargetSpec = targets::UP_TO_ONE_CREATURE_OF_EACH_OPPONENT.between(0, TargetSpec::EACH_PLAYER).labelled("Creature {player} controls to destroy");
 
 /// I: the targets still legal are destroyed together (CR 608.2b, 701.8a), then the player who controlled each creature really destroyed
 /// (CR 608.2h) creates a Mutant, all at once (CR 111.2).
@@ -67,7 +66,7 @@ fn another_creature_named_fenric(q: &dyn Query, asker: &Asker, t: Target) -> boo
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, destroy_for_each_player, "I \u{2014} For each player, destroy up to one target creature that player controls. For each creature destroyed this way, its controller creates a 3/3 green Mutant creature token with deathtouch.")
-            .targets(&[YOUR_OWN, FOR_EACH_OPPONENT]),
+            .targets(&[FOR_EACH_PLAYER]),
         chapter(2, become_fenric, "II \u{2014} Target nontoken creature becomes a 6/6 legendary Horror creature named Fenric and loses all abilities.")
             .targets(&[targets::NONTOKEN_CREATURE]),
         chapter(3, fight::first_target_fights_second, "III \u{2014} Target Mutant fights another target creature named Fenric.").targets(&[

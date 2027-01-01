@@ -2024,6 +2024,23 @@ impl GameState {
         &self.share_arena[start..start + item.target_count as usize]
     }
 
+    /// The player each of a stack item's targets was chosen for, parallel to `targets` (`StackItem::slot_players`); empty for an item
+    /// with no slot for each opponent or player.
+    pub fn slot_players(&self, item: &StackItem) -> Vec<Option<PlayerId>> {
+        if item.slot_players == StackItem::NO_SHARES {
+            return Vec::new();
+        }
+        (0..item.target_count as usize).map(|slot| self.slot_player(item, slot)).collect()
+    }
+
+    /// The player a stack item's target `slot` was chosen for, if its slot is one of those for each opponent or player.
+    pub fn slot_player(&self, item: &StackItem, slot: usize) -> Option<PlayerId> {
+        if item.slot_players == StackItem::NO_SHARES || slot >= item.target_count as usize {
+            return None;
+        }
+        self.share_arena[item.slot_players as usize + slot].checked_sub(1).map(|seat| PlayerId(seat as u8))
+    }
+
     /// A stack item's target `slot`, or `Target::None` past the targets announced.
     pub fn target(&self, item: &StackItem, slot: usize) -> Target {
         self.targets(item).get(slot).copied().unwrap_or(Target::None)
@@ -2049,8 +2066,8 @@ impl GameState {
     }
 
     /// Sets a stack item's targets, the spec each was chosen for and each one's share of a divided total, all parallel: missing
-    /// specs and shares are 0. Past `INLINE_TARGETS` targets the lists are put in the target arena, journaled, and the item
-    /// names them (the first ones are in the item too).
+    /// specs and shares are 0, and none is for a player until `set_slot_players` says so. Past `INLINE_TARGETS`
+    /// targets the lists are put in the target arena, journaled, and the item names them (the first ones are in the item too).
     pub fn set_item_targets(&mut self, item: &mut StackItem, targets: &[Target], spec_of: &[u8], shares: &[u32]) {
         // Counted in a u32: every target is a different object or player (CR 115.3), which the event cap bounds (RX-1).
         item.target_count = crate::count_u32(targets.len());
@@ -2074,6 +2091,7 @@ impl GameState {
         // The shares, when any is above 0, in their own arena, named by a u32: as many as each divided item's targets, every
         // one chosen by hand in a game the event cap bounds (RX-1), far inside it. Past it none would be kept.
         item.shares = StackItem::NO_SHARES;
+        item.slot_players = StackItem::NO_SHARES;
         if shares.iter().take(n).any(|&s| s > 0) {
             let start = self.share_arena.len();
             if let Some(at) = u32::try_from(start).ok().filter(|&at| at != StackItem::NO_SHARES) {
@@ -2082,6 +2100,27 @@ impl GameState {
                 item.shares = at;
             }
         }
+    }
+
+    /// Records the player each of a stack item's targets is for, parallel to them (`StackItem::slot_players`): in the share arena,
+    /// each as its seat and one more, 0 for a target of no such slot. Nothing is written where none is for a player.
+    pub fn set_slot_players(&mut self, item: &mut StackItem, players: &[Option<PlayerId>]) {
+        item.slot_players = StackItem::NO_SHARES;
+        let n = item.target_count as usize;
+        if players.iter().take(n).any(Option::is_some) {
+            let start = self.share_arena.len();
+            self.share_arena.extend((0..n).map(|i| players.get(i).copied().flatten().map_or(0, |p| u32::from(p.0) + 1)));
+            self.log(Undo::SharesPushed(start));
+            item.slot_players = crate::count_u32(start);
+        }
+    }
+
+    /// Changes a stack item's targets to `targets`, as many as it has, for the players `players` (`slot_players`): each keeps its slot
+    /// and its share of a divided total (CR 115.7f).
+    pub fn change_item_targets(&mut self, item: &mut StackItem, targets: &[Target], players: &[Option<PlayerId>]) {
+        let (of, shares) = (self.spec_of(item).to_vec(), self.shares(item).to_vec());
+        self.set_item_targets(item, targets, &of, &shares);
+        self.set_slot_players(item, players);
     }
 
     /// Records on `item`, the copy its resolution follows, whether each of its targets, in the order chosen, is legal as that
@@ -2117,20 +2156,22 @@ impl GameState {
         }
         let mut targets = self.targets(item).to_vec();
         targets[slot] = to;
-        let (of, shares) = (self.spec_of(item).to_vec(), self.shares(item).to_vec());
-        self.set_item_targets(item, &targets, &of, &shares);
+        let players = self.slot_players(item);
+        self.change_item_targets(item, &targets, &players);
     }
 
     /// Sets the spec each of a stack item's targets was chosen for, keeping the targets and shares.
     pub fn set_item_spec_of(&mut self, item: &mut StackItem, spec_of: &[u8]) {
-        let (targets, shares) = (self.targets(item).to_vec(), self.shares(item).to_vec());
+        let (targets, shares, players) = (self.targets(item).to_vec(), self.shares(item).to_vec(), self.slot_players(item));
         self.set_item_targets(item, &targets, spec_of, &shares);
+        self.set_slot_players(item, &players);
     }
 
     /// Sets each of a stack item's targets' share of a divided total, keeping the targets and specs.
     pub fn set_item_shares(&mut self, item: &mut StackItem, shares: &[u32]) {
-        let (targets, of) = (self.targets(item).to_vec(), self.spec_of(item).to_vec());
+        let (targets, of, players) = (self.targets(item).to_vec(), self.spec_of(item).to_vec(), self.slot_players(item));
         self.set_item_targets(item, &targets, &of, shares);
+        self.set_slot_players(item, &players);
     }
 
     /// The stack item a spell last had on the stack, if it has left it (CR 608.2h).
@@ -3364,7 +3405,7 @@ mod tests {
             members: Span::default(),
             serial: 0,
             gift: None,
-            shares: StackItem::NO_SHARES,
+            shares: StackItem::NO_SHARES, slot_players: StackItem::NO_SHARES,
             opponent_choosing: None, target_check: Default::default(),
             spill: 0,
             exile_instead: ExileInsteads::NONE,
@@ -3595,6 +3636,15 @@ mod tests {
         assert_eq!(s.target(&a, n - 1), Target::Player(PlayerId(1)));
         assert_eq!(s.target(&a, 0), targets[0]);
         assert_eq!(s.spec(&a, n - 1), of[n - 1]);
+        // The players some of its targets were chosen for stay with them, whatever else of it is written.
+        let players: Vec<Option<PlayerId>> = (0..n).map(|i| (i % 2 == 1).then_some(PlayerId((i % 4) as u8))).collect();
+        s.set_slot_players(&mut a, &players);
+        s.set_item_target(&mut a, 1, Target::Player(PlayerId(0)));
+        s.set_item_shares(&mut a, &shares);
+        s.set_item_spec_of(&mut a, &of);
+        assert_eq!(s.slot_players(&a), players);
+        assert_eq!((s.slot_player(&a, 0), s.slot_player(&a, 3), s.slot_player(&a, n)), (None, Some(PlayerId(3)), None));
+        assert_eq!(s.share(&a, n - 1), 300 + (n - 1) as u32);
         let mut b = item();
         s.set_item_targets(&mut b, &targets[..2], &[0, 0], &[]);
         assert!(b.holds_its_targets());

@@ -553,15 +553,17 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
             TargetNames(canon, s.targets(item)),
             s.spec_of(item),
             s.shares(item),
+            s.slot_players(item),
             canon.target(i.subject),
             canon.members(i.members),
         )
             .hash(h);
         i.object = ObjectId::NONE;
-        // The targets, their slots and shares are written above, read through the arena: not where the arena keeps them.
+        // The targets, their slots, shares and players are written above, read through the arena: not where the arena keeps them.
         i.inline_targets = [Target::None; cantrip_state::INLINE_TARGETS];
         i.inline_spec_of = [0; cantrip_state::INLINE_TARGETS];
         i.shares = 0;
+        i.slot_players = 0;
         i.spill = 0;
         i.subject = Target::None;
         i.members = cantrip_state::Span::default();

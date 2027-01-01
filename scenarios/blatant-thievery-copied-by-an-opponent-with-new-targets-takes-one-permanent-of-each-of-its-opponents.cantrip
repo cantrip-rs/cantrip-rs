@@ -1,0 +1,87 @@
+# Blatant Thievery among four players, targeting a permanent of each of Bot2, Bot3 and Bot4. Bot3 copies it with Twincast and may choose new
+# targets (CR 707.10c). "For each opponent" is for Bot3's own opponents now, Bot1, Bot2 and Bot4: Bot3 keeps Bot2's Forest and Bot4's
+# Ornithopter, so the Memnite, its own, may only become a permanent of Bot1's - no other of its own, and no second one of Bot2's (the
+# ruling: one from each player). The copy takes the three; the spell then finds only the Memnite where it was.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Blatant Thievery
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Forest x20
+
+[Bot3 Deck]
+Island
+Memnite
+Mox Sapphire
+Twincast
+Forest x20
+
+[Bot4 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot4.Main1]
+Bot4.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blatant Thievery.Cast()
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Target(Bot4.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Island.Activate
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Twincast.Cast(Stack.Blatant Thievery)
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Target()
+! Bot3.Target(Bot3.Battlefield.Mox Sapphire)
+! Bot3.Target(Bot2.Battlefield.Memnite)
+Bot3.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+? Stack.Count = 1
+? Bot3.Battlefield = Forest; Island; Memnite; Mox Jet; Mox Sapphire; Ornithopter
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Island; Memnite; Mox Pearl; Mox Sapphire
+Bot2.Battlefield = Memnite
+Bot3.Battlefield = Forest; Island; Mox Jet; Mox Sapphire; Ornithopter
+Bot4.Battlefield.Count = 0

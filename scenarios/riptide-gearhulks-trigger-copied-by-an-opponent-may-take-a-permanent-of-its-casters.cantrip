@@ -1,0 +1,77 @@
+# Riptide Gearhulk's "for each opponent, put up to one target nonland permanent that player controls into its owner's library third from the
+# top". Bot1 takes none of Bot2's and targets Bot3's Mox Jet. Bot3 copies the ability with Return the Favor: the copy has one target too, and
+# for Bot3, whose opponents are Bot1 and Bot2, it may become a permanent of either (CR 707.10c, 109.5), not another of Bot3's own. Bot1's
+# Mox Sapphire goes into its library, then the ability puts the Jet into Bot3's.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Riptide Gearhulk
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Plains x18
+
+[Bot3 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Return the Favor
+Mountain x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Riptide Gearhulk.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target()
+Bot1.Target(Bot3.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Return the Favor.Cast
+Bot3.Modes(Copy target)
+Bot3.Target(Stack.Riptide Gearhulk)
+Bot3.Battlefield.Mountain.Activate
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot3.Target(Bot3.Battlefield.Mox Ruby)
+Bot3.Target(Bot1.Battlefield.Mox Sapphire)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Island; Mox Pearl; Plains; Riptide Gearhulk
+? Bot3.Battlefield = Mountain; Mox Jet; Mox Ruby
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Mox Pearl; Plains; Riptide Gearhulk
+Bot2.Battlefield = Mox Pearl
+Bot3.Battlefield = Mountain; Mox Ruby

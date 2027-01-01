@@ -7,20 +7,15 @@ fn nonenchantment_nonland(q: &dyn Query, id: ObjectId) -> bool {
     !chars.is(CardType::Enchantment) && !chars.is(CardType::Land)
 }
 
-fn your_own(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::permanent(q, id) && q.controller(id) == asker.controller && nonenchantment_nonland(q, id))
-}
-
-fn of_that_opponent(q: &dyn Query, _: &Asker, t: Target) -> bool {
+fn of_that_player(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if targets::controlled_by_slot_opponent(q, id) && nonenchantment_nonland(q, id))
 }
 
-/// "For each player" is the controller (a target of their own) and each opponent (a target each, in seat order), all of them needed: it can't
+/// "For each player, choose target nonenchantment, nonland permanent that player controls", all of them needed: it can't
 /// be cast while one player controls no legal target (CR 601.2c, 601.2e; the ruling of 2018-07-13 on Vaevictis Asmadi, the Dire, which has
 /// the same wording: "If any player controls no permanents, Vaevictis's ability won't have sufficient legal targets").
-const YOUR_OWN: TargetSpec = target(your_own).labelled("Nonenchantment, nonland permanent you control");
-const FOR_EACH_OPPONENT: TargetSpec =
-    target(of_that_opponent).between(1, TargetSpec::EACH_OPPONENT).labelled("Nonenchantment, nonland permanent {player} controls");
+const FOR_EACH_PLAYER: TargetSpec =
+    target(of_that_player).between(1, TargetSpec::EACH_PLAYER).labelled("Nonenchantment, nonland permanent {player} controls");
 
 /// "Those permanents' owners shuffle them into their libraries. Each player who controlled one of those permanents exiles cards from the top
 /// of their library until they exile a nonland card, then puts the rest on the bottom of their library in a random order. Each player may
@@ -47,6 +42,6 @@ fn rewrite(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[YOUR_OWN, FOR_EACH_OPPONENT], rewrite),
+    spell: spell(&[FOR_EACH_PLAYER], rewrite),
     ..oracle::GUFF_REWRITES_HISTORY
 };

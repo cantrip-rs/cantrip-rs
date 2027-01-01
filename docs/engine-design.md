@@ -421,6 +421,16 @@ targets are judged again (Preacher's "target creature of an opponent's choice th
 whether the slot has a legal choice asks every opponent in turn. A spell's or an activated ability's slot; no triggered
 ability implemented prints it.
 
+"For each opponent, target [thing] that player controls" is `TargetSpec::EACH_OPPONENT` and "for each player, ..."
+`TargetSpec::EACH_PLAYER`: a slot of at most one target for each of those players in turn (`resolve::expand_specs`), judged for its player
+(`Query::slot_opponent`). The player each target is for is worked out from who controls the item only as the targets are chosen
+(`slot_players_as_chosen`), and kept beside them (`StackItem::slot_players`, in the share arena as a division is), since a copy
+another player controls (CR 707.10) and a spell taken over have the same targets and another "opponent" (CR 109.5). On
+resolution a target is illegal where its player is no opponent of the item's controller, as the controller is not (CR 608.2b); the
+number of targets stays what it was, so an opponent who had none chosen has none. As targets are changed or chosen anew, each may become one for any
+player the slot is for now whom no other target is for, and only the final set is judged (`ops::new_targets`, CR 115.7d-e). Text that is
+for each player is never written as a slot of "you" and one for each opponent, which would read a copy's targets as its controller's.
+
 "Target [thing] chosen at random" is `TargetSpec::chosen_at_random`: as the triggered ability is put on the stack
 (`settle::choose_trigger_targets`), or as the activated ability is activated, before its costs are paid
 (`targets::choose_slots`, CR 602.2b), the game picks one of the slot's legal targets with `Game::choose_at_random`, which a
@@ -3982,7 +3992,10 @@ changes nothing (the rulings). A card says what it asks with `CardDef::cast_fact
 of the spell and its caster), which `cast::cast` asks just before it records the spell's `Event::Cast`, and the answer is
 kept in that record, `history::Cast::fact`: the past is asked of the history, so nothing is added to the stack item. The
 effect reads it with `History::fact_as_cast(spell)`. A copy of the spell was not cast (CR 707.10), so it has no `Cast` and
-its fact is 0, which is the rulings' "the copy wasn't cast, so whether you controlled a Dragon won't matter". Nor has it
+its fact is 0, which is the rulings' "the copy wasn't cast, so whether you controlled a Dragon won't matter". Where the condition says who the targets are for
+("for each opponent who has three or more poison counters as you cast this spell", Geth's Summons), a copy has the targets of the
+original (CR 707.10), and its filter reads the fact of the original's cast (`History::original_spell`): `Event::Copied` is in the
+history before a copy's new targets are chosen, and is triggered on once the copy is on the stack. Nor has it
 what its object carries of a cast: `ops::copy_spell` gives it no `cast_from` (Sevinne's Reclamation's copy was not cast from a
 graveyard and does not copy itself; `statics::spell_you_cast` is `cast_from` alone, so a cast copy of a card, a prepare
 spell's, is a spell you cast), no `untimely_by_own_flash` and no granted way's `gains`. What was chosen and paid as the original

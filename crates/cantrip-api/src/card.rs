@@ -1056,7 +1056,7 @@ pub struct TargetSpec {
     pub max: u32,
     pub filter: TargetFilter,
     /// What the slot is for, said to the player choosing it: "Spell or permanent to return to its owner's hand". Empty when the card's one slot says
-    /// it all. "{player}" stands for the opponent whose slot it is (`EACH_OPPONENT`).
+    /// it all. "{player}" stands for the player whose slot it is (`EACH_OPPONENT`, `EACH_PLAYER`).
     pub label: &'static str,
     /// "If this spell was kicked, instead choose ..." (CR 702.33a, 601.2b-c) or "If this spell was bargained, ..." (CR
     /// 702.166a): the slot's smallest and largest number of targets when the spell was kicked or bargained (its optional
@@ -1141,8 +1141,22 @@ impl TargetSpec {
     /// stands for one slot of its own for each opponent of the controller (CR 601.2c, 115.1), at most one target each, in seat order. It is not valid inside a mode (a modal slot reads a `max` above 1 as a range). The slot for an opponent
     /// is asked about `Query::slot_opponent` (as is the opponent who chooses a slot of an opponent's choice,
     /// `TargetSpec::opponent_chooses`), and an opponent who has left the game keeps their slot, with nothing to
-    /// choose, so the others keep their places (CR 800.4a).
+    /// choose, so the others keep their places (CR 800.4a). Which opponent each target is for is kept with the item
+    /// (`StackItem::slot_players`). "Opponent" is its controller's now (CR 109.5; Commandeer's and Hive Mind's rulings): on a copy another
+    /// player controls, or a spell taken over, a target that was for that player is illegal, and it may be changed to one for an opponent
+    /// who has none (CR 115.7d-e).
     pub const EACH_OPPONENT: u32 = u32::MAX - 2;
+
+    /// A `max` of this is "for each player, up to one target ..." or "for each player, target ...", as `EACH_OPPONENT` is for each
+    /// opponent: a slot for its controller first, then one for each other player in seat order. Its filter asks `Query::slot_opponent` for
+    /// the player too. Never written as a slot of "you" and one of each opponent, which a copy another player controls would read as
+    /// its own controller's (CR 707.10, 109.5). Unexplained Absence, Vaevictis Asmadi, the Dire and Turf War print it.
+    pub const EACH_PLAYER: u32 = u32::MAX - 4;
+
+    /// Whether the slot stands for one of its own for each opponent or each player (`EACH_OPPONENT`, `EACH_PLAYER`).
+    pub const fn is_for_each(&self) -> bool {
+        self.max == TargetSpec::EACH_OPPONENT || self.max == TargetSpec::EACH_PLAYER
+    }
 
     /// A bound of `if_paid` that is this is the slot's own `min` or `max` and one more for each time the spell was kicked:
     /// "choose another target for each time this spell was kicked" (CR 702.33d, 601.2c, `another_for_each_kick`).
