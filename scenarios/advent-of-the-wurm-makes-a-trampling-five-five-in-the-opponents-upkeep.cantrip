@@ -1,0 +1,33 @@
+# Advent of the Wurm: "Create a 5/5 green Wurm creature token with trample." An instant, cast in Bot2's upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Advent of the Wurm
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Advent of the Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Step = Upkeep
+
+[Expect]
+Bot1.Battlefield.Wurm Token.Power = 5
+Bot1.Battlefield.Wurm Token.Toughness = 5
+Bot1.Battlefield.Wurm Token.Colors = Green
+Bot1.Battlefield.Wurm Token.Subtypes = Wurm
+Bot1.Battlefield.Wurm Token.Keywords = Trample
+Bot2.Battlefield.Count = 0

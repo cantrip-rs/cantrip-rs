@@ -1,0 +1,6 @@
+{
+  "name": "Advent of the Wurm",
+  "manaCost": "{1}{G}{G}{W}",
+  "type": "Instant",
+  "oracleText": "Create a 5/5 green Wurm creature token with trample."
+}
