@@ -1,0 +1,36 @@
+# Its controller has hexproof: the opponent can't target that player, but can still target the controller's creature (CR
+# 702.11c).
+[Bot1 Deck]
+Aegis of the Gods
+Black Lotus
+Lightning Bolt
+Island x20
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Aegis of the Gods.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aegis of the Gods.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aegis of the Gods.Types = Enchantment; Creature
+? Bot1.Battlefield.Aegis of the Gods.Subtypes = Human; Soldier
+? Bot1.Battlefield.Aegis of the Gods.Power = 2
+? Bot1.Battlefield.Aegis of the Gods.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Aegis of the Gods)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Aegis of the Gods = (absent)
+[T4 Bot2.Main1]
+? Bot1.Life = 20
+[Expect]
+Bot1.Graveyard = Aegis of the Gods; Black Lotus

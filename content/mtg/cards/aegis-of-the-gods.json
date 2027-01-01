@@ -1,0 +1,8 @@
+{
+  "name": "Aegis of the Gods",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment Creature — Human Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "You have hexproof. (You can't be the target of spells or abilities your opponents control.)"
+}
