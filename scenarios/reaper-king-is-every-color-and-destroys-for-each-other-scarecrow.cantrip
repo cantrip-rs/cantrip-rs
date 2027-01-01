@@ -1,0 +1,78 @@
+# Reaper King paid with ten colorless mana is still all five colors with mana value 10 (rulings 2008-05-01). Another
+# Scarecrow of Bot1's entering destroys Bot2's Island and gets +1/+1; Bot2's own Scarecrow, entering earlier, triggers
+# nothing and stays its printed size.
+
+[Bot1 Deck]
+Mox Pearl
+Sol Ring
+Sol Ring
+Sol Ring
+Sol Ring
+Sol Ring
+Reaper King
+Field Creeper
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Field Creeper
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring#3.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring#4.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Sol Ring#3.Activate
+Bot1.Battlefield.Sol Ring#4.Activate
+Bot1.Battlefield.Sol Ring#5.Activate
+Bot1.Hand.Reaper King.Cast
+Bot1.Modes(1; 2; 3; 4; 5)
+? Stack.Reaper King.ManaValue = 10
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Field Creeper.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Field Creeper.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Hand.Field Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Reaper King.Colors = Black; Blue; Green; Red; White
+Bot1.Battlefield.Reaper King.Power = 6
+Bot1.Battlefield.Field Creeper.Power = 3
+Bot1.Battlefield.Field Creeper.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Island = (absent)
+Bot2.Graveyard = Island; Black Lotus

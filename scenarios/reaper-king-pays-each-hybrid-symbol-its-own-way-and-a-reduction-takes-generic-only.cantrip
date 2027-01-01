@@ -1,0 +1,44 @@
+# Reaper King under Helm of Awakening (rulings 2008-05-01): {2/W} paid as {2} and the other four symbols each with their color.
+# The reduction takes one of that {2}, so five Moxen pay {1}{U}{B}{R}{G}. Four Moxen with no Mox Pearl do not: paid all in
+# colors there is no generic mana to reduce.
+
+[Bot1 Deck]
+Black Lotus
+Helm of Awakening
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Reaper King
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Helm of Awakening.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Reaper King.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Reaper King.Cast
+Bot1.Modes(1)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Reaper King.Colors = Black; Blue; Green; Red; White
