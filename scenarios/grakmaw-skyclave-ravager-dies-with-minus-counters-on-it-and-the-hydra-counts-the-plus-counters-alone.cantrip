@@ -1,0 +1,33 @@
+# Grakmaw enters with three +1/+1 counters. Puncture Blast (wither) puts three -1/-1 counters on it, and it dies with both kinds on it
+# (CR 704.3). X is the number of +1/+1 counters alone: the Hydra is 3/3, not 6/6 (CR 122.1, 608.2h).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Grakmaw, Skyclave Ravager
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Puncture Blast
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grakmaw, Skyclave Ravager.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Puncture Blast.Cast(Bot1.Battlefield.Grakmaw, Skyclave Ravager)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Grakmaw, Skyclave Ravager
+Bot1.Battlefield.Hydra Token.Power = 3
+Bot1.Battlefield.Hydra Token.Toughness = 3
