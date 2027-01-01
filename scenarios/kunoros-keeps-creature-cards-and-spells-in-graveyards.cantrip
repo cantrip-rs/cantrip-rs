@@ -1,0 +1,71 @@
+# A creature card in a graveyard can't be reanimated, by Kunoros's controller or the opponent, and neither casts a spell from a
+# graveyard (CR 101.2, 601.3).
+[Bot1 Deck]
+Kunoros, Hound of Athreos
+Faithless Looting
+Black Lotus
+Mox Pearl
+Mox Jet
+Reanimate
+Mountain
+Grizzly Bears
+Island
+Mountain
+Mountain x20
+[Bot2 Deck]
+Mountain
+Swamp
+Faithless Looting
+Memnite
+Reanimate
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Kunoros, Hound of Athreos.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Grizzly Bears; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kunoros, Hound of Athreos.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kunoros, Hound of Athreos.Supertypes = Legendary
+? Bot1.Battlefield.Kunoros, Hound of Athreos.Subtypes = Dog
+? Bot1.Battlefield.Kunoros, Hound of Athreos.Power = 3
+? Bot1.Battlefield.Kunoros, Hound of Athreos.Toughness = 3
+? Bot1.Battlefield.Kunoros, Hound of Athreos.Keywords = Lifelink; Menace; Vigilance
+? Bot1.Battlefield.Kunoros, Hound of Athreos.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Faithless Looting.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears = (absent)
+[T4 Bot2.Main1]
+! Bot2.Graveyard.Faithless Looting.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Reanimate.Cast(Bot2.Graveyard.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite = (absent)
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard = Reanimate; Faithless Looting; Island; Memnite
