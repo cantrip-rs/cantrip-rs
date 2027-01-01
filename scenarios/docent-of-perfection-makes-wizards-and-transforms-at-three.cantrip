@@ -1,0 +1,85 @@
+# Each instant or sorcery Bot1 casts makes a Human Wizard; with the third Wizard Docent of Perfection transforms into Final
+# Iteration, whose Wizards get +2/+1 and flying (Bot2's Vedalken Aethermage, a Wizard, does not) and which goes on making them; Bot1's Vedalken Aethermage,
+# which Docent didn't make, gets the bonus too.
+[Bot1 Deck]
+Docent of Perfection
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Vedalken Aethermage
+Mountain x20
+
+[Bot2 Deck]
+Vedalken Aethermage
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Docent of Perfection.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Vedalken Aethermage.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Docent of Perfection.Power = 5
+? Bot1.Battlefield.Human Wizard Token#1.Power = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Final Iteration.Power = 6
+? Bot1.Battlefield.Human Wizard Token#1.Power = 3
+? Bot1.Battlefield.Human Wizard Token#1.Toughness = 2
+? Bot1.Battlefield.Human Wizard Token#1.Keywords = Flying
+? Bot2.Battlefield.Vedalken Aethermage.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vedalken Aethermage.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Wizard Token#4.Power = 3
+Bot1.Battlefield.Vedalken Aethermage.Power = 3
+Bot2.Life = 8

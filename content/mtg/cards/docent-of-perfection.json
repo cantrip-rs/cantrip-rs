@@ -1,0 +1,21 @@
+{
+  "name": "Docent of Perfection",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Insect Horror",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cast an instant or sorcery spell, create a 1/1 blue Human Wizard creature token. Then if you control three or more Wizards, transform this creature.",
+  "keywords": [
+    "Flying"
+  ],
+  "backFace": {
+    "name": "Final Iteration",
+    "type": "Creature — Eldrazi Insect",
+    "power": 6,
+    "toughness": 5,
+    "oracleText": "Flying\nWizards you control get +2/+1 and have flying.\nWhenever you cast an instant or sorcery spell, create a 1/1 blue Human Wizard creature token.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}
