@@ -144,7 +144,7 @@ static ARTIFACT_ANIMATOR: CardDef = CardDef {
     ..CardDef::BLANK
 };
 fn protection_mana_value(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protection_mana_values = ManaValueSet::at_least(3);
+    chars.protect_rarely(|rare| rare.mana_values = ManaValueSet::at_least(3));
 }
 static VALUE_PROTECTED: CardDef = CardDef {
     name: "Attachment mana value protected host",

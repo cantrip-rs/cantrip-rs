@@ -579,11 +579,13 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   "protection from [color]" (`CardDef::protection`, White Knight) and a basic landwalk (`Keyword::Islandwalk` ...,
   702.14: Bog Wraith's swampwalk to Magical Hack's plainswalk); an ability another permanent grants reads the word through
   its source's text instead (Lord of Atlantis's islandwalk). Protection (702.16) is a set of qualities on `Chars`: colors,
-  numbers of colors (`protection_color_counts`: colorless, monocolored, multicolored), card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons),
-  creatures without a type (`protection_creatures_without`: Harbinger of Spring's non-Spirit creatures), mana values
-  (`protection_mana_values`, a `ManaValueSet`: Mistmeadow Skulk's 3 or greater), players, colored spells and everything; `Chars::protected_from_by` judges a
+  numbers of colors (`protection_color_counts`: colorless, monocolored, multicolored), card types, creature types (`RareProtections::subtypes`: Baneslayer Angel's Demons and Dragons),
+  creatures without a type (`RareProtections::creatures_without`: Harbinger of Spring's non-Spirit creatures), mana values
+  (`RareProtections::mana_values`, a `ManaValueSet`: Mistmeadow Skulk's 3 or greater), players, colored spells and everything; `Chars::protected_from_by` judges a
   source against them for targeting, damage, blocking and attaching, reading the source's mana value (a closure, worked out only
   when the protection reads it) at each of those sites. Protection from snow (`protection_snow`: Ronom Hulk) reads its supertypes.
+  The qualities that take a whole set to hold, which few objects have, are kept together as one four-byte `RareKey` (`Chars::protection_rare`),
+  since every row of last known information carries them and a copy of the state copies every row.
   Protection from spells of a card type (`protection_spell_types`: Devoted Caretaker) is asked of a source that is a spell only.
   Protection from permanents with corruption counters on them (`protection_corrupted`: Geyadrone Dihada) reads `Chars::corrupted`,
   a fact of the object that the layers fill in from its counters, so that it is kept as last known information too; protection from

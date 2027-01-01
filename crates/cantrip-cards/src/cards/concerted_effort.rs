@@ -31,14 +31,15 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         let chars = g.chars(id);
         colors = ColorSet(colors.0 | chars.protection_colors().0);
         types = TypeSet(types.0 | chars.protection_card_types().0);
-        subtypes = subtypes.union(chars.protection_subtypes);
-        without = without.union(chars.protection_creatures_without);
-        creatures_of = creatures_of.union(chars.protection_creatures_of);
+        let rare = chars.rare_protections();
+        subtypes = subtypes.union(rare.subtypes);
+        without = without.union(rare.creatures_without);
+        creatures_of = creatures_of.union(rare.creatures_of);
         players |= chars.protection_players;
         color_counts = color_counts.union(chars.protection_color_counts);
         colored_spells |= chars.protection_colored_spells;
         everything |= chars.protection_everything;
-        mana_values = mana_values.union(chars.protection_mana_values);
+        mana_values = mana_values.union(rare.mana_values);
     }
     // `Chars` has come to hold protection from snow (Ronom Hulk), from permanents with
     // corruption counters on them (Geyadrone Dihada, made a creature) and from Ring-bearers (a Wraith beside Lord of the Nazgûl) too.

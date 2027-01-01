@@ -1104,28 +1104,28 @@ impl StateDump {
                         d.list(&format!("{key}.ProtectionFrom"), colors, true);
                     }
                     // Its protection from creature types (CR 702.16a), as the types' words: `Demon; Dragon`.
-                    if !c.protection_subtypes.is_empty() {
-                        let mut types: Vec<String> = c.protection_subtypes.iter().map(|s| s.name().to_string()).collect();
+                    if !c.rare_protections().subtypes.is_empty() {
+                        let mut types: Vec<String> = c.rare_protections().subtypes.iter().map(|s| s.name().to_string()).collect();
                         types.sort();
                         d.list(&format!("{key}.ProtectionFromSubtypes"), types, true);
                     }
                     // Its protection from creatures without a creature type (CR 702.16a), as the types' words: `Spirit`.
-                    if !c.protection_creatures_without.is_empty() {
-                        let mut types: Vec<String> = c.protection_creatures_without.iter().map(|s| s.name().to_string()).collect();
+                    if !c.rare_protections().creatures_without.is_empty() {
+                        let mut types: Vec<String> = c.rare_protections().creatures_without.iter().map(|s| s.name().to_string()).collect();
                         types.sort();
                         d.list(&format!("{key}.ProtectionFromCreaturesWithout"), types, true);
                     }
                     // Its protection from creatures of a creature type (CR 702.16a), as the types' words: `Soldier`.
-                    if !c.protection_creatures_of.is_empty() {
-                        let mut types: Vec<String> = c.protection_creatures_of.iter().map(|s| s.name().to_string()).collect();
+                    if !c.rare_protections().creatures_of.is_empty() {
+                        let mut types: Vec<String> = c.rare_protections().creatures_of.iter().map(|s| s.name().to_string()).collect();
                         types.sort();
                         d.list(&format!("{key}.ProtectionFromCreaturesOf"), types, true);
                     }
                     // Its protection from mana values (CR 702.16a): the least of "mana value N or greater", else the set in words.
-                    if let Some(least) = c.protection_mana_values.and_greater() {
+                    if let Some(least) = c.rare_protections().mana_values.and_greater() {
                         d.set(format!("{key}.ProtectionFromManaValue"), least);
-                    } else if !c.protection_mana_values.is_empty() {
-                        d.list(&format!("{key}.ProtectionFromManaValue"), c.protection_mana_values.phrases(), true);
+                    } else if !c.rare_protections().mana_values.is_empty() {
+                        d.list(&format!("{key}.ProtectionFromManaValue"), c.rare_protections().mana_values.phrases(), true);
                     }
                     // Its protection from spells that are one or more colors (CR 702.16a), printed or granted.
                     if c.protection_colored_spells {

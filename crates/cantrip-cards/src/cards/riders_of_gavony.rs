@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 /// type is chosen (it entered with its abilities lost, CR 614.12).
 fn human_protection_from_chosen_type(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     if let Some(chosen) = view.state().chosen_subtype(view.linked_to(source)) {
-        chars.protection_creatures_of = chars.protection_creatures_of.with(chosen);
+        chars.protect_rarely(|rare| rare.creatures_of = rare.creatures_of.with(chosen));
     }
 }
 

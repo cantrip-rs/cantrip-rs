@@ -1702,9 +1702,9 @@ impl<'a> Projector<'a> {
                     EffectKind::Protection(colors) => given.protection = ColorSet(given.protection.0 | colors.0),
                     EffectKind::ProtectionFromColorCounts(counts) => given.protection_color_counts = given.protection_color_counts.union(counts),
                     EffectKind::ProtectionFromTypes(types) => given.protection_types = TypeSet(given.protection_types.0 | types.0),
-                    EffectKind::ProtectionFromSubtype(t) => given.protection_subtypes = given.protection_subtypes.with(t),
-                    EffectKind::ProtectionFromCreaturesWithout(t) => given.protection_creatures_without = given.protection_creatures_without.with(t),
-                    EffectKind::ProtectionFromCreaturesOf(t) => given.protection_creatures_of = given.protection_creatures_of.with(t),
+                    EffectKind::ProtectionFromSubtype(t) => given.protect_rarely(|rare| rare.subtypes = rare.subtypes.with(t)),
+                    EffectKind::ProtectionFromCreaturesWithout(t) => given.protect_rarely(|rare| rare.creatures_without = rare.creatures_without.with(t)),
+                    EffectKind::ProtectionFromCreaturesOf(t) => given.protect_rarely(|rare| rare.creatures_of = rare.creatures_of.with(t)),
                     EffectKind::ProtectionFromManaValues(values) => given.protect_from_mana_values(values),
                     EffectKind::ProtectionFromColoredSpells => given.protection_colored_spells = true,
                     EffectKind::ProtectionFromSpellTypes(types) => given.protection_spell_types = TypeSet(given.protection_spell_types.0 | types.0),
@@ -2678,10 +2678,10 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
         }
     }));
     // A creature type keeps its capital, as printed: "from Dragons", "from Elves".
-    words.extend(c.protection_subtypes.iter().map(|t| crate::text::plural(t.name())));
-    words.extend(c.protection_creatures_without.iter().map(|t| format!("non-{} creatures", t.name())));
-    words.extend(c.protection_creatures_of.iter().map(|t| format!("{} creatures", t.name())));
-    words.extend(c.protection_mana_values.phrases());
+    words.extend(c.rare_protections().subtypes.iter().map(|t| crate::text::plural(t.name())));
+    words.extend(c.rare_protections().creatures_without.iter().map(|t| format!("non-{} creatures", t.name())));
+    words.extend(c.rare_protections().creatures_of.iter().map(|t| format!("{} creatures", t.name())));
+    words.extend(c.rare_protections().mana_values.phrases());
     if let Some(name) = c.protection_name {
         words.push(format!("the card name {name}"));
     }
@@ -3787,21 +3787,21 @@ mod tests {
         let game = cantrip_engine::Game::new(cards, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
         let id = game.state.zone(Zone::library(PlayerId(0)))[0];
         let mut c = game.chars(id);
-        c.protection_subtypes = SubtypeSet::of(&[Subtype::Dragon]);
+        c.protect_rarely(|rare| rare.subtypes = SubtypeSet::of(&[Subtype::Dragon]));
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from Dragons"));
-        c.protection_subtypes = SubtypeSet::of(&[Subtype::Elf, Subtype::Dragon]);
-        c.protection_mana_values = ManaValueSet::at_least(3);
+        c.protect_rarely(|rare| rare.subtypes = SubtypeSet::of(&[Subtype::Elf, Subtype::Dragon]));
+        c.protect_rarely(|rare| rare.mana_values = ManaValueSet::at_least(3));
         let text = protection_words(&c, &[]).expect("protection");
         assert!(text.contains("Dragons") && text.contains("Elves") && text.ends_with("and from mana value 3 or greater"), "{text}");
-        c.protection_subtypes = SubtypeSet::NONE;
+        c.protect_rarely(|rare| rare.subtypes = SubtypeSet::NONE);
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from mana value 3 or greater"));
-        c.protection_mana_values = ManaValueSet::NONE;
-        c.protection_creatures_without = SubtypeSet::of(&[Subtype::Spirit]);
+        c.protect_rarely(|rare| rare.mana_values = ManaValueSet::NONE);
+        c.protect_rarely(|rare| rare.creatures_without = SubtypeSet::of(&[Subtype::Spirit]));
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from non-Spirit creatures"));
-        c.protection_creatures_without = SubtypeSet::NONE;
-        c.protection_creatures_of = SubtypeSet::of(&[Subtype::Zombie]);
+        c.protect_rarely(|rare| rare.creatures_without = SubtypeSet::NONE);
+        c.protect_rarely(|rare| rare.creatures_of = SubtypeSet::of(&[Subtype::Zombie]));
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from Zombie creatures"));
-        c.protection_creatures_of = SubtypeSet::NONE;
+        c.protect_rarely(|rare| rare.creatures_of = SubtypeSet::NONE);
         c.protection_snow = true;
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from snow"));
         c.protection_snow = false;

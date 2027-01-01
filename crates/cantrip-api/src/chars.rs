@@ -67,19 +67,9 @@ pub struct Chars {
     pub protection_players: u8,
     /// Protection from objects of these card types (CR 702.16a): "protection from creatures", "protection from instants".
     pub protection_types: TypeSet,
-    /// Protection from objects with any of these subtypes (CR 702.16a): "protection from Demons and from Dragons", a source
-    /// that is a creature of one of those types.
-    pub protection_subtypes: SubtypeSet,
-    /// Protection from creatures that lack a subtype (CR 702.16a), one instance for each subtype here: "protection from non-Spirit
-    /// creatures". An instance covers a source that is a creature and doesn't have its subtype.
-    pub protection_creatures_without: SubtypeSet,
-    /// Protection from creatures that have a subtype (CR 702.16a), one instance for each subtype here: "protection from creatures of
-    /// the chosen type". A source with the subtype that is no creature (a Kindred card) is not covered, as `protection_subtypes` covers it.
-    pub protection_creatures_of: SubtypeSet,
-    /// Protection from objects with any of these mana values (CR 702.16a, 202.3): "protection from mana value 3 or greater",
-    /// "from each mana value of the chosen quality" (odd or even), "from each mana value other than the chosen number", "from each
-    /// mana value among artifacts you control".
-    pub protection_mana_values: ManaValueSet,
+    /// Protection from subtypes, from creatures with or without one and from mana values (CR 702.16a), which few
+    /// objects have: read through `rare_protections`, given through `protect_rarely`.
+    pub protection_rare: RareKey<RareProtections>,
     /// It is a spell on the stack (CR 112.1), not a card or a permanent: what "protection from spells" is about.
     pub spell: bool,
     /// Protection from spells that are one or more colors (CR 702.16a): Emrakul, the Aeons Torn.
@@ -502,10 +492,7 @@ impl Chars {
         protection_color_counts: ColorCounts::NONE,
         protection_players: 0,
         protection_types: TypeSet::NONE,
-        protection_subtypes: SubtypeSet::NONE,
-        protection_creatures_without: SubtypeSet::NONE,
-        protection_creatures_of: SubtypeSet::NONE,
-        protection_mana_values: ManaValueSet::NONE,
+        protection_rare: RareKey::NONE,
         spell: false,
         protection_colored_spells: false,
         protection_spell_types: TypeSet::NONE,
@@ -569,10 +556,7 @@ impl Chars {
         self.protection_color_counts = last.protection_color_counts;
         self.protection_players = last.protection_players;
         self.protection_types = last.protection_types;
-        self.protection_subtypes = last.protection_subtypes;
-        self.protection_creatures_without = last.protection_creatures_without;
-        self.protection_creatures_of = last.protection_creatures_of;
-        self.protection_mana_values = last.protection_mana_values;
+        self.protection_rare = last.protection_rare;
         self.spell = last.spell;
         self.protection_colored_spells = last.protection_colored_spells;
         self.protection_spell_types = last.protection_spell_types;
@@ -651,10 +635,7 @@ impl Chars {
             || !self.protection_color_counts.is_empty()
             || self.protection_name.is_some()
             || self.protection_types != TypeSet::NONE
-            || self.protection_subtypes != SubtypeSet::NONE
-            || !self.protection_creatures_without.is_empty()
-            || !self.protection_creatures_of.is_empty()
-            || !self.protection_mana_values.is_empty()
+            || !self.protection_rare.is_none()
             || self.protection_colored_spells
             || self.protection_spell_types != TypeSet::NONE
             || self.protection_snow
@@ -684,16 +665,34 @@ impl Chars {
             || self.protection_color_counts.has(source.colors)
             || self.protection_name.is_some_and(|name| source.is_named(name))
             || types.0 & source.types.0 != 0
-            || self.protection_subtypes.intersects(source.subtypes)
-            || (source.is(CardType::Creature) && !self.protection_creatures_without.minus(source.subtypes).is_empty())
-            || (source.is(CardType::Creature) && self.protection_creatures_of.intersects(source.subtypes))
-            || (!self.protection_mana_values.is_empty() && self.protection_mana_values.has(mana_value()))
+            || (!self.protection_rare.is_none() && self.rare_protections_cover(source, mana_value))
             || (self.protection_colored_spells && source.spell && !source.colors.is_empty())
             || (source.spell && source.types.0 & self.protection_spell_types.0 != 0)
             || (self.protection_snow && source.supertypes.snow)
             || (self.protection_corrupted && source.corrupted)
             || (self.protection_ring_bearers && source.ring_bearer)
             || (self.protection_spells && source.spell)
+    }
+
+    /// Whether one of its rare protections covers `source` (CR 702.16a).
+    fn rare_protections_cover(&self, source: &Chars, mana_value: impl FnOnce() -> u32) -> bool {
+        let rare = self.rare_protections();
+        rare.subtypes.intersects(source.subtypes)
+            || (source.is(CardType::Creature) && !rare.creatures_without.minus(source.subtypes).is_empty())
+            || (source.is(CardType::Creature) && rare.creatures_of.intersects(source.subtypes))
+            || (!rare.mana_values.is_empty() && rare.mana_values.has(mana_value()))
+    }
+
+    /// Its protections from subtypes, from creatures with or without one and from mana values (CR 702.16a).
+    pub fn rare_protections(&self) -> RareProtections {
+        self.protection_rare.get()
+    }
+
+    /// Changes its rare protections as `change` does (CR 702.16a, layer 6): each instance adds to what is there (CR 702.16j).
+    pub fn protect_rarely(&mut self, change: impl FnOnce(&mut RareProtections)) {
+        let mut rare = self.rare_protections();
+        change(&mut rare);
+        self.protection_rare = RareKey::of(rare);
     }
 
     /// Whether its protection covers a source with these characteristics controlled by `controller` (CR 702.16a):
@@ -708,6 +707,7 @@ impl Chars {
     pub fn protections_from(&self, source: &Chars, mana_value: u32, controller: PlayerId) -> Vec<ProtectionQuality> {
         use ProtectionQuality as Q;
         let mut from = Vec::new();
+        let rare = self.rare_protections();
         let mut covers = |covers: bool, quality: Q| {
             if covers {
                 from.push(quality);
@@ -729,18 +729,18 @@ impl Chars {
         for t in CardType::ALL {
             covers(types.has(t) && source.types.has(t), Q::Type(t as u8));
         }
-        for s in self.protection_subtypes.iter() {
+        for s in rare.subtypes.iter() {
             covers(source.subtypes.has(s), Q::Subtype(s));
         }
         if source.is(CardType::Creature) {
-            for s in self.protection_creatures_without.minus(source.subtypes).iter() {
+            for s in rare.creatures_without.minus(source.subtypes).iter() {
                 covers(true, Q::CreaturesWithout(s));
             }
-            for s in self.protection_creatures_of.iter() {
+            for s in rare.creatures_of.iter() {
                 covers(source.subtypes.has(s), Q::CreaturesOf(s));
             }
         }
-        covers(!self.protection_mana_values.is_empty() && self.protection_mana_values.has(mana_value), Q::ManaValue);
+        covers(!rare.mana_values.is_empty() && rare.mana_values.has(mana_value), Q::ManaValue);
         covers(self.protection_colored_spells && source.spell && !source.colors.is_empty(), Q::ColoredSpells);
         for t in CardType::ALL {
             covers(source.spell && self.protection_spell_types.has(t) && source.types.has(t), Q::SpellType(t as u8));
@@ -785,7 +785,7 @@ impl Chars {
     /// Protection from each mana value in `values` (CR 702.16a, 202.3, layer 6), beside any it has (CR 702.16j): together the
     /// instances cover what any of them does.
     pub fn protect_from_mana_values(&mut self, values: ManaValueSet) {
-        self.protection_mana_values = self.protection_mana_values.union(values);
+        self.protect_rarely(|rare| rare.mana_values = rare.mana_values.union(values));
     }
 
     /// "Loses all abilities" (CR 613.1f): every ability it has now goes, keywords, protections and "hexproof from"
@@ -803,10 +803,7 @@ impl Chars {
         self.protection_color_counts = ColorCounts::NONE;
         self.protection_players = 0;
         self.protection_types = TypeSet::NONE;
-        self.protection_subtypes = SubtypeSet::NONE;
-        self.protection_creatures_without = SubtypeSet::NONE;
-        self.protection_creatures_of = SubtypeSet::NONE;
-        self.protection_mana_values = ManaValueSet::NONE;
+        self.protection_rare = RareKey::NONE;
         self.protection_colored_spells = false;
         self.protection_spell_types = TypeSet::NONE;
         self.protection_snow = false;

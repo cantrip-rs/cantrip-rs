@@ -2092,10 +2092,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         protection_color_counts: ColorCounts::NONE,
         protection_players: 0,
         protection_types: TypeSet::NONE,
-        protection_subtypes: SubtypeSet::NONE,
-        protection_creatures_without: SubtypeSet::NONE,
-        protection_creatures_of: SubtypeSet::NONE,
-        protection_mana_values: ManaValueSet::NONE,
+        protection_rare: RareKey::NONE,
         protection_name: None,
         spell: false,
         protection_colored_spells: false,
@@ -3600,10 +3597,10 @@ fn fields(c: &Chars) -> [(&'static str, Field); 26] {
         ("protection sparing Auras", Field::Bits(c.protection_spared.bits())),
         ("protection sparing what is attached", Field::Greatest(c.protection_spared.moments())),
         ("protection from types", bits(c.protection_types.0.into())),
-        ("protection from subtypes", Field::Bits(c.protection_subtypes.0.to_vec())),
-        ("protection from creatures without", Field::Bits(c.protection_creatures_without.0.to_vec())),
-        ("protection from creatures of", Field::Bits(c.protection_creatures_of.0.to_vec())),
-        ("protection from mana values", bits(c.protection_mana_values.bits())),
+        ("protection from subtypes", Field::Bits(c.rare_protections().subtypes.0.to_vec())),
+        ("protection from creatures without", Field::Bits(c.rare_protections().creatures_without.0.to_vec())),
+        ("protection from creatures of", Field::Bits(c.rare_protections().creatures_of.0.to_vec())),
+        ("protection from mana values", bits(c.rare_protections().mana_values.bits())),
         // The card name (CR 702.16a) as a hash.
         ("protection from players, snow, corruption, Ring-bearers and a name", Field::Bits(vec![u64::from(c.protection_players) | u64::from(c.protection_snow) << 8 | u64::from(c.protection_corrupted) << 9 | u64::from(c.protection_ring_bearers) << 10, name_bits(c.protection_name)])),
         ("hexproof from", bits(c.hexproof_from.0.into())),
@@ -3758,10 +3755,10 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protect_sparing(ColorSet::NONE, TypeSet::of(&[CardType::Enchantment]), Spares::Auras));
     vary(&|c| c.protect_sparing(ColorSet::of(Color::Green), TypeSet::NONE, Spares::Already { since: 7, controller: PlayerId(1) }));
     vary(&|c| c.protection_types = TypeSet::of(&[CardType::Creature]));
-    vary(&|c| c.protection_subtypes = SubtypeSet::of(&[Subtype::Demon]));
-    vary(&|c| c.protection_creatures_without = SubtypeSet::of(&[Subtype::Demon]));
-    vary(&|c| c.protection_creatures_of = SubtypeSet::of(&[Subtype::Demon]));
-    vary(&|c| c.protection_mana_values = ManaValueSet::at_least(3));
+    vary(&|c| c.protect_rarely(|rare| rare.subtypes = SubtypeSet::of(&[Subtype::Demon])));
+    vary(&|c| c.protect_rarely(|rare| rare.creatures_without = SubtypeSet::of(&[Subtype::Demon])));
+    vary(&|c| c.protect_rarely(|rare| rare.creatures_of = SubtypeSet::of(&[Subtype::Demon])));
+    vary(&|c| c.protect_rarely(|rare| rare.mana_values = ManaValueSet::at_least(3)));
     vary(&|c| c.protection_name = Some("Another Name"));
     vary(&|c| c.protection_players = 0b10);
     vary(&|c| c.hexproof_from = HexproofFrom(1));
@@ -4623,9 +4620,9 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::Protection(colors)) => chars.protection = ColorSet(chars.protection.0 | colors.0),
             (Layer::Ability, EffectKind::ProtectionFromColorCounts(counts)) => chars.protection_color_counts = chars.protection_color_counts.union(counts),
             (Layer::Ability, EffectKind::ProtectionFromTypes(types)) => chars.protection_types = TypeSet(chars.protection_types.0 | types.0),
-            (Layer::Ability, EffectKind::ProtectionFromSubtype(t)) => chars.protection_subtypes = chars.protection_subtypes.with(t),
-            (Layer::Ability, EffectKind::ProtectionFromCreaturesWithout(t)) => chars.protection_creatures_without = chars.protection_creatures_without.with(t),
-            (Layer::Ability, EffectKind::ProtectionFromCreaturesOf(t)) => chars.protection_creatures_of = chars.protection_creatures_of.with(t),
+            (Layer::Ability, EffectKind::ProtectionFromSubtype(t)) => chars.protect_rarely(|rare| rare.subtypes = rare.subtypes.with(t)),
+            (Layer::Ability, EffectKind::ProtectionFromCreaturesWithout(t)) => chars.protect_rarely(|rare| rare.creatures_without = rare.creatures_without.with(t)),
+            (Layer::Ability, EffectKind::ProtectionFromCreaturesOf(t)) => chars.protect_rarely(|rare| rare.creatures_of = rare.creatures_of.with(t)),
             (Layer::Ability, EffectKind::ProtectionFromManaValues(values)) => chars.protect_from_mana_values(values),
             (Layer::Ability, EffectKind::ProtectionFromColoredSpells) => chars.protection_colored_spells = true,
             (Layer::Ability, EffectKind::ProtectionFromSpellTypes(types)) => chars.protection_spell_types = TypeSet(chars.protection_spell_types.0 | types.0),
@@ -4967,7 +4964,7 @@ pub fn targeting_readers(cards: &'static CardTable, state: &GameState, log: &[Re
 /// protection from mana values (CR 702.16a) is on the battlefield. The X announced for a spell with {X} in its mana cost is then
 /// part of what makes a target legal (CR 202.3e, 601.2b-c). No `TargetingRuleKind::Forbid` reads a mana value.
 pub fn targeting_reads_mana_value(cards: &CardTable, state: &GameState, log: &[Record]) -> bool {
-    let reads = |c: &Chars| !c.protection_mana_values.is_empty();
+    let reads = |c: &Chars| !c.rare_protections().mana_values.is_empty();
     state.battlefield().iter().any(|&id| reads(&chars(cards, state, log, id)))
         || state.battlefield().iter().any(|&id| gives_players_abilities(cards, state, id))
             && state.seats().any(|p| player_static_protection(cards, state, log, p).is_some_and(|given| reads(&given)))
@@ -5443,10 +5440,7 @@ mod tests {
             protection_color_counts: ColorCounts::NONE,
             protection_players: 0,
             protection_types: TypeSet::NONE,
-            protection_subtypes: SubtypeSet::NONE,
-            protection_creatures_without: SubtypeSet::NONE,
-            protection_creatures_of: SubtypeSet::NONE,
-            protection_mana_values: ManaValueSet::NONE,
+            protection_rare: RareKey::NONE,
             protection_name: None,
             spell: false,
             protection_colored_spells: false,

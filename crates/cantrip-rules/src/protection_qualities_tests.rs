@@ -12,11 +12,11 @@ fn itself(_: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -
 }
 
 fn from_dragons(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protection_subtypes = chars.protection_subtypes.with(Subtype::Dragon);
+    chars.protect_rarely(|rare| rare.subtypes = rare.subtypes.with(Subtype::Dragon));
 }
 
 fn from_mana_value_three_or_more(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protection_mana_values = ManaValueSet::at_least(3);
+    chars.protect_rarely(|rare| rare.mana_values = ManaValueSet::at_least(3));
 }
 
 const DRAGON_WARDED_STATICS: &[StaticDef] = &[static_ability(Layer::Ability, itself, from_dragons, "Protection from Dragons")];
@@ -127,7 +127,7 @@ fn a_dragon_equipment_can_not_equip_a_creature_with_protection_from_dragons_but_
     let plain = put(&mut game, &PLAIN_EQUIPMENT, 1);
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
-    assert!(q.chars(host).protection_subtypes.has(Subtype::Dragon));
+    assert!(q.chars(host).rare_protections().subtypes.has(Subtype::Dragon));
     assert!(!crate::attach::host_allows(&cx, dragon, host, true), "a Dragon can't equip it (CR 702.16d)");
     assert!(crate::attach::host_allows(&cx, plain, host, true), "a non-Dragon Equipment can");
 }
@@ -140,7 +140,7 @@ fn an_equipment_of_mana_value_three_can_not_equip_a_creature_with_protection_fro
     let cheap = put(&mut game, &CHEAP_EQUIPMENT, 1);
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
-    assert_eq!(q.chars(host).protection_mana_values, ManaValueSet::at_least(3));
+    assert_eq!(q.chars(host).rare_protections().mana_values, ManaValueSet::at_least(3));
     assert!(!crate::attach::host_allows(&cx, costly, host, true), "mana value 3 is covered (CR 702.16d)");
     assert!(crate::attach::host_allows(&cx, cheap, host, true), "mana value 2 is not");
 }
@@ -179,8 +179,8 @@ fn a_resolved_effect_grants_protection_from_a_subtype_a_mana_value_and_colored_s
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
     let c = q.chars(bear);
-    assert!(c.protection_subtypes.has(Subtype::Dragon) && c.protection_subtypes.has(Subtype::Demon), "each subtype instance adds its own");
-    assert_eq!(c.protection_mana_values, ManaValueSet::at_least(3), "mana value 3 or greater and 5 or greater cover 3 or greater together");
+    assert!(c.rare_protections().subtypes.has(Subtype::Dragon) && c.rare_protections().subtypes.has(Subtype::Demon), "each subtype instance adds its own");
+    assert_eq!(c.rare_protections().mana_values, ManaValueSet::at_least(3), "mana value 3 or greater and 5 or greater cover 3 or greater together");
     assert!(c.protection_colored_spells);
     let judged = |source: ObjectId| q.chars(bear).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1));
     assert!(judged(dragon) && !judged(plain), "a Dragon source is covered");

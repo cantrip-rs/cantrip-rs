@@ -45,9 +45,13 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     }
     chars.protection = ColorSet(chars.protection.0 | theirs.protection_colors().0);
     chars.protection_types = TypeSet(chars.protection_types.0 | theirs.protection_card_types().0);
-    chars.protection_subtypes = chars.protection_subtypes.union(theirs.protection_subtypes);
-    chars.protection_creatures_without = chars.protection_creatures_without.union(theirs.protection_creatures_without);
-    chars.protection_creatures_of = chars.protection_creatures_of.union(theirs.protection_creatures_of);
+    let rare = theirs.rare_protections();
+    chars.protect_rarely(|own| {
+        own.subtypes = own.subtypes.union(rare.subtypes);
+        own.creatures_without = own.creatures_without.union(rare.creatures_without);
+        own.creatures_of = own.creatures_of.union(rare.creatures_of);
+        own.mana_values = own.mana_values.union(rare.mana_values);
+    });
     chars.protection_players |= theirs.protection_players;
     chars.protection_color_counts = chars.protection_color_counts.union(theirs.protection_color_counts);
     chars.protection_colored_spells |= theirs.protection_colored_spells;
@@ -58,7 +62,6 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_spells |= theirs.protection_spells;
     chars.protection_cast_this_turn |= theirs.protection_cast_this_turn;
     chars.protection_everything |= theirs.protection_everything;
-    chars.protect_from_mana_values(theirs.protection_mana_values);
 }
 
 /// "This has flying as long as [a card in exile] has flying. The same is true for first strike, double strike, deathtouch, haste,
@@ -138,11 +141,11 @@ pub const fn from_type<const TYPE: u8>(text: &'static str) -> StaticDef {
 
 /// "Protection from [creature type]" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`, `SUBTYPE` a `Subtype` as
 /// `u16` (`lands::sub`): it can't be the target of, enchanted or equipped by, blocked by, or dealt damage by a source that is
-/// that type (CR 702.16b-e, `Chars::protection_subtypes`). The type is a word of the permanent's own text (CR 612.2). Baneslayer
+/// that type (CR 702.16b-e, `RareProtections::subtypes`). The type is a word of the permanent's own text (CR 612.2). Baneslayer
 /// Angel (Demons, Dragons), Dragonstalker (Dragons) and Grave Bramble (Zombies) print it.
 pub fn from_subtype_apply<const SUBTYPE: u16>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     if let Some(word) = subtype_word(view, source, SUBTYPE) {
-        chars.protection_subtypes = chars.protection_subtypes.with(word);
+        chars.protect_rarely(|rare| rare.subtypes = rare.subtypes.with(word));
     }
 }
 
@@ -153,11 +156,11 @@ pub const fn from_subtype<const SUBTYPE: u16>(text: &'static str) -> StaticDef {
 
 /// "Protection from non-[creature type] creatures" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`, `SUBTYPE` a
 /// `Subtype` as `u16`: it can't be the target of, enchanted or equipped by, blocked by, or dealt damage by a creature that is not
-/// that type (CR 702.16b-e, `Chars::protection_creatures_without`). A source that is no creature is not covered, whatever its
+/// that type (CR 702.16b-e, `RareProtections::creatures_without`). A source that is no creature is not covered, whatever its
 /// types. The type is a word of the permanent's own text (CR 612.2). Harbinger of Spring prints it.
 pub fn from_creatures_without_apply<const SUBTYPE: u16>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     if let Some(word) = subtype_word(view, source, SUBTYPE) {
-        chars.protection_creatures_without = chars.protection_creatures_without.with(word);
+        chars.protect_rarely(|rare| rare.creatures_without = rare.creatures_without.with(word));
     }
 }
 
@@ -204,7 +207,7 @@ pub const fn from_monocolored(text: &'static str) -> StaticDef {
 
 /// "Protection from mana value N or greater" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: it can't be the
 /// target of, enchanted or equipped by, blocked by, or dealt damage by a source whose mana value (CR 202.3) is `LEAST` or more
-/// (CR 702.16b-e, `Chars::protection_mana_values`). Mistmeadow Skulk prints it.
+/// (CR 702.16b-e, `RareProtections::mana_values`). Mistmeadow Skulk prints it.
 pub fn from_mana_value_at_least_apply<const LEAST: u32>(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.protect_from_mana_values(ManaValueSet::at_least(LEAST));
 }

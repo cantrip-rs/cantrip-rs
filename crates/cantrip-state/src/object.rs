@@ -1370,65 +1370,73 @@ impl ExtraAbility {
     }
 }
 
-/// The exceptions almost no copy's values have, which every object would pay for in full (`Copiable::rare`).
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-struct RareExceptions {
-    /// Subtypes exceptions added that only one of a double-faced object's faces gained (`Copiable::one_face_subtypes`).
-    one_face_subtypes: SubtypeSet,
-    /// The words the text of each slot of `Copiable::extra_abilities` was given in (`Copiable::with_text_in`).
-    text_words: [Words; Copiable::EXTRA_ABILITIES],
+/// What almost no object has, which every one would pay for in full, kept in four bytes as a `RareKey`: a `Copiable`'s rare
+/// exceptions, an object's rare protections.
+pub trait RareValue: Copy + Eq + std::hash::Hash + std::fmt::Debug + 'static {
+    /// None of it: key 0, which never touches the shared table.
+    const NONE: Self;
+    /// The values that keys name (entry `n - 1` for key `n`), each once. Entries are only ever added, so a key stays good for the
+    /// life of the process, through every undo and copy of a game, as a `Words`'s interned changes do.
+    fn table() -> &'static std::sync::RwLock<Vec<Self>>;
 }
 
-impl RareExceptions {
-    const NONE: RareExceptions = RareExceptions { one_face_subtypes: SubtypeSet::NONE, text_words: [Words::NONE; Copiable::EXTRA_ABILITIES] };
+/// A `RareValue` in four bytes: 0 for none of it, else its entry in the shared table. Equal ones always have one key, so `==` is
+/// their equality; `Hash` hashes the value itself, never the entry's place, so a hash is the same in every process.
+pub struct RareKey<T>(u32, std::marker::PhantomData<fn() -> T>);
+
+impl<T> Clone for RareKey<T> {
+    fn clone(&self) -> Self {
+        *self
+    }
 }
 
-/// The `RareExceptions` that `RareKey` names (entry `n - 1` for key `n`), each once. Entries are only ever added, so a key stays
-/// good for the life of the process, through every undo and copy of a game, as a `Words`'s interned changes do.
-fn rare_exceptions() -> &'static std::sync::RwLock<Vec<RareExceptions>> {
-    static TABLE: std::sync::OnceLock<std::sync::RwLock<Vec<RareExceptions>>> = std::sync::OnceLock::new();
-    TABLE.get_or_init(Default::default)
+impl<T> Copy for RareKey<T> {}
+
+impl<T> PartialEq for RareKey<T> {
+    fn eq(&self, other: &Self) -> bool {
+        self.0 == other.0
+    }
 }
 
-/// A `RareExceptions` in four bytes: 0 for none of them, which never touches the shared table, else its entry there. Equal ones
-/// always have one key, so `==` is their equality; `Hash` hashes the exceptions themselves, never the entry's place, so a hash is
-/// the same in every process. An entry is a distinct set of the subtypes cards' copy exceptions name, of which there are a few
-/// dozen, or the words of a changed text that quotes an exception's.
-#[derive(Clone, Copy, PartialEq, Eq, Default)]
-pub struct RareKey(u32);
+impl<T> Eq for RareKey<T> {}
 
-impl RareKey {
-    const NONE: RareKey = RareKey(0);
+impl<T: RareValue> RareKey<T> {
+    pub const NONE: RareKey<T> = RareKey::entry(0);
 
-    fn of(rare: RareExceptions) -> RareKey {
-        if rare == RareExceptions::NONE {
+    const fn entry(n: u32) -> RareKey<T> {
+        RareKey(n, std::marker::PhantomData)
+    }
+
+    pub fn of(rare: T) -> RareKey<T> {
+        if rare == T::NONE {
             return RareKey::NONE;
         }
-        let place = |all: &[RareExceptions]| all.iter().position(|r| *r == rare).map(|at| RareKey(at as u32 + 1));
-        if let Some(key) = place(&rare_exceptions().read().unwrap_or_else(|e| e.into_inner())) {
+        let place = |all: &[T]| all.iter().position(|r| *r == rare).map(|at| RareKey::entry(at as u32 + 1));
+        if let Some(key) = place(&T::table().read().unwrap_or_else(|e| e.into_inner())) {
             return key;
         }
-        let mut all = rare_exceptions().write().unwrap_or_else(|e| e.into_inner());
+        let mut all = T::table().write().unwrap_or_else(|e| e.into_inner());
         place(&all).unwrap_or_else(|| {
             all.push(rare);
-            RareKey(all.len() as u32)
+            RareKey::entry(all.len() as u32)
         })
     }
 
     #[inline]
-    fn is_none(self) -> bool {
-        self == RareKey::NONE
+    pub fn is_none(self) -> bool {
+        self.0 == 0
     }
 
-    fn get(self) -> RareExceptions {
+    #[inline]
+    pub fn get(self) -> T {
         if self.is_none() {
-            return RareExceptions::NONE;
+            return T::NONE;
         }
-        rare_exceptions().read().unwrap_or_else(|e| e.into_inner())[self.0 as usize - 1]
+        T::table().read().unwrap_or_else(|e| e.into_inner())[self.0 as usize - 1]
     }
 }
 
-impl std::hash::Hash for RareKey {
+impl<T: RareValue> std::hash::Hash for RareKey<T> {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
         if self.is_none() {
             return state.write_u8(0);
@@ -1437,9 +1445,56 @@ impl std::hash::Hash for RareKey {
     }
 }
 
-impl std::fmt::Debug for RareKey {
+impl<T: RareValue> std::fmt::Debug for RareKey<T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         self.get().fmt(f)
+    }
+}
+
+/// The exceptions almost no copy's values have (`Copiable::rare`). An entry of its table is a distinct set of the subtypes cards'
+/// copy exceptions name, of which there are a few dozen, or the words of a changed text that quotes an exception's.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct RareExceptions {
+    /// Subtypes exceptions added that only one of a double-faced object's faces gained (`Copiable::one_face_subtypes`).
+    one_face_subtypes: SubtypeSet,
+    /// The words the text of each slot of `Copiable::extra_abilities` was given in (`Copiable::with_text_in`).
+    text_words: [Words; Copiable::EXTRA_ABILITIES],
+}
+
+impl RareValue for RareExceptions {
+    const NONE: RareExceptions = RareExceptions { one_face_subtypes: SubtypeSet::NONE, text_words: [Words::NONE; Copiable::EXTRA_ABILITIES] };
+
+    fn table() -> &'static std::sync::RwLock<Vec<RareExceptions>> {
+        static TABLE: std::sync::RwLock<Vec<RareExceptions>> = std::sync::RwLock::new(Vec::new());
+        &TABLE
+    }
+}
+
+/// The protections few objects have whose qualities take a whole set to hold (CR 702.16a), together (`Chars::protection_rare`,
+/// `LastKnown::protection_rare`). An entry of its table is a distinct combination of what the cards with such protections name or
+/// choose.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct RareProtections {
+    /// From objects with any of these subtypes: "protection from Demons and from Dragons", a source that is of one of those types.
+    pub subtypes: SubtypeSet,
+    /// From creatures that lack a subtype, one instance for each subtype here: "protection from non-Spirit creatures". An instance
+    /// covers a source that is a creature and doesn't have its subtype.
+    pub creatures_without: SubtypeSet,
+    /// From creatures that have a subtype, one instance for each subtype here: "protection from creatures of the chosen type". A
+    /// source with the subtype that is no creature (a Kindred card) is not covered, as `subtypes` covers it.
+    pub creatures_of: SubtypeSet,
+    /// From objects with any of these mana values (CR 202.3): "protection from mana value 3 or greater", "from each mana value of the
+    /// chosen quality" (odd or even), "from each mana value other than the chosen number", "from each mana value among artifacts you
+    /// control".
+    pub mana_values: ManaValueSet,
+}
+
+impl RareValue for RareProtections {
+    const NONE: RareProtections = RareProtections { subtypes: SubtypeSet::NONE, creatures_without: SubtypeSet::NONE, creatures_of: SubtypeSet::NONE, mana_values: ManaValueSet::NONE };
+
+    fn table() -> &'static std::sync::RwLock<Vec<RareProtections>> {
+        static TABLE: std::sync::RwLock<Vec<RareProtections>> = std::sync::RwLock::new(Vec::new());
+        &TABLE
     }
 }
 
@@ -1499,7 +1554,7 @@ pub struct Copiable {
     pub cda_exclusions: [u8; 3],
     /// The exceptions almost no values have, in four bytes: `one_face_subtypes`, and the words of an exception's text that are not
     /// those it is printed with (`with_text_in`).
-    pub rare: RareKey,
+    pub rare: RareKey<RareExceptions>,
 }
 
 impl Copiable {
@@ -2353,13 +2408,13 @@ pub enum EffectKind {
     /// subtype, as "protection from Demons and from Dragons" is two (CR 702.16j).
     ProtectionFromSubtype(Subtype),
     /// Protection from creatures that don't have this subtype (CR 702.16a): "protection from non-Spirit creatures", layer 6. One
-    /// instance per subtype, each covering the creatures that lack its own (`Chars::protection_creatures_without`).
+    /// instance per subtype, each covering the creatures that lack its own (`RareProtections::creatures_without`).
     ProtectionFromCreaturesWithout(Subtype),
     /// Protection from creatures that have this subtype (CR 702.16a): "protection from creatures of the chosen type", layer 6. One
-    /// instance per subtype (`Chars::protection_creatures_of`).
+    /// instance per subtype (`RareProtections::creatures_of`).
     ProtectionFromCreaturesOf(Subtype),
     /// Protection from objects with any of these mana values (CR 702.16a, 202.3): "protection from mana value 3 or greater",
-    /// layer 6. Several instances add up (`Chars::protection_mana_values`).
+    /// layer 6. Several instances add up (`RareProtections::mana_values`).
     ProtectionFromManaValues(ManaValueSet),
     /// Protection from spells that are one or more colors (CR 702.16a): Emrakul, the Aeons Torn's quality, layer 6.
     ProtectionFromColoredSpells,
@@ -4168,14 +4223,8 @@ pub struct LastKnown {
     pub protection_color_counts: ColorCounts,
     pub protection_players: u8,
     pub protection_types: TypeSet,
-    /// Its protection from creature types as it last had it (`Chars::protection_subtypes`).
-    pub protection_subtypes: SubtypeSet,
-    /// Its protection from creatures without a subtype as it last had it (`Chars::protection_creatures_without`).
-    pub protection_creatures_without: SubtypeSet,
-    /// Its protection from creatures of a subtype as it last had it (`Chars::protection_creatures_of`).
-    pub protection_creatures_of: SubtypeSet,
-    /// Its protection from mana values as it last had it (`Chars::protection_mana_values`).
-    pub protection_mana_values: ManaValueSet,
+    /// Its rare protections as it last had them (`Chars::protection_rare`).
+    pub protection_rare: RareKey<RareProtections>,
     /// Its protection from a name, as it last had it (`Chars::protection_name`).
     pub protection_name: Option<&'static str>,
     pub spell: bool,
