@@ -1,0 +1,89 @@
+# Awaken the Erstwhile in a three-player game: Bot1 discards five cards, Bot2 six and Bot3 none (its hand is empty), and
+# each creates that many 2/2 black Zombies - their own number, not the total (the ruling).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Awaken the Erstwhile
+Forest x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Island x20
+
+[Bot3 Deck]
+Gleemox x8
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Awaken the Erstwhile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot2.Hand.Count = 0
+Bot3.Hand.Count = 0
+Bot1.Battlefield.Zombie Token#5.Power = 2
+Bot1.Battlefield.Zombie Token#5.Colors = Black
+Bot1.Battlefield.Zombie Token#6 = (absent)
+Bot2.Battlefield.Zombie Token#6.Toughness = 2
+Bot2.Battlefield.Zombie Token#7 = (absent)
+Bot3.Battlefield.Zombie Token = (absent)

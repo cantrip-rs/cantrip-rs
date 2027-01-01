@@ -1,0 +1,6 @@
+{
+  "name": "Awaken the Erstwhile",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each player discards all the cards in their hand, then creates that many 2/2 black Zombie creature tokens."
+}
