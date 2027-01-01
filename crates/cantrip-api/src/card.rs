@@ -4424,6 +4424,11 @@ pub struct AnyPlayerAction {
     pub offered: fn(&dyn Query, &Asker, PlayerId) -> bool,
 }
 
+/// A static ability that says a spell on the stack can't be countered (CR 101.2, 613.11, 701.6a): true for the spell, asked as an
+/// effect would counter it, its characteristics finished - its power among them, which a characteristic-defining ability gives it
+/// after layer 6 (CR 613.4a). Spellbreaker Behemoth's "Creature spells you control with power 5 or greater".
+pub type UncounterableSpellRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
+
 /// A static ability that says some unspent mana is not lost as steps and phases end (CR 106.4, 500.5): true for the mana
 /// of one type in a player's pool. "You don't lose unspent red mana as steps and phases end" (Electro, Assaulting Battery),
 /// "... green mana ..." (Omnath, Locus of Mana), "Players don't lose unspent mana ..." (Upwelling).
@@ -5772,6 +5777,9 @@ pub struct CardDef {
     /// Its static abilities that keep activated and triggered abilities on the stack from being countered (CR 101.2,
     /// 701.6a), while it is on the battlefield with its abilities.
     pub uncounterable_abilities: &'static [UncounterableAbilityRule],
+    /// Its static abilities that keep spells on the stack from being countered by what the finished characteristics say of them (CR
+    /// 101.2, 613.11, 701.6a), while it is on the battlefield with its abilities.
+    pub uncounterable_spells: &'static [UncounterableSpellRule],
     /// Its own "this spell can't be countered" under a condition (CR 101.2, 701.6a), while it is a spell on the stack with its
     /// abilities (CR 113.6): it can't be countered while one of these is true, asked as an effect would counter it, not as it was
     /// cast. Demonfire's "If you have no cards in hand, this spell can't be countered". One with no condition is
@@ -6203,6 +6211,7 @@ impl CardDef {
         unpreventable_damage: &[],
         unredirectable_damage: &[],
         uncounterable_abilities: &[],
+        uncounterable_spells: &[],
         uncounterable_if: &[],
         mana_kept: &[],
         mana_lost_becomes: &[],
@@ -6674,6 +6683,7 @@ rule_lists! {
         UnpreventableDamage => |d| d.unpreventable_damage.len(),
         UnredirectableDamage => |d| d.unredirectable_damage.len(),
         UncounterableAbilities => |d| d.uncounterable_abilities.len(),
+        UncounterableSpells => |d| d.uncounterable_spells.len(),
         DamageStays => |d| d.damage_stays.len(),
         ZeroLoyaltyStays => |d| d.zero_loyalty_stays.len(),
         AttackLimits => |d| d.attack_limits.len(),

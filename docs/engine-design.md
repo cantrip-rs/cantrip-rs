@@ -3817,6 +3817,10 @@ A static ability may say an activated or triggered ability can't be countered (C
 `CardDef::uncounterable_abilities`): `resolve::counter_at` leaves such an ability on the stack
 (`static_rules::ability_cant_be_countered`), as it leaves a spell that can't be countered.
 
+One that says so of spells by what their finished characteristics are (Spellbreaker Behemoth's "creature spells you control with power 5
+or greater", the power a characteristic-defining ability gives in layer 7a included) is `CardDef::uncounterable_spells`
+(`static_rules::spell_cant_be_countered`, CR 613.11), asked as an effect would counter the spell.
+
 A spell that can't be countered under a condition (Demonfire's "If you have no cards in hand, this spell can't be countered")
 lists the condition in `CardDef::uncounterable_if`: `resolve::can_be_countered` asks it of the spell on the stack as an effect
 would counter it (`static_rules::spell_says_it_cant_be_countered`), so what its controller held as it was cast says nothing.

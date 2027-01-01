@@ -628,6 +628,14 @@ pub fn ability_cant_be_countered(cx: &Cx, item: &StackItem) -> bool {
     })
 }
 
+/// Whether a static ability of a permanent on the battlefield keeps the spell `spell` from being countered (CR 101.2, 613.11,
+/// 701.6a, `CardDef::uncounterable_spells`). Asked only as an effect would counter it.
+pub fn spell_cant_be_countered(cx: &Cx, spell: ObjectId) -> bool {
+    sources(cx, &[RuleList::UncounterableSpells]).any(|t| {
+        t.def.uncounterable_spells.iter().enumerate().any(|(k, rule)| rule(cx, &t.asker(cx, RuleList::UncounterableSpells, k), spell))
+    })
+}
+
 /// Whether the spell `spell` says of itself that it can't be countered and its condition is true now (CR 101.2, 701.6a,
 /// `CardDef::uncounterable_if`), while it has its abilities (CR 113.6). Asked only as an effect would counter it.
 pub fn spell_says_it_cant_be_countered(cx: &Cx, spell: ObjectId) -> bool {

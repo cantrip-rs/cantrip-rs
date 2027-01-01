@@ -1274,6 +1274,7 @@ static RULES: CardDef = CardDef {
     wither_damage: &[|q, me| hear(q, me.source, "wither damage", false)],
     unredirectable_damage: &[|q, me, _, _, _| hear(q, me.source, "unredirectable", false)],
     uncounterable_abilities: &[|q, me, _| hear(q, me.source, "uncounterable", false)],
+    uncounterable_spells: &[|q, me, _| hear(q, me.source, "uncounterable spell", false)],
     uncounterable_if: &[|q, me| hear(q, me.source, "uncounterable itself", false)],
     mana_kept: &[|q, me, _, _| hear(q, me.source, "mana kept", false)],
     mana_lost_becomes: &[|q, me, _| hear(q, me.source, "mana becomes", None)],
@@ -1400,6 +1401,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::damage_cant_be_prevented(cx, creature, opponent, false);
         rules::damage_cant_be_redirected(cx, creature, opponent, false);
         rules::ability_cant_be_countered(cx, &item);
+        rules::spell_cant_be_countered(cx, creature);
         rules::mana_kept(cx);
         rules::mana_lost_becomes(cx);
         rules::damage_as_though_wither(cx, cards);
@@ -1433,7 +1435,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 78, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 79, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.
