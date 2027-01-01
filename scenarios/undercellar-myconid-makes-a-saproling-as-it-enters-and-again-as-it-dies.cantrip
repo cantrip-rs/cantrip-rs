@@ -1,0 +1,48 @@
+# Undercellar Myconid makes a 1/1 green Saproling as it enters and another as it dies (CR 603.6, 700.4), and taps for one
+# mana of any color once it is no longer summoning sick.
+
+[Bot1 Deck]
+Undercellar Myconid
+Mox Emerald
+Sol Ring
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Undercellar Myconid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Power = 1
+? Bot1.Battlefield.Saproling Token.Colors = Green
+[T3 Bot1.Main1]
+Bot1.Battlefield.Undercellar Myconid.Activate(Color: R)
+? Bot1.Mana = {R}
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Undercellar Myconid)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Saproling Token; Saproling Token; Sol Ring
+Bot1.Graveyard = Undercellar Myconid

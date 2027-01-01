@@ -1,0 +1,8 @@
+{
+  "name": "Undercellar Myconid",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Fungus",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever this creature enters or dies, create a 1/1 green Saproling creature token.\n{T}: Add one mana of any color."
+}
