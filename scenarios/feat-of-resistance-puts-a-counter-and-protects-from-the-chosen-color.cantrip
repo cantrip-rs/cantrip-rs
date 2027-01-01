@@ -1,0 +1,38 @@
+# Feat of Resistance in response to Lightning Bolt: a +1/+1 counter and protection from red, chosen as it resolves, so the Bolt
+# fizzles. Bot2's creature is no target.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Feat of Resistance
+Forest x20
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Memnite
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Feat of Resistance.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Feat of Resistance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Memnite.ProtectionFrom = Red
+Bot1.Battlefield.Memnite.Power = 2

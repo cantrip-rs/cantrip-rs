@@ -1,0 +1,6 @@
+{
+  "name": "Feat of Resistance",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Put a +1/+1 counter on target creature you control. It gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)"
+}
