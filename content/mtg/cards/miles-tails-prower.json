@@ -1,0 +1,12 @@
+{
+  "name": "Miles \"Tails\" Prower",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Fox Artificer",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flash\nFlying\nWhenever a Vehicle you control enters, draw a card if it has flying. Otherwise, put a flying counter on it.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
