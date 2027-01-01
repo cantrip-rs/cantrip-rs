@@ -1,0 +1,44 @@
+# The Strip Mine that entered is sacrificed with the trigger on the stack: the lands of the player who last controlled it are
+# tapped all the same (CR 608.2h), and not the other player's.
+[Bot1 Deck]
+Tectonic Instability
+Black Lotus
+Mountain
+Island
+Island x20
+[Bot2 Deck]
+Forest
+Strip Mine
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tectonic Instability.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest#1.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Mountain; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Forest.Tapped = false
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Forest.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = false
+[Expect]
+Bot2.Graveyard = Strip Mine

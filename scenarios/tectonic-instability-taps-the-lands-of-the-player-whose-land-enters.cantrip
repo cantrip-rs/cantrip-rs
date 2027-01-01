@@ -1,0 +1,41 @@
+# Each land that enters taps every land of its controller, itself included, and none of the other player's (CR 603.6a, 701.26a).
+[Bot1 Deck]
+Tectonic Instability
+Black Lotus
+Mountain
+Island x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Tectonic Instability.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tectonic Instability.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tectonic Instability.Types = Enchantment
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Forest#1.Play
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Forest.Tapped = true
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mountain.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Forest.Tapped = false
+? Bot1.Battlefield.Mountain.Tapped = false
+Bot2.Hand.Forest#1.Play
+? Bot2.Battlefield.Forest#1.Tapped = false
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Forest#1.Tapped = true
+? Bot2.Battlefield.Forest#2.Tapped = true
+? Bot1.Battlefield.Mountain.Tapped = false
+[Expect]
+Bot2.Battlefield.Forest#1.Tapped = true

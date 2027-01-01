@@ -1,0 +1,6 @@
+{
+  "name": "Tectonic Instability",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a land enters, tap all lands its controller controls."
+}
