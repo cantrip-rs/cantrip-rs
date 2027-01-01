@@ -1,0 +1,8 @@
+{
+  "name": "Rootweaver Druid",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, each opponent may search their library for up to three basic land cards. They each put one of those cards onto the battlefield tapped under your control and the rest onto the battlefield tapped under their control. Then each player who searched their library this way shuffles."
+}

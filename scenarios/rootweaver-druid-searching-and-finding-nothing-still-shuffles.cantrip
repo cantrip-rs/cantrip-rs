@@ -1,0 +1,32 @@
+# Rootweaver Druid (the ruling: between zero and three): Bot2 searches, finds nothing and shuffles; nothing enters for anyone.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+Rootweaver Druid
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Rootweaver Druid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot2.Search()
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Count = 4
+Bot2.Shuffles = 1
