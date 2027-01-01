@@ -312,6 +312,10 @@ public sealed class CardActions
                 {
                     notes.Add("a creature spell it pays for gains riot");
                 }
+                else if (option.Effect == ManaSpendEffectView.GainsLastingHaste)
+                {
+                    notes.Add("a creature spell it pays for gains haste for good");
+                }
 
                 if (notes.Count > 0)
                 {
@@ -878,6 +882,7 @@ public sealed class CardActions
             (ManaSpendFilterView.MonocoloredGreenSpells, _) => "monocolored green spells",
             // Boseiju, Who Shelters All's and Arena of Glory's, tapped with Piracy: any spell, and what the mana does to some.
             (ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste) => "spells · haste",
+            (ManaSpendFilterView.Spells, ManaSpendEffectView.GainsLastingHaste) => "spells · lasting haste",
             (ManaSpendFilterView.Spells, ManaSpendEffectView.CantBeCountered) => "spells · uncounterable",
             (ManaSpendFilterView.Spells, ManaSpendEffectView.GainsRiot) => "spells · riot",
             (ManaSpendFilterView.Spells, _) => "spells",
@@ -904,6 +909,7 @@ public sealed class CardActions
             (ManaSpendFilterView.GainingClassLevels, _) => "Class levels",
             (ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels, _) => "instants, sorceries & Class levels",
             (_, ManaSpendEffectView.GainsHaste) => "haste",
+            (_, ManaSpendEffectView.GainsLastingHaste) => "lasting haste",
             (_, ManaSpendEffectView.CantBeCountered) => "uncounterable",
             (_, ManaSpendEffectView.GainsRiot) => "riot",
             _ => "restricted",

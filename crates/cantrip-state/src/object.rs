@@ -4447,6 +4447,10 @@ pub enum ManaRestriction {
     /// "If that mana is spent on a creature spell, it gains haste until end of turn" (CR 106.6; Arena of Glory): it may
     /// be spent on anything, and does that to a creature spell it pays for.
     GainsHaste,
+    /// "If that mana is spent on a creature spell, it gains haste" (CR 106.6; Hall of the Bandit Lord), with no duration: it may be
+    /// spent on anything, and does that to a creature spell it pays for - for as long as that is a spell and the permanent it becomes
+    /// (CR 611.2a, 400.7a; the 2004-12-01 ruling).
+    GainsLastingHaste,
     /// "If that mana is spent on a [subtype] creature spell, it gains haste until end of turn" (CR 106.6; Carnelian Orb of
     /// Dragonkind's Dragon): an effect of the mana itself, no triggered ability (CR 603.1), so nothing goes on the stack. It
     /// may be spent on anything, as `GainsHaste`'s may, and gives haste only to a creature spell with one of these subtypes as
@@ -4633,6 +4637,8 @@ pub enum ManaRestriction {
     /// `GainsHaste`'s mana that may be spent only to cast spells as well (CR 106.6; `only_to_cast_spells`): any spell, and a creature
     /// spell gains haste. Piracy's Arena of Glory.
     OnlySpellsGainsHaste,
+    /// `GainsLastingHaste`'s mana that may be spent only to cast spells as well (`only_to_cast_spells`).
+    OnlySpellsGainsLastingHaste,
     /// `GainsRiot`'s mana that may be spent only to cast spells as well (`only_to_cast_spells`).
     OnlySpellsGainsRiot,
     /// `SubtypeGainsHaste`'s mana that may be spent only to cast spells as well (`only_to_cast_spells`).
@@ -4999,16 +5005,17 @@ impl ManaPayment {
     }
 }
 
-/// What mana spent on a spell does to it (CR 106.6), as bits of `ManaRestriction::effects`: it gains haste, it can't be
-/// countered, and from the third bit up how many instances of riot it gains (CR 702.136b; `mana_effects_with`).
+/// What mana spent on a spell does to it (CR 106.6), as bits of `ManaRestriction::effects`: it gains haste until end of
+/// turn, it can't be countered, it gains haste for good, and from the fourth bit up how many instances of riot it gains (CR 702.136b; `mana_effects_with`).
 pub const MANA_GIVES_HASTE: u32 = 1;
 pub const MANA_MAKES_UNCOUNTERABLE: u32 = 2;
-pub const MANA_GIVES_RIOT: u32 = 4;
+pub const MANA_GIVES_LASTING_HASTE: u32 = 4;
+pub const MANA_GIVES_RIOT: u32 = 8;
 
 /// What the mana spent so far does to a spell (`so_far`), with `n` more spent that each do `more` (CR 106.6): haste and not being
 /// countered once however many do it, riot once for each (CR 702.136b).
 pub const fn mana_effects_with(so_far: u32, more: u32, n: u32) -> u32 {
-    const ONCE: u32 = MANA_GIVES_HASTE | MANA_MAKES_UNCOUNTERABLE;
+    const ONCE: u32 = MANA_GIVES_RIOT - 1;
     ((so_far | more) & ONCE) | ((so_far & !ONCE) + (more & !ONCE) * n)
 }
 
@@ -5125,12 +5132,13 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 57] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 59] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::Colorless, "ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
         (ManaRestriction::GainsHaste, "GainsHaste"),
+        (ManaRestriction::GainsLastingHaste, "GainsLastingHaste"),
         (ManaRestriction::GainsRiot, "GainsRiot"),
         (ManaRestriction::InstantOrSorceryUncounterable, "InstantOrSorcerySpellsCantBeCountered"),
         (ManaRestriction::LegendaryUncounterable, "LegendarySpells, CantBeCountered"),
@@ -5176,6 +5184,7 @@ impl ManaRestriction {
         (ManaRestriction::ARTIFACT_OR_CREATURE_SPELLS, "ArtifactOrCreatureSpells"),
         (ManaRestriction::CLASS_LEVELS, "ClassLevels"),
         (ManaRestriction::OnlySpellsGainsHaste, "Spells, GainsHaste"),
+        (ManaRestriction::OnlySpellsGainsLastingHaste, "Spells, GainsLastingHaste"),
         (ManaRestriction::OnlySpellsGainsRiot, "Spells, GainsRiot"),
         (ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, "Spells, InstantOrSorcerySpellsCantBeCountered"),
         (ManaRestriction::OnlySpellsXCosts, "SpellsWithXCosts"),
@@ -5192,6 +5201,7 @@ impl ManaRestriction {
     pub const fn only_to_cast_spells(self) -> ManaRestriction {
         match self {
             ManaRestriction::GainsHaste => ManaRestriction::OnlySpellsGainsHaste,
+            ManaRestriction::GainsLastingHaste => ManaRestriction::OnlySpellsGainsLastingHaste,
             ManaRestriction::GainsRiot => ManaRestriction::OnlySpellsGainsRiot,
             ManaRestriction::SubtypeGainsHaste(subtypes) => ManaRestriction::OnlySpellsSubtypeGainsHaste(subtypes),
             ManaRestriction::InstantOrSorceryUncounterable => ManaRestriction::OnlySpellsInstantOrSorceryUncounterable,
@@ -5253,6 +5263,7 @@ impl ManaRestriction {
             | ManaRestriction::MulticoloredSpells
             | ManaRestriction::Card(_)
             | ManaRestriction::OnlySpellsGainsHaste
+            | ManaRestriction::OnlySpellsGainsLastingHaste
             | ManaRestriction::OnlySpellsGainsRiot
             | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
             | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable
@@ -5269,6 +5280,7 @@ impl ManaRestriction {
             | (ManaRestriction::XCosts, ManaRestriction::XCosts)
             | (ManaRestriction::Colorless, ManaRestriction::Colorless)
             | (ManaRestriction::GainsHaste, ManaRestriction::GainsHaste)
+            | (ManaRestriction::GainsLastingHaste, ManaRestriction::GainsLastingHaste)
             | (ManaRestriction::GainsRiot, ManaRestriction::GainsRiot)
             | (ManaRestriction::InstantOrSorceryUncounterable, ManaRestriction::InstantOrSorceryUncounterable)
             | (ManaRestriction::LegendaryUncounterable, ManaRestriction::LegendaryUncounterable)
@@ -5286,6 +5298,7 @@ impl ManaRestriction {
             | (ManaRestriction::ClassLevels, ManaRestriction::ClassLevels)
             | (ManaRestriction::MorphOrManifested, ManaRestriction::MorphOrManifested)
             | (ManaRestriction::OnlySpellsGainsHaste, ManaRestriction::OnlySpellsGainsHaste)
+            | (ManaRestriction::OnlySpellsGainsLastingHaste, ManaRestriction::OnlySpellsGainsLastingHaste)
             | (ManaRestriction::OnlySpellsGainsRiot, ManaRestriction::OnlySpellsGainsRiot)
             | (ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, ManaRestriction::OnlySpellsInstantOrSorceryUncounterable)
             | (ManaRestriction::OnlySpellsXCosts, ManaRestriction::OnlySpellsXCosts)
@@ -5430,9 +5443,17 @@ impl ManaRestriction {
     }
 
     /// Whether it limits what the mana may be spent on at all: mana that only does something to what it pays for, and may
-    /// pay for anything (`GainsHaste`, `SubtypeGainsHaste`, `GainsRiot`, `InstantOrSorceryUncounterable`), is spent as ordinary mana is (CR 106.6).
+    /// pay for anything (`GainsHaste`, `GainsLastingHaste`, `SubtypeGainsHaste`, `GainsRiot`, `InstantOrSorceryUncounterable`), is spent
+    /// as ordinary mana is (CR 106.6).
     pub fn limits(self) -> bool {
-        !matches!(self, ManaRestriction::GainsHaste | ManaRestriction::GainsRiot | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable)
+        !matches!(
+            self,
+            ManaRestriction::GainsHaste
+                | ManaRestriction::GainsLastingHaste
+                | ManaRestriction::GainsRiot
+                | ManaRestriction::SubtypeGainsHaste(_)
+                | ManaRestriction::InstantOrSorceryUncounterable
+        )
     }
 
     /// Whether it lets the mana pay generic mana (CR 107.4b), X's included, of what it may be spent on: all but `NotGeneric`'s.
@@ -5473,6 +5494,7 @@ impl ManaRestriction {
             // Mana that does something to what it pays for and may be spent only to cast spells: any spell.
             (
                 ManaRestriction::OnlySpellsGainsHaste
+                | ManaRestriction::OnlySpellsGainsLastingHaste
                 | ManaRestriction::OnlySpellsGainsRiot
                 | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
                 | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable
@@ -5501,7 +5523,14 @@ impl ManaRestriction {
             (ManaRestriction::NotSpellsFrom(_), _) => true,
             (ManaRestriction::SpellsFromYour(zone), ManaPayment::Spell { from, own_card, .. }) => from == zone && own_card,
             (ManaRestriction::FlashbackSpellsFromGraveyards, ManaPayment::Spell { from, flashback, .. }) => from == ZoneKind::Graveyard && flashback,
-            (ManaRestriction::GainsHaste | ManaRestriction::GainsRiot | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable, _) => true,
+            (
+                ManaRestriction::GainsHaste
+                | ManaRestriction::GainsLastingHaste
+                | ManaRestriction::GainsRiot
+                | ManaRestriction::SubtypeGainsHaste(_)
+                | ManaRestriction::InstantOrSorceryUncounterable,
+                _,
+            ) => true,
             (ManaRestriction::LegendaryUncounterable | ManaRestriction::LegendarySpells, ManaPayment::Spell { legendary, .. }) => legendary,
             (ManaRestriction::YourCommander, ManaPayment::Spell { commander, .. }) => commander,
             (ManaRestriction::Card(only), ManaPayment::Spell { card, .. }) => only != ObjectId::NONE && card == only,
@@ -5540,8 +5569,8 @@ impl ManaRestriction {
         }
     }
 
-    /// What spending this mana on a spell may do to it (CR 106.6): `MANA_GIVES_HASTE`, `MANA_MAKES_UNCOUNTERABLE`, `MANA_GIVES_RIOT`. What it
-    /// does to the one it is spent on is `effects_on`.
+    /// What spending this mana on a spell may do to it (CR 106.6): `MANA_GIVES_HASTE`, `MANA_MAKES_UNCOUNTERABLE`,
+    /// `MANA_GIVES_LASTING_HASTE`, `MANA_GIVES_RIOT`. What it does to the one it is spent on is `effects_on`.
     pub fn effects(self) -> u32 {
         match self {
             ManaRestriction::GainsHaste
@@ -5552,6 +5581,7 @@ impl ManaRestriction {
             | ManaRestriction::InstantOrSorceryUncounterable
             | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable => MANA_MAKES_UNCOUNTERABLE,
             ManaRestriction::Subtypes(s) if s.uncounterable => MANA_MAKES_UNCOUNTERABLE,
+            ManaRestriction::GainsLastingHaste | ManaRestriction::OnlySpellsGainsLastingHaste => MANA_GIVES_LASTING_HASTE,
             ManaRestriction::GainsRiot | ManaRestriction::OnlySpellsGainsRiot => MANA_GIVES_RIOT,
             _ => 0,
         }

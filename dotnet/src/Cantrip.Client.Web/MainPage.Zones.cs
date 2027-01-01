@@ -885,6 +885,7 @@ public sealed partial class MainPage
                 text + " An instant or sorcery spell it is spent on can't be countered.",
             ManaSpendEffectView.CantBeCountered => text + " The spell it is spent on can't be countered.",
             ManaSpendEffectView.GainsRiot => text + " A creature spell it is spent on gains riot.",
+            ManaSpendEffectView.GainsLastingHaste => text + " A creature spell it is spent on gains haste, and keeps it past the end of turn.",
             _ => text,
         };
     }

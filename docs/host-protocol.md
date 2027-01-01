@@ -844,6 +844,10 @@ of the Paruns, Quinjet Technician, Thran Turbine and Sage of the Unknowable. Pri
 Protocol 283 adds the mana spend filters `SubtypeSpellsOrFreerunningSpellsOrAbilities` (72) and `SubtypeSpellsOrFreerunningSpells` (73; CR
 106.6, 702.173a), for Brotherhood Headquarters, and `DevoidSpells` (74; CR 702.114a), for Corrupted Crossroads. Prior filter values are unchanged.
 
+Protocol 286 adds the mana spend effect `GainsLastingHaste` (4; CR 106.6, 611.2a), for Hall of the Bandit Lord: a creature spell the
+mana is spent on gains haste with no duration, where `GainsHaste` (1) is until end of turn. It comes with no filter, or with `Spells` for
+Piracy's. The pool chip reads "lasting haste". Prior effect values are unchanged.
+
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have
 been removed, or never put on it. The card says RENOWNED.

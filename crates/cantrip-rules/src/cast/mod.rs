@@ -1112,13 +1112,16 @@ pub(crate) fn cast(
         restrictions = mana_effects_with(restrictions, a.restrictions, 1);
     }
     // CR 106.6: a creature spell paid for with mana that gives it haste gains haste until end of turn, and so has the
-    // permanent it becomes (CR 400.7a; Arena of Glory's ruling: "each of those spells (and resulting creatures)"); a spell
-    // paid for with mana that makes it uncounterable can't be countered.
-    if restrictions & MANA_GIVES_HASTE != 0 && cx.chars(spell).is(CardType::Creature) {
-        let timestamp = cx.st().timestamp();
-        let kind = EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste]));
-        cx.st().effect_push(ContinuousEffect { source: spell, controller: player, timestamp, affected: spell, kind, duration: Duration::EndOfTurn, words: Words::NONE });
-        cx.state_changed();
+    // permanent it becomes (CR 400.7a; Arena of Glory's ruling: "each of those spells (and resulting creatures)"), or for good where
+    // the mana names no duration (CR 611.2a; Hall of the Bandit Lord's ruling); a spell paid for with mana that makes it
+    // uncounterable can't be countered.
+    for (gives, duration) in [(MANA_GIVES_HASTE, Duration::EndOfTurn), (MANA_GIVES_LASTING_HASTE, Duration::Indefinite)] {
+        if restrictions & gives != 0 && cx.chars(spell).is(CardType::Creature) {
+            let timestamp = cx.st().timestamp();
+            let kind = EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste]));
+            cx.st().effect_push(ContinuousEffect { source: spell, controller: player, timestamp, affected: spell, kind, duration, words: Words::NONE });
+            cx.state_changed();
+        }
     }
     // One paid for with mana that gives it riot gains an instance of riot for each (CR 702.136b), for as long as it is a spell and the
     // permanent it becomes (CR 400.7a), so it is judged with it as it enters (CR 614.12; Domri, Chaos Bringer).

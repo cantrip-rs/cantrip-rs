@@ -637,6 +637,8 @@ public enum ManaSpendEffectView
     CantBeCountered = 2,
     /// <summary>A creature spell it pays for gains riot (CR 702.136a; Domri, Chaos Bringer).</summary>
     GainsRiot = 3,
+    /// <summary>A creature spell it pays for gains haste, with no duration (CR 611.2a; Hall of the Bandit Lord).</summary>
+    GainsLastingHaste = 4,
 }
 
 public enum AttackTargetKindView

@@ -515,6 +515,8 @@ pub enum ManaSpendEffectView {
     CantBeCountered,
     /// A creature spell it pays for gains riot (Domri, Chaos Bringer).
     GainsRiot,
+    /// A creature spell it pays for gains haste, with no duration (Hall of the Bandit Lord).
+    GainsLastingHaste,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

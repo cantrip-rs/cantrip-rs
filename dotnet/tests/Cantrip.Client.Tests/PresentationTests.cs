@@ -770,6 +770,8 @@ public sealed class PromptPresentationTests
         Assert.Equal("spells · haste", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste, [], 0));
         Assert.Equal("spells · riot", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.GainsRiot, [], 0));
         Assert.Equal("riot", CardActions.PoolCaption(ManaSpendFilterView.None, ManaSpendEffectView.GainsRiot, [], 0));
+        Assert.Equal("spells · lasting haste", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.GainsLastingHaste, [], 0));
+        Assert.Equal("lasting haste", CardActions.PoolCaption(ManaSpendFilterView.None, ManaSpendEffectView.GainsLastingHaste, [], 0));
         Assert.Equal("spells with {X}", Caption(ManaSpendFilterView.SpellsWithXCosts));
         Assert.Equal("nothing", Caption(ManaSpendFilterView.Nothing));
         Assert.Equal("colorless eldrazi spells", Caption(ManaSpendFilterView.ColorlessSubtypeSpells, "Eldrazi"));

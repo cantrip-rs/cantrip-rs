@@ -4256,7 +4256,7 @@ Orb of Dragonkind's "a Dragon creature spell", CR 106.6): an effect of the mana,
 per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). `InstantOrSorceryUncounterable`
 is the same for Boseiju, Who Shelters All: no limit, and only an instant or sorcery spell can't be countered. `GainsRiot` (Domri,
 Chaos Bringer) limits nothing and gives a creature spell riot, one instance for each such mana (CR 702.136b, `mana_effects_with`), which the
-permanent it becomes has as it enters (CR 400.7a, 614.12).
+permanent it becomes has as it enters (CR 400.7a, 614.12). `GainsLastingHaste` (Hall of the Bandit Lord) is `GainsHaste` with no duration (CR 611.2a).
 Mana two things restrict - the land's own ability, and Piracy's "spend this mana only to cast spells" of a land another player
 controls - is under both (CR 106.6), kept as the one restriction that says so (`ManaRestriction::only_to_cast_spells`): the part of the
 ability's that is for spells, `OnlySpellsGainsHaste` and its like where the ability's mana limits nothing and only does something,

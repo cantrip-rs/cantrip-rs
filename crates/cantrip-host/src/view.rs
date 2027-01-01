@@ -200,7 +200,9 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         ManaRestriction::XCosts => ManaSpendFilterView::XCosts,
         ManaRestriction::NotNonartifactSpells => ManaSpendFilterView::NotNonartifactSpells,
         // No limit; told apart on the wire by their effects.
-        ManaRestriction::GainsHaste | ManaRestriction::GainsRiot | ManaRestriction::InstantOrSorceryUncounterable => ManaSpendFilterView::None,
+        ManaRestriction::GainsHaste | ManaRestriction::GainsLastingHaste | ManaRestriction::GainsRiot | ManaRestriction::InstantOrSorceryUncounterable => {
+            ManaSpendFilterView::None
+        }
         // No limit; the subtypes beside its haste say which creature spells it gives haste to (Carnelian Orb of Dragonkind's
         // Dragons).
         ManaRestriction::SubtypeGainsHaste(named) => {
@@ -208,7 +210,10 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
             ManaSpendFilterView::None
         }
         // The same, spent only to cast spells: told apart from plain `SPELLS` by their effects.
-        ManaRestriction::OnlySpellsGainsHaste | ManaRestriction::OnlySpellsGainsRiot | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable => ManaSpendFilterView::Spells,
+        ManaRestriction::OnlySpellsGainsHaste
+        | ManaRestriction::OnlySpellsGainsLastingHaste
+        | ManaRestriction::OnlySpellsGainsRiot
+        | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable => ManaSpendFilterView::Spells,
         ManaRestriction::OnlySpellsSubtypeGainsHaste(named) => {
             subtypes = named.iter().map(|t| t.name().to_string()).collect();
             ManaSpendFilterView::Spells
@@ -280,6 +285,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
     let effect = match restriction.effects() {
         MANA_GIVES_HASTE => ManaSpendEffectView::GainsHaste,
         MANA_MAKES_UNCOUNTERABLE => ManaSpendEffectView::CantBeCountered,
+        MANA_GIVES_LASTING_HASTE => ManaSpendEffectView::GainsLastingHaste,
         MANA_GIVES_RIOT => ManaSpendEffectView::GainsRiot,
         _ => ManaSpendEffectView::None,
     };
@@ -3540,10 +3546,14 @@ mod tests {
         // Domri, Chaos Bringer's: no limit, and a creature spell gains riot.
         let (filter, effect, ..) = restriction_view(ManaRestriction::GainsRiot);
         assert_eq!((filter, effect), (ManaSpendFilterView::None, ManaSpendEffectView::GainsRiot));
+        // Hall of the Bandit Lord's: no limit, and a creature spell gains haste for good, told apart from Arena of Glory's.
+        let (filter, effect, ..) = restriction_view(ManaRestriction::GainsLastingHaste);
+        assert_eq!((filter, effect), (ManaSpendFilterView::None, ManaSpendEffectView::GainsLastingHaste));
         // The forms Piracy's "only to cast spells" gives what a land's own ability says (`only_to_cast_spells`).
         for (own, filter, effect) in [
             (ManaRestriction::InstantOrSorceryUncounterable, ManaSpendFilterView::Spells, ManaSpendEffectView::CantBeCountered),
             (ManaRestriction::GainsHaste, ManaSpendFilterView::Spells, ManaSpendEffectView::GainsHaste),
+            (ManaRestriction::GainsLastingHaste, ManaSpendFilterView::Spells, ManaSpendEffectView::GainsLastingHaste),
             (ManaRestriction::GainsRiot, ManaSpendFilterView::Spells, ManaSpendEffectView::GainsRiot),
             (carnelian, ManaSpendFilterView::Spells, ManaSpendEffectView::GainsHaste),
             (ManaRestriction::XCosts, ManaSpendFilterView::SpellsWithXCosts, ManaSpendEffectView::None),
