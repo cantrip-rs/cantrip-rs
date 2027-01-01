@@ -1,0 +1,11 @@
+{
+  "name": "Kwende, Pride of Femeref",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Double strike\nCreatures you control with first strike have double strike.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

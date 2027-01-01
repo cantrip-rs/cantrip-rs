@@ -1,0 +1,42 @@
+# Kwende: Bot1's White Knight attacks with double strike; after first-strike damage Bot2's Lightning Bolt kills Kwende, so the Knight
+# loses double strike and deals no normal combat damage (the ruling; CR 702.4c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Kwende, Pride of Femeref
+White Knight
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kwende, Pride of Femeref.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.White Knight.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(White Knight > Bot2)
+[T3 Bot1.Damage]
+Bot1.Pass
+? Bot2.Life = 18
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kwende, Pride of Femeref)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Kwende, Pride of Femeref = (absent)
+Bot1.Battlefield.White Knight.Keywords = FirstStrike
