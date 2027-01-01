@@ -1,0 +1,38 @@
+# Auratouched Mage phased out by Slip Out the Back with its ability on the stack: it is not on the battlefield, so the Aura card goes to the
+# hand, and it is one that could enchant the Mage as it last was there (CR 608.2h), with Slip Out the Back's +1/+1 counter on it: Lion Umbra
+# ("enchant modified creature", CR 700.9).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Auratouched Mage
+Slip Out the Back
+Plains
+Plains
+Lion Umbra
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Auratouched Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Slip Out the Back.Cast(Auratouched Mage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lion Umbra)
+
+[Expect]
+Bot1.Hand = Lion Umbra; Plains; Plains
+Bot1.Battlefield = Mox Sapphire

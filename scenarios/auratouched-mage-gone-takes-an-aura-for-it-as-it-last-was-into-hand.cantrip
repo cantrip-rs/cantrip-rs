@@ -1,0 +1,68 @@
+# Auratouched Mage made an artifact by Liquimetal Coating, then killed by Lightning Bolt with its ability on the stack: the Aura card found
+# must be one that could enchant it as it last was on the battlefield (the ruling), an artifact creature nothing enchanted or modified: not
+# Wild Growth, Daybreak Coronet or Lion Umbra, but Animate Artifact. It is revealed and put into the hand; Weathered Runestone, which keeps it
+# from entering the battlefield, doesn't matter to what could enchant the Mage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Liquimetal Coating
+Weathered Runestone
+Auratouched Mage
+Plains
+Plains
+Wild Growth
+Daybreak Coronet
+Lion Umbra
+Animate Artifact
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Liquimetal Coating.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weathered Runestone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Auratouched Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liquimetal Coating.Activate(Auratouched Mage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Auratouched Mage)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Auratouched Mage; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Wild Growth)
+! Bot1.Search(Daybreak Coronet)
+! Bot1.Search(Lion Umbra)
+Bot1.Search(Animate Artifact)
+
+[Expect]
+Bot1.Hand = Animate Artifact; Plains
+Bot1.Battlefield = Liquimetal Coating; Mox Jet; Mox Pearl; Weathered Runestone
+Bot1.Shuffles = 1

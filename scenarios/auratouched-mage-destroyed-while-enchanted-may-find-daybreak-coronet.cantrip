@@ -1,0 +1,59 @@
+# Auratouched Mage destroyed by Doom Blade while Boon Satyr, bestowed in response to its ability, enchanted it: as it last was on the
+# battlefield it had an Aura attached to it, so Daybreak Coronet ("enchant creature with another Aura attached to it") could enchant it
+# (the ruling), though Boon Satyr is a creature by then.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Forest
+Auratouched Mage
+Boon Satyr
+Plains
+Daybreak Coronet
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Doom Blade
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Auratouched Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Boon Satyr.Cast(Bot1.Battlefield.Auratouched Mage; Ability: Bestow)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Auratouched Mage.Power = 7
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Auratouched Mage)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Boon Satyr.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Daybreak Coronet)
+
+[Expect]
+Bot1.Hand = Daybreak Coronet; Plains
+Bot1.Shuffles = 1
