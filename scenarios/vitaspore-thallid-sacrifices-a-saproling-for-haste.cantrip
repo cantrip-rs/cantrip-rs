@@ -1,0 +1,51 @@
+# Three upkeep spores make a Saproling; sacrificing it gives haste to a creature that just came, until the turn ends
+# (CR 702.10, 611.2a).
+[Bot1 Deck]
+Vitaspore Thallid
+Black Lotus
+Grizzly Bears
+Mox Emerald
+Forest x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Vitaspore Thallid.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vitaspore Thallid.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vitaspore Thallid.Subtypes = Fungus
+? Bot1.Battlefield.Vitaspore Thallid.Power = 1
+? Bot1.Battlefield.Vitaspore Thallid.Toughness = 1
+? Bot1.Battlefield.Vitaspore Thallid.Power = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Vitaspore Thallid.Counters.Spore = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Vitaspore Thallid.Counters.Spore = 3
+Bot1.Battlefield.Vitaspore Thallid.Activate(Ability: Remove three)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest#1.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Vitaspore Thallid.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token = (absent)
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+Bot1.Attack(Grizzly Bears > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 18
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+[Expect]
+Bot2.Life = 18

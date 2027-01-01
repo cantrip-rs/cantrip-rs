@@ -1,0 +1,41 @@
+# With "Saproling" changed to "Goblin" (CR 612.2), its last ability sacrifices a Goblin.
+[Bot1 Deck]
+Vitaspore Thallid
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Artificial Evolution
+Raging Goblin
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vitaspore Thallid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Vitaspore Thallid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Saproling)
+Bot1.Modes(Goblin)
+! Bot1.Battlefield.Vitaspore Thallid.Activate(Vitaspore Thallid; Ability: Sacrifice; Cost: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vitaspore Thallid.Activate(Vitaspore Thallid; Ability: Sacrifice)
+? Bot1.Graveyard.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vitaspore Thallid.Keywords = Haste
+[Expect]
+Bot1.Battlefield.Vitaspore Thallid.Keywords = Haste
