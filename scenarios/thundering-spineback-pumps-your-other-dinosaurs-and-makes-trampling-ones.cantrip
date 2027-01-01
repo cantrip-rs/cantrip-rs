@@ -1,0 +1,50 @@
+# Thundering Spineback: "Other Dinosaurs you control get +1/+1" - Bot1's token is 4/4, the Spineback itself stays 5/5, Bot2's
+# Raptor Companion (3/1 Dinosaur) is untouched. {5}{G} makes a 3/3 green Dinosaur with trample.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Thundering Spineback
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Raptor Companion
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thundering Spineback.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Raptor Companion.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Thundering Spineback.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thundering Spineback.Power = 5
+Bot1.Battlefield.Thundering Spineback.Toughness = 5
+Bot1.Battlefield.Dinosaur Token.Power = 4
+Bot1.Battlefield.Dinosaur Token.Toughness = 4
+Bot1.Battlefield.Dinosaur Token.Colors = Green
+Bot1.Battlefield.Dinosaur Token.Keywords = Trample
+Bot2.Battlefield.Raptor Companion.Power = 3
+Bot2.Battlefield.Raptor Companion.Toughness = 1
