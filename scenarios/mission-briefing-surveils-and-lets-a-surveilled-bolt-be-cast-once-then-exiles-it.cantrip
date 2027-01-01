@@ -1,0 +1,38 @@
+# Mission Briefing: Lightning Bolt goes to the graveyard by the surveil and is chosen (the ruling); cast this turn it is exiled. The
+# Bears card there is no choice.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Mox Ruby
+Mission Briefing
+Island
+Island
+Island
+Lightning Bolt
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mission Briefing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Lightning Bolt; Grizzly Bears)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Lightning Bolt)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile = Lightning Bolt
+Bot1.Graveyard = Mission Briefing; Grizzly Bears; Black Lotus

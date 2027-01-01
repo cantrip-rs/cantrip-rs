@@ -1,0 +1,41 @@
+# Mission Briefing cast in Bot2's upkeep, its choice a Divination already in the graveyard: a sorcery keeps its timing, so it isn't offered then,
+# and the permission ends with that turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Careful Study
+Mission Briefing
+Divination
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination; Island#1)
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mission Briefing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Island | )
+! Bot1.Choose()
+Bot1.Choose(Divination)
+! Bot1.Graveyard.Divination.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Graveyard.Divination.Cast
+
+[Expect]
+Bot1.Graveyard.Count = 5
