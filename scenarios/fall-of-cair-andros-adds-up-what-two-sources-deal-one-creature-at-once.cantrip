@@ -1,0 +1,46 @@
+# Coordinated Clobbering has Elite Vanguard (2) and Memnite (1) deal damage to Bot2's Eager Cadet (1/1) at once: together 2
+# more than lethal (CR 120.10), one trigger, an Army with two counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fall of Cair Andros
+Elite Vanguard
+Memnite
+Mox Emerald
+Coordinated Clobbering
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Eager Cadet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fall of Cair Andros.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Eager Cadet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Coordinated Clobbering.Cast
+Bot1.Target(Elite Vanguard; Memnite)
+Bot1.Target(Eager Cadet)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Orc Army Token.Power = 2
+Bot2.Graveyard = Eager Cadet
