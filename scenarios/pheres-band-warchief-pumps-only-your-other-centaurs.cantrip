@@ -1,0 +1,44 @@
+# Pheres-Band Warchief: "Other Centaur creatures you control get +1/+1 and have vigilance and trample." Bot1's Centaur
+# Courser is a 4/4 with both; the Warchief stays 3/3, Bot1's Memnite is no Centaur, and Bot2's Courser is not Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Pheres-Band Warchief
+Centaur Courser
+Memnite
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Centaur Courser
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pheres-Band Warchief.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Centaur Courser.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Centaur Courser.Power = 4
+Bot1.Battlefield.Centaur Courser.Toughness = 4
+Bot1.Battlefield.Centaur Courser.Keywords = Trample; Vigilance
+Bot1.Battlefield.Pheres-Band Warchief.Power = 3
+Bot1.Battlefield.Pheres-Band Warchief.Keywords = Trample; Vigilance
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Centaur Courser.Power = 3
+Bot2.Battlefield.Centaur Courser.Keywords = (absent)
