@@ -1,0 +1,52 @@
+# Eternal Scourge: Bot1's own Giant Growth leaves it alone; Bot2's Lightning Bolt exiles it before resolving. It is not castable
+# from exile on Bot2's turn (its usual timing), and is cast from exile on Bot1's.
+
+[Bot1 Deck]
+Eternal Scourge
+Black Lotus
+Mox Emerald
+Giant Growth
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Eternal Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Battlefield.Eternal Scourge.Subtypes = Eldrazi; Horror
+? Bot1.Battlefield.Eternal Scourge.Power = 3
+? Bot1.Battlefield.Eternal Scourge.Toughness = 3
+Bot1.Hand.Giant Growth.Cast(Eternal Scourge)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eternal Scourge.Power = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Eternal Scourge)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Exile = Eternal Scourge
+? Stack.Count = 1
+Bot2.Pass
+! Bot1.Exile.Eternal Scourge.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Exile.Eternal Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Eternal Scourge; Mox Emerald
+Exile =
