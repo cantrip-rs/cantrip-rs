@@ -36,7 +36,7 @@ pub fn itself_while_modified(q: &dyn LayerQuery, source: ObjectId, affected: Obj
 }
 
 fn modified_creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::on_battlefield(q, id) && q.chars(id).is(CardType::Creature) && is_modified(q, id))
+    matches!(t, Target::Object(id) if targets::on_battlefield(q, id) && q.chars(id).is(CardType::Creature) && is_or_was_modified(q, id))
 }
 
 fn modified_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {

@@ -3,10 +3,14 @@ use cantrip_mechanics::{attach, statics, targets};
 use cantrip_oracle as oracle;
 
 /// "Enchant creature with another Aura attached to it" (CR 303.4a, 303.4b): a creature with an Aura attached to it other than
-/// the Aura asking, which is `asker.source` (the spell being cast, or the Aura on the battlefield), whoever controls that Aura.
+/// the Aura asking, which is `asker.source` (the spell being cast, or the Aura on the battlefield), whoever controls that Aura. One
+/// asked about as it last was (`Game::could_enchant`, CR 608.2h) had one if an Aura enchanted it then: a card about to enter did not.
 fn creature_with_another_aura(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if targets::permanent(q, id) && q.chars(id).is(CardType::Creature)
-        && attach::auras_attached_to(q, asker.source, id).iter().any(|&aura| aura != asker.source))
+        && match q.state().last_known(id) {
+            Some(last) => last.enchanted,
+            None => attach::auras_attached_to(q, asker.source, id).iter().any(|&aura| aura != asker.source),
+        })
 }
 
 /// "Enchanted creature ... has first strike, vigilance, and lifelink." (CR 604.1, 613.1f)

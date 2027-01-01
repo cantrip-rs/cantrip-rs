@@ -1858,6 +1858,7 @@ impl Game {
                     modified: false,
                     suspected: false,
                     goaded: false,
+                    cant_be_enchanted: false,
                     producible: None,
                     blocking: false,
                     alone_in_combat: false,
@@ -4974,6 +4975,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn could_enter_attached(&mut self, object: ObjectId, controller: PlayerId, host: ObjectId) -> bool {
         ops::could_enter_attached(self, object, controller, host)
+    }
+
+    fn could_enchant(&mut self, aura: ObjectId, controller: PlayerId, host: ObjectId) -> bool {
+        ops::could_enchant(self, aura, controller, host)
     }
 
     fn could_enter(&mut self, object: ObjectId, controller: PlayerId) -> bool {

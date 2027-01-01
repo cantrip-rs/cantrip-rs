@@ -4275,6 +4275,10 @@ pub struct LastKnown {
     /// Whether any player was goading it (CR 701.15a) as it left the battlefield or phased out (CR 608.2h): "whenever a goaded
     /// creature dies" asks this (CR 603.10a, `Query::was_goaded`).
     pub goaded: bool,
+    /// Whether something said it can't be enchanted by an Aura that would become attached to it (CR 303.4: "can't be enchanted by
+    /// other Auras", "can't be enchanted") as it left the battlefield or phased out (CR 608.2h): an Aura card that could enchant it
+    /// "as it most recently existed on the battlefield" (Auratouched Mage's ruling) asks this.
+    pub cant_be_enchanted: bool,
     /// The types of mana it could produce (CR 106.7: the colors, and whether colorless) as it left the battlefield or phased out,
     /// judged on the board just before the event that took it (CR 608.2h). Recorded only where an ability may still ask it
     /// (`cantrip_rules`' `mana::yields::producible_as_it_leaves`), since nearly no game has one: None is "not recorded", never "no

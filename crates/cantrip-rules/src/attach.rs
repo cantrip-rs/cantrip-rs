@@ -127,12 +127,13 @@ fn kinds_allow(q: &dyn Query, it: Judged, source: ObjectId, controller: PlayerId
 pub(crate) fn enters_attachable<'a>(cx: &Cx, id: ObjectId, it: impl Into<Judged<'a>>, controller: PlayerId, mana_value: u32, host: ObjectId, entering: &[ObjectId]) -> bool {
     let it: Judged = it.into();
     if entering.contains(&host) { return false; }
-    if it.chars.has_subtype(Subtype::Aura) {
-        aura_hosts(cx, id, it, controller, mana_value, entering).contains(&Target::Object(host))
+    let kind = if it.chars.has_subtype(Subtype::Aura) {
+        // The zones `aura_hosts` looks in.
+        matches!(cx.s().obj(host).zone.kind(), ZoneKind::Battlefield | ZoneKind::Graveyard)
     } else {
-        (it.chars.has_subtype(Subtype::Equipment) || it.chars.has_subtype(Subtype::Fortification))
-            && host_allows_as(cx, id, it, controller, || mana_value, host, How::Attaching)
-    }
+        it.chars.has_subtype(Subtype::Equipment) || it.chars.has_subtype(Subtype::Fortification)
+    };
+    kind && host_allows_as(cx, id, it, controller, || mana_value, host, How::Attaching)
 }
 
 /// The enchant abilities an Aura has (CR 702.5a): among its abilities as the layers leave them (`AbilityRef::enchant`), its

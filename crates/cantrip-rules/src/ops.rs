@@ -4529,6 +4529,39 @@ pub fn could_enter_attached(cx: &mut Cx, object: ObjectId, controller: PlayerId,
         .is_some_and(|entering| !entry_forbidden(cx, &entering) && attached_entry(cx, &entering, &[object]) == AttachedEntry::Attached)
 }
 
+/// Whether the Aura card `aura`, from wherever it is, could enchant the permanent `host` under `controller` (`Game::could_enchant`):
+/// `host` as it is, or as it last was on the battlefield if it has left or phased out (CR 608.2h). The judgement is the entry's own
+/// (`attached_entry`), but not whether the card can be put there (`entering_attached`): a card kept in the library can still be one
+/// that could enchant it.
+pub fn could_enchant(cx: &mut Cx, aura: ObjectId, controller: PlayerId, host: ObjectId) -> bool {
+    if !live(cx.s(), aura) {
+        return false;
+    }
+    let entering = Entering { attach: Some(host), ..Entering::new(aura, controller) };
+    as_it_last_was(cx, host, |cx| attached_entry(cx, &entering, &[aura]) == AttachedEntry::Attached)
+}
+
+/// Runs `f` with the permanent `id`, if it has left the battlefield or phased out, there as it last was (CR 608.2h): every read of it
+/// is of its last-known row, which its characteristics, its controller, what was attached to it and what forbade enchanting it
+/// (`LastKnown::cant_be_enchanted`) are read from. It is among no zone's objects, so nothing counts it or has an effect of it.
+/// Worked out by changing the object for the moment of the question, and taking that back.
+fn as_it_last_was<T>(cx: &mut Cx, id: ObjectId, f: impl FnOnce(&mut Cx) -> T) -> T {
+    let obj = cx.s().obj(id);
+    let Some(row) = obj.last_known.or(obj.marks.phased.map(|p| p.last_known)) else { return f(cx) };
+    let aside = cx.s().set_derived_aside();
+    let mark = cx.s().mark();
+    cx.st().update_obj(id, |o| {
+        o.zone = Zone::BATTLEFIELD;
+        o.became = None;
+        o.marks.phased = None;
+        o.last_known = Some(row);
+    });
+    let done = f(cx);
+    cx.st().revert(mark);
+    cx.st().restore_derived(aside);
+    done
+}
+
 /// Whether the card `object`, from wherever it is, could be put onto the battlefield under `controller` now (`Game::could_enter`):
 /// it can be put there at all (`can_be_put_there`, `entry_forbidden`), and an Aura - judged as it would exist there (CR 614.12) -
 /// has something it could enchant (`attach::aura_hosts`, CR 303.4f-g). As with `could_enter_attached`, nothing enters beside it.
@@ -4972,6 +5005,7 @@ fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars) -> LastKnown {
     row.modified = modified;
     row.suspected = Query::is_suspected(cx, id);
     row.goaded = !Query::goaders(cx, id).is_empty();
+    row.cant_be_enchanted = Query::enchanting_forbidden(cx, id, ObjectId::NONE, true);
     row.producible = crate::mana::yields::producible_as_it_leaves(cx, id);
     row
 }
@@ -5061,6 +5095,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         modified: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.modified),
         suspected: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.suspected),
         goaded: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.goaded),
+        cant_be_enchanted: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.cant_be_enchanted),
         producible: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).and_then(|last| last.producible),
         blocking: cx.s().blockers.contains(&id),
         alone_in_combat: attacker.is_some() && cx.s().attackers.len() == 1 || cx.s().blockers.contains(&id) && cx.s().blockers.len() == 1,

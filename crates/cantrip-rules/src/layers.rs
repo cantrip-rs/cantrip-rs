@@ -5046,6 +5046,10 @@ fn statics_apply(cards: &CardTable, state: &GameState, log: &[Record], source: O
 /// spell may target the permanent, and is put into its owner's graveyard as it resolves (CR 303.4i). Nothing when no
 /// permanent has a targeting rule.
 pub fn enchanting_forbidden(cards: &CardTable, state: &GameState, log: &[Record], host: ObjectId, aura: ObjectId, attaching: bool) -> bool {
+    // One that has left is as it last was (CR 608.2h, `ops::as_it_last_was`).
+    if let Some(last) = state.last_known(host) {
+        return attaching && last.cant_be_enchanted;
+    }
     let sources: Vec<ObjectId> = {
         let found = static_sources(cards, state);
         if found.targeting.is_empty() {

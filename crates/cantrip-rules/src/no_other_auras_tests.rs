@@ -369,6 +369,24 @@ fn another_aura_can_not_enter_attached_to_the_permanent() {
     assert!(!hosts.contains(&Target::Object(bear)) && hosts.contains(&Target::Object(free)), "it can't be chosen (CR 303.4f)");
 }
 
+/// "An Aura card that could enchant it" (`Game::could_enchant`), of a creature that has died, is judged by what said it couldn't be
+/// enchanted as it last was (CR 608.2h): while the Sole Aura was on it, and no longer once that had left first.
+#[test]
+fn a_creature_gone_could_not_be_enchanted_as_it_last_was() {
+    for aura_left_first in [false, true] {
+        let mut g = game();
+        let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+        let sole = attached(&mut g, &SOLE_AURA, bear);
+        let card = put(&mut g, &PLAIN_AURA, Zone::graveyard(YOU));
+        assert!(!cantrip_api::Game::could_enchant(&mut cx(&mut g), card, YOU, bear));
+        let gone = if aura_left_first { [sole, bear] } else { [bear, sole] };
+        for id in gone {
+            crate::ops::move_to(&mut cx(&mut g), id, Zone::graveyard(YOU));
+        }
+        assert_eq!(cantrip_api::Game::could_enchant(&mut cx(&mut g), card, YOU, bear), aura_left_first);
+    }
+}
+
 /// Another Aura on the battlefield can't be moved onto it (CR 303.4j: the Aura doesn't move); an Equipment, no Aura, can.
 #[test]
 fn another_aura_can_not_move_onto_the_permanent() {

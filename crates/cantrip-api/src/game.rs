@@ -2018,9 +2018,15 @@ pub trait Game: Query {
     /// (CR 301.5e). Not targeting, so hexproof does not matter. Unlike `can_attach`, for an object not yet on the battlefield.
     /// An effect that has its player choose the Auras and their hosts offers only these (CR 303.4f; Storm Herald's ruling: an
     /// Aura that can't legally enchant a creature you control can't be returned): Storm Herald,
-    /// Nomad Mythmaker, Bruna, Light of Alabaster, Evershrike, Liberated Livestock, Auratouched Mage and Sovereigns of Lost
-    /// Alara's "an Aura card that could enchant it".
+    /// Nomad Mythmaker, Bruna, Light of Alabaster, Evershrike, Liberated Livestock and Sovereigns of Lost Alara's "an Aura card
+    /// that could enchant that creature". Nothing can enter attached to a `host` that has left.
     fn could_enter_attached(&mut self, object: ObjectId, controller: PlayerId, host: ObjectId) -> bool;
+    /// Whether the Aura card `aura`, from wherever it is, could enchant the permanent `host` under `controller`, by the judgement of
+    /// `could_enter_attached` - its enchant abilities, protection from it, "can't be enchanted" - but of `host` as it last was on the
+    /// battlefield once it has left or phased out (CR 608.2h), and whether or not the card can be put onto the battlefield:
+    /// for a card to be found and then perhaps put elsewhere. Auratouched Mage's "an Aura card that could enchant it" (its ruling:
+    /// "as it currently exists, or as it most recently existed on the battlefield if it's no longer on the battlefield").
+    fn could_enchant(&mut self, aura: ObjectId, controller: PlayerId, host: ObjectId) -> bool;
     /// Whether the card `object`, from wherever it is, could be put onto the battlefield under `controller` now, unattached or
     /// (an Aura) attached to whatever they would choose for it: no static ability keeps it out (CR 101.2, 614.17d), by what
     /// the replacements that modify how it enters and the choices made for them could make of it (CR 616.1), it is no

@@ -479,6 +479,44 @@ fn an_aura_could_not_enter_attached_to_itself_or_to_an_object_gone() {
     assert!(!offered(&mut g, card, YOU, bear));
 }
 
+/// Whether `card` could enchant `host` under `controller` (`Game::could_enchant`): asking changes nothing.
+fn could_enchant(g: &mut Game, card: ObjectId, controller: PlayerId, host: ObjectId) -> bool {
+    let before = g.state.clone();
+    let could = cantrip_api::Game::could_enchant(&mut cx(g), card, controller, host);
+    assert!(g.state == before, "asking left the position as it was");
+    could
+}
+
+/// "An Aura card that could enchant it", of a creature that has left the battlefield or phased out, is one that could enchant it as it
+/// last was there (CR 608.2h; Auratouched Mage's ruling): by its types, its controller and its protection then, though nothing can
+/// enter attached to it now.
+#[test]
+fn an_aura_card_could_enchant_a_creature_gone_as_it_last_was() {
+    for phased in [false, true] {
+        let mut g = game();
+        let bear = put(&mut g, &BEAR, YOU, Zone::BATTLEFIELD);
+        let warding = put(&mut g, &WARDING_AURA, YOU, Zone::graveyard(YOU));
+        put_attached(&mut g, warding, bear).expect("it entered");
+        let land = put(&mut g, &LAND, YOU, Zone::BATTLEFIELD);
+        let [cheap, costly, yours] = [&AURA, &COSTLY_AURA, &YOUR_AURA].map(|def| put(&mut g, def, YOU, Zone::library(YOU)));
+        let asked = |g: &mut Game| {
+            assert!(could_enchant(g, cheap, YOU, bear));
+            assert!(!could_enchant(g, costly, YOU, bear), "it has, or had, protection from mana value 3 or greater (CR 702.16c)");
+            assert!(could_enchant(g, yours, YOU, bear) && !could_enchant(g, yours, OPPONENT, bear), "creature you control");
+            assert!(!could_enchant(g, cheap, YOU, land), "no creature");
+        };
+        asked(&mut g);
+        if phased {
+            cantrip_api::Game::phase_out(&mut cx(&mut g), &[bear, land]);
+        } else {
+            crate::ops::move_to(&mut cx(&mut g), bear, Zone::graveyard(YOU));
+            crate::ops::move_to(&mut cx(&mut g), land, Zone::graveyard(YOU));
+        }
+        asked(&mut g);
+        assert!(!offered(&mut g, cheap, YOU, bear), "nothing enters attached to it now");
+    }
+}
+
 /// The question's moment on the battlefield (`ops::as_it_would_exist`) is journalled and taken back, so the journal still undoes
 /// past it: an Aura card in the middle of a graveyard is asked about, the move then made, and reverting to a mark from before
 /// the question gives the position before it, the card in its place in its graveyard (CR 404.2: order kept); asking and moving
