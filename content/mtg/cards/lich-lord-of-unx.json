@@ -1,0 +1,8 @@
+{
+  "name": "Lich Lord of Unx",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{U}{B}, {T}: Create a 1/1 blue and black Zombie Wizard creature token.\n{U}{U}{B}{B}: Target player loses X life and mills X cards, where X is the number of Zombies you control."
+}

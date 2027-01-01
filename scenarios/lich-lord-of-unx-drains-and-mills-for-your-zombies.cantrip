@@ -1,0 +1,52 @@
+# Lich Lord of Unx: {U}{B}, {T} makes a blue and black Zombie Wizard token; {U}{U}{B}{B} then has Bot2 lose 2 and mill 2 - Lich
+# Lord and the token, not Bot2's own Walking Corpse.
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Mox Jet
+Lich Lord of Unx
+Forest x20
+[Bot2 Deck]
+Black Lotus
+Walking Corpse
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lich Lord of Unx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lich Lord of Unx.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Lich Lord of Unx.Activate(Bot2; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Zombie Wizard Token.Colors = Black; Blue
+Bot1.Battlefield.Zombie Wizard Token.Subtypes = Wizard; Zombie
+Bot1.Battlefield.Zombie Wizard Token.Power = 1
+Bot1.Battlefield.Lich Lord of Unx.Tapped = true
+Bot2.Life = 18
+Bot2.Graveyard = Forest; Forest; Black Lotus
+Bot1.Life = 20

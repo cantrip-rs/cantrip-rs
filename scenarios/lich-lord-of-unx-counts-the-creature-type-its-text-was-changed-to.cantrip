@@ -1,0 +1,48 @@
+# Lich Lord of Unx under Artificial Evolution (Zombie to Elf): it becomes an Elf Wizard and counts Elves - itself and Llanowar
+# Elves, X = 2, where the printed word would count none.
+[Bot1 Deck]
+Black Lotus x4
+Mox Sapphire
+Mox Jet
+Lich Lord of Unx
+Artificial Evolution
+Llanowar Elves
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lich Lord of Unx.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Lich Lord of Unx)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Lich Lord of Unx.Activate(Bot2; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lich Lord of Unx.Subtypes = Elf; Wizard
+Bot2.Life = 18
+Bot2.Graveyard = Forest; Forest; Forest; Forest
