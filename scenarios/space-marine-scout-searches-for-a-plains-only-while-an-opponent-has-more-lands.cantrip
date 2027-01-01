@@ -1,0 +1,47 @@
+# Space Marine Scout (CR 603.4, 702.7, 702.20): cast with no lands on either side it does not trigger. Cast once Bot2 has a land,
+# Bot1 finds a Plains and it enters tapped.
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Space Marine Scout
+Space Marine Scout
+Swamp
+Swamp
+Swamp
+Plains
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Space Marine Scout.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Space Marine Scout.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Space Marine Scout#1.Keywords = FirstStrike; Vigilance

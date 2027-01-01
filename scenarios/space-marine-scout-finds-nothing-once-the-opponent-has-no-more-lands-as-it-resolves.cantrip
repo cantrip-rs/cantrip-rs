@@ -1,0 +1,39 @@
+# Space Marine Scout's ruling of 2022-10-07 (CR 603.4): Bot2 sacrifices its only land, Strip Mine, in response, so Bot1 no longer
+# has fewer lands and isn't asked to search.
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Space Marine Scout
+Plains x20
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Space Marine Scout.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot2.Battlefield.Strip Mine; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Pearl; Mox Pearl; Space Marine Scout
+Bot2.Graveyard = Strip Mine
