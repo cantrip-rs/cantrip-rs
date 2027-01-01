@@ -1,0 +1,109 @@
+# Lovisa Coldeyes. Each Barbarian, Warrior or Berserker gets +2/+2 and haste, whoever controls it: Bot1's Balduvian
+# Barbarians (3/2) and Bot2's Canyon Minotaur (Warrior, 3/3) and Rakdos Shred-Freak (Berserker, 2/1). A Woodland
+# Changeling has all three types and gets it once (the ruling). Grizzly Bears and Lovisa herself (a Human) get nothing.
+# The Barbarians attack the turn they are cast.
+
+[Bot1 Deck]
+Gleemox x5
+Grizzly Bears
+Lovisa Coldeyes
+Balduvian Barbarians
+Woodland Changeling
+Forest x20
+
+[Bot2 Deck]
+Gleemox x5
+Canyon Minotaur
+Rakdos Shred-Freak
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Canyon Minotaur.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot2.Hand.Rakdos Shred-Freak.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Lovisa Coldeyes.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Balduvian Barbarians.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Balduvian Barbarians > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Balduvian Barbarians.Power = 5
+Bot1.Battlefield.Balduvian Barbarians.Toughness = 4
+Bot1.Battlefield.Balduvian Barbarians.Keywords = Haste
+Bot1.Battlefield.Woodland Changeling.Power = 4
+Bot1.Battlefield.Woodland Changeling.Toughness = 4
+Bot2.Battlefield.Canyon Minotaur.Power = 5
+Bot2.Battlefield.Canyon Minotaur.Keywords = Haste
+Bot2.Battlefield.Rakdos Shred-Freak.Power = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Lovisa Coldeyes.Power = 3
+Bot1.Battlefield.Lovisa Coldeyes.Toughness = 3

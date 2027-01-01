@@ -1,0 +1,8 @@
+{
+  "name": "Lovisa Coldeyes",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Human",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Each creature that's a Barbarian, a Warrior, or a Berserker gets +2/+2 and has haste."
+}
