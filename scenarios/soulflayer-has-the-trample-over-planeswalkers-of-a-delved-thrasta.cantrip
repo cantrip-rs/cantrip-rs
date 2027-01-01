@@ -1,0 +1,40 @@
+# Trample over planeswalkers is a variant of trample (CR 702.19c), and Soulflayer has the variants of the abilities it names (the 2020-01-24
+# ruling): with Thrasta, Tempest's Roar exiled with its delve it has both tramples and haste. Thrasta's hexproof "as long as it entered this
+# turn" is an ability that grants it, which the card in exile doesn't have (the 2014-11-24 ruling).
+
+[Variant]
+Bot1: hand 7; maximum 20
+
+[Bot1 Deck]
+Gleemox x4
+Thought Scour x2
+Soulflayer
+Thrasta, Tempest's Roar
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Soulflayer.Cast(Delve: 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Island; Memnite; Thought Scour; Thrasta, Tempest's Roar
+Bot1.Battlefield.Soulflayer.Keywords = Haste; Trample; TrampleOverPlaneswalkers

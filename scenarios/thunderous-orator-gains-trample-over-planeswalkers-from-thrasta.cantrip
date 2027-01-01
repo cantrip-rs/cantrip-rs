@@ -1,0 +1,36 @@
+# Trample over planeswalkers is a variant of trample (CR 702.19c), gained with it as Majestic Myriarch's 2020-01-24 ruling has it for the same
+# words: Thunderous Orator attacks beside Thrasta, Tempest's Roar and gains both tramples, and not haste, which it doesn't name.
+
+[Variant]
+Bot1: hand 7; maximum 20
+
+[Bot1 Deck]
+Gleemox x4
+Thunderous Orator
+Thrasta, Tempest's Roar
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Thunderous Orator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Thrasta, Tempest's Roar.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thunderous Orator > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Thunderous Orator.Keywords = Trample; TrampleOverPlaneswalkers; Vigilance
