@@ -1,0 +1,45 @@
+# Prey Upon: Bot2 returns its Wall of Wood to hand with Unsummon in response. The spell still resolves for Bot1's Grizzly Bears, but
+# no creature deals or is dealt damage (the ruling; CR 701.14b, 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Prey Upon
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Wall of Wood
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Prey Upon.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Wall of Wood)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Graveyard = Prey Upon; Black Lotus
+Bot2.Battlefield.Wall of Wood = (absent)

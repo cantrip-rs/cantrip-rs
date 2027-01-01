@@ -1,0 +1,43 @@
+# Prey Upon: Bot1's Grizzly Bears (2/2) fights Bot2's Memnite (1/1): each deals damage equal to its power to the other (CR 701.14a).
+# The Memnite dies; the Bears keep 1 damage. The first target can't be an opponent's creature, the second can't be Bot1's own.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Grizzly Bears
+Memnite
+Prey Upon
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Prey Upon.Cast
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Damage = 1
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Memnite.Damage = 0
