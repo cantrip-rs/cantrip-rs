@@ -1,0 +1,53 @@
+# Magical Hack changes Timber Protector's "Forests" to "Islands": Bot1's Island survives Stone Rain and its Forest does not.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Timber Protector
+Magical Hack
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Stone Rain
+Stone Rain
+Island x20
+
+[Actions]
+Bot1.Hand.Island#1.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Timber Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Timber Protector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Stone Rain#1.Cast(Bot1.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Timber Protector
