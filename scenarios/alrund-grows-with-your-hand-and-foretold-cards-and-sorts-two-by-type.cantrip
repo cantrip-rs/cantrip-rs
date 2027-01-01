@@ -1,0 +1,68 @@
+# Alrund gets +1/+1 for each card in Bot1's hand and each foretold card Bot1 owns in exile (CR 702.143c): not Bot2's foretold
+# Saw It Coming. At Bot1's end step it chooses a card type, reveals two and takes the cards of that type: Creature takes Memnite
+# and puts Lightning Bolt on the bottom; Land takes both Mountains.
+[Bot1 Deck]
+Alrund, God of the Cosmos
+Saw It Coming
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Memnite
+Lightning Bolt
+Island
+Mountain
+Mountain
+Island x3
+
+[Bot2 Deck]
+Saw It Coming
+Mox Ruby
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Alrund, God of the Cosmos.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alrund, God of the Cosmos.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Creature)
+? Bot1.Hand.Count = 4
+? Bot1.Library = Island; Mountain; Mountain; Island; Island; Island; Lightning Bolt
+? Bot1.Battlefield.Alrund, God of the Cosmos.Power = 5
+? Bot1.Battlefield.Alrund, God of the Cosmos.Toughness = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Saw It Coming.Foretell
+? Bot1.Battlefield.Alrund, God of the Cosmos.Power = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Saw It Coming.Foretell
+? Bot1.Battlefield.Alrund, God of the Cosmos.Power = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Land)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Alrund, God of the Cosmos.Power = 8
