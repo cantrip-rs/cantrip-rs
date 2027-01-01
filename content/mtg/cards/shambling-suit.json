@@ -1,0 +1,8 @@
+{
+  "name": "Shambling Suit",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": "*",
+  "toughness": 3,
+  "oracleText": "Shambling Suit's power is equal to the number of artifacts and/or enchantments you control."
+}

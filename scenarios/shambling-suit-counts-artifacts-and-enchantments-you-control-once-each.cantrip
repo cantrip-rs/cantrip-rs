@@ -1,0 +1,48 @@
+# Shambling Suit (CR 604.3): its power counts the artifacts and/or enchantments its controller controls. In hand it counts Bot1's
+# Mox (the ruling: it works in all zones). On the battlefield it counts itself; Bow of Nylea, an enchantment artifact, counts once;
+# Sixth Sense, an enchantment, counts. Bot2's Mox doesn't count.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Shambling Suit
+Bow of Nylea
+Sixth Sense
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+? Bot1.Hand.Shambling Suit.Power = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Shambling Suit.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Shambling Suit.Power = 3
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Shambling Suit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shambling Suit.Power = 3
+? Bot1.Battlefield.Shambling Suit.Toughness = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bow of Nylea.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shambling Suit.Power = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sixth Sense.Cast(Bot1.Battlefield.Shambling Suit)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shambling Suit.Power = 4
+Bot1.Battlefield.Shambling Suit.Toughness = 3
