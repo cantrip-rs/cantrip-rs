@@ -1,0 +1,31 @@
+# Game Over with Bot2 at 11, one above half, and Bot1 at 20: no discount, so three black mana do not pay for it; with two
+# Moxen more it costs the printed {3}{B}{B}.
+
+[Life]
+Bot2: 11
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Game Over
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Game Over.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Game Over.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Game Over; Black Lotus

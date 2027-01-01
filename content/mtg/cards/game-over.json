@@ -1,0 +1,6 @@
+{
+  "name": "Game Over",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {2} less to cast if a player's life total is less than or equal to half their starting life total.\nDestroy all creatures."
+}

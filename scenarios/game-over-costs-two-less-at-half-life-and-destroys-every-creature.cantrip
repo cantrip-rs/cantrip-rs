@@ -1,0 +1,33 @@
+# Game Over: "This spell costs {2} less to cast if a player's life total is less than or equal to half their starting
+# life total." Bot1, the caster, is at exactly 10: {1}{B}{B}, one Black Lotus. "Destroy all creatures" takes both sides'.
+
+[Life]
+Bot1: 10
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Game Over
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Game Over.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Game Over; Memnite; Black Lotus
+Bot2.Graveyard = Memnite
