@@ -1,0 +1,90 @@
+# Jodah, Archmage Eternal (CR 118.9, 601.2b) flies and gives Bot1, not Bot2, {W}{U}{B}{R}{G} instead of a mana cost. A Walking Ballista
+# cast so has X = 0 and dies (CR 107.3b; the rulings); a kicked Into the Roil takes its kicker on top (CR 118.9d); Think Twice in the
+# graveyard has its flashback cost only, no second alternative (CR 118.9a; the rulings).
+
+[Variant]
+Bot1: hand 12; maximum 20
+Bot2: hand 8; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Jodah, Archmage Eternal
+Walking Ballista
+Into the Roil
+Think Twice
+Island x30
+
+[Bot2 Deck]
+Gleemox x6
+Blightsteel Colossus
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Jodah, Archmage Eternal.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Blightsteel Colossus.Cast(Ability: Pay {W}{U}{B}{R}{G})
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Walking Ballista.Cast(Ability: Pay {W}{U}{B}{R}{G})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Into the Roil.Cast(Bot2.Battlefield.Memnite; Ability: Pay {W}{U}{B}{R}{G}; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Graveyard.Think Twice.Cast(Ability: Pay {W}{U}{B}{R}{G})
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Jodah, Archmage Eternal.Power = 4
+Bot1.Battlefield.Jodah, Archmage Eternal.Toughness = 3
+Bot1.Battlefield.Jodah, Archmage Eternal.Keywords = Flying
+Bot1.Graveyard.Walking Ballista.Power = 0
