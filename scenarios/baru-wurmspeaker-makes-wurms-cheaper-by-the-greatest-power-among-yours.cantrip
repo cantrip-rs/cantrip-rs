@@ -1,0 +1,83 @@
+# Baru, Wurmspeaker (CR 601.2f, 118.7a; its ruling of 2022-09-09): with no Wurm the token costs {7}{G}. The token is a 6/6 with
+# trample, so the next one costs {1}{G}. With a Spined Wurm at power 7 only {G} is left. Bot2's Wurm is neither buffed nor
+# counted.
+[Bot1 Deck]
+Baru, Wurmspeaker
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Black Lotus
+Black Lotus
+Spined Wurm
+Mox Emerald
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Spined Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Baru, Wurmspeaker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Spined Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Baru, Wurmspeaker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wurm Token.Power = 6
+? Bot1.Battlefield.Wurm Token.Toughness = 6
+? Bot1.Battlefield.Wurm Token.Keywords = Trample
+? Bot2.Battlefield.Spined Wurm.Power = 5
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Baru, Wurmspeaker.Activate
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Spined Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spined Wurm.Power = 7
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Baru, Wurmspeaker.Activate
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Baru, Wurmspeaker.Tapped = true
+Bot1.Battlefield.Mox Emerald#4.Tapped = false

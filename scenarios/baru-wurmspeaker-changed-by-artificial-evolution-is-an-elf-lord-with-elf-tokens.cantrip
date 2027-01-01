@@ -1,0 +1,58 @@
+# Baru, Wurmspeaker with Wurm changed to Elf by Artificial Evolution (CR 612.2): Llanowar Elves gets +2/+2 and trample, its power
+# of 3 takes {3} off the ability, and the token made is a 6/6 Elf.
+[Bot1 Deck]
+Baru, Wurmspeaker
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Llanowar Elves
+Artificial Evolution
+Mox Sapphire
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Baru, Wurmspeaker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Baru, Wurmspeaker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wurm)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Keywords = Trample
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Battlefield.Baru, Wurmspeaker.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elf Token.Power = 6
+Bot1.Battlefield.Elf Token.Keywords = Trample
+Bot1.Battlefield.Elf Token.Subtypes = Elf
