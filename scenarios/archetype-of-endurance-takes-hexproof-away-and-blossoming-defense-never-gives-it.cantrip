@@ -1,0 +1,94 @@
+# Archetype of Endurance (CR 113.11, 702.11b): Bot2 may not target Bot1's creatures, the Archetype among them, while Bot2's Sacred Wolf
+# loses hexproof and Bot1 bolts it. Bot2's Blossoming Defense still gives +2/+2 but no hexproof (the ruling). With the Archetype
+# destroyed the Wolf's printed hexproof is back; the Memnite the Defense could not give it to still has none.
+
+[Variant]
+Bot1: hand 10; maximum 20
+Bot2: hand 12; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Archetype of Endurance
+Lightning Bolt
+Murder
+Island x30
+
+[Bot2 Deck]
+Gleemox x8
+Memnite
+Sacred Wolf x2
+Blossoming Defense
+Murder
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Sacred Wolf.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Archetype of Endurance.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Sacred Wolf.Keywords = (absent)
+? Bot1.Battlefield.Archetype of Endurance.Keywords = Hexproof
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+! Bot2.Hand.Murder.Cast(Bot1.Battlefield.Archetype of Endurance)
+Bot2.Hand.Blossoming Defense.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Sacred Wolf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Archetype of Endurance)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Sacred Wolf.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Sacred Wolf.Keywords = Hexproof
+Bot2.Battlefield.Memnite.Keywords = (absent)

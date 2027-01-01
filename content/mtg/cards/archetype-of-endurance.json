@@ -1,0 +1,8 @@
+{
+  "name": "Archetype of Endurance",
+  "manaCost": "{6}{G}{G}",
+  "type": "Enchantment Creature — Boar",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Creatures you control have hexproof.\nCreatures your opponents control lose hexproof and can't have or gain hexproof."
+}
