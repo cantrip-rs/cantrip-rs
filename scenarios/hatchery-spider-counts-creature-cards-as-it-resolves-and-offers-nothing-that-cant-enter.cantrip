@@ -1,0 +1,71 @@
+# Bot1 Shocks its second Memnite with Hatchery Spider's ability on the stack, so X is 2 as it resolves (CR 608.2h). Under Bot2's
+# Grafdigger's Cage Llanowar Elves can't enter from the library and can't be chosen (CR 608.2d); the green Exploration can. The
+# Elves go to the bottom.
+
+[Variant]
+Bot1: hand 13; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Memnite x2
+Shock x2
+Hatchery Spider
+Island
+Llanowar Elves
+Exploration
+Island x3
+
+[Bot2 Deck]
+Gleemox
+Grafdigger's Cage
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock#1.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Grafdigger's Cage.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Hatchery Spider.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Exploration)
+? Bot1.Revealed = Exploration; Llanowar Elves
+? Bot1.Library = Island; Island; Island; Llanowar Elves
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Exploration; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Hatchery Spider

@@ -1,0 +1,50 @@
+# Hatchery Spider with no creature card in Bot1's graveyard reveals nothing, though Bot2 has one there.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Hatchery Spider
+Trained Armodon
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Pearl
+Pyroclasm
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hatchery Spider.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Revealed = (absent)
+Bot1.Battlefield = Hatchery Spider; Mox Emerald
+Bot2.Graveyard = Memnite; Pyroclasm
