@@ -4350,7 +4350,20 @@ impl Triggering<'_> {
     /// that causes a creature to die" is not triggered by the dying). The rules decide it from what the condition names, so
     /// the engine derives it from the condition itself and no card states it.
     pub fn on_sacrifice(&self, event: &Event) -> bool {
-        let Event::ZoneChange { reason: ZoneReason::Sacrifice, .. } = *event else { return false };
+        matches!(event, Event::ZoneChange { reason: ZoneReason::Sacrifice, .. }) && self.names_the_reason(event)
+    }
+
+    /// The permanent whose entering the battlefield caused this ability to trigger (CR 603.2, 603.6a), where that is what `event` is
+    /// (`Event::entering`). None for an ability whose trigger event is the creation of a token (CR 701.7a, "whenever you create a
+    /// token"), the action that makes it enter: it is not caused by the entering, as one that triggers "whenever you play a land" isn't
+    /// (the ruling of Ancient Greenwarden), nor "whenever you sacrifice a creature" by the dying (`on_sacrifice`).
+    pub fn entering(&self, event: &Event) -> Option<ObjectId> {
+        let created = matches!(event, Event::ZoneChange { reason: ZoneReason::Created, .. }) && self.names_the_reason(event);
+        event.entering().filter(|_| !created)
+    }
+
+    /// Whether its condition matched this zone change and would not have matched the same move for any other reason.
+    fn names_the_reason(&self, event: &Event) -> bool {
         let mut moved = *event;
         if let Event::ZoneChange { reason, .. } = &mut moved {
             *reason = ZoneReason::Other;

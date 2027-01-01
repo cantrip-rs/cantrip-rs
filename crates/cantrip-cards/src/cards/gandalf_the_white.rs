@@ -1,5 +1,4 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics::entering;
 use cantrip_oracle as oracle;
 
 /// "A legendary ... [or] an artifact" (CR 205.4a, 301).
@@ -23,7 +22,7 @@ fn legendary_or_artifact_entering_or_leaving(q: &dyn Query, asker: &Asker, event
     if !triggering.of_a_permanent_controlled_by(asker.controller) {
         return false;
     }
-    if entering(event).is_some_and(|permanent| legendary_or_artifact(q, permanent)) {
+    if triggering.entering(event).is_some_and(|permanent| legendary_or_artifact(q, permanent)) {
         return true;
     }
     match *event {

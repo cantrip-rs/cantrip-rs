@@ -1,5 +1,4 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics;
 use cantrip_oracle as oracle;
 
 /// "You may play lands from your graveyard. If a land entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time." (CR 305.1, 603.2d): the land judged as it is on the battlefield, so a land
@@ -11,7 +10,7 @@ fn play_lands_graveyard_if_land_trigger_rule(
     triggering: &Triggering,
 ) -> bool {
     triggering.of_a_permanent_controlled_by(asker.controller)
-        && statics::entering(event).is_some_and(|id| q.chars(id).is(CardType::Land))
+        && triggering.entering(event).is_some_and(|id| q.chars(id).is(CardType::Land))
 }
 
 pub static CARD: CardDef = CardDef {

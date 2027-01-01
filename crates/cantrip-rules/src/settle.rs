@@ -1203,7 +1203,7 @@ fn consider(
                 into,
                 t.occurrences(event),
                 (
-                    PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: matched_damage_amount(t, event),
+                    PendingTrigger { chosen: None, cause: Some(caused(event, &triggering)), serial: 0, event_amount: matched_damage_amount(t, event),
                         source,
                         ability,
                         controller,
@@ -1253,6 +1253,16 @@ pub(crate) fn rules_triggers_of(cx: &Cx, rules: ObjectId, event: &Event) -> bool
     triggered(all) != triggered(without)
 }
 
+/// What `event`, which triggered the ability `triggering`, is as its cause (`PendingTrigger::cause`, CR 603.2).
+fn caused(event: &Event, triggering: &Triggering) -> TriggerCause {
+    let entering = match triggering.entering(event) {
+        None => EnteringCause::No,
+        Some(entered) if entered == triggering.source => EnteringCause::Source,
+        Some(_) => EnteringCause::Another,
+    };
+    TriggerCause { kind: EventMask::of(event).bit(), about_source: event.is_about(triggering.source), entering }
+}
+
 /// One triggering for each occurrence of its trigger event that one event contains (CR 603.2c: "it can trigger repeatedly
 /// if one event contains multiple occurrences"; `TriggeredDef::occurrences`), each a triggering of its own, carrying the
 /// static abilities that make it trigger an additional time (CR 603.2d). Once, nearly always: then the triggering is pushed
@@ -1295,7 +1305,7 @@ fn inherent(cx: &mut Cx, index: u8, controller: PlayerId, subject: Target, event
     if index == cantrip_api::intrinsic::SPEED_UP {
         cx.record(Event::Triggered { source, ability });
     }
-    found.push((PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: None, source, ability, controller, subject, data: [0; 2], members: Span::default(), count: None, since: None, acquired: Acquired::OWN, instance: Acquired::OWN, words: None }, t, again));
+    found.push((PendingTrigger { chosen: None, cause: Some(caused(event, &triggering)), serial: 0, event_amount: None, source, ability, controller, subject, data: [0; 2], members: Span::default(), count: None, since: None, acquired: Acquired::OWN, instance: Acquired::OWN, words: None }, t, again));
 }
 
 /// The slot of `chars`'s abilities that the `nth` of `Chars::abilities()` is in.
@@ -2324,7 +2334,6 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
             if mask.0 == 0 {
                 continue;
             }
-            let from = found.len();
             // Whether every player could see the object of a zone change as it moved (`looks_back`).
             let seen = matches!(event, Event::ZoneChange { old, .. } if seen_by_all.contains(old));
             // The players' inherent triggered abilities (CR 726.2, 727.2, 702.179d), which no object has.
@@ -2441,12 +2450,14 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                                 },
                             ))
                     {
+                        let names = |e: &Event| delayed_fires(own, &d, t, &asker, e).is_some();
+                        let cause = caused(event, &Triggering { source: d.source, controller: d.controller, def: t, permanent: false, looks_back, condition: (!group_leaves).then_some(&names) });
                         // Which delayed ability each of these is, for a batch's triggers to be told apart below.
                         let at = found.len();
                         // Once for each mana of it spent ("when that mana is spent", above), and once for each counter of a
                         // trigger on each counter (CR 603.2c, `TriggeredDef::occurrences`); once otherwise. Each the same.
                         push_occurrences(&mut found, times * t.occurrences(event), (
-                            PendingTrigger { cause: None, serial: 0, event_amount: matched_damage_amount(t, event),
+                            PendingTrigger { cause: Some(cause), serial: 0, event_amount: matched_damage_amount(t, event),
                                 source: d.source,
                                 ability: d.ability,
                                 controller: d.controller,
@@ -2602,7 +2613,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                             &mut found,
                             t.occurrences(event),
                             (
-                                PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: matched_damage_amount(t, event),
+                                PendingTrigger { chosen: None, cause: Some(caused(event, &triggering)), serial: 0, event_amount: matched_damage_amount(t, event),
                                     source: id,
                                     ability,
                                     controller,
@@ -2621,17 +2632,6 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                         );
                     }
                 }
-            }
-            // Each of these abilities triggered on this kind of event (`PendingTrigger::cause`), but a state trigger, whose state it
-            // found true (CR 603.8).
-            let entered = if let Event::ZoneChange { new, to, .. } = event { to.is(ZoneKind::Battlefield).then_some(*new) } else { None };
-            for (trigger, _, _) in found[from..].iter_mut().filter(|(_, def, _)| def.state.is_none()) {
-                let entering = match entered {
-                    None => EnteringCause::No,
-                    Some(entered) if entered == trigger.source => EnteringCause::Source,
-                    Some(_) => EnteringCause::Another,
-                };
-                trigger.cause.get_or_insert(TriggerCause { kind: mask.bit(), about_source: event.is_about(trigger.source), entering });
             }
         }
         (found, delayed_found)

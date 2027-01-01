@@ -685,7 +685,8 @@ pub enum Event {
     /// to a creature" reads `to` as it is now.
     /// `together`: in one event with the `Attached` before it in the history (CR 701.3a: one instruction attached them, or they
     /// entered together), as the recorder of a batch says of all but its first.
-    Attached { attachment: ObjectId, to: Target, together: bool },
+    /// `entering`: it became attached by entering the battlefield attached (CR 303.4, 608.3c), not by being attached there.
+    Attached { attachment: ObjectId, to: Target, together: bool, entering: bool },
     /// A spell's characteristics as it became cast (CR 601.2i), recorded just before its `SpellCast`: what "the second
     /// creature spell you cast this turn" reads.
     Cast(Cast),
@@ -1203,6 +1204,18 @@ impl Event {
             Event::LandPlayed { player, .. } => Some(player),
             Event::BecameTarget { controller, .. } | Event::EnteredFaceDown { controller, .. } | Event::Entered { controller, .. } => Some(controller),
             Event::Damage { target: Target::Player(p), .. } | Event::DamagePrevented { target: Target::Player(p), .. } => Some(p),
+            _ => None,
+        }
+    }
+
+    /// The permanent whose entering the battlefield this event is (CR 603.6a): a zone change there, a token's creation included, or
+    /// its entering face down, which is told apart from its move but is the same entering ("whenever a face-down creature you control
+    /// enters", Kadena, Slinking Sorcerer), or its becoming attached by entering attached ("triggers ... whenever an Aura enters the
+    /// battlefield attached to a creature you control", the ruling of Siona, Captain of the Pyleas). What "a permanent entering causes a triggered ability to trigger" asks of the event.
+    pub fn entering(&self) -> Option<ObjectId> {
+        match *self {
+            Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) => Some(new),
+            Event::EnteredFaceDown { permanent, .. } | Event::Attached { attachment: permanent, entering: true, .. } => Some(permanent),
             _ => None,
         }
     }

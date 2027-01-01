@@ -1,0 +1,41 @@
+# Torpor Orb: Zombie Cutthroat enters face down, a creature entering, and doesn't cause Kadena, Slinking Sorcerer's "whenever
+# a face-down creature you control enters" to trigger (CR 603.2g, 708.2a): Bot2 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Torpor Orb
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Kadena, Slinking Sorcerer
+Zombie Cutthroat
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Torpor Orb.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Hand.Kadena, Slinking Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield..FaceDown = true
+Bot2.Hand.Count = 2

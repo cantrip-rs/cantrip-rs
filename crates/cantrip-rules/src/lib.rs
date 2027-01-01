@@ -3283,7 +3283,7 @@ impl<'a> Cx<'a> {
         let mut attached = false;
         for &event in events {
             let event = match event {
-                Event::Attached { attachment, to, .. } => Event::Attached { attachment, to, together: std::mem::replace(&mut attached, true) },
+                Event::Attached { attachment, to, entering, .. } => Event::Attached { attachment, to, together: std::mem::replace(&mut attached, true), entering },
                 event => event,
             };
             self.record_only(event);

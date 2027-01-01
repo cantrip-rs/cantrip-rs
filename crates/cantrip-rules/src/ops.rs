@@ -1473,7 +1473,7 @@ fn attach_all_how(cx: &mut Cx, attaching: &[(ObjectId, ObjectId)], how: crate::a
         cx.st().give_new_timestamp(attachment);
     }
     as_attached_together(cx, attaching.iter().map(|&(attachment, _)| attachment));
-    let became: Vec<Event> = attaching.iter().map(|&(attachment, host)| Event::Attached { attachment, to: Target::Object(host), together: false }).collect();
+    let became: Vec<Event> = attaching.iter().map(|&(attachment, host)| Event::Attached { attachment, to: Target::Object(host), together: false, entering: false }).collect();
     emit_together(cx, &became);
     !attaching.is_empty()
 }
@@ -1552,7 +1552,7 @@ pub fn attach_to_player(cx: &mut Cx, aura: ObjectId, player: PlayerId) -> bool {
     }
     cx.st().update_obj(aura, |o| (o.attached_to, o.attached_player) = (None, Some(player)));
     cx.st().give_new_timestamp(aura);
-    cx.emit(Event::Attached { attachment: aura, to: Target::Player(player), together: false });
+    cx.emit(Event::Attached { attachment: aura, to: Target::Player(player), together: false, entering: false });
     true
 }
 
@@ -1565,7 +1565,7 @@ fn entered_attached(cx: &Cx, id: ObjectId) -> Option<Event> {
         (None, Some(p)) => Target::Player(p),
         (None, None) => return None,
     };
-    Some(Event::Attached { attachment: id, to, together: false })
+    Some(Event::Attached { attachment: id, to, together: false, entering: true })
 }
 
 /// A state-based action takes `attachment` off what it is attached to (CR 704.5n, 704.5p): `unattach`, and a bestowed Aura attached to

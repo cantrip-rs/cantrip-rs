@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::lands;
-use cantrip_mechanics::statics::{entering, subtype_spell};
+use cantrip_mechanics::statics::subtype_spell;
 use cantrip_oracle as oracle;
 
 /// "If a land or Bird you control entering the battlefield causes a triggered ability of a permanent you control to
@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 /// battlefield, under this permanent's controller; the Chocobo's own entering counts (the rulings).
 fn land_or_bird_you_control_entering(q: &dyn Query, asker: &Asker, event: &Event, triggering: &Triggering) -> bool {
     triggering.of_a_permanent_controlled_by(asker.controller)
-        && entering(event).is_some_and(|permanent| {
+        && triggering.entering(event).is_some_and(|permanent| {
             let c = q.chars(permanent);
             q.controller(permanent) == asker.controller
                 && (c.is(CardType::Land) || c.has_subtype(q.words(asker.source).subtype(Subtype::Bird)))

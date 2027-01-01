@@ -1436,17 +1436,6 @@ pub fn plus_one_zero_while_any_player_controls<const COLOR: u8>(view: &dyn Layer
     }
 }
 
-/// The permanent an event put onto the battlefield (CR 603.6a): a zone change to the battlefield, a token's creation
-/// included. What stops "[permanents] entering" from causing abilities to trigger asks it of the event, then judges the
-/// permanent as it exists on the battlefield (`Query::chars` of the new object: copy effects and the other continuous effects
-/// that apply to it, the rulings' March of the Machines). Torpor Orb, Doorkeeper Thrull and Hushbringer read it.
-pub fn entering(event: &Event) -> Option<ObjectId> {
-    match *event {
-        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) => Some(new),
-        _ => None,
-    }
-}
-
 /// Whether an event is a creature dying that causes this ability to trigger (CR 700.4, 603.10a): a creature put into a
 /// graveyard from the battlefield, judged as it last existed there (a land that had become a creature dies as a creature).
 /// Two abilities the event matches are not caused by the dying (the rulings of Hushbringer, Teysa Karlov and Drivnod): one
@@ -1469,7 +1458,7 @@ pub fn creature_dying(q: &dyn Query, event: &Event, triggering: &Triggering) -> 
 /// every other ability its entering triggers, whoever controls the permanent (the rulings). Elesh Norn, Mother of Machines,
 /// Yarok, the Desecrated, Starfield Vocalist and Virtue of Knowledge print it.
 pub fn permanent_entering_triggers_again(_: &dyn Query, asker: &Asker, event: &Event, triggering: &Triggering) -> bool {
-    entering(event).is_some() && triggering.of_a_permanent_controlled_by(asker.controller)
+    triggering.entering(event).is_some() && triggering.of_a_permanent_controlled_by(asker.controller)
 }
 
 /// "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional
@@ -1498,8 +1487,8 @@ pub fn room_of_a_dungeon_you_own_triggers_again(q: &dyn Query, asker: &Asker, _:
 /// event that puts a creature onto the battlefield triggers no ability, the creature's own enters abilities included and
 /// whoever controls them. Replacement effects and "as [this] enters" are not triggered abilities (CR 614.1c) and still
 /// apply. Torpor Orb, Tocatli Honor Guard and Hushwing Gryff print it; Hushbringer prints it with "or dying".
-pub fn creatures_entering_dont_trigger(q: &dyn Query, _: &Asker, event: &Event, _: &Triggering) -> bool {
-    entering(event).is_some_and(|permanent| q.chars(permanent).is(CardType::Creature))
+pub fn creatures_entering_dont_trigger(q: &dyn Query, _: &Asker, event: &Event, triggering: &Triggering) -> bool {
+    triggering.entering(event).is_some_and(|permanent| q.chars(permanent).is(CardType::Creature))
 }
 
 /// "Players can't cast spells from graveyards or libraries" (CR 101.2, 601.3) as a `CardDef::cast_rules` entry: anyone's, from any
@@ -2158,8 +2147,8 @@ pub fn enchanted_creature_cant_attack_you_or_your_planeswalkers(q: &dyn Query, a
 /// triggers no ability, the permanent's own enters abilities included. A land that is an artifact or a creature too stops a
 /// landfall ability; one that is neither does not (the rulings' Tireless Tracker). Doorkeeper Thrull and Karn, Argent
 /// Defender print it.
-pub fn artifacts_and_creatures_entering_dont_trigger(q: &dyn Query, _: &Asker, event: &Event, _: &Triggering) -> bool {
-    entering(event).is_some_and(|permanent| {
+pub fn artifacts_and_creatures_entering_dont_trigger(q: &dyn Query, _: &Asker, event: &Event, triggering: &Triggering) -> bool {
+    triggering.entering(event).is_some_and(|permanent| {
         let chars = q.chars(permanent);
         chars.is(CardType::Artifact) || chars.is(CardType::Creature)
     })

@@ -1,5 +1,4 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics::entering;
 use cantrip_oracle as oracle;
 
 /// "If a Wizard you control entering causes a triggered ability of a permanent you control to trigger, that ability
@@ -7,7 +6,7 @@ use cantrip_oracle as oracle;
 /// effects applied (the rulings), and under Naban's controller; Naban's own entering counts.
 fn wizard_you_control_entering(q: &dyn Query, asker: &Asker, event: &Event, triggering: &Triggering) -> bool {
     triggering.of_a_permanent_controlled_by(asker.controller)
-        && entering(event).is_some_and(|permanent| {
+        && triggering.entering(event).is_some_and(|permanent| {
             q.controller(permanent) == asker.controller && q.chars(permanent).has_subtype(q.words(asker.source).subtype(Subtype::Wizard))
         })
 }

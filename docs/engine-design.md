@@ -1317,8 +1317,10 @@ event, and neither has a mana ability, which is never on the stack (CR 605.3b, 6
 "Whenever [an event] causes a triggered ability to trigger" (Strict Proctor, Aboleth Spawn, Firebender Ascension) is a trigger on
 `Event::AbilityTriggered`, told as the ability triggers (CR 603.2), each additional time apart (CR 603.2d), with what caused it
 (`TriggerCause`; for a "one or more" ability that triggers once for several events, `entering` holds if any was a permanent's
-entering). A state trigger (CR 603.8) has no such cause and is not told of. The ability is not on the stack yet: the serial its stack
-item will have is reserved for it (`PendingTrigger::serial`) and is what the event names. `put_triggers_on_stack` stacks those that
+entering). What is a permanent's entering is `Triggering::entering`, which the rules that stop or double such abilities ask too: one
+entering face down is, and so is an Aura's becoming attached by entering attached; a token's creation is not, for an ability that
+triggers on creating it (CR 701.7a). A state trigger (CR 603.8) has no such cause and is not told of. The ability is not on the
+stack yet: the serial its stack item will have is reserved for it (`PendingTrigger::serial`) and is what the event names. `put_triggers_on_stack` stacks those that
 triggered on an ability triggering after all the others (the second part of CR 603.3b), so each is above the one it is about. That one
 may leave the stack first: it is kept as it last was while anything on the stack is about it (`GameState::ability_item`, CR 608.2h).
 Which of a Saga's chapter abilities is its final one (CR 715.2d-e) is judged of the Saga then, or as it last was, with the

@@ -1,0 +1,53 @@
+# Yarok, the Desecrated: Rancor enters attached to Siona, Captain of the Pyleas, and that entering is what triggers her "whenever an Aura
+# you control becomes attached to a creature you control" (CR 608.3c; her ruling: it triggers "whenever an Aura
+# enters the battlefield attached to a creature you control"): it triggers twice, and makes two
+# Soldiers.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Siona, Captain of the Pyleas
+Black Lotus
+Yarok, the Desecrated
+Rancor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Siona, Captain of the Pyleas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Yarok, the Desecrated.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Siona, Captain of the Pyleas)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Siona, Captain of the Pyleas; Siona, Captain of the Pyleas)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 9

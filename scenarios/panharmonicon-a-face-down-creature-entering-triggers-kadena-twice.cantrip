@@ -1,0 +1,53 @@
+# Panharmonicon: Zombie Cutthroat enters face down, a creature entering, and causes Kadena, Slinking Sorcerer's "whenever a
+# face-down creature you control enters" to trigger: it triggers twice (CR 603.2d, 708.2a), and Bot2 draws two cards.
+
+[Bot1 Deck]
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Kadena, Slinking Sorcerer
+Zombie Cutthroat
+Panharmonicon
+Black Lotus
+Gleemox
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Hand.Kadena, Slinking Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Hand.Panharmonicon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+Bot2.Triggers(Kadena, Slinking Sorcerer; Kadena, Slinking Sorcerer)
+? Stack.Count = 2
+? Bot2.Hand.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand.Count = 2
