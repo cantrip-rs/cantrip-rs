@@ -1,0 +1,6 @@
+{
+  "name": "Rolling Earthquake",
+  "manaCost": "{X}{R}",
+  "type": "Sorcery",
+  "oracleText": "Rolling Earthquake deals X damage to each creature without horsemanship and each player."
+}
