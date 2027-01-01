@@ -1,0 +1,48 @@
+# Acidic Soil deals each player damage equal to the lands they control, counted as it resolves (the ruling): Bot1 casts it with three
+# lands and Bot2 has three, then Bot2's Strip Mine destroys one of Bot1's lands in response, and is sacrificed to do it. Bot1 takes 2
+# and Bot2 takes 2 - not 3 and 3.
+
+[Bot1 Deck]
+Mountain
+Plains
+Forest
+Mox Ruby
+Black Lotus
+Acidic Soil
+Island x20
+
+[Bot2 Deck]
+Island
+Swamp
+Strip Mine
+Island x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Acidic Soil.Cast
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Plains; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Battlefield.Forest.Tapped = true

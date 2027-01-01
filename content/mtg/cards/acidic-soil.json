@@ -1,0 +1,6 @@
+{
+  "name": "Acidic Soil",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Acidic Soil deals damage to each player equal to the number of lands they control."
+}
