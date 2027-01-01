@@ -1,0 +1,56 @@
+# Exchange of Words, on Bot1's Ornithopter and Bot2's Prodigal Sorcerer (CR 612.5, 701.12h): the Ornithopter loses flying and deals 1 damage for
+# {T}; the Sorcerer flies and can't. Each keeps its name, types and size. Disenchant on the enchantment ends it (CR 611.2b): both have their own
+# text again.
+
+[Bot1 Deck]
+Ornithopter
+Black Lotus
+Exchange of Words
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Black Lotus
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Exchange of Words.Cast
+Bot1.Target(Ornithopter; Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.TextBox = Prodigal Sorcerer
+? Bot1.Battlefield.Ornithopter.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Prodigal Sorcerer.TextBox = Ornithopter
+? Bot2.Battlefield.Prodigal Sorcerer.Keywords = Flying
+? Bot2.Battlefield.Prodigal Sorcerer.Subtypes = Human; Sorcerer; Wizard
+Bot1.Battlefield.Ornithopter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Prodigal Sorcerer.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Exchange of Words)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.TextBox = (absent)
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Prodigal Sorcerer.Keywords = (absent)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19

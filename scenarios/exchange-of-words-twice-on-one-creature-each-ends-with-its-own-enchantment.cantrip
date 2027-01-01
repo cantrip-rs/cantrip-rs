@@ -1,0 +1,76 @@
+# Two Exchanges of Words. The first: Ornithopter and Prodigal Sorcerer. The second: Ornithopter, with the Sorcerer's text, and Llanowar Elves, which
+# gets that text. The Sorcerer's own box doesn't follow (the ruling), nor does its death change the others. The first enchantment gone, the
+# Ornithopter has the Elves' text still, by the later exchange (CR 613.7); the second gone too, its own.
+
+[Bot1 Deck]
+Ornithopter
+Black Lotus
+Exchange of Words
+Black Lotus
+Exchange of Words
+Llanowar Elves
+Mox Emerald
+Black Lotus
+Prodigal Sorcerer
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Black Lotus
+Disenchant
+Black Lotus
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Exchange of Words.Cast
+Bot1.Target(Ornithopter; Prodigal Sorcerer)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Exchange of Words.Cast
+Bot1.Target(Ornithopter; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.TextBox = Llanowar Elves
+? Bot1.Battlefield.Llanowar Elves.TextBox = Prodigal Sorcerer
+? Bot1.Battlefield.Prodigal Sorcerer.TextBox = Ornithopter
+Bot1.Battlefield.Llanowar Elves.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Prodigal Sorcerer)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.TextBox = Llanowar Elves
+? Bot1.Battlefield.Llanowar Elves.TextBox = Prodigal Sorcerer
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Exchange of Words#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.TextBox = Llanowar Elves
+? Bot1.Battlefield.Llanowar Elves.TextBox = Prodigal Sorcerer
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Exchange of Words)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.TextBox = (absent)
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Llanowar Elves.TextBox = (absent)

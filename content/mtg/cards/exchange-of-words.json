@@ -1,0 +1,6 @@
+{
+  "name": "Exchange of Words",
+  "manaCost": "{1}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, choose two target creatures. For as long as this enchantment remains on the battlefield, exchange the text boxes of those creatures."
+}
