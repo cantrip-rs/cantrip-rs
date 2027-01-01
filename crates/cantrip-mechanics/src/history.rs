@@ -833,6 +833,19 @@ pub fn creatures_that_blocked_this_turn(q: &dyn Query, attacker: ObjectId) -> Ve
     blockers
 }
 
+/// "[`creature`] blocked or was blocked by a [...] creature this turn" (CR 509.1g, 608.2i): asked of this turn's blocks, either way round,
+/// `other` of what the other creature was as the block was made. What has become of it since is no matter, nor whether it is still there.
+/// A creature put onto the battlefield blocking never "blocked" (CR 509.4), but the attacker was blocked by it, as an attacker becomes
+/// blocked by such a creature (CR 509.3d; the ruling of You Cannot Pass! on a creature "currently being blocked"). Sea Troll (blue) and
+/// You Cannot Pass! (legendary) print it.
+pub fn blocked_or_was_blocked_by_this_turn(q: &dyn Query, creature: ObjectId, other: impl Fn(InBlock) -> bool) -> bool {
+    q.history().select(EventQuery::kind(EventMask::BLOCKS).object(creature).this_turn()).any(|record| match record.event {
+        Event::Blocks { blocker, attacker_was, .. } if blocker == creature => other(attacker_was),
+        Event::Blocks { attacker, blocker_was, .. } | Event::EnteredBlocking { attacker, blocker_was, .. } if attacker == creature => other(blocker_was),
+        _ => false,
+    })
+}
+
 /// Whether `permanent` entered the battlefield this turn (CR 400.7: it is the object that move made). Asked of a history
 /// so that a static ability's condition reads it too (`LayerQuery::history`): Shardmage's Rescue's "as long as this Aura
 /// entered this turn", The Wandering Emperor's, power-up's cost.

@@ -436,7 +436,7 @@ impl View<'_> {
                     Event::Drew { card, .. } | Event::Discarded { card, .. } | Event::Revealed { card, .. } | Event::Cycled { card, .. } => obs.objects = vec![o(card)],
                     Event::SpellCast { spell, .. } | Event::Countered { spell } => obs.objects = vec![o(spell)],
                     Event::Attacks { attacker, defender, .. } => obs.objects = vec![o(attacker), target_ref(defender, refs)],
-                    Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => obs.objects = vec![o(blocker), o(attacker)],
+                    Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker, .. } => obs.objects = vec![o(blocker), o(attacker)],
                     Event::Flipped { object } => obs.objects = vec![o(object)],
                     Event::BecameBlocked { attacker } => obs.objects = vec![o(attacker)],
                     Event::Tapped { permanent, .. } | Event::Untapped { permanent } | Event::TurnedFaceUp { permanent, .. } | Event::Transformed { object: permanent } | Event::Converted { object: permanent } => obs.objects = vec![o(permanent)],

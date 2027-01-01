@@ -66,6 +66,29 @@ impl DamageKind {
     }
 }
 
+/// What a creature was as a block was made (CR 509.1g, 509.4): its colors, and whether it was legendary. What the texts that look back at
+/// a block ask of the other creature in it (Sea Troll, You Cannot Pass!), in one byte: a quality another text asks joins it here.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct InBlock(u8);
+
+impl InBlock {
+    pub const fn new(colors: ColorSet, legendary: bool) -> Self {
+        Self(colors.0 | ((legendary as u8) << 5))
+    }
+
+    pub fn of(chars: &crate::Chars) -> Self {
+        Self::new(chars.colors, chars.supertypes.legendary)
+    }
+
+    pub const fn colors(self) -> ColorSet {
+        ColorSet(self.0 & 0b1_1111)
+    }
+
+    pub const fn legendary(self) -> bool {
+        self.0 & (1 << 5) != 0
+    }
+}
+
 /// The damage one instruction dealt - its "damage dealt this way" - after replacement and prevention (CR 120.4b, 120.10): what
 /// each recipient was really dealt, each once, a redirection of a part (CR 614.9: Harm's Way) making more than one. Empty when no
 /// damage was dealt. What a card counts of the excess is what its words name: all of it (`excess`), one permanent's (`excess_to`)
@@ -516,14 +539,16 @@ pub enum Event {
     /// block come as `declared: false`. "Whenever this creature blocks" (CR 509.3a) reads the declared one alone, triggering
     /// once however many it blocks; "whenever it blocks a creature" (CR 509.3b) and "becomes blocked by a creature" (CR 509.3d)
     /// read each. An effect changing the attacker of an already-blocking creature emits `declared: false`.
-    /// `blocker_colors` and `attacker_colors` are each one's colors as the block was made, which "blocked or was blocked by a blue
-    /// creature this turn" (Sea Troll) asks of it whatever it has become and wherever it has gone since (CR 608.2i).
-    Blocks { blocker: ObjectId, attacker: ObjectId, declared: bool, blocker_colors: ColorSet, attacker_colors: ColorSet },
+    /// `blocker_was` and `attacker_was` are what each was as the block was made, which "blocked or was blocked by a blue creature
+    /// this turn" (`cantrip_mechanics::history::blocked_or_was_blocked_by_this_turn`) asks whatever it has become and wherever it
+    /// has gone since (CR 608.2i).
+    Blocks { blocker: ObjectId, attacker: ObjectId, declared: bool, blocker_was: InBlock, attacker_was: InBlock },
     /// A creature entered the battlefield blocking this attacker (CR 509.4): one event for each attacker it blocks, as the
     /// members of a band it blocks too (CR 702.22h). "Such creatures are 'blocking' but, for the purposes of trigger events
     /// and effects, they never 'blocked'", so nothing about a creature blocking reads it; "becomes blocked by a creature"
-    /// (CR 509.3d) reads it with `Blocks`, through `Event::becomes_blocked_by`.
-    EnteredBlocking { blocker: ObjectId, attacker: ObjectId },
+    /// (CR 509.3d) reads it with `Blocks`, through `Event::becomes_blocked_by`. `blocker_was` is what the blocker was as the attacker
+    /// became blocked by it; what the attacker was is asked only of a creature that "blocked" it, which this one never did.
+    EnteredBlocking { blocker: ObjectId, attacker: ObjectId, blocker_was: InBlock },
     /// An unblocked attacking creature became blocked (CR 509.3c): once for the creature, however many blockers
     /// were declared, or when an effect makes it blocked. Further blockers do not repeat the transition.
     BecameBlocked { attacker: ObjectId },
@@ -1094,7 +1119,7 @@ impl Event {
     /// `Event::Blocks` alone. None for any other event.
     pub fn becomes_blocked_by(&self) -> Option<(ObjectId, ObjectId)> {
         match *self {
-            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => Some((blocker, attacker)),
+            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker, .. } => Some((blocker, attacker)),
             _ => None,
         }
     }
@@ -1219,7 +1244,7 @@ impl Event {
             Event::Attacks { attacker, .. } | Event::AttackAssigned { attacker, .. }
             | Event::Unblocked { attacker, .. } | Event::BecameBlocked { attacker } => attacker == object,
             Event::PaidToAttack { attacker, tapped, .. } => attacker == object || tapped == object,
-            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => blocker == object || attacker == object,
+            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker, .. } => blocker == object || attacker == object,
             Event::ClassLevel { object: o, .. }
             | Event::Flipped { object: o }
             | Event::CountersPut { object: o, .. }

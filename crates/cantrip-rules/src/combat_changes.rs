@@ -43,7 +43,7 @@ pub(crate) fn enter_blocking(cx: &mut Cx, entered: &[(ObjectId, Option<ObjectId>
         blockers.push(blocker);
         for attacker in group {
             blocks.push(Block { blocker, attacker, first_strike: false });
-            events.push(Event::EnteredBlocking { blocker, attacker });
+            events.push(Event::EnteredBlocking { blocker, attacker, blocker_was: InBlock::of(&chars) });
             let a = attackers.iter_mut().find(|a| a.id == attacker).unwrap();
             if !a.blocked {
                 a.blocked = true;
@@ -56,9 +56,9 @@ pub(crate) fn enter_blocking(cx: &mut Cx, entered: &[(ObjectId, Option<ObjectId>
     if blockers != cx.s().blockers { cx.st().set_blockers(blockers); }
 }
 
-/// The event of `blocker` blocking `attacker` (CR 509.1g), with the colors each has as it is made.
+/// The event of `blocker` blocking `attacker` (CR 509.1g), with what each is as it is made.
 pub(crate) fn block_event(cx: &Cx, blocker: ObjectId, attacker: ObjectId, declared: bool) -> Event {
-    Event::Blocks { blocker, attacker, declared, blocker_colors: cx.chars(blocker).colors, attacker_colors: cx.chars(attacker).colors }
+    Event::Blocks { blocker, attacker, declared, blocker_was: InBlock::of(&cx.chars(blocker)), attacker_was: InBlock::of(&cx.chars(attacker)) }
 }
 
 pub(crate) fn change_blocks(cx: &mut Cx, removed: &[ObjectId], ending: &[(ObjectId, ObjectId)], starting: &[(ObjectId, ObjectId)]) {

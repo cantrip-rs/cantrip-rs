@@ -1,0 +1,56 @@
+# Bot2's Sea Troll attacks, and Bot1's Mirror Match makes a copy of it that enters blocking it. Sea Troll was blocked by that blue
+# creature (CR 509.3d) and may regenerate; the copy never "blocked" (CR 509.4) and may not, with {U} in Bot1's pool. Each deals the
+# other 2 damage, and only the Troll that regenerated is left.
+
+[Bot1 Deck]
+Gleemox x6
+Mirror Match
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Sea Troll
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Sea Troll.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Sea Troll)
+[T4 Bot2.DeclareBlockers]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Mirror Match.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Sea Troll.Activate
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+! Bot1.Battlefield.Sea Troll.Activate
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Sea Troll = (absent)
+Bot2.Battlefield.Sea Troll.Tapped = true
+Bot2.Battlefield.Sea Troll.Damage = 0
