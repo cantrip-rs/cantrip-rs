@@ -1,0 +1,8 @@
+{
+  "name": "Serpent of Yawning Depths",
+  "manaCost": "{4}{U}{U}",
+  "type": "Enchantment Creature — Serpent",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Krakens, Leviathans, Octopuses, and Serpents you control can't be blocked except by Krakens, Leviathans, Octopuses, and Serpents."
+}

@@ -1,0 +1,50 @@
+# Serpent of Yawning Depths with Artificial Evolution naming Construct for Kraken: Bot1's Memnite (a Construct) now can't be
+# blocked by an Ornithopter, and Bot2's Memnite, a Construct too, may block it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Memnite
+Serpent of Yawning Depths
+Artificial Evolution
+Island x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Emerald
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Serpent of Yawning Depths.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Serpent of Yawning Depths)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Kraken)
+Bot1.Modes(Construct)
+Bot1.Pass
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)

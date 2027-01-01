@@ -1,0 +1,74 @@
+# Serpent of Yawning Depths: neither Bot1's Serpent nor its Kraken can be blocked by an Ornithopter, which blocks the Memnite as
+# usual; an Octopus blocks the Serpent. Another Octopus of Bot2's attacking back is not "you control", so Bot1's Ornithopter may block
+# it.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Ornithopter
+Memnite
+Serpent of Yawning Depths
+Mox Emerald
+Kraken Hatchling
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Giant Octopus
+Ornithopter
+Mox Emerald
+Omen Hawker
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Serpent of Yawning Depths.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Giant Octopus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kraken Hatchling.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Omen Hawker.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Serpent of Yawning Depths > Bot2; Kraken Hatchling > Bot2; Memnite > Bot2)
+! Bot2.Block(Ornithopter > Serpent of Yawning Depths)
+! Bot2.Block(Ornithopter > Kraken Hatchling)
+Bot2.Block(Ornithopter > Memnite; Giant Octopus > Serpent of Yawning Depths)
+[T6 Bot2.Main1]
+Bot2.Attack(Omen Hawker > Bot1)
+Bot1.Block(Ornithopter > Omen Hawker)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot2.Battlefield.Giant Octopus = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Serpent of Yawning Depths.Types = Enchantment; Creature
