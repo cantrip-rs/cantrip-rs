@@ -773,3 +773,26 @@ pub const TWO_DIFFERENT_COLORS: &[ManaPool] = &[
 /// What the pairs of `TWO_DIFFERENT_COLORS` are called, in its order.
 pub const TWO_DIFFERENT_COLORS_LABELS: &[&str] =
     &["Add {W}{U}", "Add {W}{B}", "Add {W}{R}", "Add {W}{G}", "Add {U}{B}", "Add {U}{R}", "Add {U}{G}", "Add {B}{R}", "Add {B}{G}", "Add {R}{G}"];
+
+/// "Add one mana of any color. If that mana is spent on [a kind of] spell, ..." (CR 106.6, 614.1c): the mana, and one standing
+/// replacement effect for the game, the first of `card`'s `granted_replacements`, which every such mana shares however many
+/// permanents make it; it counts them from the history (`riding_mana_spent_on_a_spell`), and lasts after its maker has left.
+/// A mana ability's `add_by`. Biophagus and Guildmages' Forum print it.
+pub fn add_mana_with_a_standing_rule_of(g: &mut dyn Game, asker: &Asker, color: Option<Color>, card: CardId) {
+    let Some(color) = color else { return };
+    g.add_mana(asker.controller, color.mana(), 1);
+    let rule = EffectKind::ReplacementRule { card, index: 0, value: 0, player: None };
+    if !g.state().effects.iter().any(|e| e.kind == rule) {
+        g.add_player_effect(asker.controller, asker.source, rule, Duration::Indefinite);
+    }
+}
+
+/// How much of the mana a `maker`'s ability made with a rider of its own (`history::riding_mana_spent_to_cast`) was spent to cast
+/// `spell`, whoever made and spent it, if the spell was of `kind` as it became cast (CR 601.2i); 0 otherwise, and for a spell
+/// that was not cast. Biophagus (a creature spell) and Guildmages' Forum (a multicolored creature spell) ask it.
+pub fn riding_mana_spent_on_a_spell(q: &dyn Query, spell: ObjectId, maker: CardId, kind: fn(&Chars) -> bool) -> u32 {
+    if !q.history().cast_of(spell).is_some_and(|cast| kind(&cast.chars(q))) {
+        return 0;
+    }
+    crate::history::riding_mana_spent_to_cast(q, spell, maker).map(|(_, mana)| mana).sum()
+}

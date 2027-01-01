@@ -1,14 +1,16 @@
 use cantrip_api::*;
-use cantrip_mechanics::history;
+use cantrip_mechanics::mana;
 use cantrip_oracle as oracle;
+
+/// A creature spell, as it was cast.
+fn creature(chars: &Chars) -> bool {
+    chars.is(CardType::Creature)
+}
 
 /// The mana Biophagus's ability made that was spent to cast `spell`, if it was a creature spell as it was cast (CR 601.2i,
 /// 106.6): one counter for each (the ruling), whoever made and spent it.
 fn counters_for(q: &dyn Query, spell: ObjectId) -> u32 {
-    if !q.history().cast_of(spell).is_some_and(|cast| cast.is(CardType::Creature)) {
-        return 0;
-    }
-    history::riding_mana_spent_to_cast(q, spell, q.card_id(&CARD)).map(|(_, mana)| mana).sum()
+    mana::riding_mana_spent_on_a_spell(q, spell, q.card_id(&CARD), creature)
 }
 
 /// "That creature enters with an additional +1/+1 counter on it" (CR 614.1c, 122.6, 614.12): the permanent the spell becomes.
@@ -23,15 +25,10 @@ fn add_the_counters(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Propos
 }
 
 /// "Add one mana of any color" (CR 605.1a). "If this mana is spent to cast a creature spell, that creature enters with an
-/// additional +1/+1 counter on it" is an effect of the mana, not a triggered ability (CR 603.1): one for the game counts all
-/// such mana.
+/// additional +1/+1 counter on it" is an effect of the mana, not a triggered ability (CR 603.1).
 fn add_mana(g: &mut dyn Game, asker: &Asker, color: Option<Color>) -> Result<(), Suspend> {
-    let Some(color) = color else { return Ok(()) };
-    g.add_mana(asker.controller, color.mana(), 1);
-    let rule = EffectKind::ReplacementRule { card: g.card_id(&CARD), index: 0, value: 0, player: None };
-    if !g.state().effects.iter().any(|e| e.kind == rule) {
-        g.add_player_effect(asker.controller, asker.source, rule, Duration::Indefinite);
-    }
+    let card = g.card_id(&CARD);
+    mana::add_mana_with_a_standing_rule_of(g, asker, color, card);
     Ok(())
 }
 
