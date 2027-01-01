@@ -1,0 +1,36 @@
+# 5 damage to Bot1's own Aegis Turtle (0/5) is just lethal: no excess, so no power, but every creature Bot1 controls gains
+# trample.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Elite Vanguard
+Aegis Turtle
+Overwhelming Victory
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Overwhelming Victory.Cast(Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Battlefield.Elite Vanguard.Keywords = Trample
+Bot1.Graveyard.Count = 5
