@@ -598,14 +598,26 @@ fn triggered(cx: &Cx, ability: AbilityRef) -> &'static TriggeredDef {
     }
 }
 
-/// Puts waiting triggered abilities on the stack (CR 603.3b): the active player's first, then each other player's
-/// in turn order; a player with more than one chooses their order, and each ability's targets are chosen as it goes
-/// on (CR 603.3d).
+/// Puts waiting triggered abilities on the stack (CR 603.3b): first those whose trigger condition isn't another ability
+/// triggering, then those whose is (`Event::AbilityTriggered`), so each of these goes above the one it triggered on, whoever
+/// controls them. Of each, the active player's first, then each other player's in turn order; a player with more than one chooses
+/// their order, and each ability's targets are chosen as it goes on (CR 603.3d). What triggers meanwhile waits for the next time.
 fn put_triggers_on_stack(cx: &mut Cx) -> R<()> {
-    let mut waiting: Vec<PendingTrigger> = cx.s().triggers.clone();
+    let waiting: Vec<PendingTrigger> = cx.s().triggers.clone();
     while !cx.s().triggers.is_empty() {
         let last = cx.s().triggers.len() - 1;
         cx.st().trigger_remove(last);
+    }
+    let on_a_triggering = |t: &PendingTrigger| t.cause.is_some_and(|c| c.kind == EventMask::ABILITY_TRIGGERED.bit());
+    let (second, first) = waiting.into_iter().partition(on_a_triggering);
+    put_part_on_stack(cx, first)?;
+    put_part_on_stack(cx, second)
+}
+
+/// One of the two parts of `put_triggers_on_stack`.
+fn put_part_on_stack(cx: &mut Cx, mut waiting: Vec<PendingTrigger>) -> R<()> {
+    if waiting.is_empty() {
+        return Ok(());
     }
     // The players still in the game, read afresh after each one's triggers: a player may leave as any of them is asked, and a
     // triggered ability a player who has left would control is not put on the stack (CR 800.4d).
@@ -845,7 +857,7 @@ fn put_trigger_as(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>) -> R
     // Emitted, and recorded, only while an ability in the game could trigger on it (`listened`).
     if listened(cx, &cx.cards().trigger_on_stack) && !left_the_game(cx, trigger.controller) {
         let serial = placed.and_then(|_| cx.s().stack.last().map(|i| i.serial));
-        cx.emit(Event::TriggerOnStack { source: trigger.source, ability: trigger.ability, serial, cause: trigger.cause });
+        cx.emit(Event::TriggerOnStack { source: trigger.source, ability: trigger.ability, serial });
     }
     Ok(())
 }
@@ -987,7 +999,8 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         subject: trigger.subject,
         data: trigger.data,
         members: trigger.members,
-        serial: 0,
+        // The one an ability that triggered on its triggering names it by, if it was given one.
+        serial: trigger.serial,
         // CR 603.10, 702.174b: what was true of the source as the ability triggered, for a gift triggered ability to
         // give its gift after the permanent has left.
         gift: cx.s().obj(trigger.source).gift,
@@ -1190,7 +1203,7 @@ fn consider(
                 into,
                 t.occurrences(event),
                 (
-                    PendingTrigger { chosen: None, cause: None, event_amount: matched_damage_amount(t, event),
+                    PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: matched_damage_amount(t, event),
                         source,
                         ability,
                         controller,
@@ -1282,7 +1295,7 @@ fn inherent(cx: &mut Cx, index: u8, controller: PlayerId, subject: Target, event
     if index == cantrip_api::intrinsic::SPEED_UP {
         cx.record(Event::Triggered { source, ability });
     }
-    found.push((PendingTrigger { chosen: None, cause: None, event_amount: None, source, ability, controller, subject, data: [0; 2], members: Span::default(), count: None, since: None, acquired: Acquired::OWN, instance: Acquired::OWN, words: None }, t, again));
+    found.push((PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: None, source, ability, controller, subject, data: [0; 2], members: Span::default(), count: None, since: None, acquired: Acquired::OWN, instance: Acquired::OWN, words: None }, t, again));
 }
 
 /// The slot of `chars`'s abilities that the `nth` of `Chars::abilities()` is in.
@@ -1299,7 +1312,7 @@ fn delayed_link(cx: &Cx, d: &cantrip_state::Delayed) -> Option<Linked> {
 /// The triggering of a state trigger (CR 603.8): about no event, so nothing is its subject. `words`: those of the text that
 /// gave its source the ability, where one did (`PendingTrigger::words`).
 fn state_trigger(source: ObjectId, ability: AbilityRef, controller: PlayerId, (acquired, instance): (Acquired, Acquired), words: Option<Words>) -> PendingTrigger {
-    PendingTrigger { chosen: None, cause: None, event_amount: None, source, ability, controller, subject: Target::None, data: [0; 2], members: Span::default(), count: None, since: None, acquired, instance, words }
+    PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: None, source, ability, controller, subject: Target::None, data: [0; 2], members: Span::default(), count: None, since: None, acquired, instance, words }
 }
 
 /// Whether `source` is the source of an ability `which` takes that has triggered but not yet left the stack: waiting to be put
@@ -2433,7 +2446,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                         // Once for each mana of it spent ("when that mana is spent", above), and once for each counter of a
                         // trigger on each counter (CR 603.2c, `TriggeredDef::occurrences`); once otherwise. Each the same.
                         push_occurrences(&mut found, times * t.occurrences(event), (
-                            PendingTrigger { cause: None, event_amount: matched_damage_amount(t, event),
+                            PendingTrigger { cause: None, serial: 0, event_amount: matched_damage_amount(t, event),
                                 source: d.source,
                                 ability: d.ability,
                                 controller: d.controller,
@@ -2589,7 +2602,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                             &mut found,
                             t.occurrences(event),
                             (
-                                PendingTrigger { chosen: None, cause: None, event_amount: matched_damage_amount(t, event),
+                                PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: matched_damage_amount(t, event),
                                     source: id,
                                     ability,
                                     controller,
@@ -2609,10 +2622,16 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                     }
                 }
             }
-            // Each of these abilities triggered on this kind of event (`PendingTrigger::cause`).
-            let entering = matches!(event, Event::ZoneChange { to, .. } if to.is(ZoneKind::Battlefield));
-            for (trigger, _, _) in &mut found[from..] {
-                trigger.cause.get_or_insert(cantrip_state::TriggerCause { kind: mask.bit(), about_source: event.is_about(trigger.source), entering });
+            // Each of these abilities triggered on this kind of event (`PendingTrigger::cause`), but a state trigger, whose state it
+            // found true (CR 603.8).
+            let entered = if let Event::ZoneChange { new, to, .. } = event { to.is(ZoneKind::Battlefield).then_some(*new) } else { None };
+            for (trigger, _, _) in found[from..].iter_mut().filter(|(_, def, _)| def.state.is_none()) {
+                let entering = match entered {
+                    None => EnteringCause::No,
+                    Some(entered) if entered == trigger.source => EnteringCause::Source,
+                    Some(_) => EnteringCause::Another,
+                };
+                trigger.cause.get_or_insert(TriggerCause { kind: mask.bit(), about_source: event.is_about(trigger.source), entering });
             }
         }
         (found, delayed_found)
@@ -2684,10 +2703,14 @@ fn all_triggered(cx: &mut Cx, found: Found, delayed_found: &[(usize, cantrip_sta
             {
                 existing.2.push(member);
             }
-            // All of the batch's events caused it (CR 603.2c): one about its own source is the cause told, where there is one.
-            let about_source = |t: &PendingTrigger| t.cause.is_some_and(|c| c.about_source);
-            if about_source(&trigger) && !about_source(&existing.0) {
-                existing.0.cause = trigger.cause;
+            // All of the batch's events caused it (CR 603.2c): one about its own source is the cause told, where there is one, and a
+            // permanent's entering is a cause whichever is.
+            if let (Some(also), Some(cause)) = (trigger.cause, &mut existing.0.cause) {
+                let entering = also.entering.max(cause.entering);
+                if also.about_source && !cause.about_source {
+                    *cause = also;
+                }
+                cause.entering = entering;
             }
             add_again(&mut existing.3, again);
             continue;
@@ -2724,6 +2747,9 @@ fn all_triggered(cx: &mut Cx, found: Found, delayed_found: &[(usize, cantrip_sta
         kept_from.push(from);
     }
 
+    // The abilities that trigger are events of their own, told while an ability in the game could trigger on one (`listened`).
+    let told = !kept.is_empty() && listened(cx, &cx.cards().ability_triggered);
+    let mut triggered: Vec<Event> = Vec::new();
     for (mut trigger, def, members, again) in kept {
         // "Deals N or more damage": judged on the batch's total, once its events are added up (CR 603.2c).
         let amount = if def.damage_amount {
@@ -2774,12 +2800,21 @@ fn all_triggered(cx: &mut Cx, found: Found, delayed_found: &[(usize, cantrip_sta
                 };
                 trigger.members = cx.st().members_push(&objects);
             }
+            if told && let Some(cause) = trigger.cause {
+                trigger.serial = cx.st().timestamp();
+                let PendingTrigger { source, ability, controller, serial, .. } = trigger;
+                triggered.push(Event::AbilityTriggered { source, ability, controller, serial, cause });
+            }
             // A triggered mana ability an event of a mana ability triggered resolves as that ends (CR 605.4a): kept for it.
             if def.mana_ability && cx.mana_trigger_found(trigger) {
                 continue;
             }
             cx.st().trigger_push(trigger);
         }
+    }
+    // All of them wait by now, so a state trigger among them is found waiting as these events are looked at (CR 603.8).
+    if !triggered.is_empty() {
+        cx.emit_batch(&triggered, None);
     }
 }
 
@@ -2915,7 +2950,7 @@ pub fn step_began(cx: &mut Cx, step: Step) {
                 at += 1;
             }
             if delayed_step_triggers(cx, &d) {
-                cx.st().trigger_push(PendingTrigger { cause: None, event_amount: None, source: d.source, ability: d.ability, controller: d.controller, subject: d.subject, data: [0; 2], members: d.members, count: None, since: Some(d.since), acquired: d.acquired, instance: d.acquired, words: d.words, chosen: d.chosen });
+                cx.st().trigger_push(PendingTrigger { cause: None, serial: 0, event_amount: None, source: d.source, ability: d.ability, controller: d.controller, subject: d.subject, data: [0; 2], members: d.members, count: None, since: Some(d.since), acquired: d.acquired, instance: d.acquired, words: d.words, chosen: d.chosen });
             }
         } else {
             at += 1;

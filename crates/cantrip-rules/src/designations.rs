@@ -64,7 +64,7 @@ fn move_marker(cx: &mut Cx, player: PlayerId, dungeon: ObjectId, room: u8) {
     }
     let mut again = crate::settle::Again::new();
     statics.additional(cx, &event, &triggering, &mut again);
-    let trigger = PendingTrigger { chosen: None, cause: None, event_amount: None,
+    let trigger = PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: None,
         source: dungeon,
         ability,
         controller: player,

@@ -374,7 +374,7 @@ mod land_play_rules_tests;
 #[cfg(test)]
 mod given_additional_trigger_tests;
 #[cfg(test)]
-mod trigger_on_stack_tests;
+mod ability_triggered_tests;
 #[cfg(test)]
 mod given_play_rule_tests;
 #[cfg(test)]
@@ -1893,6 +1893,7 @@ impl Game {
                 Event::AbilityActivated { source, ability, .. }
                 | Event::Resolved { source, ability, .. }
                 | Event::Triggered { source, ability }
+                | Event::AbilityTriggered { source, ability, .. }
                 | Event::TriggerOnStack { source, ability, .. }
                 | Event::ModesChosen { source, ability, .. }
                 | Event::Done { source, ability, .. } => patch(*source, ability),
@@ -2923,7 +2924,7 @@ impl<'a> Cx<'a> {
             return;
         }
         let members = self.g.state.members_push(objects);
-        self.g.state.trigger_push(cantrip_state::PendingTrigger { chosen: None, cause: None, event_amount: None,
+        self.g.state.trigger_push(cantrip_state::PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: None,
             source,
             ability,
             controller,

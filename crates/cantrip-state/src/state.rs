@@ -56,7 +56,8 @@ pub struct GameState {
     /// The stack items of spells and activated abilities that have left the stack (countered, resolved, exiled), as they
     /// last were on it: what a rule reads of one that is no longer there (CR 608.2h, 707.10; Rings of Brighthearth's copy of
     /// an ability countered in response). Of triggered abilities only those that left it with their controller, who left the game
-    /// (CR 800.4a): the one resolving goes on resolving (CR 608.2m). Append-only.
+    /// (CR 800.4a), as the one resolving goes on resolving (CR 608.2m), and those an ability on the stack is about ("you may copy that
+    /// ability", Aboleth Spawn's of one countered in response). Append-only.
     pub left_stack: Vec<StackItem>,
     /// What happened this turn (CR 603.2h, 608.2m, 601.2i), for the rules that ask about it.
     /// The objects of the batches "one or more" abilities triggered by (`Span` names a run of it). Append-only.
@@ -1348,7 +1349,8 @@ impl GameState {
             above.push(self.stack_pop().expect("above"));
         }
         let item = self.stack_pop().expect("the item");
-        if item.kind != StackKind::Triggered || self.player(item.controller).lost {
+        let named = || self.stack.iter().chain(&above).any(|i| i.subject == Target::Ability(item.serial));
+        if item.kind != StackKind::Triggered || self.player(item.controller).lost || named() {
             self.left_stack.push(item);
             self.log(Undo::LeftStackPushed);
         }
@@ -2182,10 +2184,16 @@ impl GameState {
         self.left_stack.iter().rev().find(|i| i.kind == StackKind::Spell && i.object == spell)
     }
 
-    /// The stack item an activated ability last had on the stack, named by its serial (`Target::Ability`), if it has left
-    /// it (CR 608.2h, 707.10).
+    /// The stack item an ability last had on the stack, named by its serial (`Target::Ability`), if it has left it and it was kept
+    /// (`left_stack`; CR 608.2h, 707.10).
     pub fn left_ability(&self, serial: u32) -> Option<&StackItem> {
-        self.left_stack.iter().rev().find(|i| i.kind == StackKind::Activated && i.serial == serial)
+        self.left_stack.iter().rev().find(|i| i.kind != StackKind::Spell && i.serial == serial)
+    }
+
+    /// The ability with this serial (`Target::Ability`) as it is on the stack, or as it last was there (CR 608.2h). None for one that was
+    /// never put on it: a triggered ability removed as it was put there, with no legal target to choose (CR 603.3c-d).
+    pub fn ability_item(&self, serial: u32) -> Option<&StackItem> {
+        self.stack.iter().find(|i| i.kind != StackKind::Spell && i.serial == serial).or_else(|| self.left_ability(serial))
     }
 
     /// The characteristics an object last had where it was, once it has ceased to be that object - left any zone, or

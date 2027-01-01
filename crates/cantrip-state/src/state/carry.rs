@@ -345,9 +345,9 @@ fn moved_item(item: &StackItem, place: &dyn Fn(u32) -> u32) -> StackItem {
 }
 
 fn moved_trigger(trigger: &PendingTrigger, place: &dyn Fn(u32) -> u32) -> PendingTrigger {
-    let PendingTrigger { cause, source, ability, controller, subject, data, event_amount, members, count, since, acquired, instance, words, chosen } = *trigger;
+    let PendingTrigger { cause, serial, source, ability, controller, subject, data, event_amount, members, count, since, acquired, instance, words, chosen } = *trigger;
     let since = since.map(place);
-    PendingTrigger { cause, source, ability, controller, subject, data, event_amount, members, count, since, acquired, instance, words, chosen }
+    PendingTrigger { cause, serial, source, ability, controller, subject, data, event_amount, members, count, since, acquired, instance, words, chosen }
 }
 
 fn moved_delayed(delayed: &Delayed, place: &dyn Fn(u32) -> u32) -> Delayed {

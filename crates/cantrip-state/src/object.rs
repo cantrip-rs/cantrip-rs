@@ -3909,6 +3909,10 @@ pub struct PendingTrigger {
     /// creature to trigger" reads (CR 603.2). None for an ability that no event triggered: a state trigger (CR 603.8) or a
     /// reflexive one (CR 603.12).
     pub cause: Option<TriggerCause>,
+    /// The serial its stack item is to have (`StackItem::serial`), for an ability whose triggering was an event something listened
+    /// for (`Event::AbilityTriggered`): what an ability that triggered on that names it by before it is on the stack (CR 603.2, 603.3).
+    /// 0 for any other, whose item is given one as it is put there.
+    pub serial: u32,
     pub source: ObjectId,
     pub ability: AbilityRef,
     pub controller: PlayerId,

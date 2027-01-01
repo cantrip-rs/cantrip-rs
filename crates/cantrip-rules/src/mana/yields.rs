@@ -392,7 +392,7 @@ pub(super) fn effect_productions_as(cx: &Cx, id: ObjectId, player: PlayerId, def
             .filter(|t| t.source == id && t.ability == ability && t.controller == player && t.acquired == acquired).collect();
         contexts.extend(cx.s().stack.iter()
             .filter(|t| t.kind == StackKind::Triggered && t.object == id && t.ability == ability && t.controller == player && t.acquired == acquired)
-            .map(|t| cantrip_state::PendingTrigger { chosen: None, cause: None, source: id, ability, controller: player, subject: t.subject,
+            .map(|t| cantrip_state::PendingTrigger { chosen: None, cause: None, serial: 0, source: id, ability, controller: player, subject: t.subject,
                 data: t.data, event_amount: t.event_amount, members: t.members, count: Some(t.x), since: Some(t.since), acquired, instance: t.instance.acquired, words: Some(t.words) }));
         contexts
     } else {
@@ -404,7 +404,7 @@ pub(super) fn effect_productions_as(cx: &Cx, id: ObjectId, player: PlayerId, def
         }
         // No triggering is invented to fill missing references. An undetermined numerical amount is zero
         // (CR 107.2), and no object/player or batch members are supplied by an absent real triggering.
-        contexts.push(cantrip_state::PendingTrigger { chosen: None, cause: None, source: id, ability, controller: player, subject: Target::None,
+        contexts.push(cantrip_state::PendingTrigger { chosen: None, cause: None, serial: 0, source: id, ability, controller: player, subject: Target::None,
             data: [0; 2], event_amount: None, members: Default::default(), count: None, since: None, acquired,
             instance: cx.triggered_asker(id, player, &chars, nth, ability).instance().map_or(acquired, |i| i.acquisition.acquired), words: Some(words) });
     }

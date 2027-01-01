@@ -260,6 +260,8 @@ fn way(g: &mut RulesGame, name: &'static str, object: ObjectId, frame: Frame, de
         .map(|r| match r.event {
             // Which row of last-known information it left is no part of what happened.
             Event::Entered { permanent, controller, types, .. } => format!("{permanent:?} entered under {controller:?} as {types:?}"),
+            // Nor is the serial its item on the stack will have: a copy of a spell was an item of its own before it.
+            Event::AbilityTriggered { source, ability, controller, cause, .. } => format!("{:?}", Event::AbilityTriggered { source, ability, controller, serial: 0, cause }),
             event => format!("{event:?}"),
         })
         .map(|told| {

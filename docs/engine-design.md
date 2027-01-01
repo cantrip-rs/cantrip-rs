@@ -1303,16 +1303,24 @@ Triggers are indexed by the kinds of event they listen for (`EventMask`), so an 
 could match it. The mask uses 128 bits, with distinct bits for exerting, tapping, mutating and transforming
 (CR 701.43a-b, 701.26, 702.140). Both the trigger index (`EventMask::of`) and the history's filing
 (`EventMask::of_history`) therefore keep those different rules events separate; the recorded `Event` stays unchanged.
-Three kinds few cards listen for are looked at for triggers only while something in the game could trigger on them
+Four kinds few cards listen for are looked at for triggers only while something in the game could trigger on them
 (`settle::listened`, over the card table's `Listeners` for the kind and the objects there are now, those an ability could be
-lent from among them - Koh, the Face Stealer's card in exile - but none in a hidden zone): a triggered ability
-being put on the stack (`Event::TriggerOnStack`, not recorded either while nothing listens), a player choosing targets
+lent from among them - Koh, the Face Stealer's card in exile - but none in a hidden zone): an event triggering an ability
+(`Event::AbilityTriggered`, not recorded either while nothing listens), a triggered ability
+being put on the stack (`Event::TriggerOnStack`, likewise), a player choosing targets
 (`Event::TargetsChosen`, likewise; what becomes a target is `Event::BecameTarget`, always recorded) and a spell or ability
 resolving (`Event::Resolved`, always recorded, as the history is asked of it). What a resolution triggers is looked for
 once the spell or ability has left the stack (`resolve::resolution_triggers`; CR 608.2n, Tom Bombadil's ruling): a
 permanent the resolution put onto the battlefield sees it, and the state-based actions are checked between it and the
 trigger going on the stack. One that is countered or has no legal target does not resolve (CR 608.2b) and has no such
 event, and neither has a mana ability, which is never on the stack (CR 605.3b, 605.4a).
+"Whenever [an event] causes a triggered ability to trigger" (Strict Proctor, Aboleth Spawn, Firebender Ascension) is a trigger on
+`Event::AbilityTriggered`, told as the ability triggers (CR 603.2), each additional time apart (CR 603.2d), with what caused it
+(`TriggerCause`; for a "one or more" ability that triggers once for several events, `entering` holds if any was a permanent's
+entering). A state trigger (CR 603.8) has no such cause and is not told of. The ability is not on the stack yet: the serial its stack
+item will have is reserved for it (`PendingTrigger::serial`) and is what the event names. `put_triggers_on_stack` stacks those that
+triggered on an ability triggering after all the others (the second part of CR 603.3b), so each is above the one it is about. That one
+may leave the stack first: it is kept as it last was while anything on the stack is about it (`GameState::ability_item`, CR 608.2h).
 Which of a Saga's chapter abilities is its final one (CR 715.2d-e) is judged of the Saga then, or as it last was, with the
 `final_chapter` the state-based action reads too (`triggers::FINAL_CHAPTER_ABILITY_OF_YOUR_SAGA_RESOLVES`). What that makes
 of a Saga that became a copy of another with the same final chapter number, and of one that has phased out, are readings the
@@ -4045,7 +4053,8 @@ Enlightenment does not copy its own copy. "Whenever you activate an ability ... 
 `triggers::activated_ability_on_stack`, the topmost activated item of that source and ability as the activation is
 emitted (triggers are collected then, CR 603.2), carried as the trigger's subject. An activated ability's item joins
 `left_stack` as it leaves the stack (`GameState::left_ability`), so one countered before the trigger resolves is still
-copied as it last was (the Rings of Brighthearth ruling); a triggered ability is copied only by what targets it. Rings of
+copied as it last was (the Rings of Brighthearth ruling); a triggered ability's does while
+another on the stack is about it (Aboleth Spawn, Firebender Ascension), and otherwise only what targets it copies one. Rings of
 Brighthearth, Kurkesh, Illusionist's and Battlemage's Bracers and Locus copy activations; Lithoform Engine, Strionic
 Resonator and Return the Favor target. An item that finishes resolving now leaves the stack by its serial (CR 608.2n),
 not its old position, since its effect may have taken an item under it (Ertai Resurrected countering an ability).

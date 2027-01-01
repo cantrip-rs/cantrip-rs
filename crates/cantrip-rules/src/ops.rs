@@ -1093,7 +1093,7 @@ fn move_together_entering_moves(
         }
         if let Some(madness) = madness {
             // "When you do" (CR 702.35a, 603.12): a reflexive trigger of the exiled card, its owner's.
-            cx.st().trigger_push(PendingTrigger { chosen: None, cause: None, event_amount: None,
+            cx.st().trigger_push(PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: None,
                 source: new_id,
                 ability: AbilityRef::madness(old.card),
                 controller: old.owner,
@@ -6841,7 +6841,7 @@ fn draw_with_receipt(cx: &mut Cx, player: PlayerId) -> Option<ObjectId> {
         {
             cx.emit(Event::Revealed { player, card });
             let ability = AbilityRef::miracle(cx.s().obj(card).card);
-            cx.st().trigger_push(PendingTrigger { chosen: None, cause: None, event_amount: None,
+            cx.st().trigger_push(PendingTrigger { chosen: None, cause: None, serial: 0, event_amount: None,
                 source: card,
                 ability,
                 controller: player,

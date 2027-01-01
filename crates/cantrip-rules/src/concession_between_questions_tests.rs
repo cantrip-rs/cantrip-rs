@@ -337,7 +337,7 @@ fn two_triggers(g: &mut Game, index: u8, subject: Target) {
     for _ in 0..2 {
         g.state.trigger_push(PendingTrigger {
             chosen: None,
-            cause: None,
+            cause: None, serial: 0,
             event_amount: None,
             source: echo,
             ability: AbilityRef { card: g.cards.id_of(&ECHO), index },

@@ -128,12 +128,24 @@ impl Grant {
 /// What caused a triggered ability to trigger (CR 603.2): the kind of event, the number of its `EventMask` bit
 /// (`EventMask::bit`), whether that event was about the ability's own source (a creature that attacked, not another one), and whether
 /// it was a permanent's entering the battlefield (CR 603.6a) - one entering may be about its source as one leaving is, and both
-/// are of one kind. Firebender Ascension reads the first two, and Aboleth Spawn the last two.
+/// are of one kind. Firebender Ascension reads the first two, Aboleth Spawn and Strict Proctor the last.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct TriggerCause {
     pub kind: u8,
     pub about_source: bool,
-    pub entering: bool,
+    pub entering: EnteringCause,
+}
+
+/// Whether a permanent's entering the battlefield caused a triggered ability to trigger (`TriggerCause::entering`, CR 603.6a), and
+/// whose. Ordered: of the events of one time that trigger a "one or more" ability once (CR 603.2c), each is its cause, and the
+/// greatest is what is told.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum EnteringCause {
+    No,
+    /// Another permanent's than the ability's source.
+    Another,
+    /// The ability's own source's.
+    Source,
 }
 
 /// One ability of one card: the card's definition and the ability's index in it. A copy of a card has the copied

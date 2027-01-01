@@ -908,14 +908,14 @@ fn a_listener_a_copy_exception_adds_is_found() {
 
 /// A static ability that gives abilities has an event looked at only while it could give one that listens: a card whose
 /// characteristics are there to be read prints one. One in a hidden zone, or exiled face down (CR 406.3a), does not count, so
-/// what is recorded for a listener alone (`Event::TriggerOnStack`) tells nobody of it.
+/// what is recorded for a listener alone (`Event::AbilityTriggered`) tells nobody of it.
 #[test]
 fn a_listener_no_object_could_be_lent_is_not_looked_for() {
     let mut g = game_with_real_cards();
     let cards = g.cards;
     let ascension = real(&g, "Firebender Ascension");
     let koh = real(&g, "Koh, the Face Stealer");
-    let listened = |g: &mut Game| crate::settle::listened(&cx(g), &cards.trigger_on_stack);
+    let listened = |g: &mut Game| crate::settle::listened(&cx(g), &cards.ability_triggered);
     put(&mut g, koh);
     assert!(!listened(&mut g), "a static ability that gives abilities, and none to give");
     for zone in [Zone::library(YOU), Zone::hand(YOU), Zone::library(THEM), Zone::hand(THEM)] {

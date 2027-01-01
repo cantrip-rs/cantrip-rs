@@ -763,12 +763,19 @@ pub enum Event {
     /// rulings) are each an ability with a limit of its own (CR 113.2c, 400.7). It is no event of its own - nothing triggers on
     /// it and no kind files it - and, rare, kept out of every record's size.
     TriggeredAs { acquired: Acquired },
+    /// An event triggered an ability of this object, which `controller` controls (CR 603.2, 603.3a), `cause` being that event: what
+    /// "whenever a permanent entering causes a triggered ability to trigger" (Strict Proctor) listens for, as it triggers - so the
+    /// permanents there then are asked, whatever becomes of them before it is put on the stack. `serial` names the ability
+    /// (`Target::Ability`) though it isn't on the stack yet: the stack object it is to be, or nothing if it is removed as it is put
+    /// there (CR 603.3c-d; `GameState::ability_item`). Each additional time it triggers (CR 603.2d) is one of its own. An ability
+    /// that triggers on this is put on the stack after all that don't (CR 603.3b). Recorded only while something listens.
+    /// Not told of an ability that no event of the game triggered: a state trigger (CR 603.8) or a reflexive one (CR 603.12).
+    AbilityTriggered { source: ObjectId, ability: AbilityRef, controller: PlayerId, serial: u32, cause: TriggerCause },
     /// A triggered ability of this object that triggered was put on the stack (CR 603.3b): the stack object it is (`serial`,
     /// none where it was removed as it was put there, with no legal choice to make for it, CR 603.3c-d: it triggered all the
-    /// same), and the kind of event that triggered it (none for an ability no event triggered, CR 603.8, 603.12). What "whenever
-    /// a creature you control attacking causes a triggered ability of that creature to trigger" (Firebender Ascension) listens
-    /// for, the ability being on the stack as it does (CR 603.2, 707.10).
-    TriggerOnStack { source: ObjectId, ability: AbilityRef, serial: Option<u32>, cause: Option<TriggerCause> },
+    /// same). What was chosen for it as it was put there is known by then: "whenever you select one or more targets at random"
+    /// (Chira, All In) listens for it. An ability that triggers on another's triggering listens for `AbilityTriggered`.
+    TriggerOnStack { source: ObjectId, ability: AbilityRef, serial: Option<u32> },
     /// `player` chose the modes of a modal spell or ability of this object (CR 601.2b, 602.2b, 603.3c, 700.2), as a
     /// `ModalDef` mask, none for a "choose up to" spell or ability that chose none: what "choose one that hasn't been
     /// chosen" asks of the history, and what "whenever you face a dilemma" triggers on (CR 700.17,
@@ -1234,6 +1241,7 @@ impl Event {
             | Event::ManaAbilityResolved { source, .. }
             | Event::ManaAdded { source, .. }
             | Event::Triggered { source, .. }
+            | Event::AbilityTriggered { source, .. }
             | Event::TriggerOnStack { source, .. }
             | Event::ModesChosen { source, .. }
             | Event::Done { source, .. } => source == object,
@@ -1422,6 +1430,8 @@ impl EventMask {
     pub const BENT: EventMask = EventMask(1 << 76);
     /// A triggered ability was put on the stack (CR 603.3b).
     pub const TRIGGER_ON_STACK: EventMask = EventMask(1 << 77);
+    /// An event triggered an ability (CR 603.2).
+    pub const ABILITY_TRIGGERED: EventMask = EventMask(1 << 111);
     /// A player chose one or more targets (CR 601.2c, 115.7).
     pub const TARGETS_CHOSEN: EventMask = EventMask(1 << 106);
     /// A player collected evidence (CR 701.59a).
@@ -1494,6 +1504,7 @@ impl EventMask {
             Event::Cast(_) | Event::PaidAlternative { .. } | Event::PaidRepeatedly { .. } | Event::PaidPhyrexianLife { .. } => EventMask::CAST,
             Event::Triggered { .. } => EventMask::TRIGGERED,
             Event::TriggerOnStack { .. } => EventMask::TRIGGER_ON_STACK,
+            Event::AbilityTriggered { .. } => EventMask::ABILITY_TRIGGERED,
             Event::ModesChosen { .. } => EventMask::MODES_CHOSEN,
             Event::Done { .. } => EventMask::DONE,
             Event::TurnEnded { .. } => EventMask::TURN_ENDED,
@@ -1543,6 +1554,7 @@ impl EventMask {
             Event::Cycled { .. } => EventMask::CYCLED,
             Event::Attacks { .. } => EventMask::ATTACKS,
             Event::TriggerOnStack { .. } => EventMask::TRIGGER_ON_STACK,
+            Event::AbilityTriggered { .. } => EventMask::ABILITY_TRIGGERED,
             // "Whenever the final chapter ability of a Saga you control resolves": looked for once the spell or ability has
             // left the stack (CR 608.2n; Tom Bombadil's ruling).
             Event::Resolved { .. } => EventMask::RESOLVED,

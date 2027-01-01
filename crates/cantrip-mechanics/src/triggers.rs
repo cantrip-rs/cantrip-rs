@@ -2352,6 +2352,14 @@ fn ward_pay_life(g: &mut dyn Game, item: &StackItem, life: u32) -> Result<(), Su
     ward_pay_mana_and_life(g, item, 0, life)
 }
 
+/// "That ability" of a trigger on an ability's triggering that is about it (`Event::AbilityTriggered`, CR 603.2): as it is on the
+/// stack, or as it last was there (CR 608.2h). None for one that was removed as it was put there, with no legal target (CR
+/// 603.3d). Aboleth Spawn and Firebender Ascension print it.
+pub fn that_ability(g: &dyn Game, item: &StackItem) -> Option<StackItem> {
+    let Target::Ability(serial) = item.subject else { return None };
+    g.state().ability_item(serial).copied()
+}
+
 /// "Its controller" of the spell or ability a trigger with ward's subject and data (`ward_matches`) is about (CR 608.2h): who
 /// controls the spell as this resolves, or last controlled it if it has left the stack, whoever cast it. Nothing changes who
 /// controls an ability. Ward says "that player" instead, the one who controlled it as it targeted (CR 702.21a).
@@ -2360,9 +2368,10 @@ fn its_controller(g: &dyn Game, item: &StackItem) -> PlayerId {
 }
 
 /// "Counter that spell or ability unless its controller pays {N}" (CR 118.12a, 701.6a) after a trigger on "becomes the target of
-/// a spell or ability an opponent controls" whose event carries what `ward_matches` does: ward's payment and counter on a card
-/// that does not print ward, asked of `its_controller`. Diffusion Sliver and Frost Titan print it with {2}, Unsettled Mariner and
-/// Valkmira, Protector's Shield with {1}.
+/// a spell or ability an opponent controls" whose event carries what `ward_matches` does, or after one on an ability's triggering
+/// (`Event::AbilityTriggered`) that carries the same of that ability: ward's payment and counter on a card that does not print ward,
+/// asked of `its_controller`. Diffusion Sliver, Frost Titan and Strict Proctor print it with {2}, Unsettled Mariner and Valkmira,
+/// Protector's Shield with {1}.
 pub fn counter_that_spell_or_ability_unless_its_controller_pays<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let payer = its_controller(&*g, item);
     countered_unless_mana_and_life(g, item, payer, u32::from(N), 0)

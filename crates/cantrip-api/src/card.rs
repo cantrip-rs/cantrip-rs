@@ -7017,6 +7017,8 @@ pub struct CardTable {
     pub any_granted_replacements: u32,
     /// The cards that could listen for a triggered ability being put on the stack (`Event::TriggerOnStack`, CR 603.3b).
     pub trigger_on_stack: Listeners,
+    /// The cards that could listen for an ability triggering (`Event::AbilityTriggered`, CR 603.2).
+    pub ability_triggered: Listeners,
     /// The cards that could listen for a player choosing targets (`Event::TargetsChosen`, CR 601.2c, 115.7).
     pub targets_chosen: Listeners,
     /// The cards that could listen for a spell or ability resolving (`Event::Resolved`, CR 608.2n, 608.3).
@@ -7955,6 +7957,7 @@ impl CardTable {
         let grants_ways: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::GrantedWay(_)))).collect();
         let any_granted_ways = grants_ways.iter().any(|&g| g);
         let trigger_on_stack = Listeners::among(&cards, EventMask::TRIGGER_ON_STACK);
+        let ability_triggered = Listeners::among(&cards, EventMask::ABILITY_TRIGGERED);
         let targets_chosen = Listeners::among(&cards, EventMask::TARGETS_CHOSEN);
         let resolved = Listeners::among(&cards, EventMask::RESOLVED);
         let damage_prevented = Listeners::among(&cards, EventMask::DAMAGE_PREVENTED);
@@ -8184,6 +8187,7 @@ impl CardTable {
             grants_replacements,
             any_granted_replacements,
             trigger_on_stack,
+            ability_triggered,
             targets_chosen,
             resolved,
             damage_prevented,
