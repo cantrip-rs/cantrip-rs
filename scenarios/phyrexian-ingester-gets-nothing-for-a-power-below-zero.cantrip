@@ -1,0 +1,37 @@
+# CR 107.1b: Char-Rumbler's power is -1 and its toughness 3 in exile, so X is 0 and Y is 3, and Phyrexian Ingester is 3/6.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Phyrexian Ingester
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Char-Rumbler
+Mox Ruby
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Char-Rumbler.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Ingester.Cast
+Bot1.Target(Char-Rumbler)
+Bot1.Accept
+
+[Expect]
+Exile = Char-Rumbler
+Bot1.Battlefield.Phyrexian Ingester.Power = 3
+Bot1.Battlefield.Phyrexian Ingester.Toughness = 6
