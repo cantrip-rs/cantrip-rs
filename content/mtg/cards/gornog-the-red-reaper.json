@@ -1,0 +1,11 @@
+{
+  "name": "Gornog, the Red Reaper",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Minotaur Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Haste\nCowards can't block Warriors.\nWhenever one or more Warriors you control attack a player, target creature that player controls becomes a Coward.\nAttacking Warriors you control get +X/+0, where X is the number of Cowards your opponents control.",
+  "keywords": [
+    "Haste"
+  ]
+}
