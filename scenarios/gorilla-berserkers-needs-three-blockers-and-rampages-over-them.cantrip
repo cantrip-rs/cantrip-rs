@@ -1,0 +1,48 @@
+# Gorilla Berserkers: two blockers are refused; three block it, and rampage 2 gives +4/+4 for the two beyond the first (CR 702.23a): a
+# 6/7 trampler assigns lethal to three 1/1 Memnites and the other 3 to Bot2.
+
+[Variant]
+Bot1: hand 8; maximum 20
+Bot2: hand 9; maximum 20
+
+[Bot1 Deck]
+Gleemox x6
+Gorilla Berserkers
+Island x30
+
+[Bot2 Deck]
+Memnite x3
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gorilla Berserkers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Gorilla Berserkers > Bot2)
+! Bot2.Block(Memnite#1 > Gorilla Berserkers; Memnite#2 > Gorilla Berserkers)
+Bot2.Block(Memnite#1 > Gorilla Berserkers; Memnite#2 > Gorilla Berserkers; Memnite#3 > Gorilla Berserkers)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gorilla Berserkers.Power = 6
+? Bot1.Battlefield.Gorilla Berserkers.Toughness = 7
+Bot1.AssignDamage(Gorilla Berserkers > Memnite#1: 1; Gorilla Berserkers > Memnite#2: 1; Gorilla Berserkers > Memnite#3: 1; Gorilla Berserkers > Bot2: 3)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard.Count = 3
+Bot1.Battlefield.Gorilla Berserkers.Keywords = CantBeBlockedExceptByThreeOrMore; Trample
