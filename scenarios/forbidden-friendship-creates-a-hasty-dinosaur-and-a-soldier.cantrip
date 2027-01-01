@@ -1,0 +1,37 @@
+# Forbidden Friendship creates a 1/1 red Dinosaur with haste and a 1/1 white Human Soldier. The Dinosaur attacks at once.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Forbidden Friendship
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Forbidden Friendship.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Dinosaur Token > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Dinosaur Token.Colors = Red
+Bot1.Battlefield.Dinosaur Token.Keywords = Haste
+Bot1.Battlefield.Dinosaur Token.Subtypes = Dinosaur
+Bot1.Battlefield.Dinosaur Token.Power = 1
+Bot1.Battlefield.Dinosaur Token.Toughness = 1
+Bot1.Battlefield.Human Soldier Token.Colors = White
+Bot1.Battlefield.Human Soldier Token.Subtypes = Human; Soldier
+Bot1.Battlefield.Human Soldier Token.Power = 1
+Bot1.Battlefield.Human Soldier Token.Keywords = (absent)
