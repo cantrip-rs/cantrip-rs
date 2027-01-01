@@ -1,0 +1,78 @@
+# Dungeon Delver: with Bot1's commander Isamaru on the battlefield, Cave Entrance triggers twice and Bot1 scries 1 twice. Bot2 takes Isamaru
+# with Act of Treason: it is still a commander Bot1 owns, and the "you" of its rule is Bot2 (CR 109.5). Bot2's Trapped Entry triggers twice
+# (each player loses 2 life, Bot2 gains 3 for Radiant Solar), and Bot1's Goblin Lair triggers once: one Goblin.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 8; maximum 20
+Bot2: hand 7; maximum 20
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Gleemox x5
+Dungeon Delver
+Radiant Solar x2
+Mountain
+Forest
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Act of Treason
+Radiant Solar
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Dungeon Delver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Modes(Lost Mine of Phandelver)
+Bot1.Arrange( | Mountain)
+Bot1.Arrange( | Forest)
+? Bot1.Life = 43
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Radiant Solar.Activate
+Bot2.Modes(Tomb of Annihilation)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 41
+? Bot2.Life = 41
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Modes(Goblin Lair)
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield = Dungeon Delver; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Goblin Token
+Bot1.Life = 44
+Bot1.Dungeon = Lost Mine of Phandelver: Goblin Lair
+Bot2.Dungeon = Tomb of Annihilation: Trapped Entry
