@@ -1,0 +1,11 @@
+{
+  "name": "Thistledown Liege",
+  "manaCost": "{1}{W/U}{W/U}{W/U}",
+  "type": "Creature — Kithkin Knight",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flash\nOther white creatures you control get +1/+1.\nOther blue creatures you control get +1/+1.",
+  "keywords": [
+    "Flash"
+  ]
+}

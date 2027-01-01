@@ -1,0 +1,58 @@
+# Thistledown Liege: a white creature and a blue one get +1/+1, Bot2's white creature and Bot1's colorless Memnite nothing; two
+# Lieges, each white and blue, give each other +2/+2, not themselves.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Merfolk of the Pearl Trident
+Memnite
+Thistledown Liege
+Thistledown Liege
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thistledown Liege.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Merfolk of the Pearl Trident.Toughness = 2
+? Bot1.Battlefield.Thistledown Liege.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thistledown Liege.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thistledown Liege#1.Power = 3
+Bot1.Battlefield.Thistledown Liege#2.Toughness = 5
+Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Thistledown Liege#1.Colors = Blue; White
