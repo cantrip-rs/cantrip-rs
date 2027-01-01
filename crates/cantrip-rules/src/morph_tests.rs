@@ -346,13 +346,22 @@ static WATCHER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "As this creature is turned face up, until it is turned face down, it becomes a copy of" the first other creature there.
+fn copies_the_first_other(g: &mut dyn cantrip_api::Game, asker: &Asker) {
+    let Some(&other) = g.state().battlefield().iter().find(|&&id| id != asker.source) else { return };
+    let values = g.copiable_values(other);
+    g.become_copy(asker.source, asker.source, values, values, Duration::UntilTurnedFaceDown);
+}
+
+static MIMIC: CardDef = CardDef { name: "Morph Test Mimic", as_turned_face_up: Some(copies_the_first_other), ..BEAR };
+
 fn cx(game: &mut Game) -> Cx<'_> {
     Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 
 /// Your main phase with priority and an empty stack.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SKYWARDEN, &GROWER, &MASK, &CUTTHROAT, &SWELLER, &BIRD_FLASH, &CREATURE_FLASH, &COLORLESS_FROM_TOP, &WHITE_FROM_TOP, &CREATURE_FROM_TOP, &INSTANT_FROM_TOP, &LANDS_FROM_TOP, &CAVERN, &HUSH, &PRAYERS, &NO_WHITE, &NO_COLORLESS, &CASTER, &BEAR, &HUMBLER, &SHROUDER, &WATCHER, &BUBBLER, &REDUCER, &DOOM, &STEEL, &PUP, &HALF, &OTHER_HALF, &SHIFTER, &UNVEIL, &HERALD])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SKYWARDEN, &GROWER, &MASK, &CUTTHROAT, &SWELLER, &BIRD_FLASH, &CREATURE_FLASH, &COLORLESS_FROM_TOP, &WHITE_FROM_TOP, &CREATURE_FROM_TOP, &INSTANT_FROM_TOP, &LANDS_FROM_TOP, &CAVERN, &HUSH, &PRAYERS, &NO_WHITE, &NO_COLORLESS, &CASTER, &BEAR, &HUMBLER, &SHROUDER, &WATCHER, &BUBBLER, &REDUCER, &DOOM, &STEEL, &PUP, &HALF, &OTHER_HALF, &SHIFTER, &UNVEIL, &HERALD, &MIMIC])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -1821,4 +1830,36 @@ fn a_copy_turned_face_down_is_the_copy_again_face_up() {
     assert_face_down_values(&g, bear);
     crate::ops::turn_face_up(&mut cx(&mut g), bear, YOU);
     assert_eq!(g.chars(bear).name, PUP.name);
+}
+
+/// CR 611.2a, 613.7: a copy "until this creature is turned face down" ends as anything turns it face down, and only that copy does - one
+/// made since, for the turn, is still there under its face-down values, and the one it is face up until that ends.
+#[test]
+fn a_copy_until_turned_face_down_ends_alone_as_it_is_turned() {
+    let mut g = game();
+    let mimic = put(&mut g, &MIMIC, Zone::BATTLEFIELD);
+    let values = |g: &Game, def| Copiable::of(g.cards.id_of(def));
+    let (grower, sweller) = (values(&g, &GROWER), values(&g, &SWELLER));
+    cantrip_api::Game::become_copy(&mut cx(&mut g), mimic, mimic, grower, grower, Duration::UntilTurnedFaceDown);
+    assert_eq!(g.chars(mimic).name, GROWER.name);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), mimic, mimic, sweller, sweller, Duration::EndOfTurn);
+    turn_down(&mut g, &[mimic], &cantrip_api::intrinsic::MORPHED);
+    assert_face_down_values(&g, mimic);
+    assert_eq!(g.state.effects.iter().filter(|e| e.affected == mimic).map(|e| e.duration).collect::<Vec<_>>(), [Duration::EndOfTurn]);
+    crate::ops::turn_face_up(&mut cx(&mut g), mimic, YOU);
+    assert_eq!(g.chars(mimic).name, SWELLER.name);
+    g.state.effects_retain(|e| e.duration != Duration::EndOfTurn);
+    assert_eq!(g.chars(mimic).name, MIMIC.name);
+}
+
+/// CR 708.11: a permanent an "as this is turned face up" ability makes a copy has the abilities of that kind of what it copies, which
+/// apply as it is turned up too, one after another: a copy of a copier copies in turn, and the last one's counters are put on it.
+#[test]
+fn what_it_becomes_a_copy_of_as_it_turns_up_has_its_own_turned_up_abilities() {
+    let mut g = game();
+    let (bubbler, mimic) = (put(&mut g, &BUBBLER, Zone::BATTLEFIELD), put(&mut g, &MIMIC, Zone::BATTLEFIELD));
+    turn_down(&mut g, &[mimic], &cantrip_api::intrinsic::MORPHED);
+    crate::ops::turn_face_up(&mut cx(&mut g), mimic, YOU);
+    assert_eq!(g.chars(mimic).name, BUBBLER.name);
+    assert_eq!((g.state.obj(mimic).counters(CounterKind::PlusOne), g.state.obj(bubbler).counters(CounterKind::PlusOne)), (4, 0));
 }

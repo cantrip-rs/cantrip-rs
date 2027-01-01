@@ -1830,6 +1830,8 @@ pub fn turn_face_down(cx: &mut Cx, ids: &[ObjectId], values: CardId) -> Vec<Obje
     let down = FaceDownAs::worded(values, face_down_words(cx, values));
     cx.instruction(
         |cx| {
+            // "Until this creature is turned face down" (CR 611.2a).
+            cx.st().effects_retain(|e| e.duration != Duration::UntilTurnedFaceDown || !turning.contains(&e.affected));
             for &id in &turning {
                 cx.st().update_obj(id, |o| {
                     o.face_down = true;
@@ -1933,11 +1935,14 @@ pub fn turn_face_up_as(cx: &mut Cx, id: ObjectId, player: PlayerId, megamorph: b
     // CR 708.11: "As this permanent is turned face up" abilities it would have face up are applied while it is turned up. Read
     // from the permanent as it is now (the card it is, or what a copy effect makes it, CR 708.8), unless it has lost all its
     // abilities (CR 613.1f).
-    let texts: Vec<(CardId, Option<Linked>)> = cx.cards().texts_linked(cx.s(), id).collect();
-    for (face, by) in texts {
+    // One that makes it a copy gives it that text's instead, to apply in turn (Vesuvan Shapeshifter's ruling): what is left of those it
+    // had is no ability of it any more.
+    let mut texts: std::collections::VecDeque<(CardId, Option<Linked>)> = cx.cards().texts_linked(cx.s(), id).collect();
+    while let Some((face, by)) = texts.pop_front() {
         if let Some(as_turned_face_up) = cx.cards().get(face).as_turned_face_up
             && !cx.lost_all_abilities(id)
         {
+            let copied = latest_copy_effect(cx, id);
             // The ability is the permanent's, so what it does is its controller's doing (CR 122.6a), whichever player's special
             // action or effect turns it up.
             let controller = cx.s().obj(id).controller;
@@ -1946,6 +1951,9 @@ pub fn turn_face_up_as(cx: &mut Cx, id: ObjectId, player: PlayerId, megamorph: b
             let asker = Asker::rule(cx.cards(), cx.s(), id, controller, by, face, RuleList::AsTurnedFaceUp, 0);
             cx.own_text(false, |cx| as_turned_face_up(cx, &asker));
             cx.doer = doer;
+            if latest_copy_effect(cx, id) != copied {
+                texts = cx.cards().texts_linked(cx.s(), id).collect();
+            }
         }
     }
     // Put by its own megamorph ability, the permanent's controller's (CR 122.6a), as it is turned face up.
@@ -1954,6 +1962,11 @@ pub fn turn_face_up_as(cx: &mut Cx, id: ObjectId, player: PlayerId, megamorph: b
         counters::put(cx, id, CounterKind::PlusOne, 1, controller, counters::How::Effect);
     }
     cx.emit(Event::TurnedFaceUp { permanent: id, player, x });
+}
+
+/// The timestamp of the latest copy effect on the permanent (CR 613.7), if there is one.
+fn latest_copy_effect(cx: &Cx, id: ObjectId) -> Option<u32> {
+    cx.s().effects.iter().filter(|e| e.affected == id && matches!(e.kind, EffectKind::RestoreCopy { .. })).map(|e| e.timestamp).max()
 }
 
 /// CR 406.3a: a card exiled face down that is played is turned face up just before the player announces it (CR 601.2) or
@@ -2741,20 +2754,29 @@ fn enter_with(cx: &mut Cx, id: ObjectId, kinds: impl IntoIterator<Item = EffectK
     }
 }
 
-/// "Become a copy of [...] until end of turn" as the permanent `id` enters (CR 614.1c, 707.5; `CopyAlso::until_end_of_turn`): it is the
-/// copy as it arrives, and `beneath` again once the turn ends (CR 514.2), as with `become_copy`.
-fn entered_as_copy_this_turn(cx: &mut Cx, id: ObjectId, beneath: Option<Copiable>) {
+/// "Become a copy of [...] until ..." as the permanent `id` enters (CR 614.1c, 707.5; `CopyAlso::lasts`): it is the copy as it arrives,
+/// and what it is without it once that ends, as with `become_copy`. One such copy beneath it is an effect of its own, ending when it does.
+pub(crate) fn entered_as_ending_copy(cx: &mut Cx, id: ObjectId, made: CopyMade) {
+    let CopiesBeneath { always, ending } = made.beneath;
+    let mut prior = always;
+    if let Some((copy, lasts)) = ending {
+        entered_under_copy(cx, id, prior, lasts);
+        prior = Some(copy);
+    }
+    entered_under_copy(cx, id, prior, made.also.lasts);
+}
+
+/// The copy effect on the entered permanent `id` over the values `prior`; none for a copy that doesn't end, which is what it is.
+fn entered_under_copy(cx: &mut Cx, id: ObjectId, prior: Option<Copiable>, lasts: CopyLasts) {
+    let duration = match lasts {
+        CopyLasts::Always => return,
+        CopyLasts::EndOfTurn => Duration::EndOfTurn,
+        CopyLasts::UntilTurnedFaceDown => Duration::UntilTurnedFaceDown,
+    };
     let timestamp = cx.st().timestamp();
     let controller = cx.s().obj(id).controller;
-    cx.st().effect_push(cantrip_state::ContinuousEffect {
-        source: id,
-        controller,
-        timestamp,
-        affected: id,
-        kind: EffectKind::RestoreCopy { prior: beneath, entered: true },
-        duration: Duration::EndOfTurn,
-        words: Words::NONE,
-    });
+    let kind = EffectKind::RestoreCopy { prior, entered: true };
+    cx.st().effect_push(cantrip_state::ContinuousEffect { source: id, controller, timestamp, affected: id, kind, duration, words: Words::NONE });
 }
 
 /// Notes `card`'s `CardDef::enters` as the entering permanent's own replacements still to apply (`Entering::own`): its
@@ -3273,7 +3295,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         chosen_number: _,
         chosen_object: _,
         // What happens as it arrives, which nothing that only judges it does (`emblem_as_it_arrives`, `day_night::as_it_arrives`,
-        // `copy_effects_trigger`), but for the end of a copy that lasts for the turn (`entered_as_copy_this_turn`).
+        // `copy_effects_trigger`), but for the end of a copy that ends (`entered_as_ending_copy`).
         emblem: _,
         becomes_day: _,
         copied: _,
@@ -3374,8 +3396,8 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     if haste_this_turn {
         enter_with_keywords(cx, id, Keywords::of(&[Keyword::Haste]), Duration::EndOfTurn);
     }
-    if let Some(made) = entering.copied.filter(|made| made.also.until_end_of_turn) {
-        entered_as_copy_this_turn(cx, id, made.beneath);
+    if let Some(made) = entering.copied {
+        entered_as_ending_copy(cx, id, made);
     }
     // What it is attached to is a copy from here on: the effect that says so begins as the board is settled (`attached_copies`).
     if let Some((values, lasts)) = attached_is_copy {

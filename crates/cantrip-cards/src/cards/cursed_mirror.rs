@@ -6,11 +6,11 @@ const COPY_UNTIL_END_OF_TURN: Question = Question::new("Copy", "have it become a
 
 /// "As this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, except it has
 /// haste" (CR 614.1c, 707.5, 611.2a): it enters as the copy, so the creature's own "as enters" and "when enters" abilities work.
-/// `CopyAlso::until_end_of_turn` ends it.
+/// `CopyLasts::EndOfTurn` ends it.
 fn enter_as_a_copy_until_end_of_turn(g: &mut dyn Game, entry: &mut Entering) -> Result<(), Suspend> {
     let creatures: Vec<ObjectId> =
         g.state().battlefield().iter().copied().filter(|&id| id != entry.object && g.chars(id).is(CardType::Creature)).collect();
-    let also = CopyAlso { until_end_of_turn: true, ..CopyAlso::NONE };
+    let also = CopyAlso { lasts: CopyLasts::EndOfTurn, ..CopyAlso::NONE };
     copy::enter_as_copy_and(g, entry, &creatures, |_, copied| copied.with_keyword(Keyword::Haste), also, &COPY_UNTIL_END_OF_TURN).map(|_| ())
 }
 

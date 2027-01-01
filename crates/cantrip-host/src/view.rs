@@ -1536,6 +1536,7 @@ impl<'a> Projector<'a> {
             Duration::DuringNextUntapStepOf(q) => format!(" during {}'s next untap step", self.names.get(q.index()).cloned().unwrap_or_default()),
             Duration::EndOfExtraTurn(_) => " during the extra turn".to_string(),
             Duration::WhileTapped => " for as long as it remains tapped".to_string(),
+            Duration::UntilTurnedFaceDown => " until it is turned face down".to_string(),
             Duration::WhileCounter(kind) => format!(" for as long as it has a {} counter on it", kind.name()),
             _ => String::new(),
         }

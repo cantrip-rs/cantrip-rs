@@ -1681,8 +1681,11 @@ permanent would have face up "is applied while that permanent is being turned fa
 where every turning up happens (a special action's, an effect's). Once the permanent is face up it reads the ability from the
 permanent as it now is (the card, or what a copy effect makes it, CR 708.8) unless it has lost all its abilities (CR 613.1f),
 runs it with the permanent's controller as "you" and as the one doing it (CR 122.6a), and only then puts megamorph's counter
-(CR 702.37b) and records `Event::TurnedFaceUp`, so what triggers on its being turned up sees what it did. It cannot ask, as
-turning up cannot suspend. Bubble Smuggler ("four +1/+1 counters") prints it; `cantrip-rules/src/morph_tests.rs` proves it.
+(CR 702.37b) and records `Event::TurnedFaceUp`, so what triggers on its being turned up sees what it did. It may ask
+(Aquamorph Entity): the special action or effect is done over once it is answered. One that makes the permanent a copy gives it the
+copied text's own such abilities, which apply next (Vesuvan Shapeshifter, whose copy, entered as or turned up as, lasts
+`Duration::UntilTurnedFaceDown`, ended by `ops::turn_face_down`; `CopiesBeneath` keeps the copies that end at different times
+apart as it enters). Bubble Smuggler ("four +1/+1 counters") prints it; `cantrip-rules/src/morph_tests.rs` proves it.
 `cantrip-bench --games 128` measured 15.83 and 19.96 us per decision before and 16.27 and 16.70 after (a loaded shared machine,
 2026-11-17): a field read per turning up.
 

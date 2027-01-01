@@ -103,7 +103,7 @@ pub fn enter_as_copy_judging(
     judge: impl FnOnce(&mut dyn Game, &Entering, ObjectId, Copiable) -> (Copiable, CopyAlso),
     question: &'static Question,
 ) -> Result<Option<ObjectId>, Suspend> {
-    let Some(chosen) = choose_copy_of_one_of(g, entry, candidates, question)? else { return Ok(None) };
+    let Some(chosen) = choose_copy_of_one_of(g, entry.controller, entry.object, candidates, question)? else { return Ok(None) };
     // The copied object's copiable values, its own copy effect's exceptions included (CR 707.2, 707.9b), and this copy's
     // exception on top.
     let values = g.copiable_values(chosen);
@@ -190,28 +190,28 @@ pub fn enter_tapped_as_copy_of_one_of(
     Ok(())
 }
 
-/// Ask whether the entering permanent will copy one of `candidates`, and which one (CR 707.2). The player who will control
-/// it as it enters chooses (CR 614.12), not its owner: a Clone reanimated from an opponent's graveyard is its reanimator's
-/// choice. The question of `enter_as_copy_and`.
-fn choose_copy_of_one_of(
+/// Ask `controller` whether the permanent `copying` will copy one of `candidates`, and which one (CR 707.2): "you may choose ...", a
+/// choice and not a target (CR 608.2d). With nothing to copy nothing is asked. The question of `enter_as_copy_and`, where the player who
+/// will control it as it enters chooses (CR 614.12), not its owner: a Clone reanimated from an opponent's graveyard is its
+/// reanimator's choice. Vesuvan Shapeshifter asks it as it is turned face up too.
+pub fn choose_copy_of_one_of(
     g: &mut dyn Game,
-    entry: &Entering,
+    controller: PlayerId,
+    copying: ObjectId,
     candidates: &[ObjectId],
     question: &'static Question,
 ) -> Result<Option<ObjectId>, Suspend> {
-    let entering = entry.object;
     if candidates.is_empty() {
         return Ok(None);
     }
-    let controller = entry.controller;
-    if g.ask(controller, RequestKind::May { source: entering, purpose: Purpose::Ask(question) })? != Answer::Yes {
+    if g.ask(controller, RequestKind::May { source: copying, purpose: Purpose::Ask(question) })? != Answer::Yes {
         return Ok(None);
     }
     let chosen = if candidates.len() == 1 {
         candidates[0]
     } else {
         let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: "", slot_player: None, together: None,
-            source: entering,
+            source: copying,
             purpose: Purpose::CopyWhich,
             candidates: candidates.iter().map(|&id| Target::Object(id)).collect(),
             optional: false,

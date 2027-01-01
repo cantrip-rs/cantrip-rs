@@ -3315,6 +3315,9 @@ pub enum Duration {
     UntilEndOfNextStepOf { step: Step, player: Option<PlayerId> },
     /// As long as the affected object stays where it is.
     Indefinite,
+    /// "Until this creature is turned face down" (CR 611.2a): it ends as the affected permanent is turned face down, whatever turns it
+    /// (`ops::turn_face_down`). Vesuvan Shapeshifter.
+    UntilTurnedFaceDown,
     /// "For as long as [the source] remains on the battlefield" (CR 611.2b): it ends the moment the effect's source is no
     /// longer the permanent it was, on the battlefield, or phases out (CR 702.26f) - as that event happens, in the middle of
     /// a cost being paid or a resolution as much as anywhere, not when the state-based actions are next checked.

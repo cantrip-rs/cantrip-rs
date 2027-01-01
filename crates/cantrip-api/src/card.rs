@@ -302,11 +302,17 @@ impl Entering {
     /// its copy through this (`cantrip_mechanics::copy::enter_as_copy_and` does): a later one takes the place of what an earlier
     /// one gave, its additional effect included (CR 707.9e, 707.9g).
     pub fn enter_as_copy_of(&mut self, original: ObjectId, values: Copiable, also: CopyAlso) {
-        // What the permanent is under a copy that ends with the turn: what it entered as before that one, and not another such copy's.
-        let beneath = match self.copied {
-            Some(CopyMade { also: CopyAlso { until_end_of_turn: true, .. }, beneath, .. }) => beneath,
-            _ => self.copy,
+        // What the permanent is under this copy: what it enters as without the copies that end, and the one of those that lasts
+        // otherwise than this. One that lasts as this does ends with it, so it is never seen again.
+        let mut beneath = match self.copied {
+            Some(CopyMade { also: CopyAlso { lasts, .. }, beneath, .. }) if lasts != CopyLasts::Always => {
+                if lasts == also.lasts { beneath } else { CopiesBeneath { ending: self.copy.map(|copy| (copy, lasts)), ..beneath } }
+            }
+            _ => CopiesBeneath { always: self.copy, ending: None },
         };
+        if also.lasts == CopyLasts::Always {
+            beneath = CopiesBeneath::NONE;
+        }
         self.copy = Some(values);
         self.copied = Some(CopyMade { original, also, beneath });
     }
@@ -333,9 +339,33 @@ pub struct CopyMade {
     /// What it enters as a copy of: "that card" of `CopyAlso::when_you_do`.
     pub original: ObjectId,
     pub also: CopyAlso,
-    /// What copy effect the permanent would have entered under without this one (a token that is a copy, say; `None` for the
-    /// printed card): what it is again once a copy "until end of turn" ends (`CopyAlso::until_end_of_turn`).
-    pub beneath: Option<Copiable>,
+    /// What it is without this copy, once this ends (`CopyAlso::lasts`): nothing for one that doesn't.
+    pub beneath: CopiesBeneath,
+}
+
+/// The copies a permanent entered under besides the last one applied, as far as one could be what it is again when a later ends
+/// (CR 613.7): of two that last alike the later hides the earlier for good, so at most one of them ends at another time.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CopiesBeneath {
+    /// What it entered as by what doesn't end (a token that is a copy, say; `None` for the printed card).
+    pub always: Option<Copiable>,
+    /// The copy over that, which lasts otherwise than the one it is beneath.
+    pub ending: Option<(Copiable, CopyLasts)>,
+}
+
+impl CopiesBeneath {
+    pub const NONE: CopiesBeneath = CopiesBeneath { always: None, ending: None };
+}
+
+/// How long a permanent is the copy it enters as (CR 611.2a, 707.5; `CopyAlso::lasts`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CopyLasts {
+    /// For as long as it is that object.
+    Always,
+    /// "Until end of turn": it enters as the copy and stops being it as the turn ends. Cursed Mirror prints it.
+    EndOfTurn,
+    /// "Until this creature is turned face down". Vesuvan Shapeshifter prints it.
+    UntilTurnedFaceDown,
 }
 
 /// What a copy replacement does besides giving the permanent copiable values. If another copy effect is applied to the permanent
@@ -351,14 +381,13 @@ pub struct CopyAlso {
     /// "When you do, ..." (CR 603.11, 603.12, 707.9g): the linked ability, which triggers as the permanent enters, about what it
     /// copied (`StackItem::subject`). Superior Spider-Man prints it.
     pub when_you_do: Option<AbilityRef>,
-    /// "Become a copy of [...] until end of turn" as it enters (CR 614.1c, 611.2a, 707.5): it enters as the copy and stops being it as the
-    /// turn ends. Cursed Mirror prints it.
-    pub until_end_of_turn: bool,
+    /// "Become a copy of [...] until ..." as it enters (CR 614.1c, 611.2a, 707.5).
+    pub lasts: CopyLasts,
 }
 
 impl CopyAlso {
     /// The copy effect gives copiable values and nothing more.
-    pub const NONE: CopyAlso = CopyAlso { counters: None, when_you_do: None, until_end_of_turn: false };
+    pub const NONE: CopyAlso = CopyAlso { counters: None, when_you_do: None, lasts: CopyLasts::Always };
 }
 
 /// What an entering permanent is asked to be by `CountersIf`: "if it's a creature", "if it's a Spacecraft".

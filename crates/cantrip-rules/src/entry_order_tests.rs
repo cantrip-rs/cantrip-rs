@@ -650,7 +650,8 @@ fn a_copy_replacement_that_does_not_say_it_made_a_copy_stops_a_verifying_run() {
 /// The copy effects of `UNTIL_END_OF_TURN_COPIES`: a copy of the permanent `at` that place on the battlefield, "until end of turn" or not.
 fn copy_in_turn(g: &mut dyn cantrip_api::Game, entering: &mut Entering, at: usize, until_end_of_turn: bool) {
     let of = g.state().battlefield()[at];
-    entering.enter_as_copy_of(of, g.copiable_values(of), CopyAlso { until_end_of_turn, ..CopyAlso::NONE });
+    let lasts = if until_end_of_turn { CopyLasts::EndOfTurn } else { CopyLasts::Always };
+    entering.enter_as_copy_of(of, g.copiable_values(of), CopyAlso { lasts, ..CopyAlso::NONE });
 }
 
 static UNTIL_END_OF_TURN_COPIES: [CardDef; 4] = [
@@ -660,7 +661,7 @@ static UNTIL_END_OF_TURN_COPIES: [CardDef; 4] = [
     CardDef { name: "Entry Order Turn Copy Then Copy", enters_as_copy: Some(|g, e| { copy_in_turn(g, e, 0, true); copy_in_turn(g, e, 1, false); Ok(()) }), ..CardDef::BLANK },
 ];
 
-/// "Become a copy of [...] until end of turn" as a permanent enters (`CopyAlso::until_end_of_turn`; CR 614.1c, 611.2a): it is what
+/// "Become a copy of [...] until end of turn" as a permanent enters (`CopyLasts::EndOfTurn`; CR 614.1c, 611.2a): it is what
 /// the last copy effect made it, and as the turn ends what it is without the copies that last for the turn: its own card, or the
 /// copy that a lasting effect applied before made it. A lasting copy applied after leaves nothing to end.
 #[test]
@@ -691,6 +692,52 @@ fn a_copy_until_end_of_turn_ends_as_what_the_permanent_is_without_it() {
             })
             .collect();
         assert_eq!(ends, Vec::from_iter(ends_as), "{}", def.name);
+    }
+}
+
+/// Copies that last otherwise, each applied over the one before as a permanent enters (CR 613.7, 707.5): as one ends, by the turn or by
+/// the permanent being turned face down, it is what the latest of the rest makes it, in either order and however they alternate.
+#[test]
+fn copies_that_end_at_different_times_each_end_alone() {
+    use CopyLasts::{Always, EndOfTurn as Turn, UntilTurnedFaceDown as Down};
+    static CARDS: [CardDef; 5] = [
+        CardDef { name: "Entry Order Ending Copy A", ..CardDef::BLANK },
+        CardDef { name: "Entry Order Ending Copy B", ..CardDef::BLANK },
+        CardDef { name: "Entry Order Ending Copy C", ..CardDef::BLANK },
+        CardDef { name: "Entry Order Ending Copy D", ..CardDef::BLANK },
+        CardDef { name: "Entry Order Ending Copy Itself", ..CardDef::BLANK },
+    ];
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new(CARDS.iter().chain([&FILLER]))));
+    let [a, b, c, d, itself] = [0, 1, 2, 3, 4].map(|i| table.id_of(&CARDS[i]));
+    // The copies it enters as in turn, and what it is then, without the turn's, without the face-down one's, and without either.
+    let cases: [(&[(CardId, CopyLasts)], [CardId; 4]); 7] = [
+        (&[(a, Down)], [a, a, itself, itself]),
+        (&[(a, Down), (b, Turn)], [b, a, b, itself]),
+        (&[(a, Turn), (b, Down)], [b, b, a, itself]),
+        (&[(a, Down), (b, Turn), (c, Down)], [c, c, b, itself]),
+        (&[(a, Turn), (b, Down), (c, Turn), (d, Down)], [d, d, c, itself]),
+        (&[(a, Always), (b, Turn), (c, Down)], [c, c, b, a]),
+        (&[(a, Turn), (b, Down), (c, Always)], [c, c, c, c]),
+    ];
+    for (copies, is) in cases {
+        for down_first in [false, true] {
+            let mut g = Game::new(table, &Setup { decks: vec![vec![table.id_of(&FILLER); 5]; 2], ..Default::default() });
+            let id = put(&mut g, &CARDS[4], YOU, Zone::BATTLEFIELD);
+            let mut entering = Entering::new(id, YOU);
+            for &(card, lasts) in copies {
+                entering.enter_as_copy_of(ObjectId::NONE, Copiable::of(card), CopyAlso { lasts, ..CopyAlso::NONE });
+            }
+            g.state.update_obj(id, |o| o.copy = entering.copy);
+            let mut cx = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+            crate::ops::entered_as_ending_copy(&mut cx, id, entering.copied.expect("it is a copy"));
+            let now = |g: &Game| g.state.obj(id).copy.map_or(itself, |copy| copy.card);
+            assert_eq!(now(&g), is[0], "{copies:?}");
+            let (first, second) = if down_first { (Duration::UntilTurnedFaceDown, Duration::EndOfTurn) } else { (Duration::EndOfTurn, Duration::UntilTurnedFaceDown) };
+            g.state.effects_retain(|e| e.duration != first);
+            assert_eq!(now(&g), is[if down_first { 2 } else { 1 }], "{copies:?}");
+            g.state.effects_retain(|e| e.duration != second);
+            assert_eq!(now(&g), is[3], "{copies:?}");
+        }
     }
 }
 
