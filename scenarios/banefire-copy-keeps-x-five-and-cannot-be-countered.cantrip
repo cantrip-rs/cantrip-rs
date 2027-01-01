@@ -1,0 +1,49 @@
+# A Reverberate copy of Banefire with X = 5 has X = 5 too (CR 707.10), so Counterspell on the copy counters nothing: 10 damage.
+[Bot1 Deck]
+Banefire
+Reverberate
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Counterspell
+Mox Sapphire
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Banefire.Cast(Bot2; X: 5)
+Bot1.Choose(Confirm X)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Hand.Reverberate.Cast(Stack.Banefire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Counterspell.Cast(Stack.Banefire)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 10
