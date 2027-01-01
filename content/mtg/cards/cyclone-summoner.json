@@ -1,0 +1,8 @@
+{
+  "name": "Cyclone Summoner",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Giant Wizard",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "When this creature enters, if you cast it from your hand, return all permanents to their owners' hands except for Giants, Wizards, and lands."
+}
