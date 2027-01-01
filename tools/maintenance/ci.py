@@ -75,7 +75,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Paths nothing a build or a test reads: a batch of nothing else runs nothing, and origin/main moving by these alone
 # does not run a batch again.
-INERT = ("tools/", ".claude/", "docs/", "decks/", "leagues/")
+INERT = ("tools/", ".claude/", "docs/", "decks/", "leagues/", "CLAUDE.md")
 # Paths whose change runs the .NET side too: the client and server, and the host they drive.
 DOTNET = ("dotnet/", "crates/cantrip-host/")
 REBASES = 3  # times origin/main may move with code under a green batch before the batch goes back in line
