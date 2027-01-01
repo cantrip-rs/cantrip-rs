@@ -1,0 +1,55 @@
+# Bot2 takes Bot1's Riders of the Mark with Act of Treason and attacks with it. At Bot2's end step the ability is Bot2's: the
+# Riders go to Bot1's hand, their owner's, and Bot2 creates the four Soldiers.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Gleemox x7
+Riders of the Mark
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Riders of the Mark.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Riders of the Mark)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Riders of the Mark > Bot1)
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand = Riders of the Mark
+
+[Expect]
+Bot1.Life = 13
+Bot1.Battlefield.Human Soldier Token = (absent)
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Human Soldier Token; Human Soldier Token; Human Soldier Token; Human Soldier Token

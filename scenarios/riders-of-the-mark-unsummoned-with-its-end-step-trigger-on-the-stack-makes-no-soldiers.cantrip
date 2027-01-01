@@ -1,0 +1,46 @@
+# Riders of the Mark that did not attack has no end step trigger. Having attacked, it is Unsummoned with the trigger on the
+# stack: the ability can't return it from the hand, so no Soldiers are made (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Riders of the Mark
+Unsummon
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Riders of the Mark.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Attack(Riders of the Mark > Bot2)
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Riders of the Mark)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire

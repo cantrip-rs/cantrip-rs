@@ -1,0 +1,55 @@
+# A token copy of Riders of the Mark attacks. At the end step it is returned to its owner's hand, so four Soldiers are made, and
+# the token ceases to exist there (CR 111.7). The Riders that did not attack stays.
+
+[Variant]
+Bot1: hand 12
+
+[Bot1 Deck]
+Gleemox x10
+Riders of the Mark
+Quasiduplicate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Riders of the Mark.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Quasiduplicate.Cast(Riders of the Mark)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Riders of the Mark#2.Token = true
+Bot1.Attack(Riders of the Mark#2 > Bot2)
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Riders of the Mark.Token = (absent)
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Riders of the Mark; Human Soldier Token; Human Soldier Token; Human Soldier Token; Human Soldier Token
