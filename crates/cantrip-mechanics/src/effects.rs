@@ -6302,6 +6302,23 @@ pub fn any_player_pays(g: &mut dyn Game, item: &StackItem, payment: Cost, questi
     Ok(paid)
 }
 
+/// "Any player may have [this] deal `N` damage to them" (CR 101.4, 608.2c-d, 120.3): `any_player_may`, the resolving object dealing
+/// `N` damage to each player who says yes, as soon as they do. Whether any did, for "if no one does": what counts is the choice, not
+/// whether the damage was dealt. `question` is the card's own wording. Browbeat (five) and Book Burning (six) print it.
+pub fn any_player_may_take_damage<const N: u32>(g: &mut dyn Game, item: &StackItem, question: &'static Question) -> Result<bool, Suspend> {
+    let mut anyone = false;
+    let take = |g: &mut dyn Game, player: PlayerId| {
+        let takes = ask_may(g, player, item.object, Purpose::Ask(question))?;
+        if takes {
+            g.damage_together(&[(item.object, Target::Player(player), N)]);
+            anyone = true;
+        }
+        Ok(takes)
+    };
+    any_player_may(g, item, take, |_, _| Ok(()))?;
+    Ok(anyone)
+}
+
 /// "Any player may sacrifice a land of their choice. If a player does, put this creature on top of its owner's library" (CR 701.21a,
 /// 608.2d, 400.3): `any_player_may`, the ability's own source going to its owner's library if it is still the object the ability came
 /// from (CR 400.7). Argothian Wurm and Shivan Wumpus print it.

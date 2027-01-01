@@ -7,16 +7,7 @@ const ASK: Question = Question::new("TakeBookBurning", "have Book Burning deal 6
 /// "Any player may have Book Burning deal 6 damage to them. If no one does, target player mills six cards." (CR 101.4, 701.17a):
 /// every player is asked, in turn order from the active player, and takes the damage as soon as they say yes.
 fn any_player_may_take_6_damage_or_target_player_mills_six(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let mut anyone_took_it = false;
-    let take_6 = |g: &mut dyn Game, player: PlayerId| {
-        let takes = effects::ask_may(g, player, item.object, Purpose::Ask(&ASK))?;
-        if takes {
-            g.damage_together(&[(item.object, Target::Player(player), 6)]);
-            anyone_took_it = true;
-        }
-        Ok(takes)
-    };
-    effects::any_player_may(g, item, take_6, |_, _| Ok(()))?;
+    let anyone_took_it = effects::any_player_may_take_damage::<6>(g, item, &ASK)?;
     g.end_sentence();
     if !anyone_took_it {
         effects::target_player_mills::<6>(g, item)?;

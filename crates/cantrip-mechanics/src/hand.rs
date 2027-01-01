@@ -38,6 +38,22 @@ pub fn choose_from_revealed_hand_of_kind(
     Ok(choose::cards_from_kind(g, item.controller, item.object, purpose, kind, hand, eligible, 1, false)?.into_iter().take(1).collect())
 }
 
+/// "Target opponent reveals their hand. You draw a card for each [land type] and [color] card in it" (CR 701.20a, 121.1): a card that
+/// is both is one card in the hand, so it is counted once (CR 105.2, 205.3i), and both words are read through the spell's own text
+/// (CR 612.2). Nothing if the player is no longer a legal target (CR 608.2b). `SUBTYPE` is `lands::sub(Subtype::Forest)` and `COLOR`
+/// `cost_reduction::color(Color::Green)`. Baleful Stare (Mountain and red) and Withering Gaze (Forest and green) print it.
+pub fn target_reveals_hand_and_you_draw_for_each<const SUBTYPE: u16, const COLOR: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let hand = g.hand_of(player).to_vec();
+    g.reveal(player, &hand);
+    g.end_sentence();
+    let subtype = crate::lands::word(g, item.object, SUBTYPE);
+    let color = g.words(item.object).color(Color::ALL[COLOR as usize]);
+    let count = hand.iter().filter(|&&card| g.chars(card).has_subtype(subtype) || g.chars(card).colors.has(color)).count();
+    g.draw(item.controller, count as u32);
+    Ok(())
+}
+
 /// `choose_from_revealed_hand`, then the player discards what was chosen, together (CR 701.9a), still revealed (CR
 /// 701.20a, `Game::discard_revealed`). The cards discarded.
 pub fn discard_chosen_from_revealed_hand(
