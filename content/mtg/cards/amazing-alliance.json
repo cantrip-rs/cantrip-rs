@@ -1,0 +1,6 @@
+{
+  "name": "Amazing Alliance",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +1/+1.\nWhenever you attack with one or more legendary creatures, you gain that much life."
+}
