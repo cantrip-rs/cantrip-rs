@@ -1,0 +1,32 @@
+# Azor's Elocutors gets a filibuster counter at each of Bot1's upkeeps and, then, wins with five: four counters and no winner on
+# the fourth upkeep, won on the fifth.
+[Bot1 Deck]
+Azor's Elocutors
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Hand.Azor's Elocutors.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Azor's Elocutors.Counters.Filibuster = 4
+? Result = InProgress
+[T11 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
