@@ -1,0 +1,81 @@
+# Orcus, Prince of Undeath (CR 601.2c, 603.3d): cast with X = 3, its second mode returns creature cards from Bot1's graveyard with
+# total mana value 3 or less. Two Grizzly Bears total 4 and are refused, as is Bot2's card; Bears and Elite Vanguard total 3,
+# return and gain haste, so the Bears attack at once.
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Grizzly Bears
+Grizzly Bears
+Elite Vanguard
+Pyroclasm
+Black Lotus
+Black Lotus
+Mox Jet
+Orcus, Prince of Undeath
+Mox Ruby
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Elite Vanguard
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Orcus, Prince of Undeath.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears#1; Bot1.Graveyard.Grizzly Bears#2)
+! Bot1.Target(Bot2.Graveyard.Elite Vanguard)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears#1; Bot1.Graveyard.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+Bot1.Battlefield.Elite Vanguard.Keywords = Haste
+Bot1.Life = 20

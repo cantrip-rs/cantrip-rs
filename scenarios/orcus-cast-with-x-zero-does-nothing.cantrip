@@ -1,0 +1,29 @@
+# Orcus, Prince of Undeath's ruling of 2021-07-23: cast with X = 0, its ability does nothing - the first mode shrinks nothing and
+# loses no life. The second mode would allow up to no targets.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Memnite
+Orcus, Prince of Undeath
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Orcus, Prince of Undeath.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Power = 1

@@ -1,0 +1,49 @@
+# Orcus, Prince of Undeath (CR 608.2h): cast with X = 2 and exiled by Swords to Plowshares with its first mode on the stack, it
+# still gives Spined Wurm -2/-2 and Bot1 loses 2 life, as Orcus last existed.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Orcus, Prince of Undeath
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Spined Wurm
+Mox Pearl
+Swords to Plowshares
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Spined Wurm.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Orcus, Prince of Undeath.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Orcus, Prince of Undeath)
+Bot2.Pass
+Bot1.Pass
+? Exile = Orcus, Prince of Undeath
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Spined Wurm.Power = 3
+Bot2.Battlefield.Spined Wurm.Toughness = 2
+Bot1.Life = 23
