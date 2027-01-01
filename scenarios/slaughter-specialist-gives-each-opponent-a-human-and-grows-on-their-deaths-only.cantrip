@@ -1,0 +1,58 @@
+# Slaughter Specialist (three players): entering, each opponent gets a 1/1 white Human and Bot1 gets none. An opponent's creature
+# dying puts one +1/+1 counter on it; Bot1's own creature dying puts none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Slaughter Specialist
+Lightning Bolt
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Slaughter Specialist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Human Token.Power = 1
+? Bot2.Battlefield.Human Token.Colors = White
+? Bot3.Battlefield.Human Token.Toughness = 1
+? Bot1.Battlefield.Human Token = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Human Token)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Slaughter Specialist.Counters.PlusOnePlusOne = 1
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Slaughter Specialist.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Slaughter Specialist.Power = 4
+Bot1.Battlefield.Memnite = (absent)

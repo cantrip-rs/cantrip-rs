@@ -1,0 +1,8 @@
+{
+  "name": "Slaughter Specialist",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, each opponent creates a 1/1 white Human creature token.\nWhenever a creature an opponent controls dies, put a +1/+1 counter on this creature."
+}
