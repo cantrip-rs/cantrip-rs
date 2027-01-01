@@ -1,0 +1,47 @@
+# Wily Bandar's {2}{G} gives it indestructible until end of turn (CR 702.12b): three sources without green are refused, Black
+# Lotus's green pays exactly, its own Lightning Bolt doesn't destroy it, and the ability's effect is gone the next turn.
+
+[Bot1 Deck]
+Mox Emerald
+Wily Bandar
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wily Bandar.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Battlefield.Wily Bandar.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Wily Bandar.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wily Bandar.Keywords = Indestructible
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wily Bandar)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wily Bandar.Damage = 3
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Wily Bandar.Keywords = (absent)
+Bot1.Battlefield.Wily Bandar.Damage = 0
