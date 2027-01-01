@@ -1,0 +1,76 @@
+# Relentless Rats gets +1/+1 for each other one on the battlefield, whoever's: two of Bot1's and one of Bot2's are each
+# 4/4, and Memnite stays 1/1. Lightning Bolt marks 3 damage on each of Bot1's; Bot2's then leaves and they die (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Relentless Rats
+Relentless Rats
+Black Lotus
+Mox Sapphire
+Lightning Bolt
+Lightning Bolt
+Unsummon
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Relentless Rats
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Relentless Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Relentless Rats.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Relentless Rats#1.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Relentless Rats.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Relentless Rats.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Relentless Rats#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Relentless Rats#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Relentless Rats#1.Damage = 3
+? Bot1.Battlefield.Relentless Rats#2.Power = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Relentless Rats)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Relentless Rats = (absent)
+Bot1.Battlefield.Relentless Rats#1 = (absent)
+Bot2.Battlefield.Relentless Rats = (absent)
