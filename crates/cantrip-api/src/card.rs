@@ -3061,6 +3061,9 @@ pub struct GrantedWay {
     /// by it as it would be by any permission - for its mana cost or an alternative cost another object gives or the card
     /// has (CR 118.9: Primal Prayers' energy, evoke), every additional cost owed - rather than only for `cost`.
     pub permission: bool,
+    /// "You may spend mana as though it were mana of any color to cast that spell" (CR 609.4b), of a `permission`: any mana pays a
+    /// colored symbol of what a spell cast by the way costs, as `PlayGrant::any_color` has it. Whispersteel Dagger.
+    pub any_color: bool,
     /// The way lets the card be cast by a keyword's cost it has itself: "you may cast creature spells from your graveyard using their
     /// sneak abilities" (Ninja Teen). The spell's own ability, which functions on the stack (CR 702.190a), and none the way gives the card.
     pub by_own_ability: bool,
@@ -3126,6 +3129,7 @@ impl GrantedWay {
         gains: None,
         flashback: false,
         permission: false,
+        any_color: false,
         by_own_ability: false,
         kind: WayKind::Other,
         spell_replacement: None,

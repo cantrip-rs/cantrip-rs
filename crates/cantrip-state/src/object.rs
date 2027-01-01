@@ -3005,8 +3005,9 @@ pub enum EffectKind {
     /// with the effect's controller as "you"), so it reaches cards that arrive later and outlives its `affected` object, which is
     /// only the source. `words` are those of the text that made it as it resolved (CR 612.1, 608.2h). With `once`, it is a
     /// way to cast one card ("you may cast a creature spell from your graveyard this turn"): the first cast by it uses it up, and
-    /// each such effect a source makes gives one cast.
-    LastingWay { card: CardId, index: u8, player: PlayerId, words: Words, once: bool },
+    /// each such effect a source makes gives one cast. With `whose`, it reaches that player's graveyard alone, which the resolving
+    /// spell or ability found ("that player's graveyard": Whispersteel Dagger).
+    LastingWay { card: CardId, index: u8, player: PlayerId, words: Words, once: bool, whose: Option<PlayerId> },
     /// It has the enchant ability (CR 702.5a, layer 6) that `card` gives the objects its effects make Auras
     /// (`CardDef::becomes_aura_enchant`): what it may enchant as it enters (CR 303.4f) and for as long as it is attached
     /// (CR 303.4c, 704.5m). Necromancy's "it becomes an Aura with 'enchant creature put onto the battlefield with

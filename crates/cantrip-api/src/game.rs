@@ -2550,7 +2550,14 @@ pub trait Game: Query {
     /// With `once`, it is a way to play a single card: the first spell cast or land played by it uses it up (Tarrian's Journal's
     /// "a creature spell", Wish's "a card").
     fn give_a_way_this_turn(&mut self, item: &StackItem, player: PlayerId, index: u8, once: bool) {
-        let kind = EffectKind::LastingWay { card: item.ability.card, index, player, words: self.words(item.object), once };
+        let kind = EffectKind::LastingWay { card: item.ability.card, index, player, words: self.words(item.object), once, whose: None };
+        self.add_player_effect(item.controller, item.object, kind, Duration::EndOfTurn);
+    }
+    /// `give_a_way_this_turn` for the cards in one player's graveyard, `whose`: "you may cast a creature spell from that player's
+    /// graveyard this turn" (CR 611.2a, 601.3). It chooses no card, so it reaches what is put there later; the way itself says
+    /// `GrantedWay::any_graveyard`, which this narrows to the one. Whispersteel Dagger.
+    fn give_a_way_from_graveyard_this_turn(&mut self, item: &StackItem, player: PlayerId, index: u8, once: bool, whose: PlayerId) {
+        let kind = EffectKind::LastingWay { card: item.ability.card, index, player, words: self.words(item.object), once, whose: Some(whose) };
         self.add_player_effect(item.controller, item.object, kind, Duration::EndOfTurn);
     }
     /// A rule about an open set of objects (CR 611.2c), made by the resolving spell or ability `item`: the `index`th of the

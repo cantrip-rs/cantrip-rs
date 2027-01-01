@@ -3334,7 +3334,8 @@ play a land (CR 116.2a, 305.1) - and an offered action (`ActionOption`) names fo
   (`PlayPermission::by`, from the cause as `allow_play` runs); Yawgmoth's Will's is the spell whose effect it is. The effects one
   ability made each time it resolved (`EffectKind::LastingWay`) are one grant where they do the same to what is cast by them, and
   told apart by `Grant::nth` where a text change in between makes them do other things (CR 611.2a, 612.1: The Tomb of
-  Aclazotz's Vampire and Zombie), so the player chooses which is used. None for a
+  Aclazotz's Vampire and Zombie) or they name different players' graveyards (Whispersteel Dagger), so the player chooses which is
+  used. None for a
   card cast or played from its owner's hand, a card on an Adventure (CR 716.3d), a prepare spell's copy (CR 723.3) and a
   card's own "you may cast this card from your graveyard".
 - **paid_by** (`Option<Grant>`): the alternative cost another object gives that a cast pays rather than its mana cost (CR

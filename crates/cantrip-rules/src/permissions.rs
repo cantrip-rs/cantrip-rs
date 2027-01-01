@@ -492,6 +492,8 @@ pub(crate) struct Given<T: 'static> {
     /// The words of the text that made it, for one a resolved spell or ability made (`EffectKind::SpellAlternative`, CR
     /// 612.1, 608.2h): read in place of its source's own. None for a static ability, whose text is read as it is now.
     words: Option<Words>,
+    /// The one player whose graveyard it reaches, where the effect that gave it names one (`EffectKind::LastingWay`).
+    whose: Option<PlayerId>,
 }
 
 impl<T> Given<T> {
@@ -530,9 +532,10 @@ impl Given<GrantedWay> {
         layers::given_ability_lost(cards, s, log, card, given)
     }
 
-    /// The cost `player` may cast or play `card` for by this way now (`usable_cost`), in the words of its text (`reads`).
+    /// The cost `player` may cast or play `card` for by this way now (`usable_cost`), in the words of its text (`reads`): none for a
+    /// card outside the one graveyard it reaches, where it names one (`whose`).
     pub(crate) fn usable_cost(&self, q: &dyn Query, card: ObjectId, player: PlayerId) -> Option<Cost> {
-        if self.taken_from(q, card) {
+        if self.whose.is_some_and(|whose| q.state().obj(card).zone != Zone::graveyard(whose)) || self.taken_from(q, card) {
             return None;
         }
         self.reads(q, |q| usable_cost(self.what, q, &self.asker(), card, player))
@@ -593,7 +596,7 @@ fn given<T>(
             }
             let acquired = s.copy_acquired(id, cards.linked_card(card));
             for (k, what) in items.iter().enumerate() {
-                all.push(Given { source: id, controller: obj.controller, grant: Grant::new(id, name(card, k)), acquired, what, by, words: None });
+                all.push(Given { source: id, controller: obj.controller, grant: Grant::new(id, name(card, k)), acquired, what, by, words: None, whose: None });
             }
         }
     }
@@ -718,23 +721,23 @@ pub(crate) fn granted_ways_of(cards: &CardTable, s: &GameState, log: &[Record]) 
                 // static ability to its own permanent.
                 if !all.iter().any(|w| w.grant == grant) {
                     let acquired = layers::acquired_instance(cards, s, log, id, &chars, slot).1;
-                    all.push(Given { source: id, controller: s.obj(id).controller, grant, acquired, what, by: None, words: None });
+                    all.push(Given { source: id, controller: s.obj(id).controller, grant, acquired, what, by: None, words: None, whose: None });
                 }
             }
         }
     }
     for e in &s.effects {
-        if let EffectKind::LastingWay { card, index, player, words, .. } = e.kind {
+        if let EffectKind::LastingWay { card, index, player, words, whose, .. } = e.kind {
             let ability = AbilityRef::lasting_way(card, index as usize);
             let what = &cards.get(card).lasting_ways[index as usize];
             // Each activation of an ability makes its own effect. Those that do the same to what is cast by them are offered as one
             // way, which lets what any of them does, each in its own words (`Given::reads`); those that do something else are ways of
             // their own, and the player chooses which is used (CR 601.2b): The Tomb of Aclazotz's "is a Vampire" and, its text
-            // changed before it is activated again this turn, "is a Zombie".
+            // changed before it is activated again this turn, "is a Zombie"; and Whispersteel Dagger's for each player it hit.
             let of_ability = || all.iter().filter(|w| (w.grant.object, w.grant.ability, w.controller) == (e.source, ability, player));
-            if !of_ability().any(|w| w.words.is_some_and(|w| ways_alike(what, w, words))) {
+            if !of_ability().any(|w| w.whose == whose && w.words.is_some_and(|w| ways_alike(what, w, words))) {
                 let grant = Grant { nth: of_ability().count() as u32, ..Grant::new(e.source, ability) };
-                all.push(Given { source: e.source, controller: player, grant, acquired: Acquired::OWN, what, by: None, words: Some(words) });
+                all.push(Given { source: e.source, controller: player, grant, acquired: Acquired::OWN, what, by: None, words: Some(words), whose });
             }
         }
     }
@@ -773,7 +776,7 @@ pub(crate) fn own_zone_casts(cards: &CardTable, s: &GameState, log: &[Record], c
         .iter()
         .enumerate()
         .filter(|(_, what)| what.from == zone)
-        .map(|(k, what)| Given { source: card, controller: obj.controller, grant: Grant::new(card, AbilityRef::exile_cast(printed, k)), acquired: s.copy_acquired(card, cards.linked_card(printed)), what, by: None, words: None })
+        .map(|(k, what)| Given { source: card, controller: obj.controller, grant: Grant::new(card, AbilityRef::exile_cast(printed, k)), acquired: s.copy_acquired(card, cards.linked_card(printed)), what, by: None, words: None, whose: None })
         .collect()
 }
 
@@ -787,7 +790,7 @@ pub(crate) fn spell_alternatives_of(cards: &CardTable, s: &GameState, log: &[Rec
             let ability = AbilityRef::lasting_spell_alternative(card, index as usize);
             let what = &cards.get(card).lasting_spell_alternatives[index as usize];
             let words = Some(words);
-            all.push(Given { source: e.source, controller: e.controller, grant: Grant::new(e.source, ability), acquired: Acquired::OWN, what, by: None, words });
+            all.push(Given { source: e.source, controller: e.controller, grant: Grant::new(e.source, ability), acquired: Acquired::OWN, what, by: None, words, whose: None });
         }
     }
     all
@@ -798,7 +801,7 @@ pub(crate) fn spell_alternatives_of(cards: &CardTable, s: &GameState, log: &[Rec
 fn named<T>(q: &dyn Query, cards: &CardTable, g: Grant, list: fn(&'static CardDef) -> &'static [T], k: Option<usize>) -> Option<Given<T>> {
     let what = list(cards.get(g.ability.card)).get(k?)?;
     let s = q.state();
-    Some(Given { source: g.object, controller: s.obj(g.object).controller, grant: g, acquired: grant_acquired(q, cards, g), what, by: cards.link_of_text(s, g.object, g.ability.card), words: None })
+    Some(Given { source: g.object, controller: s.obj(g.object).controller, grant: g, acquired: grant_acquired(q, cards, g), what, by: cards.link_of_text(s, g.object, g.ability.card), words: None, whose: None })
 }
 
 /// Whether `what`, given by a text in the words `a` and by one in the words `b`, does the same to a spell cast or a land played by
@@ -810,18 +813,19 @@ fn ways_alike(what: &GrantedWay, a: Words, b: Words) -> bool {
 
 /// The effects of resolved spells or abilities that gave `player` the way `g` names, `what` (`EffectKind::LastingWay`), oldest first:
 /// the place of each among the state's effects, and the words of the text that made it (CR 612.1, 611.2c). Of those of one ability,
-/// the ones that do the same (`ways_alike`) as the `Grant::nth` told apart. None where `g` names no such way.
+/// the ones that do the same (`ways_alike`), to the cards of the same graveyard where they name one, as the `Grant::nth` told
+/// apart. None where `g` names no such way.
 fn lasting_way_effects(s: &GameState, what: &GrantedWay, g: Grant, player: PlayerId) -> Vec<(usize, Words)> {
     let k = g.ability.as_lasting_way();
-    let mut apart: Vec<Words> = Vec::new();
+    let mut apart: Vec<(Option<PlayerId>, Words)> = Vec::new();
     let mut named = Vec::new();
     for (at, e) in s.effects.iter().enumerate() {
-        let EffectKind::LastingWay { card, index, player: p, words, .. } = e.kind else { continue };
+        let EffectKind::LastingWay { card, index, player: p, words, whose, .. } = e.kind else { continue };
         if e.source != g.object || card != g.ability.card || Some(usize::from(index)) != k || p != player {
             continue;
         }
-        let nth = apart.iter().position(|&other| ways_alike(what, other, words)).unwrap_or_else(|| {
-            apart.push(words);
+        let nth = apart.iter().position(|&(of, other)| of == whose && ways_alike(what, other, words)).unwrap_or_else(|| {
+            apart.push((whose, words));
             apart.len() - 1
         });
         if nth == g.nth as usize {
@@ -848,13 +852,14 @@ pub(crate) fn named_way(q: &dyn Query, cards: &CardTable, g: Grant, player: Play
     let s = q.state();
     if let Some(k) = g.ability.as_lasting_way() {
         let what = cards.get(g.ability.card).lasting_ways.get(k)?;
-        let &(_, words) = lasting_way_effects(s, what, g, player).first()?;
-        return Some(Given { source: g.object, controller: player, grant: g, acquired: Acquired::OWN, what, by: None, words: Some(words) });
+        let &(at, words) = lasting_way_effects(s, what, g, player).first()?;
+        let EffectKind::LastingWay { whose, .. } = s.effects[at].kind else { return None };
+        return Some(Given { source: g.object, controller: player, grant: g, acquired: Acquired::OWN, what, by: None, words: Some(words), whose });
     }
     // One the permanent was given (`AbilityDef::GrantedWay`): of the card that lists it, linked to nothing of a component's.
     if g.ability.is_delayed() {
         let what = cards.get(g.ability.card).permanent_way(g.ability)?;
-        return Some(Given { source: g.object, controller: s.obj(g.object).controller, grant: g, acquired: grant_acquired(q, cards, g), what, by: None, words: None });
+        return Some(Given { source: g.object, controller: s.obj(g.object).controller, grant: g, acquired: grant_acquired(q, cards, g), what, by: None, words: None, whose: None });
     }
     named(q, cards, g, |d| d.granted_ways, g.ability.as_granted_way())
 }
@@ -1055,7 +1060,7 @@ pub(crate) fn named_alternative(q: &dyn Query, cards: &CardTable, g: Grant) -> O
             EffectKind::SpellAlternative { card, index, words, .. } if e.source == g.object && card == g.ability.card && usize::from(index) == k => Some((e, words)),
             _ => None,
         })?;
-        return Some(Given { source: g.object, controller: e.controller, grant: g, acquired: Acquired::OWN, what, by: None, words: Some(words) });
+        return Some(Given { source: g.object, controller: e.controller, grant: g, acquired: Acquired::OWN, what, by: None, words: Some(words), whose: None });
     }
     named(q, cards, g, |d| d.spell_alternatives, g.ability.as_spell_alternative())
 }

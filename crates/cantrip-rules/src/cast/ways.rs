@@ -99,9 +99,11 @@ impl Route {
     }
 
     /// A way a permanent gives that is a permission to cast cards from a graveyard (Lurrus of the Dream-Den) or from outside
-    /// the game (The Holodeck, CR 400.11b), for the face's mana cost and what the way adds (CR 118.8).
+    /// the game (The Holodeck, CR 400.11b), for the face's mana cost and what the way adds (CR 118.8), with mana as though of any
+    /// color where it says so (CR 609.4b).
     fn granted(way: &Given<GrantedWay>) -> Route {
-        Route { by: Some(way.grant), additional: &way.what.additional, allows: Allows::Way(*way, way.what), ..Route::RULES }
+        let terms = PlayGrant { any_color: way.what.any_color, ..PlayGrant::CAST };
+        Route { by: Some(way.grant), terms, additional: &way.what.additional, allows: Allows::Way(*way, way.what), ..Route::RULES }
     }
 
     /// A rule that lets `player` cast spells from the top of their library (CR 601.3), named by `g`: for life rather than its mana

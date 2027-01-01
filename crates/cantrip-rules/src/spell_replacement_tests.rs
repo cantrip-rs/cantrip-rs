@@ -195,7 +195,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 
 /// Your main phase with priority and an empty stack.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SQUIRREL, &NOTHING, &PLAIN, &LEONARDO, &KESS, &MIKEY, &HORDE, &THUNDERMANE, &PALEONTOLOGIST, &OSTEO, &OSTEO_COSTED, &TOMB, &GREAT])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &SQUIRREL, &NOTHING, &PLAIN, &LEONARDO, &KESS, &MIKEY, &HORDE, &THUNDERMANE, &PALEONTOLOGIST, &OSTEO, &OSTEO_COSTED, &TOMB, &GREAT, &DAGGER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -565,7 +565,7 @@ fn give_a_way(g: &mut Game, giver: ObjectId, player: PlayerId) {
 
 /// The same, a way to cast one card where `once`.
 fn give_a_way_once(g: &mut Game, giver: ObjectId, player: PlayerId, once: bool) {
-    let kind = EffectKind::LastingWay { card: g.cards.id_of(&OSTEO), index: 0, player, words: Words::NONE, once };
+    let kind = EffectKind::LastingWay { card: g.cards.id_of(&OSTEO), index: 0, player, words: Words::NONE, once, whose: None };
     between(g, |cx| cantrip_api::Game::add_player_effect(cx, player, giver, kind, Duration::EndOfTurn));
 }
 
@@ -646,7 +646,7 @@ fn a_way_from_any_graveyard_casts_another_players_card_and_one_from_your_graveya
         add(&mut g, Mana::U, 1);
         add(&mut g, Mana::G, 1);
         assert_eq!(offered(&mut g, theirs), Vec::<Option<ObjectId>>::new(), "no way until it is given");
-        let kind = EffectKind::LastingWay { card: g.cards.id_of(&GREAT), index, player: YOU, words: Words::NONE, once: false };
+        let kind = EffectKind::LastingWay { card: g.cards.id_of(&GREAT), index, player: YOU, words: Words::NONE, once: false, whose: None };
         between(&mut g, |cx| cantrip_api::Game::add_player_effect(cx, YOU, giver, kind, Duration::EndOfTurn));
         assert_eq!(offered(&mut g, theirs), if reaches { vec![Some(giver)] } else { Vec::new() }, "way {index}");
         assert_eq!(offered(&mut g, yours), [Some(giver)], "way {index}");
@@ -660,6 +660,44 @@ fn a_way_from_any_graveyard_casts_another_players_card_and_one_from_your_graveya
             assert_eq!(g.state.obj(exiled).owner, PlayerId(1));
         }
     }
+}
+
+/// "You may cast a creature spell from that player's graveyard this turn, and you may spend mana as though it were mana of any color to
+/// cast that spell" (Whispersteel Dagger's shape).
+static DAGGER: CardDef = CardDef {
+    name: "Rider Test Dagger",
+    types: TypeSet::of(&[CardType::Artifact]),
+    lasting_ways: &[GrantedWay { text: "Cast a creature spell from that player's graveyard.", cost: creature_card, any_graveyard: true, any_color: true, permission: true, ..GrantedWay::CAST }],
+    ..CardDef::BLANK
+};
+
+/// CR 611.2a, 601.3, 609.4b: a way an effect gave for one player's graveyard reaches a card put there after it was given and no card in
+/// another graveyard, pays a green creature with red mana, and is used up by its one cast. The same source's way for another player's
+/// graveyard is a way of its own, which that cast leaves.
+#[test]
+fn a_way_for_one_players_graveyard_reaches_it_alone_with_mana_as_though_of_any_color() {
+    const THEM: PlayerId = PlayerId(1);
+    let mut g = game();
+    let giver = put(&mut g, &DAGGER, Zone::graveyard(YOU));
+    let give = |g: &mut Game, whose| {
+        let kind = EffectKind::LastingWay { card: g.cards.id_of(&DAGGER), index: 0, player: YOU, words: Words::NONE, once: true, whose: Some(whose) };
+        between(g, |cx| cantrip_api::Game::add_player_effect(cx, YOU, giver, kind, Duration::EndOfTurn));
+    };
+    give(&mut g, THEM);
+    let [theirs, second] = std::array::from_fn(|_| put(&mut g, &SQUIRREL, Zone::graveyard(THEM)));
+    let yours = put(&mut g, &SQUIRREL, Zone::graveyard(YOU));
+    add(&mut g, Mana::R, 2);
+    assert_eq!(offered(&mut g, theirs), [Some(giver)]);
+    assert_eq!(offered(&mut g, yours), Vec::<Option<ObjectId>>::new(), "your graveyard is not that player's");
+    give(&mut g, YOU);
+    assert_eq!(offered(&mut g, yours), [Some(giver)]);
+    cast(&mut g, theirs, true);
+    resolve_all(&mut g);
+    assert_eq!(offered(&mut g, second), Vec::<Option<ObjectId>>::new(), "the one cast is made");
+    assert_eq!(offered(&mut g, yours), [Some(giver)], "the other effect stands");
+    cast(&mut g, yours, true);
+    resolve_all(&mut g);
+    assert!(g.state.effects.iter().all(|e| !matches!(e.kind, EffectKind::LastingWay { .. })));
 }
 
 /// CR 611.2a: a way made for one card is used up by the first cast by it - the second creature card is offered nothing -
@@ -761,7 +799,7 @@ const EXILE_A_CARD: ExtraCost = ExtraCost { text: "Exile a card from your gravey
 const PAY_TWO_LIFE: ExtraCost = ExtraCost { text: "Pay 2 life", cost: life(2) };
 
 fn give_costed_way(g: &mut Game, giver: ObjectId, index: u8) {
-    let kind = EffectKind::LastingWay { card: g.cards.id_of(&OSTEO_COSTED), index, player: YOU, words: Words::NONE, once: false };
+    let kind = EffectKind::LastingWay { card: g.cards.id_of(&OSTEO_COSTED), index, player: YOU, words: Words::NONE, once: false, whose: None };
     between(g, |cx| cantrip_api::Game::add_player_effect(cx, YOU, giver, kind, Duration::EndOfTurn));
 }
 
@@ -844,7 +882,7 @@ fn a_creature_cast_by_a_way_with_spell_effects_is_a_vampire_on_the_stack_and_on_
     let giver = put(&mut g, &TOMB, Zone::graveyard(YOU));
     let card = put(&mut g, &SQUIRREL, Zone::graveyard(YOU));
     add(&mut g, Mana::G, 1);
-    let kind = EffectKind::LastingWay { card: g.cards.id_of(&TOMB), index: 0, player: YOU, words: Words::NONE, once: true };
+    let kind = EffectKind::LastingWay { card: g.cards.id_of(&TOMB), index: 0, player: YOU, words: Words::NONE, once: true, whose: None };
     between(&mut g, |cx| cantrip_api::Game::add_player_effect(cx, YOU, giver, kind, Duration::EndOfTurn));
     let spell = cast(&mut g, card, true);
     assert!(is_a_vampire(&g, spell), "a Vampire on the stack");
@@ -867,7 +905,7 @@ fn ways_one_source_gave_in_words_that_do_other_things_are_each_offered_and_used(
     let change = |from, to| Words::NONE.changed(Word::Subtype(from), Word::Subtype(to));
     let zombie = change(Subtype::Vampire, Subtype::Zombie);
     for words in [Words::NONE, zombie, change(Subtype::Elf, Subtype::Goblin), change(Subtype::Vampire, Subtype::Elf)] {
-        let kind = EffectKind::LastingWay { card: g.cards.id_of(&TOMB), index: 0, player: YOU, words, once: true };
+        let kind = EffectKind::LastingWay { card: g.cards.id_of(&TOMB), index: 0, player: YOU, words, once: true, whose: None };
         between(&mut g, |cx| cantrip_api::Game::add_player_effect(cx, YOU, giver, kind, Duration::EndOfTurn));
     }
     // Which way is taken of those offered, how many are, and what the creature is by it. The Zombie's, once used, leaves the
