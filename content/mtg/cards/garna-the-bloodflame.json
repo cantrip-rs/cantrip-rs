@@ -1,0 +1,11 @@
+{
+  "name": "Garna, the Bloodflame",
+  "manaCost": "{3}{B}{R}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nWhen Garna enters, return to your hand all creature cards in your graveyard that were put there from anywhere this turn.\nOther creatures you control have haste.",
+  "keywords": [
+    "Flash"
+  ]
+}

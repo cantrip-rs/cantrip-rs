@@ -1,0 +1,82 @@
+# Garna, the Bloodflame returns the creature cards put into your graveyard from anywhere this turn: the Hill Giant destroyed on the
+# battlefield and the Grizzly Bears and Ornithopter discarded from hand, not the Memnite destroyed on turn 1, the noncreature cards, or
+# Bot2's Memnite. Other creatures you control have haste (the Ornithopter cast again attacks at once).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Doom Blade
+Black Lotus
+Black Lotus
+Mountain
+Hill Giant
+Faithless Looting
+Lightning Bolt
+Garna, the Bloodflame
+Doom Blade
+Grizzly Bears
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Doom Blade.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hill Giant.Cast
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Doom Blade.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Garna, the Bloodflame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+? Bot1.Battlefield.Garna, the Bloodflame.Keywords = Flash
+Bot1.Attack(Ornithopter > Bot2)
+[T13 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Hill Giant
+Bot1.Graveyard = Black Lotus; Black Lotus; Doom Blade; Lightning Bolt; Faithless Looting; Doom Blade; Memnite

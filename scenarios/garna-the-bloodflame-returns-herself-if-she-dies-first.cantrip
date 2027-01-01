@@ -1,0 +1,44 @@
+# Garna, the Bloodflame flashed in on Bot2's turn and dealt 3 damage by a Lightning Bolt with her enters ability on the stack: which cards return is found as it
+# resolves, so she returns herself (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Garna, the Bloodflame
+Swamp x20
+
+[Bot2 Deck]
+Island
+Mox Jet
+Black Lotus
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Garna, the Bloodflame.Cast
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Garna, the Bloodflame)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Garna, the Bloodflame; Swamp; Swamp; Swamp
