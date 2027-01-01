@@ -1,0 +1,52 @@
+# Kill! Maim! Burn! with one mode alone ("choose one or more"): 3 damage to Bot2 and nothing destroyed. A second, with the first two modes:
+# Bot2 sacrifices Black Lotus, the artifact target, in response, and the creature is destroyed all the same (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Kill! Maim! Burn!
+Kill! Maim! Burn!
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x22
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kill! Maim! Burn!.Cast
+Bot1.Modes(3)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot2.Battlefield = Black Lotus; Memnite
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kill! Maim! Burn!.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2.Battlefield.Black Lotus)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Memnite; Black Lotus

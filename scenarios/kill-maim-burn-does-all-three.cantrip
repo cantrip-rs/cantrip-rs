@@ -1,0 +1,43 @@
+# Kill! Maim! Burn!, all three modes (choose one or more, CR 700.2): Bot2's Sol Ring and Hill Giant are destroyed and it takes 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Kill! Maim! Burn!
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Sol Ring
+Hill Giant
+Mox Ruby
+Island x22
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kill! Maim! Burn!.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Target(Sol Ring)
+Bot1.Target(Hill Giant)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield = Island; Mox Ruby
+Bot1.Graveyard = Kill! Maim! Burn!; Black Lotus; Black Lotus
