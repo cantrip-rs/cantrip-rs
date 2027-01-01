@@ -1,0 +1,37 @@
+# Voyager Staff: the delayed trigger is for the beginning of the next end step (CR 513.2), so activated during Bot1's end step the
+# card stays in exile until the end step of Bot2's turn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Memnite
+Voyager Staff
+Island x2
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Voyager Staff.Cast
+[T1 Bot1.End]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Voyager Staff.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Exile = Memnite
+[T2 Bot2.Main2]
+? Exile = Memnite
+[T3 Bot1.Upkeep]
+
+[Expect]
+Exile =
+Bot1.Battlefield.Memnite.Power = 1
