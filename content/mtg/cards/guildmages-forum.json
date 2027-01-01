@@ -1,0 +1,5 @@
+{
+  "name": "Guildmages' Forum",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color. If that mana is spent on a multicolored creature spell, that creature enters with an additional +1/+1 counter on it."
+}

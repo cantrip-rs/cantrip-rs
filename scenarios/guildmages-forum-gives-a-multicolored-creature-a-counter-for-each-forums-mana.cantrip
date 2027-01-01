@@ -1,0 +1,59 @@
+# Guildmages' Forum: Watchwolf (green and white), cast with mana from two of them, enters with two +1/+1 counters. Grizzly
+# Bears (one color), cast the same way, and Angelic Shield (white and blue, no creature), cast with mana from one, enter
+# with none. {T} alone adds {C}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Guildmages' Forum
+Guildmages' Forum
+Watchwolf
+Grizzly Bears
+Angelic Shield
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Guildmages' Forum#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Guildmages' Forum.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Guildmages' Forum#1.Activate(Ability: any color; Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Guildmages' Forum#2.Activate(Ability: any color; Color: White)
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Guildmages' Forum#1.Activate(Ability: any color; Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Guildmages' Forum#2.Activate(Ability: any color; Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Guildmages' Forum#1.Activate(Ability: any color; Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angelic Shield.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Guildmages' Forum#1.Activate(Ability: {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Watchwolf.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Watchwolf.Power = 5
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Angelic Shield.Types = Enchantment
+Bot1.Battlefield.Angelic Shield.Counters.PlusOnePlusOne = (absent)
