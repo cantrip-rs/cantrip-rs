@@ -1,0 +1,44 @@
+# Thrasta, Tempest's Roar has haste, trample and trample over planeswalkers, a variant of trample (CR 702.19c) that has a counter of its
+# own (CR 122.1b): Super-Adaptoid, entering with Thrasta as the target, gets one of each. It has no hexproof counter, which its text
+# doesn't name.
+
+[Variant]
+Bot1: hand 12; maximum 12
+
+[Bot1 Deck]
+Thrasta, Tempest's Roar
+Super-Adaptoid
+Gleemox x10
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Thrasta, Tempest's Roar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Super-Adaptoid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Super-Adaptoid.Keywords = Haste; Trample; TrampleOverPlaneswalkers
+Bot1.Battlefield.Super-Adaptoid.Counters.Haste = 1
+Bot1.Battlefield.Super-Adaptoid.Counters.Trample = 1
+Bot1.Battlefield.Super-Adaptoid.Counters.TrampleOverPlaneswalkers = 1

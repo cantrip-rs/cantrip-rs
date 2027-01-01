@@ -36,7 +36,9 @@ fn keywords_named(g: &dyn Game, creature: ObjectId) -> i32 {
     let hexproof = chars.has(Keyword::Hexproof) || !chars.hexproof_from.is_empty();
     let partner = !g.lost_all_abilities(creature)
         && g.card_table().texts(g.state(), g.obj(creature)).any(|card| prints_partner(g.card(card).text));
-    core + i32::from(hexproof) + i32::from(chars.has_protection()) + i32::from(partner)
+    // Trample over planeswalkers is a variant of trample (CR 702.19c): with both, trample counts once.
+    let variant_alone = chars.has(Keyword::TrampleOverPlaneswalkers) && !chars.has(Keyword::Trample);
+    core + i32::from(variant_alone) + i32::from(hexproof) + i32::from(chars.has_protection()) + i32::from(partner)
 }
 
 /// "Until end of turn, each other creature you control gets +1/+1 if it has flying, +1/+1 if it has first strike, and so on ..." (CR

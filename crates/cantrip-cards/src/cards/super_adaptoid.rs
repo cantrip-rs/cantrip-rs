@@ -19,8 +19,9 @@ fn power_is_legendary_creatures(q: &dyn LayerQuery, source: ObjectId, chars: &mu
     chars.power = Some(count as i32);
 }
 
-/// The keywords it compares, in the order its text names them, each with the counter that gives it (CR 122.1b).
-const KINDS: [(Keyword, CounterKind); 11] = [
+/// The keywords it compares, in the order its text names them, each with the counter that gives it (CR 122.1b); trample over
+/// planeswalkers, a variant of trample (CR 702.19c), with a counter of its own.
+const KINDS: [(Keyword, CounterKind); 12] = [
     (Keyword::Haste, CounterKind::Haste),
     (Keyword::Flying, CounterKind::Flying),
     (Keyword::FirstStrike, CounterKind::FirstStrike),
@@ -31,6 +32,7 @@ const KINDS: [(Keyword, CounterKind); 11] = [
     (Keyword::Menace, CounterKind::Menace),
     (Keyword::Reach, CounterKind::Reach),
     (Keyword::Trample, CounterKind::Trample),
+    (Keyword::TrampleOverPlaneswalkers, CounterKind::TrampleOverPlaneswalkers),
     (Keyword::Vigilance, CounterKind::Vigilance),
 ];
 
