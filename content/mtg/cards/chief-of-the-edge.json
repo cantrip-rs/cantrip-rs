@@ -1,0 +1,8 @@
+{
+  "name": "Chief of the Edge",
+  "manaCost": "{W}{B}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Other Warrior creatures you control get +1/+0."
+}

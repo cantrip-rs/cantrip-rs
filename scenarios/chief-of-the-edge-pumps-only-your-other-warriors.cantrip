@@ -1,0 +1,43 @@
+# Chief of the Edge: +1/+0 to the other Warrior creatures its controller has - not itself, not a non-Warrior, not Bot2's Warrior.
+[Bot1 Deck]
+Black Lotus x3
+Chief of the Edge
+Elvish Warrior
+Memnite
+Forest x20
+[Bot2 Deck]
+Elvish Warrior
+Black Lotus
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Chief of the Edge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Elvish Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Warrior.Cast
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Chief of the Edge.Power = 3
+Bot1.Battlefield.Elvish Warrior.Power = 3
+Bot1.Battlefield.Elvish Warrior.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Elvish Warrior.Power = 2
