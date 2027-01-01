@@ -1,0 +1,46 @@
+# Foul-Tongue Shriek (CR 119.3, 608.2h): Bot1 has three Memnites and attacks with two, so the Shriek takes 2 and gives 2 - the
+# creature at home does not count. On Bot2's turn a second Shriek while Bot2's own Memnite attacks takes nothing, as Bot1 has
+# no attacker. Bot1 is no opponent and can't be the target.
+[Bot1 Deck]
+Foul-Tongue Shriek x2
+Mox Jet x2
+Memnite x3
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1; Memnite#2 > Bot2)
+! Bot1.Hand.Foul-Tongue Shriek.Cast(Bot1)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Foul-Tongue Shriek.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+[T4 Bot2.Main1]
+? Bot2.Life = 16
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Foul-Tongue Shriek.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Life = 22
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 16
