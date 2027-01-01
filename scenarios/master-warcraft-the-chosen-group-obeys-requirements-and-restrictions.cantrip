@@ -1,0 +1,82 @@
+# The creatures chosen must be ones that could legally attack (the 2005 ruling): on Bot1's turn Bot2 can't leave the Juggernaut out, which
+# attacks each combat if able (CR 508.1d), and can have Pet Sehlat, which can't attack alone (CR 508.1c), attack beside it. The Juggernaut
+# may attack Bot2's Jace Beleren instead of Bot2, which Bot1 chooses. On Bot1's next turn the Juggernaut is gone, and Pet Sehlat is
+# refused alone but not beside the Memnite.
+
+[Bot1 Deck]
+Gleemox x4
+Juggernaut
+Pet Sehlat
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Jace Beleren
+Master Warcraft
+Shatter
+Black Lotus
+Master Warcraft
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Pet Sehlat.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Juggernaut.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Battlefield.Jace Beleren.Activate(Ability: +2)
+[T5 Bot1.Upkeep]
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Master Warcraft.Cast
+[T5 Bot1.Main1]
+! Bot2.Attack()
+! Bot2.Attack(Pet Sehlat; Memnite)
+Bot2.Attack(Juggernaut; Pet Sehlat)
+Bot1.Attack(Juggernaut > Bot2; Pet Sehlat > Jace Beleren)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Juggernaut)
+[T7 Bot1.Upkeep]
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Master Warcraft.Cast
+[T7 Bot1.Main1]
+! Bot2.Attack(Pet Sehlat)
+Bot2.Attack(Pet Sehlat; Memnite)
+Bot1.Attack(Pet Sehlat > Jace Beleren; Memnite > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Jace Beleren = (absent)
+Bot1.Graveyard = Juggernaut

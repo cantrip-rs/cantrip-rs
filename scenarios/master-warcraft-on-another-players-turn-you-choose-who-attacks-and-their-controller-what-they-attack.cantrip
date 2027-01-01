@@ -1,0 +1,73 @@
+# Bot2 casts Master Warcraft in Bot1's upkeep. Bot2 chooses that Memnite and Crimson Kobolds attack and Hill Giant doesn't (the 2006 and
+# 2008 rulings), and then Bot1, the active player, chooses what each of them attacks: the Memnite Bot3, the Kobolds Bot2. Bot2 chooses the
+# blocks of both defending players: Bot3's Ornithopter blocks the Memnite, and its own Phyrexian Walker doesn't block. On Bot2's
+# next turn each player chooses for themselves again.
+
+[Bot1 Deck]
+Gleemox x2
+Hill Giant
+Memnite
+Crimson Kobolds
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Master Warcraft
+Phyrexian Walker
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Upkeep]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Master Warcraft.Cast
+[T4 Bot1.Main1]
+Bot2.Attack(Memnite; Crimson Kobolds)
+Bot1.Attack(Memnite > Bot3; Crimson Kobolds > Bot2)
+? Bot1.Battlefield.Hill Giant.Tapped = false
+Bot2.Block(Ornithopter > Memnite)
+[T4 Bot1.Main2]
+? Bot2.Life = 20
+? Bot3.Life = 20
+? Bot3.Battlefield.Ornithopter.Damage = 1
+? Bot2.Battlefield.Phyrexian Walker.Damage = 0
+[T5 Bot2.Main1]
+Bot2.Attack(Memnite > Bot3)
+Bot3.Block(Ornithopter > Memnite)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot3.Battlefield.Ornithopter.Damage = 1
+Bot2.Graveyard = Master Warcraft

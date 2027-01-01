@@ -1,0 +1,56 @@
+# Bot2 has Ghostly Prison and chooses Bot1's attackers with Master Warcraft. The {2} for each is Bot1's to pay or not (CR 508.1d): it gives
+# the payment for Grizzly Bears and Memnite up with the mana there, the declaration is taken back (CR 508.1, 734.1), and Bot2 chooses
+# another group, as by the ruling of Odric, Master Tactician: not the same two again, but the Memnite alone. Bot1 pays {2} for it.
+
+[Bot1 Deck]
+Gleemox x4
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Ghostly Prison
+Master Warcraft
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Ghostly Prison.Cast
+[T5 Bot1.Upkeep]
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Master Warcraft.Cast
+[T5 Bot1.Main1]
+Bot2.Attack(Grizzly Bears; Memnite)
+? Combat.AttackCost = {4}
+Bot1.Cancel
+! Bot2.Attack(Memnite; Grizzly Bears)
+Bot2.Attack(Memnite)
+? Combat.AttackCost = {2}
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Gleemox#3.Tapped = false

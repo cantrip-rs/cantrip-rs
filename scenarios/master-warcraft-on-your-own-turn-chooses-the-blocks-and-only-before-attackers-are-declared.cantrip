@@ -1,0 +1,59 @@
+# Bot1 casts Master Warcraft on its own turn: it declares its attack as ever, in both combat phases (Relentless Assault), and chooses
+# Bot2's blocks: none in the first combat, and in the second Grizzly Bears block the Hill Giant. Once attackers are declared, and after
+# that combat phase, a second Master Warcraft can't be cast, as the first declare attackers step has begun (the 2013 ruling).
+
+[Bot1 Deck]
+Gleemox x4
+Hill Giant
+Master Warcraft
+Relentless Assault
+Black Lotus
+Black Lotus
+Master Warcraft
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Master Warcraft.Cast
+Bot1.Attack(Hill Giant > Bot2)
+! Bot1.Hand.Master Warcraft.Cast
+Bot1.Block()
+[T7 Bot1.Main2]
+? Bot2.Life = 17
+! Bot1.Hand.Master Warcraft.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Relentless Assault.Cast
+Bot1.Attack(Hill Giant > Bot2)
+Bot1.Block(Grizzly Bears > Hill Giant)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Grizzly Bears
