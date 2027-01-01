@@ -1,0 +1,43 @@
+# Conviction: +1/+3 lets Memnite survive Lightning Bolt; returning Conviction for {W} afterwards leaves 3 damage marked on a 1/1,
+# which dies (the 2018-12-07 ruling).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Memnite
+Conviction
+Forest x20
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Conviction.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Damage = 3
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Conviction.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Conviction = (absent)
