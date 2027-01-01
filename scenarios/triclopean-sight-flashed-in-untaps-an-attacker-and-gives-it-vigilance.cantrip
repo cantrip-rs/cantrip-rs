@@ -1,0 +1,29 @@
+# Triclopean Sight: flash lets it be cast after Memnite attacked; entering, it untaps the creature, which gets +1/+1 and vigilance.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Triclopean Sight
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Triclopean Sight.Cast(Memnite)
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = Vigilance
