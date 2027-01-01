@@ -1,7 +1,13 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics::{attacks_each_combat_if_able, other_creatures_of_subtype_you_control};
-use cantrip_mechanics::{lands, pump, tokens, triggers};
+use cantrip_mechanics::{pump, tokens, triggers};
 use cantrip_oracle as oracle;
+
+/// "Other Goblin creatures you control attack each combat if able" (CR 508.1d): a rule of this creature's about those Goblins and no
+/// ability they have (CR 613.11), so one that has lost all its abilities must attack too. The word is read through this creature's text
+/// (CR 612.2).
+fn your_other_goblins_attack_if_able(q: &dyn Query, asker: &Asker, creature: ObjectId) -> bool {
+    creature != asker.source && q.controller(creature) == asker.controller && q.chars(creature).has_subtype(q.words(asker.source).subtype(Subtype::Goblin))
+}
 
 /// "At the beginning of combat on your turn, create a 1/1 red Goblin creature token with haste" (CR 111.1, 702.10).
 fn goblin_with_haste(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -19,12 +25,7 @@ fn grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static CARD: CardDef = CardDef {
-    statics: &[static_ability(
-        Layer::Ability,
-        other_creatures_of_subtype_you_control::<{ lands::sub(Subtype::Goblin) }>,
-        attacks_each_combat_if_able,
-        "Other Goblin creatures you control attack each combat if able.",
-    )],
+    attack_requirements: &[your_other_goblins_attack_if_able],
     abilities: &[
         triggered(
             triggers::BEGINNING_OF_YOUR_COMBAT,

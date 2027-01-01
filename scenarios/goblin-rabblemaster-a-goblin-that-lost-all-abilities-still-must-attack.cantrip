@@ -1,0 +1,45 @@
+# Goblin Rabblemaster: "Other Goblin creatures you control attack each combat if able." is a rule of the Rabblemaster's and no ability
+# those Goblins have (CR 613.11, 508.1d). Bot1's Raging Goblin, cast on turn 1, has lost all abilities to Bot2's Mystic Subdual on turn 3 and is
+# still a Goblin: it may not stay home while the token attacks.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Rabblemaster
+Mox Ruby
+Raging Goblin
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mystic Subdual
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Rabblemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mystic Subdual.Cast(Bot1.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Raging Goblin.Keywords = (absent)
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Goblin Token > Bot2; Alone: yes)
+Bot1.Attack(Goblin Token > Bot2; Raging Goblin > Bot2)
+? Combat.Attackers = Goblin Token > Bot2; Raging Goblin > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
