@@ -1,0 +1,38 @@
+# Collective Restraint (CR 508.1h, 107.3c): its cost is {X}, a cost that contains {X}, so mana Rosheen Meanderer makes for such costs
+# alone pays it (her rulings of 2017-11-17). Bot2 has a Swamp, so Bot1's Memnite costs {1}.
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Rosheen Meanderer
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Collective Restraint
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Rosheen Meanderer.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Collective Restraint.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Combat.AttackCost = {1}
+Bot1.Battlefield.Rosheen Meanderer.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Rosheen Meanderer.Tapped = true
