@@ -1,0 +1,59 @@
+# Emerald Charm's second mode destroys an enchantment that isn't an Aura: Bot2's Glorious Anthem, not Bot1's Rancor on
+# Grizzly Bears.
+
+[Bot1 Deck]
+Gleemox x5
+Grizzly Bears
+Rancor
+Emerald Charm
+Forest x20
+
+[Bot2 Deck]
+Gleemox x3
+Glorious Anthem
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Rancor.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Emerald Charm.Cast
+Bot1.Modes(Destroy target non-Aura enchantment)
+! Bot1.Target(Rancor)
+Bot1.Target(Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Glorious Anthem
+Bot1.Battlefield.Rancor.Types = Enchantment

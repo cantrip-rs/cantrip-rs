@@ -1,0 +1,49 @@
+# Emerald Charm's third mode: Bot2's Serra Angel loses flying until end of turn and has it again on Bot2's turn.
+
+[Bot1 Deck]
+Gleemox
+Emerald Charm
+Forest x20
+
+[Bot2 Deck]
+Gleemox x5
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+Bot2.Battlefield.Gleemox#5.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Emerald Charm.Cast
+Bot1.Modes(Target creature loses flying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serra Angel.Keywords = Vigilance
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Serra Angel.Keywords = Flying; Vigilance

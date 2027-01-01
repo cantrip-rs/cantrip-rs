@@ -1,0 +1,29 @@
+# Emerald Charm's first mode untaps a target permanent: Bot1's tapped Gleemox.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Emerald Charm
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Emerald Charm.Cast
+Bot1.Modes(Untap target permanent)
+Bot1.Target(Gleemox#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gleemox#1.Tapped = false
+Bot1.Graveyard = Emerald Charm

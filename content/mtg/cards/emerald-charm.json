@@ -1,0 +1,6 @@
+{
+  "name": "Emerald Charm",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Untap target permanent.\n• Destroy target non-Aura enchantment.\n• Target creature loses flying until end of turn."
+}
