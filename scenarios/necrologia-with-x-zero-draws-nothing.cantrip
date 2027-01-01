@@ -1,0 +1,30 @@
+# Necrologia with X = 0: no life paid and no card drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Necrologia
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T1 Bot1.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Necrologia.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Necrologia; Black Lotus

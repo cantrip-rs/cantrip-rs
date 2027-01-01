@@ -1,0 +1,36 @@
+# Necrologia: not in Bot1's main phase, not in Bot2's end step; in Bot1's own end step X = 3 is paid in life as it is cast
+# and three cards are drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Necrologia
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Hand.Necrologia.Cast
+[T2 Bot2.End]
+! Bot1.Hand.Necrologia.Cast
+[T3 Bot1.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Necrologia.Cast(X: 3)
+Bot1.Choose(Confirm X)
+? Bot1.Life = 17
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot1.Hand.Count = 7

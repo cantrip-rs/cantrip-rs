@@ -1,0 +1,6 @@
+{
+  "name": "Necrologia",
+  "manaCost": "{3}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Cast this spell only during your end step.\nAs an additional cost to cast this spell, pay X life.\nDraw X cards."
+}
