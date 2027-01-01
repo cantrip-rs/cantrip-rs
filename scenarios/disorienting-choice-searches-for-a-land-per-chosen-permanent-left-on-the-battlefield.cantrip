@@ -1,0 +1,50 @@
+# Disorienting Choice with three players: one artifact of each opponent is targeted. The opponents decide in turn order:
+# the second player exiles theirs, the third keeps theirs. One chosen permanent is still on the battlefield, so its caster
+# searches for up to one land, which enters tapped.
+
+[Bot1 Deck]
+Disorienting Choice
+Black Lotus
+Mox Emerald
+Island x6
+Forest
+Island x18
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Disorienting Choice.Cast
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot3.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Mox Ruby)
+Bot3.Choose()
+! Bot1.Search(Island; Island)
+Bot1.Search(Forest)
+
+[Expect]
+Exile = Mox Ruby
+Bot3.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Shuffles = 1
