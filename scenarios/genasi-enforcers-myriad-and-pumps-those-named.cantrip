@@ -1,0 +1,48 @@
+# Genasi Enforcers attacks Bot2 in a three-player game: myriad makes a token attacking Bot3, and {1}{R} gives +1/+0 to each creature
+# you control named Genasi Enforcers (the card and the token), not to Bot2's. The token is exiled at end of combat.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Genasi Enforcers
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Genasi Enforcers
+Island x22
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Genasi Enforcers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Genasi Enforcers.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Attack(Genasi Enforcers > Bot2)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Genasi Enforcers#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Genasi Enforcers#1.Power = 2
+? Bot1.Battlefield.Genasi Enforcers#2.Power = 2
+? Bot2.Battlefield.Genasi Enforcers.Power = 1
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Genasi Enforcers.Power = 2

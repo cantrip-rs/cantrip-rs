@@ -1,0 +1,8 @@
+{
+  "name": "Genasi Enforcers",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Elemental Shaman",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\n{1}{R}: Creatures you control named Genasi Enforcers get +1/+0 until end of turn."
+}
