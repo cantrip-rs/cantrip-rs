@@ -1,0 +1,52 @@
+# Conflux (CR 701.23, the rulings): five colors, one card each; a multicolored card takes any one of its colors' places. Two mono-white
+# cards can't both be taken, and nothing need be found for a color. Two white-blue Azorius Guildmages fill white and blue, with a
+# black, a red and a green card; the Island, colorless, is never a choice.
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Conflux
+Forest
+Soul Warden x2
+Azorius Guildmage x2
+Typhoid Rats
+Goblin Piker
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Conflux.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Soul Warden; Soul Warden)
+! Bot1.Search(Island)
+Bot1.Search(Azorius Guildmage; Azorius Guildmage; Typhoid Rats; Goblin Piker; Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Hand.Azorius Guildmage#1.Power = 2
+Bot1.Hand.Typhoid Rats.Power = 1
+Bot1.Hand.Goblin Piker.Power = 2
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Shuffles = 1
