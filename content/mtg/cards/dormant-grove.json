@@ -1,0 +1,19 @@
+{
+  "name": "Dormant Grove",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of combat on your turn, put a +1/+1 counter on target creature you control. Then if that creature has toughness 6 or greater, transform this enchantment.",
+  "backFace": {
+    "name": "Gnarled Grovestrider",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Treefolk",
+    "power": 3,
+    "toughness": 6,
+    "oracleText": "Vigilance\nOther creatures you control have vigilance.",
+    "keywords": [
+      "Vigilance"
+    ]
+  }
+}
