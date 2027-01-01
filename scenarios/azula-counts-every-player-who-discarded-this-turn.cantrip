@@ -1,0 +1,63 @@
+# Azula: Raven's Crime makes Bot2 discard on turn 3, then Azula attacks, adds {R} by firebending, and Bot1 discards: two
+# experience counters. "{2}{B}", paid partly with that {R}, makes her 5/5 with menace until end of turn. On turn 5 Bot1
+# discards nothing and gets no counter, for turn 3's discards are past.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Azula, Ruthless Firebender
+Raven's Crime
+Swamp
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Azula, Ruthless Firebender.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Raven's Crime.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Azula, Ruthless Firebender > Bot2)
+Bot1.Triggers(Firebending; experience)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+? Bot1.Experience = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R} lasting {R}
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Azula, Ruthless Firebender.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azula, Ruthless Firebender.Power = 5
+? Bot1.Battlefield.Azula, Ruthless Firebender.Toughness = 5
+? Bot1.Battlefield.Azula, Ruthless Firebender.Keywords = Menace
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Azula, Ruthless Firebender.Power = 3
+? Bot1.Battlefield.Azula, Ruthless Firebender.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Azula, Ruthless Firebender > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Experience = 2
+Bot1.Battlefield.Azula, Ruthless Firebender.Power = 3

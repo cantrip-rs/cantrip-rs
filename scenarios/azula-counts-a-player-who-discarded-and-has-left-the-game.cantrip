@@ -1,0 +1,53 @@
+# Azula, three players: with no experience counters her last ability gives menace and +0/+0. Bot2 discards to Raven's Crime and
+# concedes before the attack. Bot1 discards nothing and still gets one counter, for Bot2 (CR 800.4i; as Tymna's ruling has it).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Azula, Ruthless Firebender
+Raven's Crime
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Azula, Ruthless Firebender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Azula, Ruthless Firebender.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Azula, Ruthless Firebender.Power = 3
+? Bot1.Battlefield.Azula, Ruthless Firebender.Toughness = 3
+? Bot1.Battlefield.Azula, Ruthless Firebender.Keywords = Menace
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raven's Crime.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Island)
+Bot2.Concede
+Bot1.Attack(Azula, Ruthless Firebender > Bot3)
+Bot1.Triggers(Firebending; experience)
+Bot1.Pass
+Bot3.Pass
+Bot1.Choose()
+
+[Expect]
+Turn = 4
+Bot2.LostTo = Conceded
+Bot1.Experience = 1
