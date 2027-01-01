@@ -1,0 +1,11 @@
+{
+  "name": "Ultron, Machine Overlord",
+  "manaCost": "{5}",
+  "type": "Legendary Artifact Creature — Robot Villain",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nOther Robots and Constructs you control get +2/+2.",
+  "keywords": [
+    "Flying"
+  ]
+}

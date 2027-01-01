@@ -1,0 +1,44 @@
+# Ultron, Machine Overlord: other Robots and Constructs its controller controls get +2/+2. Memnite (a Construct) and Hullcarver (a
+# Robot) get it once; Ultron itself (a Robot) and Bot2's Memnite don't.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Hullcarver
+Ultron, Machine Overlord
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hullcarver.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ultron, Machine Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Hullcarver.Power = 3
+Bot1.Battlefield.Hullcarver.Toughness = 3
+Bot1.Battlefield.Ultron, Machine Overlord.Power = 4
+Bot1.Battlefield.Ultron, Machine Overlord.Toughness = 4
+Bot1.Battlefield.Ultron, Machine Overlord.Keywords = Flying
+Bot2.Battlefield.Memnite.Power = 1
