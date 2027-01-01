@@ -1,0 +1,6 @@
+{
+  "name": "Open the Omenpaths",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Add two mana of any one color and two mana of any other color. Spend this mana only to cast creature or enchantment spells.\n• Creatures you control get +1/+0 until end of turn."
+}

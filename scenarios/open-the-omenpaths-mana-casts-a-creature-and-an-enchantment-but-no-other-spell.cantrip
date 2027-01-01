@@ -1,0 +1,50 @@
+# Open the Omenpaths, first mode: two mana of one color and two of another (the first color can't be named again), which pay for a
+# creature spell and an enchantment spell, and for neither an instant nor an artifact spell (CR 106.6).
+
+[Variant]
+Bot1: hand 10; maximum 40
+
+[Bot1 Deck]
+Black Lotus
+Aether Spellbomb
+Mox Sapphire
+Open the Omenpaths
+Grizzly Bears
+Impact Tremors
+Lightning Bolt
+Sol Ring
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aether Spellbomb.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Open the Omenpaths.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+! Bot1.Colors(Red)
+Bot1.Colors(Green)
+? Bot1.Mana = {R}{R} (CreatureOrEnchantmentSpells) {G}{G} (CreatureOrEnchantmentSpells)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+! Bot1.Hand.Sol Ring.Cast(Mana: short)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R} (CreatureOrEnchantmentSpells) {G} (CreatureOrEnchantmentSpells)
+Bot1.Hand.Impact Tremors.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Aether Spellbomb; Grizzly Bears; Impact Tremors; Mox Sapphire

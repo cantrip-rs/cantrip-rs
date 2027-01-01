@@ -1,0 +1,38 @@
+# Open the Omenpaths' mana pays for no ability (CR 106.6): one blue casts Kraken Hatchling ({U}, a creature), and with the other still
+# in the pool Aether Spellbomb's "{U}, Sacrifice this artifact: Return target creature to its owner's hand" is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Aether Spellbomb
+Open the Omenpaths
+Kraken Hatchling
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aether Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Open the Omenpaths.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Black)
+? Bot1.Mana = {U}{U} (CreatureOrEnchantmentSpells) {B}{B} (CreatureOrEnchantmentSpells)
+Bot1.Hand.Kraken Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Aether Spellbomb.Activate(Ability: Return; Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Mana = {U} (CreatureOrEnchantmentSpells) {B}{B} (CreatureOrEnchantmentSpells)
+Bot1.Battlefield = Aether Spellbomb; Kraken Hatchling; Mox Sapphire
