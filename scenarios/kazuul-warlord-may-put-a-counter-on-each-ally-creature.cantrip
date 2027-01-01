@@ -1,0 +1,84 @@
+# Its own entering: accepted, it gets a counter, not Grizzly Bears or the opponent's Ally. Another Ally entering: declined
+# once, accepted once (CR 603.5, 122.1).
+[Bot1 Deck]
+Kazuul Warlord
+Black Lotus
+Grizzly Bears
+Mox Emerald
+Mox Ruby
+Forest
+Expedition Envoy
+Stonework Puma
+Plains
+Forest x20
+[Bot2 Deck]
+Expedition Envoy
+Plains
+Forest x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Kazuul Warlord.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Forest#1.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Expedition Envoy.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kazuul Warlord.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kazuul Warlord.Subtypes = Ally; Minotaur; Warrior
+? Bot1.Battlefield.Kazuul Warlord.Power = 3
+? Bot1.Battlefield.Kazuul Warlord.Toughness = 3
+? Bot1.Battlefield.Kazuul Warlord.Power = 3
+? Bot1.Battlefield.Kazuul Warlord.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Kazuul Warlord.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Expedition Envoy.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Expedition Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Kazuul Warlord.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Expedition Envoy.Counters.PlusOnePlusOne = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stonework Puma.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Kazuul Warlord.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Expedition Envoy.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Stonework Puma.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Expedition Envoy.Counters.PlusOnePlusOne = (absent)
+[Expect]
+Bot1.Battlefield.Kazuul Warlord.Power = 5

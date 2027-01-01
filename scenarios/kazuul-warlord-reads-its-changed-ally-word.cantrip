@@ -1,0 +1,49 @@
+# With "Ally" changed to "Goblin" (CR 612.2), the type line included, another Goblin entering triggers it and the counters go
+# on each Goblin creature, the Warlord among them, which is a Goblin now.
+[Bot1 Deck]
+Kazuul Warlord
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Artificial Evolution
+Raging Goblin
+Mountain
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kazuul Warlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Kazuul Warlord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ally)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Raging Goblin.Power = 2
+? Bot1.Battlefield.Kazuul Warlord.Power = 4
+? Bot1.Battlefield.Kazuul Warlord.Subtypes = Goblin; Minotaur; Warrior
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 2

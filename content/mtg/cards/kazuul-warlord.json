@@ -1,0 +1,8 @@
+{
+  "name": "Kazuul Warlord",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Minotaur Warrior Ally",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature or another Ally you control enters, you may put a +1/+1 counter on each Ally creature you control."
+}
