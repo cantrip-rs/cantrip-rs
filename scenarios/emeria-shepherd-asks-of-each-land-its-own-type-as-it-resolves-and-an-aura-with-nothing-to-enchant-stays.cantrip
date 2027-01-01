@@ -1,7 +1,7 @@
 # Emeria Shepherd: "that land" is the land each trigger is about, and what it is is asked as the ability resolves (CR 608.2h). An Island that
 # Magical Hack makes a Plains in response (CR 612) offers the battlefield, and the Black Lotus returns there. Later Harrow puts a Plains and
 # an Island onto the battlefield together: two triggers (CR 603.2c), both for Utopia Sprawl (its Forest was sacrificed). The Island's, on
-# top, doesn't offer the battlefield; the Plains' does, and with no Forest to enchant the Aura stays in the graveyard (its ruling, CR 303.4g).
+# top, doesn't offer the battlefield; nor does the Plains', as with no Forest to enchant the Aura can't enter (CR 303.4g, 608.2d).
 # The Shepherd itself is refused with seven mana of which one is white, and Memnite can't block it (flying, CR 702.9b).
 
 [Bot1 Deck]
@@ -95,7 +95,8 @@ Bot1.Modes(Don't return it)
 ? Stack.Count = 1
 Bot1.Pass
 Bot2.Pass
-Bot1.Modes(Return it to the battlefield instead)
+! Bot1.Modes(Return it to the battlefield instead)
+Bot1.Modes(Don't return it)
 
 [Expect]
 Stack.Count = 0

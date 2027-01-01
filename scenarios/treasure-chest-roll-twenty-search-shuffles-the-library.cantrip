@@ -48,6 +48,7 @@ Bot1.Battlefield.Treasure Chest.Activate
 Bot1.Pass
 Bot2.Pass
 Bot1.Search(Island)
+Bot1.Decline
 ? Stack.Count = 0
 
 [Expect]

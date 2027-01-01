@@ -1,5 +1,5 @@
-# Memnite, Forest and Wild Growth are chosen together. No land is on the battlefield as they enter, and Wild Growth can't enchant the
-# Forest entering beside it, so it stays in the library (CR 303.4f) and goes to the bottom with the Shock.
+# Memnite and a Forest are chosen from among the cards revealed. No land is on the battlefield as they enter, and Wild Growth can't enchant
+# the Forest entering beside it, so it can't be chosen (CR 303.4f-g, 608.2d) and goes to the bottom with the Shock.
 
 [Format]
 Commander
@@ -46,7 +46,8 @@ Bot1.Battlefield.Gleemox.Activate(Color: Green)
 Bot1.Hand.Majestic Genesis.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Choose(Memnite; Forest; Wild Growth)
+! Bot1.Choose(Wild Growth)
+Bot1.Choose(Memnite; Forest)
 
 [Expect]
 Bot1.Battlefield.Count = 10

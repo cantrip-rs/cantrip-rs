@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects::ask_may, history, lands, library, select};
+use cantrip_mechanics::{effects::ask_may_enter, history, lands, library, select};
 use cantrip_oracle as oracle;
 
 const ONTO_BATTLEFIELD: Question = Question::new(
@@ -21,7 +21,7 @@ fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let found = library::search(g, you, you, item.object, SearchDestination::Found, select::BASIC_LAND_CARD)?;
     if let Some(&land) = found.first() {
         g.reveal(you, &[land]);
-        if ask_may(g, you, item.object, Purpose::Ask(&ONTO_BATTLEFIELD))? {
+        if ask_may_enter(g, you, item.object, &[(land, you)], Purpose::Ask(&ONTO_BATTLEFIELD))? {
             g.put_onto_battlefield_and_into_hand(&[(land, you, false, you)], &[], MoveReason::Search, true)?;
         } else {
             g.put_onto_battlefield_and_into_hand(&[], &[land], MoveReason::Search, true)?;

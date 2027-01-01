@@ -4,22 +4,14 @@ use cantrip_oracle as oracle;
 
 /// "You may put a creature card from your hand onto the battlefield. If its mana cost contains {X}, it enters with a number of
 /// +1/+1 counters on it equal to the number of lands you control." (CR 608.2d, 614.1c, 614.12): a card that can't enter the
-/// battlefield can't be chosen, and the counters are a replacement effect about the one that is (the card's granted
+/// battlefield can't be chosen (`choose::select`), and the counters are a replacement effect about the one that is (the card's granted
 /// replacement 0), judged on it as it enters - with the mana cost a copy effect it enters with gives it (the ruling). "It" is
 /// the creature this resolution puts there, so the effect carries this ability's serial as its value: a card that stays in the
 /// hand after all (a Clone entering as a copy of a land under Worms of the Earth) has nothing of it if put there again this turn.
 fn put_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let hand = g.state().zone(Zone::hand(you)).to_vec();
-    // Asked whenever the hand has a card, so that asking tells nobody what it holds (CR 400.2).
-    let mut able = Vec::new();
-    for &card in &hand {
-        if g.chars(card).is(CardType::Creature) && g.could_enter(card, you) {
-            able.push(card);
-        }
-    }
-    let rule = Selection::listed(select::up_to(1), &hand, able).called("creature");
-    let chosen = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, hand, rule)?;
+    let chosen = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, hand, select::creature_cards(select::up_to(1)))?;
     let Some(&card) = chosen.first() else { return Ok(()) };
     replace_how_the_spell_enters(g, item, card, item.serial);
     g.put_onto_battlefield(card, you, false)?;

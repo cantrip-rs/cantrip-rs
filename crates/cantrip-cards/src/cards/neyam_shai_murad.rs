@@ -17,7 +17,7 @@ const TRADE: Question = Question::new(
 
 /// "You may have that player return target permanent card from their graveyard to their hand. If you do, that player chooses a permanent
 /// card in your graveyard, then you put it onto the battlefield under your control." (CR 608.2d, 110.2a): the other player makes the
-/// choice, and must make one if there is a card to choose.
+/// choice, and must make one if there is a card to choose; it comes before the card is put there, so one that can't enter may be chosen.
 fn rogue_trader(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = item.subject.player() else { return Ok(()) };
     let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
@@ -27,7 +27,7 @@ fn rogue_trader(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.return_to_hand(&[card]);
     g.end_sentence();
     let yours = g.state().graveyard_cards(item.controller).filter(|&card| targets::is_permanent_card(&g.chars(card))).collect();
-    let chosen = choose::select(g, player, item.object, Purpose::PutOntoBattlefield, yours, select::CARD.called("permanent"))?;
+    let chosen = choose::select_whether_or_not_it_can_enter(g, player, item.object, Purpose::PutOntoBattlefield, yours, select::CARD.called("permanent"))?;
     g.end_sentence();
     if let Some(&card) = chosen.first() {
         g.put_onto_battlefield(card, item.controller, false)?;

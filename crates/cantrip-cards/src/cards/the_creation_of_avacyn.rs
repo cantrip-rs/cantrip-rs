@@ -41,11 +41,9 @@ fn turn_face_up_and_lose_life(g: &mut dyn Game, item: &StackItem) -> Result<(), 
 fn put_onto_battlefield_or_into_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let cards = g.exiled_with(g.linked(item));
-    let mut entering: Vec<(ObjectId, PlayerId)> = Vec::new();
-    if cards.iter().any(|&card| g.chars(card).is(CardType::Creature)) && effects::ask_may(g, you, item.object, Purpose::Ask(&PUT_ONTO_BATTLEFIELD))? {
-        entering = cards.iter().filter(|&&card| targets::is_permanent_card(&g.chars(card))).map(|&card| (card, you)).collect();
-    }
-    if !entering.is_empty() {
+    let entering: Vec<(ObjectId, PlayerId)> = cards.iter().filter(|&&card| targets::is_permanent_card(&g.chars(card))).map(|&card| (card, you)).collect();
+    let creature = cards.iter().any(|&card| g.chars(card).is(CardType::Creature));
+    if creature && effects::ask_may_enter(g, you, item.object, &entering, Purpose::Ask(&PUT_ONTO_BATTLEFIELD))? {
         g.put_all_onto_battlefield(&entering)?;
     }
     let rest = library::still_exiled(g, &cards);

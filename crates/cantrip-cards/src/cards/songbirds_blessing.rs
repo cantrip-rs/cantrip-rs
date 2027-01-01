@@ -12,7 +12,7 @@ fn find_an_aura(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let (found, rest) = library::reveal_until(g, you, &|q, card| q.chars(card).has_subtype(Subtype::Aura));
     if let Some(card) = found {
-        let entered = effects::ask_may(g, you, item.object, Purpose::Ask(&ASK))? && {
+        let entered = effects::ask_may_enter(g, you, item.object, &[(card, you)], Purpose::Ask(&ASK))? && {
             let permanent = g.put_onto_battlefield(card, you, false)?;
             g.is_on_battlefield(permanent)
         };

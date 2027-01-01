@@ -12,7 +12,7 @@ fn find_a_shrine(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let shrine = g.words(item.object).subtype(Subtype::Shrine);
     let (found, _) = library::reveal_until(g, you, &|q, card| q.chars(card).has_subtype(shrine));
     if let Some(card) = found {
-        if effects::ask_may(g, you, item.object, Purpose::Ask(&ASK))? {
+        if effects::ask_may_enter(g, you, item.object, &[(card, you)], Purpose::Ask(&ASK))? {
             g.put_onto_battlefield(card, you, false)?;
         }
     }

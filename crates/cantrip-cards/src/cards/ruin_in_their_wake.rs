@@ -19,7 +19,7 @@ fn find_a_basic_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     let found = library::search(g, you, you, item.object, SearchDestination::Found, select::BASIC_LAND_CARD)?;
     g.reveal(you, &found);
     if let Some(&card) = found.first() {
-        if controls_a_land_named_wastes(g, you) && effects::ask_may(g, you, card, Purpose::Ask(&ONTO_THE_BATTLEFIELD))? {
+        if controls_a_land_named_wastes(g, you) && effects::ask_may_enter(g, you, card, &[(card, you)], Purpose::Ask(&ONTO_THE_BATTLEFIELD))? {
             g.put_onto_battlefield(card, you, true)?;
         } else {
             library::put_found_into_hand(g, you, &found, true);

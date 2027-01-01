@@ -9,7 +9,7 @@ const NEITHER: u8 = 2;
 
 /// "You may return target nonland permanent card from your graveyard to your hand. If that land is a Plains, you may return that
 /// nonland permanent card to the battlefield instead." (CR 608.2b, 608.2h, 612): asked as the ability resolves, and only if the
-/// target is still legal. The controller chooses the hand, the battlefield (offered only if the land was a Plains) or neither;
+/// target is still legal. The controller chooses the hand, the battlefield (offered only if the land was a Plains and the card can enter) or neither;
 /// whether it was a Plains is read from the land's last known characteristics if it has left (CR 608.2h), in this ability's
 /// words (a text change may change "Plains"). A returned Aura chooses what it enchants as it enters (CR 303.4f), by the engine.
 fn landfall(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -17,7 +17,7 @@ fn landfall(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let plains = g.words(item.object).subtype(Subtype::Plains);
     let on_plains = matches!(item.subject, Target::Object(land) if g.chars(land).has_subtype(plains));
     let mut options = vec![HAND];
-    if on_plains {
+    if on_plains && g.could_enter(card, item.controller) {
         options.push(BATTLEFIELD);
     }
     options.push(NEITHER);

@@ -13,7 +13,7 @@ fn reveal_the_top_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     g.reveal(you, &[top]);
     g.end_sentence();
     let eligible = targets::is_permanent_card(&g.chars(top)) && g.mana_value(top) <= 3;
-    if eligible && effects::ask_may(g, you, item.object, Purpose::Ask(&PUT))? {
+    if eligible && effects::ask_may_enter(g, you, item.object, &[(top, you)], Purpose::Ask(&PUT))? {
         g.put_onto_battlefield(top, you, false)?;
     }
     g.end_sentence();

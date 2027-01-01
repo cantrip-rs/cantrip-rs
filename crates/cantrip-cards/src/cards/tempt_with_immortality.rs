@@ -22,13 +22,14 @@ fn you_return_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
 
 /// "Return a creature card from your graveyard to the battlefield. Each opponent may return a creature card from their graveyard
 /// to the battlefield. For each opponent who does, return a creature card from your graveyard to the battlefield." An opponent
-/// with no creature card there can't accept, so is not asked. Once every opponent has decided, those who accepted choose in
+/// with no creature card there that can enter can't accept (CR 608.2d), so is not asked. Once every opponent has decided, those who accepted choose in
 /// turn and their cards return together (ruling 2013-10-17); the controller then returns one card for each of them, one after
 /// another.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     you_return_a_creature(g, item)?;
     let accepted = tempting_offer::accepting_opponents(g, item.controller, |g, opponent| {
-        let has_one = g.state().graveyard_cards(opponent).any(|card| g.chars(card).is(CardType::Creature));
+        let creatures: Vec<ObjectId> = g.state().graveyard_cards(opponent).filter(|&card| g.chars(card).is(CardType::Creature)).collect();
+        let has_one = creatures.into_iter().any(|card| g.could_enter(card, opponent));
         Ok(has_one && effects::ask_may(g, opponent, item.object, Purpose::Ask(&OFFER))?)
     })?;
     let mut returning = Vec::new();

@@ -8,7 +8,7 @@ const RETURN_THEM: Question =
 /// "Choose a creature card in an opponent's graveyard, then that player chooses a creature card in your graveyard. You may return
 /// those cards to the battlefield under their owners' control." Nothing is targeted. While any opponent has a creature card
 /// there, one of those is chosen; when none has, you choose the opponent who chooses from yours, and that card may still come
-/// back (the ruling). Both return together.
+/// back (the ruling). Both return together, or the one of them that can enter; where neither can, nothing is offered (CR 608.2d).
 fn reclaim(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let one = || select::creature_cards(select::as_many_as_can(1));
@@ -24,11 +24,10 @@ fn reclaim(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         cards.extend(choose::select(g, opponent, item.object, Purpose::Choose, yours, one())?);
     }
     g.end_sentence();
-    if cards.is_empty() || !effects::ask_may(g, you, item.object, Purpose::Ask(&RETURN_THEM))? {
-        return Ok(());
-    }
     let returning: Vec<(ObjectId, PlayerId)> = cards.iter().map(|&card| (card, g.obj(card).owner)).collect();
-    g.put_all_onto_battlefield(&returning)?;
+    if effects::ask_may_enter(g, you, item.object, &returning, Purpose::Ask(&RETURN_THEM))? {
+        g.put_all_onto_battlefield(&returning)?;
+    }
     Ok(())
 }
 

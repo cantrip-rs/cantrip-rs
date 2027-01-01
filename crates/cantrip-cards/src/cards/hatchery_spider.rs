@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 /// "Reveal the top X cards of your library, where X is the number of creature cards in your graveyard. You may put a green
 /// permanent card with mana value X or less from among them onto the battlefield. Put the rest on the bottom of your library
 /// in a random order." (CR 701.20a, 202.3e, 608.2h): X is counted as the ability resolves; "green" is a word of this text
-/// (CR 612.2). A card that can't enter (a creature card under Grafdigger's Cage) is no option to choose (CR 608.2d), and with no
+/// (CR 612.2). A card that can't enter (a creature card under Grafdigger's Cage) is no option to choose (CR 608.2d, `choose::select`), and with no
 /// option among cards every player sees nobody is asked.
 fn undergrowth(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
@@ -16,13 +16,14 @@ fn undergrowth(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     }
     g.reveal(you, &revealed);
     let green = g.words(item.object).color(Color::Green);
-    let mut eligible = Vec::new();
-    for &card in &revealed {
-        let chars = g.chars(card);
-        if targets::is_permanent_card(&chars) && chars.colors.has(green) && g.mana_value(card) <= x as u32 && g.could_enter(card, you) {
-            eligible.push(card);
-        }
-    }
+    let eligible: Vec<ObjectId> = revealed
+        .iter()
+        .copied()
+        .filter(|&card| {
+            let chars = g.chars(card);
+            targets::is_permanent_card(&chars) && chars.colors.has(green) && g.mana_value(card) <= x as u32
+        })
+        .collect();
     if !eligible.is_empty() {
         let rule = Selection::listed(select::up_to(1), &revealed, eligible).called("green permanent card with mana value X or less");
         for card in choose::select(g, you, item.object, Purpose::PutOntoBattlefield, revealed.clone(), rule)? {

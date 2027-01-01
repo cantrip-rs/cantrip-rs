@@ -21,7 +21,7 @@ const CREATURE_CARD_WITH_LESS_POWER_THAN_THIS_IN_YOUR_GRAVEYARD: TargetSpec = ta
 /// asked on resolution, and a target gone as the ability resolves returns nothing (CR 608.2b).
 fn may_return_with_finality(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    if !effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
+    if !effects::ask_may_enter(g, item.controller, item.object, &[(card, item.controller)], Purpose::Ask(&ASK))? {
         return Ok(());
     }
     g.put_onto_battlefield_with_counters(card, item.controller, false, &[(CounterKind::Finality, 1)])?;

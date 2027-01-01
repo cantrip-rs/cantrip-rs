@@ -1,0 +1,60 @@
+# Animal Magnetism with Worms of the Earth out: the choice is an instruction of its own, and "put that card onto the battlefield" the next
+# (CR 608.2c), so the opponent may choose Dryad Arbor. It can't enter and stays where it is, on top of the library (CR 101.3), and "the
+# rest" goes to the graveyard, Grizzly Bears with it.
+
+[Variant]
+Bot1: hand 12; maximum 60
+Bot2: hand 7; maximum 60
+
+[Bot1 Deck]
+Gleemox x10
+Worms of the Earth
+Animal Magnetism
+Dryad Arbor
+Grizzly Bears
+Shock
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Worms of the Earth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Green)
+Bot1.Hand.Animal Magnetism.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor = (absent)
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Animal Magnetism; Shock; Shock; Shock; Grizzly Bears
+Bot1.Library.Count = 21

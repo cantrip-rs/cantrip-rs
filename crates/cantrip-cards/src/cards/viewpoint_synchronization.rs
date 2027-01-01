@@ -12,7 +12,7 @@ fn search_three_two_tapped_one_hand(g: &mut dyn Game, item: &StackItem) -> Resul
     let found = library::search(g, you, you, item.object, SearchDestination::Found, select::basic_land_cards(select::up_to(3)))?;
     g.reveal(you, &found);
     let onto_battlefield = if found.len() > 2 {
-        choose::select(g, you, item.object, Purpose::PutOntoBattlefield, found.clone(), select::cards(select::exactly(2)))?
+        choose::dealt_onto_the_battlefield(g, you, item.object, found.clone(), 2)?
     } else {
         found.clone()
     };

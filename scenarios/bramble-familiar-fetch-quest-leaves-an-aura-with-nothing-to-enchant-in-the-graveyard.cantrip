@@ -1,5 +1,5 @@
-# The same Rancor, chosen with no creature on the battlefield: an Aura with nothing it could enchant is not put onto the
-# battlefield and stays where it is (CR 303.4g), so Rancor is still in the graveyard.
+# The same Rancor with no creature on the battlefield: an Aura with nothing it could enchant can't enter (CR 303.4g), so it can't be
+# chosen (CR 608.2d); with no other card to choose nothing is asked, and Rancor is still in the graveyard.
 
 [Bot1 Deck]
 Black Lotus
@@ -33,7 +33,7 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Bramble Familiar.Cast(Ability: Adventure)
-Bot1.Choose(Rancor)
+Bot1.Pass
 [T1 Bot1.Main2]
 
 [Expect]

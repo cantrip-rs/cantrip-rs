@@ -1,0 +1,62 @@
+# Aid from the Cowl with Worms of the Earth out reveals a Forest: to put it onto the battlefield is no option (CR 608.2d), so Bot1 is asked only
+# whether it goes to the bottom ("Otherwise"). It does, and the Mountain under it is the next card drawn.
+
+[Variant]
+Bot1: hand 13; maximum 60
+Bot2: hand 7; maximum 60
+
+[Bot1 Deck]
+Gleemox x10
+Worms of the Earth
+Aid from the Cowl
+Lotus Petal
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Worms of the Earth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Green)
+Bot1.Hand.Aid from the Cowl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Forest = (absent)
+Bot1.Hand = Mountain

@@ -16,7 +16,7 @@ fn return_one_of_each_mana_value(g: &mut dyn Game, item: &StackItem) -> Result<(
             .filter(|&card| g.chars(card).is(CardType::Creature) && g.mana_value(card) == mana_value)
             .collect();
         let rule = select::creature_cards(select::exactly(1)).with(select::mana_value_exactly(mana_value));
-        chosen.extend(choose::select(g, you, item.object, Purpose::PutOntoBattlefield, cards, rule)?.into_iter().map(|card| (card, you)));
+        chosen.extend(choose::select_whether_or_not_it_can_enter(g, you, item.object, Purpose::PutOntoBattlefield, cards, rule)?.into_iter().map(|card| (card, you)));
     }
     g.put_all_onto_battlefield(&chosen)?;
     Ok(())

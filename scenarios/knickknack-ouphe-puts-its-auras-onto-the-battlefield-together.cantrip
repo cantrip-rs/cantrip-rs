@@ -1,6 +1,6 @@
 # Knickknack Ouphe cast with X = 3: the top three are Pacifism, Feedback ("Enchant enchantment") and Grizzly Bears. The
 # Auras enter at the same time, so Feedback can't enchant the Pacifism entering with it, and with no other enchantment it
-# stays in the library (CR 303.4f-g). Pacifism enters on the Ouphe, and Feedback goes to the bottom with the Bears.
+# can't be chosen (CR 303.4f-g, 608.2d, the ruling). Pacifism enters on the Ouphe, and Feedback goes to the bottom with the Bears.
 
 [Bot1 Deck]
 Knickknack Ouphe
@@ -27,7 +27,8 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Pass
 Bot2.Pass
-Bot1.Choose(Pacifism; Feedback)
+! Bot1.Choose(Feedback)
+Bot1.Choose(Pacifism)
 
 [Expect]
 Bot1.Battlefield = Knickknack Ouphe; Mox Ruby; Pacifism

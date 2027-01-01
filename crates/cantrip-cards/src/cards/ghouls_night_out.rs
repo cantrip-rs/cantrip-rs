@@ -24,7 +24,7 @@ fn raise_a_creature_of_each_player(g: &mut dyn Game, item: &StackItem) -> Result
         if among.is_empty() {
             continue;
         }
-        let picked = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, among, select::creature_cards(select::exactly(1)))?;
+        let picked = choose::select_whether_or_not_it_can_enter(g, you, item.object, Purpose::PutOntoBattlefield, among, select::creature_cards(select::exactly(1)))?;
         chosen.extend(picked.into_iter().map(|card| (card, you)));
     }
     g.put_all_onto_battlefield_becoming(&chosen, item, &AS_A_DECAYED_BLACK_ZOMBIE, &[])?;

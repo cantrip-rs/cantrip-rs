@@ -1,5 +1,5 @@
-# Grafdigger's Cage keeps creature cards in libraries from entering the battlefield. Llanowar Elves is chosen, can't enter, and goes to
-# the bottom with the rest, so the library's eighth card, a Swamp, is on top.
+# Grafdigger's Cage keeps creature cards in libraries from entering the battlefield. Llanowar Elves can't enter, so it
+# can't be chosen (CR 608.2d), and goes to the bottom with the rest, so the library's eighth card, a Swamp, is on top.
 
 [Bot1 Deck]
 Forest
@@ -37,7 +37,8 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Turntimber Symbiosis.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Choose(Llanowar Elves)
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose()
 
 [Expect]
 Stack.Count = 0

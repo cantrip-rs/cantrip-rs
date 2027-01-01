@@ -1,6 +1,6 @@
-# Eerie Ultimatum returns Pacifism and Grizzly Bears together, with no creature on the battlefield: an Aura put onto the
-# battlefield without being cast can't enchant a card entering with it, so Pacifism has nothing it could enchant and stays
-# in the graveyard while the Bears enter (CR 303.4f, 303.4g, and the card's rulings). Thought Scour mills both and draws the
+# Eerie Ultimatum with Pacifism and Grizzly Bears in the graveyard and no creature on the battlefield: an Aura put onto the
+# battlefield without being cast can't enchant a card entering with it, so Pacifism has nothing it could enchant, can't be chosen
+# (CR 303.4f, 303.4g, 608.2d, and the card's rulings) and stays there while the Bears enter. Thought Scour mills both and draws the
 # second Mox Emerald. On turn 3 a pool one {G} short is refused the cast; the second {G} pays it, leaving a {B}.
 
 [Bot1 Deck]
@@ -49,7 +49,8 @@ Bot1.Hand.Eerie Ultimatum.Cast
 ? Bot1.Mana = {B}
 Bot1.Pass
 Bot2.Pass
-Bot1.Choose(Pacifism; Grizzly Bears)
+! Bot1.Choose(Pacifism)
+Bot1.Choose(Grizzly Bears)
 
 [Expect]
 Bot1.Battlefield.Grizzly Bears.Tapped = false

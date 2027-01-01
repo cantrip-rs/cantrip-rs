@@ -22,7 +22,7 @@ fn reveal_and_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem) -> Re
     let Some(&top) = top_of_library(g, you, 1).first() else { return Ok(()) };
     g.begin_effect_reveal(you, &[top]);
     let chars = g.chars(top);
-    if [CardType::Artifact, CardType::Creature, CardType::Land].iter().any(|&t| chars.is(t)) && effects::ask_may(g, you, item.object, Purpose::Ask(&PUT))? {
+    if [CardType::Artifact, CardType::Creature, CardType::Land].iter().any(|&t| chars.is(t)) && effects::ask_may_enter(g, you, item.object, &[(top, you)], Purpose::Ask(&PUT))? {
         g.put_all_onto_battlefield_becoming(&[(top, you)], item, &AS_AN_ENCHANTMENT, &[(CounterKind::Manifestation, 1)])?;
     }
     g.end_effect_reveal(&[top]);

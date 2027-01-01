@@ -13,7 +13,7 @@ const RETURN: Question = Question::new(
 /// "You may return it to the battlefield tapped and attacking" (CR 508.4): attacking what its controller chooses, or just tapped
 /// with nothing to attack. No longer in the graveyard as the ability resolves, it is not asked for (CR 400.7, 603.4).
 fn may_return_attacking(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if effects::ask_may(g, item.controller, item.object, Purpose::Ask(&RETURN))? {
+    if effects::ask_may_enter(g, item.controller, item.object, &[(item.object, item.controller)], Purpose::Ask(&RETURN))? {
         hand::put_tapped_and_attacking(g, item.object, item.controller, item.object)?;
     }
     Ok(())

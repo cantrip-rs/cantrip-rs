@@ -13,7 +13,7 @@ fn reveal_and_may_put(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     g.reveal(player, &[top]);
     let c = g.chars(top);
     if (c.is(CardType::Artifact) || c.is(CardType::Creature) || c.is(CardType::Enchantment) || c.is(CardType::Land))
-        && effects::ask_may(g, player, item.object, Purpose::Ask(&ASK))?
+        && effects::ask_may_enter(g, player, item.object, &[(top, player)], Purpose::Ask(&ASK))?
     {
         g.put_onto_battlefield(top, player, false)?;
     }

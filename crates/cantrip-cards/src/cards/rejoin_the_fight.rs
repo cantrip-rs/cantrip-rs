@@ -19,7 +19,7 @@ fn mill_three_then_opponents_return_creatures(g: &mut dyn Game, item: &StackItem
         if candidates.is_empty() {
             return Ok(());
         }
-        chosen.extend(choose::select(g, who, item.object, Purpose::PutOntoBattlefield, candidates, select::cards(select::exactly(1)))?);
+        chosen.extend(choose::select_whether_or_not_it_can_enter(g, who, item.object, Purpose::PutOntoBattlefield, candidates, select::cards(select::exactly(1)))?);
         Ok(())
     })?;
     let placed: Vec<(ObjectId, PlayerId)> = chosen.into_iter().map(|card| (card, item.controller)).collect();

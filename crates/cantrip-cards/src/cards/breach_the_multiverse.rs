@@ -22,7 +22,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         if among.is_empty() {
             continue;
         }
-        chosen.extend(choose::select(g, you, item.object, Purpose::PutOntoBattlefield, among, select::cards(select::exactly(1)))?);
+        chosen.extend(choose::select_whether_or_not_it_can_enter(g, you, item.object, Purpose::PutOntoBattlefield, among, select::cards(select::exactly(1)))?);
     }
     let placed: Vec<(ObjectId, PlayerId)> = chosen.into_iter().map(|card| (card, you)).collect();
     g.put_all_onto_battlefield(&placed)?;

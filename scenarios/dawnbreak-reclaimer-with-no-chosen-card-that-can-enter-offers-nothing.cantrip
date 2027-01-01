@@ -1,0 +1,87 @@
+# Dawnbreak Reclaimer with Worms of the Earth out. The only creature card in a graveyard is Bot1's Dryad Arbor, a land that can't enter: with no
+# card that could be returned, Bot1 is offered nothing (CR 608.2d). On turn 3 Bot2's graveyard has a Memnite as well: the return is offered,
+# Memnite enters and Dryad Arbor stays (CR 101.3).
+
+[Variant]
+Bot1: hand 19; maximum 60
+Bot2: hand 7; maximum 60
+
+[Bot1 Deck]
+Gleemox x15
+Dawnbreak Reclaimer
+Dryad Arbor
+Shock
+Worms of the Earth
+Thought Scour
+Island x20
+
+[Bot2 Deck]
+Island x8
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Worms of the Earth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+Bot1.Hand.Dawnbreak Reclaimer.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Dryad Arbor)
+! Bot1.Accept
+? Stack.Count = 0
+Bot2.Modes(Neither)
+Bot1.Modes(Neither)
+Bot1.Modes(Neither)
+Bot2.Modes(Neither)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot2.Choose(Dryad Arbor)
+Bot1.Accept
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Graveyard = Thought Scour; Dryad Arbor; Shock

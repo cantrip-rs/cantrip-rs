@@ -12,7 +12,7 @@ fn reanimate_their_choice(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
         return Ok(());
     }
     let rule = select::Selection::listed(select::exactly(1), &graveyard, creatures).called("creature card");
-    if let Some(&card) = choose::select(g, opponent, item.object, Purpose::PutOntoBattlefield, graveyard, rule)?.first() {
+    if let Some(&card) = choose::select_entering(g, opponent, item.object, graveyard, rule, |_, _| item.controller)?.first() {
         g.put_onto_battlefield_by(card, item.controller, false, opponent)?;
     }
     Ok(())

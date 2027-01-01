@@ -31,7 +31,7 @@ fn pay_and_return_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     if among.is_empty() {
         return Ok(());
     }
-    let chosen = choose::select(g, you, item.object, Purpose::Choose, among, select::cards(select::exactly(1)))?;
+    let chosen = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, among, select::cards(select::exactly(1)))?;
     let Some(&card) = chosen.first() else { return Ok(()) };
     g.put_all_onto_battlefield(&[(card, you)])?;
     Ok(())

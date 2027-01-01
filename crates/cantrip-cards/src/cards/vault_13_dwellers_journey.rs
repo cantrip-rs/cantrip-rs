@@ -29,7 +29,7 @@ fn exile_for_each_player(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
 fn return_two_and_bottom_the_rest(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let exiled = g.exiled_with(g.linked(item));
     let rule = select::cards(select::as_many_as_can(2));
-    let returned = choose::select(g, item.controller, item.object, Purpose::PutOntoBattlefield, exiled.clone(), rule)?;
+    let returned = choose::select_entering(g, item.controller, item.object, exiled.clone(), rule, |q, card| q.obj(card).owner)?;
     let rest: Vec<ObjectId> = exiled.into_iter().filter(|card| !returned.contains(card)).collect();
     let returning: Vec<(ObjectId, PlayerId)> = returned.iter().map(|&card| (card, g.obj(card).owner)).collect();
     g.put_all_onto_battlefield(&returning)?;

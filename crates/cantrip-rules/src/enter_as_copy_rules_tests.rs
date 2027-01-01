@@ -194,3 +194,22 @@ fn two_are_used_up_together_and_neither_by_an_entry_that_fails() {
     next_time(&mut cx, table, titan);
     assert_eq!((entered(&mut cx, &BEAR, table, P0), waiting(&cx)), (Some(9), 0));
 }
+
+/// Whether a card could be put onto the battlefield (`Game::could_enter`) is judged by what the move would make of it, and asking
+/// changes nothing (CR 608.2d, 614.17d): the next creature would enter as the Grove, and can't; face down it is the 2/2 and no
+/// land, and can (CR 708.2a); an artifact is no copy, and can. With a second effect waiting, it is the Grove after one or the other.
+#[test]
+fn whether_it_could_enter_is_judged_by_the_copy_it_would_be() {
+    let (mut game, table) = game(&[&TITAN, &WORMS]);
+    let titan = game.state.battlefield()[0];
+    let grove = put(&mut game, table, &GROVE, Zone::BATTLEFIELD, P1);
+    let [bear, relic] = [&BEAR, &RELIC].map(|def| put(&mut game, table, def, Zone::hand(P0), P0));
+    let mut cx = cx(&mut game);
+    assert!(ops::could_enter(&mut cx, bear, P0) && !ops::could_enter(&mut cx, bear, P1), "under P1 it is a copy of P1's Grove");
+    next_time(&mut cx, table, grove);
+    assert!(!ops::could_enter(&mut cx, bear, P0) && ops::could_enter(&mut cx, relic, P0));
+    assert!(ops::could_enter_face_down(&mut cx, bear, P0, table.id_of(&FACE_DOWN)));
+    assert_eq!((waiting(&cx), cx.s().obj(bear).became, cx.s().agenda.len()), (1, None, 0));
+    next_time(&mut cx, table, titan);
+    assert!(!ops::could_enter(&mut cx, bear, P0), "both apply, one after the other");
+}

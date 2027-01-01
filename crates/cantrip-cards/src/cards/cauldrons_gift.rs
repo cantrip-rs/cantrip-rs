@@ -12,7 +12,7 @@ fn mill_four_then_return_a_creature(g: &mut dyn Game, item: &StackItem) -> Resul
         effects::you_mill::<4>(g, item)?;
     }
     let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
-    let chosen = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, graveyard, select::creature_cards(select::up_to(1)))?;
+    let chosen = choose::select_whether_or_not_it_can_enter(g, you, item.object, Purpose::PutOntoBattlefield, graveyard, select::creature_cards(select::up_to(1)))?;
     if let Some(&card) = chosen.first() {
         g.put_onto_battlefield_with_counters(card, you, false, &[(CounterKind::PlusOne, 1)])?;
     }

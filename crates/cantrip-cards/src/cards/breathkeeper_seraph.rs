@@ -25,10 +25,8 @@ fn at_your_next_upkeep_about_what_it_became(g: &mut dyn Game, item: &StackItem) 
 /// controller as it resolves, only while a card it carries is still the card it was in the graveyard; on a yes each such card
 /// returns under its owner's control (`delayed::return_subject_to_battlefield`).
 fn may_return_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if !g.event_objects(item).iter().any(|&card| is_live(g, card)) {
-        return Ok(());
-    }
-    if effects::ask_may(g, item.controller, item.object, Purpose::Optional)? {
+    let entering: Vec<(ObjectId, PlayerId)> = g.event_objects(item).iter().map(|&card| (card, g.obj(card).owner)).collect();
+    if effects::ask_may_enter(g, item.controller, item.object, &entering, Purpose::Optional)? {
         delayed::return_subject_to_battlefield(g, item)?;
     }
     Ok(())

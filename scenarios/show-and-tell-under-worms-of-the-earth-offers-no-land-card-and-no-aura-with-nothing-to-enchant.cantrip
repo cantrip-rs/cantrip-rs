@@ -1,0 +1,50 @@
+# Show and Tell with Worms of the Earth out ("Lands can't enter the battlefield"): a player can't choose an option that's impossible
+# (CR 608.2d), so Dryad Arbor, a land creature card, can't be chosen from a hand (CR 614.17d). Bot1's hand holds nothing else the
+# effect could take and Bot1 is asked all the same, as the other seats see who is asked (CR 400.2). Bot2's Pacifism could enchant nothing that
+# is on the battlefield now (CR 303.4g), so it is refused too, and Grizzly Bears enters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Worms of the Earth
+Show and Tell
+Dryad Arbor
+Swamp x10
+
+[Bot2 Deck]
+Dryad Arbor
+Pacifism
+Grizzly Bears
+Swamp x10
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Worms of the Earth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Dryad Arbor)
+Bot1.Choose()
+! Bot2.Choose(Dryad Arbor)
+! Bot2.Choose(Pacifism)
+Bot2.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Hand = Dryad Arbor
+Bot1.Battlefield = Gleemox; Gleemox; Worms of the Earth
+Bot2.Battlefield = Grizzly Bears

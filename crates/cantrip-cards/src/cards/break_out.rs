@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::ask_may;
+use cantrip_mechanics::effects::ask_may_enter;
 use cantrip_mechanics::{choose, haste_until_end_of_turn, library, top_of_library};
 use cantrip_oracle as oracle;
 
@@ -20,7 +20,7 @@ fn break_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(&card) = chosen.first() {
         g.reveal(you, &[card]);
         let mut on_battlefield = false;
-        if g.mana_value(card) <= 2 && ask_may(g, you, item.object, Purpose::Ask(&ASK))? {
+        if g.mana_value(card) <= 2 && ask_may_enter(g, you, item.object, &[(card, you)], Purpose::Ask(&ASK))? {
             let entered = g.put_onto_battlefield(card, you, false)?;
             // The effect gives haste only to a permanent that is on the battlefield; a card that a replacement effect
             // sent elsewhere (CR 614) was not put there, so it goes into the hand below.

@@ -1,0 +1,82 @@
+# The player dealt the damage chooses the card, and only then is it put onto the battlefield (CR 608.2c): with Worms of the Earth out Bot2 may
+# choose Dryad Arbor, which stays in Bot1's graveyard (CR 101.3), and keep Grizzly Bears from returning.
+
+[Variant]
+Bot1: hand 19; maximum 60
+Bot2: hand 7; maximum 60
+
+[Bot1 Deck]
+Gleemox x13
+Neyam Shai Murad
+Dryad Arbor
+Shock
+Worms of the Earth
+Thought Scour
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Neyam Shai Murad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Hand.Worms of the Earth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Neither)
+Bot1.Modes(Neither)
+Bot1.Modes(Neither)
+Bot2.Modes(Neither)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neyam Shai Murad)
+[T3 Bot1.CombatDamage]
+Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Choose(Dryad Arbor)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Hand.Memnite.Power = 1
+Bot1.Graveyard.Dryad Arbor.Power = 1
+Bot1.Battlefield.Dryad Arbor = (absent)

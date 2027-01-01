@@ -13,11 +13,11 @@ fn exile_all_permanents(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
 }
 
 /// "That player returns one of the exiled cards they own to the battlefield": the player whose upkeep it is chooses it as the ability
-/// resolves (CR 608.2d), among those that can be put onto the battlefield (the rulings), and it enters under their control.
+/// resolves (CR 608.2d), among those that can be put onto the battlefield (the rulings, `choose::select`), and it enters under their control.
 fn that_player_returns_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = g.state().turn.active;
     let exiled = g.exiled_with(g.linked(item));
-    let cards: Vec<ObjectId> = exiled.into_iter().filter(|&card| g.obj(card).owner == player && g.could_enter(card, player)).collect();
+    let cards: Vec<ObjectId> = exiled.into_iter().filter(|&card| g.obj(card).owner == player).collect();
     for card in choose::select(g, player, item.object, Purpose::PutOntoBattlefield, cards, select::cards(select::exactly(1)))? {
         g.put_onto_battlefield(card, player, false)?;
     }

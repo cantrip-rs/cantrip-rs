@@ -1,0 +1,70 @@
+# Tempt with Immortality with Worms of the Earth out: Bot1 returns Grizzly Bears, its one creature card that can enter. Bot2's only creature card is
+# Dryad Arbor, so to return one is no option for it (CR 608.2d): it isn't asked, and Bot1 returns no second card.
+
+[Variant]
+Bot1: hand 15; maximum 60
+Bot2: hand 1; maximum 60
+
+[Bot1 Deck]
+Gleemox x10
+Worms of the Earth
+Careful Study
+Raven's Crime
+Tempt with Immortality
+Dryad Arbor
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Dryad Arbor
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dryad Arbor; Grizzly Bears)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Raven's Crime.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Worms of the Earth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Hand.Tempt with Immortality.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+! Bot2.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard = Tempt with Immortality; Raven's Crime; Careful Study; Dryad Arbor
+Bot2.Graveyard = Dryad Arbor

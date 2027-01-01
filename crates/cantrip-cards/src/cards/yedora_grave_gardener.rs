@@ -21,7 +21,8 @@ const RETURN_AS_A_FOREST: Question = Question::new(
 );
 
 /// "You may return it to the battlefield face down under its owner's control" (CR 400.7, 708.3, 110.2a): the card the creature became in
-/// the graveyard, if it is still there; every card of a merged creature (CR 731.3c), all together.
+/// the graveyard, if it is still there; every card of a merged creature (CR 731.3c), all together. Nothing is
+/// asked where a Forest land can't enter (Worms of the Earth; CR 608.2d).
 fn return_it_as_a_face_down_forest(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(died) = item.subject else { return Ok(()) };
     let cards: Vec<(ObjectId, PlayerId)> = g
@@ -30,8 +31,8 @@ fn return_it_as_a_face_down_forest(g: &mut dyn Game, item: &StackItem) -> Result
         .filter(|&card| g.obj(card).zone.is(ZoneKind::Graveyard))
         .map(|card| (card, g.obj(card).owner))
         .collect();
-    if !cards.is_empty() && effects::ask_may(g, item.controller, item.object, Purpose::Ask(&RETURN_AS_A_FOREST))? {
-        let forest = g.card_id(&FACE_DOWN_FOREST);
+    let forest = g.card_id(&FACE_DOWN_FOREST);
+    if cards.iter().any(|&(card, owner)| g.could_enter_face_down(card, owner, forest)) && effects::ask_may(g, item.controller, item.object, Purpose::Ask(&RETURN_AS_A_FOREST))? {
         g.put_all_onto_battlefield_face_down_as(&cards, forest)?;
     }
     Ok(())

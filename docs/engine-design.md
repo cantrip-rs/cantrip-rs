@@ -881,8 +881,14 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   and unattached to anything else (an Equipment that would be a creature there among them, CR 301.5c). Only the card's own entry is
   made. `Game::put_onto_battlefield_attached_to_player(card, controller, player)` is the same move with a player as the host
   (Bitterheart Witch's Curse). `Game::could_enter_attached(card, controller, host)` asks the same judgement before the move, for an effect whose player
-  chooses the Auras and their hosts (Storm Herald): only its own entering replacements (`prepare_entry`) are left out, as their
-  choices are made as it moves. `can_attach` is the question for an attachment already on the battlefield. An Aura spell resolving
+  chooses the Auras and their hosts (Storm Herald), and `Game::could_enter(card, controller)` of a card put there with no host named:
+  `choose::select` offers only such cards for `Purpose::PutOntoBattlefield`, and `effects::ask_may_enter` asks no "you may put it onto the
+  battlefield" of another (CR 608.2d). Where the choice is not itself the putting - a card found in a search, "choose a card. Put it
+  onto the battlefield", a card put there face down - a card says so with `choose::select_whether_or_not_it_can_enter`.
+  `could_enter_attached` leaves out its own entering replacements (`prepare_entry`), as their choices are made as it moves; `could_enter`, where
+  a static ability keeps permanents out for what they would be there (Worms of the Earth), tries the move on a hidden copy of the game, every
+  way its choices could go (`speculate::some_way_moves`), as what it enters as a copy of decides it. `Game::could_enter_face_down` asks it of a
+  card put there face down (Yedora, Grave Gardener, Deathmist Raptor). `can_attach` is the question for an attachment already on the battlefield. An Aura spell resolving
   is judged the same way (`ops::attached_entry`, for an object or a player it targeted): its target is still legal (608.3b, the
   enchant ability and protection), but if as it would exist it can't legally enchant it ("can't be enchanted by other Auras", an
   Aura that would be a creature) it is put into its owner's graveyard instead of entering (303.4i, 608.3c), and a copy of one makes

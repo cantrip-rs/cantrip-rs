@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::ask_may;
+use cantrip_mechanics::effects::ask_may_enter;
 use cantrip_mechanics::history::done_this_turn;
 use cantrip_mechanics::{counters, targets, triggers};
 use cantrip_oracle as oracle;
@@ -35,10 +35,10 @@ fn may_put_that_card_once_each_turn(g: &mut dyn Game, item: &StackItem) -> Resul
     }
     let Target::Object(creature) = item.subject else { return Ok(()) };
     let cards = g.found_all_after_move(creature);
-    if cards.is_empty() || !ask_may(g, item.controller, item.object, Purpose::Ask(&PUT_IT))? {
+    let entering: Vec<(ObjectId, PlayerId)> = cards.into_iter().map(|card| (card, item.controller)).collect();
+    if !ask_may_enter(g, item.controller, item.object, &entering, Purpose::Ask(&PUT_IT))? {
         return Ok(());
     }
-    let entering: Vec<(ObjectId, PlayerId)> = cards.into_iter().map(|card| (card, item.controller)).collect();
     if !g.put_all_onto_battlefield(&entering)?.is_empty() {
         g.note_done(item);
     }

@@ -44,7 +44,7 @@ fn adapt(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let rule = select::cards(select::as_many_as_can(KEYWORDS.len() as u32)).with(ONE_FOR_EACH);
     let chosen = choose::select(g, you, item.object, Purpose::Choose, with_one, rule)?;
     g.end_sentence();
-    let one = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, chosen.clone(), select::cards(select::exactly(1)))?;
+    let one = choose::dealt_onto_the_battlefield(g, you, item.object, chosen.clone(), 1)?;
     let entering: Vec<_> = one.iter().map(|&card| (card, you, false, you)).collect();
     let others: Vec<ObjectId> = chosen.iter().copied().filter(|card| !one.contains(card)).collect();
     let rest: Vec<ObjectId> = revealed.into_iter().filter(|card| !chosen.contains(card)).collect();

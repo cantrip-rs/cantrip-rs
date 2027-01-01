@@ -4508,19 +4508,40 @@ pub fn could_enter_attached(cx: &mut Cx, object: ObjectId, controller: PlayerId,
 
 /// Whether the card `object`, from wherever it is, could be put onto the battlefield under `controller` now (`Game::could_enter`):
 /// it can be put there at all (`can_be_put_there`, `entry_forbidden`), and an Aura - judged as it would exist there (CR 614.12) -
-/// has something it could enchant (`attach::aura_hosts`, CR 303.4f-g). As with `could_enter_attached`, nothing enters beside it and
-/// its own entering replacements are not asked.
+/// has something it could enchant (`attach::aura_hosts`, CR 303.4f-g). As with `could_enter_attached`, nothing enters beside it.
+///
+/// With a static ability on the battlefield that keeps permanents out for what they would be there (Worms of the Earth), the
+/// replacements that modify how it enters decide that too (CR 614.17d, 616.1), by choices made only as it enters: a Clone is the
+/// Dryad Arbor Mystic Reflection makes of it, whichever applies first, unless it copies a crewed Vehicle before that and is no creature
+/// any more. Then its entry is tried, every way its choices could go (`speculate::some_way_moves`).
 pub fn could_enter(cx: &mut Cx, object: ObjectId, controller: PlayerId) -> bool {
     let bans = crate::static_rules::enter_bans(cx);
     let entering = Entering::new(object, controller);
     if !can_be_put_there(cx, &bans, object) || entry_forbidden(cx, &entering) {
         return false;
     }
+    if !crate::static_rules::permanent_enter_bans(cx).is_empty() {
+        return crate::speculate::some_way_moves(cx, object, &|cx| put_onto_battlefield(cx, &[(object, controller, false)], ZoneReason::Other).map(drop));
+    }
     if cx.card(entering_card(cx, &entering)).enchant.is_none() {
         return true;
     }
     let would = as_it_would_exist(cx, &entering);
     !would.chars.has_subtype(Subtype::Aura) || !crate::attach::aura_hosts(cx, object, &would, controller, would.mana_value, &[object]).is_empty()
+}
+
+/// `could_enter` of a card put there face down (`Game::could_enter_face_down`, `put_onto_battlefield_face_down_as`), a card of any
+/// type: only a static ability that keeps cards or permanents from entering can stop it, which judges the face-down card and the
+/// face-down permanent (CR 708.3, 701.40f). Tried as the move makes it, where there is one.
+pub fn could_enter_face_down(cx: &mut Cx, object: ObjectId, controller: PlayerId, values: CardId) -> bool {
+    let obj = cx.s().obj(object);
+    if !live(cx.s(), object) || obj.left_battlefield_token() || obj.zone.is(ZoneKind::Battlefield) || !cx.s().in_game(controller) {
+        return false;
+    }
+    if crate::static_rules::enter_bans(cx).is_empty() && crate::static_rules::permanent_enter_bans(cx).is_empty() {
+        return true;
+    }
+    crate::speculate::some_way_moves(cx, object, &|cx| put_onto_battlefield_face_down_as(cx, object, controller, values).map(drop))
 }
 
 /// Transforms a permanent (CR 701.27a): its other face is up. The same object, so nothing about it is new (CR 712.15)

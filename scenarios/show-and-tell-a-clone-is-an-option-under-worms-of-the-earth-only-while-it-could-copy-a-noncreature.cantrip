@@ -1,0 +1,89 @@
+# Mystic Reflection has chosen Dryad Arbor and Worms of the Earth is out. Whichever copy effect applies first, a Clone that copies a creature, or
+# nothing, ends up as the land (the ruling), so it can't enter (CR 614.17d, 616.1c) and can't be chosen for Show and Tell (CR 608.2d). Once
+# Smuggler's Copter is crewed the Clone may copy it first: then it enters as an artifact that is no creature, which Mystic Reflection
+# doesn't apply to (CR 614.12), so it can be chosen.
+
+[Variant]
+Bot1: hand 24; maximum 60
+Bot2: hand 7; maximum 60
+
+[Bot1 Deck]
+Gleemox x16
+Dryad Arbor
+Smuggler's Copter
+Worms of the Earth
+Mystic Reflection
+Show and Tell
+Show and Tell
+Clone
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Hand.Gleemox#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Worms of the Earth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Mystic Reflection.Cast(Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Hand.Show and Tell#1.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Clone)
+Bot1.Choose(Mox Pearl)
+Bot2.Choose()
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#13.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#15.Activate(Color: Blue)
+Bot1.Hand.Show and Tell#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Clone)
+Bot2.Choose()
+Bot1.Replace(Clone)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Smuggler's Copter)
+
+[Expect]
+Bot1.Hand =
+Bot1.Battlefield.Smuggler's Copter#2.Types = Artifact

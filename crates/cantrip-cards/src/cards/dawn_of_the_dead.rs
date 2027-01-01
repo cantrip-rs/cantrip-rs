@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::ask_may;
+use cantrip_mechanics::effects::ask_may_enter;
 use cantrip_mechanics::{delayed, effects, haste_until_end_of_turn, targets, triggers};
 use cantrip_oracle as oracle;
 
@@ -18,7 +18,7 @@ const RETURN: Question = Question::new(
 /// set up for the card it became (CR 603.7c, 400.7).
 fn may_return_with_haste(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    if !ask_may(g, item.controller, item.object, Purpose::Ask(&RETURN))? {
+    if !ask_may_enter(g, item.controller, item.object, &[(card, item.controller)], Purpose::Ask(&RETURN))? {
         return Ok(());
     }
     let returned = g.put_onto_battlefield(card, item.controller, false)?;

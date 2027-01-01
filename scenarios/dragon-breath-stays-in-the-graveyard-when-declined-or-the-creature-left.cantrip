@@ -1,5 +1,5 @@
 # Dragon Breath in the graveyard (discarded by One with Nothing): the first Craw Wurm is exiled by Swords to Plowshares with
-# the trigger on the stack, so accepting returns nothing (CR 303.4i, 400.7); the second enters and Bot1 declines.
+# the trigger on the stack, so it can't return attached to it and Bot1 isn't asked (CR 303.4i, 400.7, 608.2d); the second enters and Bot1 declines.
 
 [Bot1 Deck]
 Mox Jet
@@ -41,7 +41,7 @@ Bot2.Pass
 Bot1.Pass
 Bot2.Pass
 Bot1.Pass
-Bot1.Accept
+! Bot1.Accept
 ? Bot1.Graveyard.Dragon Breath.Colors = Red
 Bot2.Hand.Black Lotus.Cast
 Bot2.Pass

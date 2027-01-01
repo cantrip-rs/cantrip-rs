@@ -8,7 +8,7 @@ const ASK: Question = Question::new("PutNarcomoebaOntoBattlefield", "put Narcomo
 /// "When this card is put into your graveyard from your library, you may put it onto the battlefield." (CR 608.2, 400.7):
 /// nothing is asked once the card is no longer the object that reached the graveyard.
 fn put_onto_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if effects::ask_may_this_card(g, item, Purpose::Ask(&ASK))? {
+    if effects::ask_may_enter(g, item.controller, item.object, &[(item.object, item.controller)], Purpose::Ask(&ASK))? {
         g.put_onto_battlefield(item.object, item.controller, false)?;
     }
     Ok(())

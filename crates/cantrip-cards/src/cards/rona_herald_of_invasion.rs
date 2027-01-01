@@ -21,7 +21,7 @@ fn sources_controller_exiles_card_their(g: &mut dyn Game, item: &StackItem) -> R
     let Some(&exiled) = g.exile_all(&[card]).first() else { return Ok(()) };
     g.end_sentence();
     if g.chars(exiled).is(CardType::Land) {
-        if effects::ask_may(g, item.controller, item.object, Purpose::Ask(&PUT_ONTO_THE_BATTLEFIELD))? {
+        if effects::ask_may_enter(g, item.controller, item.object, &[(exiled, item.controller)], Purpose::Ask(&PUT_ONTO_THE_BATTLEFIELD))? {
             g.put_onto_battlefield(exiled, item.controller, false)?;
         }
     } else {

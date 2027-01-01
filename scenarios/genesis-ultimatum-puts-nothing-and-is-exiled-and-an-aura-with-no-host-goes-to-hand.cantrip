@@ -1,4 +1,4 @@
-# Genesis Ultimatum with no creature anywhere: a chosen Pacifism can enchant nothing and goes to hand with the rest. A second one
+# Genesis Ultimatum with no creature anywhere: Pacifism can enchant nothing, so it can't be chosen (the ruling) and goes to hand with the rest. A second one
 # puts nothing at all, and is exiled all the same.
 
 [Bot1 Deck]
@@ -37,7 +37,8 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Red)
 Bot1.Hand.Genesis Ultimatum.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Choose(Pacifism)
+! Bot1.Choose(Pacifism)
+Bot1.Choose()
 ? Bot1.Hand.Count = 8
 Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Black Lotus.Cast

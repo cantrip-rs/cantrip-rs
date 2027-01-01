@@ -44,7 +44,7 @@ fn destroy_blocked_and_return(g: &mut dyn Game, item: &StackItem) -> Result<(), 
         }
         let cards: Vec<ObjectId> = g.state().zone(Zone::graveyard(player)).iter().copied().filter(|&c| !g.obj(c).token).collect();
         let rule = select::creature_cards(select::as_many_as_can(count));
-        for card in choose::select(g, item.controller, item.object, Purpose::PutOntoBattlefield, cards, rule)? {
+        for card in choose::select_entering(g, item.controller, item.object, cards, rule, |q, card| q.obj(card).owner)? {
             entering.push((card, g.obj(card).owner));
         }
     }

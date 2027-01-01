@@ -26,7 +26,7 @@ static FACE_DOWN_CARD: CardDef = CardDef {
 fn put_any_number_face_down(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let hand = g.state().zone(Zone::hand(you)).to_vec();
-    let chosen = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, hand, select::cards(select::ANY_NUMBER))?;
+    let chosen = choose::select_whether_or_not_it_can_enter(g, you, item.object, Purpose::PutOntoBattlefield, hand, select::cards(select::ANY_NUMBER))?;
     let values = g.card_id(&FACE_DOWN_CARD);
     let under: Vec<(ObjectId, PlayerId)> = chosen.into_iter().map(|card| (card, you)).collect();
     g.put_all_onto_battlefield_face_down_as(&under, values)?;

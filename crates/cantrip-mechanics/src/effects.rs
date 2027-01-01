@@ -6044,13 +6044,24 @@ pub fn ask_may_this_card(g: &mut dyn Game, item: &StackItem, purpose: Purpose) -
     ask_may(g, item.controller, item.object, purpose)
 }
 
+/// Whether `player` chooses to put onto the battlefield the card an effect has come to, for "you may put it onto the battlefield": the
+/// move is the caller's. `entering` is that card - each of the cards a merged permanent became (CR 731.3c) - with the player who would
+/// control it. A card that can't enter (`Game::could_enter`) is an impossible option, which can't be
+/// chosen (CR 608.2d), so the answer is no and "if you don't" follows. Nothing is asked then, unless the card is hidden from
+/// another player (`choose::hidden_from_others`): asked only when it can enter, the question would tell them what it is (CR 400.2).
+/// Aid from the Cowl, Matter Reshaper and Narcomoeba ask it.
+pub fn ask_may_enter(g: &mut dyn Game, player: PlayerId, source: ObjectId, entering: &[(ObjectId, PlayerId)], purpose: Purpose) -> Result<bool, Suspend> {
+    let can = entering.iter().any(|&(card, controller)| g.could_enter(card, controller));
+    let hidden = entering.iter().any(|&(card, _)| crate::choose::hidden_from_others(g, player, card));
+    Ok((can || hidden) && ask_may(g, player, source, purpose)? && can)
+}
+
 const RETURN_TO_BATTLEFIELD: Question = Question::new("ReturnToBattlefield", "return it from your graveyard to the battlefield?", "", "Return it", "Leave it");
 
-/// "You may return this card from your graveyard to the battlefield" (CR 113.6k): `ask_may_this_card` with the
-/// question worded for the battlefield, and the card put onto the battlefield untapped under its controller on a yes.
-/// Nothing is asked once it is no longer the object that triggered (CR 400.7). Vengevine and Bloodghast print it.
+/// "You may return this card from your graveyard to the battlefield" (CR 113.6k): `ask_may_enter` of the card that triggered,
+/// put onto the battlefield untapped under its controller on a yes. Nothing is asked once it is no longer that object (CR 400.7). Vengevine and Bloodghast print it.
 pub fn may_return_this_card_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if ask_may_this_card(g, item, Purpose::Ask(&RETURN_TO_BATTLEFIELD))? {
+    if ask_may_enter(g, item.controller, item.object, &[(item.object, item.controller)], Purpose::Ask(&RETURN_TO_BATTLEFIELD))? {
         g.put_onto_battlefield(item.object, item.controller, false)?;
     }
     Ok(())
@@ -6484,7 +6495,7 @@ const MAY_RETURN_TARGET_TO_BATTLEFIELD: Question = Question::new("ReturnToBattle
 /// Witness's `may_return_first_target_to_hand` is its sibling.
 pub fn may_return_first_target_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
-    if ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_RETURN_TARGET_TO_BATTLEFIELD))? {
+    if ask_may_enter(g, item.controller, item.object, &[(card, item.controller)], Purpose::Ask(&MAY_RETURN_TARGET_TO_BATTLEFIELD))? {
         g.put_onto_battlefield(card, item.controller, false)?;
     }
     Ok(())

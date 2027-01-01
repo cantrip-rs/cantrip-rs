@@ -19,7 +19,7 @@ fn search_plains(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(&card) = found.first() {
         g.reveal(player, &found);
         let asker = g.item_asker(item, player);
-        let enter = an_opponent_controls_more_lands(g, &asker) && effects::ask_may(g, player, item.object, Purpose::Optional)?;
+        let enter = an_opponent_controls_more_lands(g, &asker) && effects::ask_may_enter(g, player, item.object, &[(card, player)], Purpose::Optional)?;
         if enter {
             g.put_onto_battlefield(card, player, true)?;
         }

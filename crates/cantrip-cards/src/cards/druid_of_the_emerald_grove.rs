@@ -13,7 +13,7 @@ fn search_then_roll(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let onto_battlefield = match g.roll_die(you, 20).result {
         ..=9 => Vec::new(),
         10..=19 if found.len() > 1 => {
-            choose::select(g, you, item.object, Purpose::PutOntoBattlefield, found.clone(), select::cards(select::exactly(1)))?
+            choose::dealt_onto_the_battlefield(g, you, item.object, found.clone(), 1)?
         }
         10.. => found.clone(),
     };

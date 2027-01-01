@@ -4,20 +4,21 @@ use cantrip_oracle as oracle;
 
 const ARTIFACT_ASK: Question = Question::new(
     "SearchLibrary",
-    "put the artifact card onto the battlefield?",
-    "Declining puts it into your hand",
+    "put the card you found onto the battlefield?",
+    "Only an artifact card is put there. Declining, or having found any other card, puts it into your hand",
     "Put it onto the battlefield",
     "Put it into your hand",
 );
 
 /// "Search your library for a card. If it's an artifact card, you may put it onto the battlefield. Otherwise, put that card into
 /// your hand. Then shuffle" (CR 701.23): "otherwise" is whenever the card is not put onto the battlefield, an artifact card the player
-/// keeps back or one that can't enter included. The card put into the hand is not revealed.
+/// keeps back or one that can't enter included. The card put into the hand is not revealed, so the player is asked whatever it is: asking only
+/// of an artifact card would tell the others it is one (CR 400.2).
 fn search_for_a_card_artifact_or_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;
     let found = library::search(g, player, player, item.object, SearchDestination::Hand, select::CARD)?;
     if let Some(&card) = found.first() {
-        if g.chars(card).is(CardType::Artifact) && effects::ask_may(g, player, item.object, Purpose::Ask(&ARTIFACT_ASK))? {
+        if effects::ask_may(g, player, item.object, Purpose::Ask(&ARTIFACT_ASK))? && g.chars(card).is(CardType::Artifact) {
             g.put_onto_battlefield_by(card, player, false, player)?;
         }
         // Still the card found, so it was not put onto the battlefield: declined, no artifact, or unable to enter (Grafdigger's Cage).

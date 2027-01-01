@@ -461,6 +461,66 @@ fn explore(game: &Game, serial: u32, settled: &dyn Fn(&Speculated<'_>) -> bool, 
     Speculation::Undecided
 }
 
+/// Whether `put`, which puts `object` into another zone, can have it go there, however the choices it asks are made and whatever its
+/// chances come to: true at the first way that does (`ops::could_enter`, where what the object enters as is chosen as it enters, CR 614.12a).
+/// The move is made on a hidden copy of the game, over the stack item resolving as `put`'s caller would make it, each question and chance
+/// branching it as in `explore`. Nothing of it reaches the game.
+pub(crate) fn some_way_moves(cx: &Cx, object: ObjectId, put: &dyn Fn(&mut Cx) -> crate::R<()>) -> bool {
+    let mut copy = cx.g.hypothetical();
+    copy.state.journal.holds += 1;
+    let base = copy.state.mark();
+    let base_log = copy.log.len();
+    let kind = cx.resolving().map_or(FrameKind::Settle, |item| FrameKind::Resolve { serial: item.serial });
+    let (own_text, effect_words, check) = (cx.g.own_text.get(), cx.g.effect_words.get(), cx.g.check);
+    let gap = |why: String| {
+        if crate::layers::verifying() {
+            panic!("whether object {} can enter can't be judged: {why}", object.0);
+        }
+        // Offered then: what the move itself does is exact.
+        true
+    };
+    let mut waiting = vec![Waiting::Way(Branch::default())];
+    let mut work = 0usize;
+    while let Some(next) = waiting.pop() {
+        let (branch, rest) = match next {
+            Waiting::Way(branch) => (branch, None),
+            Waiting::Rest(rest) => (rest.branch.clone(), Some(rest)),
+        };
+        work += 1 + branch.answers.len();
+        if work > MOST_WORK {
+            return gap(format!("more than {MOST_WORK} runs and answers"));
+        }
+        copy.state.rollback(base);
+        copy.log.truncate(base_log);
+        copy.hypothetical_again(own_text, effect_words, check);
+        let mut frame = Frame::new(kind);
+        frame.answers = branch.answers.iter().map(|(player, answer)| (Some(*player), answer.clone())).collect();
+        copy.state.frame_push(frame);
+        let at = copy.state.agenda.len() - 1;
+        copy.hypothetical_chance = Some(HypotheticalChance::new(branch.route.clone()));
+        let mut run = Cx { g: &mut copy, frame: at, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        let went = put(&mut run);
+        let Some(chance) = copy.hypothetical_chance.take() else { continue };
+        if rest.is_none() {
+            waiting.extend(chance.alternatives.iter().map(|(used, route)| {
+                Waiting::Way(Branch { answers: branch.answers[..(*used).min(branch.answers.len())].to_vec(), route: route.clone(), places: Vec::new() })
+            }));
+        }
+        // A move that can't stop at its question goes on with a default answer: with one waiting, nothing it did counts.
+        let Some(request) = copy.state.agenda.get(at).and_then(|f| f.pending.clone()) else {
+            if went.is_ok() && copy.state.obj(object).became.is_some() {
+                return true;
+            }
+            continue;
+        };
+        let rest = rest.unwrap_or_else(|| Rest { branch, route: chance.chosen().to_vec(), offered: 0, all: false, cancel: request.may_cancel });
+        if let Err(why) = offer(&copy, &request, rest, &mut waiting) {
+            return gap(why);
+        }
+    }
+    false
+}
+
 /// The position `copy` waits at a payment's question in, without the answers its top frame took to reach it, its pool as the set
 /// it is (CR 106.4: a pool has no order; which of its mana pays is the payer's to say wherever the rules tell it apart,
 /// `mana_told_apart`): what a payment goes on from, the answers given before it began aside.

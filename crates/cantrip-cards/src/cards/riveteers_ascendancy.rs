@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::ask_may;
+use cantrip_mechanics::effects::ask_may_enter;
 use cantrip_mechanics::history::done_this_turn;
 use cantrip_mechanics::{targets, triggers};
 use cantrip_oracle as oracle;
@@ -33,7 +33,7 @@ fn creature_card_with_lesser_mana_value(q: &dyn Query, asker: &Asker, t: Target)
 /// has been chosen this turn does nothing; the choice is noted as it is made.
 fn may_return_tapped_once_each_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    if g.history().done_by(item) || !ask_may(g, item.controller, item.object, Purpose::Ask(&RETURN))? {
+    if g.history().done_by(item) || !ask_may_enter(g, item.controller, item.object, &[(card, item.controller)], Purpose::Ask(&RETURN))? {
         return Ok(());
     }
     g.note_done(item);

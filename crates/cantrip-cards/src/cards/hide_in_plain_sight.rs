@@ -13,7 +13,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         return Ok(());
     }
     g.look_at(you, &looked);
-    let chosen = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, looked.clone(), select::cards(select::as_many_as_can(2)))?;
+    let chosen = choose::select_whether_or_not_it_can_enter(g, you, item.object, Purpose::PutOntoBattlefield, looked.clone(), select::cards(select::as_many_as_can(2)))?;
     cloak::cloak(g, you, &chosen, false)?;
     library::rest_to_bottom_in_random_order(g, you, &looked);
     Ok(())

@@ -7,8 +7,8 @@ fn return_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = item.subject.object() else { return Ok(()) };
     let owner = g.obj(creature).owner;
     let graveyard = g.state().zone(Zone::graveyard(owner)).to_vec();
-    let chosen = choose::select(g, item.controller, item.object, Purpose::PutOntoBattlefield,
-        graveyard, select::creature_cards(select::as_many_as_can(1)))?;
+    let chosen = choose::select_entering(g, item.controller, item.object,
+        graveyard, select::creature_cards(select::as_many_as_can(1)), |_, _| owner)?;
     let Some(&card) = chosen.first() else { return Ok(()) };
     g.put_onto_battlefield(card, owner, false)?;
     Ok(())

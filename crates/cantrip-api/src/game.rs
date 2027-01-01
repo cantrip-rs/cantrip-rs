@@ -2018,11 +2018,18 @@ pub trait Game: Query {
     /// Alara's "an Aura card that could enchant it".
     fn could_enter_attached(&mut self, object: ObjectId, controller: PlayerId, host: ObjectId) -> bool;
     /// Whether the card `object`, from wherever it is, could be put onto the battlefield under `controller` now, unattached or
-    /// (an Aura) attached to whatever they would choose for it: no static ability keeps it out (CR 101.2, 614.17d), it is no
+    /// (an Aura) attached to whatever they would choose for it: no static ability keeps it out (CR 101.2, 614.17d), by what
+    /// the replacements that modify how it enters and the choices made for them could make of it (CR 616.1), it is no
     /// instant or sorcery card (CR 304.4, 307.4), and an Aura has an object or player it could enchant (CR 303.4f-g). For an
-    /// effect that has a player choose a card that can be returned: Dimensional Breach (its ruling: "you can't choose a card
-    /// that can't be put onto the battlefield").
+    /// effect that has a player choose a card that can be returned: Dimensional Breach (its ruling: "You can't pick a card
+    /// that can't legally be returned to the battlefield"). `cantrip_mechanics::choose::select` asks it of every choice of what to put
+    /// onto the battlefield, and `effects::ask_may_enter` of a "you may put it onto the battlefield".
     fn could_enter(&mut self, object: ObjectId, controller: PlayerId) -> bool;
+    /// `could_enter` of a card put there face down as `values` (`put_all_onto_battlefield_face_down_as`), of any type (CR 708.3): what
+    /// keeps cards or permanents out judges the face-down card. A creature card in a graveyard with Grafdigger's Cage can't; nor can one that
+    /// is face down a Forest land with Worms of the Earth (Yedora, Grave Gardener). Deathmist Raptor may be a face-down creature there though
+    /// face up it would enter as a copy of a land.
+    fn could_enter_face_down(&mut self, object: ObjectId, controller: PlayerId, values: CardId) -> bool;
     /// Puts an object onto the battlefield under `controller` as the effect of `item` says it is (`EntersAs`, CR 614.12):
     /// it enters as that - an Enduring creature's card "is an enchantment" and never enters as a creature, so nothing that
     /// watches creatures enter sees it - and stays so for as long as it is that object (CR 611.2a, 400.7). As an Aura

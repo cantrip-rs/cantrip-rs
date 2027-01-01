@@ -31,7 +31,8 @@ fn put_that_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         .map(|c| (c, item.controller, false))
         .collect();
     let Some(&(first, ..)) = cards.first() else { return Ok(()) };
-    if effects::ask_may(g, item.controller, first, Purpose::PutOntoBattlefield)? {
+    let entering: Vec<(ObjectId, PlayerId)> = cards.iter().map(|&(card, controller, _)| (card, controller)).collect();
+    if effects::ask_may_enter(g, item.controller, first, &entering, Purpose::PutOntoBattlefield)? {
         g.put_all_onto_battlefield_with_counters(&cards, &[])?;
     }
     Ok(())

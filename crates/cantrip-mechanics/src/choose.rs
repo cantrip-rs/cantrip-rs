@@ -44,13 +44,83 @@ pub fn any_number_of_targets(g: &mut dyn Game, player: PlayerId, source: ObjectI
 /// exact count the cards never had enough for takes as many as it can (CR 101.3, 609.3), so fewer cards may come back than it
 /// names, or none ("return a green creature you control", with none); none of cards every player sees is not asked. An offer
 /// ("you may ... If you do") therefore sees that there are enough before it is made.
+///
+/// A choice of what to put onto the battlefield (`Purpose::PutOntoBattlefield`) takes only cards that can enter under `player`'s
+/// control (`select_entering`).
 pub fn select(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Purpose, cards: Vec<ObjectId>, rule: Selection) -> Result<Vec<ObjectId>, Suspend> {
+    match purpose {
+        Purpose::PutOntoBattlefield => select_entering(g, player, source, cards, rule, |_, _| player),
+        _ => select_whether_or_not_it_can_enter(g, player, source, purpose, cards, rule),
+    }
+}
+
+/// `select` of the cards one instruction has `player` put onto the battlefield, each under the control of the player `under`
+/// names ("under its owner's control"): a card that can't enter (`Game::could_enter`) is an impossible option, which can't be
+/// chosen (CR 608.2d): a land card with Worms of the Earth on the battlefield, a creature card in a graveyard with Grafdigger's
+/// Cage, an Aura card with nothing to enchant (CR 303.4g; Genesis Ultimatum's ruling: "you can't choose to put it onto the
+/// battlefield"; Dimensional Breach's: "If there are no cards that can be legally returned, then you can't pick one"). A choice
+/// of so many is then of as many as can enter (CR 609.3). With none left, a choice among cards every player sees is not asked;
+/// one among hidden cards still is, as it is when none fits (CR 400.2). Glyph of Reincarnation and Reincarnation have another
+/// player control what enters.
+pub fn select_entering(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    cards: Vec<ObjectId>,
+    mut rule: Selection,
+    under: impl Fn(&dyn Query, ObjectId) -> PlayerId,
+) -> Result<Vec<ObjectId>, Suspend> {
+    let open = |g: &dyn Game, rule: &Selection| {
+        let none = Choice { chooser: player, source, candidates: &cards, selected: &[] };
+        cantrip_api::select::judge(g, rule, &none).addable_cards(&none)
+    };
+    let fitting = open(&*g, &rule);
+    let mut barred: Vec<ObjectId> = Vec::new();
+    for &card in &fitting {
+        let controller = under(&*g, card);
+        if !g.could_enter(card, controller) {
+            barred.push(card);
+        }
+    }
+    if !barred.is_empty() {
+        rule.among = Some(cards.iter().copied().filter(|&c| rule.listed_card(c) && !barred.contains(&c)).collect());
+        if barred.len() == fitting.len() && !cards.iter().any(|&card| hidden_from_others(g, player, card)) {
+            return Ok(Vec::new());
+        }
+    }
+    select_whether_or_not_it_can_enter(g, player, source, Purpose::PutOntoBattlefield, cards, rule)
+}
+
+/// `select` without asking whether a card chosen to be put onto the battlefield can enter it, for a choice that is not itself
+/// putting it there. Finding a card in a search isn't (CR 701.23), nor is a choice that an instruction of its own then acts on, "choose a
+/// creature card. Put that card onto the battlefield" (CR 608.2c): the card chosen stays where it is if it can't enter (CR
+/// 101.3; Animal Magnetism, Breach the Multiverse, Gruesome Menagerie). Nor does `Game::could_enter` judge a card put there face down
+/// (CR 708.3; `Game::could_enter_face_down` does): Hide in Plain Sight and Tezzeret, Cruel Machinist ask of cards of any type, and one that
+/// can't be cloaked stays where it is (CR 701.58f).
+pub fn select_whether_or_not_it_can_enter(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Purpose, cards: Vec<ObjectId>, rule: Selection) -> Result<Vec<ObjectId>, Suspend> {
     if cards.is_empty() {
         return Ok(Vec::new());
     }
     match g.ask(player, select_question(source, purpose, cards, rule))? {
         Answer::Cards(chosen) => Ok(chosen),
         _ => Ok(Vec::new()),
+    }
+}
+
+/// "Put [`count`] of them onto the battlefield and the other[s] into your hand", one instruction that deals out `cards` (CR 608.2c-d):
+/// those put onto the battlefield are cards that can enter (`select`). Where none of them can (basic land cards with Worms of the
+/// Earth on the battlefield), the player still says which ones that was to happen to, as only the others go elsewhere: those stay where
+/// they are (CR 101.3, 609.3; Worms of the Earth's ruling: "the land will stay where it is"). Troop of Ponies, Viewpoint
+/// Synchronization and Selective Adaptation print it.
+pub fn dealt_onto_the_battlefield(g: &mut dyn Game, player: PlayerId, source: ObjectId, cards: Vec<ObjectId>, count: u32) -> Result<Vec<ObjectId>, Suspend> {
+    let rule = Selection::new(Count::Exactly(count));
+    let mut some_can = false;
+    for &card in &cards {
+        some_can = some_can || g.could_enter(card, player);
+    }
+    match some_can {
+        true => select(g, player, source, Purpose::PutOntoBattlefield, cards, rule),
+        false => select_whether_or_not_it_can_enter(g, player, source, Purpose::PutOntoBattlefield, cards, rule),
     }
 }
 
@@ -258,13 +328,15 @@ pub fn an_opponent(g: &mut dyn Game, controller: PlayerId, source: ObjectId, ver
 /// have more than one - and that opponent names `count` of `cards` (all of them when there are no more), every one of which
 /// they see, the question captioned by `purpose` (what becomes of the cards chosen). Nothing is asked when the choice is
 /// forced, and nothing comes back for no cards at all or for a controller with no opponent. Turtles Forever (two) prints it; `opponent_chooses_one` is Karn, Scion of Urza's and Extrapolate the
-/// Impossible's.
+/// Impossible's. What is then done with the cards chosen is another instruction, so a card that can't be put onto the battlefield may
+/// be chosen for it (`select_whether_or_not_it_can_enter`).
 pub fn opponent_chooses(g: &mut dyn Game, controller: PlayerId, source: ObjectId, purpose: Purpose, cards: Vec<ObjectId>, count: u32) -> Result<Vec<ObjectId>, Suspend> {
     if cards.len() <= count as usize {
         return Ok(cards);
     }
     let Some(chooser) = an_opponent_to_choose(g, controller, source)? else { return Ok(Vec::new()) };
-    self::cards(g, chooser, source, purpose, cards, count, false)
+    let rule = Selection::new(Count::Exactly(count)).or_fewer();
+    select_whether_or_not_it_can_enter(g, chooser, source, purpose, cards, rule)
 }
 
 /// The opponent who makes the choice of "an opponent chooses [cards]", for one who makes several: `controller` says which

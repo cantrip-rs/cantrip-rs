@@ -1,6 +1,6 @@
 # Grafdigger's Cage: "Creature cards in ... libraries can't enter the battlefield" (CR 101.2, 101.3). On turn 1 Bot1
-# casts the Cage, then Collected Company, choosing Llanowar Elves from the top six: it can't be put onto the battlefield,
-# so it stays in the library and goes to the bottom with the rest (the "rest" are the cards not put onto the battlefield).
+# casts the Cage, then Collected Company. The Llanowar Elves among the top six can't be put onto the battlefield, so they can't be
+# chosen (CR 608.2d), and go to the bottom with the rest (the "rest" are the cards not put onto the battlefield).
 # On turn 3 Fabled Passage finds a Forest, a noncreature card in the library, which enters tapped: the control.
 
 [Bot1 Deck]
@@ -36,7 +36,8 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Collected Company.Cast
 Bot1.Pass
-Bot1.Choose(Llanowar Elves)
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose()
 Bot1.Arrange(Island; Island; Island; Island; Island; Llanowar Elves)
 Bot1.Pass
 ? Bot1.Battlefield = Forest; Grafdigger's Cage; Mox Jet; Mox Pearl

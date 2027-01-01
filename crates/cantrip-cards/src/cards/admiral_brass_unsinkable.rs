@@ -23,7 +23,7 @@ static WITH_BASE_FOUR_FOUR: EntersAs = EntersAs { power_toughness: Some((4, 4)),
 /// power and toughness 4/4. It gains haste until end of turn." (CR 122.6, 608.2b, 702.10).
 fn may_return_pirate_with_finality(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    if !effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
+    if !effects::ask_may_enter(g, item.controller, item.object, &[(card, item.controller)], Purpose::Ask(&ASK))? {
         return Ok(());
     }
     let returned = g.put_all_onto_battlefield_becoming(&[(card, item.controller)], item, &WITH_BASE_FOUR_FOUR, &[(CounterKind::Finality, 1)])?;

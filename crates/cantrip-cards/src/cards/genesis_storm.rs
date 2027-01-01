@@ -13,7 +13,7 @@ fn reveal_a_nonland_permanent(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     let (found, mut revealed) = library::reveal_until(g, you, &|q, card| targets::is_nonland_permanent_card(&q.chars(card)));
     if let Some(card) = found {
         revealed.push(card);
-        if effects::ask_may(g, you, item.object, Purpose::Ask(&ASK))? {
+        if effects::ask_may_enter(g, you, item.object, &[(card, you)], Purpose::Ask(&ASK))? {
             g.put_onto_battlefield(card, you, false)?;
         }
     }

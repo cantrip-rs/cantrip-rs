@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects::ask_may, triggers};
+use cantrip_mechanics::{effects::ask_may_enter, triggers};
 use cantrip_oracle as oracle;
 
 static RETURN_IT: Question =
@@ -10,10 +10,10 @@ static RETURN_IT: Question =
 fn may_return_that_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(creature) = item.subject else { return Ok(()) };
     let cards = g.found_all_after_move(creature);
-    if cards.is_empty() || !ask_may(g, item.controller, item.object, Purpose::Ask(&RETURN_IT))? {
+    let entering: Vec<(ObjectId, PlayerId)> = cards.into_iter().map(|card| (card, item.controller)).collect();
+    if !ask_may_enter(g, item.controller, item.object, &entering, Purpose::Ask(&RETURN_IT))? {
         return Ok(());
     }
-    let entering: Vec<(ObjectId, PlayerId)> = cards.into_iter().map(|card| (card, item.controller)).collect();
     g.put_all_onto_battlefield(&entering)?;
     Ok(())
 }

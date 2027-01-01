@@ -499,7 +499,8 @@ pub fn search_zone_and_or_library(
         crate::select::Count::UpTo(n) if !hidden => rule.taking(crate::select::as_many_as_can(n)),
         _ => rule,
     };
-    let found = if any { crate::choose::select(g, player, source, purpose, cards, rule)? } else { Vec::new() };
+    // To find a card isn't to put it anywhere: one that can't be may be found (CR 701.23).
+    let found = if any { crate::choose::select_whether_or_not_it_can_enter(g, player, source, purpose, cards, rule)? } else { Vec::new() };
     Ok((found, false))
 }
 
@@ -945,7 +946,7 @@ pub fn search_two_one_onto_battlefield_tapped_other_into_hand(g: &mut dyn Game, 
     g.reveal(you, &found);
     let onto_battlefield = match found.len() {
         0 | 1 => found.clone(),
-        _ => crate::choose::select(g, you, item.object, Purpose::PutOntoBattlefield, found.clone(), crate::select::cards(crate::select::exactly(1)))?,
+        _ => crate::choose::dealt_onto_the_battlefield(g, you, item.object, found.clone(), 1)?,
     };
     // One instruction, so both cards leave the library, the one entering and the one going to the hand, in one move (CR 101.4,
     // 608.2c).
@@ -1247,7 +1248,8 @@ pub fn may_put_land_onto_battlefield(
     card: ObjectId,
     tapped: bool,
 ) -> Result<bool, Suspend> {
-    if !g.chars(card).is(CardType::Land) || !crate::effects::ask_may(g, player, source, Purpose::Optional)? {
+    let owner = g.obj(card).owner;
+    if !g.chars(card).is(CardType::Land) || !crate::effects::ask_may_enter(g, player, source, &[(card, owner)], Purpose::Optional)? {
         return Ok(false);
     }
     put_land_onto_battlefield(g, card, tapped)

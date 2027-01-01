@@ -5,11 +5,11 @@ use cantrip_oracle as oracle;
 const ASK: Question = Question::new("ReturnAttached", "return it from your graveyard to the battlefield attached to that creature?", "", "Return it", "Leave it");
 
 /// "You may return this card from your graveyard to the battlefield attached to that creature" (CR 303.4i, 400.7): the Aura
-/// enters attached to the Ninja that entered, without targeting it; a permanent it can't enchant, one that has left the
-/// battlefield included, leaves it in the graveyard. Nothing is asked once the card has left the graveyard.
+/// enters attached to the Ninja that entered, without targeting it. Nothing is asked where it can't (CR 608.2d): of a permanent it can't
+/// enchant, one that has left the battlefield included, or once the card has left the graveyard.
 fn return_attached(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(ninja) = item.subject.object() else { return Ok(()) };
-    if effects::ask_may_this_card(g, item, Purpose::Ask(&ASK))? {
+    if g.could_enter_attached(item.object, item.controller, ninja) && effects::ask_may_this_card(g, item, Purpose::Ask(&ASK))? {
         g.put_onto_battlefield_attached(item.object, item.controller, ninja)?;
     }
     Ok(())
