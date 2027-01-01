@@ -1,0 +1,6 @@
+{
+  "name": "Spinning Wheel Kick",
+  "manaCost": "{X}{X}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature you control deals damage equal to its power to each of X target creatures and/or planeswalkers."
+}
