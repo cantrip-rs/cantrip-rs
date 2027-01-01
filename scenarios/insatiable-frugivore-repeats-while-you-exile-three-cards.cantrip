@@ -1,0 +1,70 @@
+# Seven cards in the graveyard: Food, exile three, Food, exile three, Food, and with one left nothing more is asked. Two Foods
+# sacrificed give your creatures +2/+0 and menace (CR 107.3a, 118.12).
+[Bot1 Deck]
+Insatiable Frugivore
+Faithless Looting
+Faithless Looting
+Black Lotus
+Mox Jet
+Mox Ruby
+Mountain
+Island
+Island
+Island
+Island
+Swamp
+Swamp x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Insatiable Frugivore.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1; Island#2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1; Island#2)
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Insatiable Frugivore.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Insatiable Frugivore.Subtypes = Berserker; Rat
+? Bot1.Battlefield.Insatiable Frugivore.Power = 2
+? Bot1.Battlefield.Insatiable Frugivore.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island#1; Island#2; Island#3)
+Bot1.Accept
+Bot1.Choose(Island; Faithless Looting#1; Faithless Looting#2)
+? Bot1.Battlefield.Food Token#3.Types = Artifact
+? Bot1.Graveyard = Black Lotus
+! Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Insatiable Frugivore.Activate(Ability: Sacrifice; X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Insatiable Frugivore.Power = 4
+? Bot1.Battlefield.Insatiable Frugivore.Keywords = Menace
+[Expect]
+Bot1.Battlefield.Food Token.Types = Artifact

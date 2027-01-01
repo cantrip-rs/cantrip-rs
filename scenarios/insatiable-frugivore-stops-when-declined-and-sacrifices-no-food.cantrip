@@ -1,0 +1,56 @@
+# Declining stops after one Food and the cards stay. With X = 0 the creatures only gain menace (the ruling, 2024-07-26), not
+# the opponent's.
+[Bot1 Deck]
+Insatiable Frugivore
+Faithless Looting
+Black Lotus
+Mox Jet
+Swamp
+Swamp
+Mountain
+Swamp x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Swamp#1; Swamp#2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Insatiable Frugivore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard.Count = 4
+? Bot1.Battlefield.Food Token.Types = Artifact
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Insatiable Frugivore.Activate(Ability: Sacrifice; X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Insatiable Frugivore.Power = 2
+? Bot1.Battlefield.Insatiable Frugivore.Keywords = Menace
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[Expect]
+Bot1.Battlefield.Food Token.Types = Artifact
