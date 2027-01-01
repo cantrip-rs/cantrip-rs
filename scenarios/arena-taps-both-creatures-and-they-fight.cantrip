@@ -1,0 +1,54 @@
+# Arena: {3}, {T}: Bot1 targets its Gray Ogre, Bot2 chooses its Walking Corpse (Memnite is the other choice); both are tapped
+# and fight. Bot1's Memnite is not Bot2's to choose.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Arena
+Gray Ogre
+Memnite
+Forest x20
+[Bot2 Deck]
+Black Lotus
+Walking Corpse
+Memnite
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Arena.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Arena.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Arena.Activate
+Bot1.Target(Bot1.Battlefield.Gray Ogre)
+! Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Target(Bot2.Battlefield.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Gray Ogre = (absent)
+Bot2.Battlefield.Walking Corpse = (absent)
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Arena.Tapped = true
