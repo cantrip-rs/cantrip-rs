@@ -1,0 +1,6 @@
+{
+  "name": "Sarkhan's Unsealing",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast a creature spell with power 4, 5, or 6, this enchantment deals 4 damage to any target.\nWhenever you cast a creature spell with power 7 or greater, this enchantment deals 4 damage to each opponent and each creature and planeswalker they control."
+}
