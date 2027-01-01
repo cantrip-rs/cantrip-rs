@@ -867,6 +867,15 @@ pub static OTTER: CardDef = CardDef {
     ..token!(Otter)
 };
 
+/// A 1/1 blue Tentacle creature token (CR 111.3, 111.4). Nadir Kraken and The Watcher in the Water make it.
+pub static BLUE_TENTACLE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Tentacle)
+};
+
 /// The 0/0 black Phyrexian Germ creature token living weapon makes (CR 702.92a): Nettlecyst, Kaldra Compleat.
 pub static GERM: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
