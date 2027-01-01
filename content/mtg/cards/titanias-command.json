@@ -1,0 +1,6 @@
+{
+  "name": "Titania's Command",
+  "manaCost": "{4}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose two —\n• Exile target player's graveyard. You gain 1 life for each card exiled this way.\n• Search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.\n• Create two 2/2 green Bear creature tokens.\n• Put two +1/+1 counters on each creature you control."
+}

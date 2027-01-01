@@ -1,0 +1,24 @@
+# Titania's Command, third and fourth modes, in the order printed: the Bears are made before the counters, so each is 4/4.
+
+[Bot1 Deck]
+Titania's Command
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Titania's Command.Cast
+Bot1.Modes(3; 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bear Token#1.Power = 4
+Bot1.Battlefield.Bear Token#2.Toughness = 4
