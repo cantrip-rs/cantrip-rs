@@ -1,0 +1,45 @@
+# Dismantling Wave, three players: Bot1 destroys Bot2's Mox Ruby and chooses none for Bot3; Bot1's own Mox Pearl is no target.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Dismantling Wave
+Forest x20
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Memnite
+Forest x20
+[Bot3 Deck]
+Mox Emerald
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dismantling Wave.Cast
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[Expect]
+Bot2.Battlefield = Memnite; Mox Jet
+Bot3.Battlefield = Mox Emerald
+Bot1.Battlefield = Mox Pearl
