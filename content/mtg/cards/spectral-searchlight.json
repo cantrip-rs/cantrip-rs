@@ -1,0 +1,6 @@
+{
+  "name": "Spectral Searchlight",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Choose a player. That player adds one mana of any color they choose."
+}

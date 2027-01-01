@@ -1,0 +1,46 @@
+# Spectral Searchlight (CR 605.1a, 106.4) is a mana ability: Bot1 chooses Bot2, who chooses green, and the {G} is in Bot2's pool with
+# nothing on the stack. Bot1 may choose itself (the ruling) and casts Soul Warden with the {W}.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+Spectral Searchlight
+Soul Warden
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Spectral Searchlight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Spectral Searchlight.Activate
+Bot1.ChoosePlayer(Bot2)
+Bot2.Colors(Green)
+? Bot2.Mana = {G}
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Battlefield.Spectral Searchlight.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Spectral Searchlight.Activate
+Bot1.ChoosePlayer(Bot1)
+Bot1.Colors(White)
+? Bot1.Mana = {W}
+Bot1.Hand.Soul Warden.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soul Warden.Power = 1
+Bot1.Mana =
