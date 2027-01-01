@@ -374,9 +374,11 @@ class MemoryTest(unittest.TestCase):
         ran = (101, "error: crate `cantrip_cards` required to be available in rlib format, but was not found in this form")
         self.assertEqual(((0, "ok"), [None, "4"]), self.cargo(ran, (0, "ok")))
 
-    def test_a_test_that_cannot_find_a_library_built_a_moment_ago_is_memory_too(self):
-        ran = (101, "error[E0463]: can't find crate for `cantrip_engine`")
-        self.assertEqual(((0, "ok"), [None, "4"]), self.cargo(ran, (0, "ok")))
+    def test_a_library_built_a_moment_ago_that_cannot_be_read_is_memory_too(self):
+        for said in ("error[E0463]: can't find crate for `cantrip_engine`",
+                     "error[E0786]: found invalid metadata files for crate `cantrip_cards`\n  = note: failed to mmap rmeta metadata",
+                     "error: only metadata stub found for `rlib` dependency `test` please provide path to the .rmeta file"):
+            self.assertEqual(((0, "ok"), [None, "4"]), self.cargo((101, said), (0, "ok")))
 
     def test_a_build_with_few_jobs_already_goes_on_with_fewer(self):
         self.assertEqual(((0, "ok"), ["3", "2"]), self.cargo(self.BUILD, (0, "ok"), jobs="3"))
