@@ -1,0 +1,45 @@
+# I mills three from each library; II exiles up to two cards from any graveyards and gains 1 for the one creature card; III
+# returns your own creature or land card (CR 715, 608.2b).
+[Bot1 Deck]
+The Binding of the Titans
+Black Lotus
+Island x5
+Grizzly Bears
+Forest
+Island
+Island x20
+[Bot2 Deck]
+Island x7
+Hill Giant
+Lightning Bolt
+Memnite
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.The Binding of the Titans.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Binding of the Titans.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Binding of the Titans.Types = Enchantment
+? Bot1.Battlefield.The Binding of the Titans.Subtypes = Saga
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+? Bot2.Graveyard.Count = 3
+[T3 Bot1.Main1]
+Bot1.Target(Bot2.Graveyard.Hill Giant; Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot2.Graveyard.Count = 2
+[T5 Bot1.Main1]
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Binding of the Titans = (absent)
+[Expect]
+Bot1.Graveyard.Count = 4
