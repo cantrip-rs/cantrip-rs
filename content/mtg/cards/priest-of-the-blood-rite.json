@@ -1,0 +1,8 @@
+{
+  "name": "Priest of the Blood Rite",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a 5/5 black Demon creature token with flying.\nAt the beginning of your upkeep, you lose 2 life."
+}

@@ -1,0 +1,38 @@
+# Priest of the Blood Rite: its entering makes a 5/5 black Demon with flying (CR 111.4). Each of Bot1's upkeeps costs Bot1 2 life,
+# Bot2's upkeep costs nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Priest of the Blood Rite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Priest of the Blood Rite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Demon Token.Power = 5
+? Bot1.Battlefield.Demon Token.Toughness = 5
+? Bot1.Battlefield.Demon Token.Colors = Black
+? Bot1.Battlefield.Demon Token.Keywords = Flying
+[T2 Bot2.Main1]
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 20
