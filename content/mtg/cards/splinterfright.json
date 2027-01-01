@@ -1,0 +1,11 @@
+{
+  "name": "Splinterfright",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elemental",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Trample\nSplinterfright's power and toughness are each equal to the number of creature cards in your graveyard.\nAt the beginning of your upkeep, mill two cards. (Put the top two cards of your library into your graveyard.)",
+  "keywords": [
+    "Trample"
+  ]
+}
