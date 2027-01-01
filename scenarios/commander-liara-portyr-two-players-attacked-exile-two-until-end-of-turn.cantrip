@@ -1,0 +1,55 @@
+# Commander Liara Portyr in a game of three: Bot1 attacks Bot2 and Bot3, so X is 2: two cards are exiled and spells cast from exile
+# cost {2} less, the Hill Giant {1}{R}. The permission ends with the turn: the Goblin left in exile can't be cast on Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Memnite
+Ornithopter
+Commander Liara Portyr
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Hill Giant
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Commander Liara Portyr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Hill Giant; Raging Goblin
+[T4 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T5 Bot2.Main1]
+! Bot1.Exile.Raging Goblin.Cast
+
+[Expect]
+Exile = Raging Goblin

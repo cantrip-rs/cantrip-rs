@@ -1,0 +1,58 @@
+# Commander Liara Portyr: the reduction is for every spell cast from exile (the ruling): Bonecrusher Giant, on an adventure since
+# Stomp, costs {1}{R} by its own permission. The Forest Liara exiled is no spell: it can't be played though no land was this turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Memnite
+Commander Liara Portyr
+Bonecrusher Giant
+Mox Sapphire
+Mox Pearl
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Commander Liara Portyr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bonecrusher Giant.Cast(Bot2; Ability: Stomp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Bonecrusher Giant; Forest
+[T3 Bot1.Main2]
+! Bot1.Exile.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Exile.Bonecrusher Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bonecrusher Giant.Power = 4
+Exile = Forest
+Bot2.Life = 17
