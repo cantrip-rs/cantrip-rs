@@ -1,0 +1,11 @@
+{
+  "name": "Silverfur Partisan",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Wolf Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample\nWhenever a Wolf or Werewolf you control becomes the target of an instant or sorcery spell, create a 2/2 green Wolf creature token.",
+  "keywords": [
+    "Trample"
+  ]
+}
