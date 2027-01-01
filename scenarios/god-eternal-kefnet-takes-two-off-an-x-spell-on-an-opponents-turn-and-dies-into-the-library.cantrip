@@ -1,0 +1,69 @@
+# God-Eternal Kefnet on Bot2's turn 2: the first card Ancestral Recall draws, Braingeyser, is revealed, the other two aren't asked about. The copy is a
+# sorcery with X chosen as 2 for {U}{U}: {2}{U}{U} less {2}. Bot2 then destroys Kefnet, which Bot1 puts third from the top of its library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+God-Eternal Kefnet
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Ancestral Recall
+Braingeyser
+Shock
+Lightning Bolt
+Island
+Island
+Forest
+Forest
+Forest
+Forest
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.God-Eternal Kefnet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Braingeyser; Shock; Lightning Bolt
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept(X: 2)
+Bot1.Target(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Braingeyser; Shock; Lightning Bolt; Island; Island
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.God-Eternal Kefnet)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Library = Forest; Forest; God-Eternal Kefnet; Forest; Forest

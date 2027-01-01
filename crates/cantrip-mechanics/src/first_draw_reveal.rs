@@ -33,8 +33,8 @@ fn you_choose_to_reveal_the_first_draw(q: &dyn Query, me: &Asker, event: &Event,
     if revealed { you_reveal_the_first_draw(q, me, event, kind) } else { None }
 }
 
-/// "Whenever you reveal an instant or sorcery card this way" beside `PlayRule::MayRevealFirstDraw`. Inquisitor Eisenhorn
-/// prints it.
+/// "Whenever you reveal an instant or sorcery card this way" beside `PlayRule::MayRevealFirstDraw`. Inquisitor Eisenhorn and God-Eternal Kefnet
+/// print it.
 pub const YOU_REVEAL_AN_INSTANT_OR_SORCERY_CARD_THIS_WAY: Trigger =
     when_asked(EventMask::DREW, |q, me, event| you_choose_to_reveal_the_first_draw(q, me, event, instant_or_sorcery));
 

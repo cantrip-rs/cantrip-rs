@@ -1,0 +1,47 @@
+# God-Eternal Kefnet: Bot1 reveals Divination, the first card it draws on turn 3, and casts the copy in the draw step for {U}, {2} less.
+# The copy is cast from the hand (CR 707.12, the ruling): Vega, the Watcher, who draws a card for a spell cast from anywhere else, doesn't. Two
+# cards are drawn, neither of them asked about, and Divination itself is still in the hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+God-Eternal Kefnet
+Black Lotus
+Vega, the Watcher
+Island
+Mox Pearl
+Divination
+Shock
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.God-Eternal Kefnet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vega, the Watcher.Cast
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Divination
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana =
+? Stack.Count = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Mox Pearl; Divination; Shock; Lightning Bolt
+Bot1.Battlefield = Mox Sapphire; God-Eternal Kefnet; Island; Vega, the Watcher
+Bot1.Graveyard = Black Lotus; Black Lotus
