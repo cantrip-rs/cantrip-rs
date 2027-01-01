@@ -958,6 +958,18 @@ pub fn lose_flying(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = Keywords(chars.keywords.0 & !(1 << Keyword::Flying as u8));
 }
 
+/// "... loses trample" (CR 613.1f, layer 6) as a static ability's `StaticDef::apply`. Archetype of Aggression prints it.
+pub fn lose_trample(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = Keywords(chars.keywords.0 & !(1 << Keyword::Trample as u8));
+}
+
+/// "... loses hexproof" (CR 613.1f, layer 6) as a static ability's `StaticDef::apply`, every "hexproof from [quality]" with it
+/// (CR 702.11e). Archetype of Endurance prints it.
+pub fn lose_hexproof(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = Keywords(chars.keywords.0 & !(1 << Keyword::Hexproof as u8));
+    chars.hexproof_from = HexproofFrom::NONE;
+}
+
 /// "... has reach" (CR 702.17, layer 6). Web, Hawkeye's Bow, The Black Arrow and Web-Shooters grant it.
 pub fn have_reach(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Reach);
