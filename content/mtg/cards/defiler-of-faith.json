@@ -1,0 +1,11 @@
+{
+  "name": "Defiler of Faith",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Phyrexian Human",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Vigilance\nAs an additional cost to cast white permanent spells, you may pay 2 life. Those spells cost {W} less to cast if you paid life this way. This effect reduces only the amount of white mana you pay.\nWhenever you cast a white permanent spell, create a 1/1 white Soldier creature token.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

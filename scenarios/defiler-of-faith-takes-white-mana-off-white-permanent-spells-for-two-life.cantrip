@@ -1,0 +1,69 @@
+# Defiler of Faith: white permanent spells may cost {W} less for 2 life, and each one cast makes a 1/1 white Soldier,
+# paid with life or not. Nobody is asked for Defiler itself, a colorless Memnite or the white instant Swords to Plowshares.
+# Savannah Lions costs nothing; Glory Seeker still needs its {1}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Defiler of Faith
+Memnite
+Savannah Lions
+Swords to Plowshares
+Glory Seeker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Defiler of Faith.Cast
+! Bot1.Modes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+! Bot1.Modes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Modes(Pay 2 life)
+? Bot1.Life = 18
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Modes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glory Seeker.Cast
+Bot1.Modes(Pay 2 life)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 21
+Bot1.Battlefield = Defiler of Faith; Glory Seeker; Memnite; Mox Jet; Mox Pearl; Savannah Lions; Soldier Token; Soldier Token
+Bot1.Battlefield.Soldier Token#1.Colors = White
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Defiler of Faith.Keywords = Vigilance
