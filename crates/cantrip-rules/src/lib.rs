@@ -5001,14 +5001,16 @@ impl cantrip_api::Game for Cx<'_> {
             .map_err(|_| Suspend)
     }
 
-    fn put_onto_battlefield_with_counters_if(&mut self, object: ObjectId, controller: PlayerId, tapped: bool, counters: CountersIf) -> Result<ObjectId, Suspend> {
-        ops::put_onto_battlefield_with_counters_if(self, &[(object, controller, tapped)], counters)
+    fn put_onto_battlefield_with_counters_if(&mut self, item: &StackItem, object: ObjectId, controller: PlayerId, tapped: bool, counters: CountersIf) -> Result<ObjectId, Suspend> {
+        let words = self.words(item.object);
+        ops::put_onto_battlefield_with_counters_if(self, &[(object, controller, tapped)], counters, words)
             .map(|v| v.first().copied().unwrap_or(object))
             .map_err(|_| Suspend)
     }
 
-    fn put_all_onto_battlefield_with_counters_if(&mut self, objects: &[(ObjectId, PlayerId, bool)], counters: CountersIf) -> Result<Vec<ObjectId>, Suspend> {
-        ops::put_onto_battlefield_with_counters_if(self, objects, counters).map_err(|_| Suspend)
+    fn put_all_onto_battlefield_with_counters_if(&mut self, item: &StackItem, objects: &[(ObjectId, PlayerId, bool)], counters: CountersIf) -> Result<Vec<ObjectId>, Suspend> {
+        let words = self.words(item.object);
+        ops::put_onto_battlefield_with_counters_if(self, objects, counters, words).map_err(|_| Suspend)
     }
 
     fn create_tokens_with_counters(&mut self, def: CardId, controller: PlayerId, count: u32, tapped: bool, counters: &[(CounterKind, i32)], words: Words) -> Result<Vec<ObjectId>, Suspend> {

@@ -494,7 +494,7 @@ pub fn each_discards_cards(g: &mut dyn Game, players: &[PlayerId], source: Objec
 /// "Draw N cards. Then discard two cards unless you discard [a quality of card]" (CR 121.2, 608.2d): the choice of what to discard is
 /// made with the drawn cards in hand (`discard_two_unless_discarding`, whose `labels` the card gives). Alpharael, Dreaming Acolyte
 /// and Teferi Akosa of Zhalfir print it with two cards, Thirst for Identity and Winternight Stories with three.
-pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackItem, count: u32, qualifies: fn(&Chars) -> bool) -> Result<(), Suspend> {
+pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackItem, count: u32, qualifies: impl Fn(&Chars) -> bool) -> Result<(), Suspend> {
     g.draw(item.controller, count);
     discard_two_unless_discarding(g, item, &[item.controller], qualifies)?;
     Ok(())
@@ -508,13 +508,14 @@ pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackIte
 /// it only with one would tell the other seats it is there (CR 400.2): choosing the one card then discards the two.
 ///
 /// The one card pays the "unless", a cost that specifies a characteristic of it (CR 118.12a): no replacement that would put
-/// it into a hidden zone unrevealed is offered (CR 701.9c, `Game::discard_paying`). The two cards specify none. Steamcore
+/// it into a hidden zone unrevealed is offered (CR 701.9c, `Game::discard_paying`). The two cards specify none. `qualifies` may
+/// capture the words of the source's text, through which a subtype it names is read (CR 612.2: Arm-Mounted Anchor's Pirate). Steamcore
 /// Scholar, Thirst for Identity, Winternight Stories and Bandit's Talent print it.
 pub fn discard_two_unless_discarding(
     g: &mut dyn Game,
     item: &StackItem,
     players: &[PlayerId],
-    qualifies: fn(&Chars) -> bool,
+    qualifies: impl Fn(&Chars) -> bool,
 ) -> Result<Vec<ObjectId>, Suspend> {
     let source = item.object;
     let (mut chosen, mut paying) = (Vec::new(), Vec::new());

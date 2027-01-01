@@ -31,7 +31,7 @@ fn strange_new_worlds(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
         return Ok(());
     };
     let x = lands::differently_named_lands(g, you) as i32;
-    g.put_onto_battlefield_with_counters_if(card, you, false, CountersIf { amount: x, parts: IF_CREATURE_OR_SPACECRAFT })?;
+    g.put_onto_battlefield_with_counters_if(item, card, you, false, CountersIf { amount: x, parts: IF_CREATURE_OR_SPACECRAFT })?;
     Ok(())
 }
 

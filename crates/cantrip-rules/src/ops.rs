@@ -2472,10 +2472,11 @@ fn apply_entering_as_copy(cx: &mut Cx, entering: &mut Entering, enters_as_copy: 
 
 /// The additional counters the copy effect it enters by gives it (`CopyAlso::counters`, Spark Double's "except it enters with an
 /// additional +1/+1 counter on it if it's a creature"), of the last one applied alone: an earlier one's don't happen (CR
-/// 707.9e). Judged on it as it would exist as that copy (CR 707.9f, 614.12).
+/// 707.9e). Judged on it as it would exist as that copy (CR 707.9f, 614.12), by the words its own text, which says so, has (CR 612.2).
 fn copy_effects_counters(cx: &mut Cx, entering: &mut Entering) {
     let Some(counters) = entering.copied.and_then(|copied| copied.also.counters) else { return };
-    let counts = counters.counters(&as_it_would_exist(cx, entering).chars);
+    let words = cx.words(entering.object);
+    let counts = counters.counters(&as_it_would_exist(cx, entering).chars, words);
     add_counters(entering, &counts);
     for (copys, count) in entering.copy_counters.iter_mut().zip(counts) {
         *copys += count;
@@ -3751,9 +3752,9 @@ pub fn put_onto_battlefield_along(
 
 /// `put_onto_battlefield` of these objects, each of which enters with the counters the effect putting it there gives it for
 /// what it is as it would exist on the battlefield ("if it's a creature", CR 614.1c, 614.12): a replacement effect applied among the
-/// others that modify how it enters (`Entering::counters_if`, `replace::entry`).
-pub fn put_onto_battlefield_with_counters_if(cx: &mut Cx, objects: &[(ObjectId, PlayerId, bool)], counters: CountersIf) -> R<Vec<ObjectId>> {
-    put_onto_battlefield_into(cx, Vec::new(), objects, ZoneReason::Other, &[], None, Some(counters), &[], &[])
+/// others that modify how it enters (`Entering::counters_if`, `replace::entry`). `words` are those of the effect's text (CR 612.2).
+pub fn put_onto_battlefield_with_counters_if(cx: &mut Cx, objects: &[(ObjectId, PlayerId, bool)], counters: CountersIf, words: Words) -> R<Vec<ObjectId>> {
+    put_onto_battlefield_into(cx, Vec::new(), objects, ZoneReason::Other, &[], None, Some((counters, words)), &[], &[])
 }
 
 /// A named player, separately from its entering controller, performs each put (CR 110.2a, 608.2c).
@@ -3790,7 +3791,7 @@ fn put_onto_battlefield_into(
     reason: ZoneReason,
     with: &[(CounterKind, i32)],
     becomes: Option<Becomes>,
-    counters_if: Option<CountersIf>,
+    counters_if: Option<(CountersIf, Words)>,
     attacking: &[(ObjectId, Target)],
     putters: &[(ObjectId, PutBy)],
 ) -> R<Vec<ObjectId>> {
@@ -3904,7 +3905,7 @@ fn entries_in_turn(
     reason: ZoneReason,
     with: &[(CounterKind, i32)],
     becomes: Option<Becomes>,
-    counters_if: Option<CountersIf>,
+    counters_if: Option<(CountersIf, Words)>,
     attacking: &[(ObjectId, Target)],
     putters: &[(ObjectId, PutBy)],
     judged: &mut Vec<Judged>,
@@ -3949,7 +3950,7 @@ fn entries_into(
     objects: &[(ObjectId, PlayerId, bool)],
     with: &[(CounterKind, i32)],
     becomes: Option<Becomes>,
-    counters_if: Option<CountersIf>,
+    counters_if: Option<(CountersIf, Words)>,
     attacking: &[(ObjectId, Target)],
     putters: &[(ObjectId, PutBy)],
 ) -> R<Vec<Moving>> {
@@ -4009,7 +4010,7 @@ fn prepare_entries(
     objects: &[(ObjectId, PlayerId, bool)],
     with: &[(CounterKind, i32)],
     becomes: Option<Becomes>,
-    counters_if: Option<CountersIf>,
+    counters_if: Option<(CountersIf, Words)>,
 ) -> R<()> {
     let bans = crate::static_rules::enter_bans(cx);
     for &(id, controller, tapped) in objects {

@@ -210,8 +210,8 @@ pub struct Entering {
     /// The "it enters with ... counters on it if it's a ..." of the effect putting it onto the battlefield
     /// (`Game::put_onto_battlefield_with_counters_if`), a replacement effect (CR 614.1c) the engine applies among the others
     /// that modify how it enters, in the order its controller chooses (CR 616.1), judged on it as it would exist then
-    /// (CR 614.12). Emptied as it applies; a card never reads or sets it.
-    pub counters_if: Option<CountersIf>,
+    /// (CR 614.12), with the words the effect's text has now (CR 612.1). Emptied as it applies; a card never reads or sets it.
+    pub counters_if: Option<(CountersIf, Words)>,
     /// The text box it got as it enters, exchanged for its own (CR 612.5, 701.12h; `Game::exchange_text_as_enters`), as `Obj::text`
     /// names one: what its text says from here on, the "enters" replacements still to apply to it among it (CR 616.1f). Zero for
     /// its own. A card never reads or sets it.
@@ -343,16 +343,17 @@ pub enum EnteringIs {
     /// Operative).
     Anything,
     Type(CardType),
+    /// The subtype the text prints, read through the words the text has now (CR 612.2).
     Subtype(Subtype),
 }
 
 impl EnteringIs {
-    /// Whether a permanent with these characteristics is it.
-    pub fn of(self, chars: &Chars) -> bool {
+    /// Whether a permanent with these characteristics is it, `words` those of the text that asks.
+    pub fn of(self, chars: &Chars, words: Words) -> bool {
         match self {
             EnteringIs::Anything => true,
             EnteringIs::Type(t) => chars.is(t),
-            EnteringIs::Subtype(s) => chars.has_subtype(s),
+            EnteringIs::Subtype(s) => chars.has_subtype(words.subtype(s)),
         }
     }
 }
@@ -371,12 +372,13 @@ pub struct CountersIf {
 }
 
 impl CountersIf {
-    /// The counters it gives a permanent with these characteristics (CR 122.6): none where `amount` is not positive.
-    pub fn counters(&self, chars: &Chars) -> [i32; CounterKind::COUNT] {
+    /// The counters it gives a permanent with these characteristics (CR 122.6), `words` those of the text it is printed in: none
+    /// where `amount` is not positive.
+    pub fn counters(&self, chars: &Chars, words: Words) -> [i32; CounterKind::COUNT] {
         let mut counters = [0; CounterKind::COUNT];
         if self.amount > 0 {
             for &(kind, is) in self.parts {
-                if is.of(chars) {
+                if is.of(chars, words) {
                     counters[kind as usize] += self.amount;
                 }
             }

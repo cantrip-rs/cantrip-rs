@@ -1450,9 +1450,9 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     if let (Some(e), Proposal::ZoneChange(z)) = (entry, proposal)
         && z.object == e.object
         && z.to.is(ZoneKind::Battlefield)
-        && let Some(counters) = e.counters_if
+        && let Some((counters, words)) = e.counters_if
         && let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object)
-        && counters.counters(&w.chars).iter().any(|&n| n > 0)
+        && counters.counters(&w.chars, words).iter().any(|&n| n > 0)
     {
         found.push(Candidate { source: e.object, index: 0, origin: Origin::CountersIf });
     }
@@ -1922,8 +1922,8 @@ fn outcomes(cx: &mut Cx, (z, e): &Entry, c: Candidate) -> Option<Vec<Entry>> {
             (def.apply)(&WithWords::effect(cx, effect), &asker, effect.affected, &mut after);
         }
         Origin::CountersIf => {
-            let counters = entry.counters_if.take()?;
-            crate::ops::add_counters(&mut entry, &counters.counters(&cx.entering.as_ref()?.chars));
+            let (counters, words) = entry.counters_if.take()?;
+            crate::ops::add_counters(&mut entry, &counters.counters(&cx.entering.as_ref()?.chars, words));
         }
         Origin::EntersWith(ability) => {
             let under = Entering { controller: z.controller, tapped: z.tapped, ..entry };
@@ -2426,12 +2426,12 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
             // them (CR 614.12).
             Origin::CountersIf => {
                 if let (Some(e), Proposal::ZoneChange(z)) = (entry.as_deref_mut(), &mut *proposal)
-                    && let Some(counters) = e.counters_if.take()
+                    && let Some((counters, words)) = e.counters_if.take()
                     && let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object)
                 {
                     e.controller = z.controller;
                     e.tapped = z.tapped;
-                    for (n, with) in e.counters.iter_mut().zip(counters.counters(&w.chars)) {
+                    for (n, with) in e.counters.iter_mut().zip(counters.counters(&w.chars, words)) {
                         *n += with;
                     }
                     cx.entering = Some(crate::ops::as_it_would_exist(cx, e));
