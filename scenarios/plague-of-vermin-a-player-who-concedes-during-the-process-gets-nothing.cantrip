@@ -1,0 +1,50 @@
+# Bot3 pays 2 and then concedes (CR 800.4a) before the process ends: it is no longer one of "each player", gets no Rats and is not
+# asked again; Bot2's Rat still comes.
+[Bot1 Deck]
+Swamp x20
+
+[Bot2 Deck]
+Plague of Vermin
+Black Lotus
+Black Lotus
+Mox Jet
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Plague of Vermin.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Number(1)
+Bot3.Number(2)
+Bot3.Concede
+Bot1.Number(0)
+Bot2.Number(0)
+Bot1.Number(0)
+
+[Expect]
+Bot3.Status = Lost
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Battlefield = Mox Jet; Rat Token
+Bot1.Battlefield =

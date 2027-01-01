@@ -1,0 +1,6 @@
+{
+  "name": "Plague of Vermin",
+  "manaCost": "{6}{B}",
+  "type": "Sorcery",
+  "oracleText": "Starting with you, each player may pay any amount of life. Repeat this process until no one pays life. Each player creates a 1/1 black Rat creature token for each 1 life they paid this way."
+}
