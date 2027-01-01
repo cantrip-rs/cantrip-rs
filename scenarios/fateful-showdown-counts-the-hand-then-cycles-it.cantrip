@@ -1,0 +1,34 @@
+# Fateful Showdown: damage equal to the cards in hand, the spell itself not among them, then discard the hand and draw
+# that many. Bot1 holds four cards: Bot2 takes 4, and Bot1 ends with the top four of its library. Bot2's hand is untouched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Fateful Showdown
+Memnite
+Ornithopter
+Forest
+Swamp
+Mountain
+Mountain
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fateful Showdown.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Count = 7
+Bot1.Hand = Mountain; Mountain; Mountain; Plains
+Bot1.Graveyard.Count = 6
