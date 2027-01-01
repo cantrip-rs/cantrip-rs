@@ -1,0 +1,77 @@
+# Fungal Sprouting with no creature of its caster's makes nothing, though Bot2 has a Craw Wurm; with Hill Giant and a Memnite
+# it makes three Saprolings (the greatest power, not the number of creatures, nor Bot2's 6).
+# A sorcery, it can't be cast on Bot2's turn with the mana there.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Fungal Sprouting
+Fungal Sprouting
+Hill Giant
+Memnite
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Craw Wurm
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fungal Sprouting.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Fungal Sprouting.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fungal Sprouting.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Memnite; Mox Emerald; Saproling Token; Saproling Token; Saproling Token
+Bot1.Battlefield.Saproling Token#1.Colors = Green
+Bot1.Battlefield.Saproling Token#1.Power = 1
