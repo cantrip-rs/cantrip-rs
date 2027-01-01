@@ -1,0 +1,31 @@
+# One +1/+1 counter and one shield counter are two counters on it (CR 122.1): Ezio has first strike and is an Assassin.
+[Bot1 Deck]
+Ezio, Brash Novice
+Black Lotus
+Boon of Safety
+Plains
+Plains x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ezio, Brash Novice.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains#1.Play
+Bot1.Attack(Ezio, Brash Novice > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezio, Brash Novice.Keywords = (absent)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boon of Safety.Cast(Bot1.Battlefield.Ezio, Brash Novice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezio, Brash Novice.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ezio, Brash Novice.Keywords = FirstStrike
+[Expect]
+Bot1.Battlefield.Ezio, Brash Novice.Subtypes = Assassin; Human

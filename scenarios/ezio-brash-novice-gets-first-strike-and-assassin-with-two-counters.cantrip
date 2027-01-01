@@ -1,0 +1,56 @@
+# Ezio's first attack gives one counter: no first strike, no Assassin. Its second gives the second: it has both, with its other
+# types (CR 613.1d, 613.1f). Losing the counters takes both away.
+[Bot1 Deck]
+Ezio, Brash Novice
+Black Lotus
+Vampire Hexmage
+Mox Jet
+Swamp
+Mountain x20
+[Bot2 Deck]
+Mountain x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Ezio, Brash Novice.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ezio, Brash Novice.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezio, Brash Novice.Power = 1
+? Bot1.Battlefield.Ezio, Brash Novice.Toughness = 1
+? Bot1.Battlefield.Ezio, Brash Novice.Subtypes = Human
+? Bot1.Battlefield.Ezio, Brash Novice.Types = Creature
+[T3 Bot1.Main1]
+Bot1.Attack(Ezio, Brash Novice > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezio, Brash Novice.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ezio, Brash Novice.Keywords = (absent)
+? Bot1.Battlefield.Ezio, Brash Novice.Subtypes = Human
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ezio, Brash Novice > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezio, Brash Novice.Keywords = FirstStrike
+? Bot1.Battlefield.Ezio, Brash Novice.Subtypes = Assassin; Human
+? Bot1.Battlefield.Ezio, Brash Novice.Power = 3
+[T5 Bot1.Damage]
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Ezio, Brash Novice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezio, Brash Novice.Keywords = (absent)
+? Bot1.Battlefield.Ezio, Brash Novice.Subtypes = Human
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[Expect]
+Bot2.Life = 15

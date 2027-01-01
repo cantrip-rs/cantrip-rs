@@ -1,0 +1,8 @@
+{
+  "name": "Ezio, Brash Novice",
+  "manaCost": "{1}{R/W}",
+  "type": "Legendary Creature — Human",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever Ezio attacks, put a +1/+1 counter on it.\nAs long as Ezio has two or more counters on it, it has first strike and is an Assassin in addition to its other types."
+}
