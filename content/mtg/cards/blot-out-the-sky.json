@@ -1,0 +1,6 @@
+{
+  "name": "Blot Out the Sky",
+  "manaCost": "{X}{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Create X tapped 2/1 white and black Inkling creature tokens with flying. If X is 6 or more, destroy all noncreature, nonland permanents."
+}
