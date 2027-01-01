@@ -1,0 +1,35 @@
+# The ruling: with Bot2 at 5 and two cards in Bot1's library, Cruel Ultimatum finishes resolving before state-based actions,
+# so both players lose at once and the game is a draw.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Cruel Ultimatum
+Forest x5
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot2: 5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cruel Ultimatum.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Draw

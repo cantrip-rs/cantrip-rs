@@ -1,0 +1,68 @@
+# Cruel Ultimatum. Bot2, who took Bot1's Grizzly Bears with Control Magic, sacrifices it, discards three and loses 5; the
+# Bears is then in Bot1's graveyard to be returned (the ruling), and Bot1 draws three and gains 5. Bot1 can't be targeted.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Grizzly Bears
+Cruel Ultimatum
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Memnite
+Hill Giant
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Cruel Ultimatum.Cast(Bot1)
+Bot1.Hand.Cruel Ultimatum.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite; Hill Giant; Serra Angel)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 25
+Bot2.Graveyard.Count = 5
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Cruel Ultimatum; Black Lotus; Black Lotus; Black Lotus; Black Lotus
