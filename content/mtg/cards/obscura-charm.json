@@ -1,0 +1,6 @@
+{
+  "name": "Obscura Charm",
+  "manaCost": "{W}{U}{B}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Return target multicolored permanent card with mana value 3 or less from your graveyard to the battlefield tapped.\n• Counter target instant or sorcery spell.\n• Destroy target creature or planeswalker with mana value 3 or less."
+}
