@@ -1,0 +1,8 @@
+{
+  "name": "Teething Wurmlet",
+  "manaCost": "{G}",
+  "type": "Creature — Wurm",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature has deathtouch as long as you control three or more artifacts.\nWhenever an artifact you control enters, you gain 1 life. If this is the first time this ability has resolved this turn, put a +1/+1 counter on this creature."
+}
