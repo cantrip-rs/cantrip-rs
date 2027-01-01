@@ -1,0 +1,11 @@
+{
+  "name": "Spider-Man, Peter Parker",
+  "manaCost": "{3}{W}{W}",
+  "type": "Legendary Creature — Spider Human Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever you gain life, put a +1/+1 counter on target creature you control. It gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "keywords": [
+    "Flying"
+  ]
+}
