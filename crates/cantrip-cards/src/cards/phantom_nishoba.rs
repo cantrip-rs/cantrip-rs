@@ -8,11 +8,10 @@ use cantrip_oracle as oracle;
 pub static CARD: CardDef = CardDef {
     enters: Some(effects::enters_with_plus_one_counters::<7>),
     abilities: &[triggered(
-        when(EventMask::DAMAGE, triggers::this_deals_damage),
+        triggers::THIS_DEALS_DAMAGE,
         effects::gain_matched_damage_life,
         "Whenever this creature deals damage, you gain that much life.",
     )
-    .sums_per_subject()
     .damage_amount()],
     preventions: &[prevention::ALL_DAMAGE_TO_THIS_AND_REMOVE_A_PLUS_ONE_COUNTER],
     ..oracle::PHANTOM_NISHOBA

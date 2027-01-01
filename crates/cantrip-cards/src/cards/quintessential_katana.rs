@@ -36,8 +36,7 @@ pub static CARD: CardDef = CardDef {
         ),
         equip(mana("{2}"), "Equip {2}"),
     ],
-    delayed: &[triggered(THIS_DEALS_COMBAT_DAMAGE, untap_it_and_gain_2_life, "Whenever this creature deals combat damage, untap it and you gain 2 life.")
-        .once_per_batch()],
+    delayed: &[triggered(THIS_DEALS_COMBAT_DAMAGE, untap_it_and_gain_2_life, "Whenever this creature deals combat damage, untap it and you gain 2 life.")],
     statics: &[
         static_ability(Layer::PtModify, attached_object, cantrip_mechanics::statics::plus_pt::<1, 1>, "Equipped creature gets +1/+1."),
         static_ability(Layer::Ability, attached_object, cantrip_mechanics::statics::grant_delayed_ability, "Equipped creature has \"Whenever this creature deals combat damage, untap it and you gain 2 life.\""),

@@ -11,8 +11,7 @@ pub static CARD: CardDef = CardDef {
         effects::gain_matched_damage_life,
         "Whenever enchanted creature deals damage, you gain that much life.",
     )
-    .damage_amount()
-    .sums_per_subject()],
+    .damage_amount()],
     statics: &[
         static_ability(Layer::PtModify, attached_object, statics::plus_pt::<2, 2>, "Enchanted creature gets +2/+2."),
         static_ability(Layer::Ability, attached_object, statics::have_trample, "Enchanted creature has trample."),

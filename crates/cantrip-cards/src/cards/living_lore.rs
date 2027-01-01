@@ -73,8 +73,6 @@ pub static CARD: CardDef = CardDef {
         triggers::THIS_DEALS_COMBAT_DAMAGE,
         sacrifice_then_cast_the_exiled_card_free,
         "Whenever this creature deals combat damage, you may sacrifice it. If you do, you may cast the exiled card without paying its mana cost.",
-    )
-    // Once for the damage it deals at one time, however many creatures it is dealt to (CR 510.2, 603.2c).
-    .once_per_batch()],
+    )],
     ..oracle::LIVING_LORE
 };

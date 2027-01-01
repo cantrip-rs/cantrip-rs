@@ -22,11 +22,10 @@ fn has_dealt_that_player_ten_or_more(q: &dyn Query, source: ObjectId, player: Ta
 pub static BACK: CardDef = CardDef {
     abilities: &[
         triggered(
-            when(EventMask::DAMAGE, triggers::this_deals_damage),
+            triggers::THIS_DEALS_DAMAGE,
             effects::plus_one_counter_on_this,
             "Whenever this creature deals damage, put a +1/+1 counter on it.",
-        )
-        .sums_per_subject(),
+        ),
         // The damage dealt this turn never shrinks, so what was true as it triggered is true as it resolves (CR 603.4).
         triggered(
             when(EventMask::DAMAGE, triggers::this_deals_damage_to_a_player),

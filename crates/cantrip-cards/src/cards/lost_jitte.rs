@@ -11,8 +11,7 @@ static MODAL: ModalDef = modes(&[
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(when(EventMask::DAMAGE, triggers::equipped_creature_deals_combat_damage), effects::counters_on_self::<{ CounterKind::Charge as usize }, 1>, "Whenever equipped creature deals combat damage, put a charge counter on Lost Jitte.")
-            .once_per_batch(),
+        triggered(triggers::EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE, effects::counters_on_self::<{ CounterKind::Charge as usize }, 1>, "Whenever equipped creature deals combat damage, put a charge counter on Lost Jitte."),
         modal_ability(remove_counters(CounterKind::Charge, 1), &MODAL, "Remove a charge counter from Lost Jitte: Choose one — Untap target land; or target creature can't block this turn; or put a +1/+1 counter on equipped creature."),
         equip(mana("{1}"), "Equip {1}"),
     ],

@@ -61,11 +61,10 @@ pub static CARD: CardDef = CardDef {
         ability(loyalty(-1), a_shard, "\u{2212}1: Create a Shard token."),
     ],
     delayed: &[triggered(
-        when(EventMask::DAMAGE, triggers::this_deals_damage),
+        triggers::THIS_DEALS_DAMAGE,
         return_it,
         "Whenever that creature deals damage this turn, return it to its owner's hand.",
-    )
-    .once_per_batch()],
+    )],
     ..oracle::NIKO_ARIS
 };
 

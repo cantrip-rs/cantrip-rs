@@ -8,8 +8,7 @@ pub static CARD: CardDef = CardDef {
         effects::gain_matched_damage_life,
         "Whenever enchanted creature deals damage, you gain that much life.",
     )
-    .damage_amount()
-    .sums_per_subject()],
+    .damage_amount()],
     enchant: Some(targets::CREATURE),
     ..oracle::VAMPIRIC_LINK
 };

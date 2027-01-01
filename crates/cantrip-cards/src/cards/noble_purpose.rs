@@ -4,11 +4,10 @@ use cantrip_oracle as oracle;
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when_asked(EventMask::DAMAGE, triggers::creature_you_control_deals_combat_damage),
+        triggers::CREATURE_YOU_CONTROL_DEALS_COMBAT_DAMAGE,
         gain_matched_damage_life,
         "Whenever a creature you control deals combat damage, you gain that much life.",
     )
-    .damage_amount()
-    .sums_per_subject()],
+    .damage_amount()],
     ..oracle::NOBLE_PURPOSE
 };

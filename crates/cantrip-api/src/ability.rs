@@ -488,12 +488,14 @@ pub struct Trigger {
     /// The events of one time that it matches trigger it once (`TriggeredDef::once_per_batch`), set by its wording:
     /// `Trigger::for_the_first_time`. A "one or more" ability says so on the ability (`AbilityDef::once_per_batch`).
     pub once_per_batch: bool,
+    /// The damage its source deals at once is one trigger event (`Trigger::all_it_deals`, `TriggeredDef::sums_per_subject`).
+    pub sums_per_subject: bool,
 }
 
 /// The trigger of a triggered ability: `when(EventMask::ZONE_CHANGE, this_enters)`. It functions on the battlefield (CR 113.6).
 /// Never for "is dealt damage", which is `when_dealt_damage`.
 pub const fn when(listens: EventMask, matches: TriggerMatch) -> Trigger {
-    Trigger { listens, matches, asked: None, functions: ON_THE_BATTLEFIELD, dealt: None, each_counter: false, once_per_batch: false }
+    Trigger { listens, matches, asked: None, functions: ON_THE_BATTLEFIELD, dealt: None, each_counter: false, once_per_batch: false, sums_per_subject: false }
 }
 
 /// "Whenever [a creature or player] is dealt damage" - "this creature is dealt damage", "you're dealt damage", "enchanted
@@ -506,7 +508,7 @@ pub const fn when(listens: EventMask, matches: TriggerMatch) -> Trigger {
 /// ability triggers only once"; CR 510.2), where "whenever a source deals damage to ..." (`when`) is one for each source.
 /// The rules decide that from the words, so no card states it; two recipients dealt damage at once are two events.
 pub const fn when_dealt_damage(filter: DealtDamageFilter) -> Trigger {
-    Trigger { listens: EventMask::DAMAGE, matches: crate::card::no_match, asked: None, functions: ON_THE_BATTLEFIELD, dealt: Some(filter), each_counter: false, once_per_batch: false }
+    Trigger { listens: EventMask::DAMAGE, matches: crate::card::no_match, asked: None, functions: ON_THE_BATTLEFIELD, dealt: Some(filter), each_counter: false, once_per_batch: false, sums_per_subject: false }
 }
 
 /// "When you cast this spell" (CR 601.2i, 603.2): the trigger of the spell's own casting, which `matches` is asked of (the
@@ -515,7 +517,7 @@ pub const fn when_dealt_damage(filter: DealtDamageFilter) -> Trigger {
 /// is made here, so none can be left functioning where its spell never is. Storm, cascade, replicate, ripple and casualty
 /// (CR 702.40a, 702.85a, 702.56a, 702.60a, 702.153a) and Emrakul, the Promised End's "When you cast this spell" use it.
 pub const fn when_this_spell_is_cast(matches: TriggerMatch) -> Trigger {
-    Trigger { listens: EventMask::SPELL_CAST, matches, asked: None, functions: ON_THE_STACK, dealt: None, each_counter: false, once_per_batch: false }
+    Trigger { listens: EventMask::SPELL_CAST, matches, asked: None, functions: ON_THE_STACK, dealt: None, each_counter: false, once_per_batch: false, sums_per_subject: false }
 }
 
 /// Where a triggered ability functions unless its trigger condition or its text says otherwise (CR 113.6).
@@ -581,12 +583,26 @@ impl Trigger {
         );
         Trigger { once_per_batch: true, ..self }
     }
+
+    /// "Whenever [something] deals damage" or "deals combat damage", to nothing in particular (CR 120.2, 510.2, 603.2c): all the
+    /// damage one source deals at one time is one trigger event, however many permanents and players are dealt it, and "that much"
+    /// is the sum. `matches` makes the source the trigger's subject where the condition can be about several ("a creature you
+    /// control deals combat damage" is one for each creature), and no subject where it is one alone. Set on the shared trigger
+    /// condition that has the wording, so that no card has to say it; "deals damage to a creature" or "to a player" is one for
+    /// each recipient and never made with it. `cantrip-cards/tests/damage_dealt_matches_text.rs` holds every card to its words.
+    pub const fn all_it_deals(self) -> Trigger {
+        assert!(
+            self.dealt.is_none() && !self.each_counter && self.listens.0 == EventMask::DAMAGE.0,
+            "all_it_deals is a trigger on a source's dealing damage, never on something's being dealt damage, which adds up by recipient"
+        );
+        Trigger { sums_per_subject: true, ..self }
+    }
 }
 
 /// The trigger of a triggered ability whose trigger event says "you": `matches` is told the ability's controller
 /// (`AskedMatch`), which a delayed triggered ability keeps from the spell or ability that created it (CR 603.7d-e).
 pub const fn when_asked(listens: EventMask, matches: AskedMatch) -> Trigger {
-    Trigger { listens, matches: crate::card::no_match, asked: Some(matches), functions: ON_THE_BATTLEFIELD, dealt: None, each_counter: false, once_per_batch: false }
+    Trigger { listens, matches: crate::card::no_match, asked: Some(matches), functions: ON_THE_BATTLEFIELD, dealt: None, each_counter: false, once_per_batch: false, sums_per_subject: false }
 }
 
 /// A triggered ability (CR 603): when `trigger` triggers, `effect` as it resolves.
@@ -599,7 +615,7 @@ pub const fn triggered(trigger: Trigger, effect: Effect, text: &'static str) -> 
         functions: trigger.functions,
         dealt: trigger.dealt,
         each_counter: trigger.each_counter,
-        once_per_batch: trigger.once_per_batch,
+        once_per_batch: trigger.once_per_batch, sums_per_subject: trigger.sums_per_subject,
         effect,
         ..TriggeredDef::BLANK
     })
@@ -614,7 +630,7 @@ pub const fn triggered_mana_combination(trigger: Trigger,
     assert!(colors.0 > 0 && colors.0 & !0b11111 == 0, "a combination needs at least one color");
     AbilityDef::Triggered(TriggeredDef { text, listens: trigger.listens, matches: trigger.matches,
         asked: trigger.asked, functions: trigger.functions, dealt: trigger.dealt, each_counter: trigger.each_counter,
-        once_per_batch: trigger.once_per_batch, produces_mana: true,
+        once_per_batch: trigger.once_per_batch, sums_per_subject: trigger.sums_per_subject, produces_mana: true,
         mana_combination: Some(ManaCombinationEffect { prepare, colors }), ..TriggeredDef::BLANK })
 }
 
@@ -650,7 +666,7 @@ pub const fn modal_triggered(trigger: Trigger, modes: &'static ModalDef, text: &
         functions: trigger.functions,
         dealt: trigger.dealt,
         each_counter: trigger.each_counter,
-        once_per_batch: trigger.once_per_batch,
+        once_per_batch: trigger.once_per_batch, sums_per_subject: trigger.sums_per_subject,
         modal: Some(modes),
         ..TriggeredDef::BLANK
     })

@@ -1,0 +1,48 @@
+# Exalted Angel, blocked by two Ornithopters, deals 2 damage to each at the same time. It dealt damage once (CR 510.2, 603.2c), so its
+# ability triggers once, for all 4.
+
+[Bot1 Deck]
+Gleemox x6
+Exalted Angel
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Exalted Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Exalted Angel > Bot2)
+Bot2.Block(Ornithopter > Exalted Angel; Ornithopter#2 > Exalted Angel)
+Bot1.AssignDamage(Exalted Angel > Ornithopter: 2; Exalted Angel > Ornithopter#2: 2)
+[T3 Bot1.CombatDamage]
+? Bot2.Graveyard = Ornithopter; Ornithopter
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24

@@ -16,8 +16,7 @@ fn create_that_many_blood(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
 pub static CARD: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::Menace]),
     abilities: &[
-        triggered(when(EventMask::DAMAGE, triggers::this_deals_damage), create_that_many_blood, "Whenever this creature deals damage, create that many Blood tokens.")
-            .sums_per_subject(),
+        triggered(triggers::THIS_DEALS_DAMAGE, create_that_many_blood, "Whenever this creature deals damage, create that many Blood tokens."),
         ability(cost("{2}{R}"), effects::damage_first_target::<1>, "{2}{R}: This creature deals 1 damage to any target.").targets(&[targets::ANY]),
     ],
     ..oracle::OLIVIAS_ATTENDANTS

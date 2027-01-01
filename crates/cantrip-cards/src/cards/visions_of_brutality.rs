@@ -20,8 +20,7 @@ pub static CARD: CardDef = CardDef {
         its_controller_loses_that_much_life,
         "Whenever enchanted creature deals damage, its controller loses that much life.",
     )
-    .damage_amount()
-    .sums_per_subject()],
+    .damage_amount()],
     enchant: Some(targets::CREATURE),
     ..oracle::VISIONS_OF_BRUTALITY
 };

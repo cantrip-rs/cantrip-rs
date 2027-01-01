@@ -18,7 +18,6 @@ pub static CARD: CardDef = CardDef {
         THIS_DEALS_COMBAT_DAMAGE,
         controller_sacrifices_a_permanent,
         "Whenever this creature deals combat damage, sacrifice a permanent.",
-    )
-    .once_per_batch()],
+    )],
     ..oracle::DRINKER_OF_SORROW
 };

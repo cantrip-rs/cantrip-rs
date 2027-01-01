@@ -40,8 +40,7 @@ pub static CARD: CardDef = CardDef {
             THIS_DEALS_COMBAT_DAMAGE,
             may_exile_it_then_return_it,
             "Whenever that creature deals combat damage this turn, you may exile it. If you do, return it to the battlefield under its owner's control.",
-        )
-        .once_per_batch(),
+        ),
     ],
     statics: &[static_ability(
         Layer::Ability,

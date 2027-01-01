@@ -1402,6 +1402,11 @@ both, so the words decide, and the constructor is the only way to write them: `.
 build, and `card-lint.py` flags a damage condition written by hand whose text says "is", "are" or "you're dealt".
 `Trigger::or_when` adds other events to one ("becomes tapped or is dealt damage"), each its own trigger event.
 
+"Whenever this creature deals damage" or "deals combat damage", naming no recipient, is one trigger for all its source deals at
+one time, with the amounts added up (CR 510.2, 603.2c): `Trigger::all_it_deals`, which the shared trigger conditions with that
+wording carry (`THIS_DEALS_DAMAGE`, `THIS_DEALS_COMBAT_DAMAGE`, `EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE`, ...), so that a card can't
+forget it. "To a creature" and "to a player" are one for each. `damage_dealt_matches_text.rs` holds every card to its words.
+
 "Whenever [something happens] for the first time each turn" is two questions, and `Trigger::for_the_first_time` is the half a
 matcher can't ask. The matcher asks the event history whether it happened before this turn, and the history it sees ends just
 before the events of the time being judged (`Game::history_end`), so two gains of life at once (two creatures with lifelink)

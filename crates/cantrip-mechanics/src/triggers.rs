@@ -1187,8 +1187,8 @@ fn noncombat_to_an_opponent(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> b
 }
 
 /// "Whenever a creature you control deals combat damage" (CR 510.2, 603.2), to anything, and of more than zero (damage prevented to
-/// nothing is not dealt). The creature is the subject, so `sums_per_subject` makes one trigger of all a creature deals at once (CR
-/// 603.2c). Noble Purpose and Five-Alarm Fire print it, and Quest for the Gemblades adds "to a creature". The `listens` mask is
+/// nothing is not dealt). The creature is the subject, and `CREATURE_YOU_CONTROL_DEALS_COMBAT_DAMAGE` makes one trigger of all a creature
+/// deals at once (CR 603.2c). Noble Purpose and Five-Alarm Fire print it, and Quest for the Gemblades adds "to a creature". The `listens` mask is
 /// `EventMask::DAMAGE`.
 pub fn creature_you_control_deals_combat_damage(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
@@ -1464,8 +1464,8 @@ pub fn this_deals_damage_to_a_player(_: &dyn Query, source: ObjectId, event: &Ev
 }
 
 /// "Whenever this creature deals damage" (CR 603.2, 120.2, 120.8), to anything and in combat or not: damage of more than 0 dealt by
-/// `source`, how much in the trigger's data. The ability adds `sums_per_subject()` to trigger once for all the damage dealt at the same
-/// time (CR 510.2), or `sums_at_least(n)` for "deals n or more damage". Cecil, Dark Knight, The Foretold Soldier and Spinneret and
+/// `source`, how much in the trigger's data. Made a trigger by `THIS_DEALS_DAMAGE`, which triggers once for all the damage dealt at the
+/// same time (CR 510.2); `sums_at_least(n)` is added for "deals n or more damage". Cecil, Dark Knight, The Foretold Soldier and Spinneret and
 /// Spiderling (4 or more) print it.
 pub fn this_deals_damage(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
@@ -1661,8 +1661,8 @@ pub fn this_or_equipped_creature_deals_combat_damage_to_player(q: &dyn Query, so
 }
 
 /// "Whenever equipped creature deals combat damage" (CR 510.2, 603.2c): the creature this Equipment is attached to dealing more
-/// than 0 combat damage, to anything. Damage dealt together is one event, so the ability is `.once_per_batch()`: however many
-/// recipients, it triggers once. Umezawa's Jitte and Lost Jitte print it.
+/// than 0 combat damage, to anything. Damage dealt together is one event, so it is made a trigger by
+/// `EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE`: however many recipients, it triggers once. Umezawa's Jitte and Lost Jitte print it.
 pub fn equipped_creature_deals_combat_damage(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::Damage { source: dealer, amount, kind, .. } if kind.is_combat() && *amount > 0 && q.attached_to(source) == Some(*dealer) => {
@@ -5259,7 +5259,7 @@ pub fn any_creature_deals_combat_damage_to_an_opponent_of_yours(q: &dyn Query, m
 }
 
 /// "Whenever this creature deals combat damage" (CR 510.2, 603.2c): damage dealt by `source` (damage of 0 is never dealt, CR 120.8)
-/// as combat damage, to anything. The creature's damage is one batch, so the ability is written `.once_per_batch()`: a creature that
+/// as combat damage, to anything. Made a trigger by `THIS_DEALS_COMBAT_DAMAGE`, which makes all of it one trigger event: a creature that
 /// damages several creatures at once triggers it once, and a double striker once in each combat damage step. Dropkick Bomber's
 /// granted ability and Quintessential Katana's print it.
 pub fn this_deals_combat_damage(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
@@ -6048,7 +6048,19 @@ pub const A_SOURCE_DEALS_DAMAGE_TO_THIS: Trigger = when(EventMask::DAMAGE, a_sou
 /// `THIS_DEALT_DAMAGE` by another name.
 pub const THIS_TAKES_DAMAGE: Trigger = THIS_DEALT_DAMAGE;
 pub const DEALS_COMBAT_DAMAGE_TO_A_CREATURE: Trigger = when(EventMask::DAMAGE, deals_combat_damage_to_a_creature);
-pub const THIS_DEALS_COMBAT_DAMAGE: Trigger = when(EventMask::DAMAGE, this_deals_combat_damage);
+/// "Whenever this creature deals combat damage", to anything, `this_deals_combat_damage`: one trigger for all it deals at once
+/// (`Trigger::all_it_deals`).
+pub const THIS_DEALS_COMBAT_DAMAGE: Trigger = when(EventMask::DAMAGE, this_deals_combat_damage).all_it_deals();
+/// "Whenever this creature deals damage", to anything and in combat or not, `this_deals_damage`: one trigger for all it deals at once
+/// (`Trigger::all_it_deals`), with the amounts added up.
+pub const THIS_DEALS_DAMAGE: Trigger = when(EventMask::DAMAGE, this_deals_damage).all_it_deals();
+/// "Whenever equipped creature deals combat damage", to anything, `equipped_creature_deals_combat_damage`: one trigger for all it deals
+/// at once (`Trigger::all_it_deals`).
+pub const EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE: Trigger = when(EventMask::DAMAGE, equipped_creature_deals_combat_damage).all_it_deals();
+/// "Whenever a creature you control deals combat damage", to anything, `creature_you_control_deals_combat_damage`: one trigger for each
+/// creature, for all it deals at once (`Trigger::all_it_deals`).
+pub const CREATURE_YOU_CONTROL_DEALS_COMBAT_DAMAGE: Trigger =
+    when_asked(EventMask::DAMAGE, creature_you_control_deals_combat_damage).all_it_deals();
 pub const THIS_ATTACKS: Trigger = when(EventMask::ATTACKS, this_attacks);
 /// "Whenever this creature attacks" with the attacking creature as the subject: see `this_attacks_subject`.
 pub const THIS_ATTACKS_SUBJECT: Trigger = when(EventMask::ATTACKS, this_attacks_subject);
@@ -6244,8 +6256,8 @@ pub const ATTACHED_CREATURE_DIES_ABOUT_IT: Trigger = when(EventMask::ZONE_CHANGE
 
 /// "Whenever enchanted creature deals damage" (CR 603.2, 303.4b): any damage, combat or not, to a creature, a player or
 /// anything else, by the permanent the source is attached to - not by the spell that permanent once was. The trigger is about
-/// that creature, with `[0, the creature]` as its data. Its ability takes `.damage_amount()` and `.sums_per_subject()`,
-/// so damage dealt to several recipients at once is one trigger for all of it. Spirit Link, Spirit Loop and Vampiric Link
+/// that creature, with `[0, the creature]` as its data. Its ability takes `.damage_amount()` for "that much", and damage dealt to
+/// several recipients at once is one trigger for all of it (`Trigger::all_it_deals`). Spirit Link, Spirit Loop and Vampiric Link
 /// print it.
 pub fn enchanted_creature_deals_damage(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     let Event::Damage { source, .. } = event else { return None };
@@ -6255,7 +6267,7 @@ pub fn enchanted_creature_deals_damage(q: &dyn Query, asker: &Asker, event: &Eve
     }
     None
 }
-pub const ENCHANTED_CREATURE_DEALS_DAMAGE: Trigger = when_asked(EventMask::DAMAGE, enchanted_creature_deals_damage);
+pub const ENCHANTED_CREATURE_DEALS_DAMAGE: Trigger = when_asked(EventMask::DAMAGE, enchanted_creature_deals_damage).all_it_deals();
 
 /// "Whenever enchanted creature deals combat damage to a player" (CR 510.2, 603.2c): more than 0 combat damage from the
 /// permanent the source is attached to, whoever controls either. The creature is the trigger's subject, "it" and "its

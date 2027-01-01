@@ -19,8 +19,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         modal_ability(remove_counters(CounterKind::Charge, 1), &MODAL, "Remove a charge counter from Umezawa's Jitte: Choose one — equipped creature gets +2/+2 until end of turn; target creature gets -1/-1 until end of turn; or you gain 2 life."),
         equip(mana("{2}"), "Equip {2}"),
-        triggered(when(EventMask::DAMAGE, triggers::equipped_creature_deals_combat_damage), two_charge_counters, "Whenever equipped creature deals combat damage, put two charge counters on Umezawa's Jitte.")
-            .once_per_batch(),
+        triggered(triggers::EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE, two_charge_counters, "Whenever equipped creature deals combat damage, put two charge counters on Umezawa's Jitte."),
     ],
     ..oracle::UMEZAWAS_JITTE
 };

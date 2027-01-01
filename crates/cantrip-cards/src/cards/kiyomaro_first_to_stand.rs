@@ -30,11 +30,10 @@ pub static CARD: CardDef = CardDef {
         ),
     ],
     abilities: &[triggered(
-        when(EventMask::DAMAGE, triggers::this_deals_damage),
+        triggers::THIS_DEALS_DAMAGE,
         effects::gain_life_amount::<7>,
         "Whenever Kiyomaro deals damage, if you have seven or more cards in hand, you gain 7 life.",
     )
-    .sums_per_subject()
     .condition(seven_or_more_cards_in_hand)],
     ..oracle::KIYOMARO_FIRST_TO_STAND
 };

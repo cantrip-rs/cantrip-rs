@@ -16,11 +16,10 @@ const EQUIPMENT_ATTACHED_TO_IT: TargetSpec = target(equipment_attached_to_it);
 pub static CARD: CardDef = CardDef {
     spell: spell(&[targets::CREATURE], effects::gain_control_untap_haste_and_grant_until_end_of_turn::<0>),
     delayed: &[triggered(
-        when(EventMask::DAMAGE, triggers::this_deals_damage),
+        triggers::THIS_DEALS_DAMAGE,
         effects::destroy_first_target,
         "Whenever this creature deals damage, destroy target Equipment attached to it.",
     )
-    .sums_per_subject()
     .targets(&[EQUIPMENT_ATTACHED_TO_IT])],
     ..oracle::SHACKLES_OF_TREACHERY
 };

@@ -16,8 +16,7 @@ pub static CARD: CardDef = CardDef {
         that_much_to_that_creature,
         "Whenever enchanted creature deals damage, this Aura deals that much damage to that creature.",
     )
-    .damage_amount()
-    .sums_per_subject()],
+    .damage_amount()],
     enchant: Some(targets::CREATURE),
     ..oracle::GUILTY_CONSCIENCE
 };
