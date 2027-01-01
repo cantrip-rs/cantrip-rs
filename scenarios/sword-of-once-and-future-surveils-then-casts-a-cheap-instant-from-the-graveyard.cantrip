@@ -1,0 +1,58 @@
+# Sword of Once and Future: equipped Memnite gets +2/+2 and protection from blue and black (Bot2's Unsummon and Doom Blade
+# can't target it). Hitting Bot2 it surveils 2, milling Lightning Strike and Divination; only the Strike (mana value 2, not
+# Divination's 3) may be cast free from the graveyard, and it is exiled instead of returning there.
+[Bot1 Deck]
+Black Lotus x2
+Memnite
+Sword of Once and Future
+Forest
+Forest
+Forest
+Forest
+Lightning Strike
+Divination
+Forest x20
+[Bot2 Deck]
+Black Lotus x2
+Unsummon
+Doom Blade
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Sword of Once and Future.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Sword of Once and Future.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Attack(Memnite > Bot2)
+Bot1.Arrange(| Lightning Strike; Divination)
+! Bot1.Choose(Divination)
+Bot1.Choose(Lightning Strike)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 14
+Exile = Lightning Strike
+Bot1.Graveyard.Divination.Colors = Blue
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.ProtectionFrom = Black; Blue

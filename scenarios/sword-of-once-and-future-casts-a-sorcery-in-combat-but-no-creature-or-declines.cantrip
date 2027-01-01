@@ -1,0 +1,49 @@
+# Sword of Once and Future: surveil puts Lava Spike (a sorcery, mana value 1) and a creature card in the graveyard; only the
+# sorcery is offered, cast during the combat damage step (timing ignored). The second hit, Bot1 casts nothing.
+[Bot1 Deck]
+Black Lotus x2
+Memnite
+Sword of Once and Future
+Forest
+Forest
+Forest
+Forest
+Lava Spike
+Walking Corpse
+Forest
+Lightning Bolt
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Sword of Once and Future.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Sword of Once and Future.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Arrange(| Lava Spike; Walking Corpse)
+! Bot1.Choose(Walking Corpse)
+Bot1.Choose(Lava Spike)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Arrange(| Forest; Lightning Bolt)
+Bot1.Choose()
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Life = 11
+Exile = Lava Spike
+Bot1.Graveyard.Lightning Bolt.Colors = Red
+Bot1.Graveyard.Walking Corpse.Colors = Black
