@@ -1,0 +1,46 @@
+# Cryptolith Fragment: the trigger goes on the stack with 10 life each; Healing Salve in response puts Bot2 at 13, so it does nothing
+# (CR 603.4, the ruling).
+
+[Life]
+Bot1: 10
+Bot2: 10
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Cryptolith Fragment
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cryptolith Fragment.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Cryptolith Fragment.Tapped = false

@@ -1,0 +1,48 @@
+# Cryptolith Fragment: it enters tapped. With 11 life each nothing triggers on Bot1's upkeep; the mana ability makes each player lose 1,
+# and the next upkeep transforms it into Aurora of Emrakul, whose attack makes Bot2 lose 3 besides its 1 combat damage.
+
+[Life]
+Bot1: 11
+Bot2: 11
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Cryptolith Fragment
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cryptolith Fragment.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cryptolith Fragment.Tapped = true
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cryptolith Fragment.Activate(Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Life = 10
+? Bot2.Life = 10
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aurora of Emrakul.Keywords = Deathtouch; Flying
+[T5 Bot1.Main1]
+Bot1.Attack(Aurora of Emrakul > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6
+Bot1.Life = 10
+Bot1.Battlefield.Aurora of Emrakul.Toughness = 4
