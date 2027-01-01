@@ -618,7 +618,9 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   `Game::exchange_text_as_enters` in a `CardDef::enters` marked `enters_exchanging_text`: the text it gets is then asked
   how the permanent enters (616.1f; `ops::exchanged_text_enters`), and both effects begin as it arrives. The exceptions' own
   "enters" replacements (Flesh Duplicate's vanishing 3, copying Deadpool) are offered beside the exchange, which may come before
-  or after them (616.1e; `ops::exceptions_before_exchange`, `Entering::exceptions_applied`).
+  or after them (616.1e; `ops::exceptions_before_exchange`, `Entering::exceptions_applied`). An exchange of two permanents already on the
+  battlefield is `Game::exchange_text_boxes`, the same two effects with the duration the card gives them (Exchange of Words: for as long as
+  it remains on the battlefield), or nothing where either is gone (701.12a).
 - **A copy of a merged permanent enters as every component's text says** (702.140e, 707.2, 614.12): `ops::entering_texts` walks
   them, and those of a text box got as it enters, for each question an entry asks of its text.
 - **Choice captions in changed text (612).** Labels that quote the source's text capture its words as

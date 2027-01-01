@@ -4703,6 +4703,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::exchange_text_as_enters(self, entering, other);
     }
 
+    fn exchange_text_boxes(&mut self, source: ObjectId, a: ObjectId, b: ObjectId, duration: Duration) -> bool {
+        ops::exchange_text_boxes(self, source, a, b, duration)
+    }
+
     fn sacrifice_each(&mut self, sacrifices: &[(PlayerId, ObjectId)]) -> LeftBattlefield {
         let objects = ops::sacrifice_each(self, sacrifices);
         self.left_battlefield(objects)

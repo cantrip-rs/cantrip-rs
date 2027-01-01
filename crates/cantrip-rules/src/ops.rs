@@ -2865,6 +2865,29 @@ fn texts_exchanged(cx: &mut Cx, object: ObjectId, id: ObjectId, text: u32, judge
     }
 }
 
+/// "Exchange the text boxes of those creatures" as a spell or ability of `source` resolves, for `duration` (CR 612.5, 701.12h): each has
+/// the rules text the other one had, both read before either changes. All or nothing (CR 701.12a): with one of them not on the
+/// battlefield none of it happens, nor if the duration is over before it begins (CR 611.2b). Each half then goes on whatever becomes of
+/// the other permanent, and neither follows what changes the other's text later. Whether it happened.
+pub(crate) fn exchange_text_boxes(cx: &mut Cx, source: ObjectId, a: ObjectId, b: ObjectId, duration: Duration) -> bool {
+    let there = |id: ObjectId| live(cx.s(), id) && cx.s().obj(id).zone.is(ZoneKind::Battlefield);
+    if !there(a) || !there(b) || (duration == Duration::WhileSourceOnBattlefield && !there(source)) {
+        return false;
+    }
+    let boxes = [a, b].map(|id| cantrip_api::text_box_of(cx.cards(), cx.s(), id));
+    let [of_a, of_b] = boxes.map(|(values, others)| cx.st().text_box_push(values, &others));
+    cx.instruction(
+        |cx| {
+            for (affected, text) in [(a, of_b), (b, of_a)] {
+                cx.begin_effect(source, affected, EffectKind::HoldText { text, entered: false }, duration);
+                note_statics(cx, affected);
+            }
+        },
+        |_| true,
+    );
+    true
+}
+
 /// What the text box it got adds to the replacements of its entry (CR 616.1f: the process is repeated for those that have become
 /// applicable), those of an earlier tier first: under whose control it enters (CR 616.1b), as a copy of what (616.1c), with its back
 /// face up (616.1d). Its other "enters" replacements are to be ordered with the rest, as the first text's were (`Entering::own`). A text

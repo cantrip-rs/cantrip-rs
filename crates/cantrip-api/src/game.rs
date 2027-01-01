@@ -1815,6 +1815,10 @@ pub trait Game: Query {
     /// enters: each has the rules text the other one had, for as long as it is that object. The text it gets applies to its own entry
     /// from here on (CR 614.12, 616.1f). For a `CardDef::enters` that is marked `CardDef::enters_exchanging_text`: Deadpool, Trading Card.
     fn exchange_text_as_enters(&mut self, entering: &mut Entering, other: ObjectId);
+    /// Exchanges the text boxes of `a` and `b`, two permanents on the battlefield, by a resolving effect of `source` (CR 612.5, 701.12h): each
+    /// has the rules text the other one had, for `duration`, whatever becomes of the other or of its text. No part of it happens if either
+    /// is not on the battlefield (CR 701.12a) or the duration is already over (CR 611.2b). Whether it happened. Exchange of Words.
+    fn exchange_text_boxes(&mut self, source: ObjectId, a: ObjectId, b: ObjectId, duration: Duration) -> bool;
     /// Several players sacrifice at once (CR 701.21a, 101.4): "each player sacrifices", each pair who sacrifices and what,
     /// each judged as `sacrifice` judges it. What was sacrificed, as `sacrifice` returns it.
     fn sacrifice_each(&mut self, sacrifices: &[(PlayerId, ObjectId)]) -> LeftBattlefield;
