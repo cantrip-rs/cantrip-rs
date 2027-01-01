@@ -1,0 +1,8 @@
+{
+  "name": "Accomplished Alchemist",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "{T}: Add one mana of any color.\n{T}: Add X mana of any one color, where X is the amount of life you gained this turn."
+}
