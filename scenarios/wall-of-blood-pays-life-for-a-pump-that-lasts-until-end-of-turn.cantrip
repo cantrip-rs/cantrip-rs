@@ -1,0 +1,46 @@
+# Wall of Blood has defender (no attack, CR 702.3b) and "Pay 1 life: +1/+1 until end of turn" (CR 119.4), used twice: 2/4, 18
+# life, and 0/2 again on the next turn.
+[Bot1 Deck]
+Wall of Blood
+Memnite
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wall of Blood.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Attack(Wall of Blood > Bot2)
+Bot1.Battlefield.Wall of Blood.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wall of Blood.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Blood.Power = 2
+? Bot1.Battlefield.Wall of Blood.Toughness = 4
+? Bot1.Life = 18
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Wall of Blood.Power = 0
+Bot1.Battlefield.Wall of Blood.Toughness = 2
+Bot1.Life = 18
