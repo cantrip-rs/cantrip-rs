@@ -1,0 +1,41 @@
+# Outlaws' Merriment (CR 700.2, 603.3c): three of Bot1's upkeeps, the dice naming each mode: the Warrior, the Cleric, then the Rogue,
+# whose enters ability deals 1 damage. Bot2's upkeeps make nothing.
+[Dice]
+1; 2; 3
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Outlaws' Merriment
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Outlaws' Merriment.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Human Warrior Token.Keywords = Haste; Trample
+? Bot1.Battlefield.Human Warrior Token.Power = 3
+? Bot1.Battlefield.Human Warrior Token.Toughness = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Human Cleric Token.Keywords = Haste; Lifelink
+? Bot1.Battlefield.Human Cleric Token.Power = 2
+? Bot1.Battlefield.Human Cleric Token.Toughness = 1
+? Bot1.Battlefield.Human Cleric Token.Colors = Red; White
+[T7 Bot1.Upkeep]
+Bot1.Target(Bot2)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Human Warrior Token.Colors = Red; White
+Bot1.Battlefield.Human Rogue Token.Power = 1
+Bot1.Battlefield.Human Rogue Token.Toughness = 2
+Bot1.Battlefield.Human Rogue Token.Keywords = Haste
+Bot1.Battlefield.Human Rogue Token.Colors = Red; White
+Bot2.Life = 19
