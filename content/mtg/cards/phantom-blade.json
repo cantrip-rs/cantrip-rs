@@ -1,0 +1,6 @@
+{
+  "name": "Phantom Blade",
+  "manaCost": "{4}{B}",
+  "type": "Artifact — Equipment",
+  "oracleText": "When this Equipment enters, attach it to up to one target creature you control. Destroy up to one other target creature.\nEquipped creature gets +1/+1 and has menace. (It can't be blocked except by two or more creatures.)\nEquip {2}"
+}
