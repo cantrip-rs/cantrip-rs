@@ -1,0 +1,49 @@
+# Deny the Witch counters Bot2's Shock; Bot2 loses 2 life, one for each creature Bot1 controls (not Bot2's one), and Bot1
+# loses none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Deny the Witch
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deny the Witch.Cast(Shock)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot2.Graveyard = Shock
+Bot1.Battlefield = Memnite; Memnite; Mox Jet; Mox Pearl
