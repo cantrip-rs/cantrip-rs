@@ -1,0 +1,48 @@
+# Ultron the Annihilator and its Robot Villain destroyed together by Damnation: the ability looks back (CR 603.10a) and triggers for the
+# token, another artifact, not for Ultron itself. Bot2's Memnite, destroyed with them, goes to Bot2's graveyard and drains nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ultron the Annihilator
+Black Lotus
+Mox Jet
+Damnation
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ultron the Annihilator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+? Bot2.Life = 19
+Bot1.Hand.Damnation.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet
+Bot2.Life = 18
+Bot2.Graveyard = Memnite

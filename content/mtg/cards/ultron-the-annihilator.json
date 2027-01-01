@@ -1,0 +1,11 @@
+{
+  "name": "Ultron the Annihilator",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Artifact Creature — Robot Villain",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever Ultron enters or attacks, create a 2/2 colorless Robot Villain artifact creature token.\nWhenever another artifact is put into your graveyard from the battlefield or an artifact card is put into your graveyard from anywhere other than the battlefield, each opponent loses 1 life.",
+  "keywords": [
+    "Flying"
+  ]
+}
