@@ -1,0 +1,41 @@
+# Nature's Chosen on a green Llanowar Elves: the tap ability is refused, for the creature is not white. Sleight of Mind on
+# the Aura changes "white" to "green" (CR 612.2), and it works.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Llanowar Elves
+Nature's Chosen
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nature's Chosen.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Nature's Chosen.Activate(Ability: Tap enchanted creature: Untap)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Nature's Chosen)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Green)
+Bot1.Battlefield.Nature's Chosen.Activate(Bot1.Battlefield.Mox Emerald; Ability: Tap enchanted creature: Untap)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = false

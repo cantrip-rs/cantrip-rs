@@ -1,0 +1,56 @@
+# Nature's Chosen on Bot1's Savannah Lions: tapping the Lions untaps Bot1's tapped Mox Jet; {0} untaps the Lions, only once
+# a turn. The tap ability is once each turn too. On Bot2's turn {0} is refused and the tap ability works again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Savannah Lions
+Nature's Chosen
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nature's Chosen.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nature's Chosen.Activate(Bot1.Battlefield.Mox Jet; Ability: Tap enchanted creature: Untap)
+Bot1.Choose(Savannah Lions)
+? Bot1.Battlefield.Savannah Lions.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Nature's Chosen.Activate(Ability: {0})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+! Bot1.Battlefield.Nature's Chosen.Activate(Ability: {0})
+! Bot1.Battlefield.Nature's Chosen.Activate(Ability: Tap enchanted creature: Untap)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+! Bot1.Battlefield.Nature's Chosen.Activate(Ability: {0})
+Bot1.Battlefield.Nature's Chosen.Activate(Bot2.Battlefield.Mox Sapphire; Ability: Tap enchanted creature: Untap)
+Bot1.Choose(Savannah Lions)
+? Turn = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Savannah Lions.Tapped = true
