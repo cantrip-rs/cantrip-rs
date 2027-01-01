@@ -1,0 +1,53 @@
+# Zephyr Boots: equip {2} gives Grizzly Bears flying, so Bot2's Hill Giant can't block it; the combat damage draws a card, THEN discards
+# one - the Forest just drawn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Zephyr Boots
+Mox Pearl
+Mox Emerald
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Zephyr Boots.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Zephyr Boots.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Hill Giant > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Forest; Black Lotus
