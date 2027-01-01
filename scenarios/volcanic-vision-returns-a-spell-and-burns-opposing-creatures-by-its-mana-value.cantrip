@@ -1,0 +1,60 @@
+# Volcanic Vision: Fireball was cast with X=1; in the graveyard its mana value is 1 (X is 0, the card's ruling), so each of
+# Bot2's creatures takes 1, not 2, and Bot1's Memnite none. Vision is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Fireball
+Memnite
+Volcanic Vision
+Mox Jet
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Hill Giant
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Volcanic Vision.Cast(Graveyard.Fireball)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Fireball
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Hill Giant.Damage = 1
+Bot1.Battlefield.Memnite.Damage = 0
+Exile = Volcanic Vision
