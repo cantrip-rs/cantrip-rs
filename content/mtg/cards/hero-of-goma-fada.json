@@ -1,0 +1,8 @@
+{
+  "name": "Hero of Goma Fada",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Knight Ally",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain indestructible until end of turn."
+}
