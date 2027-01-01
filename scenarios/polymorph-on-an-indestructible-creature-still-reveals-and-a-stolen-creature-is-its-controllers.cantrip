@@ -1,0 +1,59 @@
+# Bot1 has stolen Bot2's Darksteel Myr with Act of Treason: Polymorph leaves it (indestructible) but its controller, Bot1, reveals
+# from Bot1's own library, which has no creature card (Bot2's has Grizzly Bears): all of it is revealed and shuffled and
+# nothing enters. The Reverse shuffle brings the bottom card, Mountain, to the top.
+[Bot1 Deck]
+Act of Treason
+Polymorph
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Swamp x20
+Mountain
+
+[Bot2 Deck]
+Darksteel Myr
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Polymorph.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Darksteel Myr.Power = 0
+Bot1.Library.Top = Mountain
+Bot1.Shuffles = 1
+Bot2.Battlefield.Grizzly Bears = (absent)
