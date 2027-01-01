@@ -1,0 +1,34 @@
+# Hunter's Bow: "up to one" - Bot1 chooses no creature to damage, though Bot2 has one; the Bow only attaches.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Memnite
+Hunter's Bow
+Forest x20
+[Bot2 Deck]
+Memnite
+Forest x20
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hunter's Bow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Reach
+Bot2.Battlefield.Memnite.Damage = 0

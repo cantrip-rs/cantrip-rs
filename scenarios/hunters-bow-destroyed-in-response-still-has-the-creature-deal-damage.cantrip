@@ -1,0 +1,47 @@
+# Hunter's Bow: Bot2 destroys it with its enters ability on the stack. It attaches to nothing, but both creatures are still legal
+# targets, so Gray Ogre still deals its 2 damage to Walking Corpse.
+[Bot1 Deck]
+Black Lotus x2
+Gray Ogre
+Hunter's Bow
+Forest x20
+[Bot2 Deck]
+Black Lotus x2
+Walking Corpse
+Disenchant
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hunter's Bow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Gray Ogre)
+Bot1.Target(Bot2.Battlefield.Walking Corpse)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Hunter's Bow)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield = Gray Ogre
+Bot2.Battlefield =
