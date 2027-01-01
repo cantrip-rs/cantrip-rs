@@ -59,6 +59,10 @@ requests that don't depend on it keep being built, reviewed and landed beside it
 it lands; only work that needs the fix waits for it. Everything else - the client's display,
 tooling, the harness - is pri-2 or lower and is tracked in `docs/known-issues.md`.
 
+**Never built: Shahrazad, and stickers** (owner, 2027-01-01; RX-14 in `docs/rules-exceptions.md`). Nobody implements
+Shahrazad, the sticker mechanic (CR 123) or any card whose text uses stickers: those cards are treated like silver-border
+jokes, not as real cards. A pull request that includes one is rejected for that reason, without a review of it.
+
 ## Engine and cards: bricks, and what is built with them
 
 The design is `docs/engine-design.md`; the card loop is `docs/adding-cards.md`. Three layers, kept apart

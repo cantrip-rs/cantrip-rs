@@ -14,6 +14,9 @@ Take pull requests oldest first unless the user names one, **up to three in revi
 at most three review or fix agents working at a time, since each build takes every core. Landings go one at a time.
 Report each PR as it lands or stops.
 
+**Rejected unread:** a PR that includes Shahrazad, the sticker mechanic or any card whose text uses stickers (`CLAUDE.md`,
+"Never built"; RX-14). Say that reason on the PR and close it; the contributor may open it again without those cards.
+
 ## 1. The PR's commits in a fresh pool slot
 
 Take a lease on the worktree pool (`coordinator.md` step 0): `tools\worktree.cmd acquire --for "PR #<N>"` gives a
