@@ -1516,6 +1516,15 @@ pub fn opponents_cant_cast_spells_during_your_turn(q: &dyn Query, asker: &Asker,
     !(q.state().turn.active == asker.controller && caster != asker.controller)
 }
 
+/// "Each opponent can cast spells only any time they could cast a sorcery" (CR 101.2, 307.1) as a `CardDef::cast_rules` entry: an
+/// opponent of the permanent's controller may cast only as the active player, in a main phase, with the stack empty, so never
+/// while a spell or ability is resolving. It forbids, so no permission to cast at another time gets past it. Teferi, Time
+/// Raveler and Teferi, Mage of Zhalfir print it.
+pub fn opponents_cast_spells_only_as_sorceries(q: &dyn Query, asker: &Asker, caster: PlayerId, _from: Zone) -> bool {
+    let s = q.state();
+    caster == asker.controller || (caster == s.turn.active && s.turn.step().is_main() && s.stack.is_empty())
+}
+
 /// "During your turn, your opponents can't ... activate abilities of artifacts, creatures, or enchantments" (CR 101.2, 602.5)
 /// as a `CardDef::activation_rules` entry. Judged on the source as it is now, on the battlefield: a card in a hand or graveyard
 /// is no artifact, creature or enchantment permanent, so its cycling, channel or unearth still works. Mana abilities are barred

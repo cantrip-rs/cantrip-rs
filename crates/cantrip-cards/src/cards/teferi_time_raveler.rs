@@ -1,13 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{statics, targets};
 use cantrip_oracle as oracle;
-
-/// Each opponent can cast spells only any time they could cast a sorcery (CR 307.1, 101.2): the active player in a
-/// main phase with the stack empty. The prohibition reaches a spell another effect offers during resolution too.
-fn opponents_cast_as_sorcery(q: &dyn Query, asker: &Asker, caster: PlayerId, _from: Zone) -> bool {
-    let s = q.state();
-    caster == asker.controller || (caster == s.turn.active && s.turn.step().is_main() && s.stack.is_empty())
-}
 
 /// +1: until your next turn, you may cast sorcery spells as though they had flash (CR 611.2c, a rule that covers cards
 /// drawn after this resolves).
@@ -36,6 +29,6 @@ pub static CARD: CardDef = CardDef {
         ability(loyalty(-3), minus_three, "\u{2212}3: Return up to one target artifact, creature, or enchantment to its owner's hand. Draw a card.")
             .targets(&[up_to_one(targets::artifact_creature_or_enchantment_filter)]),
     ],
-    cast_rules: &[opponents_cast_as_sorcery],
+    cast_rules: &[statics::opponents_cast_spells_only_as_sorceries],
     ..oracle::TEFERI_TIME_RAVELER
 };
