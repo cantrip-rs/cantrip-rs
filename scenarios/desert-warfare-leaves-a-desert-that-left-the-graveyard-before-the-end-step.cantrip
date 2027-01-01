@@ -1,0 +1,43 @@
+# Desert Warfare: a discarded Desert exiled from the graveyard by Tormod's Crypt before the end step stays exiled (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Tormod's Crypt
+Desert Warfare
+Careful Study
+Island
+Island
+Desert of the Fervent
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Desert Warfare.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Desert of the Fervent; Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Desert Warfare; Mox Emerald; Mox Sapphire

@@ -1,0 +1,73 @@
+# Desert Warfare: a Desert sacrificed (Crop Rotation's cost), one discarded from hand (Careful Study) and one milled from the
+# library (Tome Scour) each return at Bot1's next end step. The Island discarded beside them does not, nor does the Desert
+# discarded before Warfare entered (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Desert of the True
+Desert Warfare
+Crop Rotation
+Careful Study
+Tome Scour
+Desert of the Fervent
+Island
+Island
+Desert of the Glorified
+Island
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Desert of the True.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Desert Warfare.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Desert of the Fervent; Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Crop Rotation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Desert of the True = (absent)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Desert of the True.Tapped = true
+? Bot1.Battlefield.Desert of the Fervent.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Desert of the Glorified = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Desert of the Glorified.Tapped = true
+Bot1.Battlefield = Desert Warfare; Desert of the Fervent; Desert of the Glorified; Desert of the True; Forest; Mox Emerald; Mox Sapphire
