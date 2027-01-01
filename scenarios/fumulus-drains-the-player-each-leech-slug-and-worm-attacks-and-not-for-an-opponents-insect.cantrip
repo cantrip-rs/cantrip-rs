@@ -1,0 +1,56 @@
+# Three players. Bot1's Festerleech attacks Bot2, its Giant Slug and Insidious Bookworms attack Bot3: one drain for each, of the
+# player it attacks. Bot2's changeling, an Insect too, attacks Bot1 and drains nobody.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Fumulus, the Infestation
+Festerleech
+Giant Slug
+Insidious Bookworms
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Universal Automaton
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fumulus, the Infestation.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Festerleech.Cast
+Bot1.Hand.Giant Slug.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Insidious Bookworms.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Universal Automaton.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Festerleech > Bot2; Giant Slug > Bot3; Insidious Bookworms > Bot3)
+[T4 Bot1.Main2]
+? Bot1.Life = 23
+? Bot2.Life = 18
+? Bot3.Life = 16
+[T5 Bot2.Main1]
+Bot2.Attack(Universal Automaton > Bot1)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 16

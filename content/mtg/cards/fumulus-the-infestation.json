@@ -1,0 +1,12 @@
+{
+  "name": "Fumulus, the Infestation",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Creature — Vampire Insect",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, deathtouch\nWhenever a player sacrifices a nontoken creature, create a 1/1 black Insect creature token with flying.\nWhenever an Insect, Leech, Slug, or Worm you control attacks, defending player loses 1 life and you gain 1 life.",
+  "keywords": [
+    "Flying",
+    "Deathtouch"
+  ]
+}
