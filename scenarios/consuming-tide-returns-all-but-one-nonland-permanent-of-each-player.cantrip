@@ -1,0 +1,77 @@
+# Bot3 casts Consuming Tide on its turn: players choose in turn order from the active player (Bot3, Bot1, Bot2; CR 101.4) the one nonland permanent each
+# keeps, the rest return to their owners' hands and lands stay. Then Bot3 draws one: Bot2 has more cards in hand (6 to 5), Bot1
+# the same number (5; CR 103.8c: Bot1 drew on its first turn).
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Consuming Tide
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: U)
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Consuming Tide.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Choose(Mox Sapphire)
+Bot1.Choose(Mox Ruby)
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield = Mox Ruby
+Bot2.Battlefield = Island; Ornithopter
+Bot3.Battlefield = Mox Sapphire
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 6

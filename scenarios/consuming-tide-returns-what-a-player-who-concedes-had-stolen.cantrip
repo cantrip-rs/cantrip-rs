@@ -1,0 +1,68 @@
+# Bot3 has Bot1's Memnite by Control Magic and concedes instead of choosing (CR 800.4a): the Memnite is Bot1's again, no player
+# chose it, and it goes to Bot1's hand with the Ornithopter. Bot2 controls no nonland permanent, and has more cards in hand.
+[Bot1 Deck]
+Consuming Tide
+Memnite
+Ornithopter
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Control Magic
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: U)
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield = Control Magic; Memnite; Mox Sapphire
+[T4 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Consuming Tide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Mox Sapphire)
+Bot3.Concede
+
+[Expect]
+Bot3.Status = Lost
+Bot1.Battlefield = Mox Sapphire
+Bot1.Hand.Count = 7
