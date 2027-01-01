@@ -1,0 +1,9 @@
+{
+  "name": "Volcanic Fallout",
+  "manaCost": "{1}{R}{R}",
+  "type": "Instant",
+  "oracleText": "This spell can't be countered.\nVolcanic Fallout deals 2 damage to each creature and each player.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}
