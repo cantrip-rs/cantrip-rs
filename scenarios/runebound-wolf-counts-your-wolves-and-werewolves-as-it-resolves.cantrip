@@ -1,0 +1,73 @@
+# Runebound Wolf: Bot1 controls the Wolf itself, a Young Wolf, a Woodland Changeling (a Wolf and a Werewolf, counted once: the ruling) and
+# a Reckless Waif (a Werewolf); Bot2's Sacred Wolf does not count. Bot2 murders the Changeling with the ability on the stack, so
+# it deals 3 when it resolves, not 4 (the ruling). {3}{R} paid exactly.
+
+[Variant]
+Bot1: hand 12; maximum 20
+Bot2: hand 10; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Runebound Wolf
+Young Wolf
+Woodland Changeling
+Reckless Waif
+Island x30
+
+[Bot2 Deck]
+Gleemox x7
+Sacred Wolf
+Murder
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Runebound Wolf.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Young Wolf.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Reckless Waif.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Sacred Wolf.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Runebound Wolf.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Woodland Changeling)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 17

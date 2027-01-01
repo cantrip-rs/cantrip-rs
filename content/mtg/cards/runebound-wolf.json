@@ -1,0 +1,8 @@
+{
+  "name": "Runebound Wolf",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Wolf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{3}{R}, {T}: This creature deals damage equal to the number of Wolves and Werewolves you control to target opponent."
+}
