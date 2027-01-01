@@ -1,0 +1,41 @@
+# Nemata makes two Saprolings for {2}{G} each, then sacrifices one: the other is 2/2 until end of turn, Nemata stays 4/5.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Nemata, Grove Guardian
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nemata, Grove Guardian.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Nemata, Grove Guardian.Activate(Ability: {2}{G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Nemata, Grove Guardian.Activate(Ability: {2}{G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nemata, Grove Guardian.Activate(Ability: Sacrifice)
+Bot1.Choose(Saproling Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Power = 2
+? Bot1.Battlefield.Saproling Token.Toughness = 2
+? Bot1.Battlefield.Nemata, Grove Guardian.Power = 4
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Colors = Green
