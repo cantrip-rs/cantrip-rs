@@ -1,0 +1,41 @@
+# Hall of the Bandit Lord enters tapped. Its {C}, for 3 life, pays for Grizzly Bears, which attacks the turn it is cast; the haste doesn't
+# wear off at end of turn (the 2004-12-01 ruling). Grizzly Bears cast with other mana has none.
+
+[Bot1 Deck]
+Hall of the Bandit Lord
+Gleemox
+Gleemox
+Gleemox
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hall of the Bandit Lord.Play
+? Bot1.Battlefield.Hall of the Bandit Lord.Tapped = true
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hall of the Bandit Lord.Activate
+? Bot1.Life = 17
+? Bot1.Mana = {C} (GainsLastingHaste)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears#1 > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears#1.Keywords = Haste
+Bot1.Battlefield.Grizzly Bears#2.Keywords = (absent)
