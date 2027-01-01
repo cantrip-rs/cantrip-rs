@@ -1,0 +1,51 @@
+# Herald of Dromoka: Bot1's Goblin Piker (a Warrior) has vigilance, its Memnite and Bot2's Piker don't. The Herald has its own vigilance,
+# and the Piker attacks without tapping.
+
+[Variant]
+Bot1: hand 9; maximum 20
+Bot2: hand 9; maximum 20
+
+[Bot1 Deck]
+Gleemox x6
+Herald of Dromoka
+Goblin Piker
+Memnite
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Goblin Piker
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Herald of Dromoka.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Goblin Piker.Keywords = Vigilance
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Goblin Piker.Keywords = (absent)
+? Bot1.Battlefield.Herald of Dromoka.Keywords = Vigilance
+Bot1.Attack(Goblin Piker > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Tapped = false
+
+[Expect]
+Turn = 3
