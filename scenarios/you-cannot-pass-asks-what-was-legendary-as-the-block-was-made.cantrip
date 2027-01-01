@@ -1,0 +1,64 @@
+# The other creature counts if it was legendary as the block was made, whatever it is now (the rulings of 2023-06-16). Bot1's Ring-bearer,
+# legendary, is Phyrexian Walker as it and Ornithopter are blocked; after combat the Ring tempts Bot1 again and Ornithopter is the
+# Ring-bearer. The creature that blocked Ornithopter is refused, and the one that blocked the Walker is destroyed.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Phyrexian Walker
+Ornithopter
+Claim the Precious
+Claim the Precious
+You Cannot Pass!
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Claim the Precious.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Phyrexian Walker)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker; Ornithopter)
+Bot2.Block(Phyrexian Walker > Phyrexian Walker; Ornithopter > Ornithopter)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Claim the Precious.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+? Bot1.Battlefield.Ornithopter.RingBearer = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.You Cannot Pass!.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.You Cannot Pass!.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield = Ornithopter

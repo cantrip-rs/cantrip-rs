@@ -1,0 +1,51 @@
+# Bot2's Phyrexian Walker (0/3) blocks Bot1's legendary Isamaru, Hound of Konda, and Bot2 returns Isamaru to Bot1's hand with Unsummon. The Walker
+# still blocked a legendary creature this turn, so You Cannot Pass! destroys it. Bot2's Memnite, which did not block, is refused.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Isamaru, Hound of Konda
+You Cannot Pass!
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+Bot2.Block(Phyrexian Walker > Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda = (absent)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.You Cannot Pass!.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.You Cannot Pass!.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite; Island
+Bot2.Graveyard = Phyrexian Walker; Unsummon
+Stack.Count = 0

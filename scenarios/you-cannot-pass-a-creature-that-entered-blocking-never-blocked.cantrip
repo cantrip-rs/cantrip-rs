@@ -1,0 +1,49 @@
+# Bot2's Isamaru attacks, and Bot1's Mirror Match makes a copy of it that enters blocking it. The copy never "blocked" (CR 509.4), so
+# though it is blocking a legendary creature it is refused; Isamaru was blocked by a legendary creature (CR 509.3d) and is destroyed.
+
+[Bot1 Deck]
+Gleemox x6
+Mirror Match
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Isamaru, Hound of Konda
+You Cannot Pass!
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Isamaru, Hound of Konda)
+[T4 Bot2.DeclareBlockers]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Mirror Match.Cast
+Bot1.Pass
+Bot2.Pass
+? Combat.Blocks.Count = 1
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+! Bot2.Hand.You Cannot Pass!.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Hand.You Cannot Pass!.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Token = true
+
+[Expect]
+Bot2.Graveyard = You Cannot Pass!; Isamaru, Hound of Konda
