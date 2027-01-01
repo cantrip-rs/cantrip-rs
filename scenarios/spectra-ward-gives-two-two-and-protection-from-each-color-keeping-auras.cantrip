@@ -1,0 +1,66 @@
+# Spectra Ward: +2/+2 and protection from each color (CR 702.16). Holy Strength already there stays (the ruling), and so does the
+# white Ward itself; then no colored spell can target the creature and no colored creature can block it.
+[Bot1 Deck]
+Holy Strength
+Spectra Ward
+Memnite
+Black Lotus
+Black Lotus
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Lightning Bolt
+Goblin Piker
+Memnite
+Mox Ruby
+Mox Jet
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Hand.Spectra Ward.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 5
+? Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Goblin Piker > Memnite)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Spectra Ward.AttachedTo = Memnite
+Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
