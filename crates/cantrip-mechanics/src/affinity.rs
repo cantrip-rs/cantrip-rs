@@ -49,6 +49,15 @@ pub fn for_artifact_creatures(q: &dyn Query, _: ObjectId, player: PlayerId, _: C
     })
 }
 
+/// "Affinity for snow lands" (CR 702.41a, 205.4g): this spell costs {1} less to cast for each snow land you control, read through the
+/// layers, the generic part only (CR 118.7a). Icebreaker Kraken prints it.
+pub fn for_snow_lands(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    less_for_each_permanent(q, player, |id| {
+        let c = q.chars(id);
+        c.is(CardType::Land) && c.supertypes.snow
+    })
+}
+
 /// "Affinity for enchantments" (CR 702.41a): this spell costs {1} less to cast for each enchantment you control. Brine Giant
 /// and Sky-Blessed Samurai print it.
 pub fn for_enchantments(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {

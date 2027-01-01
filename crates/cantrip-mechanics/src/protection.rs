@@ -7,6 +7,22 @@ use cantrip_api::*;
 
 use crate::statics::{itself, subtype_word, you};
 
+const FROM_COLORLESS: Question = Question::new("ProtectFromColorless", "protection from colorless?", "If you don't, you choose a color instead", "From colorless", "Choose a color");
+
+/// "[It] gains protection from colorless or from the color of your choice until end of turn" (CR 702.16a, 611.2c, 608.2d): chosen as
+/// the spell or ability resolves, a yes-or-no for colorless and on no a color, by its controller. Giver of Runes and Angelic
+/// Intervention print it.
+pub fn gain_from_colorless_or_chosen_color_until_end_of_turn(g: &mut dyn Game, item: &StackItem, permanent: ObjectId) -> Result<(), Suspend> {
+    let colorless = g.ask(item.controller, RequestKind::May { source: item.object, purpose: Purpose::Ask(&FROM_COLORLESS) })?;
+    let kind = if colorless == Answer::Yes {
+        EffectKind::ProtectionFromColorCounts(ColorCounts::COLORLESS)
+    } else {
+        EffectKind::Protection(ColorSet::of(crate::choose_color(g, item.controller, item.object)?))
+    };
+    g.add_effect(item.object, permanent, kind, Duration::EndOfTurn);
+    Ok(())
+}
+
 /// "You have protection from each of your opponents" (CR 702.16i, 702.16k) as a `CardDef::player_protection` entry: the
 /// permanent's controller has a protection from each player who is their opponent, as control and the opponents are now, while
 /// it is on the battlefield with its abilities. A keyword ability, so shared from its first card: Absolute Virtue prints it.

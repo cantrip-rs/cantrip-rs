@@ -1484,6 +1484,40 @@ pub fn rest_to_bottom_in_random_order(g: &mut dyn Game, player: PlayerId, looked
     g.bottom_in_random_order(player, &rest);
 }
 
+/// "Look at that many cards from the top of your library. [You may exile / Exile up to one] nonland card from among them and put the
+/// rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost" (CR 401.4, 608.2c,
+/// 608.2g, 118.9). "That many" is the damage the trigger carried from the event (`matched_damage_amount`), so it does not change
+/// afterwards; a library with fewer cards shows what it has (CR 609.3). A land card is no choice for the exile, and with no nonland
+/// card among them the cards are still looked at and all go to the bottom. Only a card that really arrived in exile (a replacement
+/// effect could have sent it elsewhere) is the exiled card. The Key to the Vault and Duelist's Flame print it.
+pub fn look_at_that_many_exile_a_nonland_and_may_cast_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let looked = top_of_library(g, you, item.matched_damage_amount() as usize);
+    if looked.is_empty() {
+        return Ok(());
+    }
+    g.look_at(you, &looked);
+    let nonland: Vec<ObjectId> = looked.iter().copied().filter(|&c| !g.chars(c).is(CardType::Land)).collect();
+    let most = nonland.len().min(1) as u32;
+    let ask = RequestKind::DistributeCards {
+        source: item.object,
+        cards: looked.clone(),
+        destinations: vec![
+            Destination { kind: DestinationKind::Exile, min: 0, max: most, eligible: nonland },
+            Destination { kind: DestinationKind::LibraryBottom, min: 0, max: u32::MAX, eligible: looked.clone() },
+        ],
+        may_shuffle: false,
+    };
+    let Answer::Placements { placements, .. } = g.ask(you, ask)? else { return Ok(()) };
+    let chosen = placements.first().and_then(|p| p.first().copied());
+    let exiled = chosen.map(|card| g.exile(card)).filter(|&card| g.obj(card).zone.is(ZoneKind::Exile));
+    rest_to_bottom_in_random_order(g, you, &looked);
+    if let Some(card) = exiled {
+        crate::choose::may_cast_free_card(g, you, item.object, card, u32::MAX, Purpose::CastFree)?;
+    }
+    Ok(())
+}
+
 /// "Look at the top `N` cards of your library. You may cast a spell from among them without paying its mana cost. Put the rest on the
 /// bottom of your library in a random order." (CR 608.2g, 118.9). A land is no spell, and a spell with X in its cost has X as zero
 /// (CR 107.3b). The rest go to the bottom once that spell is on the stack, so before it resolves (the ruling on Svella). Svella, Ice

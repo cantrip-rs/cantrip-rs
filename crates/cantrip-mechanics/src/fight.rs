@@ -207,6 +207,21 @@ pub fn this_deals_its_power_to_first_target(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
+/// "Target creature you control deals damage equal to its power to each of [the other targets]" (CR 120.2, 609.7, 608.2b): the first
+/// target deals every later target still legal that much damage, all at once and by the creature, its power read once as this
+/// resolves. With the creature no longer a legal target nothing is dealt. Betrayal at the Vault and Spinning Wheel Kick print it.
+pub fn first_target_deals_its_power_to_each_other_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
+    let power = damage_equal_to_power(g, creature);
+    if power == 0 {
+        return Ok(());
+    }
+    let hits: Vec<(ObjectId, Target, u32)> =
+        (1..item.target_count as usize).filter_map(|slot| targets::object(g, item, slot)).map(|victim| (creature, Target::Object(victim), power)).collect();
+    g.damage_together(&hits);
+    Ok(())
+}
+
 /// "Target creature you control deals damage equal to its power to target [creature]" (CR 120.3, 609.7, 608.2b): the creature
 /// `item` targeted in `source_slot` bites the object targeted in `victim_slot` (`bite`). Each target is judged as the spell resolves:
 /// if either is illegal then, no damage is dealt, a creature that is not a legal target being no source and nothing left to deal
