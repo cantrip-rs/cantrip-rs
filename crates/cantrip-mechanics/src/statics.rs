@@ -1467,6 +1467,13 @@ pub fn creature_attacking_triggers_again(_: &dyn Query, asker: &Asker, event: &E
     matches!(event, Event::Attacks { .. } | Event::AttackersDeclared { .. }) && triggering.of_a_permanent_controlled_by(asker.controller)
 }
 
+/// "Room abilities of dungeons you own trigger an additional time" (CR 603.2d, 309.4c): the ability's source is a dungeon card its
+/// controller owns. The same room's ability triggers again; the venture marker moves once (the 2021-07-23 ruling on Hama Pashar, Ruin
+/// Seeker, which prints it; Dungeon Delver gives it to commander creatures).
+pub fn room_of_a_dungeon_you_own_triggers_again(q: &dyn Query, asker: &Asker, _: &Event, triggering: &Triggering) -> bool {
+    q.obj(triggering.source).owner == asker.controller && q.chars(triggering.source).is(CardType::Dungeon)
+}
+
 /// "Creatures entering don't cause abilities to trigger" (CR 603.2, 603.6a) as a `CardDef::trigger_rules` entry: an
 /// event that puts a creature onto the battlefield triggers no ability, the creature's own enters abilities included and
 /// whoever controls them. Replacement effects and "as [this] enters" are not triggered abilities (CR 614.1c) and still
