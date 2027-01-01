@@ -1,0 +1,57 @@
+# Relic Golem can't block Bot2's Memnite while Bot2's graveyard holds seven cards (Tome Scour's five and two
+# Lightning Bolts), and can block it once a third makes eight.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Relic Golem
+Tome Scour
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Relic Golem.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Graveyard.Count = 6
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 7
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Relic Golem > Memnite)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 8
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Relic Golem > Memnite)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 10
+Bot2.Battlefield = Mox Ruby

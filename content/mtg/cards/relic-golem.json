@@ -1,0 +1,8 @@
+{
+  "name": "Relic Golem",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Golem",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "This creature can't attack or block unless an opponent has eight or more cards in their graveyard.\n{2}, {T}: Target player mills two cards. (They put the top two cards of their library into their graveyard.)"
+}
