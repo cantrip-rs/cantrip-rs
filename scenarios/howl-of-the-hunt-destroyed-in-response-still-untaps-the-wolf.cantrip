@@ -1,0 +1,45 @@
+# Howl of the Hunt: Bot2's Disenchant destroys it with the ability on the stack. "Enchanted creature" and "that creature" are read as
+# the Aura last was (CR 608.2h): the Young Wolf is still untapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Young Wolf
+Howl of the Hunt
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Young Wolf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Young Wolf > Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howl of the Hunt.Cast(Bot1.Battlefield.Young Wolf)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Howl of the Hunt)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Howl of the Hunt = (absent)
+? Bot1.Battlefield.Young Wolf.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Young Wolf.Tapped = false
+Bot1.Battlefield.Young Wolf.Power = 1

@@ -1,0 +1,9 @@
+{
+  "name": "Howl of the Hunt",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature\nWhen this Aura enters, if enchanted creature is a Wolf or Werewolf, untap that creature.\nEnchanted creature gets +2/+2 and has vigilance.",
+  "keywords": [
+    "Flash"
+  ]
+}
