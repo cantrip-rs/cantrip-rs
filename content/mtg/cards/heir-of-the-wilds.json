@@ -1,0 +1,11 @@
+{
+  "name": "Heir of the Wilds",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nFerocious — Whenever this creature attacks, if you control a creature with power 4 or greater, this creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

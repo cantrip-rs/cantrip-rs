@@ -1,0 +1,43 @@
+# Heir of the Wilds attacks beside an Eel-Hounds (power 4): ferocious gives it +1/+1 until end of turn, and its deathtouch kills the
+# Yoked Ox that blocks it. On turn 4 it is a 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Heir of the Wilds
+Eel-Hounds
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Yoked Ox
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Heir of the Wilds.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Eel-Hounds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Heir of the Wilds > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heir of the Wilds.Power = 3
+? Bot1.Battlefield.Heir of the Wilds.Keywords = Deathtouch
+Bot2.Block(Yoked Ox > Heir of the Wilds)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Heir of the Wilds.Power = 2
+Bot1.Battlefield.Heir of the Wilds.Toughness = 2
+Bot2.Graveyard = Yoked Ox; Black Lotus

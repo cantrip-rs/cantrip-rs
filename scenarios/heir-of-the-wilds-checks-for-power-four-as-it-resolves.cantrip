@@ -1,0 +1,49 @@
+# Heir of the Wilds, ferocious with an intervening "if" (CR 603.4, the ruling): with no creature of power 4 its attack triggers nothing; with
+# Eel-Hounds it triggers, and with the Eel-Hounds destroyed in response it does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Heir of the Wilds
+Black Lotus
+Eel-Hounds
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Doom Blade
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Heir of the Wilds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Heir of the Wilds > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Eel-Hounds.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Heir of the Wilds > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Eel-Hounds)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heir of the Wilds.Power = 2
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
