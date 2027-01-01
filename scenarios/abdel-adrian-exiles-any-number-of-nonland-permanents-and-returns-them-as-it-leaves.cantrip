@@ -1,0 +1,66 @@
+# Abdel Adrian exiles any number of other nonland permanents its controller has until it leaves: a creature, a Mox and a
+# Soldier token, never a land, itself or the opponent's Ornithopter, and the other Soldier and Mox stay. Three were exiled, so three Soldiers are made,
+# the token's among them though it never returns (the rulings). When Abdel Adrian is destroyed the cards come back.
+
+[Bot1 Deck]
+Abdel Adrian, Gorion's Ward
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Raise the Alarm
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Terror
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Abdel Adrian, Gorion's Ward.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+! Bot1.Choose(Abdel Adrian, Gorion's Ward)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Memnite; Mox Pearl; Soldier Token#1)
+? Bot1.Battlefield.Memnite = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Abdel Adrian, Gorion's Ward)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Memnite; Mox Jet; Mox Pearl; Mox Sapphire; Soldier Token; Soldier Token; Soldier Token; Soldier Token
+Bot1.Graveyard = Abdel Adrian, Gorion's Ward; Black Lotus; Raise the Alarm

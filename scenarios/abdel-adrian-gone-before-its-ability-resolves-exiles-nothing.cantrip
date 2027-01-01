@@ -1,0 +1,46 @@
+# Abdel Adrian destroyed with its enters ability on the stack: nothing can be exiled, nothing is asked and no Soldier is made
+# (CR 610.3b, the ruling).
+
+[Bot1 Deck]
+Abdel Adrian, Gorion's Ward
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Island x21
+
+[Bot2 Deck]
+Terror
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Abdel Adrian, Gorion's Ward.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Abdel Adrian, Gorion's Ward)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire
+Stack.Count = 0

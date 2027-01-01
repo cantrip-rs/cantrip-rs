@@ -1,0 +1,8 @@
+{
+  "name": "Abdel Adrian, Gorion's Ward",
+  "manaCost": "{4}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When Abdel Adrian enters, exile any number of other nonland permanents you control until Abdel Adrian leaves the battlefield. Create a 1/1 white Soldier creature token for each permanent exiled this way.\nChoose a Background (You can have a Background as a second commander.)"
+}
