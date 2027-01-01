@@ -1,0 +1,6 @@
+{
+  "name": "Divergent Transformations",
+  "manaCost": "{6}{R}",
+  "type": "Instant",
+  "oracleText": "Undaunted (This spell costs {1} less to cast for each opponent.)\nExile two target creatures. For each of those creatures, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then shuffles the rest into their library."
+}
