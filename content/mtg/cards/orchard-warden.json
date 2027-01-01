@@ -1,0 +1,8 @@
+{
+  "name": "Orchard Warden",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Treefolk Shaman",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Whenever another Treefolk creature you control enters, you may gain life equal to that creature's toughness."
+}
