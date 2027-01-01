@@ -1,0 +1,68 @@
+# "You" is the equipped creature's controller (the ruling, 2022-02-18): at 0 life Bot1 stays in the game until Bot2 takes the
+# creature, and loses then, with the Kirin still its own and still attached.
+[Bot1 Deck]
+Cloudsteel Kirin
+Black Lotus
+Grizzly Bears
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Jet
+Plains
+Plains x20
+[Bot2 Deck]
+Lightning Bolt
+Act of Treason
+Mountain x20
+[Life]
+Bot1: 3
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cloudsteel Kirin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Cloudsteel Kirin.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Attach)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain#1.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+? Bot1.Life = 0
+? Bot1.Status = (absent)
+Bot2.Hand.Mountain#1.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Status = Lost
