@@ -2,11 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
-/// "Target Aura and/or Equipment cards from your graveyard" (CR 115.1, 205.3).
-fn aura_or_equipment_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::subtype_card_in_your_graveyard(q, asker, t, &[Subtype::Aura, Subtype::Equipment])
-}
-
 /// "Return target creature card from your graveyard to the battlefield, then return up to two target Aura and/or Equipment cards from
 /// your graveyard to the battlefield attached to that creature." (CR 608.2c, 303.4i, 301.5e): the ones still legal enter together
 /// attached to it. An Aura that can't enchant it, or with no creature returned, stays; such an Equipment enters unattached.
@@ -34,7 +29,7 @@ pub static CARD: CardDef = CardDef {
     spell: spell(
         &[
             targets::CREATURE_CARD_IN_YOUR_GRAVEYARD,
-            TargetSpec { min: 0, max: 2, ..target(aura_or_equipment_card_in_your_graveyard) }.labelled("Aura and Equipment cards"),
+            TargetSpec { min: 0, max: 2, ..target(targets::aura_or_equipment_card_in_your_graveyard) }.labelled("Aura and Equipment cards"),
         ],
         return_creature_then_attachments,
     ),

@@ -2,10 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{attach::{attached_object, auras_and_equipment_attached_to}, targets, triggers::THIS_ENTERS};
 use cantrip_oracle as oracle;
 
-fn aura_or_equipment_card(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::subtype_card_in_your_graveyard(q, asker, t, &[Subtype::Aura, Subtype::Equipment])
-}
-
 /// "Return any number of target Aura and/or Equipment cards from your graveyard to the battlefield attached to enchanted
 /// creature." (CR 608.2b, 608.2h, 303.4i, 301.5e): the creature is the one this Aura enchants as the ability resolves, or, if
 /// this Aura has left, the last one it enchanted (the ruling, 2021-07-23), which may itself have gone: read raw from the Aura's
@@ -36,7 +32,7 @@ pub static CARD: CardDef = CardDef {
         return_attached,
         "When this Aura enters, return any number of target Aura and/or Equipment cards from your graveyard to the battlefield attached to enchanted creature.",
     )
-    .targets(&[target(aura_or_equipment_card).between(0, TargetSpec::ANY_NUMBER)])],
+    .targets(&[target(targets::aura_or_equipment_card_in_your_graveyard).between(0, TargetSpec::ANY_NUMBER)])],
     statics: &[static_ability(
         Layer::PtModify,
         attached_object,

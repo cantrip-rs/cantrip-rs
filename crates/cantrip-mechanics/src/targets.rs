@@ -2664,7 +2664,7 @@ pub fn subtype_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target, s
 }
 
 /// "Target Aura or Equipment card from your graveyard" (CR 115.1, 303.4, 301.5): Red XIII, Proud Warrior, Super Mutant
-/// Scavenger and Forum Filibuster print it, and Unfinished Business, One Last Job and Mantle of the Ancients a private copy of the same filter.
+/// Scavenger, Forum Filibuster, Ironclad Slayer, Unfinished Business, One Last Job and Mantle of the Ancients print it.
 pub fn aura_or_equipment_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     subtype_card_in_your_graveyard(q, asker, t, &[Subtype::Aura, Subtype::Equipment])
 }

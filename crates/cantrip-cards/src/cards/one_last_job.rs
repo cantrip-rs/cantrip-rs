@@ -6,10 +6,6 @@ fn mount_or_vehicle_card(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     targets::subtype_card_in_your_graveyard(q, asker, t, &[Subtype::Mount, Subtype::Vehicle])
 }
 
-fn aura_or_equipment_card(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::subtype_card_in_your_graveyard(q, asker, t, &[Subtype::Aura, Subtype::Equipment])
-}
-
 /// "Return target Aura or Equipment card from your graveyard to the battlefield attached to a creature you control" (CR 303.4f,
 /// 303.4i, 301.5e): the creature is not a target; you choose it as this mode resolves, among the creatures you control then
 /// (one a mode before it returned is there, CR 608.2c) that the card could be attached to. An Aura with none stays in the
@@ -39,7 +35,7 @@ const MODES: &[ModeDef] = &[
         .targets(&[target(mount_or_vehicle_card)])
         .cost(mana("{1}")),
     mode(return_attached, "+ {1} \u{2014} Return target Aura or Equipment card from your graveyard to the battlefield attached to a creature you control.")
-        .targets(&[target(aura_or_equipment_card)])
+        .targets(&[target(targets::aura_or_equipment_card_in_your_graveyard)])
         .cost(mana("{1}")),
 ];
 
