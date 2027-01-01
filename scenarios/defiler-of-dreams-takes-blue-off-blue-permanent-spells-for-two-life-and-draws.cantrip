@@ -1,0 +1,80 @@
+# Defiler of Dreams: Bot1 casts Wind Drake {2}{U} for {2} by paying 2 life (CR 601.2b, 118.8) and draws; Memnite (colorless) and Opt
+# (blue, no permanent) offer no life and draw nothing. A second Wind Drake paid normally still draws. Bot2's Wind Drake draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Defiler of Dreams
+Wind Drake
+Memnite
+Opt
+Mox Sapphire
+Wind Drake
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Defiler of Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wind Drake.Cast
+Bot1.Modes(Pay 2 life)
+? Bot1.Life = 18
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+! Bot1.Modes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+! Bot1.Modes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wind Drake.Cast
+Bot1.Modes(Cast without)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Defiler of Dreams.Keywords = Flying
+Bot1.Library.Count = 17
