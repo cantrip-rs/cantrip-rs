@@ -1,0 +1,8 @@
+{
+  "name": "Summit Apes",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Ape",
+  "power": 5,
+  "toughness": 2,
+  "oracleText": "As long as you control a Mountain, this creature has menace. (It can't be blocked except by two or more creatures.)"
+}
