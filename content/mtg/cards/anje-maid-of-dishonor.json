@@ -1,0 +1,8 @@
+{
+  "name": "Anje, Maid of Dishonor",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Vampire",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Whenever Anje and/or one or more other Vampires you control enter, create a Blood token. This ability triggers only once each turn. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\n{2}, Sacrifice another creature or a Blood token: Each opponent loses 2 life and you gain 2 life."
+}
