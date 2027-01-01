@@ -1,0 +1,59 @@
+# Sword of Sinew and Steel: equipped, Bot1's Memnite is 3/3 with protection from black and red (CR 702.16). Bot2's Lightning Bolt
+# and Doom Blade can't target it. Its combat damage to Bot2 destroys up to one planeswalker and up to one artifact: Jace Beleren and
+# the Mox Sapphire.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Memnite
+Sword of Sinew and Steel
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Jace Beleren
+Doom Blade
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Sword of Sinew and Steel.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sword of Sinew and Steel.Activate(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+! Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Memnite)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Target(Bot2.Battlefield.Jace Beleren)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Jace Beleren = (absent)
+Bot2.Battlefield.Mox Sapphire = (absent)
+Bot2.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Sword of Sinew and Steel.Tapped = false

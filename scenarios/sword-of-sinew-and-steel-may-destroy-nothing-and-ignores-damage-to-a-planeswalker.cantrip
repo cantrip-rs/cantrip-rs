@@ -1,0 +1,52 @@
+# Sword of Sinew and Steel: combat damage to Bot2's planeswalker is no combat damage to a player, so nothing triggers. The next turn
+# its damage to Bot2 triggers, and Bot1 chooses no target (the planeswalker is gone, the Mox is declined): Bot2 keeps its Mox.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Memnite
+Sword of Sinew and Steel
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Sword of Sinew and Steel.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sword of Sinew and Steel.Activate(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Jace Beleren = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Target()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Mox Sapphire.Tapped = false
