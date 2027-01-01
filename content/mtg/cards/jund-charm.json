@@ -1,0 +1,6 @@
+{
+  "name": "Jund Charm",
+  "manaCost": "{B}{R}{G}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Exile target player's graveyard.\n• Jund Charm deals 2 damage to each creature.\n• Put two +1/+1 counters on target creature."
+}
