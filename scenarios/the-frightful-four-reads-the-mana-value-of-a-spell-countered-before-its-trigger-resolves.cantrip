@@ -1,0 +1,54 @@
+# The opponent's Blaze with X = 3 is countered while the Frightful Four's ability is above it: the mana value it last had on
+# the stack, 4, is what they lose (CR 608.2h).
+
+[Bot1 Deck]
+The Frightful Four
+Counterspell
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Island x21
+
+[Bot2 Deck]
+Blaze
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Frightful Four.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Blaze.Cast(Bot1; X: 3)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Counterspell.Cast(Stack.Blaze)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Blaze; Black Lotus
+Bot2.Life = 16
+Bot1.Life = 20
