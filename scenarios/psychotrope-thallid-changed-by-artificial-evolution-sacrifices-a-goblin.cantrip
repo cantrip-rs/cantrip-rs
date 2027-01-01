@@ -1,0 +1,47 @@
+# Artificial Evolution makes Psychotrope Thallid's "Saproling" read "Goblin" (CR 612.2): its sacrifice now takes Raging Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Psychotrope Thallid
+Mox Sapphire
+Mox Ruby
+Raging Goblin
+Artificial Evolution
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Psychotrope Thallid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Battlefield.Psychotrope Thallid.Activate(Ability: Sacrifice; Cost: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Psychotrope Thallid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Saproling)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Psychotrope Thallid.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin = (absent)
+Bot1.Hand.Count = 1
