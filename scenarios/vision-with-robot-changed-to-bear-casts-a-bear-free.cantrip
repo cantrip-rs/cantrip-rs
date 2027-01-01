@@ -1,0 +1,40 @@
+# Vision's "Robot" changed to Bear by Artificial Evolution (cast free with Vision): on Bot1's next turn Grizzly Bears is cast
+# free, and the Robot Monoist Sentry is refused before that (CR 612.2).
+
+[Bot1 Deck]
+Vision, Spectral Synthezoid
+Black Lotus
+Black Lotus
+Black Lotus
+Artificial Evolution
+Monoist Sentry
+Grizzly Bears
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vision, Spectral Synthezoid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Vision, Spectral Synthezoid; Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Robot)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+! Bot1.Hand.Monoist Sentry.Cast(Mana: short)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Vision, Spectral Synthezoid
