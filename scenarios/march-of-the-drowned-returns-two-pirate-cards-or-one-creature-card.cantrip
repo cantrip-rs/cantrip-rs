@@ -1,0 +1,70 @@
+# March of the Drowned (CR 700.2, 601.2c): after a Pyroclasm, one March returns Swab Goblin and Talas Scout, two Pirate cards. A
+# Memnite (no Pirate), Bot2's Swab Goblin and one Pirate card alone can't be chosen. The second March returns the Memnite as a creature card.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Swab Goblin
+Talas Scout
+Memnite
+Pyroclasm
+March of the Drowned
+March of the Drowned
+Mox Jet
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Swab Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Swab Goblin.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Talas Scout.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swab Goblin.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Pearl; Mox Pearl; Mox Ruby; Mox Sapphire
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.March of the Drowned.Cast
+Bot1.Modes(Pirate)
+! Bot1.Target(Bot1.Graveyard.Memnite; Bot2.Graveyard.Swab Goblin)
+! Bot1.Target(Bot1.Graveyard.Swab Goblin)
+Bot1.Target(Swab Goblin; Talas Scout)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.March of the Drowned.Cast
+Bot1.Modes(creature card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Memnite; Swab Goblin; Talas Scout
