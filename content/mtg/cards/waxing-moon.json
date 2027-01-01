@@ -1,0 +1,6 @@
+{
+  "name": "Waxing Moon",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Transform up to one target Werewolf you control. Creatures you control gain trample until end of turn."
+}

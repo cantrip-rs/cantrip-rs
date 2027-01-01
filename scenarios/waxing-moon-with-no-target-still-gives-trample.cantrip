@@ -1,0 +1,36 @@
+# Waxing Moon cast with no target (the ruling): the creatures still gain trample, until end of turn; the Werewolf does not
+# transform.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mondronen Shaman
+Mox Emerald
+Mox Jet
+Waxing Moon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mondronen Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Waxing Moon.Cast()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mondronen Shaman.Keywords = Trample
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mondronen Shaman.Keywords = (absent)
+Bot1.Battlefield.Mondronen Shaman.Power = 3
