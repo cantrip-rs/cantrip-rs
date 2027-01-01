@@ -1,0 +1,42 @@
+# Gorilla War Cry: refused in the main phase, cast as combat begins: every creature, Bot2's too, gains menace, so the Memnite can't block
+# the Bears alone. The card is drawn at Bot2's upkeep.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Gorilla War Cry
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Gorilla War Cry.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gorilla War Cry.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Menace
+? Bot2.Battlefield.Memnite.Keywords = Menace
+? Bot1.Hand.Count = 3
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Memnite > Grizzly Bears)
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot2.Life = 18
