@@ -1,0 +1,48 @@
+# Sword of Kaldra: an equipped Memnite (6/6) attacks, Wall of Stone and Bot2's Memnite block; it damages both at once, each a
+# trigger of its own. The Wall survives and is exiled; Bot2's Memnite died from the damage first, so it stays in the graveyard.
+[Bot1 Deck]
+Black Lotus x3
+Sword of Kaldra
+Memnite
+Forest x20
+[Bot2 Deck]
+Black Lotus x2
+Wall of Stone
+Memnite
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Sword of Kaldra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sword of Kaldra.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Wall of Stone > Memnite; Memnite > Memnite)
+Bot1.AssignDamage(Memnite > Wall of Stone: 3; Memnite > Memnite: 3)
+Bot1.Triggers(Sword of Kaldra; Sword of Kaldra)
+[T3 Bot1.Main2]
+[Expect]
+Exile = Wall of Stone
+Bot2.Graveyard = Memnite; Black Lotus
