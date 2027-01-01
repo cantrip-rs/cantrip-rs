@@ -17,7 +17,7 @@ use crate::cast::cost::judged_for;
 use crate::cast::cost::NO_SHARE;
 use crate::cast::ways::{By, Way};
 use crate::layers;
-use crate::mana::available::{available, claims_of, Available, replaced_yields, TapFor};
+use crate::mana::available::{available, available_from, claims_of, Available, replaced_yields, TapFor};
 use crate::mana::search::any_types;
 use crate::mana::yields::advised_productions;
 use crate::pay::mana::{activation_any_of, activation_payment, mana_cost_share_judged, payment_for, restriction_from};
@@ -257,12 +257,15 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
             && flash_cost_needed(cx, parts.def, card, player)
             && flash_permissions(cx, cx, &static_rules::flash_granters(cx), player, card).is_empty();
         let plain = advice.available(cx, player);
+        // "Spend only mana produced by creatures to cast this spell" (CR 106.3).
+        let from_these = (!parts.def.mana_only_from.is_empty()).then(|| available_from(cx, player, parts.def.mana_only_from));
+        let plain: &Available = from_these.as_ref().unwrap_or(&plain);
         // The permanents its costs tap are kept for them out of what pays its mana (Sephara's fliers, `Claim`); the artifacts
         // and creatures a waterbend cost paid instead of its mana cost may tap (CR 701.67a-b).
         let claims = claims_of(&[&parts.way, &parts.owed[0], &parts.owed[1]], Asker::spell(card, player));
-        let claimed = if claims.is_empty() { None } else { plain.claiming(cx, player, &claims, spell_may_tap(cx, &plain, player, card, parts.def)) };
-        let bent = terms.waterbend.then(|| claimed.as_ref().unwrap_or(&plain).tapping(cx, player, TapFor::bending(total.mana.generic)));
-        let a = bent.as_ref().or(claimed.as_ref()).unwrap_or(&plain);
+        let claimed = if claims.is_empty() { None } else { plain.claiming(cx, player, &claims, spell_may_tap(cx, plain, player, card, parts.def)) };
+        let bent = terms.waterbend.then(|| claimed.as_ref().unwrap_or(plain).tapping(cx, player, TapFor::bending(total.mana.generic)));
+        let a = bent.as_ref().or(claimed.as_ref()).unwrap_or(plain);
         // Mana the permission lets be spent as though it were mana of any color for this spell (CR 609.4b): colorless, or from snow sources.
         let any_color_from = static_rules::AnyColorFrom::of(&terms);
         let as_colors = (any_color_from != Default::default()).then(|| a.casting_with(any_color_from));
@@ -715,11 +718,10 @@ pub fn options_with_mana_to_spare(game: &crate::Game, player: PlayerId) -> Vec<A
 /// tell a play refused for want of mana from one refused for anything else.
 pub fn looks_payable_with_mana_to_spare(game: &crate::Game, player: PlayerId, option: &ActionOption) -> bool {
     let mut copy = advice_game(game);
-    copy.state.update_player(player, |p| {
-        for mana in Mana::ALL {
-            p.pool.0[mana as usize] += 1000;
-        }
-    });
+    for mana in Mana::ALL {
+        // Of every kind of source a card could ask about (CR 106.3, `CardDef::mana_only_from`) but a snow one.
+        copy.state.add_mana_riding(player, mana, 1000, ObjectId::NONE, None, ManaLasts::Step, SourceKinds::ALL.but(SourceKind::Snow), 0);
+    }
     looks_payable(&Advice::new(&copy), player, option)
 }
 

@@ -19,14 +19,14 @@ use crate::cast::cost::{
 };
 use crate::layers;
 use crate::mana::available::{
-    Alternative, available, mana_trigger_holders, replaced_yields, sacrifice_triggers, Tap, tap_triggers, waiting_mana_triggers,
+    Alternative, available, mana_trigger_holders, mana_triggers_from, permanent_kinds, replaced_yields, sacrifice_triggers, Tap, tap_triggers, waiting_mana_triggers,
 };
 use crate::mana::search::any_types;
 use crate::mana::yields::{advised_productions, producible_types};
 use crate::pay::executor::{Bill, Deferred, pay_scheduled_costs, PaymentScope};
 use crate::mana::spending::{asks_symbols, ManaGroup, Spending};
 use crate::pay::mana::{
-    ability_payment, activation_any, as_paid_on, Helpers, Paying, payment_for, quality_groups, quality_uncovered,
+    ability_payment, activation_any, as_paid_on, Helpers, mana_only_from, Paying, payment_for, quality_groups, quality_uncovered,
     payment_now, restriction_from, spend_any_now, uncovered_helps, uncovered_now,
 };
 use crate::pay::offer::{
@@ -974,7 +974,8 @@ pub(crate) fn delayed_mana_abilities(cx: &mut Cx, event: &Event, statics: &mut c
 }
 
 /// The mana abilities `player` may activate while paying for `source` (CR 601.2g, 605.3a), each whose mana is restricted
-/// so that none of it may pay this cost, `cost` of it still to be paid, marked as paying nothing (CR 106.6).
+/// so that none of it may pay this cost, `cost` of it still to be paid, or whose source's mana may not be spent on it, marked as paying
+/// nothing (CR 106.6, 106.3).
 pub(crate) fn mana_options_while_paying(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, cost: &ManaCost) -> Vec<ActionOption> {
     let mut options = Vec::new();
     mana_ability_options(cx, player, ManaWindow::Payment, &mut options);
@@ -982,6 +983,15 @@ pub(crate) fn mana_options_while_paying(cx: &Cx, player: PlayerId, source: Objec
         let how = Spending::of(Some(payment_for(cx, player, source, purpose)));
         for option in &mut options {
             option.pays_nothing = option.restriction.is_some_and(|r| !how.admits(Some(r)) || !r.pays_generic() && !asks_symbols(cost));
+        }
+    }
+    // "Spend only mana produced by creatures to cast this spell" (CR 106.3): what another source makes pays none of it, but where a
+    // triggered mana ability of one of those could make mana as it is tapped (CR 605.1b), which nobody says here.
+    let from = mana_only_from(cx, source, purpose);
+    if !from.is_empty() && mana_triggers_from(cx, from).is_empty() {
+        for option in &mut options {
+            let source = option.source.filter(|_| option.index < PLAYER_SPECIAL_ACTION);
+            option.pays_nothing |= source.is_none_or(|id| permanent_kinds(cx, id).among(from).is_empty());
         }
     }
     options

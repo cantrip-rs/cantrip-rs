@@ -5333,6 +5333,12 @@ pub struct CardDef {
     /// Life, Consume Spirit: `XMana::only(Mana::B)`; Emblazoned Golem: `XMana::COLORED_ONE_EACH`), `XMana::ANY` for most.
     /// Held to the Oracle text by `cantrip-cards/tests/x_mana_matches_oracle.rs`.
     pub x_mana: XMana,
+    /// "Spend only mana produced by [kind]s to cast this spell" (CR 106.3, 601.2h, 113.6e): every mana spent on the spell's total cost,
+    /// its additional costs and cost increases included, was produced by a source that was one of these kinds as it produced it
+    /// (`ManaFrom::kinds`), a creature on the battlefield (Myr Superion: `SourceKind::Creature`). What is paid other than with mana is
+    /// no matter, nor is a cost of no mana. `SourceKinds::NONE` for most, whose mana may come from anything. Held to the Oracle text
+    /// by `cantrip-cards/tests/x_mana_matches_oracle.rs`.
+    pub mana_only_from: SourceKinds,
     /// What its text says of the X of its mana cost (CR 107.3, 601.2b, `XRule`): a bound on the X announced, or the player
     /// X is read of. None for an X its caster announces freely.
     pub x_rule: Option<XRule>,
@@ -6044,6 +6050,7 @@ impl CardDef {
         late_targets: false,
         x_cant_be_zero: false,
         x_mana: XMana::ANY,
+        mana_only_from: SourceKinds::NONE,
         x_rule: None,
         additional_cost: None,
         additional_choice: &[],
@@ -6774,7 +6781,8 @@ pub struct CardTable {
     pub functions_elsewhere: Vec<ZoneKinds>,
     /// Which cards have static abilities: the layers look for sources only among them.
     pub statics: Vec<bool>,
-    /// Per card: what it, or any face or part it brings, asks about where the mana spent came from (`CardDef::mana_told_apart`).
+    /// Per card: what it, or any face or part it brings, asks about where the mana spent came from (`CardDef::mana_told_apart`,
+    /// `CardDef::mana_only_from`).
     pub mana_told_apart: Vec<ManaAsked>,
     /// Which cards have a control-changing static ability (CR 613.1b, `Layer::Control`): what tells whether control could
     /// change without working out the static sources.
@@ -7709,7 +7717,7 @@ impl CardTable {
                 let mut all = Vec::new();
                 faces(c, &mut all);
                 all.extend(c.meld.map(|m| m.into));
-                all.iter().fold(ManaAsked::NOTHING, |asked, f| asked.and(f.mana_told_apart))
+                all.iter().fold(ManaAsked::NOTHING, |asked, f| asked.and(f.mana_told_apart).and(ManaAsked { own: false, kinds: f.mana_only_from }))
             })
             .collect();
         let control_statics: Vec<bool> = cards.iter().map(|c| c.statics.iter().any(|s| s.layer == Layer::Control)).collect();

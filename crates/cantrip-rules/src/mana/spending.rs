@@ -94,19 +94,38 @@ pub(crate) struct Spending {
     /// Whether some mana of the payer's can't pay generic costs (`ManaRestriction::pays_generic`), so that which unit pays which symbol
     /// matters beyond its type.
     apart: bool,
+    /// What the source of every unit was, one of these kinds, as it produced it (CR 106.3): "spend only mana produced by creatures to
+    /// cast this spell" (`CardDef::mana_only_from`). None for a payment any source's mana may be spent on.
+    from: SourceKinds,
 }
 
 impl Spending {
     /// Unrestricted mana, each unit as its own type.
-    pub(crate) const PLAIN: Spending = Spending { payment: None, any: AnyMana::No, as_though: AS_ITSELF, wide: false, apart: false };
+    pub(crate) const PLAIN: Spending = Spending { payment: None, any: AnyMana::No, as_though: AS_ITSELF, wide: false, apart: false, from: SourceKinds::NONE };
 
     pub(crate) fn new(payment: Option<ManaPayment>, any: AnyMana, as_though: AsThough) -> Spending {
-        Spending { payment, any, as_though, wide: any != AnyMana::No || as_though != AS_ITSELF, apart: false }
+        Spending { payment, any, as_though, wide: any != AnyMana::No || as_though != AS_ITSELF, apart: false, from: SourceKinds::NONE }
     }
 
     /// The same, `apart` whether some of the payer's mana can't pay generic costs.
     pub(crate) fn telling_apart(self, apart: bool) -> Spending {
         Spending { apart, ..self }
+    }
+
+    /// The same, only mana whose source was one of `kinds` spent, any for none.
+    pub(crate) fn only_from(self, kinds: SourceKinds) -> Spending {
+        Spending { from: kinds, ..self }
+    }
+
+    /// Whether only mana of some sources may be spent (`only_from`): the pool is then read by its sources.
+    pub(crate) fn by_source(&self) -> bool {
+        !self.from.is_empty()
+    }
+
+    /// Whether mana whose source was `kinds` as it produced it may be spent (CR 106.3, `ManaFrom::kinds`).
+    #[inline]
+    pub(crate) fn admits_source(&self, kinds: SourceKinds) -> bool {
+        self.from.is_empty() || !kinds.among(self.from).is_empty()
     }
 
     /// Whether some mana of the payer's can't pay generic costs (CR 106.6, `ManaRestriction::pays_generic`).
@@ -115,9 +134,10 @@ impl Spending {
     }
 
     /// Whether the pool is matched to a cost as a flow from its groups to the symbols, a count of each type not telling what may pay
-    /// what: some type may be spent as though it were another (`spends_as_though`), or some mana can't pay generic costs.
+    /// what: some type may be spent as though it were another (`spends_as_though`), some mana can't pay generic costs, or only some
+    /// sources' mana may be spent.
     pub(crate) fn by_flow(&self) -> bool {
-        self.apart || self.spends_as_though()
+        self.apart || self.by_source() || self.spends_as_though()
     }
 
     /// For `payment`, each unit as its own type.
@@ -159,14 +179,14 @@ impl Spending {
     /// The same, a unit spent as itself: no type spent as though it were another, though mana of any color or type still is
     /// (that is how the whole cost is paid, never a choice for a unit).
     pub(crate) fn as_itself(&self) -> Spending {
-        Spending::new(self.payment, self.any, AS_ITSELF).telling_apart(self.apart)
+        Spending::new(self.payment, self.any, AS_ITSELF).telling_apart(self.apart).only_from(self.from)
     }
 
     /// What matches the mana to what is left of a cost once it is viewed as such a payment asks for it (`view`): every symbol
     /// mana of any color or type pays is generic there, so what is left is matched by each unit's own type and what it may be
     /// spent as though it were.
     pub(crate) fn viewed(&self) -> Spending {
-        Spending::new(self.payment, AnyMana::No, self.as_though).telling_apart(self.apart)
+        Spending::new(self.payment, AnyMana::No, self.as_though).telling_apart(self.apart).only_from(self.from)
     }
 
     /// The same, its restriction judged for `payment`.

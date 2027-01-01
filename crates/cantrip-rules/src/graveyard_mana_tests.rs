@@ -134,7 +134,7 @@ fn what_you_could_pay_counts_a_lantern_in_your_graveyard_alone() {
         let cx = cx(&mut game);
         let green = mana("{G}");
         assert_eq!(available(&cx, YOU).covers(&green), pays, "case {n}");
-        assert_eq!(available_in_public(&cx, YOU, THEM).covers(&green), pays, "case {n}: a graveyard is public");
+        assert_eq!(available_in_public(&cx, YOU, THEM, SourceKinds::NONE).covers(&green), pays, "case {n}: a graveyard is public");
         // One mana in, one mana out: it adds a color and no amount.
         assert!(!available(&cx, YOU).covers(&mana("{2}")), "case {n}");
     }

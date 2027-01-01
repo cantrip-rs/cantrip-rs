@@ -4,7 +4,7 @@ use cantrip_api::*;
 
 use crate::Cx;
 use crate::mana::available::{
-    add_available, Alternative, Available, available_judged, combinations, Filter, Gang, Join, More, Tap, TapFor, Then,
+    add_available, Alternative, Available, available_on, combinations, Filter, Gang, Join, More, Tap, TapFor, Then,
     turned, turned_into, Untold,
 };
 use crate::mana::spending::{self, GENERIC, Spending, Symbol};
@@ -163,7 +163,7 @@ impl Available {
     /// The same, with the artifacts and creatures `tap` names to be tapped for the cost (`available_as`).
     pub(crate) fn tapping(&self, cx: &Cx, player: PlayerId, tap: TapFor) -> Available {
         let skip = (self.skip != ObjectId::NONE).then_some(self.skip);
-        self.cast_as(available_judged(cx, player, skip, ManaWindow::Payment, false, Some(tap), Untold::Anything, self.claims()))
+        self.cast_as(available_on(cx, player, skip, ManaWindow::Payment, false, Some(tap), Untold::Anything, self.claims(), player, self.only()))
     }
 
     /// Whether mana pays, as `pays` says, what of `cost` is left once the permanents sure to be tapped for it (`tapped`) pay what they

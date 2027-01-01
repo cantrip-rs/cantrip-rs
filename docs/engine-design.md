@@ -4815,6 +4815,14 @@ came from - the mana of three creatures is one option for "mana from creatures" 
 differ, or while every unit that could be spent is. Lots under different restrictions are asked about for those already; where
 what their sources were differs too, each says that (a Memnite's {G} for creature spells only beside a Mox's {G}).
 
+**A spell whose own text says whose mana may pay for it** ("Spend only mana produced by creatures to cast this spell", Myr Superion;
+CR 113.6e, 601.2h) says so in `CardDef::mana_only_from`, the kinds of source, and asks about them as `mana_told_apart` does. It is
+no restriction of the mana (CR 106.6) but of the payment: `Spending::only_from`, read from the spell as it is paid for
+(`pay::mana::mana_only_from`), and every reader of the pool goes by it (`Spending::admits_source` in `quality_groups`), for the whole total
+cost, cost increases and an assisting player's share included. What pays other than mana, and a cost of no mana, are no matter. A mana
+ability whose source is none of those kinds is marked `pays_nothing` while such a spell is paid for, and the guess of what looks
+payable counts those kinds' sources alone (`available_from`).
+
 **Who asks is every card in sight, not only an ability that functions now** (`static_rules::mana_asked`). The choice is made
 as the mana is spent, and what asks may come after it: Clever Impersonator is cast, and only then enters as a copy of Bat
 Colony; a permanent arrives while the mana that was kept is still there; Thespian's Stage makes {C} and then becomes a copy of

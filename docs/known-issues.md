@@ -943,6 +943,10 @@ change a permanent, life or cards that something reads (`mana::unsure::may_chang
 that is sacrificed for the mana may count for the cost too, and a cast that comes to no mana at all, and so has no mana
 abilities before it, is guessed as one that does.
 
+The client's own guess (`Cantrip.Client.LooksPayable`) counts any source's mana toward a spell that takes only creatures' (Myr Superion,
+`CardDef::mana_only_from`): the option's cost doesn't say so. The engine's guess counts creatures' alone, and as the cast is paid every
+other source's mana ability is marked as paying nothing.
+
 A permanent that lets a cost be paid (mana spent as though it were of any color, a symbol paid with life, convoke given to spells)
 counts as there beside the mana of its own sacrifice, which takes it away before the cost is paid: the artifact that says so under
 Krark-Clan Ironworks is offered as both.

@@ -1157,7 +1157,7 @@ pub(crate) fn x_bound(cx: &Cx, player: PlayerId, spell: ObjectId, base: ManaCost
     let assist = pay_with(cx, &pay_with_grantors(cx), player, spell, def, face_of(cx, spell, def)).assist;
     let mut mana = 0u32;
     for p in cx.s().apnap().filter(|&p| p == player || assist) {
-        let a = if p == player { available(cx, p) } else { available_in_public(cx, p, player) };
+        let a = if p == player { available(cx, p) } else { available_in_public(cx, p, player, SourceKinds::NONE) };
         mana += makes(cx, p, &a)?;
         // With assist, what a permanent another player takes for their mana may let its caster make more, which is not worked
         // out: X is not bounded.

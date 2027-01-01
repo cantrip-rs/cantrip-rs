@@ -528,11 +528,12 @@ fn pool_groups(pool: &ManaPool) -> Vec<ManaGroup> {
     Mana::ALL.into_iter().filter(|&m| pool.get(m) > 0).map(|m| ManaGroup { mana: m, snow: false, restriction: None, from: None, n: pool.get(m) }).collect()
 }
 
-/// The mana in `player`'s pool `how` may spend (its restriction lets it pay for what is paid for, CR 106.6), as groups: by type,
+/// The mana in `player`'s pool `how` may spend (its restriction lets it pay for what is paid for, CR 106.6, and its source was one whose
+/// mana may be, CR 106.3), as groups: by type,
 /// snow source (CR 107.4h), restriction, and the source a rule tells it apart by among `told` (CR 106.3).
 pub(super) fn quality_groups(cx: &Cx, player: PlayerId, how: &Spending, told: &[ManaPart]) -> Vec<ManaGroup> {
     let mut groups: Vec<ManaGroup> = Vec::new();
-    for row in cx.s().mana_from_of(player).filter(|e| how.admits(e.restriction)) {
+    for row in cx.s().mana_from_of(player).filter(|e| how.admits(e.restriction) && how.admits_source(e.kinds)) {
         let from = told.iter().find(|p| p.holds(row)).copied();
         for mana in Mana::ALL {
             let n = row.pool.get(mana);
@@ -1006,7 +1007,21 @@ pub(crate) fn spending(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Pay
     let payment = payment_now(cx, player, source, purpose);
     // Where some of it is restricted, whether some can't pay generic costs.
     let apart = payment.is_some() && holds_apart(cx, player);
-    Spending::new(payment, any, as_though).telling_apart(apart)
+    Spending::new(payment, any, as_though).telling_apart(apart).only_from(mana_only_from(cx, source, purpose))
+}
+
+/// What the source of all the mana spent on `source` must have been as it produced it, one of these kinds (CR 106.3): what the text of
+/// a spell being cast says of it (CR 113.6e, 601.2h, `CardDef::mana_only_from`), read as it is paid for; none for anything else, and
+/// for a face-down spell, which has no text (CR 708.2a).
+pub(crate) fn mana_only_from(cx: &Cx, source: ObjectId, purpose: Paying) -> SourceKinds {
+    if !purpose.casting() {
+        return SourceKinds::NONE;
+    }
+    let spell = cx.s().obj(source);
+    if !spell.zone.is(ZoneKind::Stack) || spell.face_down {
+        return SourceKinds::NONE;
+    }
+    cx.cards().texts(cx.s(), spell).fold(SourceKinds::NONE, |kinds, card| kinds.and(cx.card(card).mana_only_from))
 }
 
 /// Whether some mana in `player`'s pool can't pay generic costs (CR 106.6, `ManaRestriction::pays_generic`).
@@ -1016,6 +1031,9 @@ fn holds_apart(cx: &Cx, player: PlayerId) -> bool {
 
 /// How much of `player`'s pool could pay generic mana on what `how` pays for (CR 107.4b, 106.6).
 pub(crate) fn generic_payable(cx: &Cx, player: PlayerId, how: &Spending) -> u32 {
+    if how.by_source() {
+        return quality_groups(cx, player, how, &[]).iter().filter(|g| g.judged().is_none()).map(|g| g.n).sum();
+    }
     let restricted = restricted_for(cx, player, how).into_iter().filter(|(r, _)| r.pays_generic()).map(|(_, pool)| pool.total());
     cx.s().player(player).pool.total() + restricted.sum::<u32>()
 }
@@ -1036,6 +1054,12 @@ fn restricted_for(cx: &Cx, player: PlayerId, how: &Spending) -> Vec<(ManaRestric
 
 /// The pool a cost may be paid from as `how` spends mana: unrestricted mana and the restricted mana that may pay for it.
 pub(crate) fn spendable(cx: &Cx, player: PlayerId, how: &Spending) -> ManaPool {
+    if how.by_source() {
+        return quality_groups(cx, player, how, &[]).iter().fold(ManaPool::default(), |mut pool, g| {
+            pool.0[g.mana as usize] += g.n;
+            pool
+        });
+    }
     let mut pool = cx.s().player(player).pool;
     for (_, restricted) in restricted_for(cx, player, how) {
         for m in Mana::ALL {
@@ -1489,7 +1513,7 @@ pub(super) fn uncovered_as(pool: &ManaPool, owed: &ManaCost, how: &Spending) -> 
 /// What of `due` the pool of `player` does not cover now, `how` what they may spend and on what (its view of the cost already in `due`):
 /// matched as a flow where the kinds of mana there tell more than their types (CR 107.4h, 609.4b, 106.6).
 pub(super) fn uncovered_now(cx: &Cx, player: PlayerId, how: &Spending, due: &ManaCost) -> ManaCost {
-    if due.snow > 0 || how.tells_apart() || how.reads_snow() {
+    if due.snow > 0 || how.tells_apart() || how.by_source() || how.reads_snow() {
         quality_uncovered(&quality_groups(cx, player, how, &[]), due, &how.viewed())
     } else {
         uncovered_as(&spendable(cx, player, how), due, &how.viewed())

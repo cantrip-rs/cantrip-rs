@@ -1022,7 +1022,7 @@ pub(crate) fn raised_x(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId,
     let mut raised: Vec<u32> = Vec::new();
     if pay_with(cx, &a.grantors, player, card, def, face_of(cx, card, def)).assist {
         for p in helpers(cx, player) {
-            let by = available_in_public(cx, p, player);
+            let by = available_in_public(cx, p, player, a.only());
             asked.extend(by.mana_values_asked());
             if unsure::may_take(cx, p, &by) {
                 // A cost with no generic mana but X's has none to assist with at X 0: only a greater one lets them free the
@@ -1383,7 +1383,7 @@ fn covers_assisted(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def
     let pays = |cx: &Cx, helper: PlayerId, a: &Available, over: u32| assist_could_pay(cx, a, helper, player, card, def, over..=cost.generic, symbols, x);
     let (mut most, mut takes) = (0u32, false);
     for helper in helpers(cx, player) {
-        let by = available_in_public(cx, helper, player);
+        let by = available_in_public(cx, helper, player, a.only());
         most = most.max(pays(cx, helper, &by, most.saturating_add(1)));
         takes |= unsure::may_take(cx, helper, &by);
     }

@@ -93,10 +93,25 @@ static SPHERE: CardDef = CardDef {
 static IMP: CardDef = CardDef { name: "Source Test Imp", cost: mana("{R}"), types: TypeSet::of(&[CardType::Creature]), power: Some(1), toughness: Some(1), ..CardDef::BLANK };
 static TWINS: CardDef = CardDef { name: "Source Test Twins", cost: mana("{R}{R}"), ..IMP };
 static PAIR: CardDef = CardDef { name: "Source Test Pair", cost: mana("{1}{R}"), ..IMP };
+/// "Spend only mana produced by creatures to cast this spell."
+static FUSSY: CardDef = CardDef { name: "Source Test Fussy", cost: mana("{2}"), mana_only_from: CREATURE, ..IMP };
+/// A triggered mana ability of an enchantment, and the same of a creature.
+static GROWTH: CardDef = CardDef {
+    name: "Source Test Growth",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(
+        when(EventMask::TAPPED, cantrip_mechanics::mana::enchanted_permanent_tapped_for_mana),
+        cantrip_mechanics::mana::enchanted_lands_controller_adds_green,
+        "Whenever enchanted land is tapped for mana, its controller adds an additional {G}.",
+    )
+    .mana_ability(TriggeredMana::One(Mana::G))],
+    ..CardDef::BLANK
+};
+static GROWER: CardDef = CardDef { name: "Source Test Grower", types: TypeSet::of(&[CardType::Creature]), power: Some(1), toughness: Some(1), ..GROWTH };
 static BRUTE: CardDef = CardDef { name: "Source Test Brute", cost: mana("{R}{R}{R}{R}"), ..IMP };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CAVE, &QUICKENER, &TREASURE, &GUIDE, &ASKER, &TURNCOAT, &SELFISH, &SPHERE,&IMP, &TWINS, &PAIR, &BRUTE])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CAVE, &QUICKENER, &TREASURE, &GUIDE, &ASKER, &TURNCOAT, &SELFISH, &SPHERE,&IMP, &TWINS, &PAIR, &BRUTE, &FUSSY, &GROWTH, &GROWER])));
     let deck = || vec![table.id_of(&CAVE); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     g.verify = true;
@@ -468,4 +483,94 @@ fn mana_lost_to_another_player_keeps_what_made_it() {
     let before = rows(&g, YOU);
     cx(&mut g, cave).give_unspent_mana(YOU, YOU);
     assert_eq!(rows(&g, YOU), before);
+}
+
+/// CR 106.3, 601.2h: a spell that says "spend only mana produced by creatures to cast this spell" is paid for with the mana whose source
+/// was a creature as it made it, ordinary or restricted, and the rest stays in the pool, nothing asked. Where that is too little, no
+/// other mana is offered, and the cast is taken back.
+#[test]
+fn a_spell_that_takes_only_creatures_mana_is_paid_with_no_other() {
+    let artifact = SourceKinds::of(SourceKind::Artifact);
+    let only_creatures = Some(ManaRestriction::CREATURE_SPELLS);
+    // The lots in the pool, and whether they pay {2}.
+    let cases: [(&[(SourceKinds, Option<ManaRestriction>, u32)], bool); 6] = [
+        (&[(CREATURE, None, 2), (artifact, None, 2)], true),
+        (&[(artifact, None, 1), (CREATURE.and(artifact), None, 3)], true),
+        (&[(CREATURE, only_creatures, 1), (CREATURE, None, 1), (artifact, only_creatures, 2)], true),
+        (&[(CREATURE, None, 1), (artifact, None, 3)], false),
+        (&[(CREATURE, only_creatures, 1), (artifact, None, 1)], false),
+        (&[(SourceKinds::NONE, None, 2)], false),
+    ];
+    for (pool, pays) in cases {
+        let mut g = game();
+        let source = put(&mut g, &IMP, Zone::BATTLEFIELD);
+        let fussy = put(&mut g, &FUSSY, Zone::hand(YOU));
+        for &(kinds, restriction, n) in pool {
+            g.state.add_mana_riding(YOU, Mana::R, n, source, restriction, ManaLasts::Step, kinds, 0);
+        }
+        let others = |g: &Game| g.state.mana_from_of(YOU).filter(|e| !e.kinds.has(SourceKind::Creature)).map(|e| e.pool.total()).sum::<u32>();
+        let (before, all) = (others(&g), g.state.mana_from_of(YOU).map(|e| e.pool.total()).sum::<u32>());
+        cast(&mut g, fussy);
+        if pays {
+            loop {
+                let r = settled(&mut g);
+                if matches!(r.kind, RequestKind::Priority { .. }) { break; }
+                // Which creature's mana, where one is restricted: never another's.
+                assert!(options(&r).iter().all(|o| o.kind != ActionKind::AssignMana || o.restriction.is_some() || o.kinds.has(SourceKind::Creature)), "{pool:?}");
+                act(&mut g, &r, |o| o.kind == ActionKind::AssignMana);
+            }
+            assert_eq!(g.state.stack.len(), 1, "{pool:?}");
+            let left = g.state.mana_from_of(YOU).map(|e| e.pool.total()).sum::<u32>();
+            assert_eq!((others(&g), left), (before, all - 2), "{pool:?}");
+        } else {
+            let r = settled(&mut g);
+            let offered = options(&r);
+            let assigns: u32 = offered.iter().filter(|o| o.kind == ActionKind::AssignMana).map(|o| { assert!(o.kinds.has(SourceKind::Creature)); 1 }).sum();
+            assert_eq!(assigns > 0, pool.iter().any(|(kinds, ..)| kinds.has(SourceKind::Creature)), "{pool:?}: {offered:?}");
+            act(&mut g, &r, |o| o.kind == ActionKind::CancelCasting);
+            g.run();
+            assert!(g.state.stack.is_empty() && others(&g) == before, "{pool:?}");
+        }
+    }
+}
+
+/// A mana ability whose source is no creature pays nothing of such a spell as it is paid for, a land's does while it is a creature
+/// (CR 106.3, 601.2g), and a guess of whether it can be paid counts what creatures make alone. Where a creature's triggered mana ability
+/// waits, tapping something else may bring a creature's mana (CR 605.1b), so neither says no; an enchantment's brings none.
+#[test]
+fn the_mana_abilities_of_what_is_no_creature_pay_nothing_of_such_a_spell() {
+    for (creature, waits) in [(true, None), (false, None), (false, Some(&GROWTH)), (false, Some(&GROWER))] {
+        let mut g = game();
+        let cave = put(&mut g, &CAVE, Zone::BATTLEFIELD);
+        let guide = put(&mut g, &GUIDE, Zone::hand(YOU));
+        if creature {
+            put(&mut g, &QUICKENER, Zone::BATTLEFIELD);
+        }
+        if let Some(waits) = waits {
+            put(&mut g, waits, Zone::BATTLEFIELD);
+        }
+        let may = creature || waits.is_some_and(|w| w.types.has(CardType::Creature));
+        let fussy = put(&mut g, &FUSSY, Zone::hand(YOU));
+        let r = next(&mut g);
+        let option = options(&r).into_iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(fussy)).expect("offered whatever it costs");
+        assert_eq!(crate::looks_payable(&crate::advice::Advice::new(&g), YOU, &option), may);
+        cast(&mut g, fussy);
+        let offered = options(&next(&mut g));
+        let nothing = |id: ObjectId| offered.iter().find(|o| o.source == Some(id)).expect("still offered").pays_nothing;
+        assert_eq!((nothing(cave), nothing(guide)), (!may, !may || creature));
+    }
+}
+
+/// The text of a face-down spell is not there to say what may pay for it (CR 708.2a), and no other spell of the same kind of cost is
+/// limited by a card that says it of itself (CR 113.6e).
+#[test]
+fn only_the_spell_that_says_so_takes_only_creatures_mana() {
+    let mut g = game();
+    let (fussy, pair) = (put(&mut g, &FUSSY, Zone::STACK), put(&mut g, &PAIR, Zone::STACK));
+    let paying = crate::pay::mana::Paying::Casting { symbols: CostSymbols::NONE };
+    let from = |g: &mut Game, id: ObjectId, paying| crate::pay::mana::mana_only_from(&cx(g, id), id, paying);
+    assert_eq!((from(&mut g, fussy, paying), from(&mut g, pair, paying)), (CREATURE, SourceKinds::NONE));
+    assert_eq!(from(&mut g, fussy, crate::pay::mana::Paying::OTHER), SourceKinds::NONE, "an \"unless you pay\" is no casting");
+    g.state.update_obj(fussy, |o| o.face_down = true);
+    assert_eq!(from(&mut g, fussy, paying), SourceKinds::NONE);
 }
