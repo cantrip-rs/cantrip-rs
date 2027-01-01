@@ -1,0 +1,85 @@
+# Icebreaker Kraken: the plain Island does not count for affinity (with one snow land these sources do not pay for it); with two it
+# costs 10. Its enter trigger keeps Bot2's artifacts and creatures tapped through Bot2's next untap step; the Mountain untaps.
+# Returning three snow lands returns it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Black Lotus
+Icebreaker Kraken
+Island
+Snow-Covered Island
+Snow-Covered Island
+Snow-Covered Island
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Memnite
+Mountain
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+! Bot1.Hand.Icebreaker Kraken.Cast(Mana: short)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Attack(Memnite > Bot1; Grizzly Bears > Bot1)
+[T7 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Hand.Icebreaker Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Mox Emerald.Tapped = true
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Mountain.Tapped = false
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Icebreaker Kraken.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Memnite.Tapped = true

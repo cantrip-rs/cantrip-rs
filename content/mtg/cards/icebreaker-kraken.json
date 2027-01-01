@@ -1,0 +1,8 @@
+{
+  "name": "Icebreaker Kraken",
+  "manaCost": "{10}{U}{U}",
+  "type": "Snow Creature — Kraken",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Affinity for snow lands (This spell costs {1} less to cast for each snow land you control.)\nWhen this creature enters, artifacts and creatures target opponent controls don't untap during that player's next untap step.\nReturn three snow lands you control to their owner's hand: Return this creature to its owner's hand."
+}
