@@ -1,0 +1,39 @@
+# Nico Minoru: the free cast is a "may". Declined, the card stays exiled and nothing is dealt.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Nico Minoru, Runaway
+Forest
+Island
+Island
+Shock
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nico Minoru, Runaway.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Nico Minoru, Runaway.Activate
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Exile = Shock
