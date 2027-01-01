@@ -1,0 +1,34 @@
+# Killing Wave, X = 2: Bot1 pays 2 life for Memnite and not for The Master of Lake-town ("whenever a player loses life, that
+# player mills that many cards"). The payment and the sacrifice are one event, so the Master doesn't see the life lost: only its
+# dies ability triggers, and nothing is milled.
+[Bot1 Deck]
+Black Lotus x2
+Memnite
+The Master of Lake-town
+Killing Wave
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.The Master of Lake-town.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Killing Wave.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Memnite
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 18

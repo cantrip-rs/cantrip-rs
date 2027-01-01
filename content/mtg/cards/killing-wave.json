@@ -1,0 +1,6 @@
+{
+  "name": "Killing Wave",
+  "manaCost": "{X}{B}",
+  "type": "Sorcery",
+  "oracleText": "For each creature, its controller sacrifices it unless they pay X life."
+}

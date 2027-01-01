@@ -1,0 +1,31 @@
+# Killing Wave, X = 0: paying 0 life is always possible (CR 119.4b) and is still a choice: Bot1 keeps
+# Memnite; Bot2 declines to pay for its Memnite and sacrifices it.
+[Bot1 Deck]
+Mox Jet
+Memnite
+Killing Wave
+Forest x20
+[Bot2 Deck]
+Memnite
+Forest x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Killing Wave.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot2.Choose()
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)
