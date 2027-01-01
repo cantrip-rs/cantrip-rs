@@ -1,0 +1,62 @@
+# Titanic Brawl: {G} alone doesn't pay for it while only Bot2's Hill Giant has a +1/+1 counter; with one on your own Bears it costs just
+# {G}, and the Pearl and the Jet stay untapped. Bears (3/3) fights Hill
+# Giant (4/4): the Bears dies, the Giant takes 3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Battlegrowth
+Titanic Brawl
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Battlegrowth
+Mox Emerald
+Mox Ruby
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Battlegrowth.Cast(Hill Giant)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Titanic Brawl.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Titanic Brawl.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield.Hill Giant.Damage = 3
