@@ -1,0 +1,38 @@
+# A creature card with power 3 is no target, nor is one in the opponent's graveyard, so with only those the trigger is
+# removed (CR 603.3d).
+[Bot1 Deck]
+Alesha, Who Smiles at Death
+Black Lotus
+Faithless Looting
+Hill Giant
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Bot2 Deck]
+Faithless Looting
+Memnite
+Mountain x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Hill Giant; Mountain#1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Alesha, Who Smiles at Death.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain#1.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Mountain#1)
+[T3 Bot1.Main1]
+Bot1.Attack(Alesha, Who Smiles at Death > Bot2)
+? Stack.Count = 0
+[Expect]
+Bot2.Graveyard.Count = 3

@@ -1,0 +1,11 @@
+{
+  "name": "Alesha, Who Smiles at Death",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "First strike\nWhenever Alesha attacks, you may pay {W/B}{W/B}. If you do, return target creature card with power 2 or less from your graveyard to the battlefield tapped and attacking.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

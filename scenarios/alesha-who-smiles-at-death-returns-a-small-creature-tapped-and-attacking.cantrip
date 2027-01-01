@@ -1,0 +1,49 @@
+# First strike; attacking, Alesha targets a creature card with power 2 or less in its controller's graveyard, and {W/B}{W/B}
+# paid with white and black returns it tapped and attacking (CR 508.4, 118.12).
+[Bot1 Deck]
+Alesha, Who Smiles at Death
+Black Lotus
+Grizzly Bears
+Hill Giant
+Faithless Looting
+Mountain
+Plains
+Swamp
+Mountain x20
+[Bot2 Deck]
+Memnite
+Mountain x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Alesha, Who Smiles at Death.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Grizzly Bears; Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Alesha, Who Smiles at Death.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alesha, Who Smiles at Death.Supertypes = Legendary
+? Bot1.Battlefield.Alesha, Who Smiles at Death.Subtypes = Human; Warrior
+? Bot1.Battlefield.Alesha, Who Smiles at Death.Keywords = FirstStrike
+? Bot1.Battlefield.Alesha, Who Smiles at Death.Power = 3
+? Bot1.Battlefield.Alesha, Who Smiles at Death.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Alesha, Who Smiles at Death > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost(Spend: W, B)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Life = 15
+[Expect]
+Bot1.Graveyard = Black Lotus; Faithless Looting; Hill Giant
