@@ -49,7 +49,7 @@ fn choose_for(g: &mut dyn Game, you: PlayerId, source: ObjectId, opponent: Playe
 fn create_copies(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let (me, you) = (item.object, item.controller);
     let Some(defending) = g.defending_player(me) else { return Ok(()) };
-    let opponents: Vec<PlayerId> = g.state().opponents(you).filter(|&p| p != defending).collect();
+    let opponents: Vec<PlayerId> = g.state().turn_order_from(you).filter(|&p| p != you && p != defending).collect();
     let mut entries: Vec<EntersAttacking> = Vec::new();
     for opponent in opponents {
         if let Some(defender) = choose_for(g, you, me, opponent)? {
