@@ -1,0 +1,6 @@
+{
+  "name": "Long-Term Plans",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Search your library for a card, then shuffle and put that card third from the top."
+}

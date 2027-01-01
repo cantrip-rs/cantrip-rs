@@ -1,0 +1,32 @@
+# Long-Term Plans: the card found (Grizzly Bears) is shuffled around and put third from the top (CR 701.24b). The rest are Islands, so the
+# library's order is known.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Long-Term Plans
+Island
+Island
+Island
+Island x3
+Grizzly Bears
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Long-Term Plans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Library = Island; Island; Grizzly Bears; Island; Island; Island; Island; Island
