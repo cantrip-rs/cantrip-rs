@@ -1,0 +1,64 @@
+# Bigger on the Inside: Bot1 targets Bot2 during Bot1's turn: Bot2 gets the mana and Bot2's Lightning Bolt has cascade, exiling
+# a Forest and finding Memnite, which Bot2 declines. Activated again, Bot2 casts nothing that turn: its Bolt on Bot2's own turn has
+# no cascade.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Bigger on the Inside
+Forest x20
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Memnite
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Bigger on the Inside.Cast(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate(Bot2; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+Bot2.Colors(Red)
+? Bot2.Mana = {R}{R}
+Bot1.Pass
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate(Bot2; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+Bot2.Colors(Red)
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Life = 14
+Bot2.Battlefield = Mox Ruby

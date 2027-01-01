@@ -1,0 +1,51 @@
+# Two Biggers on the Inside, on Mox Jet and Mox Ruby: activated one after the other, Bot1's next spell has cascade twice, and
+# each triggers separately.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Bigger on the Inside
+Bigger on the Inside
+Alpine Grizzly
+Gray Ogre
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Bigger on the Inside.Cast(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Bigger on the Inside.Cast(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate(Bot1; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Battlefield.Mox Ruby.Activate(Bot1; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Triggers(Alpine Grizzly; Alpine Grizzly)
+? Stack.Count = 3
+[Expect]
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true

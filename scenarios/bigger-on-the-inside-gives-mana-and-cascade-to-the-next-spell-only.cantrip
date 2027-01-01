@@ -1,0 +1,56 @@
+# Bigger on the Inside on Mox Jet: Bot1 taps it, targeting itself: two green mana, and its next spell this turn, Alpine
+# Grizzly (mana value 3), has cascade, a land played between being no spell - it exiles a Forest, then Memnite, which Bot1 casts.
+# The Memnite after it has none.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Bigger on the Inside
+Alpine Grizzly
+Black Lotus
+Memnite
+Forest
+Forest
+Memnite
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Bigger on the Inside.Cast(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate(Bot1; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Alpine Grizzly.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Battlefield.Mox Jet.Tapped = true
+Exile =
