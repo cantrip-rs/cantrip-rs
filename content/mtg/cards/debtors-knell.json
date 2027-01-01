@@ -1,0 +1,6 @@
+{
+  "name": "Debtors' Knell",
+  "manaCost": "{4}{W/B}{W/B}{W/B}",
+  "type": "Enchantment",
+  "oracleText": "({W/B} can be paid with either {W} or {B}.)\nAt the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control."
+}

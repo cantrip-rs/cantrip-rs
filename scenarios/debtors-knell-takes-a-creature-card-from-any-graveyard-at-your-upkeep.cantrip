@@ -1,0 +1,63 @@
+# Each of your upkeeps, a creature card from any graveyard, here the opponent's over your own, enters under your control
+# (CR 110.2a). The {W/B} are paid with white and black.
+[Bot1 Deck]
+Debtors' Knell
+Black Lotus
+Mox Pearl
+Mox Jet
+Mountain
+Faithless Looting
+Grizzly Bears
+Mox Emerald
+Island
+Lightning Bolt
+Mox Ruby
+Island x20
+[Bot2 Deck]
+Hill Giant
+Memnite
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Debtors' Knell.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Grizzly Bears; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Debtors' Knell.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Debtors' Knell.Types = Enchantment
+[T7 Bot1.Upkeep]
+Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Graveyard.Count = 5
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
