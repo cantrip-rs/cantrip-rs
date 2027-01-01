@@ -1,0 +1,76 @@
+# Izoni: Bot1's graveyard holds two creature cards (Grizzly Bears and Ornithopter, an artifact creature) and One with Nothing; Bot2's
+# holds its own Hill Giant. With the undergrowth trigger on the stack, {B}{G} sacrifices the Memnite, which then counts (the ruling):
+# three Insects. A sacrificed Insect token is no card and Izoni can't sacrifice itself.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Black Lotus
+Memnite
+Grizzly Bears
+Ornithopter
+One with Nothing
+Black Lotus
+Izoni, Thousand-Eyed
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Izoni, Thousand-Eyed.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Izoni, Thousand-Eyed.Activate
+! Bot1.Choose(Izoni, Thousand-Eyed)
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite = (absent)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Insect Token; Insect Token; Insect Token; Izoni, Thousand-Eyed; Mox Emerald; Mox Jet
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Izoni, Thousand-Eyed.Activate
+! Bot1.Choose(Izoni, Thousand-Eyed)
+Bot1.Choose(Insect Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Insect Token#1.Colors = Black; Green
+Bot1.Battlefield.Insect Token#1.Power = 1
+Bot1.Battlefield.Insect Token#2.Toughness = 1
+Bot1.Battlefield.Izoni, Thousand-Eyed.Power = 2
