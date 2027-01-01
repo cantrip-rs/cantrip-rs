@@ -1,0 +1,63 @@
+# Deepwood Denizen: seven +1/+1 counters on Endless One take only the generic {5} off {5}{G} (CR 118.7a), so the {G} is still paid. Once
+# Endless One is exiled The Ozolith has the seven counters; it is no creature, so the ability costs all of {5}{G} again and one {G}
+# is too little.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox
+Mox Emerald
+Mox Pearl
+Black Lotus
+Black Lotus
+Black Lotus
+Deepwood Denizen
+Endless One
+The Ozolith
+Swords to Plowshares
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Hand.Deepwood Denizen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Hand.Endless One.Cast(X: 7)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Ozolith.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Deepwood Denizen.Activate(Spend: G)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Endless One)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = 7
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Deepwood Denizen.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Deepwood Denizen.Tapped = false

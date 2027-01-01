@@ -1,0 +1,60 @@
+# Deepwood Denizen: two +1/+1 counters on Bot1's Endless One make {5}{G} into {3}{G}, paid by exactly four Moxen; Bot2's Endless One's
+# three counters are not counted, nor the oil counters on Bot1's Glistener Seer. Vigilance is read.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Deepwood Denizen
+Endless One
+Glistener Seer
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Endless One
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Deepwood Denizen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Endless One.Cast(X: 2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Endless One.Cast(X: 3)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glistener Seer.Counters.Oil = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Deepwood Denizen.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Deepwood Denizen.Keywords = Vigilance
+Bot1.Battlefield.Deepwood Denizen.Tapped = true
