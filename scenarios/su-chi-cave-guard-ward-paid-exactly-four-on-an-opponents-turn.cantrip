@@ -1,0 +1,46 @@
+# Su-Chi Cave Guard's ward is {4}: Bot2's Doom Blade leaves exactly four mana, which pays it, and the Guard is destroyed. Its eight {C} are
+# its controller's, on Bot2's turn too, until the turn ends.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Su-Chi Cave Guard
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Doom Blade
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Su-Chi Cave Guard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Su-Chi Cave Guard)
+? Bot2.Mana = {B}{B}{B}{B}
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana = {C}{C}{C}{C}{C}{C}{C}{C} lasting {C}{C}{C}{C}{C}{C}{C}{C}
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Mana =
+Bot2.Graveyard.Count = 3

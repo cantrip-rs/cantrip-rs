@@ -1,0 +1,50 @@
+# Su-Chi Cave Guard dies: eight colorless mana, kept as steps and phases end until end of turn, then gone. Vigilance and ward are
+# read; Bot2's Doom Blade on it is countered by ward without the {4} (CR 702.21a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Su-Chi Cave Guard
+Black Lotus
+Doom Blade
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Doom Blade
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Su-Chi Cave Guard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Su-Chi Cave Guard)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Su-Chi Cave Guard.Keywords = Vigilance
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Doom Blade.Cast(Su-Chi Cave Guard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{C}{C}{C}{C}{C}{C}{C}{C} lasting {C}{C}{C}{C}{C}{C}{C}{C}
+[T3 Bot1.Main2]
+? Bot1.Mana = {C}{C}{C}{C}{C}{C}{C}{C} lasting {C}{C}{C}{C}{C}{C}{C}{C}
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Mana =
