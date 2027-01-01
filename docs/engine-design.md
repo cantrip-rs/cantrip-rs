@@ -1400,6 +1400,8 @@ to one recipient at once into one trigger (CR 603.2c; the enrage ruling of Ripja
 damage to ..." is one for each source and is written with `when` (`TriggeredDef::sums`). The same `Event::Damage` matches
 both, so the words decide, and the constructor is the only way to write them: `.sums_per_subject()` beside one does not
 build, and `card-lint.py` flags a damage condition written by hand whose text says "is", "are" or "you're dealt".
+`when_dealt_excess_damage(filter)` is the same for "is dealt excess damage" (CR 120.10): the engine asks that there was an excess,
+and the trigger carries the recipient's, taken once however many sources dealt the damage (Toralf, God of Fury).
 `Trigger::or_when` adds other events to one ("becomes tapped or is dealt damage"), each its own trigger event.
 
 "Whenever this creature deals damage" or "deals combat damage", naming no recipient, is one trigger for all its source deals at
@@ -2057,7 +2059,7 @@ including combat damage. All simultaneous recipients are read before any damage 
 effects are active on the current battlefield, all battlefield objects are read to cover redirected recipients. Each `Event::Damage::recipient_excess` repeats the recipient's total for that simultaneous
 event; it is never summed across source records or attributed to one source. `Event::Damage::together` says that a record is of one
 event with the one before it, so the excess of a whole turn is one amount for each event (Overclocked Electromancer). Violent Echoes uses the direct result;
-Toralf and Aegar can ask the event history without reconstructing pre-damage characteristics from later state.
+an ability that triggers on a permanent's being dealt excess damage is `when_dealt_excess_damage`, and one that asks it of the past reads the event history without reconstructing pre-damage characteristics from later state.
 
 ### Preventing damage
 

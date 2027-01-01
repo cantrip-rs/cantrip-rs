@@ -32,6 +32,14 @@ pub type AskedMatch = fn(&dyn Query, &Asker, &Event) -> Option<Fired>;
 /// at once.
 pub type DealtDamageFilter = fn(&dyn Query, &Asker, &crate::history::DamageDealt) -> bool;
 
+/// An "is dealt damage" trigger condition (`when_dealt_damage`), or an "is dealt excess damage" one (`when_dealt_excess_damage`).
+#[derive(Clone, Copy)]
+pub struct DealtDamage {
+    pub filter: DealtDamageFilter,
+    /// It triggers only on excess damage, and carries the recipient's excess in place of the amount (CR 120.10).
+    pub excess: bool,
+}
+
 /// The objects a trigger carries to its resolution (`Query::event_objects`), found as it triggers from the trigger event's
 /// subject (`Fired::subject`): "those creatures" of a cast trigger, fixed at the cast (CR 603.2, 608.2h).
 pub type TriggerMembers = fn(&dyn Query, Target) -> Vec<ObjectId>;
@@ -2001,13 +2009,15 @@ impl TriggeredDef {
 
     /// Its trigger condition asked of `event`, without "this ability triggers only if" (`only_if`, which `fires` asks
     /// first). An "is dealt damage" condition (`dealt`) is the engine's own over a damage event: the recipient its filter
-    /// accepts is the subject and the amount `data[0]`; damage of 0 is not dealt (CR 120.8).
+    /// accepts is the subject and the amount `data[0]`; damage of 0 is not dealt (CR 120.8). One about excess damage matches only
+    /// where there is some, and its amount is the recipient's excess (CR 120.10).
     #[inline]
     pub fn condition_matches(&self, q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-        if let Some(filter) = self.dealt
+        if let Some(DealtDamage { filter, excess }) = self.dealt
             && let Some(dealt) = crate::history::DamageDealt::of(event)
         {
-            return (dealt.amount > 0 && filter(q, asker, &dealt)).then_some(Fired { subject: dealt.target, data: [dealt.amount, 0] });
+            let carried = if excess { dealt.recipient_excess } else { dealt.amount };
+            return (dealt.amount > 0 && carried > 0 && filter(q, asker, &dealt)).then_some(Fired { subject: dealt.target, data: [carried, 0] });
         }
         match self.asked {
             Some(asked) => asked(q, asker, event),
@@ -2021,6 +2031,12 @@ impl TriggeredDef {
     /// it (the enrage ruling of Ripjaw Raptor), where "whenever a source deals damage to ..." is one for each source.
     pub fn sums(&self, kind: Option<u8>) -> bool {
         self.sums_per_subject || (self.dealt.is_some() && kind == Some(EventMask::DAMAGE.bit()))
+    }
+
+    /// Whether what it carries of damage is the recipient's excess (`when_dealt_excess_damage`, CR 120.10), which the record of each
+    /// source that dealt it damage at once repeats whole (`Event::Damage::recipient_excess`): taken once, never added up.
+    pub fn carries_excess(&self) -> bool {
+        self.dealt.is_some_and(|dealt| dealt.excess)
     }
 
     /// How many times `event`, which this ability's trigger condition matched, triggers it (CR 603.2c): once, unless its
@@ -2230,10 +2246,10 @@ pub struct TriggeredDef {
     pub matches: TriggerMatch,
     /// The trigger event asked with the ability's controller (`AskedMatch`), in place of `matches` when set.
     pub asked: Option<AskedMatch>,
-    /// An "is dealt damage" trigger condition (`when_dealt_damage`): asked of a damage event in place of `matches` and
+    /// An "is dealt damage" trigger condition (`when_dealt_damage`, `when_dealt_excess_damage`): asked of a damage event in place of `matches` and
     /// `asked`, which then answer only the other events it listens for (`Trigger::or_when`). Its triggerings on damage are
     /// added up per recipient (`TriggeredDef::sums`).
-    pub dealt: Option<DealtDamageFilter>,
+    pub dealt: Option<DealtDamage>,
     pub targets: &'static [TargetSpec],
     pub effect: Effect,
     /// The zones it functions in (CR 113.6): the battlefield, unless its trigger condition can't trigger from there and

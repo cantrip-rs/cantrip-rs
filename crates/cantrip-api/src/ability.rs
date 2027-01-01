@@ -481,8 +481,8 @@ pub struct Trigger {
     /// The zones the trigger condition functions in (CR 113.6, 113.6k; `TriggeredDef::functions`): the battlefield, unless
     /// the condition can't trigger from there.
     pub functions: ZoneKinds,
-    /// An "is dealt damage" condition, made only by `when_dealt_damage` (`TriggeredDef::dealt`).
-    pub dealt: Option<DealtDamageFilter>,
+    /// An "is dealt damage" condition, made only by `when_dealt_damage` and `when_dealt_excess_damage` (`TriggeredDef::dealt`).
+    pub dealt: Option<DealtDamage>,
     /// Its trigger event is a single counter (`Trigger::each_counter`, `TriggeredDef::each_counter`).
     pub each_counter: bool,
     /// The events of one time that it matches trigger it once (`TriggeredDef::once_per_batch`), set by its wording:
@@ -508,7 +508,16 @@ pub const fn when(listens: EventMask, matches: TriggerMatch) -> Trigger {
 /// ability triggers only once"; CR 510.2), where "whenever a source deals damage to ..." (`when`) is one for each source.
 /// The rules decide that from the words, so no card states it; two recipients dealt damage at once are two events.
 pub const fn when_dealt_damage(filter: DealtDamageFilter) -> Trigger {
-    Trigger { listens: EventMask::DAMAGE, matches: crate::card::no_match, asked: None, functions: ON_THE_BATTLEFIELD, dealt: Some(filter), each_counter: false, once_per_batch: false, sums_per_subject: false }
+    Trigger { dealt: Some(DealtDamage { filter, excess: false }), ..when(EventMask::DAMAGE, crate::card::no_match) }
+}
+
+/// "Whenever [a permanent] is dealt excess damage" (CR 120.10, 603.2c): `when_dealt_damage`, for a permanent that
+/// its sources together dealt more than was lethal, or than its loyalty or defense - the engine asks that, and `filter` the rest of the
+/// text ("a creature an opponent controls", "noncombat"). `data[0]`, or `.damage_amount()`, is that excess ("that much", "equal to the
+/// excess"), taken once however many sources dealt the damage. Two permanents dealt excess damage at once are two events; a
+/// "one or more" ability is `.once_per_batch()` as well. Toralf, God of Fury and Magmatic Galleon print it.
+pub const fn when_dealt_excess_damage(filter: DealtDamageFilter) -> Trigger {
+    Trigger { dealt: Some(DealtDamage { filter, excess: true }), ..when(EventMask::DAMAGE, crate::card::no_match) }
 }
 
 /// "When you cast this spell" (CR 601.2i, 603.2): the trigger of the spell's own casting, which `matches` is asked of (the

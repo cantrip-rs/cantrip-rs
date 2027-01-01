@@ -113,6 +113,16 @@ static REDIRECTING_ASCENDANT: CardDef = CardDef {
     replacements: &[replacement(ReplacementKind::Damage, to_another, redirect, "redirect to this")],
     ..ASCENDANT
 };
+static EXCESS_WATCHER: CardDef = CardDef {
+    name: "Excess Watcher",
+    abilities: &[triggered(when_dealt_excess_damage(|_, _, _| true), |_, _| Ok(()), "Whenever a permanent is dealt excess damage, do nothing.")],
+    ..BEAR
+};
+static EXCESS_AMOUNT_WATCHER: CardDef = CardDef {
+    name: "Excess Amount Watcher",
+    abilities: &[triggered(when_dealt_excess_damage(|_, _, _| true), |_, _| Ok(()), "Whenever a permanent is dealt excess damage, do nothing.").damage_amount()],
+    ..BEAR
+};
 fn game(defs: &[&'static CardDef]) -> (Game, Vec<ObjectId>) {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
         &BEAR,
@@ -131,6 +141,8 @@ fn game(defs: &[&'static CardDef]) -> (Game, Vec<ObjectId>) {
         &ASCENDANT,
         &REDIRECTING_ASCENDANT,
         &HEALER,
+        &EXCESS_WATCHER,
+        &EXCESS_AMOUNT_WATCHER,
     ])));
     let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     g.state.update_turn(|t| t.number = 1);
@@ -262,6 +274,21 @@ fn excess_damage_sums_a_simultaneous_event_and_preserves_predamage_loyalty() {
         );
         assert_eq!(recorded(&g), [(Target::Object(ids[2]), 3, excess), (Target::Object(ids[2]), 4, excess)]);
     }
+}
+/// "Whenever [a permanent] is dealt excess damage" (CR 120.10, 603.2c): one trigger for each permanent dealt some at once, with its
+/// whole excess counted once, though the record of each of its sources has it; none for exactly lethal damage.
+#[test]
+fn an_excess_damage_trigger_carries_each_recipients_excess_once() {
+    let (mut g, ids) = game(&[&BEAR, &BEAR, &BEAR, &BEAR, &BEAR, &EXCESS_WATCHER, &EXCESS_AMOUNT_WATCHER]);
+    let (a, b) = (ids[0], ids[1]);
+    let hits = [(a, ids[2], 3), (a, ids[3], 5), (b, ids[2], 4), (b, ids[4], 4)].map(|(from, to, n)| (from, Target::Object(to), n));
+    ops::damage_together(&mut cx(&mut g), &hits);
+    let carried = |watcher: ObjectId| -> Vec<_> {
+        g.state.triggers.iter().filter(|t| t.source == watcher).map(|t| (t.subject, t.data[0], t.event_amount)).collect()
+    };
+    let both = [(Target::Object(ids[2]), 3), (Target::Object(ids[3]), 1)];
+    assert_eq!(carried(ids[5]), both.map(|(to, n)| (to, n, None)));
+    assert_eq!(carried(ids[6]), both.map(|(to, n)| (to, n, Some(n))));
 }
 /// All records of an event but its first say they are together with the one before (CR 120.2), so two sources' damage at once is told from
 /// the same excess dealt by one and then by the other, whether or not another recipient's record stands between.

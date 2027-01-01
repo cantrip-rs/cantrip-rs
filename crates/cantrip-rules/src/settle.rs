@@ -2701,7 +2701,9 @@ fn all_triggered(cx: &mut Cx, found: Found, delayed_found: &[(usize, cantrip_sta
                     && (!d.batch_by_data || k.data[1] == trigger.data[1])
             })
         {
-            if def.damage_amount {
+            if def.carries_excess() {
+                // Each record of the event has the recipient's whole excess (CR 120.10): the first one's is it.
+            } else if def.damage_amount {
                 let amount = trigger.event_amount.unwrap_or(0);
                 let previous = existing.0.event_amount.unwrap_or(0);
                 existing.0.event_amount = Some(previous + amount);
@@ -2941,6 +2943,7 @@ fn matched_damage_amount(def: &TriggeredDef, event: &Event) -> Option<u32> {
     // What a "that much damage" trigger captures is the damage of the event it matched; an event that is no damage dealt
     // has none to capture.
     match *event {
+        Event::Damage { recipient_excess, .. } if def.damage_amount && def.carries_excess() => Some(recipient_excess),
         Event::Damage { amount, .. } if def.damage_amount => Some(amount),
         _ => None,
     }
