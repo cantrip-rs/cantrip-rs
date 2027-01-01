@@ -1,0 +1,72 @@
+# Three players. Aura Thief, sacrificed, gives Bot1 control of Bot2's Share the Spoils. Bot2 then loses the game: the
+# enchantment leaves with its owner and doesn't trigger (the ruling, 2021-07-23), so nothing more is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aura Thief
+Viscera Seer
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Share the Spoils
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Life]
+Bot2: 3
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Share the Spoils.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Exile.Count = 3
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aura Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Aura Thief)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Share the Spoils.Types = Enchantment
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile.Count = 2
