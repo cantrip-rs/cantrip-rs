@@ -1,0 +1,42 @@
+# Quicken twice on Bot2's turn: without it Lava Spike can't be cast then; with it the next sorcery can, and both permissions
+# are used up by that one sorcery, so the second Lava Spike can't. Each Quicken draws a card.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Quicken
+Quicken
+Lava Spike
+Lava Spike
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quicken#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Quicken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Spike#1.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+! Bot1.Hand.Lava Spike.Cast(Bot2)
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Lava Spike; Quicken; Black Lotus; Quicken

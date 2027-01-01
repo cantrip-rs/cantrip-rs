@@ -1,0 +1,36 @@
+# Quicken: a sorcery cast in Bot1's own main phase uses the permission up; and an unused one ends with its turn.
+[Bot1 Deck]
+Black Lotus x3
+Quicken
+Quicken
+Lava Spike
+Lava Spike
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Quicken#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Lava Spike#1.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Quicken.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Hand.Lava Spike.Cast(Bot2)
+[T3 Bot1.Main1]
+[Expect]
+Bot2.Life = 17
