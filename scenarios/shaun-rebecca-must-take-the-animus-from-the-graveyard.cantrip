@@ -1,0 +1,37 @@
+# One discarded to the graveyard, which is public, has to be taken; the library is shuffled all the same (CR 701.23b).
+[Bot1 Deck]
+Shaun & Rebecca, Agents
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mountain
+Faithless Looting
+The Animus
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(The Animus; Island)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shaun & Rebecca, Agents.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search()
+Bot1.Search(The Animus)
+? Bot1.Battlefield.The Animus.Types = Artifact
+? Bot1.Shuffles = 1
+[Expect]
+Bot1.Battlefield.The Animus.Types = Artifact

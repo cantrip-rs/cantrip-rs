@@ -1,0 +1,35 @@
+# One in the library, a hidden zone, may be left unfound (CR 701.23b); the library is shuffled all the same.
+[Bot1 Deck]
+Shaun & Rebecca, Agents
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mountain
+Island
+Island
+The Animus
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shaun & Rebecca, Agents.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+? Bot1.Shuffles = 1
+? Bot1.Battlefield.Count = 5
+[Expect]
+Bot1.Battlefield.Count = 5

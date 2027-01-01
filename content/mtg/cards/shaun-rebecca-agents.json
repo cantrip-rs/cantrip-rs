@@ -1,0 +1,11 @@
+{
+  "name": "Shaun & Rebecca, Agents",
+  "manaCost": "{1}{G}{W}{U}",
+  "type": "Legendary Creature — Human Assassin Scientist",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Vigilance\nWhen Shaun & Rebecca enters, search your graveyard, hand, and library for a card named The Animus and put it onto the battlefield, then shuffle.\n{T}: Add {C}. When you do, mill two cards.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
