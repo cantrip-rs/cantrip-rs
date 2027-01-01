@@ -334,7 +334,20 @@ fn cast_keyword(text: &str) -> bool {
             line.match_indices(joint).any(|(at, _)| starts_with_cast_keyword(&line[at + joint.len()..]))
         })
     });
-    unquoted || (1..parts.len()).step_by(2).any(|i| given_to_spells(parts[i - 1]) && starts_with_cast_keyword(without_reminders(parts[i]).trim()))
+    unquoted || (1..parts.len()).step_by(2).any(|i| {
+        let quoted = without_reminders(parts[i]);
+        given_to_spells(parts[i - 1]) && starts_with_cast_keyword(quoted.trim()) || gives_the_next_spell_one(&quoted)
+    })
+}
+
+/// Whether a quoted ability itself gives a spell one as it is cast: "the next spell they cast this turn has cascade" (Bigger on
+/// the Inside), in an ability a permanent is given.
+fn gives_the_next_spell_one(quoted: &str) -> bool {
+    quoted.split(". ").any(|sentence| {
+        let sentence = sentence.trim();
+        sentence.starts_with("the next ")
+            && sentence.split_once(" has ").is_some_and(|(subject, keyword)| subject.contains("spell") && starts_with_cast_keyword(keyword))
+    })
 }
 
 /// Whether the words before a quote give the quoted ability to spells: the sentence ends "... have" or "... has", and its
@@ -356,6 +369,7 @@ fn a_card_name_is_not_a_cast_keyword() {
     }
     // Quoted and given to spells, it is a spell's, functioning on the stack (Zhulodok, Void Gorger).
     assert!(cast_keyword("Colorless spells you cast from your hand with mana value 7 or greater have \"Cascade, cascade.\" (When you cast one, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)"));
+    assert!(cast_keyword("Enchanted permanent has \"{T}: Target player adds {G}. The next spell they cast this turn has cascade.\""));
     // Had under a condition, and gained as spells are cast (Bloodbraid Marauder; Yidris, Maelstrom Wielder).
     for text in [
         "This spell has cascade as long as you control a creature.",
@@ -367,6 +381,7 @@ fn a_card_name_is_not_a_cast_keyword() {
     // Quoted in what the card makes, or given to permanents or cards that are not spells: not a spell's.
     for text in [
         "Create a token with \"Cascade\".",
+        "Creatures you control have \"{T}: The next spell you cast this turn costs {1} less.\"",
         "You get an emblem with \"Spells you cast have cascade.\"",
         "Creatures you control have \"Cascade\".",
         "Each nonland card in your hand has \"Cascade\".",
