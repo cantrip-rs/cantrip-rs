@@ -1,0 +1,46 @@
+# Return to Action on Bot2's Grizzly Bears: +1/+0 and lifelink; killed by Bot1's Lightning Bolt, it returns tapped under its owner's
+# (Bot2's) control.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Return to Action
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Return to Action.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 3
+? Bot2.Battlefield.Grizzly Bears.Keywords = Lifelink
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Graveyard.Count = 0
