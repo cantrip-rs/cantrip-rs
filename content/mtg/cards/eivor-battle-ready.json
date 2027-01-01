@@ -1,0 +1,12 @@
+{
+  "name": "Eivor, Battle-Ready",
+  "manaCost": "{3}{R}{W}",
+  "type": "Legendary Creature — Human Assassin Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Vigilance (Attacking doesn't cause this creature to tap.)\nHaste (This creature can attack as soon as it comes under your control.)\nWhenever Eivor attacks, it deals damage equal to the number of Equipment you control to each opponent.",
+  "keywords": [
+    "Vigilance",
+    "Haste"
+  ]
+}
