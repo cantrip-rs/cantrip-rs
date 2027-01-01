@@ -1850,9 +1850,13 @@ impl ReplacementDef {
         ReplacementDef { optional: Some(question), ..self }
     }
 
-    /// It functions only while its card is in a graveyard, on its owner's draws (CR 702.52a: dredge) or learning (Retriever Phoenix).
+    /// It functions only while its card is in a graveyard, "you" being its owner (CR 113.6b): on that player's draws (CR 702.52a:
+    /// dredge) or learning (Retriever Phoenix), or on any move to the battlefield (Dearly Departed).
     pub const fn in_graveyard(self) -> ReplacementDef {
-        assert!(matches!(self.kind, ReplacementKind::Draw | ReplacementKind::Learn), "an ability of a card in a graveyard replaces only its owner's draws and learning");
+        assert!(
+            matches!(self.kind, ReplacementKind::Draw | ReplacementKind::Learn | ReplacementKind::ZoneChange),
+            "an ability of a card in a graveyard replaces only its owner's draws and learning, and moves to the battlefield"
+        );
         ReplacementDef { in_graveyard: true, ..self }
     }
 

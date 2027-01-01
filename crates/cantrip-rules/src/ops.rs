@@ -3502,7 +3502,7 @@ pub(crate) fn as_cast<T>(cx: &mut Cx, card: ObjectId, face: Option<CardId>, by: 
 /// Judged again after each replacement that changes how it enters (`rejudge_entering`).
 fn judged_entering<T>(cx: &mut Cx, entering: &Entering, counters: bool, f: impl FnOnce(&mut Cx) -> T) -> T {
     let copy_replaces = copy_over(cx, entering) && entering.copy.is_some_and(|c| crate::replace::copy_replaces(cx, entering_card(cx, entering), &c));
-    if !(copy_replaces || crate::replace::possible(cx, Some(entering.object)) || (counters && crate::static_rules::counter_bans_possible(cx.s(), cx.cards())))
+    if !(copy_replaces || crate::replace::possible(cx, Some(entering.object)) || crate::replace::graveyards_replace_entries(cx) || (counters && crate::static_rules::counter_bans_possible(cx.s(), cx.cards())))
     {
         return f(cx);
     }

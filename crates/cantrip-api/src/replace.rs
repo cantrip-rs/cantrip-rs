@@ -824,9 +824,9 @@ pub struct ReplacementDef {
     /// "You may ... instead" (CR 614.1a): the effect's "you", its source's controller (CR 109.5), is asked this as the effect would apply, and declining it
     /// leaves the event as it was, for the other effects (CR 616.1). Dredge's and Abundance's.
     pub optional: Option<&'static Question>,
-    /// It functions only while its card is in a graveyard (CR 113.6, 702.52a: dredge), "you" being the card's owner, and
-    /// only on what that player does: their draws, and their learning (Retriever Phoenix), the kinds of event such an ability
-    /// replaces. Never while the card is on the battlefield.
+    /// It functions only while its card is in a graveyard (CR 113.6b), "you" being the card's owner, never while the card is on
+    /// the battlefield. Such an ability is looked for only as that player draws (CR 702.52a: dredge) or learns (Retriever Phoenix),
+    /// and as anything moves to the battlefield (`ReplacementKind::ZoneChange`: Dearly Departed).
     pub in_graveyard: bool,
     /// Its `hint` is in its keyword's own words, not its card's (`ReplacementDef::by_rule`): a text-changing effect on the
     /// card never changes it (compleated's "Phyrexian mana symbol"). Every card's own hint is in its card's printed words
@@ -1099,7 +1099,7 @@ impl ReplacementDef {
 
     /// What `CardTable::grants_replacements` keeps of an effect a card lists to give: the bit of the kind of event it replaces, or
     /// `GIVEN_IN_GRAVEYARD` for one that functions only while its object is in a graveyard, which only its owner's draws and
-    /// learning ask about.
+    /// learning, and moves to the battlefield, ask about.
     pub const fn given_as(&self) -> u32 {
         if self.in_graveyard { ReplacementDef::GIVEN_IN_GRAVEYARD } else { 1 << self.kind as u32 }
     }

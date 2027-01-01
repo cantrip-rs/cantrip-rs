@@ -229,7 +229,7 @@ pub(crate) fn says_how_it_enters(line: &str) -> bool {
 /// Whether some replacement effect could apply to `change`, other than an entering permanent's own (`Entering::own`): the
 /// guard that keeps an entry with nothing to order free of the ordering.
 pub(crate) fn zone_change_possible(cx: &Cx, change: &ZoneChange) -> bool {
-    possible(cx, Some(change.object)) || madness_applies(cx, change) || played_tapped_applies(cx, change) || flashback_applies(change) || change.exile_instead.iter().any(|e| exile_instead_applies(cx, change, e))
+    possible(cx, Some(change.object)) || change.to.is(ZoneKind::Battlefield) && graveyards_replace_entries(cx) || madness_applies(cx, change) || played_tapped_applies(cx, change) || flashback_applies(change) || change.exile_instead.iter().any(|e| exile_instead_applies(cx, change, e))
         || countered_to_applies(change)
         || resolving_applies(change)
         || leaving_applies(cx, change)
@@ -474,10 +474,15 @@ impl<T> Printed<T> {
     }
 }
 
-/// `id`'s printed replacement effects (`source_texts`), numbered as `Candidate::index` names them.
+/// `id`'s printed replacement effects (`source_texts`), numbered as `Candidate::index` names them. Of a permanent about to enter,
+/// judged as it would exist (CR 614.12), those that function in a graveyard are the ones of the card it still is there, whatever
+/// text it enters with (CR 614.4: an effect replaces an event only if it exists before it), and come first.
 fn printed_replacements<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = Printed<ReplacementDef>> + 'a {
-    source_texts_linked(cx, id)
-        .flat_map(|(card, by)| cx.cards().get(card).replacements.iter().enumerate().map(move |(k, def)| Printed { def, by, card, k }))
+    let entering = matches!(&cx.entering, Some(w) if w.object == id);
+    let of = |(card, by): (CardId, Option<Linked>)| cx.cards().get(card).replacements.iter().enumerate().map(move |(k, def)| Printed { def, by, card, k });
+    let there = (entering && cx.s().obj(id).zone.is(ZoneKind::Graveyard)).then(|| (card_of(cx, id), None));
+    there.into_iter().flat_map(of).filter(|p| p.def.in_graveyard)
+        .chain(source_texts_linked(cx, id).flat_map(of).filter(move |p| !(entering && p.def.in_graveyard)))
 }
 
 /// `id`'s printed prevention effects, numbered through its definitions as `printed_replacements` are.
@@ -723,7 +728,7 @@ pub(crate) fn possible(cx: &Cx, subject: Option<ObjectId>) -> bool {
     }) {
         return true;
     }
-    // One an object was given as an ability: those that function in a graveyard are looked for by a draw alone
+    // One an object was given as an ability: those that function in a graveyard are looked for only by the events they replace
     // (`graveyard_replaces`).
     if given_among(cx, !ReplacementDef::GIVEN_IN_GRAVEYARD, subject) {
         return true;
@@ -752,7 +757,8 @@ pub(crate) fn paying_life_replacers(cx: &Cx, player: PlayerId, amount: u32) -> V
 }
 
 /// Whether a card in `player`'s graveyard - a token there is none (CR 108.2b) - has an ability that replaces events of `kind` there,
-/// their draws (CR 702.52a: dredge) or their learning (Retriever Phoenix), or could have been given one (CR 613.1f).
+/// their draws (CR 702.52a: dredge), their learning (Retriever Phoenix) or any move to the battlefield (Dearly Departed), or could
+/// have been given one (CR 613.1f).
 fn graveyard_replaces(cx: &Cx, player: PlayerId, kind: ReplacementKind) -> bool {
     let cards = cx.cards();
     cards.any_replaces
@@ -761,6 +767,12 @@ fn graveyard_replaces(cx: &Cx, player: PlayerId, kind: ReplacementKind) -> bool 
             cards.replaces[card.0 as usize] && cards.get(card).replacements.iter().any(|r| r.in_graveyard && r.kind == kind)
         })
         || crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD) && cx.s().graveyard_cards(player).next().is_some()
+}
+
+/// Whether a card in any player's graveyard could replace a move to the battlefield from there (CR 113.6b: Dearly Departed). Asked
+/// beside `possible`, and only as something enters: no other event meets such an effect.
+pub(crate) fn graveyards_replace_entries(cx: &Cx) -> bool {
+    cx.s().seats().any(|player| graveyard_replaces(cx, player, ReplacementKind::ZoneChange))
 }
 
 /// Whether every draw `player` has left of the instruction under way changes nothing (CR 121.4, 121.6): the library has no
@@ -1188,7 +1200,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     // Whether an object could have been given one that replaces such an event (CR 613.1f), where it functions in a graveyard and
     // where it doesn't.
     let given = given_among(cx, 1 << kind as u32, subject);
-    let given_in_graveyard = matches!(kind, ReplacementKind::Draw | ReplacementKind::Learn) && crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD);
+    let given_in_graveyard = matches!(kind, ReplacementKind::Draw | ReplacementKind::Learn | ReplacementKind::ZoneChange) && crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD);
     // Or a prevention effect (CR 615.1).
     let given_prevention = kind == ReplacementKind::Damage && given_among(cx, ReplacementDef::GIVEN_PREVENTION, subject);
     // Whether a static ability's prevention effect meets this damage. One that uses up a counter for each 1 damage has one left
@@ -1207,7 +1219,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         // of its own are read from is the one it would have there (a copy's), as its abilities are whether it would have
         // lost them (`Query::lost_all_abilities`).
         // A permanent that has lost all its abilities has no replacement effects (CR 613.1f), but those given it since (CR 613.7).
-        let prints = source_text_ids(cx, id).any(|c| cards.replaces[c.0 as usize]) && !cx.lost_all_abilities(id);
+        // What functions in a graveyard is of the card as it is there, though it is the one about to enter.
+        let prints = if at == At::Graveyard {
+            cards.replaces[card_of(cx, id).0 as usize] && !crate::layers::lost_all_abilities(cards, cx.s(), &cx.g.log, id)
+        } else {
+            source_text_ids(cx, id).any(|c| cards.replaces[c.0 as usize]) && !cx.lost_all_abilities(id)
+        };
         let given = if at == At::Graveyard { given_in_graveyard } else { given };
         // A static ability's prevention effects function only while its permanent is on the battlefield (CR 604.1), an emblem's in
         // the command zone (CR 114.4).
@@ -1306,6 +1323,16 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     {
         for id in cx.s().graveyard_cards(player) {
             consider(id, At::Graveyard);
+        }
+    }
+    // Every graveyard whose cards replace moves to the battlefield (CR 113.6b: Dearly Departed).
+    if let Proposal::ZoneChange(z) = proposal
+        && z.to.is(ZoneKind::Battlefield)
+    {
+        for player in cx.s().seats().filter(|&player| graveyard_replaces(cx, player, kind)) {
+            for id in cx.s().graveyard_cards(player) {
+                consider(id, At::Graveyard);
+            }
         }
     }
     // The replacement effects spells and abilities made, still lasting (CR 611.2): one about an object ends with it.
@@ -1580,7 +1607,7 @@ fn granted<'a>(cx: &'a Cx, timestamp: u32) -> Option<(&'a ContinuousEffect, &'st
 }
 
 /// The card among `id`'s definitions (`source_text_ids`) whose printed effect is number `index`, each definition holding
-/// `count` of them: what `printed_replacement` and `printed_prevention` number through.
+/// `count` of them: what `printed_prevention` numbers through.
 fn printed_card(cx: &Cx, id: ObjectId, index: u8, count: fn(&CardDef) -> usize) -> Option<CardId> {
     let mut left = usize::from(index);
     for card in source_text_ids(cx, id) {
@@ -1600,7 +1627,7 @@ fn printed_card(cx: &Cx, id: ObjectId, index: u8, count: fn(&CardDef) -> usize) 
 fn hint_text(cx: &Cx, c: &Candidate) -> Option<(CardId, Words)> {
     match c.origin {
         Origin::Printed if !printed_replacement(cx, c.source, c.index).by_rule => {
-            Some((printed_card(cx, c.source, c.index, |d| d.replacements.len())?, Query::words(cx, c.source)))
+            Some((printed_replacements(cx, c.source).nth(c.index as usize)?.card, Query::words(cx, c.source)))
         }
         Origin::Given(instance) if !static_replacement(cx, *c).by_rule => {
             Some((instance.ability.card, static_words(cx, *c).unwrap_or_else(|| Query::words(cx, c.source))))
