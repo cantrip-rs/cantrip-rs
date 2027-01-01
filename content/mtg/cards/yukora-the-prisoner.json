@@ -1,0 +1,8 @@
+{
+  "name": "Yukora, the Prisoner",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Demon Spirit",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When Yukora leaves the battlefield, sacrifice all non-Ogre creatures you control."
+}
