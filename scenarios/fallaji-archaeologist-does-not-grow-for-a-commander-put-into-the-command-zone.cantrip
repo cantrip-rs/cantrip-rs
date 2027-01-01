@@ -1,0 +1,48 @@
+# Fallaji Archaeologist mills Bot1's commander, Daretti, and Bot1 puts it into its hand, then into the command zone instead (CR 903.9b).
+# "If you don't" asks only what Bot1 chose (CR 118.12), so there is no +1/+1 counter.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Daretti, Scrap Savant
+
+[Bot1 Deck]
+Command Beacon
+Brainstorm
+Gleemox x3
+Fallaji Archaeologist
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Command Beacon.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Command Beacon.Activate(Ability: Put your commander)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Brainstorm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Daretti, Scrap Savant)
+Bot1.Decline
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Fallaji Archaeologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Daretti, Scrap Savant)
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Command = Daretti, Scrap Savant
+Bot1.Battlefield.Fallaji Archaeologist.Counters.PlusOnePlusOne = (absent)

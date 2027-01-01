@@ -1,0 +1,38 @@
+# Hakbal attacks and Bot1 puts Lotus Vale from its hand onto the battlefield. With no lands to sacrifice it goes to the graveyard
+# instead. "If you don't" asks only whether Bot1 chose to (CR 118.12), so it draws no card: Lightning Bolt stays on top.
+
+[Bot1 Deck]
+Gleemox x4
+Hakbal of the Surging Soul
+Lotus Vale
+Opt
+Shock
+Lightning Bolt
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Hakbal of the Surging Soul.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hakbal of the Surging Soul > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lotus Vale)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Lotus Vale
+Bot1.Hand = Opt; Shock
+Bot1.Library.Top = Lightning Bolt

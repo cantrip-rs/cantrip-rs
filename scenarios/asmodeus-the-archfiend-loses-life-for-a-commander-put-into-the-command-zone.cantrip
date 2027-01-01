@@ -1,0 +1,67 @@
+# Brainstorm's three draws are three cards exiled face down instead, and Bot1's commander, in its hand from Command Beacon, goes on top
+# of the library with a Gleemox. The next draw exiles the commander. {B} returns all four, the commander into the command zone instead
+# (CR 903.9b): "that much" counts each card returned, wherever it ended up, so Bot1 loses 4 life.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Zul Ashur, Lich Lord
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Command Beacon
+Brainstorm
+Opt
+Asmodeus the Archfiend
+Gleemox x8
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Command Beacon.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Command Beacon.Activate(Ability: Put your commander)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Asmodeus the Archfiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Brainstorm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Opt; Zul Ashur, Lich Lord)
+Bot1.Decline
+? Exile.Count = 3
+[T3 Bot1.Main1]
+? Exile.Count = 4
+? Bot1.Life = 40
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Asmodeus the Archfiend.Activate(Ability: Return all)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Command = Zul Ashur, Lich Lord
+Exile.Count = 0
+Bot1.Life = 36

@@ -1,0 +1,49 @@
+# Doubt: "you may return a nonland permanent you own to your hand. If you do, draw a card." Bot1 returns its commander and puts it into
+# the command zone instead (CR 903.9b). "If you do" asks only what Bot1 chose (CR 118.12), so it draws the Sol Ring.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Zul Ashur, Lich Lord
+
+[Bot1 Deck]
+Gleemox x6
+Phenomenon Investigators
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Phenomenon Investigators.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Doubt)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Command.Zul Ashur, Lich Lord.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Zul Ashur, Lich Lord)
+Bot1.Accept
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Command = Zul Ashur, Lich Lord
+Bot1.Hand = Sol Ring

@@ -14,10 +14,13 @@ fn exile_the_top_card(g: &mut dyn Game, asker: &Asker, _: &[Replaced]) -> Vec<To
 }
 
 /// "Return all cards exiled with Asmodeus to their owner's hand and you lose that much life" (CR 607.2a): as much life as cards
-/// that arrived in a hand. An Asmodeus that left and came back is a new object, with none of the earlier cards (CR 400.7).
+/// returned, wherever a replacement sent them - a commander to the command zone (CR 903.9b; `effects::moved_this_way`). An Asmodeus that left and
+/// came back is a new object, with none of the earlier cards (CR 400.7).
 fn return_all_and_lose_that_much_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let exiled = g.exiled_with(g.linked(item));
-    let returned = g.return_to_hand(&exiled);
+    let returned = effects::moved_this_way(g, &exiled, |g| {
+        g.return_to_hand(&exiled);
+    });
     g.lose_life(item.controller, returned.len() as i32);
     Ok(())
 }

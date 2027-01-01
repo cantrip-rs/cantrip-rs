@@ -1,0 +1,65 @@
+# Ashaya makes Bot1's commander a land. Pyroclastic Hellion's ability returns it, and Bot1 puts it into the command zone instead (CR
+# 903.9b). It was never returned to the hand (CR 614.6), so "when you do" doesn't trigger (CR 603.2g, 603.12) and Bot2 takes no damage.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Commander]
+Zul Ashur, Lich Lord
+
+[Bot1 Deck]
+Gleemox x12
+Ashaya, Soul of the Wild
+Pyroclastic Hellion
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Command.Zul Ashur, Lich Lord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Ashaya, Soul of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Pyroclastic Hellion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Zul Ashur, Lich Lord)
+Bot1.Accept
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Command = Zul Ashur, Lich Lord
+Bot2.Life = 40

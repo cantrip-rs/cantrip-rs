@@ -1812,8 +1812,9 @@ pub fn each_target_player_mills(g: &mut dyn Game, item: &StackItem, cards: u32) 
 /// "Mill `count` cards. You may put a [`kind`] card from among them into your hand" (CR 701.17, 701.17c): the cards milled
 /// are the ones it may take from, as they are where they went (a graveyard, or another public zone by a replacement effect); `wanted`
 /// says which of them qualify, `kind` is how the question words it. Nobody is asked when none qualifies, and choosing none
-/// declines. The card put into the hand, as it is there (a replacement may send it elsewhere), is returned for a card that
-/// asks what it was. Six and Town Greeter (a land), Tetzin, Gnome Champion (an artifact), Eerie Gravestone and Barrowgoyf
+/// declines. The card chosen is returned, as it was before it moved: a following "if you don't" asks only whether the player chose
+/// to, wherever a replacement then sent the card (CR 118.12; a commander to the command zone, CR 903.9b). What a text that names the
+/// hand asks of it is asked of what it became. Six and Town Greeter (a land), Tetzin, Gnome Champion (an artifact), Eerie Gravestone and Barrowgoyf
 /// (a creature, the latter after its own "you may mill"), Dredger's Insight (an artifact, creature, or land) and Rick Jones, Destined
 /// Sidekick (a Hero or enchantment, `wanted` capturing the Hero word of its text, CR 612) and Midnight Tilling (a permanent) print it.
 pub fn mill_then_may_take_into_hand(
@@ -1827,11 +1828,12 @@ pub fn mill_then_may_take_into_hand(
     let milled = g.mill(player, count);
     let takeable: Vec<ObjectId> = milled.iter().copied().filter(|&c| wanted(&g.chars(c))).collect();
     let chosen = crate::choose::cards_from_kind(g, player, source, Purpose::PutIntoHand, kind, milled, takeable, 1, true)?;
-    Ok(g.return_to_hand(&chosen))
+    g.return_to_hand(&chosen);
+    Ok(chosen)
 }
 
 /// "Mill `count` cards. You may put a land card from among them into your hand. If you don't, put a +1/+1 counter on this
-/// creature" (CR 701.17, 608.2c): declining, or no land among the milled cards, puts nothing into the hand and so gives the
+/// creature" (CR 701.17, 608.2c, 118.12): declining, or no land among the milled cards, is not doing so and gives the
 /// counter, on the ability's source (nothing if it has left the battlefield, CR 400.7). Ainok Wayfarer and Ostrich-Horse print it.
 pub fn mill_then_may_take_land_or_grow(g: &mut dyn Game, item: &StackItem, count: u32) -> Result<(), Suspend> {
     let taken = mill_then_may_take_into_hand(g, item.controller, item.object, count, "land", |c| c.is(CardType::Land))?;

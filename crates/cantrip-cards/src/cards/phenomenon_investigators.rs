@@ -21,13 +21,15 @@ fn doubt(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
 }
 
 /// "You may return a nonland permanent you own to your hand. If you do, draw a card." (CR 108.3, 608.2c): one you own, whoever controls
-/// it, a token too, chosen as this resolves. Nothing drawn if none was returned.
+/// it, a token too, chosen as this resolves. Nothing drawn if none was chosen; one that a replacement
+/// sends elsewhere, a commander to the command zone (CR 903.9b), still draws, as "if you do" asks only what you chose (CR 118.12).
 fn return_one_you_own(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let owned: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.obj(id).owner == you && !g.chars(id).is(CardType::Land)).collect();
     let rule = select::cards(select::up_to(1)).called("nonland permanent you own");
     let chosen = choose::select(g, you, item.object, Purpose::ReturnToHand, owned, rule)?;
-    if !chosen.is_empty() && !g.return_to_hand(&chosen).is_empty() {
+    if !chosen.is_empty() {
+        g.return_to_hand(&chosen);
         g.end_sentence();
         effects::draw(g, item, 1)?;
     }
