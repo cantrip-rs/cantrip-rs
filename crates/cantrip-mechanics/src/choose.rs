@@ -242,7 +242,7 @@ pub fn card_from(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: 
 /// "An opponent" of an effect that names no opponent of its own: which one is the controller's choice as the effect applies
 /// (CR 608.2d), without targeting, asked only when they have more than one; none when they have no opponent left (CR 800.4a).
 /// `verb` and `amount` say what the chosen player will do, as in `player`. Baleful Mastery (who draws), Wishclaw
-/// Talisman and Khârn the Betrayer (who gains control), Gollum, Scheming Guide (who guesses), Devastating Mastery (who returns permanents), Callous Oppressor
+/// Talisman (who gains control), Gollum, Scheming Guide (who guesses), Devastating Mastery (who returns permanents), Callous Oppressor
 /// (who names the type) and Bend or Break (who chooses a pile, for each player) use it; `opponent_chooses` asks a choice among cards.
 pub fn an_opponent(g: &mut dyn Game, controller: PlayerId, source: ObjectId, verb: &'static str, amount: u32) -> Result<Option<PlayerId>, Suspend> {
     let opponents: Vec<PlayerId> = g.state().opponents(controller).collect();
