@@ -1,0 +1,6 @@
+{
+  "name": "Downhill Charge",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "You may sacrifice a Mountain rather than pay this spell's mana cost.\nTarget creature gets +X/+0 until end of turn, where X is the number of Mountains you control."
+}
