@@ -1,0 +1,8 @@
+{
+  "name": "Keeper of Progenitus",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever a player taps a Mountain, Forest, or Plains for mana, that player adds one mana of any type that land produced."
+}

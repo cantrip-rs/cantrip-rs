@@ -1,0 +1,50 @@
+# Keeper of Progenitus: a Forest, a Mountain, a Plains or a Taiga (once, with two of the types) tapped for mana gives one
+# more of the type produced, to whoever tapped it. An Island gives nothing more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Keeper of Progenitus
+Forest
+Taiga
+Island
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Keeper of Progenitus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+? Bot2.Mana = {R}{R}
+[T3 Bot1.Main1]
+Bot1.Hand.Taiga.Play
+Bot1.Battlefield.Taiga.Activate(Ability: {R})
+? Bot1.Mana = {R}{R}
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+? Bot2.Mana = {W}{W}
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+
+[Expect]
+Bot1.Mana = {U}
