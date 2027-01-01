@@ -1,0 +1,12 @@
+{
+  "name": "Breathless Knight",
+  "manaCost": "{1}{W}{B}",
+  "type": "Creature — Spirit Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, lifelink\nWhenever this creature or another creature you control enters, if that creature entered from a graveyard or you cast it from a graveyard, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
