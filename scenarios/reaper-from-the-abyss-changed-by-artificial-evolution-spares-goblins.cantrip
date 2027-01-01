@@ -1,0 +1,62 @@
+# Artificial Evolution makes Reaper from the Abyss's "Demon" read "Goblin", its type line and its "non-Demon" both (CR 612.2):
+# after a creature dies, neither Raging Goblin nor the Reaper, a Goblin now, can be chosen, and nothing is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Reaper from the Abyss
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Raging Goblin
+Memnite
+Shock
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reaper from the Abyss.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Reaper from the Abyss)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Demon)
+Bot1.Modes(Goblin)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Reaper from the Abyss.Subtypes = Goblin
+Bot1.Battlefield.Raging Goblin.Power = 1
