@@ -1,0 +1,40 @@
+# Artificial Evolution makes Roshan's "Assassins" read "Goblins" (CR 612.2).
+
+[Bot1 Deck]
+Black Lotus
+Roshan, Hidden Magister
+Mox Jet
+Memnite
+Mox Sapphire
+Artificial Evolution
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Roshan, Hidden Magister.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Roshan, Hidden Magister)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Goblin)
+
+[Expect]
+Bot1.Battlefield.Memnite.Subtypes = Construct; Goblin
+Bot1.Hand.Memnite.Subtypes = Construct; Goblin
