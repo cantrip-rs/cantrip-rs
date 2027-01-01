@@ -1,0 +1,6 @@
+{
+  "name": "Sixth Sense",
+  "manaCost": "{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has \"Whenever this creature deals combat damage to a player, you may draw a card.\""
+}

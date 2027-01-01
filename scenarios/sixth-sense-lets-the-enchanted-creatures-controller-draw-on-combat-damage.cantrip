@@ -1,0 +1,56 @@
+# Sixth Sense: the enchanted creature has "Whenever this creature deals combat damage to a player, you may draw a card." (CR 113.10).
+# Bot1 puts one on its own Memnite and one on Bot2's: Bot1 draws (and once declines), and Bot2 draws from Bot2's creature.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Sixth Sense
+Sixth Sense
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sixth Sense.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sixth Sense.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Library.Count = 15
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Damage]
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T4 Bot2.Main2]
+? Bot2.Library.Count = 11
+? Bot1.Library.Count = 15
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 18
+Bot1.Library.Count = 14
+Bot2.Library.Count = 11
