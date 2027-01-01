@@ -1753,7 +1753,8 @@ their batch; the discards' own `Discarded` events follow, as every discard's do.
 For staged life costs paid as an instruction resolves, `Game::pay_life_with_permanents` commits the chosen payments, each
 for a permanent, with the destruction of every permanent no payment is made for (Cleansing's lands). A payment whose payer
 has left the game, or which its payer can no longer afford with their other payments, is not made, and its permanent is
-destroyed (CR 118.3, 800.4a). Each payment made has its own resolution-payment receipt (CR 118.11–12). Mixed life and
+destroyed (CR 118.3, 800.4a). `Game::pay_life_or_sacrifice` is the same with the unpaid-for permanents sacrificed
+(Killing Wave's creatures). Each payment made has its own resolution-payment receipt (CR 118.11–12). Mixed life and
 zone replacements keep one pending proposal and applied lineage per occurrence; each replacement step is followed by an
 APNAP recheck (CR 101.4c–d, 616.1). When a player has choices on multiple occurrences, the full-width occurrence-order
 question names the relevant life amount or object without revealing a hidden card. A merged token's physical card component
@@ -1963,7 +1964,7 @@ that collects them was the other way, and can't be had: a verb returns what it d
 the card reads after it would be the game before it.
 
 `replace::event` is the scope an event is carried out in: the outermost verb of the event opens one (`ops::change_life_as`,
-`lose_life_together`, `pay_life_with_permanents`, `together`, `move_together`, `create_tokens_onto`,
+`lose_life_together`, `pay_life_with_permanents`, `pay_life_or_sacrifice`, `together`, `move_together`, `create_tokens_onto`,
 `damage_batch`), what its effects have left to do is kept there (`replace::Afterward` on `Game::afterward`), and it is done as the
 scope closes. So the parts of one instruction wait for one another whatever they are (`together`'s damage, discards and changes of
 life), and an event made in the middle of another - a life payment as a permanent enters (CR 614.12a) - is its own, done whole. The

@@ -685,7 +685,7 @@ Each choice carries a semantic `Label`, the real `Objects` involved (empty for a
 large native ordinals are not rounded by JavaScript or narrowed by a client. The engine rejects malformed or unoffered
 keys. The prompt is asked again after each operation, with the still-legal choices; its first choice is the default.
 Simultaneous event order (protocol 236, CR 101.4c, 616.1): when one instruction's life changes and zone changes are
-replaced together (`Game::pay_life_with_permanents`: Cleansing) and a player has replacement choices to make for more
+replaced together (`Game::pay_life_with_permanents`: Cleansing; `Game::pay_life_or_sacrifice`: Killing Wave) and a player has replacement choices to make for more
 than one of those events, the engine asks which event's choice they make next with a `ChooseReplacementPromptMessage`
 whose `OccurrenceOrder` is true. Its `Sources`, `SourceNames` and `Hints` name the events, not replacement effects: an
 object event's source is the object, or `ViewHandle.None` and "Hidden object N" where the seat may not look into its

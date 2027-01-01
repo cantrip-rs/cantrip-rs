@@ -3002,6 +3002,11 @@ pub trait Game: Query {
     /// game (CR 800.4a), or that its payer can't pay together with their earlier payments here (CR 118.3), is not made,
     /// and its permanent is destroyed. The caller asks the choices in APNAP order before this call.
     fn pay_life_with_permanents(&mut self, source: ObjectId, permanents: &[ObjectId], payments: &[(PlayerId, u32, ObjectId)]);
+    /// "For each [of `permanents`], its controller sacrifices it unless they pay [life]" (Killing Wave): as
+    /// `pay_life_with_permanents`, each permanent no payment is made for sacrificed by the player named with it rather than
+    /// destroyed (CR 701.21a), judged as `sacrifice_each` judges it: one that can't be sacrificed stays. The payments and the
+    /// sacrifices are one event, so a permanent sacrificed in it doesn't see the life lost (CR 603.10).
+    fn pay_life_or_sacrifice(&mut self, source: ObjectId, permanents: &[(PlayerId, ObjectId)], payments: &[(PlayerId, u32, ObjectId)]);
 
     /// `player` loses life (CR 119.3): none, if a static ability says they can't (CR 119.8) or their life total can't change
     /// (CR 119.7). An `amount` of none or fewer loses none and gains none (CR 107.1b: "loses life equal to its power" with a

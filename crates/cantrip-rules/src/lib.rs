@@ -5747,6 +5747,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::pay_life_with_permanents(self, source, permanents, payments)
     }
 
+    fn pay_life_or_sacrifice(&mut self, source: ObjectId, permanents: &[(PlayerId, ObjectId)], payments: &[(PlayerId, u32, ObjectId)]) {
+        ops::pay_life_or_sacrifice(self, source, permanents, payments)
+    }
+
     fn lose_life(&mut self, player: PlayerId, amount: i32) {
         // CR 107.1b: an amount that works out below zero is zero - no life lost, and none gained.
         if amount > 0 {

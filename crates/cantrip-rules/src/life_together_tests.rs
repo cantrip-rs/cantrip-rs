@@ -1649,6 +1649,31 @@ fn life_cost_and_destroy_are_one_instruction() {
     assert!(c.obj(land).became.is_some());
 }
 
+/// CR 101.4, 118.3, 701.21a: the payments and the sacrifices of the permanents without one are one event - the observer sees no
+/// land as its controller loses the life - a payment that can't also be afforded is not made, and a permanent its player
+/// doesn't control is not sacrificed.
+#[test]
+fn life_cost_and_sacrifice_are_one_instruction() {
+    use cantrip_api::Game as _;
+    let table = Box::leak(Box::new(CardTable::new([&LAND_PAYMENT_OBSERVER, &LAND_PAYMENT_LAND])));
+    let mut g = Game::new(table, &Setup { decks: vec![Vec::new(); 2], ..Default::default() });
+    let mut enter = |def: &'static CardDef| {
+        let id = g.state.push_obj(Obj::new(table.id_of(def), YOU, Zone::BATTLEFIELD));
+        g.state.zone_push(Zone::BATTLEFIELD, id);
+        id
+    };
+    let (watcher, other) = (enter(&LAND_PAYMENT_OBSERVER), enter(&LAND_PAYMENT_OBSERVER));
+    let (unpaid, unaffordable) = (enter(&LAND_PAYMENT_LAND), enter(&LAND_PAYMENT_LAND));
+    g.state.update_player(YOU, |p| p.life = 1);
+    g.state.see_statics();
+    let mut c = cx(&mut g);
+    let not_theirs = PlayerId(1);
+    c.pay_life_or_sacrifice(unpaid, &[(YOU, watcher), (not_theirs, other), (YOU, unpaid), (YOU, unaffordable)], &[(YOU, 1, watcher), (YOU, 1, unaffordable)]);
+    assert_eq!(c.state().player(YOU).life, 0);
+    assert!(c.obj(unpaid).became.is_some() && c.obj(unaffordable).became.is_some());
+    assert!([watcher, other].iter().all(|&id| c.obj(id).zone == Zone::BATTLEFIELD));
+}
+
 /// CR 118.3: a payment its payer can't make together with their earlier ones is not made, and only its permanent is
 /// destroyed; the payments they can make are made.
 #[test]

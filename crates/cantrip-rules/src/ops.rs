@@ -7828,10 +7828,30 @@ fn life_together(cx: &mut Cx, life: &[LifePart]) -> i32 {
 /// land unless any player pays 1 life". A payment is made only by a payer still in the game (CR 800.4a) who can pay it
 /// together with their earlier payments here (CR 118.3, 119.4); one that can't be made leaves its permanent unpaid for.
 pub fn pay_life_with_permanents(cx: &mut Cx, source: ObjectId, permanents: &[ObjectId], payments: &[(PlayerId, u32, ObjectId)]) {
-    replace::event(cx, |cx| cx.one_event(|cx| pay_life_with_permanents_at_once(cx, source, permanents, payments)));
+    pay_life_while_the_unpaid_move(cx, source, payments, |cx, paid| {
+        permanents.iter().copied()
+            .filter(|&id| !paid(id) && cx.can_destroy(id))
+            .map(|id| Moving { reason: Some(ZoneReason::Destroy), ..Moving::to(id, Zone::graveyard(cx.s().obj(id).owner)) })
+            .collect()
+    });
 }
 
-fn pay_life_with_permanents_at_once(cx: &mut Cx, source: ObjectId, permanents: &[ObjectId], payments: &[(PlayerId, u32, ObjectId)]) {
+/// `pay_life_with_permanents` where each permanent no payment is made for is sacrificed (CR 701.21a) by the player named with it,
+/// judged as `sacrifice_each` judges it: Killing Wave's "for each creature, its controller sacrifices it unless they pay X life".
+pub fn pay_life_or_sacrifice(cx: &mut Cx, source: ObjectId, permanents: &[(PlayerId, ObjectId)], payments: &[(PlayerId, u32, ObjectId)]) {
+    pay_life_while_the_unpaid_move(cx, source, payments, |cx, paid| {
+        let unpaid: Vec<(PlayerId, ObjectId)> = permanents.iter().copied().filter(|&(_, id)| !paid(id)).collect();
+        sacrifice_moves(cx, &unpaid)
+    });
+}
+
+/// The life costs of `pay_life_with_permanents` and, at once with them, the moves `unpaid` makes of the permanents no payment
+/// is made for (it is told which have one).
+fn pay_life_while_the_unpaid_move(cx: &mut Cx, source: ObjectId, payments: &[(PlayerId, u32, ObjectId)], unpaid: impl FnOnce(&Cx, &dyn Fn(ObjectId) -> bool) -> Vec<Moving>) {
+    replace::event(cx, |cx| cx.one_event(|cx| pay_life_while_the_unpaid_move_at_once(cx, source, payments, unpaid)));
+}
+
+fn pay_life_while_the_unpaid_move_at_once(cx: &mut Cx, source: ObjectId, payments: &[(PlayerId, u32, ObjectId)], unpaid: impl FnOnce(&Cx, &dyn Fn(ObjectId) -> bool) -> Vec<Moving>) {
     let mut left: Vec<(PlayerId, u32)> = Vec::new();
     let mut made = Vec::with_capacity(payments.len());
     for &(payer, amount, permanent) in payments {
@@ -7856,10 +7876,7 @@ fn pay_life_with_permanents_at_once(cx: &mut Cx, source: ObjectId, permanents: &
         cx.record(Event::ResolutionPaymentBegan { payment, source, payer, resolving });
     }
     let life: Vec<_> = made.iter().filter(|&&(_, n, _)| n != 0).map(|&(player, n, _)| LifePart { player, amount: -i64::from(n), paid: true, by: None }).collect();
-    let moves: Vec<_> = permanents.iter().copied()
-        .filter(|&id| !made.iter().any(|&(_, _, paid)| paid == id) && cx.can_destroy(id))
-        .map(|id| Moving { reason: Some(ZoneReason::Destroy), ..Moving::to(id, Zone::graveyard(cx.s().obj(id).owner)) })
-        .collect();
+    let moves = unpaid(cx, &|id| made.iter().any(|&(_, _, paid)| paid == id));
     if moves.is_empty() {
         life_together(cx, &life);
     } else {
