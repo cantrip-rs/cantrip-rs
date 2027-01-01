@@ -3301,6 +3301,9 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     note_statics(cx, id);
     cx.st().zone_push(Zone::BATTLEFIELD, id);
     if arrival != Arrival::Judged {
+        for given in becomes.iter().map(|b| b.what.keywords).chain([keywords]) {
+            never_gains_banned(cx, id, given);
+        }
         emblem_as_it_arrives(cx, entering, id);
         crate::day_night::as_it_arrives(cx, entering);
         copy_effects_trigger(cx, entering, id);
@@ -4184,6 +4187,27 @@ fn enter_as(cx: &mut Cx, id: ObjectId, b: Becomes) {
         {
             cx.st().see_statics();
         }
+    }
+}
+
+/// CR 113.11: of the keywords `given` that the effect putting `id` onto the battlefield says it has (`enter_as`), or that a replacement
+/// effect has it enter with (`Entering::keywords`: a kicked Faerie Squadron's flying), those something there
+/// says it can't have are a part of that effect that doesn't apply, now or once the ban has ended - as `Cx::add_effect` has it of an
+/// effect on a permanent already there. Judged once it has arrived as all it is, so as a creature where the effect makes it one.
+fn never_gains_banned(cx: &mut Cx, id: ObjectId, given: Keywords) {
+    if given.0 == 0 {
+        return;
+    }
+    let banned = layers::banned_keywords(cx.cards(), cx.s(), &cx.g.log, id);
+    if given.0 & banned.0 == 0 {
+        return;
+    }
+    // The newest on it: what its spell carried along with it is older, and had begun before (CR 400.7a).
+    let Some(at) = cx.s().effects.iter().rposition(|e| e.affected == id && e.kind == EffectKind::AddKeywords(given)) else { return };
+    let effect = cx.s().effects[at];
+    match Keywords(given.0 & !banned.0) {
+        Keywords(0) => cx.st().effects_retain(|e| *e != effect),
+        left => cx.st().effect_set(at, ContinuousEffect { kind: EffectKind::AddKeywords(left), ..effect }),
     }
 }
 
