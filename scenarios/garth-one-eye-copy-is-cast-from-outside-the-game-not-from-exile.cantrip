@@ -1,0 +1,42 @@
+# Garth One-Eye creates the copy outside the game (CR 707.13), and it is cast from there: Faldorn, Dread Wolf Herald, who makes a Wolf
+# whenever Bot1 casts a spell from exile, makes none for the Black Lotus. The copy becomes a token, and none is left outside the game.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Garth One-Eye
+Faldorn, Dread Wolf Herald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Garth One-Eye.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Faldorn, Dread Wolf Herald.Cast
+Bot1.Battlefield.Garth One-Eye.Activate
+Bot1.Name(Black Lotus)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Mox Ruby; Mox Emerald; Garth One-Eye; Faldorn, Dread Wolf Herald; Black Lotus
+Bot1.Battlefield.Black Lotus.Token = true
+Bot1.Sideboard.Count = 0

@@ -10,7 +10,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let exiled = g.exile_all(&targets::legal_objects(g, item));
     g.end_sentence();
     let in_exile: Vec<ObjectId> = exiled.into_iter().filter(|&card| g.obj(card).zone.is(ZoneKind::Exile)).collect();
-    let copies: Vec<ObjectId> = in_exile.into_iter().filter_map(|card| g.create_copy_in_exile(card, you)).collect();
+    let copies: Vec<ObjectId> = in_exile.into_iter().filter_map(|card| g.create_copy(card, you)).collect();
     g.end_sentence();
     cast_if_able(g, you, item.object, copies)?;
     g.end_sentence();

@@ -795,7 +795,7 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   is `cantrip_mechanics::your_turn`.
 - **Spells**: copies of permanent spells become tokens (CR 707.10f), `Event::Copied` (magecraft); a spell that resolved
   (a copy too) is `Event::Resolved` with `AbilityRef::spell(card)` in the history (paradigm's "the first time a spell you
-  control with this spell's name has resolved"); `Game::create_copy_in_exile` makes a copy of an object, gone or not (CR 707.12); abilities a static grants
+  control with this spell's name has resolved"); `Game::create_copy` makes a copy of an object, gone or not, in the zone it is or last was in, to be cast from there (CR 707.12); abilities a static grants
   to a spell on the stack are seen by the cast-trigger scan; `Game::play_land_during_resolution`; `mechanics::hideaway`.
 - **Mana**: an `{X}` in a mana ability's cost is announced and read as `Obj::x` of its source; an `any_color` ability with
   no color to choose is still offered and adds nothing (CR 106.5).

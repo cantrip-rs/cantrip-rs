@@ -157,10 +157,10 @@ fn no_emblem_or_copy_of_a_card_is_created_for_a_player_who_has_left() {
     let mut cx = cx(&mut g);
     let objects = cx.s().objects.len();
     assert_eq!(cantrip_api::Game::create_emblem(&mut cx, rock, P3), None);
-    assert_eq!(cantrip_api::Game::create_copy_in_exile(&mut cx, card, P3), None);
+    assert_eq!(cantrip_api::Game::create_copy(&mut cx, card, P3), None);
     assert_eq!(cx.s().objects.len(), objects);
     assert!(cantrip_api::Game::create_emblem(&mut cx, rock, P1).is_some());
-    assert!(cantrip_api::Game::create_copy_in_exile(&mut cx, card, P1).is_some());
+    assert!(cantrip_api::Game::create_copy(&mut cx, card, P1).is_some());
 }
 
 /// CR 104.3a, 800.4a-b: P3 concedes at the question the second of two cards asks as they are put onto the battlefield

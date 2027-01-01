@@ -3465,15 +3465,21 @@ pub trait Game: Query {
     /// answers of the caller's choosing (`CastTrial`): its caster may give it up there, whatever the terms (`CastTerms::if_able`).
     /// Word of Command's search of whether its card can be played asks it (docs/rules-exceptions.md, RX-13).
     fn cast_trial(&self, card: ObjectId, terms: CastTerms) -> Box<dyn CastTrial>;
-    /// Creates a copy of an object in exile, owned and controlled by `player` (CR 707.12, 702.192a: "create a copy of this
+    /// Creates a copy of an object in the zone it is in, owned and controlled by `player`, who is to cast it (CR 707.12: "copy it. You may
+    /// cast the copy"), and returns it: one of a card in exile is cast from exile, one of a card in a hand from that hand. `of` may have left
+    /// the zone it was in: the copy is of it as it last existed, made where it was (CR 608.2h). The copy is a copy of a card, which ceases
+    /// to exist as a state-based action unless it is cast (CR 707.10a, 704.5e). None for a player who has left the game, who would own it
+    /// (CR 800.4d).
+    fn create_copy(&mut self, of: ObjectId, player: PlayerId) -> Option<ObjectId>;
+    /// `create_copy` for a text that names exile, wherever the object is: creates a copy of an object in exile, owned and controlled by `player` (CR 707.12, 702.192a: "create a copy of this
     /// object in exile"), and returns it. `of` may have left the zone it was in, a spell that has resolved: the copy is of it
     /// as it last existed (CR 608.2h). The copy is a copy of a card, which ceases to exist as a state-based action unless it
     /// is cast (CR 707.10a, 704.5e). None for a player who has left the game, who would own it (CR 800.4d).
     fn create_copy_in_exile(&mut self, of: ObjectId, player: PlayerId) -> Option<ObjectId>;
 
-    /// "Create a copy of the card with the noted name" (CR 707.12): `create_copy_in_exile` for a card known by its name alone, with the
-    /// values printed on it.
-    fn create_copy_of_card_in_exile(&mut self, card: CardId, player: PlayerId) -> Option<ObjectId>;
+    /// "Create a copy of the card with [a name]" (CR 707.13, 707.14): `create_copy` for a card known by its name alone, with the values
+    /// printed on it, made in `player`'s zone of `kind`; outside the game is their `ZoneKind::Sideboard` (CR 400.11).
+    fn create_copy_of_card(&mut self, card: CardId, player: PlayerId, kind: ZoneKind) -> Option<ObjectId>;
     /// Each way the resolving effect's controller could cast `card` now (CR 608.2g), the faces it offers judged one at a time
     /// (CR 709.3a, 716.3a): a split card's halves, an aftermath half only from a graveyard (CR 702.127a); an Adventurer or omen card as itself
     /// and as its Adventure or Omen; a modal double-faced card's two faces. A fused cast of a fuse card in a hand (CR 702.102a,

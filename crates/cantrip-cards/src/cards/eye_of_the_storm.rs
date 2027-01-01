@@ -26,7 +26,7 @@ fn exile_it_and_copy_the_storm(g: &mut dyn Game, item: &StackItem) -> Result<(),
         .into_iter()
         .filter(|&card| g.chars(card).is(CardType::Instant) || g.chars(card).is(CardType::Sorcery))
         .collect();
-    let copies: Vec<ObjectId> = cards.into_iter().filter_map(|card| g.create_copy_in_exile(card, caster)).collect();
+    let copies: Vec<ObjectId> = cards.into_iter().filter_map(|card| g.create_copy(card, caster)).collect();
     g.end_sentence();
     choose::cast_any_number_free(g, caster, item.object, &copies)
 }

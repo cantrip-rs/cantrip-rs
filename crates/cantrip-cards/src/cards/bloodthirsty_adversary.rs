@@ -31,7 +31,7 @@ fn counters_then_copies(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     g.end_sentence();
     let cards = targets::legal_objects(g, item);
     let exiled = g.exile_all(&cards);
-    let copies: Vec<ObjectId> = exiled.into_iter().filter_map(|card| g.create_copy_in_exile(card, item.controller)).collect();
+    let copies: Vec<ObjectId> = exiled.into_iter().filter_map(|card| g.create_copy(card, item.controller)).collect();
     choose::cast_any_number_free(g, item.controller, item.object, &copies)
 }
 

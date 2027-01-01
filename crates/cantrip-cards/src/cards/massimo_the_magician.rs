@@ -45,7 +45,7 @@ fn cast_a_copy_of_the_exiled_card(g: &mut dyn Game, item: &StackItem) -> Result<
     if let [card] = exiled[..] {
         return copy::may_cast_a_copy_without_paying(g, item.controller, card);
     }
-    let copies: Vec<ObjectId> = exiled.into_iter().filter_map(|card| g.create_copy_in_exile(card, item.controller)).collect();
+    let copies: Vec<ObjectId> = exiled.into_iter().filter_map(|card| g.create_copy(card, item.controller)).collect();
     choose::cast_any_number_free(g, item.controller, item.object, &copies)
 }
 

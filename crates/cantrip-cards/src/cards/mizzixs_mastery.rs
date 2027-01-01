@@ -16,7 +16,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     };
     let exiled = g.exile_all(&cards);
     g.end_sentence();
-    let copies: Vec<ObjectId> = exiled.into_iter().filter_map(|card| g.create_copy_in_exile(card, item.controller)).collect();
+    let copies: Vec<ObjectId> = exiled.into_iter().filter_map(|card| g.create_copy(card, item.controller)).collect();
     choose::cast_any_number_free(g, item.controller, item.object, &copies)?;
     g.end_sentence();
     g.exile(item.object);

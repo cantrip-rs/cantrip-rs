@@ -331,11 +331,10 @@ pub fn exile_first_target_creature_card_and_create_token_copy_except_its_a(
     exile_and_create_token_copy(g, item, card, values)
 }
 
-/// "Create a copy of [an object] in exile. You may cast the copy without paying its mana cost" (CR 707.12, 118.9, 608.2g): the
-/// copy is of `of` as it last existed, wherever it is now, owned by `player`. It is cast while the effect resolves, whatever its
+/// "Copy [an object]. You may cast the copy without paying its mana cost" (CR 707.12, 118.9, 608.2g): the copy is made where `of` is, and
+/// is of it as it last existed (`Game::create_copy`), owned by `player`. It is cast while the effect resolves, whatever its
 /// timing (CR 608.2g), if it has a legal target and `player` says yes; one that is not cast, because it could not be or was not
-/// wanted, stays in exile, where it ceases to exist (CR 707.10a, 704.5e). Paradigm's recurring copy and Shiko, Paragon of the Way
-/// print it.
+/// wanted, stays where it is and ceases to exist (CR 707.10a, 704.5e). Shiko, Paragon of the Way and Spellweaver Helix print it.
 pub fn may_cast_a_copy_without_paying(g: &mut dyn Game, player: PlayerId, of: ObjectId) -> Result<(), Suspend> {
     casts_a_copy_without_paying(g, player, of).map(|_| ())
 }
@@ -343,9 +342,18 @@ pub fn may_cast_a_copy_without_paying(g: &mut dyn Game, player: PlayerId, of: Ob
 /// `may_cast_a_copy_without_paying`, saying whether the copy was cast, for an "if you do" (CR 608.2c): false when it could not be
 /// cast, was declined or the player gave the cast up (CR 734.1). Soundwave, Sonic Spy prints it.
 pub fn casts_a_copy_without_paying(g: &mut dyn Game, player: PlayerId, of: ObjectId) -> Result<bool, Suspend> {
-    match g.create_copy_in_exile(of, player) {
+    match g.create_copy(of, player) {
         Some(copy) => casts_this_copy_without_paying(g, player, copy),
         None => Ok(false),
+    }
+}
+
+/// "Create a copy of this object in exile. You may cast the copy without paying its mana cost" (CR 707.12, 702.192a):
+/// `may_cast_a_copy_without_paying` for a text that names exile, whatever zone the object is in. Paradigm prints it.
+pub(crate) fn may_cast_a_copy_in_exile_without_paying(g: &mut dyn Game, player: PlayerId, of: ObjectId) -> Result<(), Suspend> {
+    match g.create_copy_in_exile(of, player) {
+        Some(copy) => casts_this_copy_without_paying(g, player, copy).map(|_| ()),
+        None => Ok(()),
     }
 }
 
@@ -353,7 +361,7 @@ pub fn casts_a_copy_without_paying(g: &mut dyn Game, player: PlayerId, of: Objec
 /// `may_cast_a_copy_without_paying` for a card known by its name alone, wherever a card of that name is, if anywhere. Magar of the
 /// Magic Strings prints it.
 pub fn may_cast_a_copy_of_card_without_paying(g: &mut dyn Game, player: PlayerId, card: CardId) -> Result<(), Suspend> {
-    match g.create_copy_of_card_in_exile(card, player) {
+    match g.create_copy_of_card(card, player, ZoneKind::Exile) {
         Some(copy) => casts_this_copy_without_paying(g, player, copy).map(|_| ()),
         None => Ok(()),
     }
@@ -382,48 +390,44 @@ pub fn exile_first_target_and_may_cast_a_copy_without_paying(g: &mut dyn Game, i
 /// ability resolves; one not cast ceases to exist (CR 704.5e). Arcane Bombardment and Wizard's Spellbook print it.
 pub fn cast_copies_of_the_cards_exiled_with(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let copies: Vec<ObjectId> = g.exiled_with(g.linked(item)).into_iter().filter_map(|card| g.create_copy_in_exile(card, you)).collect();
+    let copies: Vec<ObjectId> = g.exiled_with(g.linked(item)).into_iter().filter_map(|card| g.create_copy(card, you)).collect();
     crate::choose::cast_any_number_free(g, you, item.object, &copies)
 }
 
 /// "Copy it. You may cast the copy" (CR 707.12, 608.2g): `may_cast_a_copy_without_paying` with every cost paid (CR 601.2f-h), its mana
 /// cost or an alternative cost it has, and an {X} chosen as it is cast. It is cast as the effect resolves or not at all; a copy not
-/// cast ceases to exist in exile (CR 707.10a, 704.5e). Whether the copy was cast comes back, for an "if you do" (CR 608.2c): false
+/// cast ceases to exist (CR 707.10a, 704.5e). Whether the copy was cast comes back, for an "if you do" (CR 608.2c): false
 /// when it could not be cast, was declined or the player gave the cast up (CR 734.1). Founding the Third Path's chapter III, Q,
 /// Stacking the Deck and Kaervek, the Punisher print it.
 pub fn may_cast_a_copy_paying_costs(g: &mut dyn Game, player: PlayerId, of: ObjectId) -> Result<bool, Suspend> {
-    may_cast_a_copy_with(g, player, of, None)
+    may_cast_a_copy_with(g, player, of, CastTerms::default())
 }
 
-/// `may_cast_a_copy_paying_costs` of the copy in exile itself, `copy` (`Game::create_copy_in_exile`): "You may cast the copy". Garth
-/// One-Eye asks it of a copy of a card known by its name alone (`Game::create_copy_of_card_in_exile`).
-pub fn may_cast_this_copy_paying_costs(g: &mut dyn Game, player: PlayerId, copy: ObjectId) -> Result<bool, Suspend> {
-    may_cast_this_copy_with(g, player, copy, None)
-}
-
-/// "Copy it. You may cast the copy by paying `cost` rather than paying its mana cost" (CR 707.12, 118.9, 608.2g):
-/// `may_cast_a_copy_paying_costs` with `cost` for its mana cost, so no other alternative cost may be paid (CR 118.9a) and an {X} in
-/// the mana cost is 0 (CR 107.3b); additional costs are still paid. Wizard's Spellbook ({1}) and Blue Mage's Cane ({3}) print it.
-pub fn may_cast_a_copy_for(g: &mut dyn Game, player: PlayerId, of: ObjectId, cost: ManaCost) -> Result<bool, Suspend> {
-    may_cast_a_copy_with(g, player, of, Some(cost))
-}
-
-fn may_cast_a_copy_with(g: &mut dyn Game, player: PlayerId, of: ObjectId, instead: Option<ManaCost>) -> Result<bool, Suspend> {
-    match g.create_copy_in_exile(of, player) {
-        Some(copy) => may_cast_this_copy_with(g, player, copy, instead),
-        None => Ok(false),
-    }
-}
-
-fn may_cast_this_copy_with(g: &mut dyn Game, player: PlayerId, copy: ObjectId, instead: Option<ManaCost>) -> Result<bool, Suspend> {
+/// `may_cast_a_copy_paying_costs` of the copy itself, `copy`, on `terms` of the card's own: "You may cast the copy". Garth One-Eye asks it
+/// of a copy of a card known by its name alone (`Game::create_copy_of_card`), God-Eternal Kefnet of one that "costs {2} less to cast".
+pub fn may_cast_this_copy(g: &mut dyn Game, player: PlayerId, copy: ObjectId, terms: CastTerms) -> Result<bool, Suspend> {
     // Its costs paid, X announced: a ban some X lifts lets it be begun (CR 601.3a).
-    let terms = CastTerms { instead, caster: Some(player), ..CastTerms::default() };
+    let terms = CastTerms { caster: Some(player), ..terms };
     if !g.cast_ways_during_resolution_as(copy, terms).is_empty() && g.ask(player, RequestKind::May { source: copy, purpose: Purpose::Cast })? == Answer::Yes {
         let ways = g.cast_ways_during_resolution_as(copy, terms);
         let way = crate::choose::cast_way(g, player, copy, ways)?.map(|w| w.way);
         return g.cast_during_resolution_as(copy, CastTerms { way, ..terms });
     }
     Ok(false)
+}
+
+/// "Copy it. You may cast the copy by paying `cost` rather than paying its mana cost" (CR 707.12, 118.9, 608.2g):
+/// `may_cast_a_copy_paying_costs` with `cost` for its mana cost, so no other alternative cost may be paid (CR 118.9a) and an {X} in
+/// the mana cost is 0 (CR 107.3b); additional costs are still paid. Wizard's Spellbook ({1}) and Blue Mage's Cane ({3}) print it.
+pub fn may_cast_a_copy_for(g: &mut dyn Game, player: PlayerId, of: ObjectId, cost: ManaCost) -> Result<bool, Suspend> {
+    may_cast_a_copy_with(g, player, of, CastTerms { instead: Some(cost), ..CastTerms::default() })
+}
+
+fn may_cast_a_copy_with(g: &mut dyn Game, player: PlayerId, of: ObjectId, terms: CastTerms) -> Result<bool, Suspend> {
+    match g.create_copy(of, player) {
+        Some(copy) => may_cast_this_copy(g, player, copy, terms),
+        None => Ok(false),
+    }
 }
 
 const COPY_THE_EXILED_CARD: Question = Question::new("Copy", "copy the exiled card?", "If you do, you may then cast the copy without paying its mana cost", "Copy it", "Don't copy");
@@ -439,7 +443,7 @@ pub fn copy_the_exiled_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     if exiled.is_empty() || !crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&COPY_THE_EXILED_CARD))? {
         return Ok(());
     }
-    let copies: Vec<ObjectId> = exiled.into_iter().filter_map(|card| g.create_copy_in_exile(card, item.controller)).collect();
+    let copies: Vec<ObjectId> = exiled.into_iter().filter_map(|card| g.create_copy(card, item.controller)).collect();
     crate::choose::cast_any_number_free(g, item.controller, item.object, &copies)
 }
 

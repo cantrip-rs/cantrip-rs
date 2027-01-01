@@ -6242,12 +6242,16 @@ impl cantrip_api::Game for Cx<'_> {
         Box::new(speculate::cast_trial(self, card, terms))
     }
 
+    fn create_copy(&mut self, of: ObjectId, player: PlayerId) -> Option<ObjectId> {
+        ops::copy_card(self, of, player)
+    }
+
     fn create_copy_in_exile(&mut self, of: ObjectId, player: PlayerId) -> Option<ObjectId> {
         ops::copy_card_into(self, of, player, Zone::exile(player))
     }
 
-    fn create_copy_of_card_in_exile(&mut self, card: CardId, player: PlayerId) -> Option<ObjectId> {
-        ops::copy_values_into(self, Copiable::of(card), player, Zone::exile(player))
+    fn create_copy_of_card(&mut self, card: CardId, player: PlayerId, kind: ZoneKind) -> Option<ObjectId> {
+        ops::copy_values_into(self, Copiable::of(card), player, Zone::new(kind, player))
     }
 
     fn allow_play(&mut self, card: ObjectId, player: PlayerId, grant: PlayGrant) {

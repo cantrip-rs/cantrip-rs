@@ -5656,11 +5656,14 @@ fn each_token_entry(
     Ok(arriving)
 }
 
-/// A copy of a card (CR 707.12) in the zone the card is in, owned and controlled by `controller`, who is to cast it: a
-/// card_copy object, not a card, which ceases to exist anywhere but the stack it was cast onto and where it began. None for
-/// a player who has left the game (CR 800.4d).
+/// A copy of a card (CR 707.12) in the zone the card is in - or was last in, if it has left it (CR 608.2h) - owned and controlled by
+/// `controller`, who is to cast it: a card_copy object, not a card, which ceases to exist anywhere but the stack it was cast
+/// onto and where it began. None for a player who has left the game (CR 800.4d). Exile is one zone, which the state keeps by owner.
 pub fn copy_card(cx: &mut Cx, card: ObjectId, controller: PlayerId) -> Option<ObjectId> {
-    let zone = cx.s().obj(card).zone;
+    let zone = match cx.s().obj(card).zone {
+        exile if exile.is(ZoneKind::Exile) => Zone::exile(controller),
+        zone => zone,
+    };
     copy_card_into(cx, card, controller, zone)
 }
 

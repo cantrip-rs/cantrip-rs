@@ -13,9 +13,9 @@ static NAMES: [&CardDef; 6] = [
 ];
 
 /// "Choose a card name that hasn't been chosen from among [six]. Create a copy of the card with the chosen name. You may cast the copy."
-/// (CR 201.4, 707.12, 608.2d, 608.2g): the name is chosen as the ability resolves, one this Garth has not had chosen for it, whoever
+/// (CR 201.4, 707.13, 608.2d, 608.2g): the name is chosen as the ability resolves, one this Garth has not had chosen for it, whoever
 /// controlled it then and whether or not the copy was cast; a new Garth begins anew (CR 400.7). With all six chosen there is no name to
-/// choose and nothing to copy (CR 101.3). The copy is cast as this resolves, its costs paid, a creature or an artifact becoming a token
+/// choose and nothing to copy (CR 101.3). The copy is created and cast from outside the game (CR 707.13) as this resolves, its costs paid, a creature or an artifact becoming a token
 /// (CR 707.10f), or ceases to exist (CR 707.10a).
 fn choose_a_name_and_may_cast_a_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let garth = g.linked(item);
@@ -28,8 +28,8 @@ fn choose_a_name_and_may_cast_a_copy(g: &mut dyn Game, item: &StackItem) -> Resu
     let Some(&name) = left.get(picked as usize) else { return Ok(()) };
     g.remember_another_chosen_name(garth, name);
     g.end_sentence();
-    if let Some(copy) = g.create_copy_of_card_in_exile(name, item.controller) {
-        copy::may_cast_this_copy_paying_costs(g, item.controller, copy)?;
+    if let Some(copy) = g.create_copy_of_card(name, item.controller, ZoneKind::Sideboard) {
+        copy::may_cast_this_copy(g, item.controller, copy, CastTerms::default())?;
     }
     Ok(())
 }

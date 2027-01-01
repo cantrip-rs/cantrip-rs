@@ -44,7 +44,7 @@ pub const SPELL_ABILITY: Effect = spell_ability;
 /// leave it in exile, where it ceases to exist (CR 707.10a); a cast given up the same. A cast copy ceases to exist as it
 /// leaves the stack.
 fn cast_a_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    crate::copy::may_cast_a_copy_without_paying(g, item.controller, item.object)
+    crate::copy::may_cast_a_copy_in_exile_without_paying(g, item.controller, item.object)
 }
 
 pub const TRIGGER: AbilityDef = delayed_trigger(
