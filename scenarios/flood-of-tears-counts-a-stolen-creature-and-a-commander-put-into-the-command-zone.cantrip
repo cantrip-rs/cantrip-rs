@@ -1,0 +1,62 @@
+# Exactly four nontoken permanents Bot1 controls are returned: its commander, which goes to the command zone instead and counts
+# (the ruling, 2019-07-12), Bot2's Memnite, which Bot1 controls and which goes to Bot2's hand (CR 400.3), Control Magic and a Mox.
+# So Bot1 may put a permanent card from its hand onto the battlefield.
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot1 Deck]
+Flood of Tears
+Black Lotus
+Black Lotus
+Control Magic
+Mox Sapphire
+Plains
+Island
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Flood of Tears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Mox Sapphire)
+? Bot1.Command = Isamaru, Hound of Konda
+? Bot2.Hand.Memnite.Power = 1
+[Expect]
+Bot1.Battlefield = Island; Island; Mox Sapphire; Plains
+Bot2.Battlefield.Count = 0
