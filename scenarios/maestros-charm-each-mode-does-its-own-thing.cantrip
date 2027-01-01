@@ -1,0 +1,69 @@
+# Maestros Charm, each mode once. Turn 1: of the top five cards Ornithopter goes to hand and the other four to the
+# graveyard. Turn 3: Bot2 loses 3 and Bot1 gains 3. Turn 5: 5 damage kills Bot2's Hill Giant.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Maestros Charm
+Maestros Charm
+Maestros Charm
+Island
+Memnite
+Ornithopter
+Forest
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Maestros Charm.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter | Memnite; Forest; Mountain; Swamp)
+? Bot1.Graveyard = Maestros Charm; Swamp; Mountain; Forest; Memnite
+? Bot2.Graveyard.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Maestros Charm.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Maestros Charm.Cast
+Bot1.Modes(3)
+Bot1.Target(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot2.Battlefield = Memnite; Mox Ruby

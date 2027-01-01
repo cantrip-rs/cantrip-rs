@@ -1,0 +1,6 @@
+{
+  "name": "Maestros Charm",
+  "manaCost": "{U}{B}{R}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Look at the top five cards of your library. Put one of those cards into your hand and the rest into your graveyard.\n• Each opponent loses 3 life and you gain 3 life.\n• Maestros Charm deals 5 damage to target creature or planeswalker."
+}
