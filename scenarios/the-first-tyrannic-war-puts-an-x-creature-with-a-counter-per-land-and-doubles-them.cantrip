@@ -1,0 +1,48 @@
+# The First Tyrannic War's first chapter puts Walking Ballista, whose cost has {X}, onto the battlefield with a +1/+1 counter
+# for each of its controller's two lands. The second and third chapters each double the counters: 2, 4, 8.
+
+[Bot1 Deck]
+The First Tyrannic War
+Walking Ballista
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The First Tyrannic War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Walking Ballista)
+Bot1.Replace(for each land)
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 4
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 8
+Bot1.Graveyard = The First Tyrannic War; Black Lotus

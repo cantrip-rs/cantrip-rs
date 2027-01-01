@@ -1,0 +1,47 @@
+# A Clone put onto the battlefield by the first chapter enters as a copy of the opponent's Walking Ballista, whose mana cost has
+# {X}, so it gets a +1/+1 counter for its controller's one land, though Clone's own cost has none (the ruling, CR 614.12).
+
+[Bot1 Deck]
+The First Tyrannic War
+Clone
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Island x21
+
+[Bot2 Deck]
+Walking Ballista
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The First Tyrannic War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Clone)
+Bot1.Accept
+Bot1.Replace(for each land)
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
