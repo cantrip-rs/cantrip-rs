@@ -1,0 +1,58 @@
+# Primal Adversary: Bot1 pays {1}{G} twice as it enters; the reflexive ability puts two +1/+1 counters on it (6/5) and makes two
+# target lands Bot1 controls 3/3 Wolf creatures with haste that keep their types (the rulings). A Wolf Forest attacks the turn it
+# became one and still taps for mana. Bot2's Island can't be targeted.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Primal Adversary
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Primal Adversary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(Times: 2)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Forest; Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 3
+? Bot1.Battlefield.Forest.Toughness = 3
+? Bot1.Battlefield.Forest.Types = Land; Creature
+? Bot1.Battlefield.Forest.Subtypes = Forest; Wolf
+Bot1.Attack(Forest > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Primal Adversary.Power = 6
+Bot1.Battlefield.Primal Adversary.Toughness = 5
+Bot1.Battlefield.Primal Adversary.Keywords = Trample
+Bot1.Battlefield.Island.Power = 3
+Bot1.Battlefield.Island.Keywords = Haste
+Bot2.Battlefield.Island.Types = Land
+Bot2.Life = 17

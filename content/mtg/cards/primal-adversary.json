@@ -1,0 +1,11 @@
+{
+  "name": "Primal Adversary",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Wolf",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Trample\nWhen this creature enters, you may pay {1}{G} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then up to that many target lands you control become 3/3 Wolf creatures with haste that are still lands.",
+  "keywords": [
+    "Trample"
+  ]
+}

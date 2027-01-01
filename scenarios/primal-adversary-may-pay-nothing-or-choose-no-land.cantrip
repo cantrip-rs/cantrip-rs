@@ -1,0 +1,46 @@
+# Primal Adversary: the first pays nothing, so no reflexive ability. The second pays once and chooses no land: it still gets the one
+# counter (CR 603.12a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Primal Adversary
+Primal Adversary
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Primal Adversary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Battlefield.Primal Adversary.Power = 4
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Primal Adversary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(Times: 1)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Primal Adversary#1.Power = 4
+Bot1.Battlefield.Primal Adversary#2.Power = 5
+Bot1.Battlefield.Primal Adversary#2.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Forest.Types = Land
