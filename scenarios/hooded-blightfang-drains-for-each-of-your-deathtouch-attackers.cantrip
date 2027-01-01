@@ -1,0 +1,51 @@
+# Hooded Blightfang: Bot1's Blightfang and Gilacorn (deathtouch) attack and each drains 1; Memnite does not. Bot2's Gilacorn
+# attacking on turn 4 drains nothing.
+
+[Bot1 Deck]
+Hooded Blightfang
+Gilacorn
+Memnite
+Black Lotus
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Gilacorn
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hooded Blightfang.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hooded Blightfang.Subtypes = Snake
+? Bot1.Battlefield.Hooded Blightfang.Power = 1
+? Bot1.Battlefield.Hooded Blightfang.Toughness = 4
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gilacorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gilacorn.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hooded Blightfang > Bot2; Gilacorn > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+[T4 Bot2.Main1]
+Bot2.Attack(Gilacorn > Bot1)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 15

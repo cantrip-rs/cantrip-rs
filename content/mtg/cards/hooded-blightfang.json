@@ -1,0 +1,11 @@
+{
+  "name": "Hooded Blightfang",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Snake",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Deathtouch\nWhenever a creature you control with deathtouch attacks, each opponent loses 1 life and you gain 1 life.\nWhenever a creature you control with deathtouch deals damage to a planeswalker, destroy that planeswalker.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
