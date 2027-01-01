@@ -1,0 +1,60 @@
+# Filth has swampwalk: Bot2, who controls a Swamp, can't block it. Put into the graveyard it gives your creatures swampwalk only while
+# you control a Swamp, and never Bot2's: before Bot1's Swamp the Bears have none.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Black Lotus
+Black Lotus
+Filth
+Grizzly Bears
+Lightning Bolt
+Black Lotus
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Hill Giant
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Filth.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Filth.Keywords = Swampwalk
+Bot1.Attack(Filth > Bot2)
+! Bot2.Block(Hill Giant > Filth)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Filth)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Hand.Swamp.Play
+? Bot1.Battlefield.Grizzly Bears.Keywords = Swampwalk
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Hill Giant > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16

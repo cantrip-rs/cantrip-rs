@@ -1,0 +1,11 @@
+{
+  "name": "Filth",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Incarnation",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nAs long as this card is in your graveyard and you control a Swamp, creatures you control have swampwalk.",
+  "keywords": [
+    "Swampwalk"
+  ]
+}
