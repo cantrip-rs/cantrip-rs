@@ -1,0 +1,28 @@
+# Ebondeath, Dracolich is cast with flash in the opponent's upkeep and enters tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Ebondeath, Dracolich
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ebondeath, Dracolich.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Step = Upkeep
+
+[Expect]
+Bot1.Battlefield.Ebondeath, Dracolich.Tapped = true
+Bot1.Battlefield.Ebondeath, Dracolich.Keywords = Flash; Flying
+Bot1.Battlefield.Ebondeath, Dracolich.Power = 5
+Bot1.Battlefield.Ebondeath, Dracolich.Subtypes = Dragon; Zombie

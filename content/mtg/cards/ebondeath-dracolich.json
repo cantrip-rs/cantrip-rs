@@ -1,0 +1,12 @@
+{
+  "name": "Ebondeath, Dracolich",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Zombie Dragon",
+  "power": 5,
+  "toughness": 2,
+  "oracleText": "Flash\nFlying\nEbondeath enters tapped.\nYou may cast this card from your graveyard if a creature not named Ebondeath, Dracolich died this turn.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
