@@ -1475,9 +1475,11 @@ pub fn airbend_all(g: &mut dyn Game, player: PlayerId, objects: &[ObjectId]) {
     }
 }
 
-/// "The cards in a player's hand" (CR 402.1). Beza, the Bounding Spring and Robber of the Rich compare it.
+/// "The cards in a player's hand" (CR 402.1). A token returned to a hand stays in the zone until the state-based actions end it,
+/// after the spell or ability that returned it has resolved, and is no card (CR 108.2b, 111.7): not counted. Beza, the Bounding
+/// Spring, Robber of the Rich and Consuming Tide (which returns permanents, then compares the hands) compare it.
 pub fn cards_in_hand(q: &dyn Query, player: PlayerId) -> usize {
-    q.hand_of(player).len()
+    q.hand_of(player).iter().filter(|&&id| q.obj(id).is_card()).count()
 }
 
 /// "If you have no cards in hand" (CR 402.1, 109.5), as a condition: the hand of the asking ability's controller is empty. Bloodhall

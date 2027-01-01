@@ -730,6 +730,12 @@ impl GameState {
         self.zone(Zone::graveyard(player)).iter().copied().filter(move |&id| self.obj(id).is_card())
     }
 
+    /// The cards in `player`'s hand: every object there that is a card (`Obj::is_card`). A token returned to a hand stays in the zone's
+    /// own list until the state-based actions end it (CR 108.2b, 111.7), so what counts "cards in hand" reads this, never that list.
+    pub fn hand_cards(&self, player: PlayerId) -> impl Iterator<Item = ObjectId> + '_ {
+        self.zone(Zone::hand(player)).iter().copied().filter(move |&id| self.obj(id).is_card())
+    }
+
     /// Whether a resolved spell or ability's effect has taken all of `id`'s abilities (CR 611.2, 613.1f). Only half of
     /// the answer: a static ability may take them too, which only the layers know, so every rule asks
     /// `Query::lost_all_abilities` (`layers::lost_all_abilities`), never this. Free while no effect is lasting.

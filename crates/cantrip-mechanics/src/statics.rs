@@ -412,7 +412,7 @@ pub fn itself_with_life_at_least<const N: i32>(q: &dyn LayerQuery, source: Objec
 /// characteristics are computed, so it turns on and off with the hand.
 pub fn itself_while_no_cards_in_hand(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     let state = q.state();
-    source == affected && state.zone(Zone::hand(state.obj(source).controller)).is_empty()
+    source == affected && state.hand_cards(state.obj(source).controller).next().is_none()
 }
 
 /// "As long as you have at least 7 life more than your starting life total, creatures you control get +N/+N" as a static ability's
@@ -563,7 +563,7 @@ pub fn plus_one_per_card_type_in_your_graveyard<const TYPE: u8>(view: &dyn Layer
 /// Terror and Geralf's Masterpiece print it.
 pub fn minus_one_minus_one_per_card_in_your_hand(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let state = view.state();
-    let n = state.zone(Zone::hand(state.obj(source).controller)).len() as i32;
+    let n = state.hand_cards(state.obj(source).controller).count() as i32;
     chars.power = chars.power.map(|v| v - n);
     chars.toughness = chars.toughness.map(|v| v - n);
 }
@@ -923,7 +923,7 @@ pub fn does_not_untap(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 /// (CR 604.3, 613.4a): characteristic-defining. "Your" hand is its controller's (CR 109.5). Psychosis Crawler and Aeon Chronicler
 /// print it.
 pub fn power_and_toughness_are_cards_in_your_hand(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let cards = q.state().zone(Zone::hand(q.controller(source))).len() as i32;
+    let cards = q.state().hand_cards(q.controller(source)).count() as i32;
     chars.power = Some(cards);
     chars.toughness = Some(cards);
 }
@@ -1297,7 +1297,7 @@ pub fn plus_one_plus_one_per_land_you_control(view: &dyn LayerQuery, source: Obj
 /// the creature that gets it, and the hand is counted whenever characteristics are computed. Empyrial Plate and Vision of the
 /// Unspeakable print it.
 pub fn plus_one_plus_one_per_card_in_your_hand(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let n = view.state().zone(Zone::hand(view.controller(source))).len() as i32;
+    let n = view.state().hand_cards(view.controller(source)).count() as i32;
     chars.power = chars.power.map(|v| v + n);
     chars.toughness = chars.toughness.map(|v| v + n);
 }
