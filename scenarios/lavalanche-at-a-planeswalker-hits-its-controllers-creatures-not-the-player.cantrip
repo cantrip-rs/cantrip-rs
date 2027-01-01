@@ -1,0 +1,42 @@
+# Lavalanche targeting a planeswalker deals X to it and to each creature its controller controls, and none to that player.
+
+[Bot1 Deck]
+Lavalanche
+Black Lotus
+Mox Ruby
+Mox Emerald
+Island x21
+
+[Bot2 Deck]
+Jace Beleren
+Memnite
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Lavalanche.Cast(Bot2.Battlefield.Jace Beleren; X: 2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot2.Battlefield.Memnite = (absent)
