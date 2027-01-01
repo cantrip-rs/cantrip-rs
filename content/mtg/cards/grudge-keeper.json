@@ -1,0 +1,8 @@
+{
+  "name": "Grudge Keeper",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever players finish voting, each opponent who voted for a choice you didn't vote for loses 2 life."
+}

@@ -1,0 +1,70 @@
+# Grudge Keeper with Brago's Representative for Bot2 (the rulings of 2014-05-29, and Erestor of the Council's of 2023-06-16 for the
+# same words): Bot2 votes time and knowledge, Bot1 time. Bot2 voted for a choice Bot1 didn't vote for, though also for one it
+# did, and loses 2 once. Time wins, and in the extra turn Bot2 votes knowledge twice against Bot1's
+# time and loses 2, not 4.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Grudge Keeper
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Brago's Representative
+Plea for Power
+Plea for Power
+Island
+Black Lotus
+Black Lotus
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Grudge Keeper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Brago's Representative.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Plea for Power.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(time)
+Bot2.Modes(knowledge)
+Bot1.Modes(time)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+[T3 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Plea for Power.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(knowledge)
+Bot2.Modes(knowledge)
+Bot1.Modes(time)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
