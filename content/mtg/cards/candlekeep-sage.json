@@ -1,0 +1,6 @@
+{
+  "name": "Candlekeep Sage",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Enchantment — Background",
+  "oracleText": "Commander creatures you own have \"When this creature enters or leaves the battlefield, draw a card.\""
+}
