@@ -1,0 +1,6 @@
+{
+  "name": "Ensnare",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "You may return two Islands you control to their owner's hand rather than pay this spell's mana cost.\nTap all creatures."
+}

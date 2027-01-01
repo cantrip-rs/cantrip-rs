@@ -1,0 +1,33 @@
+# Ensnare: "You may return two Islands you control to their owner's hand rather than pay this spell's mana cost." Not
+# with one Island; with two it is cast for no mana and both Islands are back in hand. "Tap all creatures": both sides'.
+
+[Bot1 Deck]
+Island
+Ensnare
+Memnite
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+! Bot1.Hand.Ensnare.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ensnare.Cast(Ability: Return)
+Bot1.Choose(Island; Island)
+? Bot1.Battlefield.Island = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield = Memnite
+Bot1.Graveyard = Ensnare
