@@ -1,0 +1,67 @@
+# Bot1 controls The Master, Multiplied as Changeling Titan enters. The champion ability is Bot1's own triggered ability, which
+# can't cause them to exile a creature token (CR 101.2), so a Soldier token can't be chosen (CR 608.2d); Memnite can.
+
+[Variant]
+Bot1: hand 16; maximum 16
+
+[Bot1 Deck]
+The Master, Multiplied
+Changeling Titan
+Raise the Alarm
+Memnite
+Gleemox x12
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.The Master, Multiplied.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Changeling Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Soldier Token#1)
+Bot1.Choose(Memnite)
+
+[Expect]
+Turn = 3
+Exile = Memnite
+Bot1.Battlefield.Changeling Titan.Power = 7
+Bot1.Battlefield.Soldier Token#2.Power = 1

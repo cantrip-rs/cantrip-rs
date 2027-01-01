@@ -4280,7 +4280,8 @@ impl Cx<'_> {
     /// and therefore ignore the effect" - answered with
     /// nothing, unasked, when the rule then lets nothing be chosen. A choice of exactly N with fewer that can be then takes
     /// as many as it can (CR 701.21a). What is chosen to change zones as a permanent enters - to exile, discard, return or put
-    /// anywhere - is never that object or one that moves with it (CR 614.13a, `ops::moves_already`); a choice that moves
+    /// anywhere - is never that object or one that moves with it (CR 614.13a, `ops::moves_already`), nor, to exile, a permanent the
+    /// player's own resolving triggered ability can't cause them to exile (`ops::exilable`); a choice that moves
     /// nothing (what to copy, what to reveal) is not narrowed. Asked with nothing left to choose among public objects, it is
     /// answered with nothing, unasked. What left the game with a player who has left is not there to be chosen (CR 800.4a),
     /// though what they had is still known (CR 800.4i, `Query::permanents_of`).
@@ -4320,11 +4321,19 @@ impl Cx<'_> {
                 }
                 self.as_far_as_it_can_be(player, kind)
             }
-            RequestKind::ChooseCards { purpose, source, cards, rule } if !self.s().moving_together.borrow().is_empty() && changes_zones(*purpose) => {
-                if !cards.iter().any(|&c| ops::moves_already(self, c)) {
+            // What the controller of a resolving triggered ability chooses to exile is what it can cause them to exile (CR 101.2,
+            // 608.2d, `ops::exilable`); what they exile to pay a cost is the payment's to judge (`pay::bans`).
+            RequestKind::ChooseCards { purpose, source, cards, rule }
+                if changes_zones(*purpose)
+                    && (!self.s().moving_together.borrow().is_empty()
+                        || matches!(purpose, Purpose::Exile) && self.triggered_ability_controller() == Some(player)) =>
+            {
+                let own_exile = matches!(purpose, Purpose::Exile) && rule.pays.is_none() && self.triggered_ability_controller() == Some(player);
+                let allowed = |c| !ops::moves_already(self, c) && (!own_exile || ops::exilable(self, c));
+                if cards.iter().all(|&c| allowed(c)) {
                     return Ok(kind);
                 }
-                narrow(rule, cards, &|c| !ops::moves_already(self, c));
+                narrow(rule, cards, &allowed);
                 let none = cantrip_api::select::Choice { chooser: player, source: *source, candidates: cards, selected: &[] };
                 let hidden = cards.iter().any(|&c| matches!(self.s().obj(c).zone.kind(), ZoneKind::Hand | ZoneKind::Library));
                 if !hidden && !cantrip_api::select::judge(self, rule, &none).addable.any() {
@@ -4407,6 +4416,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn can_sacrifice(&self, player: PlayerId, permanent: ObjectId) -> bool {
         ops::sacrificeable(self, player, permanent)
+    }
+
+    fn can_exile(&self, object: ObjectId) -> bool {
+        ops::exilable(self, object)
     }
 
     fn can_get_counters(&self, player: PlayerId, kind: PlayerCounter) -> bool {
@@ -4714,6 +4727,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn exile_with(&mut self, cards: &[ObjectId], by: Linked, until_leaves: bool) -> Vec<ObjectId> {
         ops::exile_with(self, cards, by, until_leaves)
+    }
+
+    fn exile_with_by(&mut self, player: PlayerId, cards: &[ObjectId], by: Linked) -> Vec<ObjectId> {
+        ops::exile_with_by(self, player, cards, by)
     }
 
     fn link_exiled(&mut self, cards: &[ObjectId], by: Linked) {

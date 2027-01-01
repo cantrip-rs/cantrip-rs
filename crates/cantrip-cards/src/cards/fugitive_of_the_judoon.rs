@@ -45,7 +45,7 @@ const EXILE_BOTH: Question = Question::new(
 fn may_exile_human_and_artifact(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let human = g.words(item.object).subtype(Subtype::Human);
-    let yours = g.permanents_of(you);
+    let yours: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| g.can_exile(id)).collect();
     let artifacts: Vec<ObjectId> = yours.iter().copied().filter(|&id| g.chars(id).is(CardType::Artifact)).collect();
     // A Human that is the only artifact would leave no artifact to exile with it.
     let humans: Vec<ObjectId> =

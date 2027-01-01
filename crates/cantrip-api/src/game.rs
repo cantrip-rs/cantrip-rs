@@ -1822,6 +1822,11 @@ pub trait Game: Query {
     /// offered when it is impossible), offers a sacrifice as one option among others, or as a cost to pay "unless", asks it
     /// (CR 118.3).
     fn can_sacrifice(&self, player: PlayerId, permanent: ObjectId) -> bool;
+    /// Whether the resolving spell or ability can cause its controller to exile this object (CR 101.2): not a permanent
+    /// its `CardDef::triggered_cause_bans` name (The Master, Multiplied). A choice of what to exile asked of that player with
+    /// `Purpose::Exile` already offers only these; "you may exile" and "unless you exile" ask it first (CR 608.2d: not offered
+    /// when it is impossible).
+    fn can_exile(&self, object: ObjectId) -> bool;
     /// Whether `player` could get `kind` counters now (CR 122.1, 101.2): no static ability says they can't (Melira,
     /// Sylvok Outcast's "you can't get poison counters"). A cost of getting counters (ward) is paid only when this holds
     /// (CR 118.3).
@@ -2820,6 +2825,10 @@ pub trait Game: Query {
     /// battlefield (CR 610.3), no stack and nothing
     /// to respond to; and if `by` has already left, nothing is exiled at all (CR 610.3b). The new objects.
     fn exile_with(&mut self, cards: &[ObjectId], by: Linked, until_leaves: bool) -> Vec<ObjectId>;
+    /// `exile_with` for good, where the text has `player`, and not the ability's controller, exile them ("an opponent chooses a
+    /// permanent you control ... and exiles it", CR 608.2c): what can't cause the controller to exile doesn't stop it (CR 101.2).
+    /// Wormfang Crab.
+    fn exile_with_by(&mut self, player: PlayerId, cards: &[ObjectId], by: Linked) -> Vec<ObjectId>;
     /// Cards already in exile become linked to `by` as though exiled by it (CR 607.2a), for `exiled_with(by)` to find: the
     /// exiled cards used to craft a permanent (CR 702.167c), linked to the craft card in exile that is about to return as it.
     /// Nothing returns them (CR 610.3 does not apply). A card no longer in exile, or no longer the object it was, is left

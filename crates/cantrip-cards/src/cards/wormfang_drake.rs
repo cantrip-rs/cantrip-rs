@@ -10,7 +10,7 @@ static EXILE: Question = Question::new("Exile", "exile another creature you cont
 /// declines, sacrifices this creature.
 fn exile_another_creature_or_sacrifice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let eligible: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| id != item.object && g.chars(id).is(CardType::Creature)).collect();
+    let eligible: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| id != item.object && g.chars(id).is(CardType::Creature) && g.can_exile(id)).collect();
     if !eligible.is_empty() && effects::ask_may(g, you, item.object, Purpose::Ask(&EXILE))? {
         let chosen = choose::select(g, you, item.object, Purpose::Exile, eligible, select::Selection::new(select::exactly(1)).called("creature"))?;
         if !chosen.is_empty() {

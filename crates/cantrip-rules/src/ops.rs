@@ -1518,11 +1518,16 @@ pub fn unattach(cx: &mut Cx, attachment: ObjectId) {
 
 /// Exiles cards with a permanent's ability (CR 607.2a, 610.3), linking each to it and to where it came from.
 pub fn exile_with(cx: &mut Cx, cards: &[ObjectId], by: Linked, until_leaves: bool) -> Vec<ObjectId> {
-    exile_linked(cx, cards, by, until_leaves, false)
+    exile_linked(cx, None, cards, by, until_leaves, false)
 }
 
-/// `exile_with`, or with `face_down` the exile `exile_face_down` makes.
-fn exile_linked(cx: &mut Cx, cards: &[ObjectId], by: Linked, until_leaves: bool, face_down: bool) -> Vec<ObjectId> {
+/// `exile_with`, done by `player` and not by the resolving ability's controller (`Game::exile_with_by`).
+pub fn exile_with_by(cx: &mut Cx, player: PlayerId, cards: &[ObjectId], by: Linked) -> Vec<ObjectId> {
+    exile_linked(cx, Some(player), cards, by, false, false)
+}
+
+/// `exile_with`, or with `face_down` the exile `exile_face_down` makes, by `player` where the text names who exiles.
+fn exile_linked(cx: &mut Cx, player: Option<PlayerId>, cards: &[ObjectId], by: Linked, until_leaves: bool, face_down: bool) -> Vec<ObjectId> {
     // CR 610.3b: the duration has ended before the exile began, so nothing is exiled. A permanent phased out has not left
     // (CR 702.26d).
     if until_leaves && !crate::phasing::still_on_battlefield(cx.s(), by.object) {
@@ -1531,7 +1536,10 @@ fn exile_linked(cx: &mut Cx, cards: &[ObjectId], by: Linked, until_leaves: bool,
     crate::given::linked(cx, by);
     // Only what is still the object it was is exiled (CR 400.7), so each new object is read with the zone it came from.
     let return_by = cx.acting_player();
-    let cards = exilable_ones(cx, cards);
+    let cards = match player {
+        Some(player) => live_ones(cx, cards).into_iter().filter(|&id| exilable_by(cx, player, id)).collect(),
+        None => exilable_ones(cx, cards),
+    };
     let from: Vec<Zone> = cards.iter().map(|&c| cx.s().obj(c).zone).collect();
     let moves: Vec<Moving> = cards.iter().map(|&c| Moving { face_down, ..Moving::to(c, Zone::exile(cx.s().obj(c).owner)) }).collect();
     let new = move_together(cx, &moves, ZoneReason::Exile);
@@ -1581,7 +1589,7 @@ pub fn encode(cx: &mut Cx, card: ObjectId, creature: ObjectId) -> Option<ObjectI
 pub fn exile_face_down(cx: &mut Cx, cards: &[ObjectId], by: Option<Linked>) -> Vec<ObjectId> {
     let cards = &exilable_ones(cx, cards)[..];
     let new = match by {
-        Some(by) => exile_linked(cx, cards, by, false, true),
+        Some(by) => exile_linked(cx, None, cards, by, false, true),
         None => {
             let moves: Vec<Moving> = cards.iter().map(|&c| Moving { face_down: true, ..Moving::to(c, Zone::exile(cx.s().obj(c).owner)) }).collect();
             move_together(cx, &moves, ZoneReason::Exile)
@@ -8138,8 +8146,12 @@ pub(crate) fn own_triggered_ability_cant_take(cx: &Cx, player: PlayerId, id: Obj
 /// Whether what is happening may exile `id` (CR 101.2): anything but a permanent the resolving triggered ability can't cause its
 /// controller to exile (`own_triggered_ability_cant_take`). An ability exiles by its controller's hand (CR 608.2c, 701.13a).
 pub(crate) fn exilable(cx: &Cx, id: ObjectId) -> bool {
-    cx.triggered_ability_controller()
-        .is_none_or(|by| !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) || !own_triggered_ability_cant_take(cx, by, id))
+    cx.triggered_ability_controller().is_none_or(|by| exilable_by(cx, by, id))
+}
+
+/// `exilable`, where `player` is who exiles it.
+fn exilable_by(cx: &Cx, player: PlayerId, id: ObjectId) -> bool {
+    !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) || !own_triggered_ability_cant_take(cx, player, id)
 }
 
 /// `live_ones`, for a verb that exiles them: those that may be exiled (`exilable`); the others stay.

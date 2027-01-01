@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 fn body_thief(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let mut creatures = g.permanents_of(you);
-    creatures.retain(|&id| g.chars(id).is(CardType::Creature));
+    creatures.retain(|&id| g.chars(id).is(CardType::Creature) && g.can_exile(id));
     if creatures.is_empty() || !effects::ask_may(g, you, item.object, Purpose::Optional)? {
         return Ok(());
     }

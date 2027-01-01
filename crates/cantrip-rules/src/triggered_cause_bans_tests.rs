@@ -104,6 +104,42 @@ fn what_the_rule_does_not_name_goes() {
     }
 }
 
+/// "Cause you to ... exile": what the text of your triggered ability has an opponent exile goes (CR 101.2, 608.2c).
+#[test]
+fn what_an_opponent_exiles_goes() {
+    let mut g = game();
+    put(&mut g, &MASTER, YOU, false);
+    let bear = put(&mut g, &BEAR, YOU, true);
+    let frame = resolving(&mut g, StackKind::Triggered, YOU);
+    let by = Linked { object: bear, text: g.state.obj(bear).card, acquired: Acquired::OWN };
+    let mut cx = cx(&mut g, frame);
+    assert!(!Verbs::can_exile(&cx, bear));
+    Verbs::exile_with_by(&mut cx, YOU, &[bear], by);
+    assert!(cx.g.state.battlefield().contains(&bear));
+    Verbs::exile_with_by(&mut cx, THEM, &[bear], by);
+    assert!(!there(&g, bear));
+}
+
+/// What you choose to exile as your triggered ability resolves is only what it can cause you to exile (CR 608.2d); what an
+/// opponent chooses is not narrowed.
+#[test]
+fn a_choice_to_exile_offers_only_what_can_be_exiled() {
+    let mut g = game();
+    put(&mut g, &MASTER, YOU, false);
+    let (token, card) = (put(&mut g, &BEAR, YOU, true), put(&mut g, &BEAR, YOU, false));
+    let frame = resolving(&mut g, StackKind::Triggered, YOU);
+    let cx = cx(&mut g, frame);
+    let offered = |player| {
+        let ask = RequestKind::ChooseCards { purpose: Purpose::Exile, source: card, cards: vec![token, card], rule: Box::new(Selection::new(Count::Exactly(1))) };
+        let Ok(RequestKind::ChooseCards { cards, rule, .. }) = cx.as_allowed(player, ask) else { panic!("still asked") };
+        let none = cantrip_api::select::Choice { chooser: player, source: card, candidates: &cards, selected: &[] };
+        let addable = cantrip_api::select::judge(&cx, &rule, &none).addable;
+        (0..cards.len()).filter(|&i| addable.get(i)).map(|i| cards[i]).collect::<Vec<_>>()
+    };
+    assert_eq!(offered(YOU), [card]);
+    assert_eq!(offered(THEM), [token, card]);
+}
+
 /// Any other move is no exile (CR 701.13a): the token leaves for a hand, and ceases to exist there.
 #[test]
 fn a_return_to_hand_is_no_exile() {
