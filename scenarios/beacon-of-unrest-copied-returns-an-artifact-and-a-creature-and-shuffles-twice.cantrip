@@ -1,0 +1,63 @@
+# Beacon of Unrest: a card that is only an artifact (Bot1's own Black Lotus) is a target as much as one that is only a creature
+# (Savannah Lions in Bot2's graveyard). Copied with Reverberate, the copy's Lions come under Bot1's control; the copy is no card to put
+# into a library, and the library is shuffled all the same (CR 701.24c), then again for the Beacon itself.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Black Lotus
+Beacon of Unrest
+Reverberate
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Gleemox#2.Activate(Color: B)
+Bot1.Battlefield.Gleemox#3.Activate(Color: B)
+Bot1.Hand.Beacon of Unrest.Cast(Bot1.Graveyard.Black Lotus)
+Bot1.Battlefield.Gleemox#4.Activate(Color: R)
+Bot1.Battlefield.Gleemox#5.Activate(Color: R)
+Bot1.Hand.Reverberate.Cast(Stack.Beacon of Unrest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Shuffles = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Black Lotus.Tapped = false
+Bot2.Graveyard =
+Bot1.Graveyard = Reverberate; Lightning Bolt
+Bot1.Shuffles = 2
