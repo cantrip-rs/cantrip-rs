@@ -5176,6 +5176,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::copy_spell_times(self, spell, copier, new_targets, times).map_err(|_| Suspend)
     }
 
+    fn copy_spells_times(&mut self, spells: &[ObjectId], copier: PlayerId, new_targets: bool, times: u32) -> Result<Vec<ObjectId>, Suspend> {
+        ops::copy_spells_times(self, spells, copier, new_targets, times).map_err(|_| Suspend)
+    }
+
     fn copy_spell_as(&mut self, spell: ObjectId, copier: PlayerId, new_targets: bool, values: Copiable) -> Result<Option<ObjectId>, Suspend> {
         ops::copy_spell_as(self, spell, copier, new_targets, Some(values)).map_err(|_| Suspend)
     }

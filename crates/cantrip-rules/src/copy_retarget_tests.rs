@@ -929,6 +929,34 @@ fn the_additional_copy_has_its_own_targets_and_its_own_place() {
     }
 }
 
+/// One instruction that copies several spells: an effect that adds a copy adds one of each spell, and the copies are put onto the stack in any
+/// order the copier says, one spell's among the other's (Finale of Promise's ruling). Nothing is asked once one spell's are left, nor
+/// where nothing is copied.
+#[test]
+fn the_copies_of_several_spells_go_on_the_stack_in_any_order() {
+    let (mut g, first, [mine, theirs]) = copying_more(1);
+    let Target::Object(creature) = theirs else { unreachable!() };
+    let second = on_stack(&mut g, &SPELL, YOU, creature);
+    let next = |spell| Answer::Targets(vec![Target::Object(spell)]);
+    let _ = ops::copy_spells_times(&mut cx(&mut g), &[first, second], YOU, true, 1);
+    let request = g.state.agenda[0].pending.as_ref().expect("the copier orders them");
+    assert!(matches!(&request.kind, RequestKind::ChooseTarget { candidates, .. } if candidates[..] == [Target::Object(first), Target::Object(second)]), "{:?}", request.kind);
+    assert_eq!(g.state.stack.len(), 2, "no copy is made before the order is known");
+
+    let (mut g, first, _) = copying_more(1);
+    let second = on_stack(&mut g, &SPELL, YOU, creature);
+    let mut answers = vec![next(second), next(first), next(second)];
+    answers.extend(vec![Answer::Targets(vec![]); 4]);
+    answer(&mut g, answers);
+    let copies = ops::copy_spells_times(&mut cx(&mut g), &[first, second], YOU, true, 1).unwrap();
+    assert_eq!(copies, g.state.stack[2..].iter().map(|i| i.object).collect::<Vec<_>>());
+    assert_eq!(targets_of_copies(&g)[1..], [theirs, mine, theirs, mine]);
+
+    let (mut g, first, _) = copying_more(1);
+    let second = on_stack(&mut g, &SPELL, YOU, creature);
+    assert!(ops::copy_spells_times(&mut cx(&mut g), &[first, second], YOU, true, 0).unwrap().is_empty());
+}
+
 /// A copy that couldn't target what it must isn't made, and an instruction that would make none makes no additional one. A copy
 /// of an ability is no copy of a spell.
 #[test]

@@ -33,12 +33,8 @@ fn may_pay_to_copy_everything(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     }
     let mine: Vec<StackItem> = g.state().stack.iter().filter(|i| i.controller == you && i.serial != item.serial).copied().collect();
     let (spells, abilities): (Vec<StackItem>, Vec<StackItem>) = mine.into_iter().partition(|i| i.kind == StackKind::Spell);
-    let spells = spells.iter().map(|i| Target::Object(i.object)).collect();
-    for spell in copy::in_the_order_copied(g, item, spells, "next spell to copy, the last copy resolving first")? {
-        if let Target::Object(spell) = spell {
-            g.copy_spell(spell, you, true)?;
-        }
-    }
+    let spells: Vec<ObjectId> = spells.iter().map(|i| i.object).collect();
+    g.copy_spells_times(&spells, you, true, 1)?;
     g.end_sentence();
     let abilities = abilities.iter().map(|i| Target::Ability(i.serial)).collect();
     for ability in copy::in_the_order_copied(g, item, abilities, "next ability to copy, the last copy resolving first")? {

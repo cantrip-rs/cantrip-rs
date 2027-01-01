@@ -836,7 +836,8 @@ pub fn copy_for_each_it_could_target_for(
 
 /// `things`, one for each copy the resolving `item` makes, in the order its controller says the copies are put onto the stack, the last
 /// one resolving first (CR 405.3, 608.2f; Display of Power's ruling: "you can put the copies on the stack in any order"): asked for each
-/// but the last, `label` saying what is chosen. Ulalek, Fused Atrocity orders the spells and the abilities it copies by it.
+/// but the last, `label` saying what is chosen. Ulalek, Fused Atrocity orders the abilities it copies
+/// by it; the copies of several spells are ordered by `Game::copy_spells_times`.
 pub fn in_the_order_copied(g: &mut dyn Game, item: &StackItem, things: Vec<Target>, label: &'static str) -> Result<Vec<Target>, Suspend> {
     in_the_order_of(g, item.controller, item.object, things, label)
 }

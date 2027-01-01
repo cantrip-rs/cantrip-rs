@@ -2226,6 +2226,11 @@ pub trait Game: Query {
     /// instruction, once however many times it copies, and to one that would make at least one copy (CR 614.1a): so never call
     /// `copy_spell` several times for one instruction. Every copy made, in the order they were put onto the stack.
     fn copy_spell_times(&mut self, spell: ObjectId, copier: PlayerId, new_targets: bool, times: u32) -> Result<Vec<ObjectId>, Suspend>;
+    /// "Copy each of those spells twice", "copy any number of target spells" (CR 707.10, 707.10c): `copy_spell_times` of several
+    /// spells by one instruction. All the copies are put onto the stack in any order the copier likes, those of one spell among those
+    /// of another (the rulings of Finale of Promise and Display of Power), and an effect that has a spell copied an additional time
+    /// (Twinning Staff) applies to each of the spells. Every copy made, in the order they were put onto the stack.
+    fn copy_spells_times(&mut self, spells: &[ObjectId], copier: PlayerId, new_targets: bool, times: u32) -> Result<Vec<ObjectId>, Suspend>;
     /// `copy_spell` with exceptions (CR 707.9, 707.9b): the copy has `values` as its copiable values, the spell's own
     /// (`Query::copiable_values`) with the exceptions applied - "the copy isn't legendary and has starting loyalty X" is
     /// `g.copiable_values(spell).nonlegendary().with_loyalty(x)`. A copy of a permanent spell becomes a token with them as it

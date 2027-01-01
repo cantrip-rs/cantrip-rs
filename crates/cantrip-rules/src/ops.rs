@@ -5766,7 +5766,58 @@ pub fn copy_spell_as(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets
 
 /// "Copy it twice", "copy it for each ..." (CR 707.10): one instruction, `copy_spell` `times` times. Every copy made.
 pub fn copy_spell_times(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: bool, times: u32) -> R<Vec<ObjectId>> {
-    copy_spell_with(cx, spell, copier, &vec![CopyTargets::choosing_new(new_targets); times as usize], None)
+    copy_spells_times(cx, &[spell], copier, new_targets, times)
+}
+
+/// "Copy each of those spells twice" (CR 707.10): one instruction to copy each of `spells` `times` times, for `copier`, who puts
+/// all the copies onto the stack in any order, those of one spell among those of another (Finale of Promise's and Display of Power's
+/// rulings). An effect that changes how many times a spell is copied applies to each of the spells (`copies_to_make`, CR 614.1a). The copies
+/// of one spell are alike but for the place of an additional one, settled first; then the copier says which spell's copy is put next
+/// for as long as copies of several are left. Every copy made, in the order they were put onto the stack.
+pub fn copy_spells_times(cx: &mut Cx, spells: &[ObjectId], copier: PlayerId, new_targets: bool, times: u32) -> R<Vec<ObjectId>> {
+    let copies = vec![CopyTargets::choosing_new(new_targets); times as usize];
+    let mut waiting: Vec<(ObjectId, std::collections::VecDeque<(StackItem, bool)>)> = Vec::new();
+    for &spell in spells {
+        let ready = copies_to_make(cx, spell, copier, &copies, None)?;
+        if !ready.is_empty() {
+            waiting.push((spell, ready.into()));
+        }
+    }
+    let source = cx.resolving().map(|item| item.object);
+    let mut ordered: Vec<(ObjectId, (StackItem, bool))> = Vec::new();
+    while let Some(&(first, _)) = waiting.first() {
+        let mut at = 0;
+        if waiting.len() > 1 {
+            let next = RequestKind::ChooseTarget {
+                source: source.unwrap_or(first),
+                purpose: Purpose::Choose,
+                candidates: waiting.iter().map(|&(spell, _)| Target::Object(spell)).collect(),
+                optional: false,
+                least: 1,
+                count: 1,
+                any_number: false,
+                label: "spell to copy next, the last copy resolving first",
+                slot_player: None,
+                together: None,
+                replacing: None,
+                ability: None,
+                obliged: None,
+            };
+            if let Some(Answer::Targets(chosen)) = cx.ask_rule(copier, next)? {
+                at = waiting.iter().position(|&(spell, _)| chosen.first() == Some(&Target::Object(spell))).unwrap_or(0);
+            }
+        }
+        let (spell, left) = &mut waiting[at];
+        ordered.extend(left.pop_front().map(|copy| (*spell, copy)));
+        if left.is_empty() {
+            waiting.remove(at);
+        }
+    }
+    let mut made = Vec::new();
+    for (spell, (item, chooses)) in ordered {
+        made.extend(put_spell_copy(cx, item, spell, copier, chooses)?);
+    }
+    Ok(made)
 }
 
 /// `copy_spell`, the copy targeting `to` ("copy that spell, and the copy targets the chosen player or permanent"): each target
@@ -5919,13 +5970,22 @@ fn copied_item(s: &GameState, of: Target) -> Option<StackItem> {
     }
 }
 
-/// One instruction to copy a spell (CR 707.10): a copy for each of `copies`, put onto the stack in that order, those that can't
-/// be made left out. "If you would copy a spell one or more times, instead copy it that many times plus an additional time. You
-/// may choose new targets for the additional copy" (Twinning Staff, CR 614.1a) is asked of the whole instruction, here, so for
-/// every way a spell is copied: what it adds are more copies like these (`values`), each with a choice of new targets even where
+/// One instruction to copy a spell (CR 707.10): the copies it makes (`copies_to_make`), put onto the stack in their order.
+fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, copies: &[CopyTargets], values: Option<Copiable>) -> R<Vec<ObjectId>> {
+    let mut made = Vec::new();
+    for (item, chooses) in copies_to_make(cx, spell, copier, copies, values)? {
+        made.extend(put_spell_copy(cx, item, spell, copier, chooses)?);
+    }
+    Ok(made)
+}
+
+/// What an instruction to copy a spell makes, before any of it is put onto the stack: a copy for each of `copies`, in that
+/// order, those that can't be made left out, and for each whether its copier may choose new targets for it. "If you would copy
+/// a spell one or more times, instead copy it that many times plus an additional time. You may choose new targets for the
+/// additional copy" (Twinning Staff, CR 614.1a) is asked of the whole instruction, here, so for every way a spell is copied: what it adds are more copies like these (`values`), each with a choice of new targets even where
 /// the instruction gives none. The copier says where each of those comes among the others (Twinning Staff's ruling), which is
 /// asked only where they aren't all alike.
-fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, copies: &[CopyTargets], values: Option<Copiable>) -> R<Vec<ObjectId>> {
+fn copies_to_make(cx: &mut Cx, spell: ObjectId, copier: PlayerId, copies: &[CopyTargets], values: Option<Copiable>) -> R<Vec<(StackItem, bool)>> {
     let mut ready = Vec::new();
     for &targets in copies {
         let Some(mut item) = spell_copy(cx, spell, copier, values) else { return Ok(Vec::new()) };
@@ -5953,11 +6013,7 @@ fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, copies: &[Cop
         }
         ready.insert(at, (item, true));
     }
-    let mut made = Vec::new();
-    for (item, chooses) in ready {
-        made.extend(put_spell_copy(cx, item, spell, copier, chooses)?);
-    }
-    Ok(made)
+    Ok(ready)
 }
 
 /// A copy of `spell` for `copier` (CR 707.10), created but not yet put onto the stack: its stack item, with the spell's own
