@@ -1,0 +1,74 @@
+# Nahiri's Resolve: Bot1's creatures get +1/+0 and haste, not Bot2's. At Bot1's end step it exiles the chosen nontoken artifacts
+# and creatures - Memnite, Mox Pearl and Bot2's Walking Corpse stolen by Act of Treason; not the Soldier tokens, which aren't
+# offered, nor Mox Jet, not chosen - and returns them at Bot1's next upkeep, not Bot2's, each under its owner's control.
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Nahiri's Resolve
+Memnite
+Act of Treason
+Raise the Alarm
+Forest x20
+[Bot2 Deck]
+Black Lotus
+Walking Corpse
+Forest x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nahiri's Resolve.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Walking Corpse.Power = 2
+Bot1.Choose()
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Act of Treason.Cast(Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Soldier Token#1)
+Bot1.Choose(Memnite; Mox Pearl; Walking Corpse)
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Walking Corpse = (absent)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Mox Pearl = (absent)
+[T7 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Soldier Token#1.Power = 2
+Bot1.Battlefield.Mox Jet.Types = Artifact
+Bot2.Battlefield.Walking Corpse.Power = 2
