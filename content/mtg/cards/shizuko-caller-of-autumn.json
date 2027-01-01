@@ -1,0 +1,8 @@
+{
+  "name": "Shizuko, Caller of Autumn",
+  "manaCost": "{1}{G}{G}",
+  "type": "Legendary Creature — Snake Shaman",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "At the beginning of each player's upkeep, that player adds {G}{G}{G}. Until end of turn, they don't lose this mana as steps and phases end."
+}
