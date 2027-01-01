@@ -1,0 +1,11 @@
+{
+  "name": "Giant Ankheg",
+  "manaCost": "{6}{G}{G}",
+  "type": "Creature — Insect",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Trample\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nOther creatures you control have trample and ward {2}.",
+  "keywords": [
+    "Trample"
+  ]
+}
