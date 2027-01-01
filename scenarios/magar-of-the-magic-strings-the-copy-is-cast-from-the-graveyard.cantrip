@@ -1,0 +1,49 @@
+# Magar of the Magic Strings notes Lightning Bolt in Bot1's graveyard, and the copy is of that card as it last existed there (CR 707.14,
+# 608.2h): it is cast from the graveyard, not from exile. Faldorn, Dread Wolf Herald, who makes a Wolf whenever Bot1 casts a spell from exile,
+# makes none. The Bolt takes Bot2 from 14 to 11, after Bot1's own and the 3/3's 3 damage each.
+
+[Bot1 Deck]
+Gleemox x5
+Magar of the Magic Strings
+Lightning Bolt
+Gleemox
+Faldorn, Dread Wolf Herald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Magar of the Magic Strings.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Magar of the Magic Strings.Activate(Bot1.Graveyard.Lightning Bolt)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Faldorn, Dread Wolf Herald.Cast
+Bot1.Attack(#1 > Bot2)
+Bot1.Accept
+Bot1.Target(Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield..FaceDown = true
+Bot1.Graveyard.Count = 0
+Exile.Count = 0

@@ -357,11 +357,11 @@ pub(crate) fn may_cast_a_copy_in_exile_without_paying(g: &mut dyn Game, player: 
     }
 }
 
-/// "Create a copy of the card with [a name]. You may cast the copy without paying its mana cost" (CR 707.12):
-/// `may_cast_a_copy_without_paying` for a card known by its name alone, wherever a card of that name is, if anywhere. Magar of the
-/// Magic Strings prints it.
-pub fn may_cast_a_copy_of_card_without_paying(g: &mut dyn Game, player: PlayerId, card: CardId) -> Result<(), Suspend> {
-    match g.create_copy_of_card(card, player, ZoneKind::Exile) {
+/// "Create a copy of the card with the noted name. You may cast the copy without paying its mana cost" (CR 707.14, 608.2g):
+/// `may_cast_a_copy_without_paying` for a card noted in a graveyard, of which the copy is as it last existed there, and where it is made
+/// and cast from (CR 608.2h). Magar of the Magic Strings prints it.
+pub fn may_cast_a_copy_of_the_card_noted_without_paying(g: &mut dyn Game, player: PlayerId, card: CardId) -> Result<(), Suspend> {
+    match g.create_copy_of_card(card, player, ZoneKind::Graveyard) {
         Some(copy) => casts_this_copy_without_paying(g, player, copy).map(|_| ()),
         None => Ok(()),
     }

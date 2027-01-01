@@ -2,11 +2,12 @@ use cantrip_api::*;
 use cantrip_mechanics::{copy, replacements, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "You may create a copy of the card with the noted name. You may cast the copy without paying its mana cost" (CR 707.12, 608.2g):
-/// the card noted for this creature, which a copy of the creature has none of (the ruling).
+/// "You may create a copy of the card with the noted name. You may cast the copy without paying its mana cost" (CR 707.14, 608.2g):
+/// the card noted for this creature, as it last existed in the graveyard, and where the copy is cast from. A copy of the creature has
+/// none noted (the ruling).
 fn may_cast_a_copy_of_the_noted_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = g.state().chosen_card(g.linked(item)) else { return Ok(()) };
-    copy::may_cast_a_copy_of_card_without_paying(g, item.controller, card)
+    copy::may_cast_a_copy_of_the_card_noted_without_paying(g, item.controller, card)
 }
 
 /// "If this creature would leave the battlefield" (CR 614.1a, 614.6), for anywhere but exile.
