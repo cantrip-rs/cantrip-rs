@@ -1,0 +1,63 @@
+# Phoenix Chick, bolted into the graveyard on turn 1, stays there while two creatures attack on turn 3. On turn 5 three
+# attack: the first time Bot1 declines the {R}{R}; on turn 7 it pays, and the Chick returns tapped and attacking as a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Phoenix Chick
+Lightning Bolt
+Memnite
+Memnite
+Mountain
+Mountain
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Phoenix Chick.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phoenix Chick)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+? Bot1.Graveyard = Phoenix Chick; Lightning Bolt; Black Lotus
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.PayCost
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phoenix Chick.Power = 2
+Bot1.Battlefield.Phoenix Chick.Toughness = 2
+Bot1.Battlefield.Phoenix Chick.Tapped = true
+Bot1.Battlefield.Phoenix Chick.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phoenix Chick.Keywords = CantBlock; Flying; Haste
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot2.Life = 10
