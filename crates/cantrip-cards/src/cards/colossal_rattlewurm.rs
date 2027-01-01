@@ -23,8 +23,7 @@ fn flash_with_a_desert(q: &dyn LayerQuery, this: ObjectId, chars: &mut Chars) {
 
 pub static CARD: CardDef = CardDef {
     statics: &[static_ability(Layer::Ability, statics::itself, flash_with_a_desert, "Colossal Rattlewurm has flash as long as you control a Desert.").own()],
-    // Whether it can be cast now is asked once, as the casting begins (the ruling). Trample is a core keyword.
-    flash_if: Some(statics::you_control_a::<{ lands::sub(Subtype::Desert) }>),
+    // Whether it can be cast now is asked once, as the casting begins (CR 601.3d, the ruling). Trample is a core keyword.
     abilities: &[ability(
         cost("{1}{G}").and(EXILE_THIS),
         search_for_a_desert,

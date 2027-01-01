@@ -8,9 +8,62 @@ use crate::{Cx, ops, R};
 use crate::cast::as_cast::QueryAsFace;
 use crate::cast::ways::outside_reached;
 use crate::layers::{self, live};
+use crate::static_rules::{flash_effects, FlashSpells};
 use crate::permissions::{
-    exile_casts_of, Given, granted_ways_of, hand_play, land_rules, LandRules, library_top_play, own_zone_casts, permission_stands,
+    exile_casts_of, Given, granted_ways_of, hand_play, has_flash, land_rules, LandRules, library_top_play, own_zone_casts, permission_stands,
 };
+
+/// The land plays `player` may make at a time no land could normally be played (CR 305.1), on their own turn all the same (CR 305.3) and
+/// within their land plays (CR 305.2): those of cards with flash, which is of playing the card (CR 702.8a), or that an effect lets be
+/// played as though they had it. Dryad Arbor's ruling (2021-03-19): with Teferi, Mage of Zhalfir or Scout's Warning its owner "can ignore
+/// the normal timing rules for when during your turn you can play a land, but not any other restrictions". Looked for only while a
+/// card could have it.
+pub(crate) fn land_plays_with_flash(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOption>) {
+    if cx.s().turn.active != player {
+        return;
+    }
+    let effects: Vec<FlashSpells> = flash_effects(cx, player).map(|(_, spells)| spells).filter(|spells| spells.of_plays()).collect();
+    if effects.is_empty() && !layers::statics_everywhere(cx.cards(), cx.s()) {
+        return;
+    }
+    let mut plays = Vec::new();
+    land_plays(cx, player, &mut plays);
+    plays.retain(|o| {
+        let Some(card) = o.source else { return false };
+        let _face_up = layers::judged_face_up(cx.s(), card);
+        let whole = cx.card(cx.s().obj(card).card);
+        let back = whole.back.filter(|_| o.index == WAY_BACK_FACE);
+        let chars = match back {
+            Some(back) => layers::chars_as_face(cx.cards(), cx.s(), &cx.g.log, card, cx.card_id(back)),
+            None => cx.chars(card),
+        };
+        has_flash(cx, back.unwrap_or(whole), card, back) || effects.iter().any(|spells| spells.has(&chars))
+    });
+    options.append(&mut plays);
+}
+
+/// `player` plays `card` as a land, as its back face where `back`: each effect about the next card of a type they play ("the next creature
+/// card you play this turn can be played as though it had flash", Scout's Warning; CR 611.2c) this is one of is used up, whether or not
+/// the play needed it. Called before the card moves.
+pub(crate) fn use_up_next_play(cx: &mut Cx, player: PlayerId, card: ObjectId, back: bool) {
+    if !flash_effects(cx, player).any(|(_, spells)| spells.of_plays()) {
+        return;
+    }
+    let chars = match cx.card(cx.s().obj(card).card).back.filter(|_| back) {
+        Some(face) => layers::chars_as_face(cx.cards(), cx.s(), &cx.g.log, card, cx.card_id(face)),
+        None => cx.chars(card),
+    };
+    let used = |e: &cantrip_state::ContinuousEffect| {
+        e.controller == player
+            && matches!(e.kind, EffectKind::NextSpellAsThoughFlash(spells) if FlashSpells::NextOf(spells).of_plays() && FlashSpells::NextOf(spells).has(&chars))
+    };
+    let keep: Vec<bool> = cx.s().effects.iter().map(|e| !used(e)).collect();
+    if keep.contains(&false) {
+        cx.st().effects_keep(&keep);
+        // An effect that ends changes the game with no event (CR 603.8).
+        cx.state_changed();
+    }
+}
 
 /// The land plays `player` may make now (CR 305.1, 305.2), each by what lets the land be played from where it is: the rules
 /// from a hand and from exile on an Adventure, a rule a permanent has from the graveyard or the top of the library, a way a
@@ -282,6 +335,7 @@ fn play_land_during_resolution_inner(cx: &mut Cx, card: ObjectId, player: Player
     }
     cx.st().update_player(player, |p| p.lands_played = p.lands_played.saturating_add(1));
     ops::turn_up_to_play(cx, card);
+    use_up_next_play(cx, player, card, way == WAY_BACK_FACE);
     // Played by the effect, not by any permission on the card (CR 305.1, 608.2g): "each land played this way enters
     // tapped" (Lightstall Inquisitor's) has no say, and every permission for the card ends as it leaves (CR 400.7).
     if !cx.s().permissions.is_empty() {

@@ -1098,12 +1098,12 @@ pub(crate) struct Speed<'a> {
 impl Speed<'_> {
     /// The card cast as itself, with the card's own "you may cast this spell as though it had flash".
     pub(crate) fn whole(&self, def: &'static CardDef) -> bool {
-        flash_of_its_own(self.cx, def, self.card, self.player) || def.flash_if_x_at_most.is_some() || as_though_flash(self.cx, self.card, None)
+        flash_of_its_own(self.cx, def, self.card, self.player) || flash_for_x(self.cx, def, self.card).is_some() || as_though_flash(self.cx, self.card, None)
     }
 
     /// The card cast as `face`: a split card's half or a Room's door, an Adventure or an Omen, a back face, a bestowed Aura.
     pub(crate) fn face(&self, face: &'static CardDef) -> bool {
-        own_speed(face) || as_though_flash(self.cx, self.card, Some(self.cx.card_id(face)))
+        face.is(CardType::Instant) || has_flash(self.cx, face, self.card, Some(face)) || as_though_flash(self.cx, self.card, Some(self.cx.card_id(face)))
     }
 
     /// The card cast as the face a way number names.
@@ -1114,7 +1114,13 @@ impl Speed<'_> {
     /// `of`, or `None` where a permission is not yet judged on the spell the card would be (`as_though_flash_judged`): asked
     /// for (`ask`) only where it would change what is offered.
     pub(crate) fn of_judged(&self, whole: &'static CardDef, way: u8, face: &'static CardDef) -> Option<bool> {
-        if way == 0 && (flash_of_its_own(self.cx, whole, self.card, self.player) || whole.flash_if_x_at_most.is_some() || pays_for_flash(whole)) || way != 0 && own_speed(face) {
+        let (cx, card) = (self.cx, self.card);
+        let of_its_own = if way == 0 {
+            flash_of_its_own(cx, whole, card, self.player) || flash_for_x(cx, whole, card).is_some() || pays_for_flash(cx, whole, card)
+        } else {
+            face.is(CardType::Instant) || has_flash(cx, face, card, Some(face))
+        };
+        if of_its_own {
             return Some(true);
         }
         as_though_flash_judged(self.cx, self.card, self.face_id(way, face))
@@ -1135,19 +1141,45 @@ impl Speed<'_> {
 /// (`CardDef::flash_if`), judged for `player`, who would cast it, now - as the casting would start (the rulings: losing what the
 /// condition asks for during the casting, or in response to the spell, changes nothing).
 pub(crate) fn flash_if_met(cx: &Cx, def: &CardDef, card: ObjectId, player: PlayerId) -> bool {
-    def.flash_if.is_some_and(|condition| condition(cx, &Asker::spell(card, player)))
+    def.flash_if.is_some_and(|condition| condition(cx, &Asker::spell(card, player))) && has_its_abilities(cx, card)
 }
 
-/// An instant, or a spell with flash (CR 307.5, 702.8).
-fn own_speed(def: &CardDef) -> bool {
-    def.is(CardType::Instant) || def.keywords.has(Keyword::Flash)
+/// Whether `card`, cast or played as `face` (`None`: itself), has flash (CR 702.8a, which functions where the card is played from):
+/// what the face prints, and, while a static ability reaches cards outside the battlefield (`layers::statics_everywhere`), what the
+/// layers make of that face where the card is (CR 601.3e, 613.1f) - given by Teferi, Mage of Zhalfir, or lost to Yixlid Jailer.
+/// Whether the spell will have it on the stack is not asked: a player must be allowed to cast it to begin (CR 601.2, 601.3).
+pub(crate) fn has_flash(cx: &Cx, printed: &CardDef, card: ObjectId, face: Option<&'static CardDef>) -> bool {
+    let outside = {
+        let t = cx.g.spells_as_cast.borrow();
+        if t.open { t.outside } else { layers::statics_everywhere(cx.cards(), cx.s()) }
+    };
+    if !outside {
+        return printed.keywords.has(Keyword::Flash);
+    }
+    match face {
+        Some(face) => layers::chars_as_face(cx.cards(), cx.s(), &cx.g.log, card, cx.card_id(face)),
+        None => cx.chars(card),
+    }
+    .has(Keyword::Flash)
+}
+
+/// Whether the abilities `card` prints about when it may be cast are there where it is (CR 113.6e, 601.3): a card in a graveyard
+/// under Yixlid Jailer has none.
+pub(crate) fn has_its_abilities(cx: &Cx, card: ObjectId) -> bool {
+    !layers::lost_all_abilities(cx.cards(), cx.s(), &cx.g.log, card)
+}
+
+/// "You may cast this spell as though it had flash if X is 3 or less" (`CardDef::flash_if_x_at_most`): that X, while the card has
+/// the ability.
+fn flash_for_x(cx: &Cx, def: &CardDef, card: ObjectId) -> Option<u32> {
+    def.flash_if_x_at_most.filter(|_| has_its_abilities(cx, card))
 }
 
 /// "You may cast this spell as though it had flash if you pay {2} more to cast it" (CR 307.5, 601.2b, 118.8): the card's own
 /// permission, bought with its optional cost (`OptionalCost::flash`). It is offered whenever an instant could be cast; the
 /// cost is owed only if the cast could not be made without it (`flash_cost_needed`).
-pub(crate) fn pays_for_flash(def: &CardDef) -> bool {
-    def.optional_cost.is_some_and(|o| o.flash)
+pub(crate) fn pays_for_flash(cx: &Cx, def: &CardDef, card: ObjectId) -> bool {
+    def.optional_cost.is_some_and(|o| o.flash) && has_its_abilities(cx, card)
 }
 
 /// Whether `player` casting `card` (its card `whole`, by its own way 0) now needs the card's own "you may cast this spell as
@@ -1157,7 +1189,7 @@ pub(crate) fn pays_for_flash(def: &CardDef) -> bool {
 /// would be and the cast on the spell it is. Read before the spell goes on the stack. Where it is not owed, the cost may still
 /// be paid or not, as any optional cost is announced (Oakshade Stalker's 2021-11-19 ruling: "even if it's night").
 pub(crate) fn flash_cost_needed(cx: &Cx, whole: &CardDef, card: ObjectId, player: PlayerId) -> bool {
-    pays_for_flash(whole) && !sorcery_timing(cx, player) && !flash_of_its_own(cx, whole, card, player)
+    pays_for_flash(cx, whole, card) && !sorcery_timing(cx, player) && !flash_of_its_own(cx, whole, card, player)
 }
 
 /// The greatest X `player` may announce for `card` (its card `whole`, cast as itself) where the card's own "you may cast this
@@ -1166,13 +1198,16 @@ pub(crate) fn flash_cost_needed(cx: &Cx, whole: &CardDef, card: ObjectId, player
 /// says nothing of X, only when the spell may be cast. It is needed where, besides, no permission another object gives lets the
 /// cast be made (`other_flash_permissions`). Read before the spell goes on the stack.
 pub(crate) fn flash_most_x(cx: &Cx, whole: &CardDef, card: ObjectId, player: PlayerId) -> Option<u32> {
-    whole.flash_if_x_at_most.filter(|_| !sorcery_timing(cx, player) && !flash_of_its_own(cx, whole, card, player))
+    flash_for_x(cx, whole, card).filter(|_| !sorcery_timing(cx, player) && !flash_of_its_own(cx, whole, card, player))
 }
 
 /// The card's own permission to be cast whenever an instant could be, whatever is announced: it is an instant or has flash, or
 /// prints "you may cast this spell as though it had flash" (`cast_as_though_flash`) or a condition for it that holds (`flash_if`).
 fn flash_of_its_own(cx: &Cx, def: &CardDef, card: ObjectId, player: PlayerId) -> bool {
-    def.cast_as_though_flash || own_speed(def) || flash_if_met(cx, def, card, player)
+    def.is(CardType::Instant)
+        || has_flash(cx, def, card, None)
+        || (def.cast_as_though_flash && has_its_abilities(cx, card))
+        || flash_if_met(cx, def, card, player)
 }
 
 /// What `alternatives_for` is asked of an alternative cost given to a spell.

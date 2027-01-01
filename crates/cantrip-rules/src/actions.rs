@@ -15,7 +15,7 @@ use crate::cast::cast;
 use crate::cast::as_cast::{casts_forbidden_on_the_stack, casts_judged_on_the_stack, judge_spells_as_cast, SpellsAsCast};
 use crate::cast::ways::Way;
 use crate::cast::ways::{castable_ways, casts_by_target};
-use crate::lands::land_plays;
+use crate::lands::{land_plays, land_plays_with_flash, use_up_next_play};
 use crate::pay::window::{activate_mana, mana_ability_options, ManaWindow};
 use crate::permissions::{give_ability, grant_acquired, named_way, use_up_permission, way_timestamp, way_words};
 use crate::special::{
@@ -76,8 +76,11 @@ fn options_offered(cx: &Cx, player: PlayerId) -> Vec<ActionOption> {
         land_plays(cx, player, &mut options);
         castable_ways(cx, player, false, &mut options);
         take_companion_option(cx, player, &mut options);
-    } else if by_target {
-        casts_by_target(cx, player, &mut options);
+    } else {
+        land_plays_with_flash(cx, player, &mut options);
+        if by_target {
+            casts_by_target(cx, player, &mut options);
+        }
     }
     options
 }
@@ -118,6 +121,7 @@ pub fn act(cx: &mut Cx, player: PlayerId) -> R<Flow> {
             cx.st().update_player(player, |p| p.lands_played = p.lands_played.saturating_add(1));
             // CR 406.3a: a card exiled face down is turned face up just before it is played.
             ops::turn_up_to_play(cx, source);
+            use_up_next_play(cx, player, source, action.index == WAY_BACK_FACE);
             // The land is played by what the action names (CR 305.1): a permission that says it enters tapped makes it, and
             // no other permission for the card has any say, as every one ends as it leaves (CR 400.7).
             if !cx.s().permissions.is_empty() {

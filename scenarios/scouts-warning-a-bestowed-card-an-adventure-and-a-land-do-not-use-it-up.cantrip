@@ -1,6 +1,6 @@
-# After Scout's Warning Bot1 plays Dryad Arbor as its land (no cast: the permission lasts "until you cast a creature card", ruling of
-# 2013-04-15), casts Embereth Shieldbreaker as its Adventure, Battle Display, a sorcery (CR 716.3a), and casts Nyxborn Rollicker bestowed,
-# an Aura spell and no creature spell (CR 702.103b). None of them uses the permission up: in the end step Raging Goblin is cast with it.
+# After Scout's Warning Bot1 plays an Island, no creature card, casts Embereth Shieldbreaker as its Adventure, Battle Display, a sorcery
+# (CR 716.3a), and casts Nyxborn Rollicker bestowed, an Aura spell and no creature spell (CR 702.103b). None of them uses the permission
+# up: in the end step Raging Goblin is cast with it.
 
 [Bot1 Deck]
 Gleemox x2
@@ -9,7 +9,7 @@ Memnite
 Scout's Warning
 Embereth Shieldbreaker
 Nyxborn Rollicker
-Dryad Arbor
+Island
 Raging Goblin
 Island x20
 
@@ -26,7 +26,7 @@ Bot1.Battlefield.Gleemox#1.Activate(Color: White)
 Bot1.Hand.Scout's Warning.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Island.Play
 Bot1.Battlefield.Black Lotus.Activate(Color: Red)
 Bot1.Hand.Embereth Shieldbreaker.Cast(Bot1.Battlefield.Gleemox#1; Ability: Adventure)
 Bot1.Pass

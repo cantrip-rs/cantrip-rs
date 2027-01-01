@@ -42,7 +42,7 @@ use crate::cast::cost::settled_generic;
 use crate::pay::offer::spell_measured_most;
 use crate::pay::window::{activate_mana, mana_activation_window, mana_options_while_paying};
 use crate::permissions::{
-    flash_cost_needed, flash_most_x, give_alternative_gains, give_spell_gains, give_way_spell_effects, Given, named_alternative, named_exile_cast,
+    flash_cost_needed, flash_most_x, give_alternative_gains, give_spell_gains, give_way_spell_effects, Given, has_its_abilities, named_alternative, named_exile_cast,
     named_way, other_flash_permissions, play_rule_asker, play_rule_at, still_gives_alternative, use_up_permission,
 };
 use crate::resolve::announced_x;
@@ -295,6 +295,7 @@ pub(crate) fn cast(
     let untimely = !resolving
         && whole.untimely_cleanup_rider
         && whole.cast_as_though_flash
+        && has_its_abilities(cx, card)
         && std::ptr::eq(def, whole)
         && !(cx.s().turn.active == player && matches!(cx.s().turn.step(), Step::PrecombatMain | Step::PostcombatMain) && cx.s().stack.is_empty());
     // Cast by morph or disguise (CR 702.37c, 702.168b), it is turned face down before it is put on the stack (CR 708.4): the

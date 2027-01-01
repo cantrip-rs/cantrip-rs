@@ -1340,7 +1340,13 @@ impl FlashSpells {
             FlashSpells::OfTypes(types) => spell.types.0 & types.0 != 0,
             FlashSpells::NextOf(SpellsNamed::WithType(types)) => spell.types.0 & types.0 != 0,
             FlashSpells::NextOf(SpellsNamed::WithSubtype(subtype)) => spell.has_subtype(subtype),
+            FlashSpells::NextOf(SpellsNamed::CardPlayed(types)) => spell.types.0 & types.0 != 0,
         }
+    }
+
+    /// Whether it is said of playing a card, as a land or as a spell, rather than of casting a spell (CR 305.1).
+    pub fn of_plays(self) -> bool {
+        matches!(self, FlashSpells::NextOf(SpellsNamed::CardPlayed(_)))
     }
 }
 

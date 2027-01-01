@@ -1,0 +1,30 @@
+# Scout's Warning: "the next creature card you play this turn can be played as though it had flash." In its upkeep Bot1 plays Dryad Arbor
+# by it, a land (Dryad Arbor's 2021-03-19 ruling). That was the next creature card played, so Raging Goblin can't be cast before the main
+# phase (CR 611.2c).
+
+[Bot1 Deck]
+Gleemox x2
+Scout's Warning
+Dryad Arbor
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Scout's Warning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dryad Arbor.Play
+? Step = Upkeep
+! Bot1.Hand.Raging Goblin.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Dryad Arbor.Power = 1

@@ -1103,8 +1103,8 @@ fn borne_upon_a_winds_flash_permission_is_shown_to_both_seats_for_the_turn() {
 #[test]
 fn scouts_warnings_permission_is_shown_to_both_seats_until_a_creature_spell_uses_it() {
     let both = (
-        Some("The next creature spell you cast this turn can be cast as though it had flash.".to_string()),
-        Some("The next creature spell they cast this turn can be cast as though it had flash.".to_string()),
+        Some("The next creature card you play this turn can be played as though it had flash.".to_string()),
+        Some("The next creature card they play this turn can be played as though it had flash.".to_string()),
     );
     assert_eq!(
         flash_permission_lines("scouts-warning-one-creature-spell-on-an-opponents-turn"),

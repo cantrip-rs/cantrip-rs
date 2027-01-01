@@ -2383,6 +2383,8 @@ pub enum SpellsNamed {
     WithType(TypeSet),
     /// Those with this subtype, creature spells or not ("the chosen type").
     WithSubtype(Subtype),
+    /// Cards with one of these card types, played: cast, or played as a land ("the next creature card you play", Scout's Warning).
+    CardPlayed(TypeSet),
 }
 
 /// When the effect lets its controller take a special action (CR 116.2c).

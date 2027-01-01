@@ -1,6 +1,6 @@
 # In Bot2's upkeep Bot1 can't suspend Veiling Oddity, a creature card, before Scout's Warning resolves, and can afterwards: it could begin to
 # cast it (CR 702.62a). Suspending is no casting, so Memnite can still be cast. Dryad Arbor is a creature card but a
-# land, never cast (CR 305.1), so Bot1 can't play it in Bot2's turn.
+# land, so Bot1 can't play it in Bot2's turn (CR 305.3; the 2013-04-15 ruling).
 
 [Bot1 Deck]
 Gleemox x4

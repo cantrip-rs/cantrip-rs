@@ -20,7 +20,7 @@ use crate::layers::{self, live};
 use crate::permissions::{
     Allows, alternatives_for, Asks, cast_barred, cast_only_if_met, each_play_rule_named, exile_casts_of, Given, grant_acquired,
     granted_ways_of, graveyard_play, hand_play, judging_cast, library_top_play, named_alternative, named_exile_cast, named_way, own_zone_casts,
-    pays_for_flash, permissions_for, play_rule_asker, play_rule_at, Speed, spell_alternatives_of,
+    has_its_abilities, pays_for_flash, permissions_for, play_rule_asker, play_rule_at, Speed, spell_alternatives_of,
 };
 use crate::pay::offer::spell_measured_most;
 use crate::targets::{modes_possible, slots_satisfiable};
@@ -734,7 +734,7 @@ impl<'a> Ways<'a> {
                     // A way for any time an instant could be cast (sneak, CR 702.190a) is offered then, whatever the card is;
                     // the card's own "as though it had flash if you pay {2} more" goes with the instants, its cost owed below
                     // (CR 601.2b).
-                    let instant = way.what.instant_speed || self.instant(|| speed.of(def, way_number, face) || way_number == 0 && pays_for_flash(def));
+                    let instant = way.what.instant_speed || self.instant(|| speed.of(def, way_number, face) || way_number == 0 && pays_for_flash(cx, def, card));
                     if !self.at_speed(instant) {
                         return;
                     }
@@ -782,6 +782,9 @@ pub(crate) fn casts_by_target(cx: &Cx, player: PlayerId, options: &mut Vec<Actio
 /// (`CardDef::flash_if_targets`); none where it prints no such permission or there is no such target.
 fn targeting_for_flash(cx: &Cx, player: PlayerId, face: &'static CardDef, mut option: ActionOption) -> Option<ActionOption> {
     let (permits, card) = (face.flash_if_targets?, option.source?);
+    if !has_its_abilities(cx, card) {
+        return None;
+    }
     let asker = Asker::spell(card, player);
     option.target_candidates.retain(|&target| permits(cx, &asker, target));
     option.targets_optional = false;

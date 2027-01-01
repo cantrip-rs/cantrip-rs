@@ -56,6 +56,8 @@ pub(crate) struct SpellsAsCast {
     /// A static ability that functions outside the battlefield exists, or one that gives spells abilities as they are cast
     /// (`spells_changed`).
     everywhere: bool,
+    /// The first of those exists: a card may have or have lost flash where it is (`permissions::has_flash`).
+    pub(crate) outside: bool,
     /// The card whose casts are being judged now, and the way they are by where the spell has something of it (`way_of_spell`),
     /// for the length of `judging_cast`: what is asked of that card then is asked of the spell it would be
     /// (`has_granted_way_as_cast`). Set as well while an effect that resolves has a card cast, with the offer closed.
@@ -83,10 +85,12 @@ type SpellFace = (ObjectId, Option<CardId>, Option<Grant>);
 
 impl SpellsAsCast {
     pub(crate) fn open(cx: &Cx, player: PlayerId) -> SpellsAsCast {
+        let outside = layers::statics_everywhere(cx.cards(), cx.s());
         SpellsAsCast {
             open: true,
             player,
-            everywhere: spells_changed(cx),
+            everywhere: outside || spells_given_abilities(cx),
+            outside,
             sorcery: sorcery_timing(cx, player),
             flash_effects: static_rules::flash_effects(cx, player).next().is_some(),
             granters: static_rules::flash_granters(cx),
@@ -105,8 +109,12 @@ impl SpellsAsCast {
 /// outside the battlefield (`layers::statics_everywhere`), or one that gives spells abilities as they are cast
 /// (`CardDef::spell_gains`, CR 610.5) - or a resolved effect that does (`EffectKind::SpellGain`, CR 611.2f).
 pub(crate) fn spells_changed(cx: &Cx) -> bool {
-    layers::statics_everywhere(cx.cards(), cx.s())
-        || static_rules::spell_gainers(cx).next().is_some()
+    layers::statics_everywhere(cx.cards(), cx.s()) || spells_given_abilities(cx)
+}
+
+/// The second half of `spells_changed`: something gives spells abilities as they are cast.
+fn spells_given_abilities(cx: &Cx) -> bool {
+    static_rules::spell_gainers(cx).next().is_some()
         || cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::SpellGain { .. }))
 }
 
@@ -116,9 +124,16 @@ fn own_characteristic_defining(cx: &Cx, card: ObjectId) -> bool {
     cx.cards().texts(cx.s(), cx.s().obj(card)).any(|c| cx.card(c).statics.iter().any(|st| st.own))
 }
 
+/// Whether `card`'s own static ability could give it flash as a spell (CR 113.6e, 601.3d: Colossal Rattlewurm's "has flash as long
+/// as you control a Desert", an ability that functions on the stack).
+fn may_give_itself_flash(cx: &Cx, card: ObjectId) -> bool {
+    cx.cards().texts(cx.s(), cx.s().obj(card)).any(|c| cx.card(c).statics.iter().any(|st| st.own && st.layer == Layer::Ability))
+}
+
 /// Whether a permission lets the player `priority_options` asks for cast `card` as `face` (`None`: itself) as though it had
 /// flash (CR 307.5, 601.3b, 702.8a): an effect's for some card types (Teferi, Time Raveler's "sorcery spells"), a static
-/// ability's for some spells (Rattlechains's "Spirit spells", Sigarda's Aid's "Aura and Equipment spells"), judged on the spell
+/// ability's for some spells (Rattlechains's "Spirit spells", Sigarda's Aid's "Aura and Equipment spells"), or the rules', for a
+/// spell its own ability gives flash while a condition holds (CR 601.3d, `may_give_itself_flash`), judged on the spell
 /// it would be (`SpellsAsCast`). Not yet judged, it is taken as not, and the offer asks for it to be (`ask_as_though_flash`).
 pub(crate) fn as_though_flash(cx: &Cx, card: ObjectId, face: Option<CardId>) -> bool {
     as_though_flash_judged(cx, card, face).unwrap_or_else(|| {
@@ -131,7 +146,7 @@ pub(crate) fn as_though_flash(cx: &Cx, card: ObjectId, face: Option<CardId>) -> 
 pub(crate) fn as_though_flash_judged(cx: &Cx, card: ObjectId, face: Option<CardId>) -> Option<bool> {
     let t = cx.g.spells_as_cast.borrow();
     let key = (card, face, t.way);
-    if !t.open || (t.granters.is_empty() && !t.flash_effects) {
+    if !t.open || (t.granters.is_empty() && !t.flash_effects && !may_give_itself_flash(cx, card)) {
         return Some(false);
     }
     if !t.judged(cx, card) {
@@ -213,7 +228,10 @@ pub(crate) fn judge_spells_as_cast(cx: &mut Cx) -> bool {
     };
     let mut changed = false;
     for (card, face, way) in asked_flash {
-        let granted = !flash_permissions_as_cast(cx, &granters, player, card, face, way).1.is_empty();
+        let (spell, sources) = flash_permissions_as_cast(cx, &granters, player, card, face, way);
+        // CR 601.3d. Flash that another object gives the card, or the card has whatever happens, is asked of the card where it is
+        // (`permissions::has_flash`).
+        let granted = !sources.is_empty() || (spell.has(Keyword::Flash) && may_give_itself_flash(cx, card));
         changed |= granted;
         cx.g.spells_as_cast.borrow_mut().flash.push(((card, face, way), granted));
     }
