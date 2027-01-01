@@ -1,0 +1,8 @@
+{
+  "name": "Resolute Blademaster",
+  "manaCost": "{3}{R}{W}",
+  "type": "Creature — Human Soldier Ally",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain double strike until end of turn."
+}
