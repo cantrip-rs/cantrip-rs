@@ -1,0 +1,8 @@
+{
+  "name": "Rushblade Commander",
+  "manaCost": "{B}{R}",
+  "type": "Creature — Azra Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Warriors your team controls have haste."
+}
