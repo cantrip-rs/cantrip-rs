@@ -515,7 +515,7 @@ pub const fn when_dealt_damage(filter: DealtDamageFilter) -> Trigger {
 /// its sources together dealt more than was lethal, or than its loyalty or defense - the engine asks that, and `filter` the rest of the
 /// text ("a creature an opponent controls", "noncombat"). `data[0]`, or `.damage_amount()`, is that excess ("that much", "equal to the
 /// excess"), taken once however many sources dealt the damage. Two permanents dealt excess damage at once are two events; a
-/// "one or more" ability is `.once_per_batch()` as well. Toralf, God of Fury and Magmatic Galleon print it.
+/// "one or more" ability is `.once_per_batch()` as well. Toralf, God of Fury, Magmatic Galleon and Fall of Cair Andros print it.
 pub const fn when_dealt_excess_damage(filter: DealtDamageFilter) -> Trigger {
     Trigger { dealt: Some(DealtDamage { filter, excess: true }), ..when(EventMask::DAMAGE, crate::card::no_match) }
 }

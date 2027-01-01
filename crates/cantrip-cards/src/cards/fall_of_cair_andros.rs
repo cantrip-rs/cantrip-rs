@@ -2,21 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::{amass, effects, targets, tokens};
 use cantrip_oracle as oracle;
 
-/// "Whenever a creature an opponent controls is dealt excess noncombat damage" (CR 120.10, 603.2c): the excess every source of one
-/// event dealt it together (`recipient_excess`), once for each creature however many sources (`data[1]` tells them apart). The
-/// excess is data[0].
-fn an_opponents_creature_dealt_excess_noncombat_damage(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { target: Target::Object(creature), kind, recipient_excess, .. }
-            if !kind.is_combat()
-                && kind.dealt_to_creature()
-                && *recipient_excess > 0
-                && q.state().opponents(me.controller).any(|p| p == q.controller(*creature)) =>
-        {
-            Some(Fired { subject: Target::Object(*creature), data: [*recipient_excess, creature.0] })
-        }
-        _ => None,
-    }
+/// "A creature an opponent controls is dealt excess noncombat damage" (CR 120.10): what `when_dealt_excess_damage` leaves to the card.
+fn noncombat_damage_to_an_opponents_creature(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    !dealt.combat
+        && matches!(dealt.target, Target::Object(id)
+            if q.chars(id).is(CardType::Creature) && q.state().opponents(me.controller).any(|p| p == q.controller(id)))
 }
 
 /// "Amass Orcs X, where X is that excess damage." (CR 701.47a)
@@ -27,12 +17,10 @@ fn amass_orcs_for_the_excess(g: &mut dyn Game, item: &StackItem) -> Result<(), S
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::DAMAGE, an_opponents_creature_dealt_excess_noncombat_damage),
+            when_dealt_excess_damage(noncombat_damage_to_an_opponents_creature),
             amass_orcs_for_the_excess,
             "Whenever a creature an opponent controls is dealt excess noncombat damage, amass Orcs X, where X is that excess damage.",
-        )
-        .once_per_batch()
-        .batch_by_data(),
+        ),
         ability(cost("{7}{R}"), effects::damage_first_target::<7>, "{7}{R}: This enchantment deals 7 damage to target creature.")
             .targets(&[targets::CREATURE]),
     ],
