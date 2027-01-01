@@ -1,0 +1,47 @@
+# Vesuvan Shapeshifter: Bot2's Break Open turns it face up (CR 708.11), and its controller, Bot1, chooses what it
+# copies: Hooded Hydra, whose own ability puts five counters on it.
+
+[Bot1 Deck]
+Black Lotus
+Vesuvan Shapeshifter
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Hooded Hydra
+Break Open
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vesuvan Shapeshifter.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Hooded Hydra.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot2.Hand.Break Open.Cast(Bot1.Battlefield.#1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Hooded Hydra.Power = 5
+Bot2.Battlefield.Hooded Hydra.Power = 1

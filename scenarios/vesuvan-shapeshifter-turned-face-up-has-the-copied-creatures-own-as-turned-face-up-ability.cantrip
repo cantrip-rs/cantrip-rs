@@ -1,0 +1,48 @@
+# Vesuvan Shapeshifter: turned face up as a copy of Hooded Hydra, it has that card's "as this creature is turned face
+# up, put five +1/+1 counters on it" (CR 708.11): a 5/5. At Bot1's upkeep it may stay face up, and does.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Vesuvan Shapeshifter
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Hooded Hydra
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vesuvan Shapeshifter.Cast(Ability: Morph)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Hand.Hooded Hydra.Cast(X: 2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph)
+Bot1.Accept
+? Bot1.Battlefield.Hooded Hydra.Power = 5
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Hooded Hydra.Power = 5
+Bot2.Battlefield.Hooded Hydra.Power = 2
