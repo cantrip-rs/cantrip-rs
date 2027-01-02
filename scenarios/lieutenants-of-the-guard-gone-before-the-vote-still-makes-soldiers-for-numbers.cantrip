@@ -1,0 +1,55 @@
+# Bot2 exiles Lieutenants with Swords to Plowshares while its ability waits. The vote is still held (the 2016-08-23 ruling):
+# the strength votes put no counter on anything, and the one numbers vote still makes a Soldier.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Lieutenants of the Guard
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lieutenants of the Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Lieutenants of the Guard)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(strength)
+Bot2.Modes(numbers)
+Bot3.Modes(strength)
+
+[Expect]
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Lieutenants of the Guard = (absent)
+Bot1.Battlefield.Count = 3

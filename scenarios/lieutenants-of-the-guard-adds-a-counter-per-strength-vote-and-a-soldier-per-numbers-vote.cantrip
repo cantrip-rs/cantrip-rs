@@ -1,0 +1,42 @@
+# Three players. Bot1 and Bot2 vote numbers, Bot3 strength: Lieutenants gets one +1/+1 counter and Bot1 two Soldiers. Votes add
+# up (the 2016-08-23 ruling): no majority decides.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Lieutenants of the Guard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lieutenants of the Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(numbers)
+Bot2.Modes(numbers)
+Bot3.Modes(strength)
+
+[Expect]
+Bot1.Battlefield.Lieutenants of the Guard.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Lieutenants of the Guard.Power = 3
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#2.Colors = White
