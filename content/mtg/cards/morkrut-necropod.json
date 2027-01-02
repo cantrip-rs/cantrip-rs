@@ -1,0 +1,11 @@
+{
+  "name": "Morkrut Necropod",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Slug Horror",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever this creature attacks or blocks, sacrifice another creature or land.",
+  "keywords": [
+    "Menace"
+  ]
+}
