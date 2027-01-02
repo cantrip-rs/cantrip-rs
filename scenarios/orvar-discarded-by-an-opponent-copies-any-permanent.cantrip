@@ -1,0 +1,53 @@
+# Orvar discarded through an opponent's Mind Rot makes a token copy of target permanent, here the opponent's Memnite (the
+# 2021-02-05 ruling); discarded for its own controller's Wild Mongrel, nothing.
+
+[Bot1 Deck]
+Orvar, the All-Form
+Orvar, the All-Form
+Wild Mongrel
+Mox Emerald
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mind Rot
+Black Lotus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wild Mongrel.Cast
+Bot1.Pass
+Bot1.Battlefield.Wild Mongrel.Activate
+Bot1.Choose(Orvar, the All-Form)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mind Rot.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Orvar, the All-Form; Island)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Count = 3

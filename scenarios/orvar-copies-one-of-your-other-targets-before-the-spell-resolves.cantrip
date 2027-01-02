@@ -1,0 +1,73 @@
+# Orvar: a spell targeting two other permanents of its controller and Orvar itself: the token copies the one chosen, before the
+# spell resolves (the 2021-02-05 rulings). A spell targeting only Orvar, or only an opponent's creature, does nothing.
+
+[Bot1 Deck]
+Orvar, the All-Form
+Seeds of Strength
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Memnite
+Ornithopter
+Giant Growth
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Orvar, the All-Form.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seeds of Strength.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Orvar, the All-Form)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Orvar, the All-Form)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 1
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Orvar, the All-Form)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Power = 1

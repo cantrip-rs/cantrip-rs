@@ -1,0 +1,11 @@
+{
+  "name": "Orvar, the All-Form",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Shapeshifter",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Changeling\nWhenever you cast an instant or sorcery spell, if it targets one or more other permanents you control, create a token that's a copy of one of those permanents.\nWhen a spell or ability an opponent controls causes you to discard this card, create a token that's a copy of target permanent.",
+  "keywords": [
+    "Changeling"
+  ]
+}
