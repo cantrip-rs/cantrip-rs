@@ -1,0 +1,11 @@
+{
+  "name": "Jace's Phantasm",
+  "manaCost": "{U}",
+  "type": "Creature — Illusion",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature gets +4/+4 as long as an opponent has ten or more cards in their graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,62 @@
+# Jace's Phantasm is 1/1 flying while Bot2 has nine cards in the graveyard (5 + 2 + 2), Bot1's own cards counting for nothing,
+# and 5/5 as the tenth, Bot2's Lightning Bolt, arrives. Tormod's Crypt exiling that graveyard ends the bonus (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jace's Phantasm
+Tome Scour
+Thought Scour
+Thought Scour
+Tormod's Crypt
+Island x30
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jace's Phantasm.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 9
+? Bot1.Battlefield.Jace's Phantasm.Power = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 10
+? Bot1.Battlefield.Jace's Phantasm.Power = 5
+? Bot1.Battlefield.Jace's Phantasm.Toughness = 5
+[T5 Bot1.Main1]
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Jace's Phantasm.Power = 1
+Bot1.Battlefield.Jace's Phantasm.Toughness = 1
+Bot1.Battlefield.Jace's Phantasm.Keywords = Flying

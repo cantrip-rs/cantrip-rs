@@ -1,0 +1,45 @@
+# With two opponents, five cards in each graveyard do not add up (the ruling: a single opponent must have ten); five more in
+# Bot3's graveyard make the Phantasm 5/5, Bot2's graveyard still short.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jace's Phantasm
+Tome Scour
+Tome Scour
+Tome Scour
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jace's Phantasm.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Tome Scour.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Jace's Phantasm.Power = 1
+Bot1.Hand.Tome Scour.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 5
+Bot3.Graveyard.Count = 10
+Bot1.Battlefield.Jace's Phantasm.Power = 5
