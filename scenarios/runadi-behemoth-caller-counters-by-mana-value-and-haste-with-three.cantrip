@@ -1,0 +1,94 @@
+# A creature spell of mana value 5 or greater enters with its mana value minus 4 +1/+1 counters: Angel of Mercy (5) with one, Craw
+# Wurm (6) with two, Pelakka Wurm (7) with three, which gives it haste ("three or more", CR 122.1). Hill Giant (4) triggers
+# nothing. Runadi's {T} makes {G} for the Angel.
+
+[Bot1 Deck]
+Runadi, Behemoth Caller
+Hill Giant
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Black Lotus
+Forest
+Angel of Mercy
+Craw Wurm
+Pelakka Wurm
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Runadi, Behemoth Caller.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hill Giant.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Runadi, Behemoth Caller.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Angel of Mercy.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel of Mercy.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Angel of Mercy.Keywords = Flying
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Craw Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Craw Wurm.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Craw Wurm.Keywords = (absent)
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pelakka Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pelakka Wurm.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Pelakka Wurm.Keywords = Haste; Trample
+Bot1.Battlefield.Pelakka Wurm.Power = 10

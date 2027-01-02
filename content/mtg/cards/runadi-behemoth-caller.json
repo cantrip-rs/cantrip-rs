@@ -1,0 +1,8 @@
+{
+  "name": "Runadi, Behemoth Caller",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Cat Shaman",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a creature spell with mana value 5 or greater, that creature enters with X additional +1/+1 counters on it, where X is its mana value minus 4.\nCreatures you control with three or more +1/+1 counters on them have haste.\n{T}: Add {G}."
+}
