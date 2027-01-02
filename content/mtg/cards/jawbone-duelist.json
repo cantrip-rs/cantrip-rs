@@ -1,0 +1,12 @@
+{
+  "name": "Jawbone Duelist",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Phyrexian Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Double strike\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)",
+  "keywords": [
+    "DoubleStrike",
+    "Toxic 1"
+  ]
+}
