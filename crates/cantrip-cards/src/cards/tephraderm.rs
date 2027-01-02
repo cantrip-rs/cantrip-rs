@@ -1,12 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, prevention, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever a creature deals damage to this creature" (CR 603.2, 120.3): `triggers::a_source_deals_damage_to_this` for a source that
-/// is a creature, which is the trigger's subject ("that creature").
+/// is a creature permanent, or was one as it last existed (CR 109.2, 608.2h), which is the trigger's subject ("that creature").
 fn creature_deals_damage_to_this(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     let fired = triggers::a_source_deals_damage_to_this(q, source, event)?;
-    q.chars(fired.subject.object()?).is(CardType::Creature).then_some(fired)
+    prevention::is_a_creature_as_a_source(q, fired.subject.object()?).then_some(fired)
 }
 
 /// "Whenever a spell deals damage to this creature" (CR 603.2, 112.1): `triggers::a_source_deals_damage_to_this` for a source that is a

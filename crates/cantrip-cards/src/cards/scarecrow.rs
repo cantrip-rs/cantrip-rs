@@ -6,10 +6,7 @@ use cantrip_oracle as oracle;
 fn made_1_applies(q: &dyn Query, _: &Asker, _: ObjectId, e: &DamageEvent) -> bool {
     {
         let source = e.source;
-        if !q.state().obj(source).zone.is(ZoneKind::Stack)
-            && (q.chars(source).is(CardType::Creature)
-                && q.chars(source).keywords.has(Keyword::Flying))
-        {
+        if prevention::is_a_creature_as_a_source(q, source) && q.chars(source).keywords.has(Keyword::Flying) {
             return true;
         }
     }

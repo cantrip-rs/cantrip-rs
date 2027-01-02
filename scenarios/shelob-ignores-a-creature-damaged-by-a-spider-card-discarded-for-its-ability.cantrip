@@ -1,0 +1,64 @@
+# Shelob, Child of Ungoliant: "a Spider you controlled" is a Spider permanent (CR 109.2). Bot1's Arcane Adaptation makes its creature
+# cards Spiders in every zone; Twinshot Sniper, a Spider card discarded for its channel ability, deals 2 damage to Bot2's Grizzly
+# Bears, which die, and Shelob doesn't trigger.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Shelob, Child of Ungoliant
+Arcane Adaptation
+Mox Ruby
+Twinshot Sniper
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shelob, Child of Ungoliant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spider)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Hand.Twinshot Sniper.Subtypes = Archer; Goblin; Spider
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Twinshot Sniper.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears; Black Lotus
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)

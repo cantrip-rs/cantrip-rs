@@ -47,14 +47,23 @@ pub fn damage_by_a_creature(q: &dyn Query, d: &DamageEvent) -> bool {
     is_a_creature_as_a_source(q, d.source)
 }
 
-/// Whether `source`, a source of damage, is "a creature" (CR 109.2, 608.2h): a creature on the battlefield, or one there as it
-/// last existed (a sacrificed Mogg Fanatic). A creature card in a hand or a graveyard is not a creature (a discarded Trumpeting
-/// Carnosaur), nor is a creature spell on the stack. A departed object's row keeps the zone it left from, and `Query::chars`
-/// reads it as it last existed there, or as it last existed phased in (CR 702.26b). Liliana's Talent ("whenever a creature deals
-/// damage to enchanted planeswalker") and `damage_by_a_creature` ask it.
+/// Whether `source`, a source of damage, is a permanent (CR 109.2, 110.1, 608.2h): one on the battlefield, or one there as it last
+/// existed (a sacrificed Mogg Fanatic). A card type or subtype without the word "card", "spell" or "source" - "a Human", "a Spider
+/// you controlled", "an artifact" - asks this besides the type: a card in a hand or a graveyard (a discarded Trumpeting Carnosaur)
+/// and a spell on the stack are none. A departed object's row keeps the zone it left from, so damage dealt earlier is judged the
+/// same later; one that has phased out since is read as it last was phased in. "A creature source", "a creature card" and "a creature
+/// spell" are other words (CR 109.2a-c), which don't ask it, nor does a static ability's prevention or replacement effect, which also
+/// applies to sources off the battlefield (CR 609.7c; `damage_to_this_by_a_creature`).
+pub fn is_a_permanent_as_a_source(q: &dyn Query, source: ObjectId) -> bool {
+    matches!(q.obj(source).zone.kind(), ZoneKind::Battlefield | ZoneKind::PhasedOut)
+}
+
+/// Whether `source`, a source of damage, is "a creature" (CR 109.2, 608.2h): `is_a_permanent_as_a_source` that is a creature, or was
+/// one as it last existed on the battlefield. It is asked as the damage is dealt: Liliana's Talent, No Mercy, Dread and Tephraderm
+/// ("whenever a creature deals damage to ...") and `damage_by_a_creature`. Of damage dealt earlier, `history::DamageDealt::chars`
+/// says what its source was then.
 pub fn is_a_creature_as_a_source(q: &dyn Query, source: ObjectId) -> bool {
-    let zone = q.state().obj(source).zone;
-    (zone.is(ZoneKind::Battlefield) || zone.is(ZoneKind::PhasedOut)) && q.chars(source).is(CardType::Creature)
+    is_a_permanent_as_a_source(q, source) && q.chars(source).is(CardType::Creature)
 }
 
 /// "Damage that would be dealt to creatures you control" (CR 615.1, 604.1), as a static ability's `PreventionDef::applies`: damage

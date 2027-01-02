@@ -1,0 +1,68 @@
+# Circle of Protection: Shadow: "a creature of your choice with shadow" is a creature permanent (CR 109.2), not a creature spell
+# (CR 109.2b). Bot1 uses it while Bot2's Dauthi Slayer is a spell on the stack: only Zealot il-Vec, on the battlefield, can be chosen.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Circle of Protection: Shadow
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Zealot il-Vec
+Dauthi Slayer
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Circle of Protection: Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Zealot il-Vec.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dauthi Slayer.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Circle of Protection: Shadow.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Dauthi Slayer)
+Bot1.Choose(Zealot il-Vec)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Zealot il-Vec > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Prevented = 1 Zealot il-Vec > Bot1 by Circle of Protection: Shadow

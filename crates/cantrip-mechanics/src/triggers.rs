@@ -6577,11 +6577,14 @@ pub fn creature_deals_combat_damage_to_you(q: &dyn Query, me: &Asker, event: &Ev
 pub const CREATURE_DEALS_COMBAT_DAMAGE_TO_YOU: Trigger = when_asked(EventMask::DAMAGE, creature_deals_combat_damage_to_you);
 
 /// "Whenever a creature deals damage to you" (CR 120.3, 603.2): one trigger for each creature that deals damage to the ability's
-/// controller, of any kind (combat or not) and whoever controls it, with that creature as the trigger's subject. A source that is
-/// not a creature is no trigger. No Mercy and Dread print it.
+/// controller, of any kind (combat or not) and whoever controls it, with that creature as the trigger's subject. "A creature" is a
+/// creature permanent, or one as it last existed on the battlefield (CR 109.2, 608.2h), never a creature card discarded for its
+/// ability or a spell (`prevention::is_a_creature_as_a_source`). No Mercy and Dread print it.
 pub fn creature_deals_damage_to_you(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::Damage { source: from, target: Target::Player(p), .. } if *p == me.controller && q.chars(*from).is(CardType::Creature) => {
+        Event::Damage { source: from, target: Target::Player(p), .. }
+            if *p == me.controller && crate::prevention::is_a_creature_as_a_source(q, *from) =>
+        {
             Fired::about(Target::Object(*from))
         }
         _ => None,
@@ -6902,7 +6905,7 @@ fn opponent_a_pirate_of_yours_damaged(q: &dyn Query, source: ObjectId, you: Play
             if dealt.amount > 0
                 && p != you
                 && dealt.controller == you
-                && matches!(q.obj(dealt.source).zone.kind(), ZoneKind::Battlefield | ZoneKind::PhasedOut)
+                && crate::prevention::is_a_permanent_as_a_source(q, dealt.source)
                 && dealt.chars(q).has_subtype(q.words(source).subtype(Subtype::Pirate)) =>
         {
             Some(p)

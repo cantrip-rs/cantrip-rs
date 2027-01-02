@@ -1,0 +1,44 @@
+# Tephraderm: "a creature" is a creature permanent, and "a spell" a spell on the stack (CR 109.2, 109.2b). Trumpeting Carnosaur, a
+# creature card discarded for its ability, deals 3 damage to it: neither ability triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Tephraderm
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Trumpeting Carnosaur
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tephraderm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Trumpeting Carnosaur.Activate(Bot1.Battlefield.Tephraderm)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tephraderm.Damage = 3
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20

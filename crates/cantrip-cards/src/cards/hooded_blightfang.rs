@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, prevention, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever a creature you control with deathtouch attacks" (CR 508.3a, 702.2): one for each such attacker, deathtouch judged
@@ -11,13 +11,13 @@ fn deathtouch_creature_you_control_attacks(q: &dyn Query, me: &Asker, event: &Ev
 }
 
 /// "Whenever a creature you control with deathtouch deals damage to a planeswalker" (CR 603.2, 120.3): any damage, combat or
-/// not; the planeswalker is the trigger's subject.
+/// not, by a creature permanent, or one as it last existed (CR 109.2, 608.2h); the planeswalker is the trigger's subject.
 fn deathtouch_creature_you_control_damages_a_planeswalker(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Damage { source: from, target: Target::Object(planeswalker), amount, .. }
             if *amount > 0
                 && q.controller(*from) == me.controller
-                && q.chars(*from).is(CardType::Creature)
+                && prevention::is_a_creature_as_a_source(q, *from)
                 && q.chars(*from).keywords.has(Keyword::Deathtouch)
                 && q.chars(*planeswalker).is(CardType::Planeswalker) =>
         {

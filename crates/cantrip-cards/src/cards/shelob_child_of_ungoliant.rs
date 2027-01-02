@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::statics::{self, other_of_subtype_you_control};
-use cantrip_mechanics::{effects, lands, triggers};
+use cantrip_mechanics::{effects, lands, prevention, triggers};
 use cantrip_oracle as oracle;
 
 const WARD: AbilityDef = triggers::ward::<2>("Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)");
@@ -15,13 +15,19 @@ pub static EXCEPTION: CardDef = CardDef {
 
 /// "Whenever another creature dealt damage this turn by a Spider you controlled dies" (CR 603.10a, 120.3): the creature as it last was
 /// on the battlefield, not Shelob itself; the Spider and its controller as they were when it dealt that damage, read from the history
-/// (CR 120.3, 609.7), "Spider" through the text's words (CR 612.2).
+/// (CR 120.3, 609.7), "Spider" through the text's words (CR 612.2). A Spider is a permanent (CR 109.2), not a Spider card or spell.
 fn a_creature_bitten_by_your_spider_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let died = triggers::dying(q, me.source, triggers::Which::Another, event, |q, old| q.chars(old).is(CardType::Creature))?;
     let spider = q.words(me.source).subtype(Subtype::Spider);
     q.history()
         .damage_dealt()
-        .any(|d| d.amount > 0 && d.target == Target::Object(died) && d.controller == me.controller && d.chars(q).has_subtype(spider))
+        .any(|d| {
+            d.amount > 0
+                && d.target == Target::Object(died)
+                && d.controller == me.controller
+                && prevention::is_a_permanent_as_a_source(q, d.source)
+                && d.chars(q).has_subtype(spider)
+        })
         .then_some(())?;
     Fired::about(Target::Object(died))
 }

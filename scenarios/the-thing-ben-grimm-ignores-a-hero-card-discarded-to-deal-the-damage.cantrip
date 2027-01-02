@@ -1,0 +1,54 @@
+# The Thing, Ben Grimm: "Heroes you control" are Hero permanents (CR 109.2). Bot1's Arcane Adaptation makes its creature cards Heroes in
+# every zone; Twinshot Sniper, a Hero card discarded for its channel ability, deals 2 damage to Bot2, and The Thing gets no counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+The Thing, Ben Grimm
+Arcane Adaptation
+Mox Ruby
+Twinshot Sniper
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Thing, Ben Grimm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Hero)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Hand.Twinshot Sniper.Subtypes = Archer; Goblin; Hero
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Twinshot Sniper.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.The Thing, Ben Grimm.Power = 7

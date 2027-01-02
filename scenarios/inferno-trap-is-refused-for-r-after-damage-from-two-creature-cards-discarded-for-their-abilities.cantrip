@@ -1,0 +1,72 @@
+# Inferno Trap: "dealt damage by two or more creatures" asks for creature permanents (CR 109.2). Two Twinshot Snipers, creature cards
+# discarded for their channel abilities, deal 2 damage each to Bot1: the Trap can't be cast for {R}. After Bot2's Mogg Fanatic, a
+# creature, deals 1 too, it still can't; after a second one does, it can.
+
+[Bot1 Deck]
+Inferno Trap
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Twinshot Sniper
+Twinshot Sniper
+Mogg Fanatic
+Mogg Fanatic
+Memnite
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mogg Fanatic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mogg Fanatic.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Twinshot Sniper.Activate(Bot1)
+Bot2.Hand.Twinshot Sniper.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 16
+Bot2.Pass
+! Bot1.Hand.Inferno Trap.Cast(Bot2.Battlefield.Memnite; Ability: Pay {R})
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mogg Fanatic.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 15
+Bot2.Battlefield.Mogg Fanatic.Activate(Bot1)
+Bot2.Pass
+! Bot1.Hand.Inferno Trap.Cast(Bot2.Battlefield.Memnite; Ability: Pay {R})
+Bot1.Pass
+? Bot1.Life = 14
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Inferno Trap.Cast(Bot2.Battlefield.Memnite; Ability: Pay {R})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 14
+Bot2.Battlefield.Memnite = (absent)

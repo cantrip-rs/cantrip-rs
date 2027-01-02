@@ -1,0 +1,56 @@
+# Mikaeus, the Unhallowed: "a Human" is a Human permanent (CR 109.2). Bot2's Arcane Adaptation makes its creature cards Humans in every
+# zone, so Twinshot Sniper is a Human card as it is discarded for its channel ability; it deals 2 damage to Bot1 and Mikaeus doesn't
+# trigger.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mikaeus, the Unhallowed
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Arcane Adaptation
+Twinshot Sniper
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mikaeus, the Unhallowed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Arcane Adaptation.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Human)
+? Bot2.Hand.Twinshot Sniper.Subtypes = Archer; Goblin; Human
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Twinshot Sniper.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 18

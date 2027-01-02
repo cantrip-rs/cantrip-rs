@@ -1,15 +1,21 @@
 use cantrip_api::*;
-use cantrip_mechanics::{prevention, select, targets};
+use cantrip_mechanics::{prevention, select};
 use cantrip_oracle as oracle;
 
-/// "A creature of your choice with shadow" (CR 609.7a, 702.28a).
+/// "A creature with shadow" (CR 109.2, 702.28a) among the sources of damage: a permanent, or one as it last existed (CR 608.2h), not
+/// a creature spell or card with shadow.
+fn has_shadow(q: &dyn Query, source: ObjectId) -> bool {
+    prevention::is_a_creature_as_a_source(q, source) && q.chars(source).has(Keyword::Shadow)
+}
+
+/// "A creature of your choice with shadow" (CR 609.7a).
 fn creature_with_shadow(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    Verdict::each(choice, |id| targets::has_shadow_creature(q, id))
+    Verdict::each(choice, |id| has_shadow(q, id))
 }
 
 /// The chosen source must still be a creature with shadow as it would deal damage (CR 609.7b).
 fn from_the_chosen_creature(q: &dyn Query, _: &Asker, chosen: ObjectId, event: &DamageEvent) -> bool {
-    prevention::by_chosen_source(q, chosen, event) && targets::has_shadow_creature(q, event.source)
+    prevention::by_chosen_source(q, chosen, event) && has_shadow(q, event.source)
 }
 
 /// Choose a creature with shadow as the ability resolves and prevent its next damage to you this turn (CR 609.7a, 615.8).

@@ -1,15 +1,16 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics;
-use cantrip_mechanics::undying;
+use cantrip_mechanics::{prevention, statics, undying};
 use cantrip_oracle as oracle;
 
-/// "Whenever a Human deals damage to you" (CR 603.2, 120.2): one trigger for each source that is a Human and deals damage, combat
-/// or not, to the ability's controller, the source its subject (zero damage is no event, CR 120.8). "Human" is read through the
-/// words of this card's text (CR 205.3m, 612.2).
+/// "Whenever a Human deals damage to you" (CR 603.2, 120.2): one trigger for each Human that deals damage, combat or not, to
+/// the ability's controller, the Human its subject (zero damage is no event, CR 120.8). A Human is a permanent, or was one as it last
+/// existed (CR 109.2, 608.2h), not a Human card discarded for its ability or a spell. "Human" is read through the words of this card's text (CR 205.3m, 612.2).
 fn human_deals_damage_to_you(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Damage { source, target: Target::Player(p), .. }
-            if *p == asker.controller && q.chars(*source).has_subtype(q.words(asker.source).subtype(Subtype::Human)) =>
+            if *p == asker.controller
+                && prevention::is_a_permanent_as_a_source(q, *source)
+                && q.chars(*source).has_subtype(q.words(asker.source).subtype(Subtype::Human)) =>
         {
             Fired::about(Target::Object(*source))
         }

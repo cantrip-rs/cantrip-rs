@@ -1,9 +1,10 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, tokens};
+use cantrip_mechanics::{effects, prevention, tokens};
 use cantrip_oracle as oracle;
 
 /// "Whenever a creature you control with deathtouch deals damage to a player or planeswalker" (CR 603.2, 120.3): any damage, combat
-/// or not, one trigger for each player or planeswalker it is dealt to. The creature is the trigger's subject.
+/// or not, one trigger for each player or planeswalker it is dealt to, by a creature permanent, or one as it last existed (CR 109.2,
+/// 608.2h). The creature is the trigger's subject.
 fn your_deathtouch_creature_deals_damage_to_player_or_planeswalker(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let Event::Damage { source: dealer, target, amount, .. } = event else { return None };
     let hurt = match target {
@@ -11,8 +12,9 @@ fn your_deathtouch_creature_deals_damage_to_player_or_planeswalker(q: &dyn Query
         Target::Object(id) => q.chars(*id).is(CardType::Planeswalker),
         _ => false,
     };
-    let chars = q.chars(*dealer);
-    let yours = q.controller(*dealer) == me.controller && chars.is(CardType::Creature) && chars.has(Keyword::Deathtouch);
+    let yours = q.controller(*dealer) == me.controller
+        && prevention::is_a_creature_as_a_source(q, *dealer)
+        && q.chars(*dealer).has(Keyword::Deathtouch);
     if hurt && yours && *amount > 0 { Fired::about(Target::Object(*dealer)) } else { None }
 }
 
