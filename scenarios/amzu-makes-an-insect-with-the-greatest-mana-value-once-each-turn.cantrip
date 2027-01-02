@@ -1,0 +1,78 @@
+# Cards leaving your graveyard at once trigger Amzu once (CR 603.2c, the ruling 2024-02-02): Faithless Looting (mana value 1),
+# Makindi Stampede (5) and Lightning Bolt (1) are exiled by Tormod's Crypt, and the Insect gets five +1/+1 counters - the greatest,
+# not the sum. A second time the same turn nothing triggers (CR 603.2h). Amzu has
+# flying and menace; your other Insects have menace, not Bot2's.
+
+[Bot1 Deck]
+Amzu, Swarm's Hunger
+Faithless Looting
+Tormod's Crypt
+Tormod's Crypt
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Makindi Stampede
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Jhoira's Timebug
+Tormod's Crypt
+Lightning Bolt
+Mox Ruby
+Black Lotus
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Amzu, Swarm's Hunger.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Jhoira's Timebug.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Makindi Stampede; Lightning Bolt)
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Insect Token.Counters.PlusOnePlusOne = 5
+? Bot1.Battlefield.Insect Token.Colors = Black; Green
+? Bot1.Battlefield.Insect Token.Keywords = Menace
+? Bot2.Battlefield.Jhoira's Timebug.Keywords = (absent)
+? Bot1.Battlefield.Amzu, Swarm's Hunger.Keywords = Flying; Menace
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Insect Token.Power = 6
+Bot1.Battlefield.Insect Token.Toughness = 6
+Bot1.Graveyard.Count = 0
