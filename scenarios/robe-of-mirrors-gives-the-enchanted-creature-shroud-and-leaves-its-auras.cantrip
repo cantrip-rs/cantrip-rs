@@ -1,0 +1,83 @@
+# Robe of Mirrors: "Enchanted creature has shroud." Unholy Strength is already on Bot1's Memnite and stays (the ruling);
+# after Robe neither player can target the Memnite, its controller included (CR 702.18a). Bot1's other Memnite can be.
+# Aura Graft, which targets only the Aura, still moves Bot2's Holy Strength onto the Memnite with shroud (the ruling).
+
+[Variant]
+Bot1: hand 9; maximum 40
+Bot2: hand 6; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Memnite
+Memnite
+Unholy Strength
+Robe of Mirrors
+Giant Growth
+Aura Graft
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Lightning Bolt
+Holy Strength
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Robe of Mirrors.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Keywords = Shroud
+? Bot1.Battlefield.Memnite#1.Power = 3
+? Bot1.Battlefield.Memnite#2.Keywords = (absent)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+! Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+! Bot2.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Aura Graft.Cast(Bot2.Battlefield.Holy Strength)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Memnite)
+
+[Expect]
+Bot1.Battlefield.Unholy Strength.AttachedTo = Memnite
+Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Keywords = Shroud
