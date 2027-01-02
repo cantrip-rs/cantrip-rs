@@ -1,0 +1,68 @@
+# Aurelia's Fury with X = 4 (CR 601.2d): 1 damage to Bot2's Wall of Junk, 1 to Bot1's own Memnite (it dies), 2 to Bot2. The
+# Wall it damaged is tapped, Bot2's untouched Memnite is not. Bot2 was dealt damage and can't cast the noncreature Lightning
+# Bolt for the rest of the turn; Bot1, dealt none, can still cast one. On turn 4 the restriction is over.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Memnite
+Aurelia's Fury
+Mox Emerald
+Lightning Bolt
+Island x12
+[Bot2 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Wall of Junk
+Memnite
+Lightning Bolt
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wall of Junk.Cast
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aurelia's Fury.Cast(X: 4)
+Bot1.Divide(Bot2.Battlefield.Wall of Junk: 1; Bot1.Battlefield.Memnite: 1; Bot2: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Junk.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Wall of Junk.Damage = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 18
+Bot1.Graveyard.Count = 4

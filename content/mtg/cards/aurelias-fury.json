@@ -1,0 +1,6 @@
+{
+  "name": "Aurelia's Fury",
+  "manaCost": "{X}{R}{W}",
+  "type": "Instant",
+  "oracleText": "Aurelia's Fury deals X damage divided as you choose among any number of targets. Tap each creature dealt damage this way. Players dealt damage this way can't cast noncreature spells this turn."
+}
