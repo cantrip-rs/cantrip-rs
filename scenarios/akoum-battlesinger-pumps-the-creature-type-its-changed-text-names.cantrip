@@ -1,0 +1,54 @@
+# Akoum Battlesinger: "... you may have Ally creatures you control get +1/+0". Artificial Evolution turns Ally into Elf on it, so
+# a Llanowar Elves entering triggers it and the Elves are pumped, while an Ondu Cleric (an Ally) is not.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Akoum Battlesinger
+Artificial Evolution
+Mox Sapphire
+Mox Emerald
+Llanowar Elves
+Ondu Cleric
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Akoum Battlesinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Akoum Battlesinger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ally)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ondu Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Ondu Cleric.Power = 1
+Bot1.Battlefield.Akoum Battlesinger.Power = 2

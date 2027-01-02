@@ -1,0 +1,79 @@
+# Akoum Battlesinger (1/1 haste Human Berserker Ally): "Whenever this creature or another Ally you control enters, you may have
+# Ally creatures you control get +1/+0 until end of turn." It triggers for itself (and attacks that turn, having haste); when Bot1's
+# Ondu Cleric enters on turn 3 it triggers again: the Battlesinger and the Cleric are pumped, the Memnite and Bot2's Ondu Cleric
+# are not. On turn 5 a second Cleric enters and Bot1 declines. The pump ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Akoum Battlesinger
+Ondu Cleric
+Ondu Cleric
+Mox Pearl
+Plains x30
+
+[Bot2 Deck]
+Black Lotus
+Ondu Cleric
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Akoum Battlesinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Akoum Battlesinger.Power = 2
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Akoum Battlesinger > Bot2)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Akoum Battlesinger.Power = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ondu Cleric.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ondu Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Akoum Battlesinger.Power = 2
+? Bot1.Battlefield.Ondu Cleric.Power = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Ondu Cleric.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ondu Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Akoum Battlesinger.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Akoum Battlesinger.Keywords = Haste
+Bot1.Battlefield.Akoum Battlesinger.Types = Creature
+Bot1.Battlefield.Akoum Battlesinger.Subtypes = Ally; Berserker; Human
+Bot1.Battlefield.Akoum Battlesinger.Toughness = 1

@@ -1,0 +1,11 @@
+{
+  "name": "Akoum Battlesinger",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Berserker Ally",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\nWhenever this creature or another Ally you control enters, you may have Ally creatures you control get +1/+0 until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}
