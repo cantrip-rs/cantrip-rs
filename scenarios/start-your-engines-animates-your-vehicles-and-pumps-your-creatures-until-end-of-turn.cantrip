@@ -1,0 +1,81 @@
+# Start Your Engines: "Vehicles you control become artifact creatures until end of turn. Creatures you control get +2/+0
+# until end of turn." Bot1's Smuggler's Copter becomes a creature and gets +2/+0 (the ruling), Bot2's Copter and Memnite
+# do not. A Memnite and a second Copter that come later get neither (CR 611.2c), and the next turn all is as before.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Smuggler's Copter
+Smuggler's Copter
+Memnite
+Memnite
+Start Your Engines
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Smuggler's Copter
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Smuggler's Copter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Start Your Engines.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+? Bot1.Battlefield.Smuggler's Copter.Power = 5
+? Bot1.Battlefield.Smuggler's Copter.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Smuggler's Copter.Types = Artifact
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter#1.Types = Artifact
+? Bot1.Battlefield.Memnite#1.Power = 1
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Smuggler's Copter#1.Types = Artifact
+Bot1.Battlefield.Smuggler's Copter#2.Types = Artifact
