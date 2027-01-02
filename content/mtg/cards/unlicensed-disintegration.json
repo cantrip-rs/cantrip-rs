@@ -1,0 +1,6 @@
+{
+  "name": "Unlicensed Disintegration",
+  "manaCost": "{1}{B}{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature. If you control an artifact, Unlicensed Disintegration deals 3 damage to that creature's controller."
+}

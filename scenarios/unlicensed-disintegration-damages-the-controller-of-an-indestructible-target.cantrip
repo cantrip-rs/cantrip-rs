@@ -1,0 +1,40 @@
+# Unlicensed Disintegration's ruling (2020-08-07): Bot2's Darksteel Myr is a legal target that is not destroyed, and Bot2 is
+# still dealt 3, as Bot1 controls a Mox.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Mox Jet
+Unlicensed Disintegration
+Island x12
+[Bot2 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Darksteel Myr
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unlicensed Disintegration.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Damage = 0
+Bot2.Life = 17
