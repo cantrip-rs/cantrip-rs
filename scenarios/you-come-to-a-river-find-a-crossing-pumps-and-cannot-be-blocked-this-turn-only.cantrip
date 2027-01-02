@@ -1,0 +1,38 @@
+# You Come to a River, Find a Crossing (CR 611.2a, 509.1b): Bot1's Memnite gets +1/+0, its toughness unchanged, and can't be
+# blocked. Both ends with the turn: on turn 4 it is a 1/1 again.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Memnite
+You Come to a River
+Island x12
+[Bot2 Deck]
+Island
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.You Come to a River.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Power = 1

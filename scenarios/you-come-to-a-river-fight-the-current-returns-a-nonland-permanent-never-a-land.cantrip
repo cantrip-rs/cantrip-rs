@@ -1,0 +1,41 @@
+# You Come to a River, Fight the Current (CR 700.2, 400.3): an instant, cast in Bot2's turn, returns a nonland permanent to its
+# owner's hand. A land is not a legal target; the other permanents of both players are offered, and Bot2's Memnite is taken
+# while its Ornithopter stays.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+You Come to a River
+Island x12
+[Bot2 Deck]
+Island
+Memnite
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.You Come to a River.Cast
+Bot1.Modes(1)
+? Turn = 2
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Island; Ornithopter
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = You Come to a River
+Bot1.Mana =
