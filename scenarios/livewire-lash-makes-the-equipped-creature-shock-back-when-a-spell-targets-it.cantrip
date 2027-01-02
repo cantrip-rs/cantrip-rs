@@ -1,0 +1,73 @@
+# Child of Night wears Livewire Lash: 4/1 lifelink. Equipping it again is an ability targeting it, not a spell: nothing triggers.
+# Bot2's Shock targets it: the creature deals 2 damage to Bot2 before Shock resolves (the 2011-01-01 ruling), and it is the
+# creature's damage, so its lifelink gains Bot1 2 life. Then Shock kills it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Livewire Lash
+Child of Night
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Child of Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Livewire Lash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Livewire Lash.Activate(Child of Night; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Child of Night.Power = 4
+? Bot1.Battlefield.Child of Night.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Livewire Lash.Activate(Child of Night; Ability: Equip)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Child of Night)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+? Bot1.Battlefield.Child of Night.Damage = 0
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Child of Night = (absent)
+Bot2.Life = 18
+Bot1.Battlefield.Livewire Lash.Types = Artifact
