@@ -1,0 +1,44 @@
+# The turn Black Panther enters, Power-up costs {5}{W}{W} less his {2}{W}: {3}{W}, paid exactly with four Moxen. He gets two
+# +1/+1 counters and your other creatures +2/+2 until end of turn; he is not "other", so he is 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Black Panther, Most Dangerous
+Memnite
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains x12
+[Bot2 Deck]
+Mountain x12
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Panther, Most Dangerous.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Panther, Most Dangerous.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Black Panther, Most Dangerous.Power = 5
+Bot1.Battlefield.Black Panther, Most Dangerous.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 1

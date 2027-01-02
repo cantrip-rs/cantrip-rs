@@ -1,0 +1,33 @@
+# Shock deals 2 damage to Black Panther, and he deals that much (2, not his power 3) to another target, Bot2. He isn't a legal
+# target himself.
+
+[Bot1 Deck]
+Black Lotus
+Black Panther, Most Dangerous
+Plains x12
+[Bot2 Deck]
+Black Lotus
+Shock
+Mountain x12
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Panther, Most Dangerous.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Black Panther, Most Dangerous)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Black Panther, Most Dangerous)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Black Panther, Most Dangerous.Damage = 2
