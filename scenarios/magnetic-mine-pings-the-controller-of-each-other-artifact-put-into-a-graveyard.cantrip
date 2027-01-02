@@ -1,0 +1,83 @@
+# Another artifact put into a graveyard from the battlefield costs its controller 2, token or not, yours or an opponent's:
+# Shatter on Bot2's Memnite (Bot2 18), Bot1's Black Lotus sacrificed for mana (Bot1 18). Bot2's Grizzly Bears dying is no
+# artifact. Shatterstorm then destroys the Mine with Bot1's Memnite and Bot2's Mox Emerald: the Mine sees both leave beside
+# it (the ruling; Bot1 16, Bot2 16) and is not "another" to itself.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Magnetic Mine
+Memnite
+Shatter
+Mountain
+Lightning Bolt
+Black Lotus
+Mountain
+Shatterstorm
+Island x30
+
+[Bot2 Deck]
+Memnite
+Mox Emerald
+Forest
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Magnetic Mine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Shatterstorm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16
+Bot1.Battlefield.Magnetic Mine = (absent)
+Bot1.Battlefield.Memnite = (absent)

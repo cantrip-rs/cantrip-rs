@@ -1,0 +1,6 @@
+{
+  "name": "Magnetic Mine",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Whenever another artifact is put into a graveyard from the battlefield, this artifact deals 2 damage to that artifact's controller."
+}
