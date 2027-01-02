@@ -1,0 +1,6 @@
+{
+  "name": "Dragon's Approach",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Dragon's Approach deals 3 damage to each opponent. You may exile this spell and four cards named Dragon's Approach from your graveyard. If you do, search your library for a Dragon creature card, put it onto the battlefield, then shuffle.\nA deck can have any number of cards named Dragon's Approach."
+}

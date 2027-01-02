@@ -1,0 +1,51 @@
+# Dragon's Approach with Grafdigger's Cage out: "Creature cards in graveyards and libraries can't enter the battlefield." The five
+# Approaches are exiled and the library is searched, but the Dragon can't enter: it stays in the library.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Emry, Lurker of the Loch
+Grafdigger's Cage
+Dragon's Approach
+Dragon's Approach
+Dragon's Approach
+Dragon's Approach
+Dragon's Approach
+Dragon's Approach
+Island
+Island
+Shivan Dragon
+Island x8
+
+[Bot2 Deck]
+Opt x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Emry, Lurker of the Loch.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grafdigger's Cage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon's Approach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Shivan Dragon)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 5
+Bot1.Battlefield.Shivan Dragon = (absent)
+Bot1.Battlefield.Count = 5

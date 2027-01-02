@@ -1,0 +1,52 @@
+# Dragon's Approach: "Dragon's Approach deals 3 damage to each opponent. You may exile this spell and four cards named Dragon's
+# Approach from your graveyard. If you do, search your library for a Dragon creature card, put it onto the battlefield, then
+# shuffle." Emry mills the four copies at the top of the library on turn one; the fifth is cast. Bot2 takes 3 and Bot1 none, and
+# Shivan Dragon is found, not Llanowar Elves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Emry, Lurker of the Loch
+Dragon's Approach
+Dragon's Approach
+Dragon's Approach
+Dragon's Approach
+Dragon's Approach
+Dragon's Approach
+Island
+Island
+Shivan Dragon
+Llanowar Elves
+Island x8
+
+[Bot2 Deck]
+Opt x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Emry, Lurker of the Loch.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon's Approach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Shivan Dragon)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Shivan Dragon.Power = 5
+Exile.Count = 5
+Bot1.Graveyard = Black Lotus
