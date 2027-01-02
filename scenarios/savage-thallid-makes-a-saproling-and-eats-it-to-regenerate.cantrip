@@ -1,0 +1,61 @@
+# Savage Thallid: a spore counter at each of Bot1's upkeeps; after three, remove them for a Saproling token. Sacrificing that
+# Saproling regenerates target Fungus, here Savage Thallid itself against Lightning Bolt; Bot1's Memnite is no Fungus.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Savage Thallid
+Memnite
+Thallid
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Savage Thallid.Cast
+Bot1.Pass
+! Bot1.Battlefield.Savage Thallid.Activate(Ability: Remove; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thallid.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Savage Thallid.Counters.Spore = 3
+Bot1.Battlefield.Savage Thallid.Activate(Ability: Remove)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Colors = Green
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savage Thallid)
+Bot2.Pass
+! Bot1.Battlefield.Savage Thallid.Activate(Bot1.Battlefield.Memnite; Ability: Regenerate)
+Bot1.Battlefield.Savage Thallid.Activate(Bot1.Battlefield.Savage Thallid; Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savage Thallid.Power = 5
+Bot1.Battlefield.Savage Thallid.Tapped = true
+Bot1.Battlefield.Savage Thallid.Counters.Spore = (absent)
+Bot1.Battlefield.Saproling Token = (absent)
+Bot1.Battlefield.Savage Thallid.Damage = 0
