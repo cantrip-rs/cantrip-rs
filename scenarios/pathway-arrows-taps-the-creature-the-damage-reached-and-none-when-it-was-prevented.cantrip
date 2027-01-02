@@ -1,0 +1,83 @@
+# Pathway Arrows: "a colorless creature dealt damage this way" is the one the damage reached. Aimed at the white Nomads en-Kor, whose
+# controller redirects it to the colorless Ornithopter (CR 614.9), it taps the Ornithopter. Aimed at the colorless Memnite with
+# Healing Salve on it, it is prevented (CR 615.1) and taps nothing.
+
+[Bot1 Deck]
+Gleemox x8
+Pathway Arrows
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island
+Gleemox x3
+Ornithopter
+Memnite
+Nomads en-Kor
+Healing Salve
+Island x20
+
+[Variant]
+Bot1: hand 10; maximum 20
+Bot2: hand 8; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Pathway Arrows.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Nomads en-Kor.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Pathway Arrows.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Grizzly Bears.Activate(Nomads en-Kor)
+Bot1.Pass
+Bot2.Battlefield.Nomads en-Kor.Activate(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Nomads en-Kor.Damage = 0
+? Bot2.Battlefield.Nomads en-Kor.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Grizzly Bears.Activate(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent the next 3 damage)
+Bot2.Target(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Battlefield.Memnite.Tapped = false
