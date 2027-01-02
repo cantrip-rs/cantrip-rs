@@ -1,0 +1,83 @@
+# Genku: a Gleemox returned to hand is a nontoken permanent that left (no creature needed), and makes a Fox. The Fox token leaving
+# and Bot2's Gleemox leaving trigger nothing. The next turn the Fox mode is open again. "{3}{W}{U}: +1/+1 counter on each
+# creature you control" reaches Bot1's creatures and not Bot2's.
+
+[Bot1 Deck]
+Gleemox x9
+Genku, Future Shaper
+Unsummon
+Boomerang x3
+Island x20
+
+[Bot2 Deck]
+Island
+Gleemox
+Memnite
+Island x20
+
+[Variant]
+Bot1: hand 14; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Genku, Future Shaper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Gleemox#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2/2 white Fox with vigilance.)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fox Token.Power = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Fox Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot2.Battlefield.Gleemox)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Gleemox#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2/2 white Fox with vigilance.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Genku, Future Shaper.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Fox Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Genku, Future Shaper.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Power = 1

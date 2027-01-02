@@ -1,0 +1,88 @@
+# Genku (the rulings; CR 400.7): with Mirror Gallery Bot1 has two. A Gleemox leaving triggers both, and both may choose the Fox.
+# Cloudshift on one of them triggers only the other ("another"), which may not choose the Fox again. The one that came back is a
+# new object: when the next Gleemox leaves it may choose the Fox again, while the other has only the Rat left.
+
+[Bot1 Deck]
+Gleemox x9
+Mirror Gallery
+Genku, Future Shaper x2
+Boomerang x2
+Cloudshift
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 15; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Mirror Gallery.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Genku, Future Shaper.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Genku, Future Shaper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Gleemox#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2/2 white Fox with vigilance.)
+Bot1.Modes(2/2 white Fox with vigilance.)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Cloudshift.Cast(Genku, Future Shaper#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(2/2 white Fox with vigilance.)
+Bot1.Modes(1/2 blue Moonfolk with flying.)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Gleemox#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2/2 white Fox with vigilance.)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Fox Token#3.Power = 2
+Bot1.Battlefield.Fox Token#4 = (absent)
+Bot1.Battlefield.Moonfolk Token.Keywords = Flying
+Bot1.Battlefield.Moonfolk Token#2 = (absent)
+Bot1.Battlefield.Rat Token.Keywords = Lifelink
+Bot1.Battlefield.Rat Token#2 = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Genku, Future Shaper",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Moonfolk Wizard",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Whenever another nontoken permanent you control leaves the battlefield, choose one that hasn't been chosen this turn. Create a creature token with those characteristics.\n• 2/2 white Fox with vigilance.\n• 1/2 blue Moonfolk with flying.\n• 1/1 black Rat with lifelink.\n{3}{W}{U}: Put a +1/+1 counter on each creature you control."
+}
