@@ -1,0 +1,65 @@
+# Curse of Chains is on Bot2's Memnite. Thieves' Auction exiles every nontoken permanent; Bot1 chooses first. No creature is on
+# the battlefield then, so the Aura can't be chosen (the 2005-08-01 ruling). Bot1 takes the Memnite, which enters tapped under
+# Bot1's control; Bot2 may then take the Aura.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Thieves' Auction
+Curse of Chains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Curse of Chains.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thieves' Auction.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Curse of Chains)
+Bot1.Choose(Memnite)
+Bot2.Choose(Curse of Chains)
+Bot1.Choose(Mox Ruby)
+Bot2.Choose(Mox Jet)
+Bot1.Choose(Mox Sapphire)
+Bot2.Choose(Mox Pearl)
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot2.Battlefield.Mox Jet.Tapped = true
+Bot2.Battlefield.Mox Pearl.Tapped = true
+Bot2.Battlefield.Curse of Chains.Types = Enchantment
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 3

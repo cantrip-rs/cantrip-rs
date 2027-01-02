@@ -1,0 +1,54 @@
+# Curse of Chains is on Mishra's Factory while it is a creature. Exiled and put back, the Factory is only a land, so the Aura can never
+# be chosen: once every other card has been, it stays in exile (the 2005-08-01 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mishra's Factory
+Curse of Chains
+Thieves' Auction
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes a 2/2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Curse of Chains.Cast(Mishra's Factory)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thieves' Auction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mishra's Factory)
+! Bot2.Choose(Curse of Chains)
+Bot2.Choose(Mox Ruby)
+Bot1.Choose(Mox Jet)
+Bot2.Choose(Mox Sapphire)
+Bot1.Choose(Mox Pearl)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mishra's Factory; Mox Jet; Mox Pearl
+Bot2.Battlefield = Mox Ruby; Mox Sapphire
+Exile = Curse of Chains
