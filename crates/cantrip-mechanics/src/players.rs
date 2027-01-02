@@ -204,6 +204,14 @@ pub fn player_loses_life_unless_sacrifices_or_discards<const LIFE: i32>(g: &mut 
     Ok(())
 }
 
+/// "Spells and abilities your opponents control can't cause you to sacrifice permanents." (CR 101.2, 701.21), a `cause_rules`
+/// entry: refused only where an opponent's spell or ability would make this permanent's controller sacrifice. Costs that player
+/// pays, and what their own spells and abilities instruct, are untouched (the rulings of Sigarda, Host of Herons), and
+/// discarding and searching are not named. Tajuru Preserver and Sigarda print it.
+pub fn opponents_cant_make_you_sacrifice(_: &dyn Query, asker: &Asker, causer: PlayerId, player: PlayerId, kind: CauseKind) -> bool {
+    !(kind == CauseKind::Sacrifice && player == asker.controller && causer != asker.controller)
+}
+
 /// "Any opponent may have it deal N damage to them. If a player does, sacrifice this creature" (CR 101.4, 608.2d, 120.3): each opponent
 /// in turn order chooses, knowing what those before them chose; the damage is then dealt to everyone who chose it at once, and
 /// the ability's controller sacrifices its source if anyone chose it, even if the damage was prevented (CR 118.12). A source that has already

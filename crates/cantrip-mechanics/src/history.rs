@@ -1507,3 +1507,14 @@ pub fn put_onto_battlefield_with(q: &dyn Query, by: Linked, index: u8) -> Vec<Ob
     }
     put
 }
+
+/// "The number of artifacts that were put into graveyards from the battlefield this turn" (CR 700.4): every move from the
+/// battlefield to a graveyard this turn, of anybody's, of an object that was an artifact as it left (last known
+/// information), for any reason, tokens that have since ceased to exist included. Anzrag's Rampage and Structural Assault
+/// print it.
+pub fn artifacts_put_into_graveyards_this_turn(q: &dyn Query) -> usize {
+    q.history()
+        .select(EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).to(ZoneKind::Graveyard).this_turn())
+        .filter(|r| matches!(r.event, Event::ZoneChange { old, .. } if q.state().last_known(old).is_some_and(|l| l.types.has(CardType::Artifact))))
+        .count()
+}

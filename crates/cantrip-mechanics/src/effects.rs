@@ -9371,3 +9371,23 @@ pub fn each_life_total_becomes_their_creature_count(g: &mut dyn Game, _: &StackI
     g.together(&changes);
     Ok(())
 }
+
+/// "Put any number of cards from your hand on the bottom of your library, then draw that many cards plus one." Any number is
+/// chosen (none is an answer), their owner orders them when there is more than one (CR 401.4), they move together, and "that
+/// many" is how many moved, a commander put into the command zone instead (CR 903.9b) among them (`moved_this_way`): one
+/// instruction to draw that many plus one (CR 121.2a). Valakut Awakening and Into the Fire print it.
+pub fn bottom_any_number_then_draw_that_many_plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let who = item.controller;
+    let hand = g.state().zone(Zone::hand(who)).to_vec();
+    let mut bottomed = 0;
+    if !hand.is_empty() {
+        let cards = crate::choose::any_number_of(g, who, item.object, Purpose::PutOnBottom, "", hand.clone(), hand)?;
+        let order = crate::library::ask_library_order(g, who, item.object, &cards, DestinationKind::LibraryBottom)?;
+        let moved = moved_this_way(g, &order, |g| {
+            g.put_into_library(&order, LibraryPlace::Bottom);
+        });
+        bottomed = moved.len() as u32;
+    }
+    g.draw(who, bottomed + 1);
+    Ok(())
+}

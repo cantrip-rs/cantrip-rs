@@ -1,16 +1,7 @@
 use cantrip_api::*;
+use cantrip_mechanics::history::artifacts_put_into_graveyards_this_turn;
 use cantrip_mechanics::{choose, delayed, top_of_library};
 use cantrip_oracle as oracle;
-
-/// "The number of artifacts that were put into graveyards from the battlefield this turn" (CR 700.4): every move from the
-/// battlefield to a graveyard this turn, of anybody's, of an object that was an artifact as it left (last known
-/// information), for any reason, tokens that have since ceased to exist included.
-fn artifacts_put_into_graveyards_this_turn(q: &dyn Query) -> usize {
-    q.history()
-        .select(EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).to(ZoneKind::Graveyard).this_turn())
-        .filter(|r| matches!(r.event, Event::ZoneChange { old, .. } if q.state().last_known(old).is_some_and(|l| l.types.has(CardType::Artifact))))
-        .count()
-}
 
 /// "Destroy all artifacts you don't control, then exile the top X cards of your library, where X is the number of
 /// artifacts that were put into graveyards from the battlefield this turn" (CR 701.8, 406.2): the artifacts go together

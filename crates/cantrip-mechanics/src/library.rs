@@ -3093,3 +3093,49 @@ pub fn reveal_top_take_a_card_and_or_a_card(
     g.put_into_graveyard(&rest);
     Ok(())
 }
+
+/// "You may exile this spell and four cards named [this one] from your graveyard. If you do, search your library for a
+/// [`subtype`] creature card, put it onto the battlefield, then shuffle." (CR 701.13, 701.23): the part of the spell after its
+/// first sentence, an instruction of its own. The exile is one action of five objects - this spell and exactly four cards whose
+/// name is `card`'s (CR 201.2) - so it is offered only when the graveyard holds all four (CR 608.2d), its controller choosing
+/// which four when there are more, and it is one exile (CR 101.4): the spell leaves the stack for exile rather than its owner's
+/// graveyard. "If you do" (CR 608.2c) searches only when all five objects were exiled; a copy of the spell is exiled too, and
+/// ceases to exist (the rulings). The creature type, a `lands::sub` number, is read through the spell's words, as they last were
+/// once it is exiled (CR 612, 400.7); `called` is the printed type and "creature", `quality` the type with its article. A search
+/// that finds nothing still shuffles. Sphinx's Approach and Dragon's Approach print it.
+pub fn may_exile_this_and_four_namesakes_to_search_for_a_creature(
+    g: &mut dyn Game,
+    item: &StackItem,
+    card: &'static CardDef,
+    subtype: u16,
+    called: &'static str,
+    quality: &'static str,
+    ask: &'static Question,
+) -> Result<(), Suspend> {
+    let you = item.controller;
+    let name = g.card_id(card);
+    let named: Vec<ObjectId> = g.state().zone(Zone::graveyard(you)).iter().copied().filter(|&c| object_has_name(g, c, name)).collect();
+    if named.len() < 4 || !crate::effects::ask_may(g, you, item.object, Purpose::Ask(ask))? {
+        return Ok(());
+    }
+    // Exactly four of the named cards, the controller's choice (CR 608.2d).
+    let four = crate::select::cards(crate::select::exactly(4)).with(crate::select::named(name)).called("cards");
+    let mut exiled = crate::choose::select(g, you, item.object, Purpose::Exile, named, four)?;
+    exiled.push(item.object);
+    if g.exile_all(&exiled).len() != exiled.len() {
+        return Ok(());
+    }
+    g.end_sentence();
+    let rule = Selection::new(crate::select::up_to(1))
+        .with(crate::select::CREATURE)
+        .with(crate::select::part(&(creature_type_word as SelectFn), u32::from(subtype), quality))
+        .called(called);
+    find_to_battlefield(g, you, item.object, rule, false)?;
+    Ok(())
+}
+
+/// A card of the creature type numbered `subtype` (`lands::sub`), the word read through the asking text (CR 612).
+fn creature_type_word(q: &dyn Query, choice: &Choice, subtype: u32) -> Verdict {
+    let kind = crate::lands::word(q, choice.source, subtype as u16);
+    Verdict::each(choice, |card| q.chars(card).has_subtype(kind))
+}
