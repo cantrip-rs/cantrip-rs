@@ -1,0 +1,6 @@
+{
+  "name": "Seismic Tutelage",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, put a +1/+1 counter on enchanted creature.\nWhenever enchanted creature attacks, double the number of +1/+1 counters on it."
+}
