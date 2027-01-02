@@ -1,0 +1,6 @@
+{
+  "name": "Agent of the Shadow Thieves",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Enchantment — Background",
+  "oracleText": "Commander creatures you own have \"Whenever this creature attacks a player, if no opponent has more life than that player, put a +1/+1 counter on this creature. It gains deathtouch and indestructible until end of turn.\""
+}

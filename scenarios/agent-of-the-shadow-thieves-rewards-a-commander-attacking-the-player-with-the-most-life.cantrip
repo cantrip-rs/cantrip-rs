@@ -1,0 +1,86 @@
+# Three players, Isamaru is Bot1's commander. Bot1 Shocks Bot3 and attacks it while Bot2 has more life: nothing. Later Bot2 is
+# Shocked to 38, the most among Bot1's opponents (Bot3 is at 35): attacking Bot2 triggers, though Bot1 itself has more (the 2022-06-10 ruling). Isamaru gets a
+# counter, deathtouch and indestructible until end of turn; Memnite, no commander, gets nothing.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot3 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Memnite
+Agent of the Shadow Thieves
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Agent of the Shadow Thieves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Isamaru, Hound of Konda > Bot3; Memnite > Bot3)
+? Stack.Count = 0
+[T7 Bot1.Main1]
+? Bot3.Life = 35
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Deathtouch; Indestructible
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
