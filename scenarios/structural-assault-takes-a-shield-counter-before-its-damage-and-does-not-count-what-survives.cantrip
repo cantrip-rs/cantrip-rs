@@ -1,0 +1,43 @@
+# Structural Assault: the ruling - a shield counter on an artifact creature is removed as all artifacts are destroyed, before the
+# damage, which it doesn't prevent. The two Black Lotuses sacrificed this turn are the only artifacts put into a graveyard: the
+# Memnite with the shield counter and the indestructible Darksteel Myr survive the destruction, aren't counted and are each dealt
+# 2 damage. The Memnite dies of it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Darksteel Myr
+Boon of Safety
+Structural Assault
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Darksteel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boon of Safety.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Battlefield.Memnite.Counters.Shield = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Structural Assault.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Darksteel Myr.Damage = 2
+Bot1.Battlefield.Count = 1
