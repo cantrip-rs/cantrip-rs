@@ -1,0 +1,45 @@
+# Artificial Evolution turns "Saproling" into "Goblin" (CR 612.2): "Sacrifice a Saproling" then sacrifices Raging Goblin, and Bot2's
+# Memnite gets -1/-1 and dies (CR 704.5f).
+
+[Bot1 Deck]
+Deathspore Thallid
+Artificial Evolution
+Raging Goblin
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deathspore Thallid.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Deathspore Thallid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Saproling)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Deathspore Thallid.Activate(Bot2.Battlefield.Memnite; Ability: Sacrifice a)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Raging Goblin; Artificial Evolution; Black Lotus
+Bot2.Graveyard = Memnite
