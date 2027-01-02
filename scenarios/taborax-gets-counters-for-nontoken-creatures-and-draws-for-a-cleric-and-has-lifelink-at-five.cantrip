@@ -1,0 +1,92 @@
+# Ashnod's Altar sacrifices Bot1's creatures. A Rat token counts for nothing. Four Memnites: four counters and no lifelink, and
+# no draw for creatures that weren't Clerics. A Cabal Evangel (a Cleric) is the fifth counter: lifelink, and Bot1 draws a card
+# and loses 1 life. Then the 7/7 Taborax flies over.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Taborax, Hope's Demise
+Ashnod's Altar
+Lab Rats
+Swamp
+Memnite
+Swamp
+Memnite
+Memnite
+Memnite
+Cabal Evangel
+Swamp x8
+[Bot2 Deck]
+Island x14
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Taborax, Hope's Demise.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Taborax, Hope's Demise.Keywords = Flying
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Lab Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Rat Token)
+Bot1.Pass
+? Bot1.Battlefield.Taborax, Hope's Demise.Power = 2
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Taborax, Hope's Demise.Keywords = Flying
+? Bot1.Battlefield.Taborax, Hope's Demise.Counters.PlusOnePlusOne = 4
+[T11 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Cabal Evangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Cabal Evangel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Attack(Taborax, Hope's Demise > Bot2)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Taborax, Hope's Demise.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Taborax, Hope's Demise.Keywords = Flying; Lifelink
+Bot2.Life = 13
+Bot1.Life = 26

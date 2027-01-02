@@ -1,0 +1,60 @@
+# Artificial Evolution changes Taborax's "Cleric" to "Construct", so a dying Memnite (a Construct) offers the card. Bot1 takes the
+# first and declines the second: one card, 1 life lost, two counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Taborax, Hope's Demise
+Artificial Evolution
+Ashnod's Altar
+Memnite
+Memnite
+Swamp x10
+[Bot2 Deck]
+Island x14
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Taborax, Hope's Demise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Taborax, Hope's Demise)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cleric)
+Bot1.Modes(Construct)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Taborax, Hope's Demise.Counters.PlusOnePlusOne = 2

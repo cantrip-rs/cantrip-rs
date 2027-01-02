@@ -1,0 +1,11 @@
+{
+  "name": "Taborax, Hope's Demise",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Demon Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nTaborax has lifelink as long as it has five or more +1/+1 counters on it.\nWhenever another nontoken creature you control dies, put a +1/+1 counter on Taborax. If that creature was a Cleric, you may draw a card. If you do, you lose 1 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,43 @@
+# Day of Judgment kills Taborax and a Cabal Evangel at once. The ability still triggers (CR 603.10a); no counter goes anywhere,
+# but Bot1 may draw and lose 1 life (the 2020-09-25 ruling). Bot1 takes it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Taborax, Hope's Demise
+Cabal Evangel
+Day of Judgment
+Swamp x8
+[Bot2 Deck]
+Island x14
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Taborax, Hope's Demise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Evangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Day of Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Count = 1
+Bot1.Graveyard.Count = 6
