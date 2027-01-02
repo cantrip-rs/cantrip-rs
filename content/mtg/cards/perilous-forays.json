@@ -1,0 +1,6 @@
+{
+  "name": "Perilous Forays",
+  "manaCost": "{3}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "{1}, Sacrifice a creature: Search your library for a land card with a basic land type, put it onto the battlefield tapped, then shuffle."
+}
