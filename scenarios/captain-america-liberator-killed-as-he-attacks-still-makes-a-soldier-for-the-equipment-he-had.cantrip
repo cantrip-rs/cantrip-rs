@@ -1,0 +1,64 @@
+# Captain America, Liberator: "for each Equipment attached to him" is counted as the ability resolves, as he last was if he has
+# left (CR 608.2h). Bot2 Murders him with the trigger on the stack: the Bonesplitter he wore makes one Soldier, and the Loxodon
+# Warhammer attached to nothing makes none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Captain America, Liberator
+Bonesplitter
+Loxodon Warhammer
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Captain America, Liberator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Loxodon Warhammer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Captain America, Liberator)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Captain America, Liberator > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Captain America, Liberator)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Captain America, Liberator = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Count = 4

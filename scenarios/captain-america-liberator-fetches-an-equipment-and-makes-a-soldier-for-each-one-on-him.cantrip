@@ -1,0 +1,60 @@
+# Captain America, Liberator (5/5): "When Captain America enters, you may search your library for an Equipment card with mana value 3
+# or less, put it onto the battlefield, then shuffle. Whenever Captain America attacks, for each Equipment attached to him, create
+# a 1/1 white Soldier creature token." He finds Loxodon Warhammer (mana value 3) and can't find Assault Suit (4) or an Island. With it and a
+# Bonesplitter equipped on turn 3 he attacks and makes two Soldiers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Captain America, Liberator
+Bonesplitter
+Mox Jet
+Mox Pearl
+Loxodon Warhammer
+Assault Suit
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Captain America, Liberator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Assault Suit)
+! Bot1.Search(Island)
+Bot1.Search(Loxodon Warhammer)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Loxodon Warhammer.Activate(Captain America, Liberator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Bonesplitter.Activate(Captain America, Liberator)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Captain America, Liberator > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#2.Colors = White
+Bot1.Battlefield.Soldier Token#3 = (absent)
