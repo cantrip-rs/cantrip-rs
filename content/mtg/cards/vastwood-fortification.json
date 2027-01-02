@@ -1,0 +1,12 @@
+{
+  "name": "Vastwood Fortification",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Put a +1/+1 counter on target creature.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Vastwood Thicket",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {G}."
+  }
+}
