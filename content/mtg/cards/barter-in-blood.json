@@ -1,0 +1,6 @@
+{
+  "name": "Barter in Blood",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each player sacrifices two creatures of their choice."
+}

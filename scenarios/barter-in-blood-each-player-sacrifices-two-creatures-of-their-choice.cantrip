@@ -1,0 +1,47 @@
+# Each player sacrifices two creatures of their choice (CR 701.21a, 101.4): Bot1 has three and keeps the Lions; Bot2 has one, which
+# goes (the ruling, 2012-05-01).
+
+[Bot1 Deck]
+Memnite
+Savannah Lions
+Raging Goblin
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Barter in Blood
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Barter in Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Raging Goblin)
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Tapped = False
+Bot2.Graveyard = Memnite
+Bot1.Graveyard.Count = 4
