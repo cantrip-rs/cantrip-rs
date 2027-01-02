@@ -1,0 +1,87 @@
+# Azor's Gateway: "{1}, {T}: Draw a card, then exile a card from your hand. If cards with five or more different mana
+# values are exiled with Azor's Gateway, you gain 5 life, untap it, and transform it." Bot1 exiles Chalice of the Void
+# (X is 0), Island (no mana cost: 0 again), Savannah Lions (1), Grizzly Bears (2), Fire // Ice (4, its halves together)
+# and Trained Armodon (3), all face up (the rulings): only the sixth makes five values. Sanctum of the Sun then adds 25
+# blue mana, Bot1's life total, at once and without the stack (CR 605.3b).
+
+[Variant]
+Bot1: hand 12; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Azor's Gateway
+Chalice of the Void
+Island
+Savannah Lions
+Grizzly Bears
+Fire // Ice
+Trained Armodon
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Azor's Gateway.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Azor's Gateway.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Chalice of the Void)
+? Exile = Chalice of the Void
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Azor's Gateway.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Azor's Gateway.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Azor's Gateway.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Azor's Gateway.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fire // Ice)
+? Bot1.Life = 20
+? Bot1.Battlefield.Azor's Gateway.Types = Artifact
+? Exile = Chalice of the Void; Fire // Ice; Grizzly Bears; Island; Savannah Lions
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Azor's Gateway.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Trained Armodon)
+? Bot1.Life = 25
+? Bot1.Battlefield.Sanctum of the Sun.Tapped = false
+? Bot1.Battlefield.Sanctum of the Sun.Types = Land
+Bot1.Battlefield.Sanctum of the Sun.Activate(Color: Blue)
+? Stack.Count = 0
+? Bot1.Mana = {U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}{U}
+
+[Expect]
+Bot1.Life = 25

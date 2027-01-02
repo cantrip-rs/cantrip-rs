@@ -1,0 +1,11 @@
+{
+  "name": "Azor's Gateway",
+  "manaCost": "{2}",
+  "type": "Legendary Artifact",
+  "oracleText": "{1}, {T}: Draw a card, then exile a card from your hand. If cards with five or more different mana values are exiled with Azor's Gateway, you gain 5 life, untap Azor's Gateway, and transform it.",
+  "backFace": {
+    "name": "Sanctum of the Sun",
+    "type": "Legendary Land",
+    "oracleText": "(Transforms from Azor's Gateway.)\n{T}: Add X mana of any one color, where X is your life total."
+  }
+}
