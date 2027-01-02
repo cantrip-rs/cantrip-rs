@@ -1,0 +1,8 @@
+{
+  "name": "Saffi Eriksdotter",
+  "manaCost": "{G}{W}",
+  "type": "Legendary Creature — Human Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice Saffi Eriksdotter: When target creature is put into your graveyard this turn, return that card to the battlefield."
+}
