@@ -1,0 +1,6 @@
+{
+  "name": "Neurok Stealthsuit",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature has shroud. (It can't be the target of spells or abilities.)\n{U}{U}: Attach this Equipment to target creature you control.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)"
+}

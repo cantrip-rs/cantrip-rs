@@ -1,0 +1,66 @@
+# Neurok Stealthsuit: equip {1} gives Memnite shroud (CR 702.18a), so Bot2's Shock cannot target it. Bot2 Shocks the
+# Ornithopter on its own turn; Bot1 attaches the Stealthsuit to it with {U}{U} in response (CR 602.1), where equip (sorcery
+# speed, CR 702.6a) is not offered, so the Shock's target is illegal and it does nothing (CR 608.2b). {U}{U} attaches only to a
+# creature Bot1 controls.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Neurok Stealthsuit
+Memnite
+Ornithopter
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Shock
+Phyrexian Walker
+Mountain x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Neurok Stealthsuit.Cast
+Bot1.Pass
+Bot1.Battlefield.Neurok Stealthsuit.Activate(Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Shroud
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Mana =
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+! Bot1.Battlefield.Neurok Stealthsuit.Activate(Ability: Equip {1})
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Neurok Stealthsuit.Activate(Bot2.Battlefield.Phyrexian Walker; Ability: {U}{U})
+Bot1.Battlefield.Neurok Stealthsuit.Activate(Ornithopter; Ability: {U}{U})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Shroud
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Graveyard = Shock
+Stack.Count = 0
