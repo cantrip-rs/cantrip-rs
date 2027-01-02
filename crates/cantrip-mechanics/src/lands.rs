@@ -972,6 +972,36 @@ pub const FETCH_BASIC: Question = Question::new(
     "Don't search",
 );
 
+/// "You may put `N` +1/+1 counters on target land you control. If you do, that land becomes a 0/0 Elemental creature with haste that's
+/// still a land" (CR 608.2c, 122.1, 613.1d, 613.1f): of the ability's first target. Whether to put the counters is its controller's
+/// choice as it resolves, and "if you do" asks only for that choice, not how many counters replacement effects left (CR 118.11,
+/// 118.12). Where counters can't be put on the land (Solemnity) the choice is impossible and isn't offered (CR 118.3, 608.2d). The
+/// land keeps its types and colors, and the animation has no duration (CR 611.2a). Nothing is asked about a land that is no longer
+/// a legal target (CR 608.2b). Cyclone Sire and Noyan Dar, Roil Shaper print it.
+pub fn may_put_counters_on_target_land_to_animate_it<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(land) = targets::object(g, item, 0) else { return Ok(()) };
+    if g.counters_banned(land, g.controller(land), CounterKind::PlusOne) {
+        return Ok(());
+    }
+    if !effects::ask_may(g, item.controller, item.object, Purpose::PutCounters(CounterKind::PlusOne, N))? {
+        return Ok(());
+    }
+    g.add_counters(land, CounterKind::PlusOne, i32::from(N));
+    let animation = crate::Animation {
+        power: 0,
+        toughness: 0,
+        colors: None,
+        types: TypeSet::NONE,
+        subtypes: &[g.words(item.object).subtype(Subtype::Elemental)],
+        all_creature_types: false,
+        replaces_creature_types: false,
+        keywords: Keywords::of(&[Keyword::Haste]),
+        ability: None,
+    };
+    crate::animate(g, item.object, land, &animation, Duration::Indefinite);
+    Ok(())
+}
+
 /// "Activate only if this land entered this turn or if you control a basic land" (CR 602.5b): checked as the ability is
 /// activated. Entering is asked of the event history (CR 400.7: a land that left and came back is a new object that entered
 /// this turn); a basic land is a land with the basic supertype (CR 205.4a), read through the layers. The land itself is not
