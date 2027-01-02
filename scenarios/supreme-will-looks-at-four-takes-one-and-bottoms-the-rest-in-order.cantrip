@@ -1,0 +1,28 @@
+# The other mode: look at the top four, one to hand, the rest on the bottom in the order chosen (CR 401.4).
+
+[Bot1 Deck]
+Supreme Will
+Black Lotus
+Island x5
+Lightning Bolt
+Memnite
+Shock
+Mountain
+Plains x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Supreme Will.Cast
+Bot1.Modes(Look at the top four)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Memnite; Shock; Mountain)
+
+[Expect]
+Bot1.Hand.Lightning Bolt.Colors = Red
+Bot1.Library = Plains; Plains; Memnite; Shock; Mountain
