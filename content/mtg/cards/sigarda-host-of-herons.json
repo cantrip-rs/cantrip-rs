@@ -1,0 +1,12 @@
+{
+  "name": "Sigarda, Host of Herons",
+  "manaCost": "{2}{G}{W}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, hexproof\nSpells and abilities your opponents control can't cause you to sacrifice permanents.",
+  "keywords": [
+    "Flying",
+    "Hexproof"
+  ]
+}
