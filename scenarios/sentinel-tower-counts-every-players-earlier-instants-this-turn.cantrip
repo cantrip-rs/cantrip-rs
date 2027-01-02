@@ -1,0 +1,66 @@
+# Sentinel Tower triggers for each instant or sorcery cast during its controller's turn, whoever casts it, with 1 plus the
+# number cast before that one: 1 for Bot1's Lava Spike (a sorcery), 2 for the Bolt Bot2 casts in response (the Spike still on the
+# stack), 3 for Bot1's Bolt. Neither Memnite (a creature spell) nor a Bolt on Bot2's turn triggers it. Bot1 chooses each target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Sentinel Tower
+Mountain
+Memnite
+Lava Spike
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sentinel Tower.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 15
+? Bot2.Life = 10
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 12
+Bot2.Life = 10
