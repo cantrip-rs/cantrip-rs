@@ -1,0 +1,67 @@
+# High Ground: each creature Bot1 controls can block an additional creature. Two copies add up (the 2007-07-15 ruling): Bot1's
+# Memnite blocks three attackers, while Bot2's Memnite, no creature of Bot1's, still blocks only one of Bot1's.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+High Ground
+High Ground
+Memnite
+Phyrexian Walker
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.High Ground#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.High Ground.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1)
+Bot1.Block(Memnite#1 > Memnite#1; Memnite#1 > Memnite#2; Memnite#1 > Memnite#3)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Phyrexian Walker > Bot2)
+! Bot2.Block(Memnite#3 > Memnite; Memnite#3 > Phyrexian Walker)
+Bot2.Block()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20

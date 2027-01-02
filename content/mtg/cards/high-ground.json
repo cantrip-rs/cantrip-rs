@@ -1,0 +1,6 @@
+{
+  "name": "High Ground",
+  "manaCost": "{W}",
+  "type": "Enchantment",
+  "oracleText": "Each creature you control can block an additional creature each combat."
+}
