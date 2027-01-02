@@ -1,0 +1,32 @@
+# Elemental Summoning, its hybrid symbols paid with blue and red: a 4/4 blue and red Elemental token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Elemental Summoning
+Island x10
+[Bot2 Deck]
+Island x14
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elemental Summoning.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elemental Token.Power = 4
+Bot1.Battlefield.Elemental Token.Toughness = 4
+Bot1.Battlefield.Elemental Token.Colors = Blue; Red
+Bot1.Battlefield.Elemental Token.Subtypes = Elemental

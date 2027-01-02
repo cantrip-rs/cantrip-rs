@@ -1,0 +1,6 @@
+{
+  "name": "Elemental Summoning",
+  "manaCost": "{3}{U/R}{U/R}",
+  "type": "Sorcery — Lesson",
+  "oracleText": "Create a 4/4 blue and red Elemental creature token."
+}
