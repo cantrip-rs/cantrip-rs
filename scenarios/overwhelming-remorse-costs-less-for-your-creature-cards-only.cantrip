@@ -1,0 +1,56 @@
+# Two creature cards in Bot1's graveyard (Buried Alive) make Overwhelming Remorse cost {2}{B}, paid exactly with a Black Lotus.
+# Bot2's creature card doesn't count. It exiles Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Buried Alive
+Overwhelming Remorse
+Island x8
+Memnite
+Hill Giant
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Buried Alive
+Grizzly Bears
+Mountain x10
+Craw Wurm
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite; Hill Giant)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Buried Alive.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Craw Wurm)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Overwhelming Remorse.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Mana =
+Stack.Count = 0

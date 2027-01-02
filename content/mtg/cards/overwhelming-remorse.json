@@ -1,0 +1,6 @@
+{
+  "name": "Overwhelming Remorse",
+  "manaCost": "{4}{B}",
+  "type": "Instant",
+  "oracleText": "This spell costs {1} less to cast for each creature card in your graveyard.\nExile target creature or planeswalker."
+}
