@@ -1,0 +1,8 @@
+{
+  "name": "Greenhilt Trainee",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}: Target creature gets +4/+4 until end of turn. Activate only if this creature's power is 4 or greater."
+}

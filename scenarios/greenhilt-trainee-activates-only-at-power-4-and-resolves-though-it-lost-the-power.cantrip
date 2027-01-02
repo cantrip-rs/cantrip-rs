@@ -1,0 +1,60 @@
+# Greenhilt Trainee: at power 2 its ability can't be activated; Bonesplitter makes it exactly 4, and destroying the Equipment
+# with the ability on the stack doesn't stop it (its ruling). The target gets +4/+4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Greenhilt Trainee
+Bonesplitter
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Greenhilt Trainee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Greenhilt Trainee.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Greenhilt Trainee)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Greenhilt Trainee.Activate(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bonesplitter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Greenhilt Trainee.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Memnite.Toughness = 5
