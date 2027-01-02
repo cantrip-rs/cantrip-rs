@@ -1,0 +1,28 @@
+# Monumental Corruption with X of 0, cast at its own caster: the Lotuses are sacrificed for the mana, so no artifact is left,
+# and nobody draws or loses anything.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Monumental Corruption
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Monumental Corruption.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 3

@@ -1,0 +1,45 @@
+# Monumental Corruption: Bot2 draws and loses as many as the artifacts Bot1 (not Bot2) controls: two Moxen and a Memnite,
+# so 3, though Bot2 has one artifact of its own.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Memnite
+Monumental Corruption
+Island x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Monumental Corruption.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Hand.Count = 10
+Bot1.Life = 20
