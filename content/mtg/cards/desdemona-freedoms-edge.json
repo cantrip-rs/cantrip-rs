@@ -1,0 +1,11 @@
+{
+  "name": "Desdemona, Freedom's Edge",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Vigilance\nWhenever Desdemona attacks, target creature card in your graveyard that's an artifact or that has mana value 3 or less gains escape until end of turn. The escape cost is equal to its mana cost plus exile two other cards from your graveyard. (You may cast it from your graveyard for its escape cost this turn.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}

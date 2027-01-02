@@ -1,0 +1,68 @@
+# Desdemona attacks: a creature card of yours that is an artifact or has mana value 3 or less gains escape until end of turn.
+# Juggernaut (an artifact, mana value 4) and Gray Ogre (mana value 3) are offered, Hill Giant (4, no artifact) is not.
+# Juggernaut isn't cast on that turn and can't be on the next one; the Ogre is escaped for {2}{R} with two other cards
+# exiled (CR 702.138a). Desdemona has vigilance.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Desdemona, Freedom's Edge
+Careful Study
+Gray Ogre
+Hill Giant
+Juggernaut
+Mox Pearl
+Mox Ruby
+Careful Study
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot1.Choose(Hill Giant; Juggernaut)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Desdemona, Freedom's Edge.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot1.Choose(Gray Ogre; Island)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Attack(Desdemona, Freedom's Edge)
+! Bot1.Target(Hill Giant)
+Bot1.Target(Juggernaut)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Desdemona, Freedom's Edge.Tapped = false
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Juggernaut.Cast
+Bot1.Attack(Desdemona, Freedom's Edge)
+Bot1.Target(Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Graveyard.Gray Ogre.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Gray Ogre.Power = 2
+Exile.Count = 2

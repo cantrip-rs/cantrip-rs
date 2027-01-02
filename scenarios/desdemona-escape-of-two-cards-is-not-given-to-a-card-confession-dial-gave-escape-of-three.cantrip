@@ -1,0 +1,60 @@
+# Desdemona's escape exiles two other cards, Confession Dial's three, and each applies only to the card that was given it. With
+# three cards in the graveyard (Careful Study, Isamaru, Grizzly Bears), Isamaru, given the Dial's escape, cannot be cast,
+# although the two other cards would pay Desdemona's (CR 702.138a).
+
+[Bot1 Deck]
+Mox Sapphire
+Careful Study
+Isamaru, Hound of Konda
+Grizzly Bears
+Mox Pearl
+Mox Ruby
+Desdemona, Freedom's Edge
+Mox Emerald
+Mox Jet
+Confession Dial
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot1.Choose(Isamaru, Hound of Konda; Grizzly Bears)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Desdemona, Freedom's Edge.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Confession Dial.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Confession Dial.Activate(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Desdemona, Freedom's Edge)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Graveyard.Isamaru, Hound of Konda.Cast(Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 3
