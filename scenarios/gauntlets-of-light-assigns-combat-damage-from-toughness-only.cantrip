@@ -1,0 +1,69 @@
+# Gauntlets of Light on Memnite (1/1): +0/+2 makes it 1/3, and it assigns 3 combat damage (CR 510.1a) while its power stays 1
+# (the 2019-07-12 ruling), so Animist's Might on it the next turn deals 2, twice its power, not 6. {2}{W}: Untap this creature
+# untaps it after it attacks.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Memnite
+Gauntlets of Light
+Animist's Might
+Plains
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Centaur Courser
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gauntlets of Light.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Animist's Might.Cast
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Centaur Courser.Damage = 2
