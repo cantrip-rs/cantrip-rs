@@ -1,0 +1,51 @@
+# Astral Drift: cycling it from hand triggers it too. Cycled in Bot2's end step, the exiled Memnite stays exiled until the next
+# turn's end step (ruling); the token a second Drift exiles never returns (ruling).
+
+[Bot1 Deck]
+Black Lotus
+Astral Drift
+Black Lotus
+Astral Drift
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Raise the Alarm
+Island x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Raise the Alarm.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Astral Drift.Activate(Ability: Cycling)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+? Exile = Memnite
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Astral Drift.Activate(Ability: Cycling)
+Bot1.Target(Bot2.Battlefield.Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Exile =
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Count = 2

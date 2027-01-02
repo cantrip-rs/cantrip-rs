@@ -1,0 +1,72 @@
+# Astral Drift: "Whenever you cycle this card or cycle another card while this enchantment is on the battlefield, you may exile
+# target creature. If you do, return that card to the battlefield under its owner's control at the beginning of the next end
+# step." It resolves before the cycling ability draws (ruling). Bot2's own cycling does nothing; a second cycle is declined; the
+# Memnite returns at the next end step.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Astral Drift
+Secluded Steppe
+Secluded Steppe
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Secluded Steppe
+Ornithopter
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Astral Drift.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Astral Drift.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Secluded Steppe.Activate(Ability: Cycling)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Secluded Steppe.Activate(Ability: Cycling)
+? Bot1.Hand.Count = 4
+Bot1.Target(Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 4
+? Bot2.Battlefield.Memnite = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Hand.Secluded Steppe.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T3 Bot1.End]
+? Bot2.Battlefield.Memnite = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Astral Drift.Types = Enchantment
+Bot2.Battlefield.Memnite.Power = 1
+Exile =
