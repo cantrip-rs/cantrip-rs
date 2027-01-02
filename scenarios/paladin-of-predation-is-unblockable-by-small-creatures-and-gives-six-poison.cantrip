@@ -1,0 +1,57 @@
+# Paladin of Predation: toxic 6 (CR 702.164) and no blocks by power 2 or less (CR 509.1b). Bot2's Grizzly Bears (power 2) can't
+# block it. Unblocked, it deals 6 damage and gives 6 poison counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Sol Ring
+Paladin of Predation
+Island x12
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Emerald
+Hill Giant
+Grizzly Bears
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Paladin of Predation.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(Paladin of Predation > Bot2)
+! Bot2.Block(Grizzly Bears > Paladin of Predation)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Poison = 6

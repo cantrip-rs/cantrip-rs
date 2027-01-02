@@ -1,0 +1,11 @@
+{
+  "name": "Paladin of Predation",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Phyrexian Knight",
+  "power": 6,
+  "toughness": 7,
+  "oracleText": "Toxic 6 (Players dealt combat damage by this creature also get six poison counters.)\nThis creature can't be blocked by creatures with power 2 or less.",
+  "keywords": [
+    "Toxic 6"
+  ]
+}
