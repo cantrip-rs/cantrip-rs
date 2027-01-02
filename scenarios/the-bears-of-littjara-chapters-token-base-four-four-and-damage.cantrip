@@ -1,0 +1,99 @@
+# I makes a 2/2 blue Shapeshifter with changeling. II: target Shapeshifter creatures you control have base power and toughness 4/4
+# (Bot2's Avian Changeling is refused), indefinitely; Giant Growth applies on top (CR 613.4b, the ruling 2021-02-05). III: each
+# creature you control with power 4 or greater deals damage equal to its power to the target - the pumped token (7) and Rumbling
+# Baloth (4), not Centaur Courser (3) - 11 damage to the indestructible Darksteel Myr.
+
+[Bot1 Deck]
+The Bears of Littjara
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Centaur Courser
+Rumbling Baloth
+Mox Ruby
+Giant Growth
+Forest x20
+
+[Bot2 Deck]
+Avian Changeling
+Darksteel Myr
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Bears of Littjara.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shapeshifter Token.Colors = Blue
+? Bot1.Battlefield.Shapeshifter Token.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rumbling Baloth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Hand.Avian Changeling.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Target(Bot2.Battlefield.Avian Changeling)
+Bot1.Target(Bot1.Battlefield.Shapeshifter Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shapeshifter Token.Power = 4
+? Bot1.Battlefield.Shapeshifter Token.Toughness = 4
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Shapeshifter Token.Power = 4
+[T5 Bot1.Main1]
+Bot1.Target(Bot2.Battlefield.Darksteel Myr)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Shapeshifter Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shapeshifter Token.Power = 7
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Damage = 11
+Bot1.Battlefield.Rumbling Baloth.Power = 4
+Bot1.Battlefield.Centaur Courser.Power = 3

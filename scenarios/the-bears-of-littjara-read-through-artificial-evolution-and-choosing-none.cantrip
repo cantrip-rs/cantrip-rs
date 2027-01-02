@@ -1,0 +1,68 @@
+# Artificial Evolution turns "Shapeshifter" in the Saga into "Goblin" (CR 612.2): chapter II may then target a Raging Goblin, and
+# Memnite is refused. Chapter III's "up to one" target is declined, so the 4/4 creatures deal nothing to Bot2's Bears.
+
+[Bot1 Deck]
+The Bears of Littjara
+Artificial Evolution
+Raging Goblin
+Memnite
+Black Lotus
+Black Lotus
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Bears of Littjara.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.The Bears of Littjara)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Shapeshifter)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Shapeshifter Token; Bot1.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = 4
+? Bot1.Battlefield.Raging Goblin.Toughness = 4
+[T5 Bot1.Main1]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Shapeshifter Token.Power = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 20
