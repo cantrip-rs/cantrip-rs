@@ -1,0 +1,62 @@
+# Commune with the Gods (CR 701.20a): of the five revealed, only the creature and the enchantment may be taken. The first cast takes
+# the enchantment Awakening, the second the creature Memnite, and the third nothing, so all five go to the graveyard.
+
+[Bot1 Deck]
+Gleemox x6
+Commune with the Gods x3
+Forest
+Grizzly Bears
+Awakening
+Shock
+Island
+Mountain
+Memnite
+Swamp
+Island
+Plains
+Island
+Ornithopter
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Commune with the Gods.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Shock | Forest; Grizzly Bears; Awakening; Island)
+! Bot1.Arrange(Forest | Grizzly Bears; Awakening; Shock; Island)
+Bot1.Arrange(Awakening | Forest; Grizzly Bears; Shock; Island)
+? Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Commune with the Gods.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Memnite | Mountain; Swamp; Island; Plains)
+? Bot1.Graveyard.Count = 10
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Commune with the Gods.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island; Ornithopter; Swamp; Forest; Plains)
+
+[Expect]
+Bot1.Graveyard.Count = 16
+Bot1.Hand = Awakening; Memnite
