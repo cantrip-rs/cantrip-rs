@@ -1,0 +1,29 @@
+# Morbid Curiosity can't be cast with nothing to sacrifice (a spent Black Lotus is gone). Sacrificing Loxodon Warhammer (mana
+# value 3) draws three cards (CR 118.8, 608.2h).
+
+[Bot1 Deck]
+Morbid Curiosity
+Loxodon Warhammer
+Black Lotus
+Black Lotus
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Morbid Curiosity.Cast(Cost: short)
+Bot1.Hand.Loxodon Warhammer.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Morbid Curiosity.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
