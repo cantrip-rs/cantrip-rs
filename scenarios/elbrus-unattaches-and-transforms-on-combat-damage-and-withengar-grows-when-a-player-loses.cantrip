@@ -1,0 +1,69 @@
+# Elbrus: equipped creature gets +1/+0; its combat damage to a player unattaches Elbrus and transforms it into Withengar
+# Unbound (CR 701.3d, 701.27a). Withengar's flying, intimidate and trample; it gets thirteen +1/+1 counters when a player loses,
+# here Bot3, whom it kills on turn 4 (turn order Bot1, Bot2, Bot3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Elbrus, the Binding Blade
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Life]
+Bot3: 13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Elbrus, the Binding Blade.Cast
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Elbrus, the Binding Blade.Activate(Memnite)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 1
+[T7 Bot1.Main1]
+Bot1.Attack(Withengar Unbound > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Withengar Unbound.Power = 26
+Bot1.Battlefield.Withengar Unbound.Toughness = 26
+Bot1.Battlefield.Withengar Unbound.Counters.PlusOnePlusOne = 13
+Bot1.Battlefield.Withengar Unbound.Keywords = Flying; Intimidate; Trample
+Bot3.Life = 0
