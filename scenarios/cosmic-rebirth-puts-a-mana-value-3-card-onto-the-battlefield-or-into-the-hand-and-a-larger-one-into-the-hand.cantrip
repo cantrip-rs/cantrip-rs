@@ -1,0 +1,66 @@
+# Cosmic Rebirth: Gray Ogre (mana value 3) goes onto the battlefield; Grizzly Bears, declined, and Juggernaut (mana value 4,
+# never asked) go to the hand. 3 life each time (its ruling).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+One with Nothing
+Gray Ogre
+Grizzly Bears
+Juggernaut
+Cosmic Rebirth
+Cosmic Rebirth
+Cosmic Rebirth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cosmic Rebirth.Cast(Bot1.Graveyard.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Gray Ogre.Power = 2
+? Bot1.Life = 23
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cosmic Rebirth.Cast(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Life = 26
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cosmic Rebirth.Cast(Bot1.Graveyard.Juggernaut)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 29
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 2

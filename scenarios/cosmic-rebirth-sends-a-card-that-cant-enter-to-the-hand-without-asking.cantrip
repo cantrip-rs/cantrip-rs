@@ -1,0 +1,45 @@
+# Cosmic Rebirth under Grafdigger's Cage: the creature card can't enter from the graveyard, so it isn't offered the
+# battlefield and goes to the hand (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grafdigger's Cage
+Memnite
+One with Nothing
+Cosmic Rebirth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Grafdigger's Cage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cosmic Rebirth.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Memnite
+Bot1.Life = 23
