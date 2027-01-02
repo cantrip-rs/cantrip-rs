@@ -1,0 +1,46 @@
+# The controller of the creature as the ability resolves sacrifices (the ruling, 2004-10-04): Ray of Command takes Bot2's entering
+# Memnite with the trigger on the stack, so Bot1 sacrifices - its Swamp, not the Memnite - and Bot2 sacrifices nothing.
+
+[Bot1 Deck]
+Tainted Aether
+Ray of Command
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tainted Aether.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ray of Command.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot1.Choose(Swamp)
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Graveyard = Swamp; Ray of Command; Black Lotus; Black Lotus
+Bot2.Battlefield.Island.Tapped = False

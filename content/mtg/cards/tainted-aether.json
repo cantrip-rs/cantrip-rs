@@ -1,0 +1,6 @@
+{
+  "name": "Tainted Aether",
+  "manaCost": "{2}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature enters, its controller sacrifices a creature or land of their choice."
+}
