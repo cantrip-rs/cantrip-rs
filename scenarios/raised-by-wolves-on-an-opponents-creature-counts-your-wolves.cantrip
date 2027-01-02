@@ -1,0 +1,54 @@
+# Raised by Wolves on Bot2's Grizzly Bears: Bot1 gets two 2/2 Wolves, and the Bears get +1/+1 for each Wolf Bot1 controls -
+# not for Bot2's Young Wolf - so 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Raised by Wolves
+Forest x8
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Young Wolf
+Forest x12
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Young Wolf.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Raised by Wolves.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 4
+Bot2.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Wolf Token#1.Power = 2
+Bot1.Battlefield.Wolf Token#2.Colors = Green

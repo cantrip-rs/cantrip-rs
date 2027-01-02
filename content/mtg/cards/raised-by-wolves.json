@@ -1,0 +1,6 @@
+{
+  "name": "Raised by Wolves",
+  "manaCost": "{3}{G}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, create two 2/2 green Wolf creature tokens.\nEnchanted creature gets +1/+1 for each Wolf you control."
+}
