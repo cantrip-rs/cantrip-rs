@@ -1,0 +1,43 @@
+# Nightveil Specter: the permission is that object's alone (ruling). The first Specter exiles a land; it is killed, and the
+# second, which exiled nothing, gives no permission to play it.
+
+[Bot1 Deck]
+Black Lotus
+Nightveil Specter
+Black Lotus
+Nightveil Specter
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Island x16
+
+[Bot2 Deck]
+Island x8
+Forest
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nightveil Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nightveil Specter > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nightveil Specter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Nightveil Specter#1)
+Bot1.Pass
+Bot2.Pass
+? Exile = Forest
+! Bot1.Exile.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Nightveil Specter.Power = 2
+Exile = Forest

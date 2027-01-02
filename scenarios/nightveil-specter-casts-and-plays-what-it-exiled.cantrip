@@ -1,0 +1,61 @@
+# Nightveil Specter: "Flying. Whenever this creature deals combat damage to a player, that player exiles the top card of their
+# library. You may play lands and cast spells from among cards exiled with this creature." The card is exiled face up; a
+# creature there is cast at sorcery speed for its own costs (rulings); a land is played from there.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nightveil Specter
+Island x16
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island
+Forest
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Nightveil Specter.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nightveil Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nightveil Specter > Bot2)
+[T3 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+! Bot1.Exile.Grizzly Bears.Cast
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Exile.Grizzly Bears.Cast(Mana: short)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nightveil Specter > Bot2)
+[T5 Bot1.Main2]
+Bot1.Exile.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nightveil Specter.Power = 2
+Bot1.Battlefield.Nightveil Specter.Toughness = 3
+Bot1.Battlefield.Nightveil Specter.Subtypes = Specter
+Bot2.Life = 16
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Forest.Tapped = true
+Exile =
