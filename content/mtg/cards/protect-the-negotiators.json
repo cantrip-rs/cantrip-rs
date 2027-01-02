@@ -1,0 +1,6 @@
+{
+  "name": "Protect the Negotiators",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Kicker {W} (You may pay an additional {W} as you cast this spell.)\nIf this spell was kicked, create a 1/1 white Soldier creature token.\nCounter target spell unless its controller pays {1} for each creature you control."
+}
