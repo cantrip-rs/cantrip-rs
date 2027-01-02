@@ -1,0 +1,68 @@
+# Woodland Bellower (CR 701.23, 205.4): the search can't find a legendary green creature card of mana value 3 (Azusa), a green one of
+# mana value 4 (Aerie Bowmasters), a nongreen one (Memnite) or a land card. It finds Centaur Courser (mana value 3) and puts it onto
+# the battlefield. The second Bellower's search is declined.
+
+[Bot1 Deck]
+Gleemox x8
+Woodland Bellower x2
+Island
+Island
+Azusa, Lost but Seeking
+Aerie Bowmasters
+Memnite
+Forest
+Centaur Courser
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Woodland Bellower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Azusa, Lost but Seeking)
+! Bot1.Search(Aerie Bowmasters)
+! Bot1.Search(Memnite)
+! Bot1.Search(Forest)
+Bot1.Search(Centaur Courser)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Woodland Bellower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Search
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Centaur Courser.Power = 3

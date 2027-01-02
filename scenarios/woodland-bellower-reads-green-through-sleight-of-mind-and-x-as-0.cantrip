@@ -1,0 +1,53 @@
+# Woodland Bellower through Sleight of Mind (CR 612.2, 400.7a): with the spell's "green" changed to red, its search refuses the
+# green Centaur Courser and finds Shivan Devastator ({X}{R}), whose X is 0 in the library (the ruling), so its mana value is 1.
+# It enters as a 0/0 and dies.
+
+[Bot1 Deck]
+Gleemox x8
+Woodland Bellower
+Sleight of Mind
+Island
+Centaur Courser
+Shivan Devastator
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Woodland Bellower.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Stack.Woodland Bellower)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Centaur Courser)
+Bot1.Search(Shivan Devastator)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Shivan Devastator; Sleight of Mind
+Bot1.Battlefield.Centaur Courser = (absent)
