@@ -1,0 +1,8 @@
+{
+  "name": "Hissing Iguanar",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Lizard",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever another creature dies, you may have this creature deal 1 damage to target player or planeswalker."
+}

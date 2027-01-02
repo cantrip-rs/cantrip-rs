@@ -1,0 +1,67 @@
+# Whenever another creature dies, Hissing Iguanar's controller may have it deal 1 damage to a player or planeswalker: accepted
+# for Bot2's Memnite, declined for its own Memnite, and nothing when the Iguanar itself dies. A creature is no target.
+
+[Bot1 Deck]
+Hissing Iguanar
+Memnite
+Black Lotus
+Black Lotus
+Mox Ruby
+Shock
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hissing Iguanar.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.Main1]
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Hissing Iguanar)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby
