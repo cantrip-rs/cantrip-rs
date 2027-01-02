@@ -1,0 +1,31 @@
+# Bot1's commander Memnite is an artifact, so it may be sacrificed to pay for the ability Street Urchin gives it (the 2022-06-10
+# ruling), and still deals the 1 damage.
+
+[Format]
+Commander
+[Bot1 Commander]
+Memnite
+[Bot1 Deck]
+Black Lotus
+Street Urchin
+Mountain x38
+[Bot2 Commander]
+Memnite
+[Bot2 Deck]
+Island x40
+[Actions]
+Bot1.Command.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Street Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Memnite.Activate(Bot2; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 39
+Bot1.Battlefield.Memnite = (absent)
