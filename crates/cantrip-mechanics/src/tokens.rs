@@ -3493,6 +3493,15 @@ pub static SOLDIER_RED_HASTE: CardDef = CardDef {
     ..token!(Soldier)
 };
 
+/// The 2/2 red Soldier creature token with no abilities (CR 111.4). Zuko, Avatar Hunter and Fire Nation Archers make it.
+pub static SOLDIER_RED_2_2: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Soldier)
+};
+
 /// The 0/1 red Kobold creature token named Kobolds of Kher Keep (CR 111.4: a token's name is the one the effect gives it, so it is
 /// not named "Kobold"). Kher Keep, Prossh, Skyraider of Kher and Rosnakht, Heir of Rohgahh make it.
 pub static KOBOLDS_OF_KHER_KEEP: CardDef = CardDef {
