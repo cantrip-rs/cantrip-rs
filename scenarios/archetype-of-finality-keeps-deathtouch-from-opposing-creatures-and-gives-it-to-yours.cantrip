@@ -1,0 +1,77 @@
+# Archetype of Finality (CR 113.11, 613.1f): Bot1's creatures have deathtouch, Bot2's Typhoid Rats loses it and Serpent's Gift
+# gives Bot2's Memnite none, even after the Archetype is gone (the ruling). With it destroyed the Rats' printed deathtouch
+# is back.
+
+[Bot1 Deck]
+Gleemox x8
+Archetype of Finality
+Memnite
+Murder
+Island x30
+
+[Bot2 Deck]
+Island
+Gleemox x4
+Typhoid Rats
+Memnite
+Serpent's Gift
+Island x30
+
+[Variant]
+Bot1: hand 11; maximum 20
+Bot2: hand 8; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Typhoid Rats.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Archetype of Finality.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+? Bot1.Battlefield.Archetype of Finality.Keywords = Deathtouch
+? Bot2.Battlefield.Typhoid Rats.Keywords = (absent)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Serpent's Gift.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Archetype of Finality)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Typhoid Rats.Keywords = Deathtouch
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Memnite.Keywords = (absent)

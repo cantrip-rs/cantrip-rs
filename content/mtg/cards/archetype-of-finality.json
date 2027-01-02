@@ -1,0 +1,8 @@
+{
+  "name": "Archetype of Finality",
+  "manaCost": "{4}{B}{B}",
+  "type": "Enchantment Creature — Gorgon",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Creatures you control have deathtouch.\nCreatures your opponents control lose deathtouch and can't have or gain deathtouch."
+}
