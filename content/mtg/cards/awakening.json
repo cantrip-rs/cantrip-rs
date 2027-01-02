@@ -1,0 +1,6 @@
+{
+  "name": "Awakening",
+  "manaCost": "{2}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each upkeep, untap all creatures and lands."
+}

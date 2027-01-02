@@ -1,0 +1,52 @@
+# Awakening (CR 503.1a, 701.26b): in Bot1's upkeep Bot2's tapped Island untaps, and in Bot2's upkeep Bot1's tapped Llanowar Elves and
+# Forest do, while the Gleemox, neither creature nor land, stays tapped.
+
+[Bot1 Deck]
+Gleemox x5
+Awakening
+Llanowar Elves
+Forest
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Awakening.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Gleemox#1.Tapped = true
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Tapped = false
