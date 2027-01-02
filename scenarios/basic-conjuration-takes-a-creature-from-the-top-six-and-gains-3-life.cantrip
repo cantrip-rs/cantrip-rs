@@ -1,0 +1,39 @@
+# Basic Conjuration: "Look at the top six cards of your library. You may reveal a creature card from among them and put it into your
+# hand. Put the rest on the bottom of your library in a random order. You gain 3 life." The first cast finds Grizzly Bears (not the
+# Opt) and reveals it; the second finds no creature among the next six, and only gains life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Basic Conjuration
+Basic Conjuration
+Island
+Island
+Island
+Opt
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Basic Conjuration.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Opt)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Life = 23
+? Bot1.Revealed = Grizzly Bears
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Basic Conjuration.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Hand.Grizzly Bears.Colors = Green
+Bot1.Hand.Count = 4
