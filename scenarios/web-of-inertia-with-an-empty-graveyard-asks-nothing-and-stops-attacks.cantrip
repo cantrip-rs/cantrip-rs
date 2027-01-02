@@ -1,0 +1,60 @@
+# Web of Inertia: a player with no card in their graveyard can't exile one, so nothing is asked and creatures they control can't
+# attack you this turn: neither Bot2's Memnite nor an Ashcoat Bear flashed in after the ability resolved, which Concordant
+# Crossroads gives haste (CR 611.2c), may attack Bot1. The Bear still attacks Jace Beleren.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Web of Inertia
+Jace Beleren
+Island x30
+
+[Bot2 Deck]
+Mox Emerald
+Concordant Crossroads
+Memnite
+Forest
+Ashcoat Bear
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Web of Inertia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+[T4 Bot2.BeginCombat]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Ashcoat Bear.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ashcoat Bear.Keywords = Flash; Haste
+! Bot2.Attack(Memnite > Bot1)
+! Bot2.Attack(Ashcoat Bear > Bot1)
+Bot2.Attack(Ashcoat Bear > Jace Beleren)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot2.Graveyard.Count = 0
