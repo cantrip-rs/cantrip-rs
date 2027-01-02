@@ -1,0 +1,68 @@
+# Animist's Might costs {2} less only if it targets a legendary creature Bot1 controls: while Bot1 has none (Bot2's legendary Isamaru
+# does not count) it can't be paid with what Bot1's Moxen make; once Bot1's own Isamaru is out, the Emerald's {G} alone pays. Isamaru (power 2) deals 4, twice its power, to Centaur Courser's 3 toughness.
+
+[Bot1 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Memnite
+Mox Emerald
+Animist's Might
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Centaur Courser
+Black Lotus
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Animist's Might.Cast(Looks: unpayable)
+Bot1.Target(Bot2.Battlefield.Isamaru, Hound of Konda)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Animist's Might.Cast(Looks: unpayable)
+Bot1.Target(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot1.Target(Bot2.Battlefield.Centaur Courser)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Isamaru, Hound of Konda.Damage = 0
+Bot2.Battlefield.Centaur Courser = (absent)
+Bot1.Battlefield.Isamaru, Hound of Konda.Damage = 0
