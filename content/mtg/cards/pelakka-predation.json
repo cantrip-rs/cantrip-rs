@@ -1,0 +1,12 @@
+{
+  "name": "Pelakka Predation",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent reveals their hand. You choose a card from it with mana value 3 or greater. That player discards that card.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Pelakka Caverns",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {B}."
+  }
+}

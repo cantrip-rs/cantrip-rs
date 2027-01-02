@@ -1,0 +1,37 @@
+# Pelakka Predation: "Target opponent reveals their hand. You choose a card from it with mana value 3 or greater. That player
+# discards that card." Bot2 holds Trained Armodon (mana value 3, the limit), Grizzly Bears (2) and Fireball ({X}{R}, mana value 1
+# with X as 0 in a hand): only the Armodon can be chosen. On turn 3 a second copy is played as Pelakka Caverns, which enters
+# tapped (so can't be tapped that turn) and taps for {B} on Bot1's next turn.
+
+[Bot1 Deck]
+Black Lotus
+Pelakka Predation
+Pelakka Predation
+Island x30
+
+[Bot2 Deck]
+Trained Armodon
+Grizzly Bears
+Fireball
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Pelakka Predation.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Fireball)
+Bot1.Choose(Trained Armodon)
+? Bot2.Graveyard = Trained Armodon
+[T3 Bot1.Main1]
+Bot1.Hand.Pelakka Predation.Play(Ability: back face)
+? Bot1.Battlefield.Pelakka Caverns.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Pelakka Caverns.Activate
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Pelakka Caverns.Types = Land
+Bot2.Graveyard.Trained Armodon.Colors = Green
