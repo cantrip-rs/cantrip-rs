@@ -1,0 +1,51 @@
+# Dissipate: "Counter target spell. If that spell is countered this way, exile it instead of putting it into its owner's
+# graveyard." Bot2's Grizzly Bears is countered and exiled, never reaching the graveyard. Carnage Tyrant can't be countered, so
+# it is not exiled and resolves (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dissipate
+Dissipate
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Grizzly Bears
+Carnage Tyrant
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dissipate.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+? Bot2.Graveyard.Grizzly Bears = (absent)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Carnage Tyrant.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dissipate.Cast(Stack.Carnage Tyrant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot2.Battlefield.Carnage Tyrant.Power = 7
