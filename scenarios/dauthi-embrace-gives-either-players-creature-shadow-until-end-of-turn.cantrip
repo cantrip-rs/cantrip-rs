@@ -1,0 +1,68 @@
+# Dauthi Embrace: "{B}{B}: Target creature gains shadow until end of turn." Bot1's Memnite gains shadow and Bot2's
+# Memnite can't block it (CR 702.28b). The second activation gives Bot2's Memnite shadow too; a Mox is no target. On
+# turn 4 the shadow is gone.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Mox Jet x4
+Mox Pearl x2
+Dauthi Embrace
+Memnite
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Dauthi Embrace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Dauthi Embrace.Activate(Bot1.Battlefield.Mox Pearl#1)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Dauthi Embrace.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Shadow
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Dauthi Embrace.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Shadow
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Turn = 4
+Bot2.Life = 19
+Bot1.Battlefield.Dauthi Embrace.Types = Enchantment
