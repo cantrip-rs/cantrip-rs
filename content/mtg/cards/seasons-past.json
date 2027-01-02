@@ -1,0 +1,6 @@
+{
+  "name": "Seasons Past",
+  "manaCost": "{4}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Return any number of cards with different mana values from your graveyard to your hand. Put Seasons Past on the bottom of its owner's library."
+}
