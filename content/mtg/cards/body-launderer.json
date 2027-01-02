@@ -1,0 +1,11 @@
+{
+  "name": "Body Launderer",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Ogre Rogue",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Deathtouch\nWhenever another nontoken creature you control dies, this creature connives.\nWhen this creature dies, return another target non-Rogue creature card with equal or lesser power from your graveyard to the battlefield.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
