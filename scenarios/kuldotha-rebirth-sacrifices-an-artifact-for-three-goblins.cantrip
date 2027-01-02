@@ -1,0 +1,28 @@
+# Kuldotha Rebirth can't be cast without an artifact to sacrifice; with a Mox it makes three 1/1 red Goblins.
+
+[Bot1 Deck]
+Mountain
+Kuldotha Rebirth
+Mox Jet
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Kuldotha Rebirth.Cast(Cost: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kuldotha Rebirth.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Goblin Token#1.Colors = Red
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Graveyard.Count = 2
