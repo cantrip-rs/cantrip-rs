@@ -1,0 +1,40 @@
+# Cathar's Call: "Enchanted creature has vigilance and 'At the beginning of your end step, create a 1/1 white Human creature
+# token.'" Bot1 enchants Bot2's Memnite: Bot2, its controller, gets the token at Bot2's end step (ruling), nothing at Bot1's; the
+# Memnite attacks without tapping.
+
+[Bot1 Deck]
+Black Lotus
+Cathar's Call
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Cathar's Call.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cathar's Call.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Bot2.Battlefield.Memnite.Tapped = false
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Cathar's Call.Subtypes = Aura
+Bot1.Life = 19
+Bot2.Battlefield.Human Token.Power = 1
+Bot2.Battlefield.Human Token.Toughness = 1
+Bot2.Battlefield.Human Token.Colors = White
+Bot1.Battlefield.Human Token = (absent)
+Bot2.Battlefield.Memnite.Keywords = Vigilance
