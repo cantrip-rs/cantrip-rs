@@ -1,0 +1,53 @@
+# All three modes, each with X = 3 (the rulings): the creature with flying, the creature without and the player. A creature
+# without flying is no target of the first mode, nor one with flying of the second.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Clan Defiance
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Phyrexian Walker
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Clan Defiance.Cast(X: 3)
+Bot1.Modes(1; 2; 3)
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker#1)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+! Bot1.Target(Bot2.Battlefield.Ornithopter#2)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker#1)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Battlefield.Phyrexian Walker.Damage = 0
+Bot2.Graveyard.Count = 2
