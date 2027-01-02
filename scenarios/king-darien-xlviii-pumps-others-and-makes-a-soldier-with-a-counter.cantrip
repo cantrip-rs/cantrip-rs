@@ -1,0 +1,64 @@
+# King Darien XLVIII: other creatures Bot1 controls get +1/+1, not King Darien, not Bot2's Memnite. {3}{G}{W} puts a +1/+1
+# counter on him (2/3 becomes 3/4) and makes a white 1/1 Soldier token, 2/2 under him.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+King Darien XLVIII
+Memnite
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.King Darien XLVIII.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.King Darien XLVIII.Power = 2
+? Bot1.Battlefield.King Darien XLVIII.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.King Darien XLVIII.Activate(Ability: {3}{G}{W})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.King Darien XLVIII.Power = 3
+Bot1.Battlefield.King Darien XLVIII.Toughness = 4
+Bot1.Battlefield.King Darien XLVIII.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Soldier Token.Power = 2
+Bot1.Battlefield.Soldier Token.Toughness = 2
+Bot1.Battlefield.Soldier Token.Colors = White
+Bot1.Battlefield.Memnite.Power = 2
