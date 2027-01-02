@@ -1,0 +1,11 @@
+{
+  "name": "Green Dragon",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nPoison Breath — When this creature enters, until end of turn, whenever a creature an opponent controls is dealt damage, destroy it.",
+  "keywords": [
+    "Flying"
+  ]
+}

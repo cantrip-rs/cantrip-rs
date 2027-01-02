@@ -1,0 +1,87 @@
+# Green Dragon's Poison Breath and its ruling (2021-07-23): the ability goes on after Bot1's Swords to Plowshares exiles the
+# Dragon. Pyroclasm then deals 2 damage to each creature: Bot2's two Walls of Junk (toughness 7) are destroyed, Bot1's own is
+# not. On turn 11 the effect has ended, and a Wall of Junk dealt 3 damage by Lightning Bolt survives. The Dragon flies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Sol Ring
+Mox Ruby
+Green Dragon
+Pyroclasm
+Mox Pearl
+Swords to Plowshares
+Wall of Junk
+Mox Sapphire
+Lightning Bolt
+Island x12
+[Bot2 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Wall of Junk
+Wall of Junk
+Mox Emerald
+Wall of Junk
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Jet.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wall of Junk.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Wall of Junk.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wall of Junk.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Green Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Green Dragon.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Green Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+[T10 Bot2.Main1]
+? Bot2.Graveyard.Count = 2
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Wall of Junk.Cast
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Wall of Junk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wall of Junk.Damage = 0
+Bot2.Battlefield.Wall of Junk.Damage = 3
+Bot2.Graveyard = Wall of Junk; Wall of Junk
