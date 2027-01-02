@@ -1,0 +1,11 @@
+{
+  "name": "Zuko, Avatar Hunter",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Human Noble",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nWhenever you cast a red spell, create a 2/2 red Soldier creature token.",
+  "keywords": [
+    "Reach"
+  ]
+}
