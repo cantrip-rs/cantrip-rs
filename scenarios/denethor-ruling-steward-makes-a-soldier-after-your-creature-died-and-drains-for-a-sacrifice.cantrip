@@ -1,0 +1,59 @@
+# Denethor (CR 603.4, 608.2h): two Memnites of Bot1's died together before Denethor arrived, so its end step trigger fires, and only
+# once (the rulings). "{2}, Sacrifice another creature: each opponent loses 1 life and you gain 1 life" takes the Ornithopter.
+
+[Bot1 Deck]
+Gleemox x8
+Memnite x2
+Ornithopter
+Denethor, Ruling Steward
+Pyroclasm
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 13; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Denethor, Ruling Steward.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Denethor, Ruling Steward.Activate
+! Bot1.Choose(Denethor, Ruling Steward)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token.Power = 1
+Bot1.Battlefield.Human Soldier Token.Colors = White
+Bot1.Battlefield.Human Soldier Token#2 = (absent)
+Bot1.Life = 21
+Bot2.Life = 19

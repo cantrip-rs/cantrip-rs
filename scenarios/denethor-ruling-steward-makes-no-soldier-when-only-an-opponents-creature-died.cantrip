@@ -1,0 +1,36 @@
+# Denethor: Bot2's Memnite dies on Bot1's turn, no creature of Bot1's does, so the end step trigger never happens (CR 603.4).
+
+[Bot1 Deck]
+Gleemox x5
+Denethor, Ruling Steward
+Shock
+Island x30
+
+[Bot2 Deck]
+Island
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Denethor, Ruling Steward.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token = (absent)
