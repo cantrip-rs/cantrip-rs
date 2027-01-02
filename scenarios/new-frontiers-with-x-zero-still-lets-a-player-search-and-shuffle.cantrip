@@ -1,0 +1,22 @@
+# X = 0: a player may still search for up to no basic land cards and then shuffles. Bot1 does, finding nothing; Bot2 declines.
+
+[Bot1 Deck]
+Black Lotus
+New Frontiers
+Island x10
+[Bot2 Deck]
+Mountain x14
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.New Frontiers.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Decline
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

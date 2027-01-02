@@ -1,0 +1,31 @@
+# New Frontiers with X = 2: Bot1 (asked first, the active player) searches and finds two Forests, which enter tapped, though it
+# has three to find. Bot2 declines, so it neither searches nor shuffles.
+
+[Bot1 Deck]
+Black Lotus
+New Frontiers
+Island x5
+Forest x3
+Island x4
+[Bot2 Deck]
+Mountain x14
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.New Frontiers.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Forest; Forest)
+Bot2.Decline
+
+[Expect]
+Bot1.Battlefield.Forest#1.Tapped = true
+Bot1.Battlefield.Forest#2.Tapped = true
+Bot1.Battlefield.Count = 2
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Searches = 0
+Bot2.Shuffles = 0
+Bot2.Battlefield.Count = 0
