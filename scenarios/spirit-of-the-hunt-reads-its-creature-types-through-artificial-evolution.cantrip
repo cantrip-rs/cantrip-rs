@@ -1,0 +1,48 @@
+# Spirit of the Hunt: Artificial Evolution changes "Wolf" to "Elf" on the spell, and the permanent's trigger reads it so (CR 400.7a,
+# 612.2): the Elf gets +0/+3 and the Wolf does not.
+
+[Bot1 Deck]
+Gleemox x8
+Young Wolf
+Willow Elf
+Spirit of the Hunt
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Young Wolf.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Spirit of the Hunt.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Spirit of the Hunt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wolf)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Willow Elf.Toughness = 4
+Bot1.Battlefield.Young Wolf.Toughness = 1

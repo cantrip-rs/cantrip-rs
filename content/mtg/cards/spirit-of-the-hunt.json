@@ -1,0 +1,11 @@
+{
+  "name": "Spirit of the Hunt",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Wolf Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nWhen this creature enters, each other creature you control that's a Wolf or a Werewolf gets +0/+3 until end of turn.",
+  "keywords": [
+    "Flash"
+  ]
+}
