@@ -1,0 +1,44 @@
+# Bot1's Memnite dies, then Bot1 returns it to hand with Raise Dead before the end step: the card is a new object, so the
+# chosen player puts nothing onto the battlefield (CR 400.7, 603.7c).
+
+[Bot1 Deck]
+Endless Whispers
+Memnite
+Shock
+Raise Dead
+Black Lotus
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Endless Whispers.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raise Dead.Cast(Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot2.Battlefield =

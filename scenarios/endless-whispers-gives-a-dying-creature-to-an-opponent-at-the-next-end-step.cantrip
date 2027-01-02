@@ -1,0 +1,67 @@
+# Each creature has Endless Whispers' ability, whoever controls it. Bot1's Memnite dies and Bot1 chooses Bot3 (not itself);
+# Bot2's Grizzly Bears die and Bot2 chooses Bot1. At the next end step, not before, each chosen player puts the card onto the
+# battlefield under their control (CR 603.7a).
+
+[Bot1 Deck]
+Endless Whispers
+Memnite
+Shock
+Shock
+Black Lotus
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Endless Whispers.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Battlefield.Memnite = (absent)
+[T5 Bot2.Main1]
+? Bot3.Battlefield.Memnite.Power = 1
+[T7 Bot1.Main1]
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Target(Bot1)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot3.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
