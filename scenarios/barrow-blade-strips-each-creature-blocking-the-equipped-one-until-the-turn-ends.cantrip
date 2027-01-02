@@ -1,0 +1,69 @@
+# Blocked by two creatures, the equipped Grizzly Bears trigger Barrow-Blade once for each (CR 509.3d): Serra Angel loses flying and
+# vigilance, Typhoid Rats lose deathtouch. The Angel has them back on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Barrow-Blade
+Mox Emerald
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Serra Angel
+Black Lotus
+Typhoid Rats
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Barrow-Blade.Cast
+Bot1.Pass
+Bot1.Battlefield.Barrow-Blade.Activate(Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Serra Angel > Grizzly Bears; Typhoid Rats > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serra Angel.Keywords = (absent)
+? Bot2.Battlefield.Typhoid Rats.Keywords = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Serra Angel.Keywords = Flying; Vigilance

@@ -1,0 +1,70 @@
+# Barrow-Blade: equipped Grizzly Bears get +1/+1. Blocked by Vampire Nighthawk (becomes blocked) they make it lose flying,
+# deathtouch and lifelink, so it dies to their damage, they live and nobody gains life. Blocking Typhoid Rats (blocks) on turn 6
+# they take its deathtouch and live with 1 damage while the Rats die.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Barrow-Blade
+Mox Emerald
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Vampire Nighthawk
+Black Lotus
+Typhoid Rats
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Barrow-Blade.Cast
+Bot1.Pass
+Bot1.Battlefield.Barrow-Blade.Activate(Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Vampire Nighthawk > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Graveyard.Vampire Nighthawk.Power = 2
+? Bot2.Life = 20
+? Bot1.Battlefield.Grizzly Bears.Damage = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Typhoid Rats > Bot1)
+Bot1.Block(Grizzly Bears > Typhoid Rats)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Typhoid Rats; Black Lotus; Vampire Nighthawk; Black Lotus
+Bot1.Battlefield.Grizzly Bears.Damage = 1
