@@ -1,0 +1,11 @@
+{
+  "name": "Heiko Yamazaki, the General",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Human Samurai",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nWhenever a Samurai or Warrior you control attacks alone, you may cast target artifact card from your graveyard this turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
