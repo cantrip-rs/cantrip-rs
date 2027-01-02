@@ -1,0 +1,11 @@
+{
+  "name": "Spider-Man, New Champion",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Spider Human Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Reach\nWhenever you discard one or more cards, Spider-Man deals that much damage to any target.",
+  "keywords": [
+    "Reach"
+  ]
+}

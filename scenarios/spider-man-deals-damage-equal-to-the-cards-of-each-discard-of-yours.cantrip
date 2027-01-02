@@ -1,0 +1,49 @@
+# Spider-Man: Quarrel's End's one discarded card is 1 damage; Firestorm's two discarded together are one trigger of 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Spider-Man, New Champion
+Quarrel's End
+Firestorm
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spider-Man, New Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Quarrel's End.Cast
+Bot1.Choose(Island)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firestorm.Cast(X: 2)
+Bot1.Target(Bot1; Bot2)
+Bot1.Choose(Island#1; Island#2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 18
+Bot1.Battlefield.Spider-Man, New Champion.Keywords = Reach
