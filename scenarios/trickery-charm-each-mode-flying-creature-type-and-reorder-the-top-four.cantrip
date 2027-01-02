@@ -1,0 +1,57 @@
+# Trickery Charm's three modes, paid from one Black Lotus: Bot2's Memnite gains flying, Bot1's Memnite (a Construct) becomes a
+# Goblin, and Bot1 looks at the top four cards of its own library and puts them back in another order. Flying and the type end
+# with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Trickery Charm
+Trickery Charm
+Trickery Charm
+Island
+Island
+Swamp
+Plains
+Forest
+Mountain
+Island x10
+[Bot2 Deck]
+Island
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Trickery Charm.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Flying
+Bot1.Hand.Trickery Charm.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Memnite.Subtypes = Goblin
+? Bot2.Battlefield.Memnite.Subtypes = Construct
+Bot1.Hand.Trickery Charm.Cast
+Bot1.Modes(3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Island; Plains; Forest)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Subtypes = Construct
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Library = Mountain; Island; Plains; Forest; Island; Island; Island; Island; Island; Island; Island; Island; Island
+Bot1.Graveyard = Trickery Charm; Trickery Charm; Trickery Charm; Black Lotus
