@@ -1,0 +1,11 @@
+{
+  "name": "Meneldor, Swift Savior",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Bird Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever Meneldor deals combat damage to a player, exile up to one target creature you own, then return it to the battlefield under your control.",
+  "keywords": [
+    "Flying"
+  ]
+}

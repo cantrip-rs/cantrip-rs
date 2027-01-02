@@ -1,0 +1,72 @@
+# Bot2 has taken Bot1's Memnite with Control Magic. Meneldor deals combat damage and blinks it: it comes back under Bot1's
+# control. Bot2's own Grizzly Bears can't be targeted. The next time Meneldor hits, Bot1 chooses no target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Meneldor, Swift Savior
+Island x10
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Control Magic
+Grizzly Bears
+Island x12
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Meneldor, Swift Savior.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Attack(Meneldor, Swift Savior > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Meneldor, Swift Savior > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Graveyard = Control Magic; Black Lotus; Black Lotus
