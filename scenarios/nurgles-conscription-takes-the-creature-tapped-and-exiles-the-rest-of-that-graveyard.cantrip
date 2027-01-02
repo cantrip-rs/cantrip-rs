@@ -1,0 +1,43 @@
+# Nurgle's Conscription: Bot2's Grizzly Bears enters tapped under Bot1, then the rest of Bot2's graveyard is exiled; Bot1's
+# graveyard is left alone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Nurgle's Conscription
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Grizzly Bears
+Memnite
+Plains
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nurgle's Conscription.Cast(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Count = 3
