@@ -1,0 +1,63 @@
+# Ulrich's Kindred (CR 508.1, 702.12b): only an attacking Wolf or Werewolf can be targeted: not the idle Wolf, not an attacking
+# Memnite. An attacking Werewolf (Vildin-Pack Alpha, Geier Reach Bandit's back face) and an attacking Wolf, the Kindred itself, get
+# indestructible until the turn ends.
+
+[Bot1 Deck]
+Gleemox x8
+Ulrich's Kindred
+Young Wolf
+Geier Reach Bandit
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Young Wolf.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Geier Reach Bandit.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ulrich's Kindred.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Ulrich's Kindred > Bot2; Vildin-Pack Alpha > Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Battlefield.Ulrich's Kindred.Activate(Young Wolf)
+! Bot1.Battlefield.Ulrich's Kindred.Activate(Memnite)
+Bot1.Battlefield.Ulrich's Kindred.Activate(Ulrich's Kindred)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Ulrich's Kindred.Activate(Vildin-Pack Alpha)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ulrich's Kindred.Keywords = Indestructible; Trample
+? Bot1.Battlefield.Vildin-Pack Alpha.Keywords = Indestructible
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ulrich's Kindred.Keywords = Trample
+Bot2.Life = 12
