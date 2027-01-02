@@ -1,0 +1,6 @@
+{
+  "name": "Isolation Cell",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Whenever an opponent casts a creature spell, that player loses 2 life unless they pay {2}."
+}
