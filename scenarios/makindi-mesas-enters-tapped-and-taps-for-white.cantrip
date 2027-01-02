@@ -1,0 +1,23 @@
+# The back face is a land: it enters tapped (CR 614.1d) and taps for {W} (CR 605.1a), which casts Savannah Lions.
+
+[Bot1 Deck]
+Makindi Stampede
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Makindi Stampede.Play(Ability: back face)
+? Bot1.Battlefield.Makindi Mesas.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Battlefield.Makindi Mesas.Activate
+? Bot1.Mana = {W}
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Makindi Mesas.Tapped = True
+Bot1.Battlefield.Savannah Lions.Power = 2
