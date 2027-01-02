@@ -1,0 +1,33 @@
+# Soulfire Eruption: "any number" of targets may be none, and then no card is exiled and no damage is dealt.
+
+[Bot1 Deck]
+Soulfire Eruption
+Black Lotus
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Soulfire Eruption.Cast
+Bot1.Target()
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard.Count = 4

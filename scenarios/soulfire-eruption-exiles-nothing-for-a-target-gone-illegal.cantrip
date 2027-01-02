@@ -1,0 +1,49 @@
+# Soulfire Eruption: the Memnite dies to a response, so only the player still targeted gets a card exiled for them (CR 608.2b).
+
+[Bot1 Deck]
+Soulfire Eruption
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Island
+Island
+Island
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Memnite
+Shock
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Soulfire Eruption.Cast
+Bot1.Target(Bot2; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot2.Life = 16
