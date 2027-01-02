@@ -1,0 +1,47 @@
+# Jyoti is Bot1's commander. Cast once from the command zone she makes one Forest Dryad Token. At each combat, Bot2's turn included,
+# Bot1's land creatures (the Dryad) get +X/+X, X her power, 2: the 1/1 is 3/3. Memnite is no land and gets nothing.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Jyoti, Moag Ancient
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Command.Jyoti, Moag Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest Dryad Token.Types = Land; Creature
+? Bot1.Battlefield.Forest Dryad Token.Power = 1
+[T1 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Forest Dryad Token.Power = 3
+? Bot1.Battlefield.Forest Dryad Token.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Forest Dryad Token.Power = 1
+[T2 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Forest Dryad Token.Power = 3
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Forest Dryad Token.Power = 3
+Bot1.Battlefield.Jyoti, Moag Ancient.Power = 2

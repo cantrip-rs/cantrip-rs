@@ -1,0 +1,28 @@
+# Jyoti cast from the hand in a normal game: no commander was ever cast from the command zone, so her enters ability makes no
+# Forest Dryad.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jyoti, Moag Ancient
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jyoti, Moag Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Jyoti, Moag Ancient.Toughness = 4

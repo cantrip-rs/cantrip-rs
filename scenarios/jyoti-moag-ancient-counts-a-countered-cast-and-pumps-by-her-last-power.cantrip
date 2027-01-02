@@ -1,0 +1,66 @@
+# Bot1's commander Jyoti is countered, returns to the command zone and is cast again: the countered cast counts (the 2024-06-07
+# ruling), two Forest Dryads. Bot1 exiles her with her combat trigger on the stack: X is her last power, 2 (CR 608.2h).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Jyoti, Moag Ancient
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Swords to Plowshares
+Island x15
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire#1.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Command.Jyoti, Moag Ancient.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Jyoti, Moag Ancient)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Command.Jyoti, Moag Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest Dryad Token#1.Power = 1
+? Bot1.Battlefield.Forest Dryad Token#2.Power = 1
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Jyoti, Moag Ancient)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Forest Dryad Token#1.Power = 3
+Bot1.Battlefield.Forest Dryad Token#2.Toughness = 3
