@@ -1,0 +1,49 @@
+# Tangleroot: "Whenever a player casts a creature spell, that player adds {G}." Bot1's Memnite gives Bot1 {G}, Bot2's
+# Memnite gives Bot2 {G} (not Bot1), a Mox gives nothing, and unspent mana empties with the step (CR 500.5).
+
+[Bot1 Deck]
+Black Lotus
+Tangleroot
+Memnite
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tangleroot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}
+? Bot2.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {G}
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Memnite; Mox Pearl; Tangleroot

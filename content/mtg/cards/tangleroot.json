@@ -1,0 +1,6 @@
+{
+  "name": "Tangleroot",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever a player casts a creature spell, that player adds {G}."
+}
