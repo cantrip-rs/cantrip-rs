@@ -1,0 +1,6 @@
+{
+  "name": "Lookout's Dispersal",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "This spell costs {1} less to cast if you control a Pirate.\nCounter target spell unless its controller pays {4}."
+}
