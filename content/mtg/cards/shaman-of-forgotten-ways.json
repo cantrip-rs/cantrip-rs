@@ -1,0 +1,8 @@
+{
+  "name": "Shaman of Forgotten Ways",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}: Add two mana in any combination of colors. Spend this mana only to cast creature spells.\nFormidable — {9}{G}{G}, {T}: Each player's life total becomes the number of creatures they control. Activate only if creatures you control have total power 8 or greater."
+}

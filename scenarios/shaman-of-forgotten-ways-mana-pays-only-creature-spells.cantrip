@@ -1,0 +1,33 @@
+# Shaman of Forgotten Ways: two mana in any combination of colors, here red and green, that cast Grizzly Bears but not Bonesplitter (CR 106.6).
+
+[Bot1 Deck]
+Black Lotus
+Island
+Shaman of Forgotten Ways
+Bonesplitter
+Grizzly Bears
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shaman of Forgotten Ways.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shaman of Forgotten Ways.Activate
+Bot1.Colors(Red; Green)
+! Bot1.Hand.Bonesplitter.Cast(Mana: short)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Mana =
