@@ -1,0 +1,94 @@
+# Shilgengar through Artificial Evolution (CR 612.2): with "Angel" changed to Wolf, a sacrificed Russet Wolves (3/3) makes three
+# Blood and Tormented Angel one. With "Vampire" changed to Goblin, the returned creatures are Goblins too.
+
+[Bot1 Deck]
+Gleemox x8
+Shilgengar, Sire of Famine
+Russet Wolves x2
+Tormented Angel
+Artificial Evolution x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 14; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Russet Wolves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Russet Wolves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Tormented Angel.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Shilgengar, Sire of Famine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Shilgengar, Sire of Famine)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Angel)
+Bot1.Modes(Wolf)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Shilgengar, Sire of Famine)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Shilgengar, Sire of Famine.Activate
+Bot1.Choose(Russet Wolves#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blood Token#3.Tapped = false
+? Bot1.Battlefield.Blood Token#4 = (absent)
+Bot1.Battlefield.Shilgengar, Sire of Famine.Activate
+Bot1.Choose(Tormented Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blood Token#4.Tapped = false
+? Bot1.Battlefield.Blood Token#5 = (absent)
+Bot1.Battlefield.Shilgengar, Sire of Famine.Activate
+Bot1.Choose(Russet Wolves)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Shilgengar, Sire of Famine.Activate(Ability: {W/B})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tormented Angel.Subtypes = Angel; Goblin
+Bot1.Battlefield.Russet Wolves#2.Subtypes = Goblin; Wolf
+Bot1.Battlefield.Blood Token.Tapped = false
+Bot1.Battlefield.Blood Token#2 = (absent)

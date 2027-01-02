@@ -1,0 +1,11 @@
+{
+  "name": "Shilgengar, Sire of Famine",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Elder Demon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nSacrifice another creature: Create a Blood token. If you sacrificed an Angel this way, create a number of Blood tokens equal to its toughness instead.\n{W/B}{W/B}{W/B}, Sacrifice six Blood tokens: Return each creature card from your graveyard to the battlefield with a finality counter on it. Those creatures are Vampires in addition to their other types.",
+  "keywords": [
+    "Flying"
+  ]
+}
