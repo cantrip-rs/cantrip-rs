@@ -1,0 +1,11 @@
+{
+  "name": "Dragon Broodmother",
+  "manaCost": "{2}{R}{R}{R}{G}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of each upkeep, create a 1/1 red and green Dragon creature token with flying and devour 2. (As the token enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)",
+  "keywords": [
+    "Flying"
+  ]
+}
