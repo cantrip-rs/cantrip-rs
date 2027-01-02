@@ -1,0 +1,8 @@
+{
+  "name": "Clarion Spirit",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast your second spell each turn, create a 1/1 white Spirit creature token with flying."
+}
