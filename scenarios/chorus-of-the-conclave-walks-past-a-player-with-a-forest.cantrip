@@ -1,0 +1,50 @@
+# Forestwalk (CR 702.14c): Bot2 controls a Forest, so its Grizzly Bears can't block Chorus of the Conclave; they block
+# Memnite.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus x2
+Chorus of the Conclave
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chorus of the Conclave.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chorus of the Conclave.Keywords = Forestwalk
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Chorus of the Conclave > Bot2; Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Chorus of the Conclave)
+Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Memnite = (absent)

@@ -1,0 +1,51 @@
+# Ruling 2019-06-14: Fountain of Ichor, made a creature the turn it came under Bot1's control, can neither tap for mana nor attack (CR 302.6), while
+# Memnite, there since turn 1, attacks. On turn 5 the Fountain has been Bot1's since the turn began: a creature again, it taps for {G}.
+
+[Bot1 Deck]
+Fountain of Ichor
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fountain of Ichor.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Fountain of Ichor.Activate(Ability: {3})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fountain of Ichor.Types = Artifact; Creature
+? Bot1.Battlefield.Fountain of Ichor.Tapped = false
+! Bot1.Battlefield.Fountain of Ichor.Activate(Ability: Add; Color: Green)
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Fountain of Ichor > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fountain of Ichor.Activate(Ability: {3})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fountain of Ichor.Types = Artifact; Creature
+Bot1.Battlefield.Fountain of Ichor.Activate(Ability: Add; Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Fountain of Ichor.Tapped = true
+Bot2.Life = 19

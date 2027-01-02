@@ -1,0 +1,12 @@
+{
+  "name": "Rem Karolus, Stalwart Slayer",
+  "manaCost": "{1}{R}{W}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying, haste\nIf a spell would deal damage to you or another permanent you control, prevent that damage.\nIf a spell would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

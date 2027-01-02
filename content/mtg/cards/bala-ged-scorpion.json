@@ -1,0 +1,8 @@
+{
+  "name": "Bala Ged Scorpion",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Scorpion",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may destroy target creature with power 1 or less."
+}

@@ -1,0 +1,59 @@
+# Aveline, cast face down for {3} and turned face up for {B}{G}. She attacks with a Hired Poisoner and Grizzly Bears: she gets
+# three +1/+1 counters (the damage dealt), the Poisoner one, the Bears none. Bot2's Hired Poisoner hitting Bot1 earns nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Aveline de Grandpré
+Hired Poisoner
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Hired Poisoner
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Aveline de Grandpré.Cast(Ability: Disguise)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hired Poisoner.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.#1.Activate
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hired Poisoner > Bot1)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aveline de Grandpré > Bot2; Hired Poisoner > Bot2; Grizzly Bears > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Aveline de Grandpré.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Hired Poisoner.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Hired Poisoner.Counters.PlusOnePlusOne = (absent)

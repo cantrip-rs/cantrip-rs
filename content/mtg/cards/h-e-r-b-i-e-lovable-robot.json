@@ -1,0 +1,11 @@
+{
+  "name": "H.E.R.B.I.E., Lovable Robot",
+  "manaCost": "{2}",
+  "type": "Legendary Artifact Creature — Robot Scout",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nAt the beginning of combat on your turn, if you've cast a noncreature spell this turn, surveil 1.\n{T}: Add {C}.\n{1}, {T}: Add one mana of any color.",
+  "keywords": [
+    "Flying"
+  ]
+}

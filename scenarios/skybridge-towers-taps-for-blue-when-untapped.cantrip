@@ -1,0 +1,17 @@
+# Turn 3: the untapped Towers taps for {U}, the other of its two colours. The pool holds exactly {U} and nothing else.
+
+[Bot1 Deck]
+Skybridge Towers
+Island x19
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Skybridge Towers.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Skybridge Towers.Activate(Ability: Add; Color: Blue)
+
+[Expect]
+Bot1.Mana = {U}
+Bot1.Battlefield.Skybridge Towers.Tapped = true

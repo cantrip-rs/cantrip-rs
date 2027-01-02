@@ -1,0 +1,46 @@
+# Ruling 2017-11-17: a +1/+1 counter put on Guardian Idol while it is a creature stays on it after it stops being one and
+# counts again when the Idol next becomes a 2/2 (CR 122.1a, 613.4): 3/3 on turn 3, no creature but one counter on turn 5, then 3/3 again.
+
+[Bot1 Deck]
+Guardian Idol
+Mox Pearl
+Mox Jet
+Mox Emerald
+Battlegrowth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guardian Idol.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Guardian Idol.Activate(Ability: {2})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Guardian Idol)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian Idol.Power = 3
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Guardian Idol.Types = Artifact
+? Bot1.Battlefield.Guardian Idol.Power = (absent)
+? Bot1.Battlefield.Guardian Idol.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Guardian Idol.Activate(Ability: {2})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Guardian Idol.Power = 3
+Bot1.Battlefield.Guardian Idol.Toughness = 3

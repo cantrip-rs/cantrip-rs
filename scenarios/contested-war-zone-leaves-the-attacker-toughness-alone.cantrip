@@ -1,0 +1,35 @@
+# Contested War Zone's ability gives attacking creatures +1/+0 only (CR 613.4c): the attacking Memnite is 2/1 while it attacks,
+# and Bot2 takes 2.
+[Bot1 Deck]
+Memnite
+Contested War Zone
+Mountain x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Contested War Zone.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Contested War Zone.Activate(Ability: Attacking creatures)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Contested War Zone.Tapped = true

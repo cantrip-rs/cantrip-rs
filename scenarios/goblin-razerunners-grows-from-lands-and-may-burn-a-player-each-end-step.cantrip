@@ -1,0 +1,41 @@
+# Goblin Razerunners: "{1}{R}, Sacrifice a land: Put a +1/+1 counter on this creature." and "At the beginning of your end step,
+# you may have this creature deal damage equal to the number of +1/+1 counters on it to target player or planeswalker." With one
+# counter it deals 1 damage to Bot2. Its triggers are Bot1's end steps alone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Goblin Razerunners
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Razerunners.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Goblin Razerunners.Activate(Sacrifice: Mountain)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Razerunners.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Goblin Razerunners.Power = 4
+[T1 Bot1.End]
+Bot1.Target(Bot2)
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Graveyard = Mountain; Black Lotus; Black Lotus

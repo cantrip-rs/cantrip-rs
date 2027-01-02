@@ -1,0 +1,52 @@
+# Imotekh the Stormlord: "At the beginning of combat on your turn, another target artifact creature you control gets +2/+2 and
+# gains menace until end of turn." Neither Imotekh, nor Bot2's Memnite, nor Bot1's Grizzly Bears may be the target; of Memnite
+# and Ornithopter Bot1 chooses Memnite, a 3/3 with menace that turn (CR 613.4c, 702.111b) and a 1/1 on the next. Bot2's combat
+# triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Imotekh the Stormlord
+Memnite
+Ornithopter
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Imotekh the Stormlord.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Bot1.Battlefield.Imotekh the Stormlord)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Menace
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Toughness = 2

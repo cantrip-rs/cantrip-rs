@@ -1,0 +1,11 @@
+{
+  "name": "The Frightful Four",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Creature — Villain",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Menace\nWhenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value.",
+  "keywords": [
+    "Menace"
+  ]
+}

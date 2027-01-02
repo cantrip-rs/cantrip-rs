@@ -1,0 +1,8 @@
+{
+  "name": "Mardu Woe-Reaper",
+  "manaCost": "{W}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature or another Warrior you control enters, you may exile target creature card from a graveyard. If you do, you gain 1 life."
+}

@@ -1,0 +1,40 @@
+# Avalanche of Sector 7: its power is the number of artifacts Bot1's opponents control. Bot1's own Mox Ruby is an artifact too and is
+# not counted; Bot2's two moxen are. Menace and toughness 3 are printed, so Avalanche is 2/3 with Menace.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Avalanche of Sector 7
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Avalanche of Sector 7.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Avalanche of Sector 7.Power = 2
+Bot1.Battlefield.Avalanche of Sector 7.Toughness = 3
+Bot1.Battlefield.Avalanche of Sector 7.Keywords = Menace

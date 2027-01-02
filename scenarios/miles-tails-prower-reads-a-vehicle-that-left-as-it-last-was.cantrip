@@ -1,0 +1,58 @@
+# Miles "Tails" Prower (CR 608.2h): Bot1 destroys its own Sky Skiff with the ability on the stack, and still draws as it last flew; the
+# Consulate Dreadnought destroyed the same way did not fly, and draws nothing.
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Gleemox x7
+Miles "Tails" Prower
+Sky Skiff
+Consulate Dreadnought
+Shatter x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Miles "Tails" Prower.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sky Skiff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Sky Skiff)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Consulate Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Consulate Dreadnought)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Stack.Count = 0

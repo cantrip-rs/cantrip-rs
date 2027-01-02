@@ -1,0 +1,63 @@
+# Hoard-Smelter Dragon's ability destroys Bot2's Aeolipile (mana value 2), and the Dragon gets +2/+0 until end of turn: its
+# power is 7 on turn 3 and 5 again on turn 5 (Oracle text; CR 608.2h, 611.2a).
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Hoard-Smelter Dragon
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Aeolipile
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hoard-Smelter Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Aeolipile.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Battlefield.Hoard-Smelter Dragon.Power = 5
+! Bot1.Battlefield.Hoard-Smelter Dragon.Activate(Bot2.Battlefield.Mountain)
+Bot1.Battlefield.Hoard-Smelter Dragon.Activate(Bot2.Battlefield.Aeolipile)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Battlefield.Hoard-Smelter Dragon.Power = 5
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Hoard-Smelter Dragon.Power = 7
+? Bot1.Battlefield.Hoard-Smelter Dragon.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hoard-Smelter Dragon.Power = 5
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Aeolipile

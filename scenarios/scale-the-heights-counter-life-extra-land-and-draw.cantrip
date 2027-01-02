@@ -1,0 +1,36 @@
+# Scale the Heights, {2}{G}: a +1/+1 counter on Bot1's own Llanowar Elves (a 2/2 now), Bot1 gains 2 life, plays a second land
+# this turn after it resolves, and draws a card. The Elves pay for the spell too.
+
+[Bot1 Deck]
+Llanowar Elves
+Scale the Heights
+Forest x4
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Scale the Heights.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Hand.Count = 4

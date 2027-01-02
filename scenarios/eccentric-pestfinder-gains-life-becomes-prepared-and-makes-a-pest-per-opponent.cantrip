@@ -1,0 +1,66 @@
+# Eccentric Pestfinder in a three-player game: no life gained on turn 1, so nothing at that end step. Healing Salve
+# in Bot2's turn makes it prepared at Bot2's end step (CR 603.4: each end step), and Turn Stones gives Bot1 one Pest for
+# each of its two opponents (CR 111.1). Casting it unprepares the Pestfinder.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Eccentric Pestfinder
+Healing Salve
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eccentric Pestfinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Eccentric Pestfinder.Prepared = (absent)
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 23
+? Bot1.Battlefield.Eccentric Pestfinder.Prepared = true
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Turn Stones.Cast
+? Bot1.Battlefield.Eccentric Pestfinder.Prepared = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Pest Token#1.Power = 1
+Bot1.Battlefield.Pest Token#2.Power = 1
+Exile.Count = 0

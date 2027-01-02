@@ -1,0 +1,46 @@
+# Grismold, the Dreadsower (CR 603.10a, 111.7): "Whenever a creature token dies, put a +1/+1 counter on Grismold." Turn 1 as in the
+# end step scenario: Bot1 has a Plant, Bot2 has a Plant. Turn 3 Bot1 attacks with its Plant and Bot2 blocks with its own Plant, so both
+# tokens die in one combat damage step: each death triggers once, and Grismold gets two counters, so it is 5/5.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Grismold, the Dreadsower
+Island x21
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grismold, the Dreadsower.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Plant Token > Bot2)
+Bot2.Block(Plant Token > Plant Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Plant Token = (absent)
+? Bot2.Battlefield.Plant Token = (absent)
+? Bot1.Battlefield.Grismold, the Dreadsower.Power = 5
+? Bot1.Battlefield.Grismold, the Dreadsower.Toughness = 5

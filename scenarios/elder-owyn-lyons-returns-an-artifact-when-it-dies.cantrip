@@ -1,0 +1,62 @@
+# Turn 1: Mox Pearl pays for Sol Ring, and Black Lotus (an artifact, not a creature, so Elder's artifact-creature ward does not apply) is
+# cast and stays on the battlefield. On turn 3 Elder Owyn Lyons is cast for {2}{W}{U} with Plains, Island and Sol Ring; no artifact
+# card is in the graveyard, so the enters trigger returns nothing. Then Bot1 sacrifices Black Lotus for mana, putting it in the
+# graveyard. On turn 4 Bot2's Lightning Bolt kills Elder Owyn Lyons: the dies trigger returns Black Lotus to Bot1's hand (3 cards).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Sol Ring
+Elder Owyn Lyons
+Black Lotus
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Elder Owyn Lyons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Graveyard = Black Lotus
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elder Owyn Lyons)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Elder Owyn Lyons
+Bot1.Hand.Count = 3

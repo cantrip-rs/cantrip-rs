@@ -1,0 +1,60 @@
+# Spiritmonger's "{G}: This creature becomes the color of your choice until end of turn" (CR 105.3, 611.2a): on turn 5 Bot1 chooses
+# red, and the colour is red until the end of the turn; on Bot2's turn 6 Spiritmonger is black and green again.
+
+[Bot1 Deck]
+Forest
+Swamp
+Forest
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Spiritmonger
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spiritmonger.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Spiritmonger.Activate(Ability: becomes the color)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spiritmonger.Colors = Red
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Spiritmonger.Colors = Black; Green
+
+[Expect]
+Bot1.Battlefield.Spiritmonger.Power = 6

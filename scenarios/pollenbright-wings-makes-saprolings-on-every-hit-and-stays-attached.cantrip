@@ -1,0 +1,58 @@
+# Pollenbright Wings: "that many" Saprolings, on every hit. The enchanted Grizzly Bears (2/2, flying) deal 2 to Bot2 on turn 3 and again
+# on turn 5, for two Saproling Tokens each time: Bot2 goes from 20 to 16 and Bot1 has four.
+
+[Bot1 Deck]
+Grizzly Bears
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Pollenbright Wings
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pollenbright Wings.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Saproling Token#2.Power = 1
+Bot1.Battlefield.Saproling Token#3.Power = 1
+Bot1.Battlefield.Saproling Token#4.Power = 1
+Bot1.Battlefield.Saproling Token#5 = (absent)
+Bot1.Battlefield.Pollenbright Wings.AttachedTo = Grizzly Bears

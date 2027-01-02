@@ -1,0 +1,64 @@
+# Flash: Bot1 casts Crackling Spellslinger on Bot2's turn after Bot2's Memnite. Bot2's own Shock gets no storm ("you cast"). Bot1's Shock is copied for the three
+# spells before it, whoever cast them (CR 702.40a): 8 damage.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Crackling Spellslinger
+Shock
+Mountain x12
+
+[Bot2 Deck]
+Memnite
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Crackling Spellslinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target()
+Bot1.Target()
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Life = 12

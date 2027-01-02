@@ -425,6 +425,12 @@ pub struct PayRule {
     /// (CR 601.2b, 601.2f by way of 602.2b), and an {X} of it is 0 (CR 107.3g). The objects chosen then are the ones it takes, as
     /// `Less::fixed` says. It takes only what has a mana cost (CR 118.6).
     pub more_mana: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> cantrip_state::ManaCost>,
+    /// The total its activated ability divides among its targets, where what it takes sets it ("Unattach an Equipment from Captain
+    /// America: He deals damage equal to that Equipment's mana value divided as you choose"). The division is announced before
+    /// any cost is paid (CR 601.2d by way of 602.2b), considering the objects that will pay it (CR 601.5), so what it takes is
+    /// chosen as the cost is announced; the objects chosen then are the ones it takes, as `Less::fixed` says. Its ability's
+    /// `Divide` is of `TargetSpec::COUNTED`.
+    pub divides: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> u32>,
     /// What it pays of the total cost's mana, where its objects pay for mana (`ForMana`): such a part is paid with the mana, by the
     /// core's mana step, never as a step of its own.
     pub for_mana: Option<ForMana>,
@@ -459,15 +465,16 @@ impl PayRule {
         less: None,
         less_mana: None,
         more_mana: None,
+        divides: None,
         for_mana: None,
         reveals: None,
         rolls: false,
     };
 
-    /// Whether what it takes is chosen as its cost is announced, before the total it changes is determined (CR 601.2b, 601.2f):
-    /// `less` and `more_mana`.
+    /// Whether what it takes is chosen as its cost is announced: before the total it changes is determined (CR 601.2b, 601.2f:
+    /// `less` and `more_mana`), or before the division it sets the total of is announced (CR 601.5: `divides`).
     pub const fn announced(&self) -> bool {
-        self.less.is_some() || self.more_mana.is_some()
+        self.less.is_some() || self.more_mana.is_some() || self.divides.is_some()
     }
 
     /// `most` for a rule that takes as many objects as its number (`Does::counts`): as many as there are to take.
@@ -501,15 +508,18 @@ pub struct PayPart {
     /// announces as the intention to pay it is (CR 601.2b) - its number no X of the spell's (its mana cost has none, CR 107.3) -
     /// the total {N} less for each. 0 for any other part.
     pub less_each: u8,
+    /// It is one instruction with the part of the same cost that does the same to its source (`Cost::along_with`): "Sacrifice
+    /// this creature and another green creature". The core pays the two as one step, one event of the source and all it takes.
+    pub with_source: bool,
 }
 
 impl PayPart {
     /// `rule` with its number `n`, and nothing else said of it.
     pub const fn new(rule: &'static PayRule, n: u32) -> PayPart {
-        PayPart { rule, n, x: false, kind: None, filter: None, together: None, except: None, called: "", less_each: 0 }
+        PayPart { rule, n, x: false, kind: None, filter: None, together: None, except: None, called: "", less_each: 0, with_source: false }
     }
 
-    /// Whether it is craft's exile of its source and its materials (CR 702.167a), as its rule tells it (`Purpose::Craft`):
+    /// Whether it is craft's exile of its materials (CR 702.167a), as its rule tells it (`Purpose::Craft`):
     /// `cantrip_mechanics::craft`'s.
     pub const fn crafts(&self) -> bool {
         matches!(self.rule.told, Some((_, crate::Purpose::Craft)))
@@ -541,7 +551,7 @@ impl PayPart {
     /// Whether it adds its number to another of its kind (`Does::adds`): it says nothing of what it takes, and its number is no X.
     const fn plain(&self) -> bool {
         self.rule.does.adds && !self.x && self.kind.is_none() && self.filter.is_none() && self.together.is_none() && self.except.is_none()
-            && self.called.is_empty() && self.less_each == 0
+            && self.called.is_empty() && self.less_each == 0 && !self.with_source
     }
 }
 
@@ -562,6 +572,7 @@ impl PartialEq for PayPart {
             && self.except == other.except
             && self.called == other.called
             && self.less_each == other.less_each
+            && self.with_source == other.with_source
     }
 }
 
@@ -622,6 +633,11 @@ impl PayParts {
         parts.taps_source = part.rule.does.taps_source();
         parts.parts[0] = Some(part);
         parts
+    }
+
+    /// The one part they are, where they are one.
+    pub const fn only(&self) -> Option<PayPart> {
+        if self.overflowed || self.parts[1].is_some() { None } else { self.parts[0] }
     }
 
     pub const fn is_empty(&self) -> bool {
@@ -822,6 +838,16 @@ impl PayParts {
             i += 1;
         }
         true
+    }
+
+    /// The place among them of the part that takes their source as `part`, one instruction with it, takes its own objects
+    /// (`PayPart::with_source`); `None` for any other part, and for one that takes nothing (X = 0), which leaves the source's
+    /// part to be paid alone.
+    pub fn source_with(&self, part: &PayPart) -> Option<usize> {
+        if !part.with_source || part.n == 0 {
+            return None;
+        }
+        self.iter().position(|p| p.rule.does.is(What::Source, part.rule.does.act, part.rule.does.to))
     }
 
     /// Whether one of them does `act` to what it is given as `what`, putting it into `to` (`Does::is`): "Sacrifice
@@ -1085,6 +1111,11 @@ impl PayParts {
     /// Whether what one of them takes adds its mana to the total cost (`PayRule::more_mana`).
     pub fn adds_mana(&self) -> bool {
         self.iter().any(|p| p.rule.more_mana.is_some())
+    }
+
+    /// Whether what one of them takes sets the total its ability divides (`PayRule::divides`).
+    pub fn sets_division(&self) -> bool {
+        self.iter().any(|p| p.rule.divides.is_some())
     }
 
     /// Whether one of them takes something off the total cost (`lessening`).

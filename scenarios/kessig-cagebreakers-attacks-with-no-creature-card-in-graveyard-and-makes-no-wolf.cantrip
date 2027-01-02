@@ -1,0 +1,45 @@
+# Kessig Cagebreakers ({4}{G}, 3/4) cast on turn 1 with five Gleemox; no creature card is in Bot1's graveyard. It attacks Bot2 on turn 3:
+# the trigger counts zero creature cards and makes no Wolf. Bot2 takes three (to 17).
+[Bot1 Deck]
+Gleemox x5
+Kessig Cagebreakers
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Kessig Cagebreakers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Kessig Cagebreakers > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Kessig Cagebreakers.Tapped = true

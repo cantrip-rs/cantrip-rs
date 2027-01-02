@@ -1,0 +1,62 @@
+# Bot1 controls The Master, Multiplied ("triggered abilities you control can't cause you to sacrifice or exile creature tokens you
+# control") as Wormfang Crab enters. The Crab's ability has an opponent choose a permanent and exile it, so it does not cause Bot1 to
+# exile anything: Bot2 chooses a Soldier token and it goes (CR 101.2, 608.2c).
+
+[Variant]
+Bot1: hand 16; maximum 16
+
+[Bot1 Deck]
+The Master, Multiplied
+Wormfang Crab
+Raise the Alarm
+Gleemox x12
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.The Master, Multiplied.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Wormfang Crab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Soldier Token#1)
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token#2 = (absent)
+Bot1.Battlefield.The Master, Multiplied.Power = 4

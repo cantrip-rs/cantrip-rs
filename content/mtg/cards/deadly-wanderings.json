@@ -1,0 +1,6 @@
+{
+  "name": "Deadly Wanderings",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "As long as you control exactly one creature, that creature gets +2/+0 and has deathtouch and lifelink."
+}

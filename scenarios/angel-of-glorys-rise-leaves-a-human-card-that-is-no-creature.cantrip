@@ -1,0 +1,41 @@
+# Angel of Glory's Rise returns "all Human creature cards": Elite Vanguard returns, and Firdoch Core, a Human card through its changeling but an artifact card and no creature card,
+# stays in the graveyard.
+
+[Bot1 Deck]
+Gleemox x4
+Faithless Looting
+Angel of Glory's Rise
+Black Lotus
+Firdoch Core
+Elite Vanguard
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Firdoch Core; Elite Vanguard)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Angel of Glory's Rise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Graveyard = Black Lotus; Faithless Looting; Firdoch Core

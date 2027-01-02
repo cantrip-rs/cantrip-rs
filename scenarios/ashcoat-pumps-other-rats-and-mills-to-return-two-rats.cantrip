@@ -1,0 +1,91 @@
+# Ashcoat attacking with two Typhoid Rats: X is 3 (Ashcoat is a Rat), so the other Rats are 4/4 and Ashcoat stays 3/4; Bot2's
+# Rats are not Bot1's. The bonus ends with the turn and comes again when Ashcoat blocks. Its end step trigger is declined on
+# turn 1; on turn 3 it mills four and returns two Rat creature cards from among them, not the Grizzly Bears (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Ashcoat of the Shadow Swarm
+Typhoid Rats
+Typhoid Rats
+Typhoid Rats
+Grizzly Bears
+Mox Sapphire
+Typhoid Rats
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Typhoid Rats
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashcoat of the Shadow Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ashcoat of the Shadow Swarm > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Typhoid Rats#1.Power = 4
+? Bot1.Battlefield.Typhoid Rats#2.Toughness = 4
+? Bot1.Battlefield.Ashcoat of the Shadow Swarm.Power = 3
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Typhoid Rats; Typhoid Rats)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Typhoid Rats#1.Power = 1
+? Bot1.Hand = Typhoid Rats; Typhoid Rats
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Ashcoat of the Shadow Swarm > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Typhoid Rats#1.Power = 4
+
+[Expect]
+Bot1.Battlefield.Ashcoat of the Shadow Swarm.Power = 3

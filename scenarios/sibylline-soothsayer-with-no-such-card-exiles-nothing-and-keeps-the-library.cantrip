@@ -1,0 +1,29 @@
+# Sibylline Soothsayer: with no nonland card of mana value 3 or greater in the library, every card is revealed, none is
+# exiled, and all of them go back to the library (CR 609.3).
+
+[Bot1 Deck]
+Black Lotus
+Sibylline Soothsayer
+Plains x5
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sibylline Soothsayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile.Count = 0
+Bot1.Library.Count = 21
+Bot1.Battlefield = Sibylline Soothsayer

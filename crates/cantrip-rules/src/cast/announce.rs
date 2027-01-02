@@ -716,26 +716,29 @@ pub(super) fn announce_symbol_life_as(cx: &mut Cx, player: PlayerId, source: Obj
     Ok(SymbolLifePaid { symbols: paid_with, life, paid })
 }
 
-/// The optional costs to cast `spell` that its abilities offer (`TriggeredDef::cast_option`), in the order it has them, each
-/// with the object that gave it the ability (`layers::ability_givers`; `ObjectId::NONE` for one of its own): two Silverquills
-/// give it two instances of casualty, each paid or not on its own (CR 702.153b). The givers are worked out only for a spell
-/// that has one. A cost equal to the spell's mana cost (`OptionalCost::spells_mana_cost`) is read here, once for the announcement
-/// and the payment alike.
+/// The optional costs to cast `spell` that its abilities offer (`TriggeredDef::cast_option`), in the order of their places
+/// (`settle::option_place`: those linked to an ability of the permanent first, then as the spell has them), each with the
+/// object that gave it the ability (`layers::ability_givers`; `ObjectId::NONE` for one of its own): two Silverquills give it
+/// two instances of casualty, each paid or not on its own (CR 702.153b). The givers are worked out only for a spell that has
+/// one. A cost equal to the spell's mana cost (`OptionalCost::spells_mana_cost`) is read here, once for the announcement and
+/// the payment alike.
 pub(super) fn cast_options(cx: &Cx, spell: ObjectId) -> Vec<(AbilityRef, ObjectId, OptionalCost)> {
     let chars = cx.chars(spell);
-    let offered: Vec<(usize, AbilityRef, OptionalCost)> = (chars.abilities.iter().enumerate())
+    let mut offered: Vec<(usize, usize, AbilityRef, OptionalCost)> = (chars.abilities.iter().enumerate())
         .filter_map(|(slot, &a)| a.map(|a| (slot, a)))
-        .filter_map(|(slot, a)| match cx.cards().ability(a) {
-            AbilityDef::Triggered(t) => t.cast_option.map(|o| (slot, a, o)),
+        .enumerate()
+        .filter_map(|(nth, (slot, a))| match cx.cards().ability(a) {
+            AbilityDef::Triggered(t) => t.cast_option.map(|o| (nth, slot, a, o)),
             _ => None,
         })
         .collect();
     if offered.is_empty() {
         return Vec::new();
     }
+    offered.sort_by_key(|&(nth, ..)| crate::settle::option_place(cx, &chars, nth));
     let givers = layers::ability_givers(cx.cards(), cx.s(), &cx.g.log, spell);
     (offered.into_iter())
-        .map(|(slot, a, mut o)| {
+        .map(|(_, slot, a, mut o)| {
             if o.spells_mana_cost {
                 o.cost.mana = mana_cost_of(&|card| cx.card(card), cx.s().obj(spell), &chars);
             }
@@ -796,9 +799,7 @@ pub(super) fn announce_cast_option(cx: &mut Cx, player: PlayerId, spell: ObjectI
         }
     }
     if optional.repeatable {
-        // CR 702.56a: a cost paid any number of times is announced as a number, as a multikicker's is.
-        let most = repeatable_payments(optional.cost.mana);
-        return announce_repeated(cx, player, spell, optional.cost.mana, most);
+        return announce_any_number(cx, player, spell, optional.cost.mana);
     }
     let payable = can_pay_other(cx, spell, player, &optional.cost);
     Ok(u32::from(ask_optional(cx, player, spell, card, cx.card(card).labels.len(), payable)?))
@@ -816,9 +817,10 @@ fn repeatable_payments(one: ManaCost) -> u32 {
     u32::MAX / (2 * MAX_ABILITIES as u32) / largest.max(1)
 }
 
-/// How many times a cost that may be paid any number of times is paid (CR 702.56a), announced before any target as a
+/// How many times a cost of mana that may be paid any number of times is paid (CR 702.56a, 601.2b), announced before any target as a
 /// multikicker's count is, the total growing by one payment as the count does.
-fn announce_repeated(cx: &mut Cx, player: PlayerId, spell: ObjectId, one: ManaCost, most: u32) -> R<u32> {
+pub(super) fn announce_any_number(cx: &mut Cx, player: PlayerId, spell: ObjectId, one: ManaCost) -> R<u32> {
+    let most = repeatable_payments(one);
     if most == 0 {
         return Ok(0);
     }
@@ -1064,9 +1066,10 @@ pub(crate) fn x_mana_as_paid(cx: &Cx, source: ObjectId, helpers: &Helpers, cost:
 pub(super) fn x_spent_as_the_text_says(cx: &Cx, player: PlayerId, spell: ObjectId, helpers: &Helpers, from: usize) -> bool {
     let types = x_mana(helpers.x_mana, || cantrip_api::words(cx.cards(), cx.s(), spell)).types;
     let how = spend_any_now(cx, player, spell, helpers);
+    // The event doesn't tell whether the unit came from a snow source: it is taken to have, where that lets it pay (Draugr Necromancer).
     let on_cost = if helpers.mana_cost.x > 0 { stands_for(helpers.mana_cost_any) } else { 0 };
     cx.g.log[from.min(cx.g.log.len())..].iter().all(|r| match r.event {
-        Event::SpentOnX { on, cast: true, mana, .. } if on == spell => (how.types(1 << mana as u8) | on_cost) & types != 0,
+        Event::SpentOnX { on, cast: true, mana, .. } if on == spell => (how.types(1 << mana as u8, true) | on_cost) & types != 0,
         _ => true,
     })
 }
@@ -1157,7 +1160,7 @@ pub(crate) fn x_bound(cx: &Cx, player: PlayerId, spell: ObjectId, base: ManaCost
     let assist = pay_with(cx, &pay_with_grantors(cx), player, spell, def, face_of(cx, spell, def)).assist;
     let mut mana = 0u32;
     for p in cx.s().apnap().filter(|&p| p == player || assist) {
-        let a = if p == player { available(cx, p) } else { available_in_public(cx, p, player) };
+        let a = if p == player { available(cx, p) } else { available_in_public(cx, p, player, SourceKinds::NONE) };
         mana += makes(cx, p, &a)?;
         // With assist, what a permanent another player takes for their mana may let its caster make more, which is not worked
         // out: X is not bounded.
@@ -1241,9 +1244,16 @@ impl Lessened {
             _ => ManaCost::ZERO,
         }
     }
+
+    /// The total the ability `asker` is divides, where it sets it (`PayRule::divides`).
+    pub(crate) fn divides(&self, cx: &Cx, asker: Asker) -> Option<u32> {
+        let divides = self.part.rule.divides?;
+        Some(divides(cx, &pay::Payment::of(asker, None, &self.part, &[]), &self.objects))
+    }
 }
 
-/// Chooses what the parts of `cost` that take something off the total, or add to it, take (`PayRule::less`, `PayRule::more_mana`), as the
+/// Chooses what the parts of `cost` that take something off the total, or add to it, or set the total its ability divides
+/// (CR 601.5), take (`PayRule::less`, `PayRule::more_mana`, `PayRule::divides`), as the
 /// controller of `asker` - the spell or the ability whose cost it is, `paid` for - announces they will pay it (CR 601.2b: emerge's
 /// permanent, CR 702.119c; harmonize's creature, 702.180b; the cards a March exiles), before X and the targets, so that the total is
 /// determined knowing them (CR 601.2f). Nothing moves yet. A part with nothing it may take asks nothing and takes nothing, but one that

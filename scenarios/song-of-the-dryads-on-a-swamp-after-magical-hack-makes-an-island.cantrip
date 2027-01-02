@@ -1,0 +1,46 @@
+# Song of the Dryads on Bot2's Swamp: it is a Forest and taps for {G}, not {B} (CR 305.7). Magical Hack changes "Forest" in the Song's text to
+# "Island" (CR 612.2), and the land taps for {U}.
+
+[Bot1 Deck]
+Gleemox x4
+Song of the Dryads
+Magical Hack
+Forest x12
+
+[Bot2 Deck]
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Song of the Dryads.Cast(Bot2.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Swamp.Subtypes = Forest
+? Bot2.Battlefield.Swamp.Supertypes = Basic
+[T4 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+? Bot2.Mana = {G}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Song of the Dryads)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Swamp.Subtypes = Island
+Bot2.Battlefield.Swamp.Activate
+
+[Expect]
+Turn = 6
+Bot2.Mana = {U}

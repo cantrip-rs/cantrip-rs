@@ -1,0 +1,63 @@
+# Olivia's Attendants has menace: two creatures may block it together (CR 702.111b). Bot2 casts two Memnites and on turn 7 both block
+# the Attendants. No damage reaches Bot2, so it stays at 20. The 6 damage it deals to the two at once is one trigger (CR 510.2, 603.2c)
+# for the whole amount: six Blood tokens beside the three Mountains and the Attendants.
+
+[Bot1 Deck]
+Olivia's Attendants
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Olivia's Attendants.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Olivia's Attendants > Bot2)
+Bot2.Block(Memnite > Olivia's Attendants; Memnite#2 > Olivia's Attendants)
+Bot1.Pass
+Bot2.Pass
+Bot1.AssignDamage(Olivia's Attendants > Memnite#1: 3; Olivia's Attendants > Memnite#2: 3)
+? Stack.Count = 1
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Mountain; Mountain; Mountain; Olivia's Attendants; Blood Token; Blood Token; Blood Token; Blood Token; Blood Token; Blood Token

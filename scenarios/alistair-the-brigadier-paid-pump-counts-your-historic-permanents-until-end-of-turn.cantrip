@@ -1,0 +1,70 @@
+# On turn 3 Alistair, the Brigadier attacks and Bot1 pays exactly {8}: Forest, four Moxen and Black Lotus, whose sacrifice leaves five historic
+# permanents (four Moxen and the legendary Alistair; the land and the Soldiers are not). Bot1's creatures get +5/+5: Alistair is 8/8, the
+# Soldiers 6/6. Bot2's Memnite stays 1/1, and on turn 4 Alistair is a 3/3 again.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Alistair, the Brigadier
+Mox Ruby
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Alistair, the Brigadier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Alistair, the Brigadier > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.PayCost
+? Bot1.Mana =
+? Bot1.Battlefield.Alistair, the Brigadier.Power = 8
+? Bot1.Battlefield.Alistair, the Brigadier.Toughness = 8
+? Bot1.Battlefield.Soldier Token#1.Power = 6
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 12
+Bot1.Battlefield.Alistair, the Brigadier.Power = 3
+Bot1.Battlefield.Soldier Token#1.Power = 1

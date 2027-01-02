@@ -1,0 +1,58 @@
+# Quintorius, Loremaster: the Lightning Bolt exiled by its end-step trigger on turn 5 is cast on turn 7 for no mana cost: Bot1 pays {1}{R}{W},
+# taps Quintorius and sacrifices the Spirit token, targets the exiled Bolt, and once the ability has resolved casts it from exile at Bot2
+# with no mana left to pay for it (CR 118.9, 611.2a). The Bolt is then put on the bottom of Bot1's library instead of the graveyard (CR 401.4). Bot2 takes 3 from the first Bolt and 3 from this one.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Lightning Bolt
+Island
+Island
+Quintorius, Loremaster
+Island
+Island
+Island
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Quintorius, Loremaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Quintorius, Loremaster.Activate(Bot1.Exile.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot1.Library = Island; Island; Island; Island; Lightning Bolt

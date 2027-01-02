@@ -1,0 +1,46 @@
+# Dearly Departed, put into Bot1's graveyard with Entomb, gives each Human creature Bot1 controls an additional +1/+1 counter as it
+# enters: both Human tokens of Rally at the Hornburg, which enter together, are 2/2. Memnite is no Human and gets none, and neither
+# does Bot2's Elite Vanguard, a Human another player controls.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Entomb
+Rally at the Hornburg
+Memnite
+Plains x3
+Dearly Departed
+Plains x20
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Dearly Departed)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rally at the Hornburg.Cast
+[Bot1.Main2]
+? Bot1.Battlefield.Human Soldier Token#1.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Human Soldier Token#2.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Human Soldier Token#2.Power = 2
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Elite Vanguard.Power = 2
+Bot2.Battlefield.Elite Vanguard.Toughness = 1
+Bot1.Graveyard.Dearly Departed.Power = 5

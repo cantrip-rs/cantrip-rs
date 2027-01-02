@@ -1,0 +1,80 @@
+# Mortivore's power is the number of creature cards in all graveyards (CR 208.2a). Bot2's Lightning Bolt kills Bot1's Ornithopter on turn 2,
+# so Mortivore cast on turn 7 with four Swamps is a 1/1. Bot2's Dress Down ("Creatures lose all abilities", CR 613.1f) removes that
+# characteristic-defining ability, so Mortivore becomes its lost 0/0 (CR 208.5) and is put into the graveyard as a state-based action
+# (CR 704.5f). Regeneration ({B}) does not stop that. Bot2 casts Dress Down on turn 8 with two Islands.
+
+[Bot1 Deck]
+Ornithopter
+Swamp
+Swamp
+Swamp
+Swamp
+Mortivore
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Dress Down
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mortivore.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mortivore.Power = 1
+[T8 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dress Down.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot2.Life = 20
+Bot1.Battlefield.Mortivore = (absent)
+Bot1.Graveyard.Count = 2

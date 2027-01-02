@@ -1,0 +1,8 @@
+{
+  "name": "Stalking Assassin",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{3}{U}, {T}: Tap target creature.\n{3}{B}, {T}: Destroy target tapped creature."
+}

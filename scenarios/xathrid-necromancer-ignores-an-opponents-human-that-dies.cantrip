@@ -1,0 +1,46 @@
+# Xathrid Necromancer: "another Human creature you control". Vigilante Justice's trigger from Xathrid's entering kills Bot2's Templar
+# Knight (3/1, a Human) on turn 3. Bot2's Human dying is not Bot1's, so no Zombie is made.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Vigilante Justice
+Xathrid Necromancer
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Templar Knight
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vigilante Justice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Templar Knight.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Xathrid Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Templar Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Battlefield.Count = 0
+? Bot1.Battlefield.Count = 2

@@ -1,0 +1,58 @@
+# Memnite has a feather counter and is a 3/1; then Lignify makes it a 0/4. Under Solemnity no other feather counter can be put on
+# it, so it isn't made a 3/1 again ("if you do", the ruling).
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus x3
+Aven Mimeomancer
+Lignify
+Solemnity
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aven Mimeomancer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lignify.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 0
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Counters.Feather = 1
+Bot2.Battlefield.Memnite.Power = 0
+Bot2.Battlefield.Memnite.Toughness = 4

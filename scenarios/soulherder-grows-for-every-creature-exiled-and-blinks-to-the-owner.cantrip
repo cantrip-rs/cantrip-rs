@@ -1,0 +1,64 @@
+# Soulherder: at Bot1's end step it may blink another creature Bot1 controls, which grows it (anyone's creature exiled does). A borrowed
+# Ornithopter returns under its owner Bot2; Bot2's Memnite exiled by Swords to Plowshares grows it too; declining on turn 5 leaves it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Soulherder
+Memnite
+Act of Treason
+Sol Ring
+Swords to Plowshares
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Soulherder.Cast
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.End]
+Bot1.Accept
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Soulherder.Counters.PlusOnePlusOne = 1
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Act of Treason.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soulherder.Counters.PlusOnePlusOne = 2
+[T3 Bot1.End]
+Bot1.Target(Ornithopter)
+Bot1.Accept
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Soulherder.Counters.PlusOnePlusOne = 3
+[T5 Bot1.End]
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Soulherder.Power = 4
+Exile = Memnite

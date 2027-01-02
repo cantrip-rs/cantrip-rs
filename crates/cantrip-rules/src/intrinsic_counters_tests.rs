@@ -297,7 +297,7 @@ static FREEZER: CardDef = CardDef { name: "Intrinsic Test Freezer", statics: &[l
 fn return_it(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
     let card = g.state().zone(Zone::graveyard(item.controller))[0];
     let parts = &[(CounterKind::PlusOne, EnteringIs::Type(CardType::Creature)), (CounterKind::Loyalty, EnteringIs::Type(CardType::Planeswalker))];
-    g.put_onto_battlefield_with_counters_if(card, item.controller, false, CountersIf { amount: 1, parts })?;
+    g.put_onto_battlefield_with_counters_if(item, card, item.controller, false, CountersIf { amount: 1, parts })?;
     Ok(())
 }
 

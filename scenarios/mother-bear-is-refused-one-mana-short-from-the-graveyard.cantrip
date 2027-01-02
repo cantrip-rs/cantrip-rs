@@ -1,0 +1,49 @@
+# "{3}{G}{G}, Exile this card from your graveyard" (CR 602.2): Forest and Mox Emerald make the two green, but with Mox Ruby and
+# Mox Jet that is four mana, one short of five, so the activation is refused and the card stays in the graveyard. Bot2's Shock
+# kills the Mother Bear on turn 2.
+
+[Bot1 Deck]
+Mother Bear
+Mox Ruby
+Forest
+Mox Jet
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Shock
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mother Bear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Mother Bear)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Mother Bear.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mother Bear
+Exile =
+Bot1.Battlefield = Forest; Mox Ruby; Mox Jet; Mox Emerald
+Stack.Count = 0

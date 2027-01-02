@@ -1,0 +1,59 @@
+# On turn 7 Bot1 casts Memnite with Buried Alive, Dryad Arbor and two creature cards in its graveyard: the sorcery and the land are no targets.
+# Unsummon on the returned Hill Giant exiles it instead of putting it into Bot1's hand (CR 614.1a); Unsummon is not historic and triggers nothing.
+
+[Bot1 Deck]
+Gleemox x6
+Moira and Teshar
+Buried Alive
+Memnite
+Unsummon
+Island x10
+Hill Giant
+Dryad Arbor
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Moira and Teshar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant; Dryad Arbor; Grizzly Bears)
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+! Bot1.Target(Bot1.Graveyard.Buried Alive)
+! Bot1.Target(Bot1.Graveyard.Dryad Arbor)
+Bot1.Target(Bot1.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Exile = Hill Giant
+Bot1.Hand =

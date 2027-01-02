@@ -1,0 +1,60 @@
+# Mad Ratter: "Whenever you draw your second card each turn, create two 1/1 black Rat creature tokens." Bot1, on the play, draws
+# nothing for the turn on turn 1. It casts Ancestral Recall targeting Bot2, whose draws make no Rats; then one targeting itself, whose
+# three draws hold the second: exactly two Rats, once. On turn 3 its one draw makes none, and on Bot2's turn 4, a new count, a third
+# Recall makes two more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Island
+Mad Ratter
+Ancestral Recall
+Ancestral Recall
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mad Ratter.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Island; Mad Ratter; Mox Ruby; Mox Sapphire; Rat Token; Rat Token
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Island; Mad Ratter; Mox Ruby; Mox Sapphire; Rat Token; Rat Token
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Rat Token#1.Power = 1
+Bot1.Battlefield.Rat Token#1.Toughness = 1
+Bot1.Battlefield.Rat Token#1.Colors = Black
+Bot1.Battlefield.Rat Token#2.Colors = Black
+Bot1.Battlefield = Island; Mad Ratter; Mox Ruby; Mox Sapphire; Rat Token; Rat Token; Rat Token; Rat Token
+Bot2.Battlefield =

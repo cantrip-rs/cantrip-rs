@@ -1,0 +1,71 @@
+# Ghave, Guru of Spores: on turn 3 Bot1 removes a counter for a Saproling (Ghave 5/5 to 4/4), then pays {1} and sacrifices the
+# Saproling to put a +1/+1 counter on Ghave itself. Ghave is back to 5/5 with five counters and the Saproling is gone
+# (CR 118.3, 701.21a, 122.1).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ghave, Guru of Spores
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ghave, Guru of Spores.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ghave, Guru of Spores.Activate(Ability: Saproling)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ghave, Guru of Spores.Activate(Ghave, Guru of Spores; Ability: counter on target)
+Bot1.Choose(Saproling Token)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ghave, Guru of Spores.Power = 5
+Bot1.Battlefield.Ghave, Guru of Spores.Toughness = 5
+Bot1.Battlefield.Ghave, Guru of Spores.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Saproling Token = (absent)

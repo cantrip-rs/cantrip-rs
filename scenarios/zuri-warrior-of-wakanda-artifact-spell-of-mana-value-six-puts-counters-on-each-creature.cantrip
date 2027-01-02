@@ -1,0 +1,63 @@
+# Zuri {1}{G} 2/2 trample: "Whenever you cast an artifact spell with mana value 4 or greater, put a +1/+1 counter on each creature you
+# control." Turn 1 Bot1 casts Zuri (Forest and Mox Sapphire). Turn 3 the Hexavus (drawn, mana value 6) is cast with Black Lotus, the
+# Island and three moxen, and Zuri's cast trigger resolves before Hexavus enters, so only Zuri gets a counter: Zuri 3/3; Hexavus is 0/0 with six counters, 6/6.
+
+[Bot1 Deck]
+Forest
+Island
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Zuri, Warrior of Wakanda
+Hexavus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zuri, Warrior of Wakanda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hexavus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zuri, Warrior of Wakanda.Power = 3
+Bot1.Battlefield.Zuri, Warrior of Wakanda.Toughness = 3
+Bot1.Battlefield.Zuri, Warrior of Wakanda.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hexavus.Power = 6
+Bot1.Battlefield.Hexavus.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Zuri, Warrior of Wakanda.Keywords = Trample

@@ -1,0 +1,103 @@
+# Guardian of Cloverdell's Kithkin Soldier tokens are white. Dross Harvester has protection from white, so a white token cannot block it.
+# Bot2 pays {5}{G}{G} on turn 14 with seven Forests, making three white Kithkin Soldiers. Bot1 casts Dross Harvester on turn 13 with three
+# Swamps and loses 4 at its turn-13 end step (20 to 16). On turn 15 Dross attacks and no token may block it, so 4 damage goes through
+# (Bot2 goes from 20 to 16).
+
+[Bot1 Deck]
+Swamp x3
+Dross Harvester
+Island x20
+
+[Bot2 Deck]
+Forest x7
+Guardian of Cloverdell
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Dross Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Battlefield.Forest#4.Activate
+Bot2.Battlefield.Forest#5.Activate
+Bot2.Battlefield.Forest#6.Activate
+Bot2.Battlefield.Forest#7.Activate
+Bot2.Hand.Guardian of Cloverdell.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Kithkin Soldier Token#1.Toughness = 1
+[T15 Bot1.Main1]
+[T15 Bot1.DeclareAttackers]
+Bot1.Attack(Dross Harvester > Bot2)
+! Bot2.Block(Kithkin Soldier Token#1 > Dross Harvester)
+Bot2.Block()
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16

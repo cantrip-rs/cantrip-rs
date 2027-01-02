@@ -1,0 +1,65 @@
+# Bloodsworn Steward: the +2/+2 and haste are the Steward's continuous effect, so they end the moment it leaves. Bot2 deals 3
+# damage to the 4/4 Steward first, which survives, then 3 more, which kills it. Isamaru, Bot1's commander, is 4/4 with haste while
+# the Steward lives and a plain 2/2 without it.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Hill Giant
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bloodsworn Steward
+Black Lotus
+Black Lotus
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Black Lotus
+Lightning Bolt
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bloodsworn Steward.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Haste
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt#1.Cast(Bloodsworn Steward)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Bloodsworn Steward.Keywords = Flying
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bloodsworn Steward)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Graveyard = Bloodsworn Steward; Black Lotus; Black Lotus; Black Lotus

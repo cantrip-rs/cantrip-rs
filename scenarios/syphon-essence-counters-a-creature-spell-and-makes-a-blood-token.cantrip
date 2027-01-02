@@ -1,0 +1,41 @@
+# Syphon Essence {2}{U} instant: "Counter target creature or planeswalker spell. Create a Blood token." On Bot2's turn Bot2 casts
+# Memnite; Bot1 answers with Syphon Essence paid by Island (U) and a Black Lotus (UUU). Memnite is countered (CR 701.6), and the
+# Blood token is made because the spell resolved. Bot1's battlefield is Island and the Blood token.
+
+[Bot1 Deck]
+Syphon Essence
+Black Lotus
+Island
+Island
+Island
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Syphon Essence.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Island; Blood Token
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Syphon Essence; Black Lotus
+? Stack.Count = 0

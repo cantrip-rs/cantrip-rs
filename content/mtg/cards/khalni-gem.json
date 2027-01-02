@@ -1,0 +1,6 @@
+{
+  "name": "Khalni Gem",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, return two lands you control to their owner's hand.\n{T}: Add two mana of any one color."
+}

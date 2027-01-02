@@ -1,0 +1,93 @@
+# Jocasta, Automaton Avenger, Bot1's commander, was cast once for {3}. Cast again from hand under Myth Unbound she costs {2} (the 2018 rulings).
+# Bot2's Isamaru, cast twice, still pays the whole tax, and his way to the command zone draws Bot1 nothing.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 11; maximum 20
+Bot2: hand 6; maximum 20
+
+[Bot1 Commander]
+Jocasta, Automaton Avenger
+
+[Bot1 Deck]
+Gleemox x9
+Myth Unbound
+Unsummon
+Island x30
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Gleemox x5
+Unsummon
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.Jocasta, Automaton Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Myth Unbound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Jocasta, Automaton Avenger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Jocasta, Automaton Avenger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+? Stack.Count = 0
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot2.Mana =
+? Bot1.Hand.Count = 0
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+
+[Expect]
+Turn = 2
+Bot2.Mana =
+Bot1.Hand.Count = 0
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2

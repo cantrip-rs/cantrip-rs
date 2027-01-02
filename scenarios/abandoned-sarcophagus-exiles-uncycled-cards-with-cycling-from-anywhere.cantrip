@@ -1,0 +1,51 @@
+# A card with cycling put into Bot1's graveyard any other way is exiled: of the two cards Bot1 discards to Bot2's Mind Rot, Censor
+# is exiled and Mind Rot, which has no cycling, goes to the graveyard. Without cycling it can't be cast from there, with {B}{B}{B} to pay for it.
+
+[Bot1 Deck]
+Gleemox x3
+Abandoned Sarcophagus
+Mind Rot
+Censor
+Island
+Island x12
+
+[Bot2 Deck]
+Gleemox x3
+Mind Rot
+Barkhide Mauler
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Abandoned Sarcophagus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Mind Rot.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Censor; Mind Rot)
+? Bot1.Graveyard = Mind Rot
+? Exile = Censor
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Graveyard.Mind Rot.Cast(Bot2)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Mind Rot
+Bot2.Graveyard = Mind Rot
+Exile = Censor

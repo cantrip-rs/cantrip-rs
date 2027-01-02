@@ -1,0 +1,49 @@
+# Call the Bloodline ({1}{B} enchantment; "{1}, Discard a card: Create a 1/1 black Vampire Knight creature token with lifelink. Activate only
+# once each turn."). Turn 1 Bot1 plays a Swamp; turn 3 it plays a second Swamp, taps both for mana and casts the enchantment. On turn 5 it
+# plays a Plains, taps a Swamp for {1}, activates the ability and discards a Plains: a 1/1 black Vampire Knight with lifelink comes in. The
+# second Swamp is then tapped for mana again and the ability is refused the same turn (once each turn). Bot2 never acts.
+
+[Bot1 Deck]
+Call the Bloodline
+Swamp
+Swamp
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Call the Bloodline.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Call the Bloodline.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Vampire Knight Token.Power = 1
+? Bot1.Battlefield.Vampire Knight Token.Toughness = 1
+? Bot1.Battlefield.Vampire Knight Token.Colors = Black
+? Bot1.Battlefield.Vampire Knight Token.Keywords = Lifelink
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Battlefield.Call the Bloodline.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Plains; Call the Bloodline; Vampire Knight Token
+Bot1.Graveyard = Plains

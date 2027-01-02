@@ -1,0 +1,57 @@
+# Guardian of Cloverdell: "{G}, Sacrifice a Kithkin: You gain 1 life." After the Guardian enters on turn 7 with three Kithkin Soldiers, Bot1
+# pays {G} on turn 9 (Forest) and sacrifices one Kithkin Soldier token: Bot1 gains 1 (20 to 21). Bot2 is untouched.
+
+[Bot1 Deck]
+Black Lotus
+Guardian of Cloverdell
+Forest x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Guardian of Cloverdell.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Guardian of Cloverdell.Activate
+Bot1.Choose(Kithkin Soldier Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 21
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Battlefield.Guardian of Cloverdell.Power = 4

@@ -55,6 +55,7 @@ pub fn priority_options(cx: &mut Cx, player: PlayerId) -> Vec<ActionOption> {
     cx.g.spells_as_cast.replace(outer);
     casts_forbidden_on_the_stack(cx, player, &mut options);
     casts_judged_on_the_stack(cx, player, &mut options);
+    crate::target_demands::narrow_options(cx, player, &mut options);
     options
 }
 
@@ -229,7 +230,7 @@ pub(crate) fn stack_item(kind: StackKind, object: ObjectId, ability: AbilityRef,
         members: Span::default(),
         serial: 0,
         gift: None,
-        shares: StackItem::NO_SHARES,
+        shares: StackItem::NO_SHARES, slot_players: StackItem::NO_SHARES,
         opponent_choosing: None, target_check: Default::default(),
         spill: 0,
         exile_instead: ExileInsteads::NONE,

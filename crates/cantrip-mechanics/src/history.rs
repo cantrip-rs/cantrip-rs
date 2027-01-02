@@ -223,6 +223,19 @@ pub fn dealt_damage_this_turn(history: History<'_>, source: ObjectId) -> bool {
     history.damage_dealt().any(|d| d.source == source && d.amount > 0)
 }
 
+/// "Hasn't dealt damage yet" (CR 120.2): whether `source` has dealt any damage since it became this object, over the whole
+/// game, to anything, combat or not. Damage that was prevented, or whose amount was zero, was not dealt (CR 615.6), and the history
+/// records none of it as damage. A permanent that left and came back is another object with none dealt (CR 400.7). The layers ask it
+/// whenever they compute the permanent, so it reads back only as far as its entering. Karakyk Guardian and Ratonhnhaké:ton print it.
+pub fn has_dealt_damage(history: History<'_>, source: ObjectId) -> bool {
+    let since_it_entered = history.all().iter().rev().find_map(|r| match r.event {
+        Event::Damage { source: dealer, .. } if dealer == source => Some(true),
+        Event::ZoneChange { new, to, .. } if new == source && to.is(ZoneKind::Battlefield) => Some(false),
+        _ => None,
+    });
+    since_it_entered.unwrap_or(false)
+}
+
 /// "[A creature] that dealt damage to you this turn" (CR 120.2): `source` dealt `player` damage this turn, combat or not. Damage that
 /// was prevented, or whose amount was zero, was not dealt (CR 615.6). The object is the one that dealt it, so one that left and
 /// came back is another (CR 400.7). Retaliate prints it, and Spear of Heliod and Giltspire Avenger of a target
@@ -519,6 +532,14 @@ pub fn land_entered_under_control_this_turn(history: History<'_>, player: Player
     history.entered().any(|e| e.controller == player && e.is(CardType::Land))
 }
 
+/// "If a planeswalker entered the battlefield under your control this turn" (CR 603.4, 603.6a) as the intervening "if" of a
+/// triggered ability: a permanent that was a planeswalker, under the asker's controller, as it entered (the controller and card
+/// types `Event::Entered` holds), whatever it is, whoever controls it or wherever it is now, and whether or not the ability's
+/// source was on the battlefield then (the Oaths' rulings). Oath of Chandra and Oath of Liliana print it.
+pub fn planeswalker_entered_under_your_control_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    q.history().entered().any(|e| e.controller == asker.controller && e.is(CardType::Planeswalker))
+}
+
 /// "Celebration" (CR 207.2c, ability word with no rules meaning of its own): two or more nonland permanents entered the battlefield
 /// under `player`'s control this turn (CR 603.6a), each judged as it entered (the controller and card types `Event::Entered`
 /// holds), tokens included, whatever has happened to it since: one that has since died or been stolen
@@ -629,6 +650,23 @@ pub fn you_put_a_counter_on_a_creature_this_turn(q: &dyn Query, asker: &Asker) -
     q.history().select(EventQuery::kind(EventMask::COUNTERS).this_turn()).any(|r| {
         matches!(r.event, Event::CountersPut { by, types, .. } if by == asker.controller && types.has(CardType::Creature))
     })
+}
+
+/// The counters put on the permanent a trigger is about in the event that triggered it (CR 603.2c, 122.6), those put by a player
+/// `by` accepts: who put them, their kind and how many of it, in the order they were put. The game records each kind put as an event
+/// of its own, so the trigger is one that fires on each with `data` 1 and `History::head` (the events are recorded after the triggers
+/// are found) and is `AbilityDef::sums_per_subject`: one trigger, with the number of those events in `data[0]` and the place in the
+/// history where they begin in `data[1]`. Aragorn, Company Leader and Bold Plagiarist print it.
+pub fn counters_put_together(q: &dyn Query, item: &StackItem, by: impl Fn(PlayerId) -> bool) -> Vec<(PlayerId, CounterKind, i32)> {
+    let [events, first] = item.data;
+    let records = q.history().all().iter().skip(first as usize);
+    let put = records.filter_map(|r| match r.event {
+        Event::CountersPut { object, kind, amount, by: player, .. } if item.subject == Target::Object(object) && amount > 0 && by(player) => {
+            Some((player, kind, amount))
+        }
+        _ => None,
+    });
+    put.take(events as usize).collect()
 }
 
 /// The void condition: "a nonland permanent left the battlefield this turn or a spell was warped this turn". Void is an
@@ -795,6 +833,19 @@ pub fn creatures_that_blocked_this_turn(q: &dyn Query, attacker: ObjectId) -> Ve
     blockers
 }
 
+/// "[`creature`] blocked or was blocked by a [...] creature this turn" (CR 509.1g, 608.2i): asked of this turn's blocks, either way round,
+/// `other` of what the other creature was as the block was made. What has become of it since is no matter, nor whether it is still there.
+/// A creature put onto the battlefield blocking never "blocked" (CR 509.4), but the attacker was blocked by it, as an attacker becomes
+/// blocked by such a creature (CR 509.3d; the ruling of You Cannot Pass! on a creature "currently being blocked"). Sea Troll (blue) and
+/// You Cannot Pass! (legendary) print it.
+pub fn blocked_or_was_blocked_by_this_turn(q: &dyn Query, creature: ObjectId, other: impl Fn(InBlock) -> bool) -> bool {
+    q.history().select(EventQuery::kind(EventMask::BLOCKS).object(creature).this_turn()).any(|record| match record.event {
+        Event::Blocks { blocker, attacker_was, .. } if blocker == creature => other(attacker_was),
+        Event::Blocks { attacker, blocker_was, .. } | Event::EnteredBlocking { attacker, blocker_was, .. } if attacker == creature => other(blocker_was),
+        _ => false,
+    })
+}
+
 /// Whether `permanent` entered the battlefield this turn (CR 400.7: it is the object that move made). Asked of a history
 /// so that a static ability's condition reads it too (`LayerQuery::history`): Shardmage's Rescue's "as long as this Aura
 /// entered this turn", The Wandering Emperor's, power-up's cost.
@@ -900,6 +951,16 @@ pub fn creatures_died_in(history: History<'_>, state: &GameState, under: Option<
                     && under.is_none_or(|p| state.obj(old).controller == p))
         })
         .count()
+}
+
+/// "Each creature put into your graveyard from the battlefield this turn" (CR 603.10a, 608.2h, 404.1): every move this turn from the
+/// battlefield to `owner`'s graveyard of an object that was a creature as it left, whoever controlled it and wherever it is now, so a
+/// token that has ceased to exist and a card since gone from the graveyard still count; only nontoken ones with `nontoken`. Fresh Meat
+/// counts them all, Caller of the Claw the nontoken ones.
+pub fn creatures_put_into_graveyard_this_turn(q: &dyn Query, owner: PlayerId, nontoken: bool) -> u32 {
+    let moved = EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).to(ZoneKind::Graveyard).this_turn();
+    let counts = |old| q.state().last_known(old).is_some_and(|l| l.types.has(CardType::Creature)) && !(nontoken && q.obj(old).token);
+    count_u32(q.history().select(moved).filter(|r| matches!(r.event, Event::ZoneChange { old, to, .. } if to == Zone::graveyard(owner) && counts(old))).count())
 }
 
 /// "Each [subtype] that died this turn" (CR 700.4): every permanent put into a graveyard from the battlefield this turn that was of
@@ -1063,6 +1124,13 @@ pub fn sacrificed_creatures_power(q: &dyn Query, spell: ObjectId) -> i32 {
         .next().map_or(0, |creature| q.chars(creature).power.unwrap_or(0) as i32)
 }
 
+/// "The sacrificed creature's toughness" (CR 601.2h, 608.2h, 707.10), as `sacrificed_creatures_power` reads its power: as it last
+/// existed. Momentous Fall and Worthy Cause print it.
+pub fn sacrificed_creatures_toughness(q: &dyn Query, spell: ObjectId) -> i32 {
+    q.history().spell_cost_objects(spell, CostOrigin::PrintedAdditional, CostPart(0))
+        .next().map_or(0, |creature| q.chars(creature).toughness.unwrap_or(0))
+}
+
 /// "The sacrificed creature's mana value" (CR 601.2h, 608.2h, 202.3): the mana value of the creature paid for the spell's own first
 /// printed additional cost, as it last existed. A copy uses the original spell's cost object. Sacrifice and Burnt Offering print it, and Reckoner's Bargain
 /// reads its sacrificed artifact or creature with it.
@@ -1162,37 +1230,9 @@ pub fn scried_or_surveilled_this_turn(q: &dyn Query, player: PlayerId) -> bool {
         .any(|r| matches!(r.event, Event::Scried { player: p, .. } | Event::Surveilled { player: p, .. } if p == player))
 }
 
-/// Whether the permission or the alternative cost being asked (`asker`) has been used this turn: a spell cast or a land played
-/// by it, or a spell cast for it, as the history records what each was made by and paid with (`Cast::granted_by`,
-/// `Event::LandPlayed`, `Event::PaidAlternative`). "Once during each of your turns, you may cast ... from your graveyard"
-/// (CR 601.3): Lurrus of the Dream-Den, and Serra Paragon, whose land plays share the once; "once during each of your
-/// turns, you may cast ... from your hand without paying its mana cost" (CR 118.9): Zaffai and the Tempests, Vision,
-/// Spectral Synthezoid. It is that object's own: another permanent with the same ability is another permission, and one
-/// that left and came back is a new object (CR 400.7). And it is that ability's own ("each one has a different casting
-/// permission that may be used once each turn", Assemble the Players's ruling; CR 113.2c): which of the object's abilities, every
-/// entry of one printed ability together (`CardDef::one_ability`: The Holodeck's two zones), and which instance of it. A
-/// permanent that used its own and became a copy of another has a permission nobody has used, a new one with each copy
-/// effect (Lazav, the Multifarious's ruling); its own, once it is itself again, is the one it used. Who controls it does not
-/// matter (CR 602.5b, of an activated ability).
-pub fn permission_used_this_turn(q: &dyn Query, asker: &Asker) -> bool {
-    let Some(asked) = asker.instance() else {
-        debug_assert!(false, "a permission or an alternative cost is asked as the ability it is");
-        return false;
-    };
-    let history = q.history();
-    history.this_turn().iter().any(|r| {
-        let by = match r.event {
-            Event::Cast(c) => c.by,
-            Event::LandPlayed { granted_by, .. } => granted_by,
-            Event::PaidAlternative { by, .. } => by,
-            _ => return false,
-        };
-        by.object == asker.source
-            && by.ability.card == asked.ability.card
-            && q.card(asked.ability.card).one_ability(by.ability, asked.ability)
-            && history.instance_of(r) == asked.acquisition
-    })
-}
+/// "Once each turn, you may cast ...", asked by the permission itself. An alternative cost says it with
+/// `SpellAlternative::once_each_turn`, and the core asks.
+pub use cantrip_api::history::permission_used_this_turn;
 
 /// The permanents `source` dealt damage to (CR 120.3) in the records from index `since` on (`history().head()` noted before
 /// the damage), each once, in the order dealt: read from the damage events, so damage that was prevented names none and a

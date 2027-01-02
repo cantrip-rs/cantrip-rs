@@ -1,0 +1,24 @@
+# Wretched Banquet: Bot2's Memnite and Llanowar Elves both have power 1. Memnite is tied for the least power among creatures and is destroyed; the Elves stay.
+[Bot1 Deck]
+Wretched Banquet
+Swamp x19
+[Bot2 Deck]
+Memnite
+Llanowar Elves
+Forest x18
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Wretched Banquet.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Llanowar Elves.Power = 1

@@ -1,0 +1,65 @@
+# Ingenious Smith: on turn 3 it enters with Plains and Island, and looks at the top four (Lightning Bolt, Mox Jet, Island, Sol Ring):
+# Bot1 takes Mox Jet and nothing else; the Smith is 1/1 (its own entering is not an artifact entering). Bot2's Mox Emerald entering
+# on turn 4 does not count (it is not an artifact Bot1 controls). On turn 5 Mox Ruby entering gives the Smith one counter (2/2); the
+# Mox Jet cast after it the same turn gives none more (once each turn).
+
+[Bot1 Deck]
+Plains
+Island
+Island
+Ingenious Smith
+Island
+Island
+Mox Ruby
+Island
+Lightning Bolt
+Mox Jet
+Island
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ingenious Smith.Cast
+Bot1.Arrange(Mox Jet | Island; Lightning Bolt; Sol Ring)
+? Bot1.Battlefield.Ingenious Smith.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ingenious Smith.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ingenious Smith.Power = 2
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ingenious Smith.Power = 2
+Bot1.Battlefield.Ingenious Smith.Toughness = 2
+Bot1.Battlefield.Ingenious Smith.Counters.PlusOnePlusOne = 1

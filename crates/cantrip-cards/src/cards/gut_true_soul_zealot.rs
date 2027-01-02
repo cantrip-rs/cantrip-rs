@@ -1,6 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::choose;
 use cantrip_mechanics::combat::choose_attack_target;
+use cantrip_mechanics::targets::filters::another_creature_or_an_artifact;
 use cantrip_oracle as oracle;
 
 use super::undercity::SKELETON;
@@ -12,17 +13,13 @@ use super::undercity::SKELETON;
 fn skeleton(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let gut = item.object;
+    let asker = g.item_asker(item, you);
     let eligible: Vec<ObjectId> = g
         .state()
         .battlefield()
         .iter()
         .copied()
-        .filter(|&id| {
-            g.controller(id) == you && {
-                let c = g.chars(id);
-                c.is(CardType::Artifact) || (c.is(CardType::Creature) && id != gut)
-            }
-        })
+        .filter(|&id| g.controller(id) == you && another_creature_or_an_artifact(&*g, &asker, id))
         .collect();
     let chosen = choose::cards(g, you, gut, Purpose::Sacrifice, eligible, 1, true)?;
     let Some(&victim) = chosen.first() else { return Ok(()) };

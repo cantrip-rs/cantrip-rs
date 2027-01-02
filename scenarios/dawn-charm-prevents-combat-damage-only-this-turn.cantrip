@@ -1,0 +1,44 @@
+# Dawn Charm's "Prevent all combat damage that would be dealt this turn" (CR 615.1): Memnite's attack on turn 3 deals nothing, but Shock in
+# the same turn does, since it is not combat damage. On turn 5 the attack deals its damage.
+
+[Bot1 Deck]
+Memnite
+Mountain
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Dawn Charm
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dawn Charm.Cast
+Bot2.Modes(Prevent all combat damage)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17

@@ -1,0 +1,49 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). On Bot1's
+# turn Gideon Blackblade is a creature and a planeswalker. Bot1 targets itself with To the Slaughter: it must sacrifice a
+# creature and a planeswalker if it can (the ruling), so Gideon, its only planeswalker, is refused as the creature. Memnite
+# is chosen, and Gideon goes with it; Ornithopter stays.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Jet
+Mox Pearl
+Black Lotus
+Memnite
+Ornithopter
+Gideon Blackblade
+Plains
+To the Slaughter
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gideon Blackblade.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.To the Slaughter.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Gideon Blackblade)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Plains; Ornithopter

@@ -1,0 +1,49 @@
+# Sachi's granted ability reaches every Shaman Bot1 controls, not only Snakes (CR 613.1f): Shaman en-Kor is a Kor Cleric Shaman, not a Snake, and
+# once Sachi is out it taps for {G}{G}. Mox Ruby, the eighth card, is drawn on turn 3 to pay for Sachi.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Pearl
+Shaman en-Kor
+Mox Emerald
+Mox Jet
+Sachi, Daughter of Seshiro
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Shaman en-Kor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sachi, Daughter of Seshiro.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Shaman en-Kor.Activate(Ability: Add {G}{G})
+? Bot1.Mana = {G}{G}
+? Bot1.Battlefield.Shaman en-Kor.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Sachi, Daughter of Seshiro; Shaman en-Kor
+Bot1.Battlefield.Shaman en-Kor.Tapped = true

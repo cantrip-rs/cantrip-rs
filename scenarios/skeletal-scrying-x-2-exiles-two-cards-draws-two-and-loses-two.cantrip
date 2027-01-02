@@ -1,0 +1,24 @@
+# Skeletal Scrying with X = 2: Bot1 pays {2}{B} and exiles the two Black Lotuses in its graveyard, then draws two cards and loses 2 life.
+
+[Bot1 Deck]
+Black Lotus x2
+Skeletal Scrying
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skeletal Scrying.Cast(X: 2)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Life = 18
+Bot1.Hand.Count = 6
+Exile = Black Lotus; Black Lotus
+Bot1.Graveyard = Skeletal Scrying

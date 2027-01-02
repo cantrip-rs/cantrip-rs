@@ -1,0 +1,6 @@
+{
+  "name": "Commander's Insignia",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +1/+1 for each time you've cast your commander from the command zone this game."
+}

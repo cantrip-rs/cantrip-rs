@@ -1,0 +1,47 @@
+# Exsanguinator Cavalry's trigger is for combat damage to a PLAYER (CR 510.2, 603.2): Bot2's two Memnites block it together on
+# turn 3 (menace, CR 702.111b). The Cavalry deals its 2 combat damage to the two blockers, one each, so both die; that damage is
+# not to a player, so no Blood token is made and no counter is put on it. Its lifelink still gains Bot1 2 (20 -> 22), and Bot2
+# stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Exsanguinator Cavalry
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Exsanguinator Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Exsanguinator Cavalry > Bot2)
+Bot2.Block(Memnite > Exsanguinator Cavalry; Memnite#2 > Exsanguinator Cavalry)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield = Exsanguinator Cavalry
+Bot1.Battlefield.Exsanguinator Cavalry.Power = 2
+Bot1.Battlefield.Exsanguinator Cavalry.Toughness = 3
+Bot2.Graveyard = Memnite; Memnite
+Bot2.Battlefield = Island

@@ -40,6 +40,15 @@ pub fn opponents_with_three_or_more_poison_counters(q: &dyn Query, player: Playe
     q.state().opponents(player).filter(|&p| q.state().player(p).poison() >= 3).collect()
 }
 
+/// "Each opponent who has three or more poison counters loses N life." (CR 119.3, 101.4) as an effect: those who have
+/// three as this resolves (CR 608.2h), all at once. Phyrexian Atlas and Feed the Infection print it.
+pub fn corrupted_opponents_lose_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let losses: Vec<(PlayerId, i32)> =
+        opponents_with_three_or_more_poison_counters(g, item.controller).into_iter().map(|player| (player, N)).collect();
+    g.lose_life_together(&losses);
+    Ok(())
+}
+
 const MAY_SCRY_ONE: Question = Question::new("Scry", "scry 1?", "", "Scry 1", "Don't scry");
 
 /// "Each [of `players`] may scry 1" (`each_may_scry`). Eager Construct ("each player") and Myr Custodian ("each opponent") print it.
@@ -293,4 +302,23 @@ pub fn each_other_player_may_draw_up_to<const N: u32>(g: &mut dyn Game, item: &S
 pub fn with_more_than_each_other(q: &dyn Query, count: impl Fn(PlayerId) -> i64) -> Option<PlayerId> {
     let leader = q.state().apnap().max_by_key(|&p| count(p))?;
     q.state().apnap().all(|p| p == leader || count(p) < count(leader)).then_some(leader)
+}
+
+/// The one player with more life than each other player.
+fn life_leader(q: &dyn Query) -> Option<PlayerId> {
+    with_more_than_each_other(q, |p| i64::from(q.state().player(p).life))
+}
+
+/// "If a player has more life than each other player", an intervening "if" (CR 603.4). Ghazbán Ogre and Wild Dogs print it.
+pub fn has_life_leader(q: &dyn Query, _: &Asker) -> bool {
+    life_leader(q).is_some()
+}
+
+/// "The player with the most life gains control of this creature" with no duration (CR 611.2a), after `has_life_leader`: whoever has
+/// the most as the ability resolves. Ghazbán Ogre and Wild Dogs print it.
+pub fn life_leader_gains_control_of_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(leader) = life_leader(g) {
+        g.gain_control(item.object, item.object, leader, Duration::Indefinite);
+    }
+    Ok(())
 }

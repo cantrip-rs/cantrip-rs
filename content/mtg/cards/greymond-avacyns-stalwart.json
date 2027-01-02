@@ -1,0 +1,8 @@
+{
+  "name": "Greymond, Avacyn's Stalwart",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "As Greymond, Avacyn's Stalwart enters, choose two abilities from among first strike, vigilance, and lifelink.\nHumans you control have each of the chosen abilities.\nAs long as you control four or more Humans, Humans you control get +2/+2."
+}

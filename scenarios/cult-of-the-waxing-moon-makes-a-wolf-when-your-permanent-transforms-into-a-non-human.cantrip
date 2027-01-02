@@ -1,0 +1,87 @@
+# Cult of the Waxing Moon: Bot1's Thraben Gargoyle, never a Human, transforms into a non-Human creature and makes a 2/2
+# green Wolf. Bot2's Gargoyle transforming makes none ("a permanent you control").
+
+[Bot1 Deck]
+Black Lotus
+Cult of the Waxing Moon
+Mox Jet
+Mox Pearl
+Mox Ruby
+Thraben Gargoyle
+Mox Sapphire
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Thraben Gargoyle
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cult of the Waxing Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thraben Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wolf Token = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Thraben Gargoyle.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Thraben Gargoyle.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wolf Token.Power = 2
+? Bot1.Battlefield.Wolf Token.Toughness = 2
+? Bot1.Battlefield.Wolf Token.Colors = Green
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Thraben Gargoyle.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Stonewing Antagonizer.Power = 4
+Bot2.Battlefield.Wolf Token = (absent)
+Bot1.Battlefield.Wolf Token.Power = 2

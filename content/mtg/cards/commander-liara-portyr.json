@@ -1,0 +1,8 @@
+{
+  "name": "Commander Liara Portyr",
+  "manaCost": "{3}{R}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Whenever you attack, spells you cast from exile this turn cost {X} less to cast, where X is the number of players being attacked. Exile the top X cards of your library. Until end of turn, you may cast spells from among those exiled cards."
+}

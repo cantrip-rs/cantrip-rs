@@ -1,0 +1,90 @@
+# Angel of Deliverance (CR 510.2, 603.2) with three card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune;
+# land: discarded Islands and Plains). The Angel still deals 6 to Bot2 (20 to 14), but without delirium its damage trigger does nothing:
+# the Memnite stays on the battlefield.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Plains
+Island
+Island
+Island
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Angel of Deliverance
+Plains x20
+Island x10
+
+[Bot2 Deck]
+Memnite x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Angel of Deliverance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel of Deliverance.Power = 6
+[T17 Bot1.Main1]
+Bot1.Attack(Angel of Deliverance > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Count = 1

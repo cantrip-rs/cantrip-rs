@@ -1,0 +1,6 @@
+{
+  "name": "Belt of Giant Strength",
+  "manaCost": "{1}{G}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature has base power and toughness 10/10.\nEquip {10}. This ability costs {X} less to activate, where X is the power of the creature it targets."
+}

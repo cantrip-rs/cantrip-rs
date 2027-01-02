@@ -1,0 +1,45 @@
+# Endless Sands: "{2}, {T}: Exile target creature you control." Bot1 plays Endless Sands on turn 1, casts Grizzly Bears on turn 1
+# (paid by Mox Emerald and Mox Jet), then on turn 3 pays {2} with Mox Pearl and Mox Sapphire to exile the Bears. The Sands is tapped
+# and the Bears are in exile, linked to the Sands.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Grizzly Bears
+Endless Sands
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Endless Sands.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Endless Sands.Activate(Ability: #2; Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Endless Sands.Tapped = true
+Bot1.Battlefield.Grizzly Bears = (absent)
+Exile = Grizzly Bears

@@ -1,0 +1,65 @@
+# Living Lightning ({3}{R}, 3/2): "When this creature dies, return target instant or sorcery card from your graveyard to your hand." Bot1
+# casts Lightning Bolt at Bot2 on turn 1 (paid by Mox Ruby) and Bot2 Bolts Bot1 on turn 2, so Bot2's Bolt is in Bot2's graveyard. On turn 3
+# Bot1 pays {3}{R} for Living Lightning. On turn 5 Bot1 Bolts its own Living Lightning: the Bolt is in Bot1's graveyard as the dies trigger
+# goes on the stack, so the trigger has two own instants to choose from: Bot1's first Bolt is accepted, and the second, Bot2's Bolt and
+# Living Lightning itself (a creature card) are refused. The Bolt returns to Bot1's hand.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Lightning Bolt
+Living Lightning
+Swamp
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Living Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Living Lightning)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+! Bot1.Target(Graveyard.Living Lightning)
+Bot1.Target(Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 2
+Bot2.Graveyard.Count = 1

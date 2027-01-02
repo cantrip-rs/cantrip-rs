@@ -1,0 +1,83 @@
+# Archetype of Imagination: Bot2's Brilliance Unleashed returns Mox Pearl as a 3/3 Robot artifact creature with flying. The flying is a part of its
+# effect that doesn't apply to an opponent's creature (CR 113.11, the 2014-02-01 ruling), so with the Archetype gone the Robot still has
+# none, while Ornithopter's own is back.
+
+[Variant]
+Bot2: hand 14; maximum 20
+
+[Bot1 Deck]
+Gleemox x6
+Archetype of Imagination
+Island x30
+
+[Bot2 Deck]
+Gleemox x10
+Brilliance Unleashed
+Mox Pearl
+Ornithopter
+Murder
+Disenchant
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Archetype of Imagination.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot2.Battlefield.Mox Pearl)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Brilliance Unleashed.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot2.Graveyard.Mox Pearl)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mox Pearl.Subtypes = Robot
+? Bot2.Battlefield.Mox Pearl.Power = 3
+? Bot2.Battlefield.Mox Pearl.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Archetype of Imagination)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Archetype of Imagination
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Battlefield.Mox Pearl.Types = Artifact; Creature
+Bot2.Battlefield.Mox Pearl.Keywords = (absent)

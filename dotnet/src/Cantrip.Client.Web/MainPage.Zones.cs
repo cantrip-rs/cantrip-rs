@@ -857,9 +857,16 @@ public sealed partial class MainPage
             ManaSpendFilterView.KickedSpells => "Spend this mana only to cast kicked spells.",
             ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells => "Spend this mana only to cast an instant or sorcery spell or a kicked spell.",
             ManaSpendFilterView.MulticoloredSpells => "Spend this mana only to cast a multicolored spell.",
+            ManaSpendFilterView.DevoidSpells => "Spend this mana only to cast a spell with devoid.",
             ManaSpendFilterView.PowerUpAbilities => "Spend this mana only to activate power-up abilities.",
             ManaSpendFilterView.NotSpells => "This mana can't be spent to cast spells.",
             ManaSpendFilterView.ColorlessSpellsOrAnyAbility => "Spend this mana only to cast a colorless spell or to activate an ability.",
+            ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities =>
+                $"Spend this mana only to cast {CardActions.Subtypes(subtypes)} spells or spells that have freerunning, or to activate abilities of "
+                + $"{CardActions.Subtypes(subtypes)} sources.",
+            ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells =>
+                $"Spend this mana only to cast {CardActions.Subtypes(subtypes)} spells or spells that have freerunning.",
+            ManaSpendFilterView.SpellsYouDontOwn => "Spend this mana only to cast spells you don't own.",
             ManaSpendFilterView.Nothing => "This mana can't be spent on anything: what restricts it leaves nothing it may pay for.",
             ManaSpendFilterView.NotGenericCosts => "This mana can't be spent to pay generic mana costs.",
             ManaSpendFilterView.SpellsNotGenericCosts => "Spend this mana only to cast spells, and never to pay generic mana costs.",
@@ -879,6 +886,7 @@ public sealed partial class MainPage
                 text + " An instant or sorcery spell it is spent on can't be countered.",
             ManaSpendEffectView.CantBeCountered => text + " The spell it is spent on can't be countered.",
             ManaSpendEffectView.GainsRiot => text + " A creature spell it is spent on gains riot.",
+            ManaSpendEffectView.GainsLastingHaste => text + " A creature spell it is spent on gains haste, and keeps it past the end of turn.",
             _ => text,
         };
     }

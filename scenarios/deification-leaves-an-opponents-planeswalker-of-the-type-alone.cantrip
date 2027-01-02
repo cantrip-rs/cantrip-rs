@@ -1,0 +1,46 @@
+# "Planeswalkers you control of the chosen type": Bot2's Jace Beleren has no hexproof, and Bot1's Lightning Bolt takes all his loyalty,
+# though Bot1 names Jace and each player controls a creature.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Memnite
+Deification
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deification.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Jace)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Jace Beleren.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Jace Beleren; Black Lotus

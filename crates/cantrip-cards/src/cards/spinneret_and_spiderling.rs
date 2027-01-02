@@ -23,7 +23,7 @@ pub static CARD: CardDef = CardDef {
         // "Whenever Spinneret and Spiderling deals 4 or more damage" (CR 120.2, 603.2c): the damage it deals at once, to anything,
         // added up across its recipients - combat damage split among blockers and a player is dealt simultaneously (CR 510.2) - and
         // triggering only if that total is at least 4 (`sums_at_least`).
-        triggered(when(EventMask::DAMAGE, triggers::this_deals_damage), exile_top_card_play_until_end_of_next_turn, "Whenever Spinneret and Spiderling deals 4 or more damage, exile the top card of your library. Until the end of your next turn, you may play that card.")
+        triggered(triggers::THIS_DEALS_DAMAGE, exile_top_card_play_until_end_of_next_turn, "Whenever Spinneret and Spiderling deals 4 or more damage, exile the top card of your library. Until the end of your next turn, you may play that card.")
             .sums_at_least(4),
     ],
     ..oracle::SPINNERET_AND_SPIDERLING

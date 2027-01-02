@@ -1,0 +1,40 @@
+# Aspiring Champion is sacrificed and Bot1's library has no creature card: every card of it is revealed and shuffled back, nothing enters and no more damage is dealt.
+# With this shuffle, the reverse of the order before, the Mountain from the bottom is on top.
+
+[Bot1 Deck]
+Gleemox x4
+Aspiring Champion
+Plains x20
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Aspiring Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aspiring Champion > Bot2)
+? Bot1.Library.Top = Plains
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Mountain
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox
+Bot1.Graveyard = Aspiring Champion
+Bot2.Life = 17

@@ -1,0 +1,42 @@
+# Quicksand's target must be an attacking creature: Memnite stays home on turn 3, so the activation on Memnite is refused and Quicksand stays on
+# the battlefield. Surrak, which attacks, is a legal target and takes the -1/-2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Surrak, Elusive Hunter
+Memnite
+Forest
+Forest x20
+
+[Bot2 Deck]
+Quicksand
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Surrak, Elusive Hunter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Quicksand.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Surrak, Elusive Hunter > Bot2)
+! Bot2.Battlefield.Quicksand.Activate(Ability: Sacrifice; Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Quicksand.Activate(Ability: Sacrifice; Bot1.Battlefield.Surrak, Elusive Hunter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Bot2.Life = 17
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Surrak, Elusive Hunter.Power = 3
+Bot2.Life = 17
+Bot2.Graveyard = Quicksand

@@ -1,0 +1,27 @@
+# Only artifact cards are in Bot1's graveyard: the ability resolves and nothing comes back.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Desecrator Hag
+Island x4
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Desecrator Hag.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Desecrator Hag
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Black Lotus; Black Lotus

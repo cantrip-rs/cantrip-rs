@@ -1,0 +1,54 @@
+# Lacerate Flesh: 4 damage to Bot2's Memnite (1/1) leaves 3 excess damage (CR 120.4a), so exactly three Blood tokens appear for Bot1.
+# Bot1 has five Mountains by turn 9 for {4}{R}; the Memnite dies and Bot2 keeps its Islands.
+
+[Bot1 Deck]
+Lacerate Flesh
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Hand.Lacerate Flesh.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 4
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Blood Token#1.Tapped = false
+Bot1.Battlefield.Blood Token#2.Tapped = false
+Bot1.Battlefield.Blood Token#3.Tapped = false

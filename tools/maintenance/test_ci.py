@@ -348,7 +348,7 @@ class CiTest(unittest.TestCase):
 class MemoryTest(unittest.TestCase):
     """A build with no memory left goes on with fewer jobs; a test with none left has failed."""
 
-    def cargo(self, *runs):
+    def cargo(self, *runs, jobs=None):
         suite, asked, runs = ci.CargoSuite(), [], list(runs)
         suite.memory_wait = 0
 
@@ -358,6 +358,8 @@ class MemoryTest(unittest.TestCase):
 
         with mock.patch.object(ci, "run_to_file", fake), mock.patch.dict(os.environ), mock.patch("builtins.print"):
             os.environ.pop("CARGO_BUILD_JOBS", None)
+            if jobs:
+                os.environ["CARGO_BUILD_JOBS"] = jobs
             try:
                 return suite.cargo(["test"], ".", "out.txt", 1), asked
             except ci.InfraError:
@@ -371,6 +373,15 @@ class MemoryTest(unittest.TestCase):
     def test_a_library_that_could_not_be_mapped_is_memory_too(self):
         ran = (101, "error: crate `cantrip_cards` required to be available in rlib format, but was not found in this form")
         self.assertEqual(((0, "ok"), [None, "4"]), self.cargo(ran, (0, "ok")))
+
+    def test_a_library_built_a_moment_ago_that_cannot_be_read_is_memory_too(self):
+        for said in ("error[E0463]: can't find crate for `cantrip_engine`",
+                     "error[E0786]: found invalid metadata files for crate `cantrip_cards`\n  = note: failed to mmap rmeta metadata",
+                     "error: only metadata stub found for `rlib` dependency `test` please provide path to the .rmeta file"):
+            self.assertEqual(((0, "ok"), [None, "4"]), self.cargo((101, said), (0, "ok")))
+
+    def test_a_build_with_few_jobs_already_goes_on_with_fewer(self):
+        self.assertEqual(((0, "ok"), ["3", "2"]), self.cargo(self.BUILD, (0, "ok"), jobs="3"))
 
     def test_a_build_that_never_has_memory_is_the_machines(self):
         self.assertEqual(("machine", [None, "4", "2"]), self.cargo(self.BUILD, self.BUILD, self.BUILD))

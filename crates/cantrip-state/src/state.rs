@@ -108,6 +108,10 @@ pub struct GameState {
     /// The minimum deck size of the game's format (CR 100.2a: sixty cards in Constructed; 100.2b: forty in Limited), which a
     /// companion's condition may name (Yorion, Sky Nomad). Fixed at the deal.
     pub minimum_deck_size: u32,
+    /// Where the present game began, in a game that has been restarted (CR 728): see `Began`.
+    pub began: Began,
+    /// The objects that ended with the games before it, each with the zone it was in then, by id (`zone_as_it_ended`).
+    ended: Vec<(ObjectId, Zone)>,
     /// Whether an object whose card has static abilities has ever been made in this game, or a hone counter put on a
     /// permanent (CR 122.1j): until one has, the layers skip looking for static sources, and hone counters, at all. Only
     /// ever set, so it can be stale only towards looking.
@@ -303,6 +307,8 @@ pub struct StaticSources {
     pub continuing: bool,
     /// A live static source has an effect that may continue after departure.
     pub lingering: bool,
+    /// Whether one says what the objects it affects can't have (CR 113.11, `StaticDef::cant_have`).
+    pub banning: bool,
     /// The layers retained static effects (`EffectKind::RetainedStatic`) apply in, as bits of the layer order.
     pub retained_layers: u16,
     /// A retained static effect takes all abilities (CR 613.1f).
@@ -312,7 +318,7 @@ pub struct StaticSources {
 impl StaticSources {
     /// None found yet: found again at the next question.
     pub fn none() -> StaticSources {
-        StaticSources { epoch: u64::MAX, list: Vec::new(), strippers: Vec::new(), setters: Vec::new(), controllers: Vec::new(), honed: Vec::new(), granted: Vec::new(), targeting: Vec::new(), rules: Vec::new(), emblem_rules: Vec::new(), continuing: false, lingering: false, retained_layers: 0, retained_loses_all: false }
+        StaticSources { epoch: u64::MAX, list: Vec::new(), strippers: Vec::new(), setters: Vec::new(), controllers: Vec::new(), honed: Vec::new(), granted: Vec::new(), targeting: Vec::new(), rules: Vec::new(), emblem_rules: Vec::new(), continuing: false, lingering: false, banning: false, retained_layers: 0, retained_loses_all: false }
     }
 }
 
@@ -364,7 +370,7 @@ impl GameState {
         (&Vec<PendingTrigger>, &Vec<Delayed>, &Vec<PlayPermission>),
         (&Vec<Attacker>, &Vec<ObjectId>, &Vec<Block>, &Vec<ExtraTurn>, &Vec<ScheduledPhase>, (&LoopWatch, &Vec<LoopKey>), &Vec<[ObjectId; 2]>),
         &Vec<Frame>,
-        (&Rng, u32, &Outcome, (bool, u8), &Vec<ObjectId>, &Vec<StackItem>, (&Vec<Target>, &Vec<u8>, &Vec<u32>), (&Vec<Merge>, &Vec<Vec<Copiable>>, &Vec<(ObjectId, u32)>)),
+        (&Rng, (u32, Began), &Outcome, (bool, u8), &Vec<ObjectId>, &Vec<StackItem>, (&Vec<Target>, &Vec<u8>, &Vec<u32>), (&Vec<Merge>, &Vec<Vec<Copiable>>, &Vec<(ObjectId, u32)>)),
     ) {
         (
             (&self.players, &self.restricted_mana, &self.counter_stamps, &self.given, &self.mana_from, &self.noted),
@@ -378,7 +384,7 @@ impl GameState {
             &self.agenda,
             (
                 &self.rng,
-                self.next_timestamp,
+                (self.next_timestamp, self.began),
                 &self.outcome,
                 (self.unsettled, self.shown_hands),
                 &self.members,
@@ -388,6 +394,20 @@ impl GameState {
             ),
         )
     }
+}
+
+/// Where the present game began, once a game has been restarted (CR 728): "no actions taken in the restarted game apply to the
+/// new game", so what is asked of the past begins here. The default in a game that never was.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct Began {
+    /// How many events the games before it recorded, every one of them: where its own history begins. More than none exactly
+    /// where a game has been restarted.
+    pub records: u32,
+    /// How many objects the games before it made: the ids of its own begin here. Those before are of an ended game: every one
+    /// has ceased to exist.
+    pub objects: u32,
+    /// The seats, a bit each, of the players who had left a game before it, and so are not in it at all (CR 728.1).
+    pub absent: u8,
 }
 
 /// Two states are the same position whatever their journals and request counters hold.
@@ -481,6 +501,7 @@ pub enum Undo {
     PermissionPushed,
     PermissionRemoved(u32, Box<PlayPermission>),
     PermissionInserted(u32),
+    PermissionSet(u32, Box<PlayPermission>),
     TriggerPushed,
     TriggerRemoved(u32, Box<PendingTrigger>),
     TriggerInserted(u32),
@@ -534,13 +555,16 @@ pub enum Undo {
     Timestamp(u32),
     Outcome(Outcome),
     Unsettled(bool),
+    /// The game restarted (CR 728): the other game, all but what `GameState::keep_across_games` names.
+    Restarted(Box<GameState>),
 }
 
 impl Undo {
     /// Whether the write could change what the layers work out (`GameState::chars_epoch`): anything of the objects, zones,
-    /// stack, effects, players, turn, combat or last-known information, which a static ability's reach or condition may read.
+    /// stack, effects, players, turn, combat or last-known information, which a static ability's reach or condition may read, and the play
+    /// permissions, one of which is what makes a card in exile a foretold card (CR 702.143c-d; Alrund, God of the Cosmos counts them).
     /// Not the rules' own bookkeeping - frames, the loop watch, pending and delayed triggers, the stack's arenas, mana's
-    /// sources, play permissions, the random generator and the timestamp counter - which no characteristic depends on.
+    /// sources, the random generator and the timestamp counter - which no characteristic depends on.
     pub fn layered(&self) -> bool {
         !matches!(
             self,
@@ -587,9 +611,6 @@ impl Undo {
                 | Undo::ManaFromRemoved(..)
                 | Undo::ManaFromInserted(_)
                 | Undo::ManaFromAll(_)
-                | Undo::PermissionPushed
-                | Undo::PermissionRemoved(..)
-                | Undo::PermissionInserted(_)
         )
     }
 }
@@ -640,6 +661,8 @@ impl GameState {
             loop_index: LoopIndex::default(),
             outside_supply: Vec::new(),
             minimum_deck_size: 0,
+            began: Began::default(),
+            ended: Vec::new(),
             statics_seen: false,
             text_changed: false,
             shown_hands: 0,
@@ -702,6 +725,12 @@ impl GameState {
     /// the spell or ability that killed it, so what counts or chooses "cards in a graveyard" reads this, never that list.
     pub fn graveyard_cards(&self, player: PlayerId) -> impl Iterator<Item = ObjectId> + '_ {
         self.zone(Zone::graveyard(player)).iter().copied().filter(move |&id| self.obj(id).is_card())
+    }
+
+    /// The cards in `player`'s hand: every object there that is a card (`Obj::is_card`). A token returned to a hand stays in the zone's
+    /// own list until the state-based actions end it (CR 108.2b, 111.7), so what counts "cards in hand" reads this, never that list.
+    pub fn hand_cards(&self, player: PlayerId) -> impl Iterator<Item = ObjectId> + '_ {
+        self.zone(Zone::hand(player)).iter().copied().filter(move |&id| self.obj(id).is_card())
     }
 
     /// Whether a resolved spell or ability's effect has taken all of `id`'s abilities (CR 611.2, 613.1f). Only half of
@@ -802,7 +831,15 @@ impl GameState {
     /// them, asked of the history, which finds the actions of a player who has left (CR 800.4i). What opponents have, do or
     /// are dealt now is `opponents`.
     pub fn opponents_ever(&self, p: PlayerId) -> impl Iterator<Item = PlayerId> + use<> {
-        self.seats().filter(move |&o| o != p)
+        let absent = self.began.absent;
+        self.seats().filter(move |&o| o != p && absent & (1 << o.0) == 0)
+    }
+
+    /// How many players this game began with: what "a two-player game" and "a multiplayer game" are as it is started (CR 103.5c,
+    /// 103.8a). A restarted game is started by the players still in the one before it (CR 728.1), so those who had left that
+    /// one are not counted.
+    pub fn players_at_start(&self) -> usize {
+        self.players.len() - self.began.absent.count_ones() as usize
     }
 
     /// The opponents of `p` still in the game: a player who has lost has left it (CR 800.4a) and is no one's opponent.
@@ -818,6 +855,84 @@ impl GameState {
 
     pub fn mark(&self) -> Mark {
         Mark(self.journal.base + self.journal.entries.len() as u32)
+    }
+
+    // --- Restarting -------------------------------------------------------------------------------------------
+
+    /// The game is restarted (CR 728.1): this one is over, and a new one begins as `GameState::new` makes one, with nothing in any
+    /// zone, no turn begun, no effect, trigger, counter, designation or extra turn. The players still in the game begin it, each
+    /// with the starting life total and hand sizes they had (CR 103.4, 103.5); those who had left are not in it. `records` is how
+    /// many events the history holds, all of which are of the games before, and `ended` the objects that ended with it and where each
+    /// was. What puts the cards into it is
+    /// `cantrip_rules::restart`. One journal entry, so that undoing and redoing it trades one game for the other.
+    pub fn restart(&mut self, records: u32, ended: &[(Zone, ObjectId)]) {
+        let mut next = GameState::new(self.players.len(), 0);
+        for (now, was) in next.players.iter_mut().zip(&self.players) {
+            *now = was.restarting();
+        }
+        next.began = Began { records, objects: self.objects.len() as u32, absent: self.left_mask() as u8 };
+        next.ended = self.ended.clone();
+        next.ended.extend(ended.iter().map(|&(zone, id)| (id, zone)));
+        // The ids of a later game are all higher.
+        next.ended.sort_unstable_by_key(|&(id, _)| id.0);
+        self.trade_games(&mut next);
+        self.log(Undo::Restarted(Box::new(next)));
+    }
+
+    /// Whether the present game is one that was restarted (CR 728).
+    pub fn restarted(&self) -> bool {
+        self.began.records > 0
+    }
+
+    /// The zone `id` is in, or was in as it last was that object: of one that ended with a game before this one (CR 728), whose row is
+    /// in none, where it was as that game ended. What one who tells the past over asks (a seat's knowledge), and no rule does.
+    pub fn zone_as_it_ended(&self, id: ObjectId) -> Zone {
+        match self.ended.binary_search_by_key(&id.0, |&(ended, _)| ended.0) {
+            Ok(at) => self.ended[at].1,
+            Err(_) => self.obj(id).zone,
+        }
+    }
+
+    /// Trades the game being played for `other`, which `Undo::Restarted` holds, all but what every game played with this state shares.
+    fn trade_games(&mut self, other: &mut GameState) {
+        std::mem::swap(self, other);
+        self.keep_across_games(other);
+        // What was derived of the game left aside is worked out again if it is ever gone back to.
+        other.layer_pass = LayerCache::default();
+        self.given_checked.set(None);
+    }
+
+    /// Takes from `was` what a restart leaves as it is, giving it what this one had. The one list of it: whatever is not named here,
+    /// a field added later too, belongs to one game, and a restart does away with it (CR 728.1). It is what was fixed at the deal,
+    /// what only ever grows and is named by index - the rows of objects that are no more, which the ability that restarted the game
+    /// may still read of its source - the counters no two things may share, the generator, and the engine's own bookkeeping.
+    fn keep_across_games(&mut self, was: &mut GameState) {
+        use std::mem::swap;
+        swap(&mut self.commander, &mut was.commander);
+        swap(&mut self.outside_supply, &mut was.outside_supply);
+        swap(&mut self.minimum_deck_size, &mut was.minimum_deck_size);
+        swap(&mut self.objects, &mut was.objects);
+        swap(&mut self.last_known, &mut was.last_known);
+        swap(&mut self.left_stack, &mut was.left_stack);
+        swap(&mut self.members, &mut was.members);
+        swap(&mut self.cost_receipts, &mut was.cost_receipts);
+        swap(&mut self.spill_targets, &mut was.spill_targets);
+        swap(&mut self.spill_specs, &mut was.spill_specs);
+        swap(&mut self.share_arena, &mut was.share_arena);
+        swap(&mut self.merges, &mut was.merges);
+        swap(&mut self.merged_objects, &mut was.merged_objects);
+        swap(&mut self.merged_sources, &mut was.merged_sources);
+        swap(&mut self.rng, &mut was.rng);
+        swap(&mut self.next_timestamp, &mut was.next_timestamp);
+        swap(&mut self.next_request, &mut was.next_request);
+        // Only ever set, and what they are about - a row of an ended game, the words of the ability that restarted it - is still read.
+        swap(&mut self.statics_seen, &mut was.statics_seen);
+        swap(&mut self.text_changed, &mut was.text_changed);
+        swap(&mut self.journal, &mut was.journal);
+        swap(&mut self.epoch, &mut was.epoch);
+        swap(&mut self.chars_epoch, &mut was.chars_epoch);
+        swap(&mut self.settle_held, &mut was.settle_held);
+        swap(&mut self.returning, &mut was.returning);
     }
 
     // --- Writing ----------------------------------------------------------------------------------------------
@@ -1026,14 +1141,21 @@ impl GameState {
     /// `empty_mana_keeping` empties or turns into other mana. An effect that would turn the mana lost into other mana
     /// (CR 614.1a) has nothing to replace, and no one is asked which applies (CR 616.1), when this is false.
     pub fn would_lose_mana(&self, player: PlayerId, ending: ManaLasts, kept: [bool; 6]) -> bool {
-        let pool = &self.players[player.index()].pool;
-        let lasting = if pool.is_empty() { ManaPool::default() } else { self.mana_lasting_past(player, None, ending) };
-        let ordinary = (0..6).any(|m| !kept[m] && pool.0[m] > lasting.0[m]);
-        ordinary
-            || self.restricted_mana.iter().filter(|r| r.player == player).any(|r| {
-                let lasting = self.mana_lasting_past(player, Some(r.restriction), ending);
-                (0..6).any(|m| !kept[m] && r.pool.0[m] > lasting.0[m])
-            })
+        self.mana_to_lose(player, ending, kept) > 0
+    }
+
+    /// How much unspent mana `player` would lose as `ending` ends, restricted or not, but for the types `kept` names (CR 106.4,
+    /// 500.5): what `empty_mana_keeping` empties or turns into other mana.
+    pub fn mana_to_lose(&self, player: PlayerId, ending: ManaLasts, kept: [bool; 6]) -> u32 {
+        let beyond = |pool: &ManaPool, restriction| {
+            if pool.is_empty() {
+                return 0;
+            }
+            let lasting = self.mana_lasting_past(player, restriction, ending);
+            (0..6).filter(|&m| !kept[m]).map(|m| pool.0[m].saturating_sub(lasting.0[m])).sum::<u32>()
+        };
+        beyond(&self.players[player.index()].pool, None)
+            + self.restricted_mana.iter().filter(|r| r.player == player).map(|r| beyond(&r.pool, Some(r.restriction))).sum::<u32>()
     }
 
     /// `empty_mana`, except for the types of mana `kept` names (indexed by `Mana`). A static ability says the player doesn't
@@ -1234,6 +1356,12 @@ impl GameState {
             self.stack_push(back);
         }
         item
+    }
+
+    /// Keeps `item`, which goes on resolving on no stack (CR 728.4), as it last was on one (`left_stack`).
+    pub fn resolves_off_the_stack(&mut self, item: StackItem) {
+        self.left_stack.push(item);
+        self.log(Undo::LeftStackPushed);
     }
 
     pub fn effect_push(&mut self, effect: ContinuousEffect) {
@@ -1463,6 +1591,11 @@ impl GameState {
         self.obj(by.object).marks.choices.colors(by)
     }
 
+    /// The word each player chose as this object entered, by its linked text (CR 607.2f).
+    pub fn chosen_players_options(&self, by: Linked) -> Option<PlayersOptions> {
+        self.obj(by.object).marks.choices.players_options(by)
+    }
+
     /// The creature type chosen in secret for `by`'s object, to `by`, and who chose it: the only player who may reveal it.
     pub fn secret_subtype(&self, by: Linked) -> Option<(Subtype, PlayerId)> {
         self.obj(by.object).marks.choices.secret_subtype(by)
@@ -1533,6 +1666,22 @@ impl GameState {
         self.log(Undo::PermissionPushed);
     }
 
+    /// One card has been played by the group `among` of `player`'s permissions (`PlayGrant::among`): each says there is one less
+    /// left to play. The last one ends the group, but for the permission for `card`, the card played, which ends as it moves.
+    pub fn permission_group_played(&mut self, among: Among, player: PlayerId, card: ObjectId) {
+        let Some(left) = among.one_played() else {
+            self.permissions_retain(|p| p.grant.among != Some(among) || p.player != player || p.what == Playable::Card(card));
+            return;
+        };
+        for at in 0..self.permissions.len() {
+            let old = self.permissions[at];
+            if old.grant.among == Some(among) && old.player == player {
+                self.permissions[at].grant.among = Some(left);
+                self.log(Undo::PermissionSet(at as u32, Box::new(old)));
+            }
+        }
+    }
+
     /// Whether `p` lets `card` be played from where it is now, as far as what it covers goes (`Playable`): the card it was
     /// given for, or a card in exile linked to the object it names (CR 607.2a, 611.2c), and `p`'s player's own if it says so.
     pub fn permission_covers(&self, p: &PlayPermission, card: ObjectId) -> bool {
@@ -1548,17 +1697,18 @@ impl GameState {
         }
     }
 
-    /// Whether a permission's "for as long as you control" duration still holds (`Expiry::WhileControls`, CR 611.2b): its
-    /// holder controls that object, still the object it was (CR 400.7), on the battlefield (phased out is not, CR
-    /// 702.26f). Any other expiry holds as far as this goes.
+    /// Whether a permission's "for as long as" duration still holds (`Expiry::tracked`, CR 611.2b): that object, still the
+    /// object it was (CR 400.7), is on the battlefield (phased out is not, CR 702.26f), and under its holder's control if the
+    /// duration is "you control" (`Expiry::WhileControls`). Any other expiry holds as far as this goes.
     pub fn permission_lasts(&self, p: &PlayPermission) -> bool {
-        p.grant.expiry.controlled().is_none_or(|source| {
+        let expiry = p.grant.expiry;
+        expiry.tracked().is_none_or(|source| {
             let obj = self.obj(source);
-            obj.became.is_none() && obj.zone.is(ZoneKind::Battlefield) && obj.controller == p.player
+            obj.became.is_none() && obj.zone.is(ZoneKind::Battlefield) && (expiry.controlled().is_none() || obj.controller == p.player)
         })
     }
 
-    /// Ends each "for as long as you control" permission whose duration no longer holds (`permission_lasts`): for good,
+    /// Ends each "for as long as" permission whose duration no longer holds (`permission_lasts`): for good,
     /// whatever happens later (CR 611.2b). Free while there is none.
     pub fn end_lapsed_permissions(&mut self) {
         if self.permissions.iter().any(|p| !self.permission_lasts(p)) {
@@ -1884,6 +2034,23 @@ impl GameState {
         &self.share_arena[start..start + item.target_count as usize]
     }
 
+    /// The player each of a stack item's targets was chosen for, parallel to `targets` (`StackItem::slot_players`); empty for an item
+    /// with no slot for each opponent or player.
+    pub fn slot_players(&self, item: &StackItem) -> Vec<Option<PlayerId>> {
+        if item.slot_players == StackItem::NO_SHARES {
+            return Vec::new();
+        }
+        (0..item.target_count as usize).map(|slot| self.slot_player(item, slot)).collect()
+    }
+
+    /// The player a stack item's target `slot` was chosen for, if its slot is one of those for each opponent or player.
+    pub fn slot_player(&self, item: &StackItem, slot: usize) -> Option<PlayerId> {
+        if item.slot_players == StackItem::NO_SHARES || slot >= item.target_count as usize {
+            return None;
+        }
+        self.share_arena[item.slot_players as usize + slot].checked_sub(1).map(|seat| PlayerId(seat as u8))
+    }
+
     /// A stack item's target `slot`, or `Target::None` past the targets announced.
     pub fn target(&self, item: &StackItem, slot: usize) -> Target {
         self.targets(item).get(slot).copied().unwrap_or(Target::None)
@@ -1909,8 +2076,8 @@ impl GameState {
     }
 
     /// Sets a stack item's targets, the spec each was chosen for and each one's share of a divided total, all parallel: missing
-    /// specs and shares are 0. Past `INLINE_TARGETS` targets the lists are put in the target arena, journaled, and the item
-    /// names them (the first ones are in the item too).
+    /// specs and shares are 0, and none is for a player until `set_slot_players` says so. Past `INLINE_TARGETS`
+    /// targets the lists are put in the target arena, journaled, and the item names them (the first ones are in the item too).
     pub fn set_item_targets(&mut self, item: &mut StackItem, targets: &[Target], spec_of: &[u8], shares: &[u32]) {
         // Counted in a u32: every target is a different object or player (CR 115.3), which the event cap bounds (RX-1).
         item.target_count = crate::count_u32(targets.len());
@@ -1934,6 +2101,7 @@ impl GameState {
         // The shares, when any is above 0, in their own arena, named by a u32: as many as each divided item's targets, every
         // one chosen by hand in a game the event cap bounds (RX-1), far inside it. Past it none would be kept.
         item.shares = StackItem::NO_SHARES;
+        item.slot_players = StackItem::NO_SHARES;
         if shares.iter().take(n).any(|&s| s > 0) {
             let start = self.share_arena.len();
             if let Some(at) = u32::try_from(start).ok().filter(|&at| at != StackItem::NO_SHARES) {
@@ -1942,6 +2110,27 @@ impl GameState {
                 item.shares = at;
             }
         }
+    }
+
+    /// Records the player each of a stack item's targets is for, parallel to them (`StackItem::slot_players`): in the share arena,
+    /// each as its seat and one more, 0 for a target of no such slot. Nothing is written where none is for a player.
+    pub fn set_slot_players(&mut self, item: &mut StackItem, players: &[Option<PlayerId>]) {
+        item.slot_players = StackItem::NO_SHARES;
+        let n = item.target_count as usize;
+        if players.iter().take(n).any(Option::is_some) {
+            let start = self.share_arena.len();
+            self.share_arena.extend((0..n).map(|i| players.get(i).copied().flatten().map_or(0, |p| u32::from(p.0) + 1)));
+            self.log(Undo::SharesPushed(start));
+            item.slot_players = crate::count_u32(start);
+        }
+    }
+
+    /// Changes a stack item's targets to `targets`, as many as it has, for the players `players` (`slot_players`): each keeps its slot
+    /// and its share of a divided total (CR 115.7f).
+    pub fn change_item_targets(&mut self, item: &mut StackItem, targets: &[Target], players: &[Option<PlayerId>]) {
+        let (of, shares) = (self.spec_of(item).to_vec(), self.shares(item).to_vec());
+        self.set_item_targets(item, targets, &of, &shares);
+        self.set_slot_players(item, players);
     }
 
     /// Records on `item`, the copy its resolution follows, whether each of its targets, in the order chosen, is legal as that
@@ -1977,20 +2166,22 @@ impl GameState {
         }
         let mut targets = self.targets(item).to_vec();
         targets[slot] = to;
-        let (of, shares) = (self.spec_of(item).to_vec(), self.shares(item).to_vec());
-        self.set_item_targets(item, &targets, &of, &shares);
+        let players = self.slot_players(item);
+        self.change_item_targets(item, &targets, &players);
     }
 
     /// Sets the spec each of a stack item's targets was chosen for, keeping the targets and shares.
     pub fn set_item_spec_of(&mut self, item: &mut StackItem, spec_of: &[u8]) {
-        let (targets, shares) = (self.targets(item).to_vec(), self.shares(item).to_vec());
+        let (targets, shares, players) = (self.targets(item).to_vec(), self.shares(item).to_vec(), self.slot_players(item));
         self.set_item_targets(item, &targets, spec_of, &shares);
+        self.set_slot_players(item, &players);
     }
 
     /// Sets each of a stack item's targets' share of a divided total, keeping the targets and specs.
     pub fn set_item_shares(&mut self, item: &mut StackItem, shares: &[u32]) {
-        let (targets, of) = (self.targets(item).to_vec(), self.spec_of(item).to_vec());
+        let (targets, of, players) = (self.targets(item).to_vec(), self.spec_of(item).to_vec(), self.slot_players(item));
         self.set_item_targets(item, &targets, &of, shares);
+        self.set_slot_players(item, &players);
     }
 
     /// The stack item a spell last had on the stack, if it has left it (CR 608.2h).
@@ -2074,6 +2265,20 @@ impl GameState {
         let objects = &self.objects;
         self.counter_stamps.retain(|s| objects[s.object.index()].became.is_none() && !(s.object == object && s.kind == kind));
         self.counter_stamps.push(CounterStamp { object, kind, timestamp });
+        self.log(Undo::CounterStampsSet(old));
+    }
+
+    /// Gives the keyword counters of `kinds` on `to` the timestamps those on `from`, the object it was before it moved, have: they
+    /// are the same counters, still there, and a counter has the timestamp it got as it was put on (CR 613.7c). Any other keyword
+    /// counters on `to` have its own. Journalled, and a layer input.
+    pub fn keep_counter_stamps(&mut self, from: ObjectId, to: ObjectId, kinds: &[CounterKind]) {
+        let kept: Vec<CounterStamp> = kinds.iter().map(|&kind| CounterStamp { object: to, kind, timestamp: self.counter_stamp(from, kind) }).collect();
+        if kept.is_empty() && !self.counter_stamps.iter().any(|s| s.object == to) {
+            return;
+        }
+        let old = self.counter_stamps.clone();
+        self.counter_stamps.retain(|s| s.object != to);
+        self.counter_stamps.extend(kept);
         self.log(Undo::CounterStampsSet(old));
     }
 
@@ -2756,6 +2961,10 @@ impl GameState {
                 Undo::PermissionInserted(at)
             }
             Undo::PermissionInserted(at) => Undo::PermissionRemoved(at, Box::new(self.permissions.remove(at as usize))),
+            Undo::PermissionSet(at, mut old) => {
+                swap(&mut self.permissions[at as usize], &mut *old);
+                Undo::PermissionSet(at, old)
+            }
             Undo::TriggerPushed => {
                 let trigger = self.triggers.pop().expect("a trigger");
                 Undo::TriggerRemoved(self.triggers.len() as u32, Box::new(trigger))
@@ -2920,6 +3129,10 @@ impl GameState {
                 swap(&mut self.unsettled, &mut old);
                 Undo::Unsettled(old)
             }
+            Undo::Restarted(mut other) => {
+                self.trade_games(&mut other);
+                Undo::Restarted(other)
+            }
         };
         back
     }
@@ -2986,6 +3199,7 @@ impl GameState {
             Undo::PermissionInserted(at) => {
                 self.permissions.remove(at as usize);
             }
+            Undo::PermissionSet(at, old) => self.permissions[at as usize] = *old,
             Undo::TriggerPushed => {
                 self.triggers.pop();
             }
@@ -3067,6 +3281,7 @@ impl GameState {
             Undo::Timestamp(old) => self.next_timestamp = old,
             Undo::Outcome(old) => self.outcome = old,
             Undo::Unsettled(old) => self.unsettled = old,
+            Undo::Restarted(mut other) => self.trade_games(&mut other),
         }
     }
 
@@ -3122,6 +3337,7 @@ impl GameState {
             }
             Undo::PermissionRemoved(at, _) => Undo::PermissionInserted(*at),
             Undo::PermissionInserted(at) => Undo::PermissionRemoved(*at, Box::new(self.permissions[*at as usize])),
+            Undo::PermissionSet(at, _) => Undo::PermissionSet(*at, Box::new(self.permissions[*at as usize])),
             Undo::TriggerPushed => Undo::TriggerRemoved(self.triggers.len() as u32 - 1, Box::new(*self.triggers.last().expect("a trigger"))),
             Undo::TriggerRemoved(at, _) => Undo::TriggerInserted(*at),
             Undo::TriggerInserted(at) => Undo::TriggerRemoved(*at, Box::new(self.triggers[*at as usize])),
@@ -3172,6 +3388,11 @@ impl GameState {
             Undo::Timestamp(_) => Undo::Timestamp(self.next_timestamp),
             Undo::Outcome(_) => Undo::Outcome(self.outcome),
             Undo::Unsettled(_) => Undo::Unsettled(self.unsettled),
+            Undo::Restarted(_) => {
+                let mut here = self.clone();
+                here.keep_across_games(&mut GameState::new(0, 0));
+                Undo::Restarted(Box::new(here))
+            }
         }
     }
 
@@ -3208,7 +3429,7 @@ mod tests {
             members: Span::default(),
             serial: 0,
             gift: None,
-            shares: StackItem::NO_SHARES,
+            shares: StackItem::NO_SHARES, slot_players: StackItem::NO_SHARES,
             opponent_choosing: None, target_check: Default::default(),
             spill: 0,
             exile_instead: ExileInsteads::NONE,
@@ -3222,6 +3443,45 @@ mod tests {
             instance: AbilityAcquisition::OWN,
             words: Words::NONE,
         }
+    }
+
+    /// CR 728.1: a restart does away with everything of the game but who is still in it, how each player starts one, and the
+    /// rows of what ended with it, whose ids are not used again.
+    #[test]
+    fn a_restart_leaves_only_how_the_players_start_a_game() {
+        let mut s = GameState::new(3, 1);
+        s.update_player(PlayerId(0), |p| {
+            (p.starting_life, p.starting_hand_size, p.maximum_hand_size, p.manual_mana) = (25, 6, 8, true);
+            p.life = 3;
+            p.citys_blessing = true;
+            p.monarch = true;
+            p.speed = Some(4);
+            p.kept = true;
+            p.mulligans = 2;
+            p.lands_played = 1;
+        });
+        s.update_player(PlayerId(1), |p| p.lost = true);
+        let a = s.push_obj(Obj::new(CardId(4), PlayerId(0), Zone::BATTLEFIELD));
+        s.zone_push(Zone::BATTLEFIELD, a);
+        s.stack_push(item());
+        s.update_turn(|t| (t.number, t.active, t.day_night) = (7, PlayerId(2), DayNight::Night));
+        s.set_extra_turns(vec![ExtraTurn { player: PlayerId(0), id: 1 }]);
+        s.frame_push(Frame::new(FrameKind::Priority));
+        let stamp = s.timestamp();
+
+        s.restart(12, &[(Zone::BATTLEFIELD, a)]);
+        assert_eq!(s.zone_as_it_ended(a), Zone::BATTLEFIELD);
+        let fresh = GameState::new(3, 1);
+        let (mut first, mut second) = (Player::starting(25), Player::starting(20));
+        (first.starting_hand_size, first.maximum_hand_size, first.manual_mana, second.lost) = (6, 8, true, true);
+        assert_eq!(s.players, [first, second, Player::starting(20)]);
+        assert_eq!((s.turn, &s.zones, &s.stack, &s.extra_turns, &s.agenda), (fresh.turn, &fresh.zones, &fresh.stack, &fresh.extra_turns, &fresh.agenda));
+        assert_eq!(s.began, Began { records: 12, objects: 1, absent: 0b010 });
+        assert!(s.restarted() && !fresh.restarted());
+        assert_eq!((s.players_at_start(), fresh.players_at_start()), (2, 3));
+        assert_eq!(s.opponents_ever(PlayerId(0)).collect::<Vec<_>>(), [PlayerId(2)], "the player who had left the game before is not in this one");
+        assert_eq!(s.push_obj(Obj::new(CardId(4), PlayerId(0), Zone::BATTLEFIELD)), ObjectId(1), "an id is not used again");
+        assert!(s.timestamp() > stamp);
     }
 
     /// A library reordered for a search's world, after the journal's tail took cards from it and put them back: rolling the
@@ -3260,6 +3520,13 @@ mod tests {
         s.frame_pop();
         s.random(100);
         s.timestamp();
+        let grant = PlayGrant { among: Some(Among::up_to_two(a)), ..PlayGrant::CAST };
+        for card in [a, b] {
+            s.permission_push(PlayPermission { what: Playable::Card(card), player: PlayerId(0), grant, by: Grant::NONE, turn: 1, timestamp: 0 });
+        }
+        s.permission_group_played(Among::up_to_two(a), PlayerId(0), a);
+        s.permission_group_played(Among::one(a), PlayerId(0), a);
+        assert_eq!(s.permissions.len(), 1);
         s.members_push(&[a, b]);
         s.cost_receipt_push(CostReceiptDetails { origin: None, part: CostPart(2) });
         s.set_blockers(vec![b]);
@@ -3273,6 +3540,14 @@ mod tests {
         s.loop_keys_clear();
         let b2 = s.push_obj(Obj::new(CardId(6), PlayerId(1), Zone::BATTLEFIELD));
         s.pop_obj(b2);
+        // Two restarts, with writes in the games they begin.
+        s.restart(5, &[]);
+        s.update_player(PlayerId(0), |p| p.life -= 4);
+        let c = s.push_obj(Obj::new(CardId(7), PlayerId(0), Zone::BATTLEFIELD));
+        s.zone_push(Zone::BATTLEFIELD, c);
+        s.update_turn(|t| t.number += 1);
+        s.restart(8, &[(Zone::BATTLEFIELD, c)]);
+        s.timestamp();
         assert!(s.mark().0 - mark.0 > 30, "a journal of many writes");
 
         let mut copied = s.clone_with_journal();
@@ -3385,6 +3660,15 @@ mod tests {
         assert_eq!(s.target(&a, n - 1), Target::Player(PlayerId(1)));
         assert_eq!(s.target(&a, 0), targets[0]);
         assert_eq!(s.spec(&a, n - 1), of[n - 1]);
+        // The players some of its targets were chosen for stay with them, whatever else of it is written.
+        let players: Vec<Option<PlayerId>> = (0..n).map(|i| (i % 2 == 1).then_some(PlayerId((i % 4) as u8))).collect();
+        s.set_slot_players(&mut a, &players);
+        s.set_item_target(&mut a, 1, Target::Player(PlayerId(0)));
+        s.set_item_shares(&mut a, &shares);
+        s.set_item_spec_of(&mut a, &of);
+        assert_eq!(s.slot_players(&a), players);
+        assert_eq!((s.slot_player(&a, 0), s.slot_player(&a, 3), s.slot_player(&a, n)), (None, Some(PlayerId(3)), None));
+        assert_eq!(s.share(&a, n - 1), 300 + (n - 1) as u32);
         let mut b = item();
         s.set_item_targets(&mut b, &targets[..2], &[0, 0], &[]);
         assert!(b.holds_its_targets());

@@ -1,0 +1,8 @@
+{
+  "name": "Titan of Eternal Fire",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Giant",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Each Human creature you control has \"{R}, {T}: This creature deals 1 damage to any target.\""
+}

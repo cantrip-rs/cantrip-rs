@@ -1,0 +1,65 @@
+# Blinkmoth Urn (CR 505.1a, 603.4): on turn 2 Bot2 has no artifact and gets nothing. On turn 3 Bot1 gets {C} for each of its
+# three artifacts, the Urn among them, and on turn 4 Bot2 {C}{C} for its two Moxen. With the Urn tapped by Icy Manipulator in
+# Bot2's upkeep of turn 6, nobody gets mana.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Blinkmoth Urn
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Icy Manipulator
+Black Lotus
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blinkmoth Urn.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana =
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}{C}{C}
+? Bot2.Mana =
+[T4 Bot2.Main1]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {C}{C}
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Icy Manipulator.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Icy Manipulator.Activate(Bot1.Battlefield.Blinkmoth Urn)
+[T4 Bot2.End]
+? Bot1.Battlefield.Blinkmoth Urn.Tapped = true
+[T6 Bot2.Upkeep]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Icy Manipulator.Activate(Bot1.Battlefield.Blinkmoth Urn)
+[T6 Bot2.Main1]
+? Stack.Count = 0
+? Bot2.Mana =
+
+[Expect]
+Bot1.Battlefield.Blinkmoth Urn.Tapped = true

@@ -1,0 +1,47 @@
+# "{1}{U}, Exile this card from your graveyard: Create a 1/1 blue Fish creature token with "This token can't be blocked."
+# Activate only as a sorcery." (CR 602.2, 111.1, 509.1b): Shock kills the Lackey on turn 2; on Bot1's turn 3 Mountain (R) and
+# Mox Sapphire (U) pay {1}{U} exactly, the card is exiled, and a blue 1/1 Fish with the CantBeBlocked keyword enters.
+
+[Bot1 Deck]
+Expendable Lackey
+Mox Sapphire
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Shock
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Expendable Lackey.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Expendable Lackey)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Expendable Lackey.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Expendable Lackey
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mountain; Fish Token
+Bot1.Battlefield.Fish Token.Token = true
+Bot1.Battlefield.Fish Token.Power = 1
+Bot1.Battlefield.Fish Token.Toughness = 1
+Bot1.Battlefield.Fish Token.Colors = Blue
+Bot1.Battlefield.Fish Token.Subtypes = Fish
+Bot1.Battlefield.Fish Token.Keywords = CantBeBlocked
+Stack.Count = 0

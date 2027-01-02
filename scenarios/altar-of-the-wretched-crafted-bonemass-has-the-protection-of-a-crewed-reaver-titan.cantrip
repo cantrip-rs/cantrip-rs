@@ -1,0 +1,73 @@
+# Reaver Titan's "Void Shields - Protection from mana value 3 or less" is the keyword itself: a flavor word means nothing (CR 207.2d). Crewed, the
+# Titan is a creature to craft Altar of the Wretched with, and Wretched Bonemass has its protection (CR 702.16a) and its power.
+
+[Variant]
+Bot1: hand 20; maximum 20
+
+[Bot1 Deck]
+Gleemox x14
+Reaver Titan
+Altar of the Wretched
+Memnite x4
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Reaver Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Altar of the Wretched.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Battlefield.Reaver Titan.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3; Memnite#4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Altar of the Wretched.Activate(Ability: Craft)
+Bot1.Choose(Pay mana)
+Bot1.Choose(Exile Altar of the Wretched)
+Bot1.Choose(Reaver Titan)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Reaver Titan
+Bot1.Battlefield.Wretched Bonemass.Power = 10
+Bot1.Battlefield.Wretched Bonemass.ProtectionFromManaValue = mana value 0; mana value 1; mana value 2; mana value 3

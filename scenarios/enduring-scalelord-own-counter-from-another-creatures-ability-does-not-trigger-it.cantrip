@@ -1,0 +1,61 @@
+# Enduring Scalelord: counters put on the Scalelord itself do not trigger it, since the trigger needs another creature. On turn 3
+# Mikaeus, the Lunarch removes one of its counters to put a +1/+1 counter on each other creature Bot1 controls, which is only the
+# Scalelord. No trigger is put on the stack, so the Scalelord is a 5/5 with one counter and the stack stays empty.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Enduring Scalelord
+Mikaeus, the Lunarch
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mikaeus, the Lunarch.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Enduring Scalelord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mikaeus, the Lunarch.Activate(Ability: Remove a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Enduring Scalelord.Power = 5
+Bot1.Battlefield.Enduring Scalelord.Toughness = 5
+Bot1.Battlefield.Enduring Scalelord.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mikaeus, the Lunarch.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mikaeus, the Lunarch.Tapped = true

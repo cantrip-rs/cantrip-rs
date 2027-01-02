@@ -1,0 +1,43 @@
+# The {U} and the {B} of "{2}{U}{B}, {T}, Sacrifice this land: Draw a card." must each be paid with that color (CR 202.1a): four mana with no {B} is
+# refused on turn 3, and four mana with no {U} on turn 5. The source of the missing color was tapped in the first main phase.
+
+[Bot1 Deck]
+Waterfront District
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Waterfront District.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {U}{G}{C}{C}
+! Bot1.Battlefield.Waterfront District.Activate(Ability: Draw; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {B}{G}{C}{C}
+! Bot1.Battlefield.Waterfront District.Activate(Ability: Draw; Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Waterfront District.Tapped = false

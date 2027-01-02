@@ -1,0 +1,68 @@
+# Commandeer, "Gain control of target noncreature spell. You may choose new targets for it", on a Blatant Thievery that targets Bot2's Forest
+# and Bot3's Memnite. Bot3 controls the spell now, so "for each opponent" is for Bot1 and Bot2 (CR 109.5): Bot3 changes both, the Forest to
+# Bot2's Memnite and its own Memnite, which could stay but would be an illegal target, to Bot1's Mox Jet - with Bot2's chosen, no second
+# permanent of Bot2's (CR 115.7e).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Blatant Thievery
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Forest x20
+
+[Bot3 Deck]
+Memnite
+Commandeer
+Opt
+Brainstorm
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blatant Thievery.Cast()
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Commandeer.Cast(Stack.Blatant Thievery; Ability: Exile two blue)
+Bot3.Choose(Opt; Brainstorm)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Blatant Thievery.Controller = Bot3
+Bot3.Target(Bot2.Battlefield.Memnite)
+! Bot3.Target(Bot2.Battlefield.Forest)
+Bot3.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Island; Mox Pearl; Mox Sapphire
+Bot2.Battlefield = Forest
+Bot3.Battlefield = Memnite; Memnite; Mox Jet

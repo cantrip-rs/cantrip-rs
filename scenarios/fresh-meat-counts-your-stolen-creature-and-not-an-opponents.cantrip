@@ -1,0 +1,60 @@
+# "Your graveyard" is the owner's (CR 404.2): on turn 4 Bot2 takes Bot1's Memnite with Act of Treason and Bolts it, then Bolts its own
+# Ornithopter. Only Memnite went to Bot1's graveyard, so Bot1's Fresh Meat makes one Beast.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Fresh Meat
+Island x20
+
+[Bot2 Deck]
+Gleemox x5
+Act of Treason
+Ornithopter
+Lightning Bolt x2
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Fresh Meat.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Beast Token.Power = 3
+Bot1.Battlefield.Beast Token#2 = (absent)

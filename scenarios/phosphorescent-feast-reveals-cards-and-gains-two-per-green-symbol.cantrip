@@ -1,0 +1,60 @@
+# Phosphorescent Feast, {2}{G}{G}{G} sorcery, chroma (CR 701.20a, 608.2d, 202.2, 119.3). Bot1 has five sources on turn 5: Forest, Mox Emerald
+# and Llanowar Elves (green), Plains and Mox Jet (generic). In hand are Brushwagg ({1}{G}{G}: two green symbols) and Harmony of Nature
+# ({2}{G}: one). Bot1 reveals both: six life, 20 to 26. The Island is not revealed.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Llanowar Elves
+Phosphorescent Feast
+Brushwagg
+Harmony of Nature
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phosphorescent Feast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Brushwagg; Harmony of Nature)
+
+[Expect]
+Bot1.Revealed = Brushwagg; Harmony of Nature
+Bot1.Life = 26
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 1

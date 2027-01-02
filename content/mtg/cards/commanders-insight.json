@@ -1,0 +1,6 @@
+{
+  "name": "Commander's Insight",
+  "manaCost": "{X}{U}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Target player draws X cards plus an additional card for each time they've cast a commander from the command zone this game."
+}

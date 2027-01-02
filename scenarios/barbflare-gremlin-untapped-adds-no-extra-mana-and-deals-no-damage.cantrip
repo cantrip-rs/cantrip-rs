@@ -1,0 +1,30 @@
+# Barbflare Gremlin (untapped, not attacking): the trigger's condition ("if this creature is tapped") is false, so Bot1's Forest
+# adds only its own {G} and deals no damage (Bot1 stays at 20).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Barbflare Gremlin
+Forest
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbflare Gremlin.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Barbflare Gremlin.Tapped = false
+Bot1.Battlefield.Barbflare Gremlin.Keywords = FirstStrike; Haste

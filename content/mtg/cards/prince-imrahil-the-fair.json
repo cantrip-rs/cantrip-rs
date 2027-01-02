@@ -1,0 +1,8 @@
+{
+  "name": "Prince Imrahil the Fair",
+  "manaCost": "{W}{U}",
+  "type": "Legendary Creature — Human Noble",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you draw your second card each turn, create a 1/1 white Human Soldier creature token."
+}

@@ -1,0 +1,48 @@
+# Bazaar Trader: "{T}: Target player gains control of target artifact, creature, or land you control." Bot1 casts Mox Ruby on turn 1 and
+# Bazaar Trader on turn 3. On turn 5 the Trader taps to give Mox Ruby, an artifact that is not a creature or land, to Bot2. Bot2 keeps
+# Mox Ruby with no duration, and Bot1 keeps its three Mountains and the Trader.
+
+[Bot1 Deck]
+Bazaar Trader
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Bazaar Trader.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Bazaar Trader.Activate
+Bot1.Target(Bot2)
+Bot1.Target(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mox Ruby
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield = Mox Ruby
+Bot1.Battlefield.Count = 4
+Bot1.Life = 20
+Bot2.Life = 20

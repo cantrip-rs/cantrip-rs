@@ -1,0 +1,57 @@
+# Baleful Ammit's trigger targets a creature you control. With Bot1's Grizzly Bears beside it there are two legal
+# targets, so it is asked: Bot2's Grizzly Bears is refused, and Bot1's becomes a 1/1. Ammit stays a 4/3 with lifelink.
+
+[Variant]
+Bot1: hand 5; maximum 40
+Bot2: hand 3; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Grizzly Bears
+Baleful Ammit
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Baleful Ammit.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 1
+? Bot1.Battlefield.Grizzly Bears.Toughness = 1
+? Bot2.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = (absent)
+? Bot1.Battlefield.Baleful Ammit.Counters.MinusOneMinusOne = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Baleful Ammit.Power = 4
+Bot1.Battlefield.Baleful Ammit.Toughness = 3
+Bot1.Battlefield.Baleful Ammit.Keywords = Lifelink

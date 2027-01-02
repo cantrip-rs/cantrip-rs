@@ -1,0 +1,58 @@
+# Hatchery Spider's "may": the green Trained Armodon revealed can be left, and nothing enters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Memnite
+Memnite
+Memnite
+Pyroclasm
+Mox Emerald
+Black Lotus
+Black Lotus
+Hatchery Spider
+Craw Wurm
+Forest
+Trained Armodon
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hatchery Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hatchery Spider; Mox Emerald; Mox Pearl; Mox Ruby

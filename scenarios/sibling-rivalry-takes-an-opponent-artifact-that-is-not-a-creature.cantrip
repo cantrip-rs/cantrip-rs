@@ -1,0 +1,57 @@
+# Sibling Rivalry on Bot2's Mox Jet, an artifact that is not a creature (CR 115.1). Bot2 taps the Mox on turn 6, so it is tapped on
+# turn 7 and the spell untaps it (CR 701.26). The Mox is not a creature, so there is no attack and no haste to check. Control
+# goes back to Bot2 at cleanup of turn 7 (CR 514.2).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Sibling Rivalry
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot2.Battlefield.Mox Jet.Tapped = true
+Bot1.Hand.Sibling Rivalry.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.Powerstone Token.Tapped = true
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Sibling Rivalry
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Powerstone Token
+Bot2.Battlefield = Island; Mox Jet; Memnite

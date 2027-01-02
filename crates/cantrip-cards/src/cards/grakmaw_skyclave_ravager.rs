@@ -14,7 +14,7 @@ fn another_creature_with_a_plus_one_counter_dies(q: &dyn Query, me: &Asker, even
 /// "When Grakmaw dies, create an X/X black and green Hydra creature token, where X is the number of +1/+1 counters on Grakmaw." The
 /// counters are read as Grakmaw last was on the battlefield (CR 608.2h, 400.7).
 fn hydra_for_its_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = effects::counters_on(g, item.object) as i32;
+    let x = g.obj(item.object).counters(CounterKind::PlusOne);
     tokens::create_sized(g, item.object, item.controller, &HYDRA, (x, x), 1)?;
     Ok(())
 }

@@ -1,0 +1,39 @@
+# Grismold, the Dreadsower (CR 101.4, 111.1): "At the beginning of your end step, each player creates a 1/1 green Plant creature token."
+# Bot1 casts Grismold on turn 1 with Mox Emerald, Mox Jet and an Island ({1}{B}{G}). Its end step makes a Plant under each player's
+# control, so Bot2 gets one too. Both are 1/1 and green. Grismold has trample from its keyword.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Grismold, the Dreadsower
+Island x21
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grismold, the Dreadsower.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plant Token.Power = 1
+? Bot1.Battlefield.Plant Token.Toughness = 1
+? Bot1.Battlefield.Plant Token.Colors = Green
+? Bot2.Battlefield.Plant Token.Power = 1
+? Bot2.Battlefield.Plant Token.Colors = Green
+? Bot1.Battlefield.Grismold, the Dreadsower.Keywords = Trample
+? Bot1.Battlefield.Grismold, the Dreadsower.Power = 3

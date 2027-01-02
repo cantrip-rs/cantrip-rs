@@ -1,0 +1,42 @@
+# Sunblade Samurai, channel: "{2}, Discard this card: Search your library for a basic Plains card, reveal it, put it into your
+# hand, then shuffle. You gain 2 life." (CR 602.1, 113.6) Bot1 draws Mox Pearl, Mox Jet, Sunblade Samurai and four Plains. It
+# casts both Moxen, then channels Sunblade Samurai from hand, paying {2} exactly from the two Moxen (pool empty). The Samurai is
+# discarded, Tundra (a Plains that is not basic) and Island (basic, not a Plains) are refused in the search, a fifth Plains is
+# revealed and comes to hand, the library is shuffled, and Bot1 gains 2 life: 22.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Sunblade Samurai
+Plains x18
+Tundra
+Island
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Hand.Sunblade Samurai.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tundra)
+! Bot1.Search(Island)
+Bot1.Search(Plains)
+? Bot1.Life = 22
+? Bot1.Graveyard = Sunblade Samurai
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Revealed = Plains; Sunblade Samurai
+Bot1.Shuffles = 1
+Bot1.Life = 22

@@ -1,0 +1,6 @@
+{
+  "name": "Share the Spoils",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters and whenever an opponent loses the game, exile the top card of each player's library.\nDuring each player's turn, that player may play a land or cast a spell from among cards exiled with this enchantment, and they may spend mana as though it were mana of any color to cast that spell. When they do, exile the top card of their library."
+}

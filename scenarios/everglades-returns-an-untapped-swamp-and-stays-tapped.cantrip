@@ -1,0 +1,26 @@
+# Everglades (CR 118.12): it enters tapped, and its trigger's return of an untapped Swamp is a payment Bot1 makes. With the
+# Swamp untapped on turn 3, Bot1 pays by returning it to hand, and Everglades stays on the battlefield, tapped.
+
+[Bot1 Deck]
+Swamp
+Everglades
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Everglades.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Swamp)
+? Bot1.Battlefield.Everglades.Tapped = true
+? Bot1.Battlefield.Swamp = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Everglades
+Bot1.Battlefield.Everglades.Tapped = true

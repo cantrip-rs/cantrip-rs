@@ -324,6 +324,7 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
             ZoneKind::Library => Origin::Library,
             ZoneKind::Sideboard => Origin::Sideboard,
             ZoneKind::AttractionDeck => Origin::AttractionDeck,
+            _ if began_in_library(s, root) => Origin::Library,
             _ => continue,
         };
         let library = o.zone.is(ZoneKind::Library);
@@ -632,7 +633,8 @@ pub(crate) fn secrets_from(game: &Game, seat: PlayerId) -> Vec<SecretChoice> {
 /// Physical-card ancestry (CR 731.2-3), distinct from `became`: a mutating spell
 /// follows the existing permanent as an object, but is still a separate deck
 /// card. On separation each new row follows its own component's card, not the
-/// merged permanent's topmost card. Ordinary games retain the old fast path.
+/// merged permanent's topmost card. Ordinary games retain the old fast path. A countered
+/// spell's card put onto the battlefield is linked too (`link_countered_cards`).
 fn physical_card_links(game: &Game) -> (HashMap<ObjectId, ObjectId>, HashMap<ObjectId, ObjectId>) {
     let s = &game.state;
     let links = |merged: &HashSet<ObjectId>| -> HashMap<ObjectId, ObjectId> {
@@ -648,7 +650,9 @@ fn physical_card_links(game: &Game) -> (HashMap<ObjectId, ObjectId>, HashMap<Obj
             .collect()
     };
     if s.merges.is_empty() {
-        return (links(&HashSet::new()), HashMap::new());
+        let mut from = links(&HashSet::new());
+        link_countered_cards(s, &mut from, &HashSet::new());
+        return (from, HashMap::new());
     }
     struct Components {
         cards: Vec<ObjectId>,
@@ -716,6 +720,7 @@ fn physical_card_links(game: &Game) -> (HashMap<ObjectId, ObjectId>, HashMap<Obj
     }
     let mut from = links(&spells);
     from.extend(separated);
+    link_countered_cards(s, &mut from, &spells);
     // A move can already have changed the objects at a tree node before its batch's history is appended.
     // The merged permanent's new object is its top component's card, including a card merged over a token.
     for (permanent, parts) in &merged {
@@ -731,13 +736,47 @@ fn physical_card_links(game: &Game) -> (HashMap<ObjectId, ObjectId>, HashMap<Obj
     (from, components)
 }
 
-/// The cards dealt into a zone: its rows that no other row became, tokens and copies left out, and the components a merged
+/// Links the card of a countered spell that was put onto the battlefield (Desertion) to that spell. By the rules it is an
+/// object with no memory of the spell (CR 400.7), so the engine ends the spell's row and begins the card's own on the
+/// stack, neither naming the other; it is the same card of its owner's deck all the same. A card's row that begins on the
+/// stack comes from nowhere else, and begins as the spell's ends: it is linked to the last row of that card that ended there
+/// and has no other after it. `merged`: the mutating spells, which are parts of a permanent.
+fn link_countered_cards(s: &GameState, from: &mut HashMap<ObjectId, ObjectId>, merged: &HashSet<ObjectId>) {
+    let begun = |(i, o): (usize, &Obj)| {
+        let id = ObjectId(i as u32);
+        (o.zone.is(ZoneKind::Stack) && !o.token && !o.card_copy && !from.contains_key(&id)).then_some(id)
+    };
+    let begun: Vec<ObjectId> = s.objects.iter().enumerate().filter_map(begun).collect();
+    let mut linked: HashSet<ObjectId> = HashSet::new();
+    for id in begun {
+        let card = s.obj(id);
+        // No card of a game that was restarted (CR 728) is an object of the one before.
+        let spell = (s.began.objects.min(id.0)..id.0).rev().map(ObjectId).find(|before| {
+            let o = s.obj(*before);
+            o.zone.is(ZoneKind::Gone) && o.became.is_none() && !o.token && !o.card_copy && (o.card, o.owner) == (card.card, card.owner) && !merged.contains(before) && !linked.contains(before)
+        });
+        if let Some(spell) = spell {
+            linked.insert(spell);
+            from.insert(id, spell);
+        }
+    }
+}
+
+/// Whether `id`, a row no other became, is a card its owner's deck was dealt with as the present game began: one in their library, or,
+/// in a restarted game, one of that deck left in exile (CR 728.5). A commander is in no library (CR 903.6).
+pub(crate) fn began_in_library(s: &GameState, id: ObjectId) -> bool {
+    let o = s.obj(id);
+    o.zone.is(ZoneKind::Library) || s.restarted() && o.zone.is(ZoneKind::Exile) && o.commander_id.is_none()
+}
+
+/// The cards dealt into a zone as the present game began (CR 728: no row of a game before it is of this one's): its rows that no other row became, tokens and copies left out, and the components a merged
 /// permanent left as (`parts`, CR 731.3), which are cards of it.
 fn roots<'a>(s: &'a GameState, zone: Zone, parts: &'a HashSet<ObjectId>) -> impl Iterator<Item = ObjectId> + 'a {
     let became: HashSet<ObjectId> = s.objects.iter().filter_map(|o| o.became).collect();
-    (0..s.objects.len() as u32).map(ObjectId).filter(move |&id| {
+    (s.began.objects..s.objects.len() as u32).map(ObjectId).filter(move |&id| {
         let o = s.obj(id);
-        o.zone == zone && !o.token && !o.card_copy && !became.contains(&id) && !parts.contains(&id)
+        let there = o.zone == zone || zone.is(ZoneKind::Library) && o.owner == zone.player && began_in_library(s, id);
+        there && !o.token && !o.card_copy && !became.contains(&id) && !parts.contains(&id)
     })
 }
 

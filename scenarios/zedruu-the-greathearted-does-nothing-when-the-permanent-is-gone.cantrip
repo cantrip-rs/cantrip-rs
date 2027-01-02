@@ -1,0 +1,53 @@
+# Memnite dies in response to the ability: nothing changes hands, and at the next upkeep X is 0.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Zedruu the Greathearted
+Memnite
+Shock
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Zedruu the Greathearted.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Zedruu the Greathearted.Activate
+Bot1.Target(Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Hand = Plains
+Bot1.Graveyard = Memnite; Shock

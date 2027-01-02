@@ -1,0 +1,46 @@
+# Geist-Honored Monk counts only creatures you control: the Memnite Bot2 casts on turn 2 does not raise its 3/3 body.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Geist-Honored Monk
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Geist-Honored Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite
+? Bot1.Battlefield.Geist-Honored Monk.Power = 3
+? Bot1.Battlefield.Geist-Honored Monk.Toughness = 3
+
+[Expect]
+Bot1.Battlefield = Geist-Honored Monk; Mox Jet; Mox Pearl; Spirit Token; Spirit Token
+Bot2.Battlefield = Memnite
+Bot1.Life = 20
+Bot2.Life = 20

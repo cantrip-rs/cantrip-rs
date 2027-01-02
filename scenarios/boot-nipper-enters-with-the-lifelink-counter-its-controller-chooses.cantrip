@@ -1,0 +1,38 @@
+# Boot Nipper (2/1 Beast, {1}{B}) enters on turn 3 with the counter its controller chooses (CR 614.1c, 614.12a, 122.1b): here the lifelink
+# counter, so it is a 2/1 with Lifelink and no deathtouch counter. The other offered counter is the one not chosen.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Boot Nipper
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Boot Nipper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(lifelink counter)
+? Stack.Count = 0
+? Bot1.Battlefield.Boot Nipper.Power = 2
+? Bot1.Battlefield.Boot Nipper.Toughness = 1
+? Bot1.Battlefield.Boot Nipper.Keywords = Lifelink
+? Bot1.Battlefield.Boot Nipper.Counters.Lifelink = 1
+? Bot1.Battlefield.Boot Nipper.Counters.Deathtouch = (absent)
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Boot Nipper
+Bot2.Battlefield = Island

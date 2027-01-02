@@ -1,0 +1,46 @@
+# Grey Host Reinforcements (1/1) has ward {3}. Turn 1 Bot1 casts it with four Moxen; its enters trigger targets Bot1 and finds no creature
+# cards. On turn 2 Bot2 has one land, so Lightning Bolt (R) leaves it nothing for the ward {3}: the Bolt is countered and Grey Host lives.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Grey Host Reinforcements
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grey Host Reinforcements.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grey Host Reinforcements)
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost (Cost: short)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Grey Host Reinforcements.Power = 1
+Bot1.Battlefield.Grey Host Reinforcements.Toughness = 1

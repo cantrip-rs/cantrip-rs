@@ -1,0 +1,6 @@
+{
+  "name": "Manascape Refractor",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters tapped.\nThis artifact has all activated abilities of all lands on the battlefield.\nYou may spend mana as though it were mana of any color to pay the activation costs of this artifact's abilities."
+}

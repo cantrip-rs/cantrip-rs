@@ -1,0 +1,22 @@
+use cantrip_api::*;
+use cantrip_mechanics::statics::{exactly_one_creature_you_control, have_lifelink, plus_pt};
+use cantrip_oracle as oracle;
+
+pub static CARD: CardDef = CardDef {
+    statics: &[
+        static_ability(
+            Layer::Ability,
+            exactly_one_creature_you_control,
+            have_lifelink,
+            "As long as you control exactly one creature, that creature gets +3/+1 and has lifelink.",
+        ),
+        static_ability(
+            Layer::PtModify,
+            exactly_one_creature_you_control,
+            plus_pt::<3, 1>,
+            "As long as you control exactly one creature, that creature gets +3/+1 and has lifelink.",
+        )
+        .continues(),
+    ],
+    ..oracle::HOMICIDAL_SECLUSION
+};

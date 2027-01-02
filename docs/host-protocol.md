@@ -72,6 +72,15 @@ and then which of its miracle abilities with, says what they drew. To every othe
   that seat still thinking about what it was asked before: the others keep the view they were last sent and hear nothing until
   it is answered. Not if another seat sees the card drawn (a revealed hand), where there is nothing to hide.
 
+Whether to use a card that may be used any time its player could mulligan (CR 103.5b, Serum Powder) is asked as they come to
+declare, and is hidden the same way: to every other seat and the public it is that declaration (`poses_as_declaration`), and
+the declaration that follows it is told to nobody.
+
+Whether to reveal a card of an opening hand, or to begin the game with it on the battlefield (CR 103.6: the Chancellors, the
+Leylines; `asked_of_opening_hand`), is held as the second kind above is, where the seat asked gave the last answer: the others are
+not told even that it kept its hand until it has answered. Asked after another seat's answer it is a pause between the last hand
+kept and the first turn, which nothing explains (`docs/known-issues.md`, KI-419).
+
 A step that asks or follows such a question names in `"Silent"` the seats for which it changes nothing, `[2]`, and its
 `Public` part says `"Silent":true` for the public; absent otherwise. The server sends those nothing of the step
 (`GameSession.Publish`, `InPersonRelay`), not even the view again, since a message more is a question more. Their clocks say
@@ -250,9 +259,13 @@ request, so a client reacts only to the error of its own check. Version 203.
 different mana values", "with mana value 3 or less") and its `Verdict` on none chosen over the object candidates; a rule that
 keeps a running total of mana value still sends `MaximumTotalManaValue` and `ManaValues` beside them, display alone. Every
 other selection of the objects among the targets picked is checked as a choice of cards is - `CheckSelectionMessage` with
-their handles, answered with `SelectionVerdictMessage` - a player among the targets being no card to the rule.
-`GameClient.Answer` settles a `TargetsChosenAnswer` to such a prompt with the host before it sends it, the players chosen
-kept as they are. `Verdict` is null for a slot that asks nothing of its targets together. Version 210.
+their handles, answered with `SelectionVerdictMessage` - and with the players among them named by seat in `Players`, those that
+may be added being the verdict's `AddablePlayers`: a player is no card to a rule of the targets together, but is one of the
+targets. A prompt whose targets an effect demands something of (CR 601.2c: "that player must choose at least one Flagbearer on
+the battlefield if able") carries what it asks in `Words` ("with at least one Flagbearer") and its `Verdict` the same way, and so does
+a `ChooseDividedTargetsPromptMessage`, whose targets are then checked without their shares. `GameClient.Answer` settles a
+`TargetsChosenAnswer` or a `TargetsDividedAnswer` to such a prompt with the host before it sends it. `Verdict` is null for a slot
+that asks nothing of its targets together. Version 210; the players, the demands and the divided targets, 282.
 
 **Checking a declaration of attackers.** A declaration of attackers (`DeclareAttackersPromptMessage`) is judged the same way, by
 the engine's one validator (`AttackRules::judge`, `crates/cantrip-state/src/attacks.rs`): each attacker eligible and attacking
@@ -265,7 +278,8 @@ verdict, whose `Addable` never offers an attack past a cap and whose `Free` is f
 creature that can't attack alone (CR 508.1c: Pet Sehlat) is eligible - declared with no other attacker it is refused, and
 another attacker beside it mends that. The prompt's
 `Requirements` are one per source, for showing the player - an `Attacker` that must attack (`TargetPlayer` `0`,
-`TargetPermanent` `0`), that must attack a seat or permanent, or that must attack a player other than `OtherThan` (a goad's,
+`TargetPermanent` `0`; so is one that must attack any of several players, tied for the most life say, which only the
+`Verdict` tells apart), that must attack a seat or permanent, or that must attack a player other than `OtherThan` (a goad's,
 two per goader) - with `MostRequirements`, the engine's own declaration `Suggested`, and the `Verdict` on no attacks
 (`Complete`, `Issue`, `Addable`, `Cost`). Any other declaration is asked with `CheckAttacksMessage { RequestId, Attacks }`,
 answered with `AttacksVerdictMessage { RequestId, Attacks, Verdict }`. `GameClient.Answer` settles every declaration of
@@ -492,6 +506,18 @@ Pillar of the Paruns), `PowerUpAbilities` (69) only for activating power-up abil
 (Thran Turbine), and `ColorlessSpellsOrAnyAbility` (71) for casting a colorless spell or activating an ability of any source (Sage
 of the Unknowable). The pool chips read "kicked spells", "instants, sorceries & kicked spells", "multicolored spells", "power-up
 abilities", "not spells" and "colorless spells & abilities". Version 281.
+
+**Mana for a subtype or freerunning.** Brotherhood Headquarters' "only to cast an Assassin spell or a spell that has freerunning, or to
+activate an ability of an Assassin source" (CR 106.6, 702.173a) is the `ManaSpendFilterView` `SubtypeSpellsOrFreerunningSpellsOrAbilities`
+(72), and, where Piracy lets it be spent only to cast spells as well, `SubtypeSpellsOrFreerunningSpells` (73), both with the subtypes
+beside them as for `SubtypeSpells`. A spell has freerunning printed or given to it, whether or not that cost could be paid. The pool
+chips read "assassin & freerunning spells, assassin abilities" and "assassin & freerunning spells". Version 283.
+
+**Mana for spells with devoid.** Corrupted Crossroads' "only to cast a spell with devoid" (CR 106.6, 702.114a) is `DevoidSpells` (74): a
+spell with the ability, not any colorless one (its ruling of 2016-01-22). The pool chip reads "devoid spells". Version 283.
+
+**Mana for spells you don't own** (CR 106.6, 108.3). `SpellsYouDontOwn` (75) is mana only for casting a spell another player owns, from
+whatever zone it is cast (Thieving Varmint). The pool chip reads "spells you don't own". Version 287.
 
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
@@ -818,6 +844,32 @@ Protocol 281 adds the mana spend filters `KickedSpells` (66), `InstantOrSorceryS
 `PowerUpAbilities` (69), `NotSpells` (70) and `ColorlessSpellsOrAnyAbility` (71; CR 106.6), for Elfhame Druid, Volshe Tideturner, Pillar
 of the Paruns, Quinjet Technician, Thran Turbine and Sage of the Unknowable. Prior filter values are unchanged.
 
+Protocol 283 adds the mana spend filters `SubtypeSpellsOrFreerunningSpellsOrAbilities` (72) and `SubtypeSpellsOrFreerunningSpells` (73; CR
+106.6, 702.173a), for Brotherhood Headquarters, and `DevoidSpells` (74; CR 702.114a), for Corrupted Crossroads. Prior filter values are unchanged.
+
+Protocol 286 adds the mana spend effect `GainsLastingHaste` (4; CR 106.6, 611.2a), for Hall of the Bandit Lord: a creature spell the
+mana is spent on gains haste with no duration, where `GainsHaste` (1) is until end of turn. It comes with no filter, or with `Spells` for
+Piracy's. The pool chip reads "lasting haste". Prior effect values are unchanged.
+
+Protocol 287 adds the mana spend filter `SpellsYouDontOwn` (75; CR 106.6, 108.3), for Thieving Varmint. Prior filter values are
+unchanged.
+
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have
 been removed, or never put on it. The card says RENOWNED.
+
+**Givers.** Protocol 284 adds `Givers` to `ActionOptionMessage` (key 42) and to `ChooseModesPromptMessage` (key 15). On a cast or a
+land play they are the permanents whose permission it is made by and whose alternative cost it pays, where it matters which of
+several alike is used: two As Foretolds each let one spell a turn be cast for {0} (CR 113.2c), so a card has a row for each, and the
+rows differ in nothing else. On the choice of cost as an effect has a card cast (CR 608.2g) they are the permanent that gives each
+mode, index for index, 0 for a mode not told apart so, and the list is empty where none is. A cost that may be paid for
+every spell (Omniscience) is one row however many permanents give it, and names none. A client names the giver where two rows of a
+card have givers of one name, or read the same (`Cantrip.Client.Givers`): "(As Foretold #2, 1 time)", its place among its controller's permanents of
+that name and its counters.
+
+**Restarted.** Protocol 285 adds `GameRestartedEvent` (union key 33; `Player`, the seat whose effect did it): the game was restarted (CR
+728). It is the same game of the match, which nobody has won, lost or drawn. The events after it, their sequence going on, are of the new
+game: opening hands and mulligans, asked as at the start of any game, then turn 1. The views show it from its beginning too: turn 0
+until its first turn, every handle a new one. A player with a companion their deck
+allows is asked whether to reveal it with a `MayPromptMessage` of verb `RevealCompanion`, a question nobody else may know of (above); asked
+after another seat's answer it is a pause before the opening hands (`docs/known-issues.md`, KI-419).

@@ -1,0 +1,99 @@
+# "Exiled with this creature" (CR 607.2a): two Chemisters exile Shock and Lightning Bolt. The first one offers only
+# Shock. The second is returned to hand and cast again: a new object (CR 400.7), it has exiled nothing, so Lightning
+# Bolt stays in exile. {U}{U} doesn't pay for the ability, {R}{R} does.
+
+[Variant]
+Bot1: hand 17; maximum 17
+
+[Bot1 Deck]
+Izzet Chemister
+Izzet Chemister
+Shock
+Lightning Bolt
+Unsummon
+Memnite
+Gleemox x10
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Izzet Chemister.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Izzet Chemister.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Izzet Chemister#1.Activate(Bot1.Graveyard.Shock; Ability: Exile target)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Battlefield.Izzet Chemister#2.Activate(Bot1.Graveyard.Lightning Bolt; Ability: Exile target)
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock; Lightning Bolt
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Izzet Chemister#1.Activate(Ability: Cast any number)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Izzet Chemister)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Izzet Chemister.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+! Bot1.Battlefield.Izzet Chemister.Activate(Ability: Cast any number; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Izzet Chemister.Activate(Ability: Cast any number)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Lightning Bolt
+Stack.Count = 0
+Bot2.Life = 13

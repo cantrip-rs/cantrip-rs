@@ -1,0 +1,45 @@
+# Leech Fanatic (2/2, {1}{B}) has lifelink during its controller's turn alone: none on Bot2's turn 4, and lifelink on
+# turn 5, when it attacks Bot2 unblocked for 2 and Bot1 gains 2.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Leech Fanatic
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Leech Fanatic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Leech Fanatic.Keywords = (absent)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Leech Fanatic.Keywords = Lifelink
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Leech Fanatic > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Life = 22
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18

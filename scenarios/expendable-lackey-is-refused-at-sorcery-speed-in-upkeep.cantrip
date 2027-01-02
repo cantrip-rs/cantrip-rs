@@ -1,0 +1,37 @@
+# "Activate only as a sorcery" (CR 602.5d): on Bot1's turn 3 upkeep Mox Sapphire and Mox Jet are untapped and pay {1}{U}, so
+# only the timing refuses the graveyard activation. Shock kills the Lackey on turn 2; no Fish is made.
+
+[Bot1 Deck]
+Expendable Lackey
+Mox Sapphire
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Shock
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Expendable Lackey.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Expendable Lackey)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Graveyard.Expendable Lackey.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Expendable Lackey
+Exile =
+Bot1.Battlefield = Mox Sapphire; Mox Jet
+Stack.Count = 0

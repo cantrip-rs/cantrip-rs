@@ -1,0 +1,19 @@
+# Okina, Temple to the Grandfathers enters untapped on turn 1 and taps for exactly {G} (CR 605.1a): the pool holds {G} and nothing else.
+# A red mana ability would leave {R} in the pool instead.
+
+[Bot1 Deck]
+Okina, Temple to the Grandfathers
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Okina, Temple to the Grandfathers.Play
+Bot1.Battlefield.Okina, Temple to the Grandfathers.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Okina, Temple to the Grandfathers.Tapped = true
+Bot1.Mana = {G}

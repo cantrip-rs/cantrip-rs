@@ -1,0 +1,46 @@
+# Spawning Kraken: a Leviathan, an Octopus, a Serpent and the Kraken itself each make a 9/9 blue Kraken as they deal combat damage to a
+# player together on turn 5 (CR 510.2, 603.2), and Memnite, none of the four, makes none. Bot2 starts at 60 life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Spawning Kraken
+Nemesis of Reason
+Cephalid Looter
+Sandbar Serpent
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Life]
+Bot2: 60
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Spawning Kraken.Cast(Ability: Without paying)
+Bot1.Hand.Nemesis of Reason.Cast(Ability: Without paying)
+Bot1.Hand.Cephalid Looter.Cast(Ability: Without paying)
+Bot1.Hand.Sandbar Serpent.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+[T5 Bot1.Main1]
+Bot1.Attack(Spawning Kraken > Bot2; Nemesis of Reason > Bot2; Cephalid Looter > Bot2; Sandbar Serpent > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 45
+Stack.Count = 0
+Bot1.Battlefield.Kraken Token#1.Power = 9
+Bot1.Battlefield.Kraken Token#1.Toughness = 9
+Bot1.Battlefield.Kraken Token#1.Colors = Blue
+Bot1.Battlefield.Kraken Token#1.Subtypes = Kraken
+Bot1.Battlefield.Count = 10

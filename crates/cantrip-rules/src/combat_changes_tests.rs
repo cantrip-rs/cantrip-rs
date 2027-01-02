@@ -75,7 +75,7 @@ fn update_attackers(g: &mut Game, update: impl FnOnce(&mut [Attacker])) {
 }
 fn edges(g: &Game) -> Vec<(ObjectId, ObjectId, bool)> {
     g.log.iter().filter_map(|r| match r.event {
-        Event::Blocks { blocker, attacker, declared } => Some((blocker, attacker, declared)), _ => None,
+        Event::Blocks { blocker, attacker, declared, .. } => Some((blocker, attacker, declared)), _ => None,
     }).collect()
 }
 fn damage(g: &mut Game) {
@@ -382,7 +382,7 @@ fn enter_blocking(g: &mut Game, def: &'static CardDef, attackers: &[ObjectId]) -
     ops::create_token_copies_blocking(&mut cx(g), &copies, THEM).expect("nothing left to ask")
 }
 fn entered(g: &Game) -> Vec<(ObjectId, ObjectId)> {
-    g.log.iter().filter_map(|r| match r.event { Event::EnteredBlocking { blocker, attacker } => Some((blocker, attacker)), _ => None }).collect()
+    g.log.iter().filter_map(|r| match r.event { Event::EnteredBlocking { blocker, attacker, .. } => Some((blocker, attacker)), _ => None }).collect()
 }
 
 #[test]

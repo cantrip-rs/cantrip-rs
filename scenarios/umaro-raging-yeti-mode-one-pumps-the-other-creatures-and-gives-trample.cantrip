@@ -1,0 +1,45 @@
+# Umaro, Raging Yeti: cast on turn 1 for {5}{R} with Forest (Llanowar Elves), three Moxen and Black Lotus (red). At the beginning
+# of combat the die shows 1: mode one, "other creatures you control get +3/+0 and gain trample until end of turn". Elves
+# 1/1 -> 4/1; Umaro stays 6/6 (not other).
+
+[Dice]
+1
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Umaro, Raging Yeti
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Umaro, Raging Yeti.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 4
+Bot1.Battlefield.Umaro, Raging Yeti.Power = 6
+Bot2.Life = 20
+Bot1.Battlefield.Llanowar Elves.Toughness = 1

@@ -1,0 +1,38 @@
+# Bot1 sacrifices a Soldier token and draws two cards. The token is no card (CR 108.2b), so Grizzly Bears, the one creature card in
+# its graveyard, returns with nothing to choose.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Raise the Alarm
+Entomb
+Infernal Offering
+Island
+Island x4
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infernal Offering.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Soldier Token#1)
+! Bot1.Choose(Soldier Token)
+
+[Expect]
+Bot1.Battlefield = Soldier Token; Grizzly Bears
+Bot1.Hand.Count = 3
+Bot2.Battlefield.Count = 0

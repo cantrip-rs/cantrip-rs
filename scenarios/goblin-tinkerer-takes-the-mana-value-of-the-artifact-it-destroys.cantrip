@@ -1,0 +1,43 @@
+# Goblin Tinkerer destroys Bot2's Smuggler's Copter, mana value 2, which deals 2 damage to Tinkerer's 2 toughness and kills it (Oracle text, CR 608.2h, 120.3e).
+[Bot1 Deck]
+Goblin Tinkerer
+Mountain
+Forest
+Mox Ruby
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Smuggler's Copter
+Forest
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Goblin Tinkerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Smuggler's Copter.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Goblin Tinkerer.Activate(Bot2.Battlefield.Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard = Goblin Tinkerer
+Bot2.Graveyard = Smuggler's Copter

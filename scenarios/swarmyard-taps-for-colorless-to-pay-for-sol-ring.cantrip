@@ -1,0 +1,24 @@
+# Swarmyard's "{T}: Add {C}." (CR 106.1, 605.1a): on turn 1 its only colorless mana pays the {1} of Sol Ring, which resolves onto
+# the battlefield. Swarmyard makes no green mana, so Llanowar Elves ({G}) is refused before the land is tapped.
+[Bot1 Deck]
+Swarmyard
+Sol Ring
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swarmyard.Play
+! Bot1.Hand.Llanowar Elves.Cast(Mana: short)
+Bot1.Battlefield.Swarmyard.Activate(Ability: Add {C})
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Swarmyard; Sol Ring
+Bot1.Battlefield.Swarmyard.Tapped = true
+Bot1.Hand.Count = 5

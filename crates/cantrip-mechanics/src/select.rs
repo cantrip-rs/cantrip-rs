@@ -228,7 +228,7 @@ pub fn one_card_to_a_slot(choice: &Choice, slots: usize, fits: impl Fn(ObjectId,
 
 /// A largest set of the candidates that fill slots as `one_card_to_a_slot` judges it: the sets that can be matched to the slots
 /// form a matroid, so taking each candidate in turn while the cards so far still fill slots is exact.
-fn largest_one_card_to_a_slot(choice: &Choice, slots: usize, fits: impl Fn(ObjectId, usize) -> bool) -> Vec<ObjectId> {
+pub fn largest_one_card_to_a_slot(choice: &Choice, slots: usize, fits: impl Fn(ObjectId, usize) -> bool) -> Vec<ObjectId> {
     let mut chosen: Vec<ObjectId> = Vec::new();
     for &card in choice.candidates {
         chosen.push(card);
@@ -594,6 +594,44 @@ fn different_names(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     });
     Verdict { complete, addable }
 }
+
+/// Whether each card, given by the wanted colors it is (bits by color), can be taken as a different one of the colors.
+fn one_color_each(colors: &[u8], taken: u8) -> bool {
+    match colors.split_first() {
+        None => true,
+        Some((&mine, rest)) => Color::ALL.into_iter().any(|c| mine & !taken & (1 << c as u8) != 0 && one_color_each(rest, taken | 1 << c as u8)),
+    }
+}
+
+/// "A [color] card, a [color] card, and a [color] card" of one search, the colors those of `WANTED` (bits of `Color as u8`)
+/// (CR 701.23): the cards chosen are each one of those, a different one each, and a multicolored card fills any one of its
+/// colors' places without limiting the others (the rulings). Each color word is read as the source's text has it (CR 612.2).
+/// Any of the cards of such a set are such a set too, so each may be left unfound (CR 701.23b).
+fn one_card_of_each_color<const WANTED: u8>(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let words = q.words(choice.source);
+    let slots = |cards: &[ObjectId]| {
+        cards
+            .iter()
+            .map(|&card| {
+                let colors = q.chars(card).colors;
+                Color::ALL.into_iter().filter(|&c| WANTED & (1 << c as u8) != 0 && colors.has(words.color(c))).fold(0u8, |bits, c| bits | 1 << c as u8)
+            })
+            .collect::<Vec<u8>>()
+    };
+    let addable = Bits::of(choice.candidates.len(), |i| {
+        let with: Vec<ObjectId> = choice.selected.iter().copied().chain([choice.candidates[i]]).collect();
+        !choice.selected.contains(&choice.candidates[i]) && one_color_each(&slots(&with), 0)
+    });
+    Verdict { complete: one_color_each(&slots(choice.selected), 0), addable }
+}
+
+const BLACK_GREEN_BLUE: u8 = 1 << Color::Black as u8 | 1 << Color::Green as u8 | 1 << Color::Blue as u8;
+
+/// "A black card, a green card, and a blue card", a different card each. Lotuslight Dancers prints it.
+pub const ONE_CARD_EACH_OF_BLACK_GREEN_AND_BLUE: Part = part(&(one_card_of_each_color::<BLACK_GREEN_BLUE> as SelectFn), 0, "a black, a green and a blue card");
+
+/// "A white card, a blue card, a black card, a red card, and a green card", a different card each. Conflux prints it.
+pub const ONE_CARD_OF_EACH_COLOR: Part = part(&(one_card_of_each_color::<0b11111> as SelectFn), 0, "a white, a blue, a black, a red and a green card");
 
 /// "With different names" (CR 201.2b): each card chosen has a name, and no two of them a name in common - a split card
 /// shares a name with a card named for either half (CR 201.2a, `same_name`). Fblthp, Knows the Way and Gifts Ungiven

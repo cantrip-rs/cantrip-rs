@@ -1,0 +1,8 @@
+{
+  "name": "Scuttlemutt",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Add one mana of any color.\n{T}: Target creature becomes the color or colors of your choice until end of turn."
+}

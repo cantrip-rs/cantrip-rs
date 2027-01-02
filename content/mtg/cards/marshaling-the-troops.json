@@ -1,0 +1,6 @@
+{
+  "name": "Marshaling the Troops",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Tap any number of untapped creatures you control. You gain 4 life for each creature tapped this way."
+}

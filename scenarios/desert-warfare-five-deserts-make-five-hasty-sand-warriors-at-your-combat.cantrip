@@ -1,0 +1,59 @@
+# Desert Warfare: with four Deserts (Bot2's Desert not counted) nothing happens at Bot1's combat; with five, five 1/1 red, green
+# and white Sand Warriors arrive with haste and may attack; two turns later, with six, six more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Desert Warfare
+Desert of the True
+Desert of the Fervent
+Desert of the Glorified
+Desert of the Indomitable
+Island
+Desert of the Mindful
+Island
+Desert
+Island x20
+
+[Bot2 Deck]
+Desert of the True
+Island x20
+
+[Actions]
+Bot1.Hand.Desert of the True.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Desert Warfare.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Desert of the True.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Desert of the Fervent.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Desert of the Glorified.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Desert of the Indomitable.Play
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Count = 6
+[T9 Bot1.Main1]
+Bot1.Hand.Desert of the Mindful.Play
+[T9 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sand Warrior Token#1.Keywords = Haste
+? Bot1.Battlefield.Sand Warrior Token#1.Colors = Green; Red; White
+Bot1.Attack(Sand Warrior Token#1 > Bot2; Sand Warrior Token#2 > Bot2; Sand Warrior Token#3 > Bot2; Sand Warrior Token#4 > Bot2; Sand Warrior Token#5 > Bot2)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Count = 12
+[T11 Bot1.Main1]
+Bot1.Hand.Desert.Play
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Sand Warrior Token#5.Power = 1
+Bot1.Battlefield.Sand Warrior Token#5.Toughness = 1
+Bot1.Battlefield.Count = 19

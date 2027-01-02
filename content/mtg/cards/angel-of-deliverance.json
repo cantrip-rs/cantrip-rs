@@ -1,0 +1,11 @@
+{
+  "name": "Angel of Deliverance",
+  "manaCost": "{6}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nDelirium — Whenever this creature deals damage, if there are four or more card types among cards in your graveyard, exile target creature an opponent controls.",
+  "keywords": [
+    "Flying"
+  ]
+}

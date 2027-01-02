@@ -1,0 +1,41 @@
+# Bot1's Parallax Wave has five fade counters, but is an enchantment; the +1/+1 counter on Arcbound Worker is on an artifact creature Bot2
+# controls. Neither can pay for Soul Diviner's ability.
+
+[Bot1 Deck]
+Gleemox x4
+Soul Diviner
+Parallax Wave
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Arcbound Worker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Soul Diviner.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Arcbound Worker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Parallax Wave.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Parallax Wave.Counters.Fade = 5
+? Bot2.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = 1
+! Bot1.Battlefield.Soul Diviner.Activate(Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Soul Diviner.Tapped = false

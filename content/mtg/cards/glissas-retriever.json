@@ -1,0 +1,12 @@
+{
+  "name": "Glissa's Retriever",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Phyrexian Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Haste, toxic 3 (Players dealt combat damage by this creature also get three poison counters.)\nThis creature can't be blocked by creatures with power 2 or less.\nCorrupted — When this creature dies, exile it. When you do, return up to X target cards from your graveyard to your hand, where X is the number of opponents who have three or more poison counters.",
+  "keywords": [
+    "Haste",
+    "Toxic 3"
+  ]
+}

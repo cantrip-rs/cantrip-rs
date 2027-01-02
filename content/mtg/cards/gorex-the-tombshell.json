@@ -1,0 +1,11 @@
+{
+  "name": "Gorex, the Tombshell",
+  "manaCost": "{6}{B}{B}",
+  "type": "Legendary Creature — Zombie Turtle",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "As an additional cost to cast this spell, you may exile any number of creature cards from your graveyard. This spell costs {2} less to cast for each card exiled this way.\nDeathtouch\nWhenever Gorex attacks or dies, choose a card at random exiled with Gorex and put that card into its owner's hand.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

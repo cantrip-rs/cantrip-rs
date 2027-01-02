@@ -1,0 +1,6 @@
+{
+  "name": "Orazca Relic",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\n{T}: Add {C}.\n{T}, Sacrifice this artifact: You gain 3 life and draw a card. Activate only if you have the city's blessing."
+}

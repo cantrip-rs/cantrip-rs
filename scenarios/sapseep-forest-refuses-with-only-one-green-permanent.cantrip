@@ -1,0 +1,42 @@
+# Sapseep Forest: "{G}, {T}: You gain 1 life. Activate only if you control two or more green permanents." With one Grizzly Bears
+# (green) and two Forests (colorless) the activation is refused on turn 5 and Bot1 stays at 20. The Sapseep Forest stays untapped.
+
+[Bot1 Deck]
+Sapseep Forest
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Forest x3
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sapseep Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sapseep Forest.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Battlefield.Sapseep Forest.Activate(Ability: gain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Sapseep Forest.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Power = 2

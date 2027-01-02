@@ -1,0 +1,54 @@
+# Bounty Hunter's counter ability is refused for Bot2's Cabal Evangel, a black creature, so the Evangel gets no bounty counter and stays a 2/2 (Oracle text: put a bounty counter on target nonblack creature).
+[Bot1 Deck]
+Bounty Hunter
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Mox Jet
+Cabal Evangel
+Forest
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Cabal Evangel.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bounty Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Bounty Hunter.Activate(Bot2.Battlefield.Cabal Evangel; Ability: Put a bounty counter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Cabal Evangel.Power = 2
+Bot1.Battlefield.Bounty Hunter.Tapped = false

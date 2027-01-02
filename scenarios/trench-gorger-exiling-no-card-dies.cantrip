@@ -1,0 +1,32 @@
+# Bot1 searches and exiles nothing: the number is 0, and a 0/0 goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Trench Gorger
+Island x3
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trench Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Trench Gorger.Power = 6
+Bot1.Library.Count = 12

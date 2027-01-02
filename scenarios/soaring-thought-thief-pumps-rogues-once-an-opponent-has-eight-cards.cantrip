@@ -1,0 +1,59 @@
+# Soaring Thought-Thief, three players: on turn 4 (Bot1's second) the attack with two Rogues mills two cards from each opponent once (CR 603.2c). With both opponents at
+# eight cards or more (one each discarded in their own cleanup) after Sphinx Mindbreaker's ten, Rogues you control, the Thief among them, get +1/+0 once and Memnite nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Soaring Thought-Thief
+Network Disruptor
+Memnite
+Sphinx Mindbreaker
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot3.Choose()
+Bot1.Hand.Soaring Thought-Thief.Cast(Ability: Without paying)
+Bot1.Hand.Network Disruptor.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Soaring Thought-Thief.Power = 1
+Bot1.Attack(Soaring Thought-Thief > Bot2; Network Disruptor > Bot3; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard.Count = 3
+? Bot3.Graveyard.Count = 3
+[T4 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Hand.Sphinx Mindbreaker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 13
+Bot3.Graveyard.Count = 13
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Soaring Thought-Thief.Power = 2
+Bot1.Battlefield.Soaring Thought-Thief.Toughness = 3
+Bot1.Battlefield.Network Disruptor.Power = 2
+Bot1.Battlefield.Memnite.Power = 1

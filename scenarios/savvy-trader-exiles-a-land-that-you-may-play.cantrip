@@ -1,0 +1,29 @@
+# Savvy Trader exiles Evolving Wilds, a permanent card, from Bot1's graveyard, and Bot1 plays it from exile as its land for turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Evolving Wilds
+Savvy Trader
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Savvy Trader.Cast
+Bot1.Target(Bot1.Graveyard.Evolving Wilds)
+Bot1.Exile.Evolving Wilds.Play
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Evolving Wilds.Tapped = false
+Exile =

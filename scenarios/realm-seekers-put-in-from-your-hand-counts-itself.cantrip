@@ -1,0 +1,33 @@
+# Realm Seekers put onto the battlefield from the hand with Show and Tell counts itself (the ruling of 2014-05-29): as it
+# enters, Bot1's hand is Realm Seekers and two Islands and Bot2's is seven Islands, so X is 10.
+
+[Bot1 Deck]
+Realm Seekers
+Show and Tell
+Gleemox
+Gleemox
+Gleemox
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Realm Seekers)
+Bot2.Choose()
+
+[Expect]
+Bot1.Battlefield.Realm Seekers.Counters.PlusOnePlusOne = 10
+Bot1.Hand = Island; Island
+Bot2.Hand.Count = 7

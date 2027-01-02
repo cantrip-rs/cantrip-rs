@@ -1,0 +1,99 @@
+# Crash of Rhino Beetles gets +10/+10 as long as its controller controls ten or more lands (CR 613.4c). Cast on turn 17 with the ninth
+# land it is 5/5; the tenth land on turn 19 makes it 15/15. Eleven permanents at the end: ten Forests and the Beetles.
+
+[Bot1 Deck]
+Crash of Rhino Beetles
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T16 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T17 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Crash of Rhino Beetles.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crash of Rhino Beetles.Power = 5
+? Bot1.Battlefield.Crash of Rhino Beetles.Toughness = 5
+[T18 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T19 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Crash of Rhino Beetles.Power = 15
+? Bot1.Battlefield.Crash of Rhino Beetles.Toughness = 15
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crash of Rhino Beetles.Power = 15
+Bot1.Battlefield.Crash of Rhino Beetles.Toughness = 15
+Bot1.Battlefield.Crash of Rhino Beetles.Keywords = Trample
+Bot1.Battlefield.Count = 11

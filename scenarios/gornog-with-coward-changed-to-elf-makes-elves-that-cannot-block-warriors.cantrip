@@ -1,0 +1,49 @@
+# Artificial Evolution makes Gornog's Coward read Elf (CR 612.2): the targeted Aegis Turtle becomes an Elf, Bot2's Devoted
+# Hero already is one, neither can block the Warriors, and they count for +2/+0.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Gornog, the Red Reaper
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Aegis Turtle
+Devoted Hero
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gornog, the Red Reaper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Devoted Hero.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Gornog, the Red Reaper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Coward)
+Bot1.Modes(Elf)
+Bot1.Attack(Gornog, the Red Reaper > Bot2)
+Bot1.Target(Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Aegis Turtle.Subtypes = Elf
+? Bot1.Battlefield.Gornog, the Red Reaper.Power = 4
+! Bot2.Block(Aegis Turtle > Gornog, the Red Reaper)
+! Bot2.Block(Devoted Hero > Gornog, the Red Reaper)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16

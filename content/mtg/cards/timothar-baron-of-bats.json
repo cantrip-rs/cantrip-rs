@@ -1,0 +1,8 @@
+{
+  "name": "Timothar, Baron of Bats",
+  "manaCost": "{4}{B}{B}",
+  "type": "Legendary Creature — Vampire Noble",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Ward—Discard a card.\nWhenever another nontoken Vampire you control dies, you may pay {1} and exile it. If you do, create a 1/1 black Bat creature token with flying. It gains \"When this token deals combat damage to a player, sacrifice it and return the exiled card to the battlefield tapped.\""
+}

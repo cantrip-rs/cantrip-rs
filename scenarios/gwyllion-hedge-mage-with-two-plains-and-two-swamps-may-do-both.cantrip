@@ -1,0 +1,37 @@
+# Gwyllion Hedge-Mage: "When this creature enters, if you control two or more Plains, you may create a 1/1 white Kithkin Soldier
+# creature token." and "When this creature enters, if you control two or more Swamps, you may put a -1/-1 counter on target
+# creature." Bot1's two Scrublands are Plains and Swamps both (CR 305.6), so both trigger (CR 603.4), and the counter destroys
+# Bot2's Memnite (CR 704.5f).
+
+[Bot1 Deck]
+Scrubland
+Scrubland
+Black Lotus
+Gwyllion Hedge-Mage
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Scrubland.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Scrubland.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gwyllion Hedge-Mage.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Accept
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Kithkin Soldier Token.Power = 1
+Bot1.Battlefield.Kithkin Soldier Token.Toughness = 1
+Bot1.Battlefield.Kithkin Soldier Token.Colors = White
+Bot1.Battlefield.Kithkin Soldier Token.Subtypes = Kithkin; Soldier
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Memnite

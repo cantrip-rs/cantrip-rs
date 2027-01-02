@@ -1,0 +1,72 @@
+# "When you cast your commander" (CR 903.3): Bot2's commander Memnite and Bot1's Skyfire Phoenix both die to Lightning Bolts on turn 2.
+# On turn 3 Bot1 casts that Memnite from exile with Mnemonic Betrayal. It is a commander, but not Bot1's, so the Phoenix stays in the graveyard.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Crimson Honor Guard
+
+[Bot2 Commander]
+Memnite
+
+[Bot1 Deck]
+Gleemox x4
+Skyfire Phoenix
+Mnemonic Betrayal
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Mountain x4
+Mountain x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Skyfire Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Command.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Skyfire Phoenix)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Skyfire Phoenix
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Mnemonic Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Exile.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Skyfire Phoenix = (absent)
+Bot1.Graveyard = Skyfire Phoenix

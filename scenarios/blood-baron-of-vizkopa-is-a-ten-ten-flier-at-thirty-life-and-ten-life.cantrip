@@ -1,0 +1,61 @@
+# Blood Baron of Vizkopa: "As long as you have 30 or more life and an opponent has 10 or less life, this creature gets +6/+6 and has
+# flying." Bot1 starts at 30 and Bot2 at 10, so on turn 1 the 4/4 Blood Baron is a 10/10 with flying and lifelink (CR 613.4c, 613.1f).
+# Five Moxes (W, B and three generic) pay its {3}{W}{B} on turn 1.
+
+[Life]
+Bot1: 30
+Bot2: 10
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Blood Baron of Vizkopa
+Swamp x10
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Blood Baron of Vizkopa.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 30
+Bot2.Life = 10
+Bot1.Battlefield.Blood Baron of Vizkopa.Power = 10
+Bot1.Battlefield.Blood Baron of Vizkopa.Toughness = 10
+Bot1.Battlefield.Blood Baron of Vizkopa.Keywords = Flying; Lifelink

@@ -1,0 +1,50 @@
+# "Instead they roll that many dice plus one": Valiant Endeavor's two d6 are three, 6, 2 and 4. Bot1 ignores the 2, and only then does
+# Bot2 choose one of the two results left: 4, and gets six Knights. Nothing had power 4 or more.
+
+[Dice]
+6
+2
+4
+
+[Bot1 Deck]
+Island
+Bamboozling Beeble
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Valiant Endeavor
+Plains x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bamboozling Beeble.Cast
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Bamboozling Beeble.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Valiant Endeavor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Ignore the 2)
+Bot2.Modes(result 4)
+? Bot2.Battlefield.Count = 9
+? Bot2.DiceRolled = d6: 6; d6: 4
+
+[Expect]
+Bot1.Battlefield = Bamboozling Beeble; Island

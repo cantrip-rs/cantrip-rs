@@ -1,0 +1,8 @@
+{
+  "name": "Skeleton Scavengers",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Skeleton",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with a +1/+1 counter on it.\nPay {1} for each +1/+1 counter on this creature: Regenerate this creature. When it regenerates this way, put a +1/+1 counter on it."
+}

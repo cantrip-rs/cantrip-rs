@@ -1,0 +1,6 @@
+{
+  "name": "Fires of Yavimaya",
+  "manaCost": "{1}{R}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have haste.\nSacrifice this enchantment: Target creature gets +2/+2 until end of turn."
+}

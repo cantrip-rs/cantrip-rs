@@ -1,0 +1,36 @@
+# Rhys the Exiled's attack trigger (CR 119.3, 608.2c): with Llanowar Elves (an Elf) beside it, Rhys counts itself and the Elves, so
+# Bot1 gains 2 life on turn 5. Rhys (3 damage) is unblocked, so Bot2 goes to 17. Black Lotus pays for Rhys on turn 1.
+[Bot1 Deck]
+Black Lotus
+Rhys the Exiled
+Llanowar Elves
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rhys the Exiled.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Rhys the Exiled > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Bot2.Life = 17

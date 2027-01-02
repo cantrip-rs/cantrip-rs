@@ -1,0 +1,81 @@
+# Forum Filibuster ({3}{W}{W} enchantment): at the beginning of Bot1's upkeep a 2/1 Inkling with flying is created, and the reflexive
+# "when you do" trigger (CR 603.12) returns up to one target Aura or Equipment card from Bot1's graveyard to the battlefield attached to
+# that token (CR 303.4i). The card here is an Aura, Animal Friend (enchant creature), so the Aura branch of the filter is what lets it be
+# targeted and returned. Turn 1: Plains, Mox Emerald, Mox Pearl and Mox Sapphire pay for Memnite (free), Animal Friend on Memnite, then
+# Disenchant on Animal Friend (Animal Friend is an enchantment), so Animal Friend is in the graveyard. Turn 3 draw: Forum Filibuster.
+# Turn 5 draw: Plains; five sources cast Filibuster. Turn 7 upkeep: Animal Friend comes back attached to the Inkling.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Memnite
+Animal Friend
+Disenchant
+Plains
+Forum Filibuster
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Animal Friend.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Animal Friend)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Disenchant; Animal Friend
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Forum Filibuster.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Animal Friend)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Animal Friend.AttachedTo = Inkling Token
+
+[Expect]
+Bot1.Battlefield.Inkling Token.Power = 2
+Bot1.Battlefield.Inkling Token.Toughness = 1
+Bot1.Battlefield.Inkling Token.Keywords = Flying
+Bot1.Battlefield.Animal Friend.AttachedTo = Inkling Token
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Disenchant

@@ -1,0 +1,6 @@
+{
+  "name": "Obzedat's Aid",
+  "manaCost": "{3}{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Return target permanent card from your graveyard to the battlefield."
+}

@@ -1,0 +1,48 @@
+# With the trigger on the stack Bot2 kills Denry Klin, which has two +1/+1 counters, the one it entered with doubled:
+# Memnite still gets two (CR 603.4, 608.2h).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Denry Klin, Editor in Chief
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Denry Klin, Editor in Chief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(+1/+1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Denry Klin, Editor in Chief)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3

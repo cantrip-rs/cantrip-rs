@@ -1,0 +1,52 @@
+# Ceaseless Conflict makes a Spirit for each nontoken creature Bot1 controlled that was destroyed: Memnite and Ornithopter, so two. The
+# Soldier tokens of Raise the Alarm are destroyed but are tokens, and Grizzly Bears has indestructible from Darksteel Plate and
+# stays, so neither counts.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Memnite
+Ornithopter
+Grizzly Bears
+Darksteel Plate
+Raise the Alarm
+Ceaseless Conflict
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Darksteel Plate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Darksteel Plate.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ceaseless Conflict.Cast
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Grizzly Bears; Darksteel Plate; Spirit Token; Spirit Token
+Bot1.Battlefield.Spirit Token#2.Power = 3
+Bot1.Battlefield.Spirit Token#2.Toughness = 2

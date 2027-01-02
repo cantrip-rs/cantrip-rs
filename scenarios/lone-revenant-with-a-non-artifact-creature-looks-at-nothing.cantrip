@@ -1,0 +1,47 @@
+# Lone Revenant: Llanowar Elves is a creature that is not an artifact, so Bot1 controls another creature and the "if you control no
+# other creatures" condition is false. The Moxen are artifacts that stay on the battlefield, so no Mox is used: Forest pays for the
+# Elves on turn 1; on turn 3 Black Lotus (3 blue, sacrificed), the Forest and an Island pay for the Revenant. On turn 5 the Revenant hits
+# Bot2 for 4 (20 -> 16). The trigger must not fire: no look at the top four happens (Bot1.Looked is absent) and nothing is left on
+# the stack.
+# Bot1 drew on turns 3 and 5, so the library holds 18 and the hand 4.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Lone Revenant
+Island x23
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Lone Revenant.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Attack(Lone Revenant > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Library.Count = 18
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Stack.Count = 0
+Bot1.Looked = (absent)

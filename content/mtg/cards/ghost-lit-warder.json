@@ -1,0 +1,8 @@
+{
+  "name": "Ghost-Lit Warder",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{3}{U}, {T}: Counter target spell unless its controller pays {2}.\nChannel — {3}{U}, Discard this card: Counter target spell unless its controller pays {4}."
+}

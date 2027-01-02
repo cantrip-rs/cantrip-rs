@@ -1,0 +1,41 @@
+# Hunted Dragon (CR 702.10, 603.1): its enters trigger gives Bot2 three Knights once. Cast on turn 1 with haste (CR 702.10b), the Dragon attacks
+# Bot2 for 6 in the same turn. Attacking is not entering, so Bot2 still has exactly the three Knights from the enters trigger, and Bot2 is at 14.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Hunted Dragon
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hunted Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 3
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Hunted Dragon > Bot2)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Knight Token; Knight Token; Knight Token
+Bot2.Life = 14
+Bot1.Life = 20

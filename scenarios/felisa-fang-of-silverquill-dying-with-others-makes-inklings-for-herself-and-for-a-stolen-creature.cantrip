@@ -1,0 +1,86 @@
+# Wrath of God destroys all creatures at once (CR 603.10a): Felisa, who has a +1/+1 counter, sees herself die and the
+# Walking Ballista Bot1 controls with Control Magic, which has two. Bot1 gets three Inklings, though the Ballista goes
+# to Bot2's graveyard.
+
+[Variant]
+Bot1: hand 20; maximum 20
+
+[Bot1 Deck]
+Felisa, Fang of Silverquill
+Travel Preparations
+Control Magic
+Wrath of God
+Gleemox x14
+Island x20
+
+[Bot2 Deck]
+Walking Ballista
+Gleemox x4
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Felisa, Fang of Silverquill.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Travel Preparations.Cast
+Bot1.Target(Bot1.Battlefield.Felisa, Fang of Silverquill)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Walking Ballista.Cast(X: 2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Walking Ballista
+Bot1.Battlefield.Inkling Token#3.Tapped = true
+Bot1.Battlefield.Inkling Token#4 = (absent)

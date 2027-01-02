@@ -1,0 +1,81 @@
+# Baron Sengir's "{T}: Regenerate another target Vampire" (CR 701.19a, 602.2): Bot1 taps Baron on Bot2's turn to give Vampire Interloper a
+# regeneration shield in response to Shock, so the Interloper survives tapped with no damage. Baron cannot target itself (CR 115.1).
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Black Lotus
+Mox Jet
+Mox Jet
+Baron Sengir
+Vampire Interloper
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Baron Sengir.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Interloper.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Baron Sengir.Activate(Bot1.Battlefield.Baron Sengir)
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Vampire Interloper)
+Bot2.Pass
+Bot1.Battlefield.Baron Sengir.Activate(Bot1.Battlefield.Vampire Interloper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Vampire Interloper.Tapped = true
+Bot1.Battlefield.Vampire Interloper.Damage = 0
+Bot1.Battlefield.Baron Sengir.Tapped = true
+Bot2.Graveyard = Shock

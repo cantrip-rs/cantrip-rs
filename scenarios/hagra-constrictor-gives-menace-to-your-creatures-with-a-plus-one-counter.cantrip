@@ -1,0 +1,58 @@
+# Hagra Constrictor enters with two +1/+1 counters (CR 614.1c), so it is a 2/2 with menace; Memnite with no counter has none,
+# then gets one from Battlegrowth and has it. Bot2's Memnite with a counter gets none, and one blocker can't block the
+# Constrictor (CR 702.111b).
+[Bot1 Deck]
+Hagra Constrictor
+Memnite
+Battlegrowth
+Battlegrowth
+Black Lotus
+Mox Emerald
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Battlegrowth
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Hagra Constrictor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hagra Constrictor.Power = 2
+? Bot1.Battlefield.Hagra Constrictor.Toughness = 2
+? Bot1.Battlefield.Hagra Constrictor.Keywords = Menace
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Menace
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Battlegrowth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Attack(Hagra Constrictor > Bot2)
+! Bot2.Block(Memnite > Hagra Constrictor)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Power = 2

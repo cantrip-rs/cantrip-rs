@@ -1,0 +1,81 @@
+# Mournwillow with four card types in Bot1's graveyard (artifact, creature, land, sorcery): its enters trigger makes Bot2's Memnite (1/1)
+# and Grizzly Bears (2/2), both power 2 or less, unable to block this turn, so Mournwillow's 3 damage goes through (20 to 17). Haste lets it
+# attack the turn it enters. The refused block of Grizzly Bears is checked with a bare refusal line.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Swamp
+Forest
+Mournwillow
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Forest
+Forest
+Grizzly Bears
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mournwillow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mournwillow > Bot2)
+! Bot2.Block(Grizzly Bears > Mournwillow)
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+? Bot2.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Memnite.Power = 1

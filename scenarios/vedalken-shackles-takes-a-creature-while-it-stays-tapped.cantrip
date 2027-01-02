@@ -1,0 +1,52 @@
+# Vedalken Shackles: Bot1 casts it on turn 5 with three Islands. On turn 7, with four Islands, it pays {2} and taps itself to take
+# Bot2's Memnite (power 1, no more than the four Islands Bot1 controls). Memnite is Bot1's while the Shackles stays tapped, and
+# Bot2 has no permanent left.
+
+[Bot1 Deck]
+Vedalken Shackles
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Vedalken Shackles.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Vedalken Shackles.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Count = 0

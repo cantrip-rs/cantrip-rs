@@ -7,8 +7,7 @@ use cantrip_oracle as oracle;
 /// Whenever equipped creature deals combat damage (CR 510.2, 603.2c): one charge counter, once for all of that combat damage.
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(when(EventMask::DAMAGE, triggers::equipped_creature_deals_combat_damage), effects::counters_on_self::<{ CounterKind::Charge as usize }, 1>, "Whenever equipped creature deals combat damage, put a charge counter on this Equipment.")
-            .once_per_batch(),
+        triggered(triggers::EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE, effects::counters_on_self::<{ CounterKind::Charge as usize }, 1>, "Whenever equipped creature deals combat damage, put a charge counter on this Equipment."),
         equip(mana("{2}"), "Equip {2}"),
     ],
     statics: &[

@@ -1,0 +1,6 @@
+{
+  "name": "Confession Dial",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, surveil 3.\n{T}: Target legendary creature card in your graveyard gains escape until end of turn. The escape cost is equal to its mana cost plus exile three other cards from your graveyard. (You may cast it from your graveyard for its escape cost this turn.)"
+}

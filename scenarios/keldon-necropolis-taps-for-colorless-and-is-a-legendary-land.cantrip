@@ -1,0 +1,20 @@
+# Keldon Necropolis is a legendary land, and its {T} ability adds {C} (CR 605.1a).
+
+[Bot1 Deck]
+Keldon Necropolis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Keldon Necropolis.Play
+? Bot1.Battlefield.Keldon Necropolis.Types = Land
+? Bot1.Battlefield.Keldon Necropolis.Supertypes = Legendary
+Bot1.Battlefield.Keldon Necropolis.Activate(Ability: Add)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Keldon Necropolis.Tapped = true
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Battlefield.Keldon Necropolis.Tapped = true

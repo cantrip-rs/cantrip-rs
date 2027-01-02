@@ -1,0 +1,40 @@
+# Midnight Angel Armor ({3}{W}{W}) is refused with five mana of which only one is white: the Pearl gives W, and the Jet, Ruby,
+# Sapphire and Island give B, R, U and U. Five mana would pay the generic {3} but not the second W (CR 202.2, 117.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Midnight Angel Armor
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Midnight Angel Armor.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Count = 2

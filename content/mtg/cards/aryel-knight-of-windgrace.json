@@ -1,0 +1,11 @@
+{
+  "name": "Aryel, Knight of Windgrace",
+  "manaCost": "{2}{W}{B}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Vigilance\n{2}{W}, {T}: Create a 2/2 white Knight creature token with vigilance.\n{B}, {T}, Tap X untapped Knights you control: Destroy target creature with power X or less.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

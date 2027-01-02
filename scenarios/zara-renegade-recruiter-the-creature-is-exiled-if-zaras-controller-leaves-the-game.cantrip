@@ -1,0 +1,51 @@
+# "If you lose the game before the creature put onto the battlefield under your control returns to its owner's hand, that creature is exiled" (the ruling;
+# CR 800.4a): Bot1 concedes in the main phase after combat, and Bot3's Serra Angel, which Zara put onto the battlefield, is in exile, not in Bot3's hand.
+
+[Bot1 Deck]
+Gleemox x5
+Zara, Renegade Recruiter
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Serra Angel
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Zara, Renegade Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Zara, Renegade Recruiter > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Serra Angel)
+? Bot1.Battlefield.Serra Angel.Tapped = true
+? Stack.Count = 0
+[T4 Bot1.Main2]
+? Bot3.Life = 12
+? Bot2.Life = 20
+? Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Concede
+
+[Expect]
+Exile = Serra Angel
+Bot3.Hand.Serra Angel = (absent)
+Bot3.Battlefield.Serra Angel = (absent)
+Bot2.Life = 20
+Bot3.Life = 12

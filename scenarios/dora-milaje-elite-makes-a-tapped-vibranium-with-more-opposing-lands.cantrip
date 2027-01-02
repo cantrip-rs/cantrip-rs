@@ -1,0 +1,41 @@
+# Bot1 plays no land and Mox Pearl and Sol Ring pay for Dora Milaje Elite ({1}{W}) on turn 3. Bot2 has played one Island, so Bot2
+# controls more lands than Bot1's zero: the enters trigger creates a tapped Vibranium token. Dora is a 2/2 first striker.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Mox Pearl
+Sol Ring
+Dora Milaje Elite
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dora Milaje Elite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Dora Milaje Elite.Power = 2
+Bot1.Battlefield.Dora Milaje Elite.Toughness = 2
+Bot1.Battlefield.Dora Milaje Elite.Keywords = FirstStrike
+Bot1.Battlefield.Vibranium Token.Tapped = true

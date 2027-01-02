@@ -1,0 +1,102 @@
+# The Swarmlord, no commander, with Bot1's two commanders cast once each: four counters. Walking Ballista with a +1/+1 counter dying draws a
+# card; Bot1's Raging Goblin, with none, and Bot2's Walking Ballista, with one, draw nothing.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 22; maximum 20
+Bot2: hand 3; maximum 20
+
+[Bot1 Commander]
+Raging Goblin
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Gleemox x17
+The Swarmlord
+Walking Ballista
+Murder
+Lightning Bolt
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Walking Ballista
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.The Swarmlord.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Swarmlord.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.The Swarmlord.Power = 9
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 2
+? Bot2.Graveyard = Walking Ballista
+? Bot1.Hand.Count = 1
+
+[Expect]
+Turn = 2
+Bot2.Graveyard = Walking Ballista
+Bot1.Hand.Count = 1

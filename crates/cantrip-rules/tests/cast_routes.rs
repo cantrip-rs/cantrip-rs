@@ -211,17 +211,17 @@ static ROUTE_DISCARD_WAY: WayDef = WayDef { text: "Discard a material", cost: di
 static ROUTE_DISCARD_SPELL: CardDef = CardDef { name: "Route Discard Spell", ways: &[ROUTE_DISCARD_WAY], ..PROBE_SPELL };
 static ROUTE_GRAVEYARD_PERMISSION: CardDef = CardDef {
     name: "Route Graveyard Permission", types: TypeSet::of(&[CardType::Artifact]),
-    exile_casts: &[ExileCast { text: "Cast with graveyard exile", from: ZoneKind::Exile, allows: any_card, additional: exile_from_graveyard(1), any_type: false, any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }], ..CardDef::BLANK
+    exile_casts: &[ExileCast { text: "Cast with graveyard exile", from: ZoneKind::Exile, allows: any_card, additional: exile_from_graveyard(1), any_type: false, any_color: false, snow_as_any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }], ..CardDef::BLANK
 };
 static ROUTE_COMPOSED_PERMISSION: CardDef = CardDef {
     name: "Route Composed Permission", types: TypeSet::of(&[CardType::Artifact]),
-    exile_casts: &[ExileCast { text: "Cast with a return cost", from: ZoneKind::Exile, allows: any_card, additional: Cost::return_to_hand(1, route_return_filter), any_type: false, any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],
+    exile_casts: &[ExileCast { text: "Cast with a return cost", from: ZoneKind::Exile, allows: any_card, additional: Cost::return_to_hand(1, route_return_filter), any_type: false, any_color: false, snow_as_any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],
     ..CardDef::BLANK
 };
 static EXILE_PERMISSION: CardDef = CardDef {
     name: "Route Exile Permission",
     types: TypeSet::of(&[CardType::Artifact]),
-    exile_casts: &[ExileCast { text: "Cast from exile", from: ZoneKind::Exile, allows: any_card, additional: Cost::NONE, any_type: false, any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],
+    exile_casts: &[ExileCast { text: "Cast from exile", from: ZoneKind::Exile, allows: any_card, additional: Cost::NONE, any_type: false, any_color: false, snow_as_any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],
     ..CardDef::BLANK
 };
 
@@ -240,6 +240,7 @@ static SELF_EXILE_PROBE: CardDef = CardDef {
         additional: Cost::NONE,
         any_type: false,
         any_color: false,
+        snow_as_any_color: false,
         lands: false,
         life_for_mana_value: false,
         instead: None,
@@ -2697,18 +2698,18 @@ static BLADE: CardDef = CardDef { name: "Route Blade", subtypes: SubtypeSet::of(
 fn a_permission_for_some_spells_judges_the_spell_the_card_is_cast_as() {
     let red = SpellsAllowed::OfColor(Color::Red);
     // Each case: the card, the way it is cast, and whether "red spells", "an instant or sorcery spell", "permanent spells", "a creature
-    // spell", "an artifact spell" and "Equipment spells" let it be cast.
+    // spell", "an artifact spell", "Equipment spells" and "noncreature spells" let it be cast.
     let cases = [
-        ("Route Probe", 0, [false, true, false, false, false, false]),
-        ("Route Red Bear", 0, [true, false, true, true, false, false]),
-        ("Route Red Adventure Creature", 0, [false, false, true, true, false, false]),
-        ("Route Red Adventure Creature", WAY_ADVENTURE, [true, true, false, false, false, false]),
-        ("Route Overloader", WAY_OVERLOAD, [false, true, false, false, false, false]),
-        ("Route Bestower", WAY_BESTOW, [false, false, true, false, false, false]),
-        ("Route Relic", 0, [false, false, true, false, true, false]),
-        ("Route Blade", 0, [false, false, true, false, true, true]),
+        ("Route Probe", 0, [false, true, false, false, false, false, true]),
+        ("Route Red Bear", 0, [true, false, true, true, false, false, false]),
+        ("Route Red Adventure Creature", 0, [false, false, true, true, false, false, false]),
+        ("Route Red Adventure Creature", WAY_ADVENTURE, [true, true, false, false, false, false, true]),
+        ("Route Overloader", WAY_OVERLOAD, [false, true, false, false, false, false, true]),
+        ("Route Bestower", WAY_BESTOW, [false, false, true, false, false, false, true]),
+        ("Route Relic", 0, [false, false, true, false, true, false, true]),
+        ("Route Blade", 0, [false, false, true, false, true, true, true]),
     ];
-    for (name, way, [as_red, as_instant_or_sorcery, as_permanent, as_creature, as_artifact, as_equipment]) in cases {
+    for (name, way, [as_red, as_instant_or_sorcery, as_permanent, as_creature, as_artifact, as_equipment, as_noncreature]) in cases {
         let terms = [
             (SpellsAllowed::Any, true),
             (red, as_red),
@@ -2717,6 +2718,7 @@ fn a_permission_for_some_spells_judges_the_spell_the_card_is_cast_as() {
             (SpellsAllowed::Creature, as_creature),
             (SpellsAllowed::Artifact, as_artifact),
             (SpellsAllowed::Equipment, as_equipment),
+            (SpellsAllowed::Noncreature, as_noncreature),
             (SpellsAllowed::None, false),
         ];
         for (spells, open) in terms {
@@ -2726,6 +2728,43 @@ fn a_permission_for_some_spells_judges_the_spell_the_card_is_cast_as() {
             game.state.permission_push(permission(spell, source, PlayGrant { spells, ..PlayGrant::CAST }));
             game.run();
             assert_eq!(offered_way(&game, spell, way, Some(source)).is_some(), open, "{name}, way {way}: {spells:?}");
+        }
+    }
+}
+
+/// "For each nonland card type, you may cast a spell of that type from among the exiled cards" (`SpellsAllowed::OneOfEachCardType`, CR
+/// 601.3): the spells cast by one permission and the next one must each have a card type of their own, whichever types they were cast as;
+/// what was cast by something else, or by another player, uses none up.
+#[test]
+fn one_spell_of_each_card_type_is_cast_by_one_permission() {
+    let (artifact, creature, instant) = (CardType::Artifact, CardType::Creature, CardType::Instant);
+    // Each case: the card types of the spells cast before by the permission, the card, and whether it may be cast too.
+    let cases: &[(&[&[CardType]], &str, bool)] = &[
+        (&[], "Route Bear", true),
+        (&[&[instant]], "Route Bear", true),
+        (&[&[creature]], "Route Bear", false),
+        (&[&[creature]], "Route Probe", true),
+        (&[&[artifact, creature]], "Route Bear", true),
+        (&[&[artifact, creature], &[artifact]], "Route Bear", false),
+        (&[&[artifact, creature], &[artifact, creature]], "Route Bear", false),
+        (&[&[artifact, creature], &[artifact, creature]], "Route Probe", true),
+        (&[&[CardType::Land, creature]], "Route Bear", false),
+    ];
+    for &(before, name, open) in cases {
+        for (player, same) in [(ME, true), (ME, false), (PlayerId(1), true)] {
+            let (mut game, spell) = game_with(name, Zone::exile, 0);
+            let source = put(&mut game, "Route Permission Source", ME);
+            let other = put(&mut game, "Route Permission Source", ME);
+            let by = Grant::new(if same { source } else { other }, AbilityRef::spell(CardId(0)));
+            for types in before {
+                let cast = Cast { spell: ObjectId::NONE, player, types: TypeSet::of(types), from: ZoneKind::Exile, way: 0, by, fact: 0 };
+                game.log.push(Record { serial: 0, turn: 1, step: Step::PrecombatMain, active: ME, cause: Cause::Turn, event: Event::Cast(cast) });
+            }
+            let grant = PlayGrant { spells: SpellsAllowed::OneOfEachCardType, ..PlayGrant::CAST };
+            game.state.permission_push(permission(spell, source, grant));
+            game.run();
+            let open = open || player != ME || !same;
+            assert_eq!(offered_way(&game, spell, 0, Some(source)).is_some(), open, "{name} after {before:?} by {player:?}, the same permission: {same}");
         }
     }
 }

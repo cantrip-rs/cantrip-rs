@@ -348,3 +348,50 @@ fn choosing_between_a_shield_that_does_more_and_an_ordinary_one_uses_one() {
     taken.sort();
     assert_eq!(taken, [false, true]);
 }
+
+/// How many times the history says `id` regenerated.
+fn times_regenerated(game: &Game, id: ObjectId) -> usize {
+    game.log.iter().filter(|r| matches!(r.event, Event::Regenerated { permanent, .. } if permanent == id)).count()
+}
+
+/// CR 701.19a-b: the event is of the destruction replaced, not of the shield made, whichever kind of regeneration replaced it.
+#[test]
+fn each_regeneration_is_one_event_of_its_permanent() {
+    let mut game = game(vec![]);
+    let id = damaged_attacker(&mut game, &BEAR);
+    let other = put(&mut game, &BEAR, Zone::BATTLEFIELD);
+    for _ in 0..2 { effect(&mut game, id, id, EffectKind::RegenerationShield); }
+    assert_eq!(times_regenerated(&game, id), 0, "a shield made is no regeneration");
+    assert!(cx(&mut game).destroy_all(&[id]).is_empty());
+    assert_eq!((times_regenerated(&game, id), shields(&game, id)), (1, 1), "one shield, one event");
+    assert!(cx(&mut game).destroy_all(&[id]).is_empty());
+    assert_eq!((times_regenerated(&game, id), shields(&game, id)), (2, 0));
+    assert_eq!(cx(&mut game).destroy_all(&[id]).count(), 1, "no shield is left");
+    assert_eq!((times_regenerated(&game, id), times_regenerated(&game, other)), (2, 0));
+    let of_it = EventQuery::kind(EventMask::REGENERATED);
+    assert_eq!(cx(&mut game).history().count(of_it.object(id)), 2, "the history finds it by its kind and its object");
+    assert_eq!(cx(&mut game).history().count(of_it.object(other)), 0);
+}
+
+#[test]
+fn static_and_card_made_regeneration_record_the_event_too() {
+    let mut game = game(vec![]);
+    let cleric = put(&mut game, &CLERIC, Zone::BATTLEFIELD);
+    let bear = put(&mut game, &BEAR, Zone::BATTLEFIELD);
+    taking_shield(&mut game, bear);
+    assert!(cx(&mut game).destroy_all(&[cleric, bear]).is_empty());
+    assert_eq!((times_regenerated(&game, cleric), times_regenerated(&game, bear)), (1, 1));
+}
+
+/// CR 701.19c, 122.1c: a shield that can't be applied, and a shield counter, are no regeneration.
+#[test]
+fn what_does_not_regenerate_records_no_event() {
+    let mut game = game(vec![]);
+    let banned = put(&mut game, &BEAR, Zone::BATTLEFIELD);
+    effect(&mut game, banned, banned, EffectKind::RegenerationShield);
+    assert_eq!(cx(&mut game).destroy_all_no_regen(&[banned]).count(), 1);
+    let counter = put(&mut game, &BEAR, Zone::BATTLEFIELD);
+    crate::counters::put(&mut cx(&mut game), counter, CounterKind::Shield, 1, YOU, crate::counters::How::Effect);
+    assert!(cx(&mut game).destroy_all(&[counter]).is_empty());
+    assert!(!game.log.iter().any(|r| matches!(r.event, Event::Regenerated { .. })));
+}

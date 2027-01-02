@@ -1,0 +1,41 @@
+# T'Challa, the Black Panther: "Whenever you cast an artifact spell with mana value 4 or greater". Concentrate ({2}{U}{U}) has mana value 4
+# but is a sorcery, so T'Challa gets no counters and stays 2/2.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+T'Challa, the Black Panther
+Black Lotus
+Concentrate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.T'Challa, the Black Panther.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Concentrate.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.T'Challa, the Black Panther.Power = 2
+Bot1.Battlefield.T'Challa, the Black Panther.Toughness = 2

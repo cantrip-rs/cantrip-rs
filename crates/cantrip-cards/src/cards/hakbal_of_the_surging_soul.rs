@@ -20,12 +20,13 @@ fn each_merfolk_you_control_explores(g: &mut dyn Game, item: &StackItem) -> Resu
 
 /// "Whenever Hakbal attacks, you may put a land card from your hand onto the battlefield. If you don't, draw a card." (CR
 /// 603.2, 608.2c) Any land card in hand is eligible, and the choice is asked whenever the hand has a card (CR 608.2d, see
-/// `hand::may_put_onto_battlefield`). Nothing put, or the land a replacement sent elsewhere, counts as "you don't" (CR 614.6),
-/// so you draw a card. The same shape as Origin of the Avengers' chapter II, with a land in place of a Hero.
+/// `hand::may_put_onto_battlefield`). You draw a card if you chose none, or one that could not be put there and is still in your hand;
+/// with one a replacement sent elsewhere (Lotus Vale into the graveyard) you did (CR 118.12), and draw nothing. The same shape as Origin of the
+/// Avengers' chapter II, with a land in place of a Hero.
 fn put_land_or_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let put = hand::may_put_onto_battlefield(g, you, item.object, |c| c.is(CardType::Land))?;
-    if !put.is_some_and(|land| g.is_on_battlefield(land)) {
+    if put.is_none_or(|land| g.obj(land).zone.is(ZoneKind::Hand)) {
         g.draw(you, 1);
     }
     Ok(())

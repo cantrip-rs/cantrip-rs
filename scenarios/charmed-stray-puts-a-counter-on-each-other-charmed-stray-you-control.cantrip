@@ -1,0 +1,105 @@
+# Charmed Stray (Lifelink, {W} 1/1 Cat) enters on turns 1, 3 and 5, each time putting a +1/+1 counter on each OTHER creature Bot1 controls named
+# Charmed Stray (CR 122.1, 201.2). Turn 1 Bot1 casts the first Stray and a Memnite (a 0-cost 1/1 that is not named Charmed Stray); turn 2 Bot2
+# casts its own Charmed Stray; turn 3 Bot1 casts a second Stray, so the first Stray becomes 2/2 and the second stays 1/1 (it does not count
+# itself); turn 5 Bot1 casts a third Stray: the first becomes 3/3, the second 2/2, the third stays 1/1. Memnite and Bot2's Stray get nothing,
+# Memnite because it is not named Charmed Stray and Bot2's Stray because Bot1 does not control it. Every Stray keeps its printed Lifelink.
+
+[Bot1 Deck]
+Charmed Stray
+Charmed Stray
+Charmed Stray
+Memnite
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Charmed Stray
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Charmed Stray.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charmed Stray.Power = 1
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Charmed Stray.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Charmed Stray.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Charmed Stray.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Charmed Stray#1.Power = 2
+? Bot1.Battlefield.Charmed Stray#1.Toughness = 2
+? Bot1.Battlefield.Charmed Stray#1.Keywords = Lifelink
+? Bot1.Battlefield.Charmed Stray#2.Power = 1
+? Bot1.Battlefield.Charmed Stray#2.Toughness = 1
+? Bot1.Battlefield.Charmed Stray#2.Keywords = Lifelink
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Charmed Stray.Power = 1
+? Bot2.Battlefield.Charmed Stray.Toughness = 1
+? Bot2.Battlefield.Charmed Stray.Keywords = Lifelink
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Charmed Stray.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Charmed Stray#1.Power = 3
+? Bot1.Battlefield.Charmed Stray#1.Toughness = 3
+? Bot1.Battlefield.Charmed Stray#1.Keywords = Lifelink
+? Bot1.Battlefield.Charmed Stray#2.Power = 2
+? Bot1.Battlefield.Charmed Stray#2.Toughness = 2
+? Bot1.Battlefield.Charmed Stray#3.Power = 1
+? Bot1.Battlefield.Charmed Stray#3.Toughness = 1
+? Bot1.Battlefield.Charmed Stray#3.Keywords = Lifelink
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Charmed Stray.Power = 1
+? Bot2.Battlefield.Charmed Stray.Toughness = 1
+? Bot2.Battlefield.Charmed Stray.Keywords = Lifelink
+
+[Expect]
+Bot1.Battlefield = Plains; Plains; Plains; Memnite; Charmed Stray; Charmed Stray; Charmed Stray
+Bot2.Battlefield = Plains; Charmed Stray

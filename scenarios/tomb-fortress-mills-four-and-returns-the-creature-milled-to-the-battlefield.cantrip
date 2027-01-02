@@ -1,0 +1,52 @@
+# Tomb Fortress: "{2}{B}{B}{B}, {T}, Exile this land: Mill four cards, then return a creature card from your graveyard to the battlefield.
+# Activate only as a sorcery." Bot1 draws Islands on turns 3 to 11 and plays a Swamp each turn; on turn 11 five Swamps pay the cost. The
+# four cards milled are Grizzly Bears and three Islands, so the Bears (the only creature milled) come back untapped and the land is gone.
+
+[Bot1 Deck]
+Tomb Fortress
+Swamp x6
+Island x5
+Grizzly Bears
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tomb Fortress.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Tomb Fortress.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Tomb Fortress = (absent)
+Bot1.Graveyard = Island; Island; Island
+Stack.Count = 0

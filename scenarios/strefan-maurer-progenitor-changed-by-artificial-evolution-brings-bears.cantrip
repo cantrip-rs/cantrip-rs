@@ -1,0 +1,51 @@
+# "Vampire" changed to Bear in Strefan's text (CR 612.2): the Grizzly Bears card may be put onto the battlefield attacking and Vampire Neonate may not.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Strefan, Maurer Progenitor
+Lightning Helix
+Lightning Bolt
+Vampire Neonate
+Grizzly Bears
+Artificial Evolution
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Strefan, Maurer Progenitor.Cast(Ability: Without paying)
+Bot1.Hand.Lightning Bolt.Cast(Bot1; Ability: Without paying)
+Bot1.Hand.Lightning Helix.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Strefan, Maurer Progenitor; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Bear)
+Bot1.Attack(Strefan, Maurer Progenitor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Blood Token#1; Blood Token#2)
+! Bot1.Choose(Vampire Neonate)
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Grizzly Bears.Tapped = true

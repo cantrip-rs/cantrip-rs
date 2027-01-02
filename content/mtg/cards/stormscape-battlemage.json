@@ -1,0 +1,8 @@
+{
+  "name": "Stormscape Battlemage",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Metathran Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Kicker {W} and/or {2}{B} (You may pay an additional {W} and/or {2}{B} as you cast this spell.)\nWhen this creature enters, if it was kicked with its {W} kicker, you gain 3 life.\nWhen this creature enters, if it was kicked with its {2}{B} kicker, destroy target nonblack creature. That creature can't be regenerated."
+}

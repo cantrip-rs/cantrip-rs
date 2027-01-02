@@ -1,0 +1,51 @@
+# Baleful Ammit's enters trigger puts a -1/-1 counter on target creature you control. Ammit is the only creature Bot1
+# controls and Bot2's Memnite is no legal target, so Ammit is chosen without a question: a 3/2 with one -1/-1 counter
+# that keeps lifelink.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Baleful Ammit
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Baleful Ammit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Baleful Ammit.Power = 3
+? Bot1.Battlefield.Baleful Ammit.Toughness = 2
+? Bot1.Battlefield.Baleful Ammit.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Baleful Ammit.Keywords = Lifelink
+
+[Expect]
+Bot1.Battlefield.Baleful Ammit.Power = 3
+Bot1.Battlefield.Baleful Ammit.Toughness = 2
+Bot1.Battlefield.Baleful Ammit.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Baleful Ammit.Keywords = Lifelink

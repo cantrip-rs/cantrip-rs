@@ -1,0 +1,55 @@
+# Nefarious Lich: Bot1's Healing Salve draws three cards instead of gaining 3 life. Lava Dart's 1 damage exiles the card Bot1 chooses from
+# its graveyard instead. Shock's 2 damage finds one card there: it is exiled, and Bot1 loses the game. Its life total never moved.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nefarious Lich
+Mox Pearl
+Healing Salve
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lava Dart
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nefarious Lich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Hand.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lava Dart.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Healing Salve)
+? Exile = Healing Salve
+? Bot1.Graveyard = Black Lotus
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Result = Bot2 won
+Bot1.LostTo = Effect
+Bot1.Life = 20
+Exile = Healing Salve; Black Lotus

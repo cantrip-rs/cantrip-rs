@@ -1,0 +1,44 @@
+# Bloodtracker: on turn 3 Bot1 pays {B} and 2 life once (one counter), then Lightning Bolt (paid with the Mox Ruby) kills it.
+# It leaves the battlefield with one +1/+1 counter, so the trigger draws one card. Hand: Swamp, Lightning Bolt, Island, plus the
+# turn-3 draw (Mountain) gives Island, Mountain after the Swamp and Bolt leave; the draw adds a Mountain: 3 cards in hand.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Mox Ruby
+Bloodtracker
+Lightning Bolt
+Island
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodtracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bloodtracker.Activate(Ability: Pay 2 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bloodtracker)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Bloodtracker = (absent)
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 18

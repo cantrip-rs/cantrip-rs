@@ -1,0 +1,41 @@
+# Grove of the Guardian (CR 602.2b, 118.3): its cost taps two untapped creatures, and Bot1 has only Memnite. The activation is refused even with
+# five mana available, so the Grove stays on the battlefield and no Elemental is made.
+
+[Bot1 Deck]
+Grove of the Guardian
+Memnite
+Mox Pearl
+Mox Emerald
+Forest
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Grove of the Guardian.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Grove of the Guardian.Activate(Ability: #2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grove of the Guardian.Tapped = false
+Bot1.Battlefield.Count = 7

@@ -1,0 +1,11 @@
+{
+  "name": "Dazzling Sphinx",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, that player exiles cards from the top of their library until they exile an instant or sorcery card. You may cast that card without paying its mana cost. Then that player puts the exiled cards that weren't cast this way on the bottom of their library in a random order.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,42 @@
+# What Must Be Done (CR 700.6, 614.12): an artifact card is historic and permanent, so Release Juno returns it; it is no creature, so
+# it gets no +1/+1 counters.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+What Must Be Done
+What Must Be Done
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.What Must Be Done.Cast
+Bot1.Modes(Let the World Burn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield =
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.What Must Be Done.Cast
+Bot1.Modes(Release Juno)
+Bot1.Target(Bot1.Graveyard.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet
+Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = (absent)

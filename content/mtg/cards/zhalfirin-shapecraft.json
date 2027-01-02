@@ -1,0 +1,6 @@
+{
+  "name": "Zhalfirin Shapecraft",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Target creature has base power and toughness 4/3 until end of turn.\nDraw a card."
+}

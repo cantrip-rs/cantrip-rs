@@ -1,0 +1,98 @@
+# Outlast {W} (CR 702.107a) can't be activated while the creature is summoning sick (CR 302.6), nor in the beginning of
+# combat step (CR 602.5d), nor for {G}; in the second main phase {W} puts one +1/+1 counter on it. Only Bot1's creatures
+# with a +1/+1 counter have lifelink: on turn 3 its 1/1 Walking Ballista with a counter gains 1 life while Memnite,
+# without one, gains none; on turn 4 Bot2's Ballista with a counter gains Bot2 nothing; on turn 5 the 4/3 Priest gains
+# 4.
+
+[Variant]
+Bot1: hand 20; maximum 20
+
+[Bot1 Deck]
+Abzan Battle Priest
+Walking Ballista
+Memnite
+Grizzly Bears
+Plains
+Gleemox x9
+Island x20
+
+[Bot2 Deck]
+Walking Ballista
+Memnite
+Memnite
+Gleemox x4
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Abzan Battle Priest.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+! Bot1.Battlefield.Abzan Battle Priest.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+! Bot1.Battlefield.Abzan Battle Priest.Activate
+? Bot1.Battlefield.Walking Ballista.Keywords = Lifelink
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Walking Ballista > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Green)
+! Bot1.Battlefield.Abzan Battle Priest.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Abzan Battle Priest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Abzan Battle Priest.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Abzan Battle Priest.Tapped = true
+? Bot1.Life = 21
+? Bot2.Life = 18
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Walking Ballista > Bot1)
+[T5 Bot1.DeclareAttackers]
+? Bot1.Life = 20
+? Bot2.Life = 18
+Bot1.Attack(Abzan Battle Priest > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 14
+Bot2.Battlefield.Walking Ballista.Keywords = (absent)

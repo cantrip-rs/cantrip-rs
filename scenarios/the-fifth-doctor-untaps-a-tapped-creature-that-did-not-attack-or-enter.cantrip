@@ -1,0 +1,65 @@
+# The Fifth Doctor: "untap those creatures". Turn 3: Bot1 plays Forest and casts Llanowar Elves, which enters this turn, so it gets
+# no counter and stays untapped at the end step. Turn 5: Bot1 taps Llanowar Elves for G (it did not attack, and entered on an earlier
+# turn), so at the end step it is tapped on entry to the trigger and gets a counter and untaps. The Doctor gets its counter too.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+The Fifth Doctor
+Forest
+Island
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Fifth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Battlefield.Llanowar Elves.Tapped = True
+[T5 Bot1.End]
+? Bot1.Battlefield.Llanowar Elves.Tapped = True
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Tapped = False
+Bot1.Battlefield.The Fifth Doctor.Counters.PlusOnePlusOne = 2
+Stack.Count = 0

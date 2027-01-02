@@ -1,0 +1,30 @@
+# Bot1 has no creature: Bot2 sacrifices its Dryad Arbor and draws two cards, Bot1 draws none. Then Bot2 returns that Dryad Arbor.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Infernal Offering
+Island x4
+Island x15
+
+[Bot2 Deck]
+Dryad Arbor
+Island x19
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infernal Offering.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 9
+Bot2.Battlefield = Dryad Arbor
+Bot1.Battlefield.Count = 0

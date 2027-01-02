@@ -1,0 +1,11 @@
+{
+  "name": "Blacklance Paragon",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flash\nWhen this creature enters, target Knight gains deathtouch and lifelink until end of turn.",
+  "keywords": [
+    "Flash"
+  ]
+}

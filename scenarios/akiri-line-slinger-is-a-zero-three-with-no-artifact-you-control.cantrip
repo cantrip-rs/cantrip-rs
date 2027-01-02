@@ -1,0 +1,43 @@
+# Akiri, Line-Slinger with no artifact under Bot1's control: its "+1/+0 for each artifact you control" counts none, so it is a 0/3. The
+# opponent's Mox Sapphire is an artifact, but it is not one Bot1 controls, so it adds nothing (CR 109.5, 613.4c). First strike and vigilance.
+
+[Bot1 Deck]
+Mountain
+Plains
+Akiri, Line-Slinger
+Mountain
+Plains
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Akiri, Line-Slinger.Cast
+? Stack.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Akiri, Line-Slinger.Power = 0
+Bot1.Battlefield.Akiri, Line-Slinger.Toughness = 3
+Bot1.Battlefield.Akiri, Line-Slinger.Keywords = FirstStrike; Vigilance

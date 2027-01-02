@@ -1,0 +1,58 @@
+# Shinen of Life's Roar channel: "{2}{G}{G}, Discard this card: All creatures able to block target creature this turn do so."
+# (CR 602.1, 509.1c, 611.2c). Bot1's Memnite attacks on turn 3; before combat the Shinen is discarded for {2}{G}{G} from Forest,
+# Mox Emerald (green), Mox Jet and an Island, targeting the Memnite. The mana is spent exactly. Both of Bot2's creatures must
+# block it that turn; on turn 5 neither has to, and the Memnite deals 1.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Island
+Memnite
+Shinen of Life's Roar
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shinen of Life's Roar.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Shinen of Life's Roar
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Memnite)
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Phyrexian Walker > Memnite; Ornithopter > Memnite)
+? Bot2.Life = 20
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Count: 0)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Power = 1

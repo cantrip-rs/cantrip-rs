@@ -1,0 +1,11 @@
+{
+  "name": "Lictor",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Tyranid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nPheromone Trail — When this creature enters, if a creature entered the battlefield under an opponent's control this turn, create a 3/3 green Tyranid Warrior creature token with trample.",
+  "keywords": [
+    "Flash"
+  ]
+}

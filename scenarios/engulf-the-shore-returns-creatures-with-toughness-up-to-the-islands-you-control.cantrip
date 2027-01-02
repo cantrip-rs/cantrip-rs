@@ -1,0 +1,64 @@
+# Engulf the Shore returns to their owners' hands every creature, either player's, whose toughness is at most the number of
+# Islands its caster controls: with two, the 1/1s and the 2/2, not the 3/3. The Island of the opponent and the caster's
+# other land count for nothing.
+
+[Bot1 Deck]
+Island
+Island
+Mountain
+Engulf the Shore
+Memnite
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Grizzly Bears
+Hill Giant
+Black Lotus
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Engulf the Shore.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Hand.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Hand.Memnite.Power = 1
+Bot2.Hand.Grizzly Bears.Power = 2
+Bot2.Hand.Count = 5
+Bot2.Battlefield.Hill Giant.Toughness = 3

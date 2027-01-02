@@ -1,0 +1,9 @@
+{
+  "name": "Diplomatic Immunity",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nShroud (A permanent with shroud can't be the target of spells or abilities.)\nEnchanted creature has shroud.",
+  "keywords": [
+    "Shroud"
+  ]
+}

@@ -1,0 +1,62 @@
+# Bosk Banneret: Treefolk spells and Shaman spells Bot1 casts cost {1} less, a Treefolk Shaman only once (the ruling): each is
+# paid from mana tapped beforehand, none of it left over. Bot1's Giant and Bot2's Treefolk cost full.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Bosk Banneret
+Rowan Treefolk
+Hill Giant
+Lightning Visionary
+Black Poplar Shaman
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Rowan Treefolk
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bosk Banneret.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot2.Hand.Rowan Treefolk.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Hill Giant.Cast(Mana: short)
+Bot1.Hand.Rowan Treefolk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Visionary.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Poplar Shaman.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rowan Treefolk.Power = 3
+Bot1.Battlefield.Black Poplar Shaman.Power = 1
+Bot1.Battlefield.Lightning Visionary.Power = 2

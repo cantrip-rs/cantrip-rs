@@ -1,0 +1,44 @@
+# Midnight Haunting ({2}{W}, instant): "Create two 1/1 white Spirit creature tokens with flying" (CR 111.1, 111.4). Cast with three
+# Plains on turn 5; both Spirits are 1/1 white flying tokens and Bot2 gets none.
+
+[Bot1 Deck]
+Midnight Haunting
+Plains x6
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Midnight Haunting.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Midnight Haunting = (absent)
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#1.Toughness = 1
+Bot1.Battlefield.Spirit Token#1.Colors = White
+Bot1.Battlefield.Spirit Token#1.Token = true
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Spirit Token#2.Keywords = Flying
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Spirit Token = (absent)

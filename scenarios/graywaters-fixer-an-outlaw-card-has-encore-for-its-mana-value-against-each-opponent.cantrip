@@ -1,0 +1,103 @@
+# Three players. Krovikan Scoundrel, a Rogue with mana value 2, has encore {2} in Bot1's graveyard: not payable with one
+# mana. One token is made for each opponent, both have haste and each must attack its own (CR 702.141a); they are
+# sacrificed at the next end step. Grizzly Bears, no outlaw, has no encore, nor has the Scoundrel in Bot2's graveyard on
+# Bot2's turn.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus x3
+Graywater's Fixer
+Entomb x2
+Lightning Bolt
+Island
+Island
+Krovikan Scoundrel
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Island x5
+Island
+Krovikan Scoundrel
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Krovikan Scoundrel)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Graywater's Fixer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Search(Krovikan Scoundrel)
+! Bot2.Graveyard.Krovikan Scoundrel.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Krovikan Scoundrel.Activate
+[T4 Bot1.Main1]
+! Bot1.Graveyard.Grizzly Bears.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Krovikan Scoundrel.Activate(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Krovikan Scoundrel.Activate
+? Bot1.Mana = {B}{B}
+? Bot1.Exile.Krovikan Scoundrel.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Krovikan Scoundrel#1.Keywords = Haste
+? Bot1.Battlefield.Krovikan Scoundrel#2.Keywords = Haste
+? Bot1.Battlefield.Krovikan Scoundrel#1.MustAttack = Bot2
+? Bot1.Battlefield.Krovikan Scoundrel#2.MustAttack = Bot3
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack(Krovikan Scoundrel#1 > Bot3)
+! Bot1.Attack(Krovikan Scoundrel#2 > Bot2)
+Bot1.Attack(Krovikan Scoundrel#1 > Bot2; Krovikan Scoundrel#2 > Bot3)
+[T4 Bot1.Main2]
+? Bot2.Life = 18
+? Bot3.Life = 15
+[T5 Bot2.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Krovikan Scoundrel = (absent)
+Bot1.Battlefield.Graywater's Fixer.Power = 4

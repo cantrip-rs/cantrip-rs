@@ -1,0 +1,52 @@
+# Lavalanche with X = 3 deals 3 damage to the target player and to each creature they control at once, none to its caster's.
+
+[Bot1 Deck]
+Lavalanche
+Memnite
+Black Lotus
+Mox Ruby
+Mox Emerald
+Sol Ring
+Island x21
+
+[Bot2 Deck]
+Wall of Stone
+Memnite
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Lavalanche.Cast(Bot2; X: 3)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Wall of Stone.Damage = 3
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Life = 20

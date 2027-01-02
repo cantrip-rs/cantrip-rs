@@ -1,0 +1,52 @@
+# Skyship Stalker's "{R}: This creature gains first strike until end of turn." (CR 702.7b): on turn 3 Bot1 pays {R} from a Mountain for it,
+# and the Stalker then shows FirstStrike alongside its printed Flying until the end of the turn. It is unblocked (Bot2 has no creatures), so
+# it deals its 3 damage (life 17).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Skyship Stalker
+Plains x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skyship Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Skyship Stalker.Activate(Ability: first strike)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skyship Stalker > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Skyship Stalker.Keywords = FirstStrike;Flying
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17

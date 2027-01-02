@@ -1,0 +1,45 @@
+# With Lantern Bearer beside it Spectral Arcanist counts two Spirits, so Sign in Blood, a sorcery of mana value 2, can be cast from the
+# graveyard for nothing as the Arcanist enters: Bot2 draws two cards and loses 2 life a second time, and the card is exiled.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Sign in Blood
+Spectral Arcanist
+Lantern Bearer
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Sign in Blood.Cast(Bot2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Lantern Bearer.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Spectral Arcanist.Cast
+Bot1.Choose(Sign in Blood)
+Bot1.Target(Bot2)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot2.Library.Count = 18
+Exile = Sign in Blood
+Bot1.Graveyard.Count = 0

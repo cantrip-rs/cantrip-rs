@@ -1,0 +1,54 @@
+# Sarinth Greatwurm {4}{R}{G} 7/6 trample: "Whenever a land enters, create a tapped Powerstone token." Two Black Lotuses (RRR and GGG)
+# pay six on turn 3. On turn 4 Bot2 plays a Plains, a land entering under Bot2; the trigger still makes the Powerstone under Bot1, the
+# Greatwurm's controller. Bot1 ends with one tapped Powerstone and no others.
+
+[Bot1 Deck]
+Sarinth Greatwurm
+Black Lotus
+Black Lotus
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Sarinth Greatwurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Island; Forest; Sarinth Greatwurm; Powerstone Token
+Bot1.Battlefield.Powerstone Token.Tapped = true
+Bot2.Battlefield = Plains; Plains
+? Stack.Count = 0

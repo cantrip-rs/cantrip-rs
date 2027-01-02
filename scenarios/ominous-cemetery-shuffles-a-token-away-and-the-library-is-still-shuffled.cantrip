@@ -1,0 +1,50 @@
+# A token shuffled into a library ceases to exist there (CR 111.7), and its owner shuffles all the same (CR 701.24c). Bot2's Raise the Alarm made two
+# Soldiers; Bot1 shuffles one away: the other stays, Bot2's library keeps its 19 cards, and Bot2 has shuffled once.
+
+[Bot1 Deck]
+Ominous Cemetery
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Raise the Alarm
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Ominous Cemetery.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Raise the Alarm.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ominous Cemetery.Activate(Ability: Exile this land; Bot2.Battlefield.Soldier Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Mox Pearl; Plains; Soldier Token
+Bot2.Library.Count = 19
+Bot2.Shuffles = 1

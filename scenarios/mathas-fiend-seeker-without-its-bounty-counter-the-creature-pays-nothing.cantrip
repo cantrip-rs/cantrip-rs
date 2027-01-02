@@ -1,0 +1,52 @@
+# Vampire Hexmage removes the bounty counter, and the Memnite no longer has the ability: when Shock kills it nothing triggers.
+
+[Variant]
+Bot1: hand 9
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Mathas, Fiend Seeker
+Vampire Hexmage
+Shock
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Mathas, Fiend Seeker.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Vampire Hexmage.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.Bounty = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 20

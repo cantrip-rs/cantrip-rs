@@ -1,0 +1,66 @@
+# Saiba Trespassers channel {3}{U}: Bot1 pays four mana from Mox Sapphire, Mox Ruby, Mox Pearl and an Island. Three targets are
+# refused ("up to two"); Bot2's Memnite and Ornithopter are tapped, and stay tapped through Bot2's next untap step (turn 4), but
+# not through the one after (turn 6). The card goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Saiba Trespassers
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Saiba Trespassers.Activate
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot1.Graveyard = Saiba Trespassers
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false

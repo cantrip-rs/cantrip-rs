@@ -1,0 +1,30 @@
+# "You may search": Bot1 doesn't, and "if you do" leaves it 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Trench Gorger
+Island x3
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trench Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Trench Gorger.Power = 6
+Exile.Count = 0

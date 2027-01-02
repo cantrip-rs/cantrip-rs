@@ -9,7 +9,9 @@ fn an_opponent_exiles_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     let you = item.controller;
     let others: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| id != item.object).collect();
     if let Some(chosen) = choose::opponent_chooses_one(g, you, item.object, Purpose::Exile, others)? {
-        g.exile_with(&[chosen], g.linked(item), false);
+        // The opponent exiles it, whichever of them chose (CR 608.2c, 101.2).
+        let Some(opponent) = g.state().opponents(you).next() else { return Ok(()) };
+        g.exile_with_by(opponent, &[chosen], g.linked(item));
     }
     Ok(())
 }

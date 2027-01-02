@@ -1,0 +1,54 @@
+# Divergent Transformations cast in Bot2's turn: Bot2 replaces its creature first (the ruling), so its Grizzly Bears has entered before
+# Bot1's Soul Warden, which does not see it: Bot1 stays at 20.
+
+[Variant]
+Bot1: hand 10; maximum 20
+Bot2: hand 7; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Ornithopter
+Divergent Transformations
+Island x2
+Soul Warden
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Memnite
+Island x3
+Forest x2
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Divergent Transformations.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Exile = Memnite; Ornithopter
+Bot1.Battlefield.Soul Warden.Power = 1
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Life = 20

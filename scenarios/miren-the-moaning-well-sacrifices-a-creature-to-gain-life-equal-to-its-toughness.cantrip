@@ -1,0 +1,37 @@
+# Miren's {3}, {T}, Sacrifice a creature: the life gained is the sacrificed creature's toughness, not its power (CR 119.3). Ornithopter is 0/2, so Bot1
+# goes from 20 to 22. Ruby, Jet and Pearl pay {3}, and the Ornithopter is sacrificed as the ability is activated.
+
+[Bot1 Deck]
+Miren, the Moaning Well
+Ornithopter
+Mox Pearl
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Miren, the Moaning Well.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Miren, the Moaning Well.Activate(Ability: {3})
+Bot1.Pass
+? Bot1.Graveyard = Ornithopter
+? Bot1.Life = 20
+Bot2.Pass
+? Bot1.Life = 22
+
+[Expect]
+Turn = 1
+Bot1.Life = 22
+Bot1.Mana =
+Bot1.Battlefield.Miren, the Moaning Well.Tapped = true

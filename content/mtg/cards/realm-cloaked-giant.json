@@ -1,0 +1,17 @@
+{
+  "name": "Realm-Cloaked Giant",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Giant",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Vigilance",
+  "keywords": [
+    "Vigilance"
+  ],
+  "adventure": {
+    "name": "Cast Off",
+    "manaCost": "{3}{W}{W}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Destroy all non-Giant creatures. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

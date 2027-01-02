@@ -1,0 +1,40 @@
+# Biomathematician (CR 612.2): Artificial Evolution changes Fractal to Goblin in its text while it is a spell. The 0/0 token is a Goblin, and
+# "each Goblin you control" gets a +1/+1 counter, so the token lives as a 1/1.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Biomathematician
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Biomathematician.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Biomathematician)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Fractal)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Goblin Token.Subtypes = Goblin
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Fractal Token = (absent)

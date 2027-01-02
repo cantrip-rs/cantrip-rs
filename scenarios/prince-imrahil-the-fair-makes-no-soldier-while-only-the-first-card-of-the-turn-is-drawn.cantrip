@@ -1,0 +1,46 @@
+# Prince Imrahil the Fair: its trigger is for the second card drawn each turn, so the draw step alone (the first card of turn 3)
+# makes no Human Soldier token. Bot1 plays a land and passes with no other draw that turn: the battlefield has no token.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Prince Imrahil the Fair
+Curate
+Island x2
+Lightning Bolt
+Counterspell
+Mana Leak
+Island x10
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prince Imrahil the Fair.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 12
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Ruby; Prince Imrahil the Fair; Island

@@ -1,0 +1,42 @@
+# Skyship Stalker ({2}{R}{R}, 3/3 flying): "{R}: This creature gains haste until end of turn." (CR 702.10b). On turn 1 Bot1 casts it with
+# Black Lotus (three red), Mountain and two Moxes, and pays {R} from the mana left over for haste. It attacks at once and Bot2 goes 20 to 17.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Black Lotus
+Skyship Stalker
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skyship Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Skyship Stalker.Activate(Ability: haste)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Skyship Stalker > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20

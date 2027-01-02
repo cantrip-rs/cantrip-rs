@@ -1,0 +1,6 @@
+{
+  "name": "Flight of Fancy",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, draw two cards.\nEnchanted creature has flying."
+}

@@ -1,0 +1,59 @@
+# Barrow Witches: its enters trigger needs a Knight card in the controller's own graveyard. Bot1 casts the Witches on turn 1 with five mana
+# from its Moxen and Swamp and an empty graveyard, so the trigger has no target and nothing returns. Bot2's Foulmire Knight, killed by its
+# own Lightning Bolt on turn 2, is in Bot2's graveyard and is refused.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Swamp
+Barrow Witches
+Island
+Mountain x10
+
+[Bot2 Deck]
+Mox Ruby
+Swamp
+Foulmire Knight
+Lightning Bolt
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Barrow Witches.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Foulmire Knight.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Foulmire Knight)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Barrow Witches.Power = 3
+Bot1.Hand.Count = 1
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 2
+Stack.Count = 0

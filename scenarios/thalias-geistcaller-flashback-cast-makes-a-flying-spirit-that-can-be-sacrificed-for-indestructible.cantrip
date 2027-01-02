@@ -1,0 +1,59 @@
+# Thalia's Geistcaller: "Whenever you cast a spell from your graveyard, create a 1/1 white Spirit creature token with flying." Bot1 flashes
+# Canopy Claws back from its graveyard on turn 5, so Thalia makes a flying Spirit. Then "Sacrifice a Spirit: indestructible until end
+# of turn" sacrifices that Spirit, and Thalia gains indestructible.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Thalia's Geistcaller
+Canopy Claws
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thalia's Geistcaller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Canopy Claws.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Canopy Claws.Cast(Bot2.Battlefield.Ornithopter; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Toughness = 1
+? Bot1.Battlefield.Thalia's Geistcaller.Keywords = Lifelink
+Bot1.Battlefield.Thalia's Geistcaller.Activate
+Bot1.Choose(Spirit Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thalia's Geistcaller.Keywords = Indestructible; Lifelink
+? Bot1.Battlefield.Count = 4
+? Stack.Count = 0

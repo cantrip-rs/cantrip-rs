@@ -1,0 +1,45 @@
+# Channel: "The owner of target nonland permanent puts it on their choice of the top or bottom of their library." Bot2's Island
+# is refused as a land. Bot2's Ornithopter is targeted and its owner puts it on top, so Bot2 draws it on turn 4 and casts it
+# again.
+
+[Bot1 Deck]
+Black Lotus
+Moonsnare Prototype
+Mox Sapphire
+Island
+Island x20
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Moonsnare Prototype.Activate(Bot2.Battlefield.Island)
+Bot1.Hand.Moonsnare Prototype.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot2.Battlefield.Ornithopter = (absent)
+[T4 Bot2.Main1]
+? Bot2.Hand.Count = 7
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Island; Ornithopter
+Bot1.Graveyard = Moonsnare Prototype; Black Lotus

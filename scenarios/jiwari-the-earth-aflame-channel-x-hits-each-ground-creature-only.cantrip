@@ -1,0 +1,57 @@
+# Jiwari, the Earth Aflame, channel: "{X}{R}{R}{R}, Discard this card: It deals X damage to each creature without flying." Turn
+# 1 Bot1 casts four Moxen and plays a Mountain; Jiwari stays in hand. Bot2 casts Ornithopter (flying, 0/2), Memnite (1/1) and
+# Phyrexian Walker (0/3, no flying) on turn 2. On turn 3 Bot1 plays a second Mountain and channels Jiwari from hand with X = 1,
+# paying {1}{R}{R}{R} from Mox Ruby, two Mountains and Mox Emerald (pool empty). Memnite dies, the Walker takes exactly 1 and
+# survives, the flying Ornithopter survives, and Jiwari is discarded to the graveyard (CR 107.3, 113.7a, 120.3, 602.1).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mountain
+Jiwari, the Earth Aflame
+Mountain x20
+[Bot2 Deck]
+Ornithopter
+Memnite
+Phyrexian Walker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Jiwari, the Earth Aflame.Activate(X: 1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+
+[Expect]
+Bot1.Graveyard = Jiwari, the Earth Aflame
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Ornithopter.Power = 0
+Stack.Count = 0

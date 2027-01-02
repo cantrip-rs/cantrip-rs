@@ -1,0 +1,40 @@
+# Brotherhood Spy reads "Assassin" through its text (CR 612.2): with Assassin changed to Elf, Black Widow, a legendary Assassin, no
+# longer counts at Bot1's combat.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+Brotherhood Spy
+Black Widow, Natasha Romanoff
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Brotherhood Spy.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Black Widow, Natasha Romanoff.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Brotherhood Spy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Elf)
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Brotherhood Spy.Power = 1
+Bot1.Battlefield.Brotherhood Spy.Subtypes = Elf; Human

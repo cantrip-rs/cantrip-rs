@@ -1,0 +1,62 @@
+# Two Vigors: each is "another creature you control" to the other, so Pyroclasm's 2 damage to each is prevented and each gets
+# two counters. The damage to Bot1's Memnite is prevented by one of them and nothing is left for the other (CR 616.1f), so it
+# gets two counters, not four.
+
+[Bot1 Deck]
+Vigor
+Vigor
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Pyroclasm
+Mountain x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vigor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vigor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Vigor#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Vigor#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Vigor#1.Damage = 0
+Bot1.Battlefield.Vigor#2.Damage = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2

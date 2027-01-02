@@ -1,0 +1,42 @@
+# Bob, Reluctant HYDRA Agent: "If you do" needs the ability itself to return Bob (CR 603.12, 400.7). Bob attacks alone on turn 5 and Bot2
+# answers the trigger with Unsummon, so the ability finds no Bob to return and no life changes.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Bob, Reluctant HYDRA Agent
+Swamp x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Bob, Reluctant HYDRA Agent.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bob, Reluctant HYDRA Agent > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Bob, Reluctant HYDRA Agent)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Hand.Bob, Reluctant HYDRA Agent.Power = 2

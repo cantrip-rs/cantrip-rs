@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, top_of_library};
+use cantrip_mechanics::{effects, targets, top_of_library};
 use cantrip_oracle as oracle;
 
 /// "Exile target nonland permanent and the top card of your library. For each of those cards, its owner may play it until the end
@@ -10,12 +10,7 @@ fn exile_and_let_owners_play(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
     let mut exiling = vec![permanent];
     exiling.extend(top_of_library(g, item.controller, 1));
-    for exiled in g.exile_all(&exiling) {
-        if g.obj(exiled).zone.is(ZoneKind::Exile) && !g.obj(exiled).token {
-            let owner = g.obj(exiled).owner;
-            g.allow_play(exiled, owner, PlayGrant { instead: None, lands: true, expiry: Expiry::EndOfYourNextTurn, ..PlayGrant::CAST });
-        }
-    }
+    effects::exile_and_owners_may_play(g, &exiling, PlayGrant { lands: true, expiry: Expiry::EndOfYourNextTurn, ..PlayGrant::CAST });
     Ok(())
 }
 

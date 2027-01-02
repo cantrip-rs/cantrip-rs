@@ -675,6 +675,20 @@ pub const ALL_DAMAGE_TO_THIS: PreventionDef = PreventionDef {
     then: None,
 };
 
+/// "If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature." (CR 615.1, 615.5): the
+/// prevention, and then one counter comes off (CR 122.1), one for all the damage dealt at one time (CR 615.13), whether or not the
+/// damage could be prevented (CR 615.12). Phantom Nantuko and Phantom Nishoba print it.
+pub const ALL_DAMAGE_TO_THIS_AND_REMOVE_A_PLUS_ONE_COUNTER: PreventionDef = PreventionDef {
+    hint: "prevents the damage and removes a +1/+1 counter",
+    applies: damage_to_this,
+    amount: PreventionAmount::All,
+    then: Some(remove_a_plus_one_counter_from_this),
+};
+
+fn remove_a_plus_one_counter_from_this(_: &mut dyn Game, asker: &Asker, _: &[Replaced]) -> Vec<Together> {
+    vec![Together::RemoveCounters { from: asker.source, kind: CounterKind::PlusOne, count: 1 }]
+}
+
 /// "Until end of turn, this creature loses 'Prevent all damage that would be dealt to this creature.'" (CR 113.10, 611.2a, 613.1f): the
 /// prevention its card lists first in its `preventions`, and no other ability of the source (`EffectKind::LosePrevention`). Glittering
 /// Lion and Glittering Lynx print it.

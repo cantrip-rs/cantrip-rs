@@ -1,0 +1,6 @@
+{
+  "name": "Gatewatch Beacon",
+  "manaCost": "{2}{W}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters with three loyalty counters on it.\n{T}: Add {W}.\nWhenever a planeswalker you control enters, if this artifact has loyalty counters on it, you may move a loyalty counter from this artifact onto that planeswalker."
+}

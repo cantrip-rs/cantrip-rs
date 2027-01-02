@@ -1,0 +1,72 @@
+# Blim with three players: "each player loses life and discards cards equal to the number of permanents they control but don't own."
+# Bot2 gets Memnite on turn 4 (4 damage, then 1 life and 1 card), Bot3 gets Mox Jet on turn 7, and Bot2 gets Mox Ruby on turn 10.
+# By then Bot2 has two of Bot1's permanents and loses 2 life and 2 cards, Bot3 has one and loses 1 and 1. Bot1 owns all it controls.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Memnite
+Blim, Comedic Genius
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blim, Comedic Genius.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Blim, Comedic Genius > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+? Bot2.Life = 15
+? Bot3.Life = 20
+? Bot2.Hand.Count = 6
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Blim, Comedic Genius > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 14
+? Bot3.Life = 15
+[T10 Bot1.DeclareAttackers]
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+Bot1.Attack(Blim, Comedic Genius > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 8
+Bot3.Life = 14
+Bot2.Hand.Count = 5
+Bot3.Hand.Count = 6
+Bot2.Battlefield = Memnite; Mox Ruby
+Bot3.Battlefield = Mox Jet

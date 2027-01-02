@@ -1,0 +1,8 @@
+{
+  "name": "Arashi, the Sky Asunder",
+  "manaCost": "{3}{G}{G}",
+  "type": "Legendary Creature — Spirit",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "{X}{G}, {T}: Arashi deals X damage to target creature with flying.\nChannel — {X}{G}{G}, Discard this card: It deals X damage to each creature with flying."
+}

@@ -1,0 +1,41 @@
+# The Seacliff enters tapped on turn 3 and its trigger targets Bot2's Grizzly Bears (Bot1's own Ornithopter is a legal creature too, so
+# the prompt appears); the refused tap comes after the trigger resolves, and on turn 5 the untapped Seacliff taps for {U} with the pool
+# holding exactly {U}.
+
+[Bot1 Deck]
+Ornithopter
+Soaring Seacliff
+Island x19
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Soaring Seacliff.Play
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soaring Seacliff.Tapped = true
+! Bot1.Battlefield.Soaring Seacliff.Activate
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Soaring Seacliff.Activate
+
+[Expect]
+Bot1.Mana = {U}
+Bot1.Battlefield.Soaring Seacliff.Tapped = true

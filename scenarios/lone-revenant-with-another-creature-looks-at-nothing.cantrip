@@ -1,0 +1,42 @@
+# Lone Revenant: Bot1 also has Phyrexian Walker (0/3) on the battlefield, so the "if you control no other creatures" condition is
+# false and the Revenant's combat damage to Bot2 (4, 20 -> 16) does not trigger. The Tidings stays on top of the library.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Lone Revenant
+Phyrexian Walker
+Island x3
+Island
+Island
+Tidings
+Island x5
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Lone Revenant.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Attack(Lone Revenant > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 6
+Bot1.Battlefield = Island; Island; Phyrexian Walker; Lone Revenant

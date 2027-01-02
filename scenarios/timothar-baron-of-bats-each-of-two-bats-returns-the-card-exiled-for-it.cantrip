@@ -1,0 +1,86 @@
+# With Parallel Lives Vampire Interloper's death makes two Bats, and Vampire Nighthawk's two more. The second of the first two deals combat damage to Bot2: it is sacrificed and returns Vampire Interloper, tapped; Vampire Nighthawk
+# stays in exile.
+
+[Bot1 Deck]
+Gleemox x6
+Timothar, Baron of Bats
+Parallel Lives
+Vampire Interloper
+Shock
+Vampire Nighthawk
+Lightning Bolt
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Timothar, Baron of Bats.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Vampire Interloper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Vampire Interloper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield.Bat Token#2.Power = 1
+? Bot1.Battlefield.Bat Token#3 = (absent)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vampire Nighthawk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield.Bat Token#4.Power = 1
+? Exile = Vampire Interloper; Vampire Nighthawk
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Bat Token#2 > Bot2)
+[T11 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Exile = Vampire Nighthawk
+Bot1.Battlefield.Vampire Interloper.Tapped = true
+Bot1.Battlefield.Bat Token#3.Power = 1
+Bot1.Battlefield.Bat Token#4 = (absent)

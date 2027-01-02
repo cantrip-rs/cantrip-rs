@@ -1,0 +1,19 @@
+{
+  "name": "Karvanista, Loyal Lupari",
+  "manaCost": "{4}{G}",
+  "type": "Legendary Creature — Alien Dog Soldier",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Vigilance, trample, haste\nWhenever Karvanista attacks, put a +1/+1 counter on each Human you control.",
+  "keywords": [
+    "Vigilance",
+    "Trample",
+    "Haste"
+  ],
+  "adventure": {
+    "name": "Lupari Shield",
+    "manaCost": "{1}{G}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Humans you control gain indestructible until your next turn. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

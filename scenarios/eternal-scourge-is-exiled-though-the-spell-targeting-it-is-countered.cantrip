@@ -1,0 +1,36 @@
+# Eternal Scourge's 2016-07-13 ruling: Bot1 counters the Bolt that targets it, and it is exiled all the same.
+
+[Bot1 Deck]
+Eternal Scourge
+Counterspell
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Eternal Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Eternal Scourge)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Eternal Scourge
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,18 @@
+# An Island is no Plains: the Outpost is put into its owner's graveyard.
+
+[Bot1 Deck]
+Island
+Kjeldoran Outpost
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Kjeldoran Outpost.Play
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Graveyard = Kjeldoran Outpost

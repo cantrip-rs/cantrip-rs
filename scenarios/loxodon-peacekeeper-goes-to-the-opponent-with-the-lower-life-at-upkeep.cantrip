@@ -1,0 +1,56 @@
+# Loxodon Peacekeeper: at the beginning of its controller's upkeep, the player with the lowest life total gains control of it (CR 611.2a).
+# Bot2's Llanowar Elves hits Bot1 on turns 4 and 6 (Bot1 at 18); Bot1's Peacekeeper, cast on turn 5, hits Bot2 on turn 7 (Bot2 at 16).
+# On Bot1's turn 9 upkeep Bot2 is the lowest (16 against 18), so Bot2 gains control of the 4/4.
+
+[Bot1 Deck]
+Loxodon Peacekeeper
+Plains x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Attack(Llanowar Elves > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Loxodon Peacekeeper.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Loxodon Peacekeeper > Bot2)
+[T9 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 16
+Bot1.Battlefield = Plains; Plains; Plains
+Bot2.Battlefield.Loxodon Peacekeeper.Power = 4

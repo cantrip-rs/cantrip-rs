@@ -1,0 +1,59 @@
+# Arcade Cabinet's ability: {2}, {T}, sacrifice a token: double "the number of each kind of counter on target creature"
+# (CR 701.10e). On turn 1 the Cabinet puts one counter on Memnite. On turn 3 Thraben Inspector makes a Clue, which is
+# sacrificed to double Memnite's one counter to two, so Memnite is a 3/3.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Arcade Cabinet
+Thraben Inspector
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arcade Cabinet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Arcade Cabinet.Activate(Bot1.Battlefield.Memnite)
+Bot1.Choose(Clue Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2

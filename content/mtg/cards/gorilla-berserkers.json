@@ -1,0 +1,11 @@
+{
+  "name": "Gorilla Berserkers",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Ape Berserker",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Trample; rampage 2 (Whenever this creature becomes blocked, it gets +2/+2 until end of turn for each creature blocking it beyond the first.)\nThis creature can't be blocked except by three or more creatures.",
+  "keywords": [
+    "Trample"
+  ]
+}

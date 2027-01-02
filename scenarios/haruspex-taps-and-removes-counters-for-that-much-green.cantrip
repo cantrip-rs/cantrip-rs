@@ -1,0 +1,42 @@
+# Haruspex with one +1/+1 counter (from Memnite dying to Bot2's Lightning Bolt): on Bot1's turn 3 it taps and removes X = 1 counter
+# to add X mana of one color, here {G}. It goes back to 2/2 with no counters.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Haruspex
+Memnite
+Island x16
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Haruspex.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Haruspex.Activate(Color: Green; X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Haruspex.Tapped = true
+Bot1.Battlefield.Haruspex.Power = 2
+Bot1.Battlefield.Haruspex.Counters.PlusOnePlusOne = (absent)

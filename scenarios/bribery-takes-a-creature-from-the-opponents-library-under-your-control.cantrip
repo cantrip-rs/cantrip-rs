@@ -1,0 +1,54 @@
+# Bribery searches the target opponent's library and puts a creature card from it onto the battlefield under its caster's
+# control, who gets its enters ability (the ruling: Lone Missionary's 4 life), and that player shuffles. The second Bribery
+# finds nothing, which a search for a card of a kind may do (CR 701.23b), and the library is shuffled all the same.
+
+[Bot1 Deck]
+Bribery
+Bribery
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sol Ring
+Island x21
+
+[Bot2 Deck]
+Island x7
+Lone Missionary
+Grizzly Bears
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bribery.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+Bot1.Search(Lone Missionary)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot1.Battlefield.Lone Missionary.Power = 2
+? Bot2.Shuffles = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bribery.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot2.Shuffles = 2
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Shuffles = 0

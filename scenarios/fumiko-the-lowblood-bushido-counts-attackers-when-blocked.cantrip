@@ -1,0 +1,99 @@
+# Fumiko the Lowblood has bushido X, X the number of attacking creatures (CR 702.45a). Fumiko (3/2) and Bot1's Ornithopter attack on turn 9,
+# so X is 2 when Bot2's new Ornithopter blocks Fumiko: Fumiko is 5/4 until end of turn. Bot2's Ornithopter#1 is forced to attack on turns 8
+# and 10 by Fumiko's static (CR 508.1d); the one cast on turn 8 is untapped for the block.
+
+[Bot1 Deck]
+Fumiko the Lowblood
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fumiko the Lowblood.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Ornithopter#1 > Bot1)
+[T8 Bot2.Main2]
+[T8 Bot2.Main2]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Fumiko the Lowblood > Bot2; Ornithopter > Bot2)
+Bot2.Block(Ornithopter#2 > Fumiko the Lowblood)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fumiko the Lowblood.Power = 5
+? Bot1.Battlefield.Fumiko the Lowblood.Toughness = 4
+[T9 Bot1.Main2]
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T10 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Ornithopter#1 > Bot1)
+[T10 Bot2.Main2]
+[T10 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fumiko the Lowblood.Power = 3
+Bot1.Battlefield.Fumiko the Lowblood.Toughness = 2
+Bot2.Battlefield.Ornithopter#2 = (absent)

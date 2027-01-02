@@ -12,7 +12,13 @@ fn an_opponent_gains_control(g: &mut dyn Game, asker: &Asker, _: &[Replaced]) ->
 }
 
 fn change_sides(g: &mut dyn Game, asker: &Asker) -> Result<(), Suspend> {
-    if let Some(opponent) = choose::an_opponent(g, asker.controller, asker.source, "GainControl", 0)? {
+    let opponents: Vec<PlayerId> = g.state().opponents(asker.controller).collect();
+    // With one opponent there is nothing to choose.
+    let opponent = match opponents[..] {
+        [only] => Some(only),
+        _ => choose::player_about(g, asker.controller, asker.source, opponents, "GainControlOf", asker.source)?,
+    };
+    if let Some(opponent) = opponent {
         g.gain_control(asker.source, asker.source, opponent, Duration::Indefinite);
     }
     Ok(())

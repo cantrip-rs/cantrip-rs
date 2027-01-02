@@ -1,0 +1,8 @@
+{
+  "name": "Yorvo, Lord of Garenbrig",
+  "manaCost": "{G}{G}{G}",
+  "type": "Legendary Creature — Giant Noble",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Yorvo enters with four +1/+1 counters on it.\nWhenever another green creature you control enters, put a +1/+1 counter on Yorvo. Then if that creature's power is greater than Yorvo's power, put another +1/+1 counter on Yorvo."
+}

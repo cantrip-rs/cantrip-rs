@@ -1,0 +1,6 @@
+{
+  "name": "Stir the Grave",
+  "manaCost": "{X}{B}",
+  "type": "Sorcery",
+  "oracleText": "Return target creature card with mana value X or less from your graveyard to the battlefield."
+}

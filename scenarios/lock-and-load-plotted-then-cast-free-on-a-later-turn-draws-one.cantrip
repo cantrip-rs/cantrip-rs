@@ -1,0 +1,30 @@
+# Lock and Load plotted for {3}{U} on turn 1 (Black Lotus's three blue and an Island's blue), exiled, and cast free as a sorcery on
+# turn 3, where it draws one card. A plotted card may not be cast on the turn it was plotted.
+
+[Bot1 Deck]
+Black Lotus
+Lock and Load
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lock and Load.Activate(Ability: Plot)
+? Exile = Lock and Load
+! Bot1.Exile.Lock and Load.Cast
+[T3 Bot1.Main1]
+Bot1.Exile.Lock and Load.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 11
+Exile.Count = 0

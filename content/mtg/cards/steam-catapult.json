@@ -1,0 +1,8 @@
+{
+  "name": "Steam Catapult",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}: Destroy target tapped creature. Activate only during your turn, before attackers are declared."
+}

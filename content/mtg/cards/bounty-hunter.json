@@ -1,0 +1,8 @@
+{
+  "name": "Bounty Hunter",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Human Archer Minion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Put a bounty counter on target nonblack creature.\n{T}: Destroy target creature with a bounty counter on it."
+}

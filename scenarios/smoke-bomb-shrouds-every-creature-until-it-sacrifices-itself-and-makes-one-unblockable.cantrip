@@ -1,0 +1,56 @@
+# Smoke Bomb: flashed in response, its shroud over all creatures (CR 702.18a) leaves Bolt's target illegal. At its controller's upkeep it sacrifices
+# itself and the reflexive ability then chooses its target (CR 603.12, the ruling): the creature can't be blocked that turn.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Memnite
+Smoke Bomb
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Smoke Bomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite#1.Keywords = Shroud
+? Bot2.Battlefield.Memnite.Keywords = Shroud
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Smoke Bomb; Black Lotus
+Bot1.Target(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+! Bot2.Block(Memnite > Memnite#1)
+Bot2.Block(Memnite > Memnite#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Smoke Bomb = (absent)

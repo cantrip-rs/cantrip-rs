@@ -16,8 +16,7 @@ pub static CARD: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::CantBeBlockedByMoreThanOne]),
     must_be_blocked: &[combat::this_must_be_blocked_if_able],
     abilities: &[
-        triggered(when(EventMask::DAMAGE, triggers::this_deals_damage), exile_it_face_down_foretold, "Whenever this creature deals damage, exile it face down. It becomes foretold.")
-            .sums_per_subject(),
+        triggered(triggers::THIS_DEALS_DAMAGE, exile_it_face_down_foretold, "Whenever this creature deals damage, exile it face down. It becomes foretold."),
         foretell::ABILITY,
     ],
     foretell: Some(mana("{1}{G}")),

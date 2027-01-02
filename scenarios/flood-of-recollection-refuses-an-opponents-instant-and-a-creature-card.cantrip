@@ -1,0 +1,45 @@
+# Flood of Recollection: "instant or sorcery" and "from your graveyard". Bot2's Lightning Bolt sits in Bot2's graveyard after it kills Bot1's
+# Memnite on turn 2; Bot1's Memnite is in Bot1's graveyard. Both Islands are untapped on turn 5, so the mana is not the reason for a refusal:
+# Flood is refused at Bot2's Bolt (wrong graveyard) and at Bot1's Memnite (creature card, not an instant or sorcery). Flood stays in hand.
+
+[Bot1 Deck]
+Memnite
+Island
+Island
+Flood of Recollection
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Flood of Recollection.Cast(Bot2.Graveyard.Lightning Bolt)
+! Bot1.Hand.Flood of Recollection.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 1

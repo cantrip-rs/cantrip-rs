@@ -1,0 +1,48 @@
+# Artificial Evolution changes Werewolf to Elf in Full Moon's Rise (CR 612.2): Llanowar Elves gets +1/+0 and trample, and is regenerated when
+# the enchantment is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Full Moon's Rise
+Llanowar Elves
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Full Moon's Rise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Full Moon's Rise)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Werewolf)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Keywords = Trample
+Bot1.Battlefield.Full Moon's Rise.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Power = 1

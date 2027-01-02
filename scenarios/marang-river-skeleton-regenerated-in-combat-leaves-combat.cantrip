@@ -1,0 +1,45 @@
+# A regenerated creature is removed from combat (CR 701.19a): Marang River Skeleton attacks, Bot2's Shock would destroy it, and the shield
+# leaves it tapped, with no damage and no longer attacking, so Bot2 loses no life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Marang River Skeleton
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Marang River Skeleton.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Marang River Skeleton > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Marang River Skeleton)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Marang River Skeleton.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers =
+? Bot1.Battlefield.Marang River Skeleton.Tapped = true
+? Bot1.Battlefield.Marang River Skeleton.Damage = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Marang River Skeleton.Power = 1

@@ -1,0 +1,46 @@
+# Flood of Recollection ({U}{U} sorcery): "Return target instant or sorcery card from your graveyard to your hand. Exile Flood of Recollection."
+# Bot1's Lightning Bolt (an instant) is in its graveyard after it kills Bot2's Memnite on turn 3. On turn 5, with two Islands untapped,
+# Flood returns the Bolt to hand and is itself exiled, not put in the graveyard. Bot2's Memnite goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Flood of Recollection
+Island
+Island
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flood of Recollection.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 1
+Exile = Flood of Recollection

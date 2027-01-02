@@ -1,0 +1,30 @@
+# Sisterhood of Karn ({1}{G}): "This creature enters with a +1/+1 counter on it" (CR 614.1c, 122.6). Mox Ruby and a Forest pay for it on
+# turn 1, and it is a 1/1 (0/0 base plus the counter). No paradox has happened.
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Sisterhood of Karn
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sisterhood of Karn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Sisterhood of Karn.Power = 1
+Bot1.Battlefield.Sisterhood of Karn.Toughness = 1
+Bot1.Battlefield.Sisterhood of Karn.Counters.PlusOnePlusOne = 1

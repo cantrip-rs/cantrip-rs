@@ -1,0 +1,55 @@
+# Both creature types in Sachi's text are words (CR 612.1). Grizzly Bears first has neither line's help. With Snake changed to Bear it is 2/3, and
+# with Shaman changed to Bear as well it taps for {G}{G}.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Sachi, Daughter of Seshiro
+Grizzly Bears
+Artificial Evolution
+Artificial Evolution
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sachi, Daughter of Seshiro.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+! Bot1.Battlefield.Grizzly Bears.Activate(Ability: Add {G}{G})
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sachi, Daughter of Seshiro)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Snake)
+Bot1.Modes(Bear)
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+! Bot1.Battlefield.Grizzly Bears.Activate(Ability: Add {G}{G})
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sachi, Daughter of Seshiro)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Shaman)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Grizzly Bears.Activate(Ability: Add {G}{G})
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Power = 2

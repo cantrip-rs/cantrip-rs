@@ -1,0 +1,50 @@
+# "Becomes a 3/3 green and white Wolf artifact creature" replaces the creature types the Keyrune has (CR 205.1b), and Wolf is a word (CR 612.1). The
+# Keyrune is a Wolf when Artificial Evolution changes Wolf to Bear in its text; activated again, it is a Bear and nothing else.
+
+[Bot1 Deck]
+Selesnya Keyrune
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Artificial Evolution
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Selesnya Keyrune.Cast
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Selesnya Keyrune.Subtypes = Wolf
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Selesnya Keyrune)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wolf)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: Add; Color: Green)
+Bot1.Battlefield.Selesnya Keyrune.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Selesnya Keyrune.Subtypes = Bear
+Bot1.Battlefield.Selesnya Keyrune.Types = Artifact; Creature
+Bot1.Battlefield.Selesnya Keyrune.Colors = Green; White

@@ -1,0 +1,41 @@
+# Psychotrope Thallid gets a spore counter at each of its controller's upkeeps (not Bot2's). With two it can't make a token;
+# with three it makes a 1/1 green Saproling, and {1}, sacrificing that Saproling, draws a card (CR 701.21a).
+
+[Bot1 Deck]
+Black Lotus
+Psychotrope Thallid
+Mox Sapphire
+Forest x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Psychotrope Thallid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Psychotrope Thallid.Counters.Spore = 2
+! Bot1.Battlefield.Psychotrope Thallid.Activate(Ability: Remove; Cost: short)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Psychotrope Thallid.Counters.Spore = 3
+Bot1.Battlefield.Psychotrope Thallid.Activate(Ability: Remove)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Colors = Green
+? Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Psychotrope Thallid.Activate(Ability: Sacrifice)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Saproling Token = (absent)
+Bot1.Battlefield.Psychotrope Thallid.Counters.Spore = (absent)
+Bot1.Hand.Count = 8

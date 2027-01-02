@@ -1,0 +1,11 @@
+{
+  "name": "Stalwart Pathlighter",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Vigilance\nCoven — At the beginning of combat on your turn, if you control three or more creatures with different powers, creatures you control gain indestructible until end of turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -244,6 +244,22 @@ fn a_card_put_onto_the_battlefield_face_down_as_an_effect_says_is_that_until_it_
 }
 
 #[test]
+fn cards_put_onto_the_battlefield_face_down_and_tapped_as_an_effect_says_are_that_and_tapped() {
+    let (mut game, beast, bolt, _) = game();
+    let values = game.cards.id_of(&PERFORMER);
+    let mut cx = cx(&mut game);
+    let under = [(beast, YOU), (bolt, THEM)];
+    let down = cantrip_api::Game::put_all_onto_battlefield_face_down_as_tapped(&mut cx, &under, values).expect("nothing is asked");
+    assert_eq!(down.len(), 2);
+    for (down, (_, controller)) in down.into_iter().zip(under) {
+        let down = down.expect("it enters face down");
+        assert_eq!((cx.chars(down).name, cx.chars(down).power), ("", Some(3)));
+        assert!(cx.s().obj(down).face_down && cx.s().obj(down).tapped);
+        assert_eq!(cx.s().obj(down).controller, controller);
+    }
+}
+
+#[test]
 fn cards_put_face_down_together_as_an_effect_says_enter_at_once_each_as_that() {
     let (mut game, beast, bolt, _) = game();
     let values = game.cards.id_of(&PERFORMER);

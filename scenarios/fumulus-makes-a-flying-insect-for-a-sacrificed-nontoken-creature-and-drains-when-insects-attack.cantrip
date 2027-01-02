@@ -1,0 +1,79 @@
+# Bot1 sacrifices Memnite to Viscera Seer: an Insect token. Bot2 sacrificing its Memnite makes another for Bot1. On
+# turn 3 both Insects and Fumulus attack (Vampire Insect: three drains), the Seer attacks without one. Sacrificing an
+# Insect token makes nothing; sacrificing Fumulus still makes one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fumulus, the Infestation
+Viscera Seer
+Memnite
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Viscera Seer
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fumulus, the Infestation.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Viscera Seer.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Viscera Seer.Activate
+Bot2.Choose(Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Insect Token#2.Power = 1
+Bot1.Attack(Insect Token#1 > Bot2; Insect Token#2 > Bot2; Fumulus, the Infestation > Bot2; Viscera Seer > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Life = 23
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Insect Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Fumulus, the Infestation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Fumulus, the Infestation; Memnite; Black Lotus; Black Lotus
+Bot1.Battlefield.Insect Token#1.Colors = Black
+Bot1.Battlefield.Insect Token#2.Power = 1
+Bot1.Battlefield.Insect Token#3 = (absent)
+Bot1.Battlefield.Insect Token#1.Keywords = Flying

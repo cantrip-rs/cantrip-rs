@@ -1,0 +1,6 @@
+{
+  "name": "Drach'Nyen",
+  "manaCost": "{4}{B}{R}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "Echo of the First Murder — When Drach'Nyen enters, exile up to one target creature.\nDaemon Sword — Equipped creature has menace and gets +X/+0, where X is the exiled card's power.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+}

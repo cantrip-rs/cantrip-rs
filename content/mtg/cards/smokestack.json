@@ -1,0 +1,6 @@
+{
+  "name": "Smokestack",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your upkeep, you may put a soot counter on this artifact.\nAt the beginning of each player's upkeep, that player sacrifices a permanent of their choice for each soot counter on this artifact."
+}

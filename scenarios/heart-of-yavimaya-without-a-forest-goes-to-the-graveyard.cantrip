@@ -1,0 +1,21 @@
+# Bot1 has a Mountain and Bot2 a Forest: Bot1 has no Forest to sacrifice, so the Heart is put into its owner's graveyard and never enters.
+
+[Bot1 Deck]
+Mountain
+Heart of Yavimaya
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Heart of Yavimaya.Play
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot2.Battlefield = Forest
+Bot1.Graveyard = Heart of Yavimaya

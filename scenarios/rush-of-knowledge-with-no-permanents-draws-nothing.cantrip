@@ -1,0 +1,24 @@
+# Rush of Knowledge: Bot1 pays for it by sacrificing two Black Lotuses, its only permanents, so there is no mana value to count and no card
+# is drawn: the hand is the four Islands of the opening hand.
+
+[Bot1 Deck]
+Black Lotus x2
+Rush of Knowledge
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Rush of Knowledge.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 13
+Bot1.Graveyard = Rush of Knowledge; Black Lotus; Black Lotus

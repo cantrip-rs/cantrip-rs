@@ -1,0 +1,29 @@
+# Muse Vortex ({X}{U}{U}) cast for X = 1 with one Black Lotus (three blue, all spent). The top card of Bot1's library is Lightning Bolt
+# (mana value 1, not more than X): it is exiled and cast free at Bot2 (20 -> 17).
+
+[Bot1 Deck]
+Black Lotus
+Muse Vortex
+Island x5
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Muse Vortex.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Count = 12

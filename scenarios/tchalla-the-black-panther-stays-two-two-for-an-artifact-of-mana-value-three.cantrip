@@ -1,0 +1,52 @@
+# T'Challa, the Black Panther: an artifact spell with mana value 3 is one less than the limit, so it puts no counters on T'Challa.
+# Alloy Myr costs {3} (CR 202.3, 603.2); T'Challa stays a 2/2 after it resolves.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+T'Challa, the Black Panther
+Island
+Island
+Alloy Myr
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.T'Challa, the Black Panther.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Alloy Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alloy Myr.Power = 2
+? Bot1.Battlefield.T'Challa, the Black Panther.Power = 2
+
+[Expect]
+Bot1.Battlefield.T'Challa, the Black Panther.Power = 2
+Bot1.Battlefield.T'Challa, the Black Panther.Toughness = 2
+Bot1.Battlefield.Alloy Myr.Power = 2

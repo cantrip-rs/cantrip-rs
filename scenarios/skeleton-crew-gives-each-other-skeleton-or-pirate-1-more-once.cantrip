@@ -1,0 +1,66 @@
+# Skeleton Crew ({3}{B}, 3/3) gives +1/+1 to Drudge Skeletons, a Skeleton, Siren Stormtamer, a Pirate, and only once to Universal Automaton, which is both; not to itself, Memnite, or Bot2's Drudge Skeletons.
+
+[Bot1 Deck]
+Gleemox x6
+Skeleton Crew
+Drudge Skeletons
+Siren Stormtamer
+Universal Automaton
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Gleemox x2
+Drudge Skeletons
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Skeleton Crew.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Drudge Skeletons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Skeleton Crew.Power = 3
+Bot1.Battlefield.Drudge Skeletons.Power = 2
+Bot1.Battlefield.Drudge Skeletons.Toughness = 2
+Bot1.Battlefield.Siren Stormtamer.Power = 2
+Bot1.Battlefield.Universal Automaton.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Drudge Skeletons.Power = 1

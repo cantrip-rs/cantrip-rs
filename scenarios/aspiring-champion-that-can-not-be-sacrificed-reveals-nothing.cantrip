@@ -1,0 +1,48 @@
+# In response to Aspiring Champion's trigger Bot2 destroys it with Lightning Bolt: it can't be sacrificed, so no card is revealed (CR 118.12) and Hill Giant stays in
+# the library.
+
+[Bot1 Deck]
+Gleemox x4
+Aspiring Champion
+Plains
+Plains
+Plains
+Hill Giant x20
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Aspiring Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aspiring Champion > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Aspiring Champion)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Aspiring Champion
+Bot1.Library.Count = 20
+Bot1.Battlefield.Hill Giant = (absent)

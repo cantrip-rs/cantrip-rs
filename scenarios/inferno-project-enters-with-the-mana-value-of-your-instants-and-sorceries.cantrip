@@ -1,0 +1,79 @@
+# Inferno Project: "enters with X +1/+1 counters, where X is the total mana value of instant and sorcery cards in your graveyard".
+# Bot1 casts Divination (sorcery, mana value 3) on turn 3, so its graveyard holds one instant or sorcery of mana value 3 and it
+# enters with 3 counters (3/3). Bot2's Lightning Bolt (mana value 1) is in Bot2's graveyard and must not be counted: one more
+# would make it 4/4. Bot1 pays 7 with three Mountains and four Moxen on turn 5; the 6-mana cast is refused first.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Divination
+Mountain
+Mountain
+Inferno Project
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Inferno Project.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Inferno Project.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Inferno Project.Power = 3
+Bot1.Battlefield.Inferno Project.Toughness = 3
+Bot1.Battlefield.Inferno Project.Counters.PlusOnePlusOne = 3
+Bot1.Graveyard = Divination
+Bot2.Graveyard = Lightning Bolt

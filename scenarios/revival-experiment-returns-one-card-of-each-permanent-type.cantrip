@@ -1,0 +1,40 @@
+# Tome Scour put a creature, an enchantment, a land, a planeswalker and a battle card in the graveyard, and a Black Lotus is there: one of
+# each of the six types returns, and Bot1 loses 3 life for each. The Experiment is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Tome Scour
+Revival Experiment
+Island x2
+Grizzly Bears
+Glorious Anthem
+Forest
+Jace Beleren
+Invasion of Zendikar
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Revival Experiment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Glorious Anthem; Forest; Jace Beleren; Invasion of Zendikar; Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Forest; Glorious Anthem; Grizzly Bears; Invasion of Zendikar; Jace Beleren; Mox Sapphire
+Bot1.Life = 2
+Exile = Revival Experiment

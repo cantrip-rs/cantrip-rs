@@ -1,0 +1,72 @@
+# Kicked with {W} alone it gains 3 life and destroys nothing; with {2}{B} alone it destroys Memnite and gains no life;
+# unkicked it does neither.
+
+[Variant]
+Bot1: hand 10; maximum 10
+Bot2: hand 7; maximum 12
+
+[Bot1 Deck]
+Stormscape Battlemage x3
+Gleemox x7
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Stormscape Battlemage.Cast(Kicked: 1)
+Bot1.Modes(Cast without its {2}{B} kicker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Stormscape Battlemage.Cast
+Bot1.Modes(Kicker {2}{B}: destroy target nonblack creature)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Stormscape Battlemage.Cast
+Bot1.Modes(Cast without its {2}{B} kicker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Life = 23
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Stormscape Battlemage#3.Power = 2

@@ -1,0 +1,41 @@
+# Siona, Captain of the Pyleas: an Aura Bot2 controls, attached to Siona, is not an Aura Bot1 controls (CR 603.2, 303.4). Turn 2 Bot2
+# casts its Rancor on Bot1's Siona with its own Forest. Siona is 4/2 and no Human Soldier appears for Bot1.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Siona, Captain of the Pyleas
+Island x20
+
+[Bot2 Deck]
+Forest
+Rancor
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siona, Captain of the Pyleas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Rancor.Cast(Siona, Captain of the Pyleas)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token = (absent)
+Bot1.Battlefield.Siona, Captain of the Pyleas.Power = 4

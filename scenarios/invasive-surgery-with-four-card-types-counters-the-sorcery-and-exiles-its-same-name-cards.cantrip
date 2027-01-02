@@ -1,0 +1,49 @@
+# Invasive Surgery counters Bot2's Duress, a sorcery (CR 701.6a, 112.1). Bot1's graveyard holds four card types after Wheel of Fortune
+# (artifact: Black Lotus; sorcery: Wheel; creature: Ornithopter; land: Islands), so delirium is on and Bot1 exiles every Duress it finds:
+# the countered one in Bot2's graveyard, one in Bot2's hand, and one in Bot2's library (CR 701.23, 201.2a).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Invasive Surgery
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite x7
+Swamp
+Duress
+Duress
+Memnite x5
+Duress
+Memnite x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot1.Hand.Invasive Surgery.Cast(Stack.Duress)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Duress; Duress; Duress)
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Duress; Duress; Duress
+Bot2.Graveyard.Duress = (absent)
+Bot2.Hand.Count = 5
+Stack.Count = 0

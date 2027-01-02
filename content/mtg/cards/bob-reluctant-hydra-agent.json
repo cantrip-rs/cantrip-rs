@@ -1,0 +1,8 @@
+{
+  "name": "Bob, Reluctant HYDRA Agent",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Creature — Human Coward Villain",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever Bob attacks alone, return him to his owner's hand. If you do, each opponent loses 2 life and you gain 2 life."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Measure of Wickedness",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your end step, sacrifice this enchantment and you lose 8 life.\nWhenever another card is put into your graveyard from anywhere, target opponent gains control of this enchantment."
+}

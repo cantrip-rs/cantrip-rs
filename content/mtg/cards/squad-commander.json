@@ -1,0 +1,8 @@
+{
+  "name": "Squad Commander",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Kor Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, create a 1/1 white Kor Warrior creature token for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)\nAt the beginning of combat on your turn, if you have a full party, creatures you control get +1/+0 and gain indestructible until end of turn."
+}

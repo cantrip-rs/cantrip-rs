@@ -1,0 +1,8 @@
+{
+  "name": "Azorius Aethermage",
+  "manaCost": "{1}{W}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a permanent is returned to your hand, you may pay {1}. If you do, draw a card."
+}

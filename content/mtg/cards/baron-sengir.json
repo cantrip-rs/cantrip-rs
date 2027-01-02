@@ -1,0 +1,11 @@
+{
+  "name": "Baron Sengir",
+  "manaCost": "{5}{B}{B}{B}",
+  "type": "Legendary Creature — Vampire Noble",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever a creature dealt damage by Baron Sengir this turn dies, put a +2/+2 counter on Baron Sengir.\n{T}: Regenerate another target Vampire.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets, triggers};
+use cantrip_mechanics::{copy, effects, triggers};
 use cantrip_oracle as oracle;
 
 const PAY: Question = Question::new("Pay", "pay {cost} to copy that spell?", "You may choose new targets for the copy", "Pay {cost}", "Don't pay");
@@ -13,16 +13,7 @@ fn may_pay_to_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         return Ok(());
     }
     let gained = AbilityRef::delayed(g.card_id(&CARD), 0);
-    let copies = g.copy_spell_times(spell, item.controller, true, 1)?;
-    g.one_instruction(&mut |g| {
-        for &copy in &copies {
-            if targets::is_permanent_card(&g.chars(copy)) {
-                effects::gain_haste(g, item.object, copy);
-                g.add_effect(item.object, copy, EffectKind::AddAbility(gained), Duration::Indefinite);
-            }
-        }
-        Ok(())
-    })
+    copy::copy_spell_whose_permanent_copy_gains_haste_and(g, item.object, spell, item.controller, gained)
 }
 
 pub static CARD: CardDef = CardDef {

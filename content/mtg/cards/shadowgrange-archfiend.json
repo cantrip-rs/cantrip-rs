@@ -1,0 +1,8 @@
+{
+  "name": "Shadowgrange Archfiend",
+  "manaCost": "{6}{B}",
+  "type": "Creature — Demon",
+  "power": 8,
+  "toughness": 4,
+  "oracleText": "When this creature enters, each opponent sacrifices a creature with the greatest power among creatures they control. You gain life equal to the greatest power among creatures sacrificed this way.\nMadness—{2}{B}, Pay 8 life. (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Verdurous Gearhulk",
+  "manaCost": "{3}{G}{G}",
+  "type": "Artifact Creature — Construct",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nWhen this creature enters, distribute four +1/+1 counters among any number of target creatures you control.",
+  "keywords": [
+    "Trample"
+  ]
+}

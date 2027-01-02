@@ -1,0 +1,44 @@
+# Aryel, Knight of Windgrace taps itself for {T}, so with one other Knight the most X can be is 1 (CR 118.3): X 2 can't be
+# announced, for Aryel is no second Knight to tap. With X 1, Agent of Stromgald is tapped and Memnite, of power 1, destroyed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Aryel, Knight of Windgrace
+Agent of Stromgald
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Aryel, Knight of Windgrace.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Agent of Stromgald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Aryel, Knight of Windgrace.Activate(Ability: {B}; X: 1)
+! Bot1.Battlefield.Aryel, Knight of Windgrace.Activate(Ability: {B}; X: 2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Aryel, Knight of Windgrace.Tapped = true
+Bot1.Battlefield.Agent of Stromgald.Tapped = true

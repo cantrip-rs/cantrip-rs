@@ -1,0 +1,47 @@
+# Sibylline Soothsayer: the exiled Hill Giant "gains suspend" (CR 702.62a). A time counter goes in each of Bot1's
+# upkeeps, on turns 3, 5 and 7, and with the last one Bot1 casts it without paying its mana cost; it has haste and
+# attacks at once. Memnite, revealed first with mana value 0, went to the bottom of the library, so the Island behind
+# Hill Giant is on top.
+
+[Bot1 Deck]
+Black Lotus
+Sibylline Soothsayer
+Plains x5
+Memnite
+Hill Giant
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sibylline Soothsayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Hill Giant.Counters.Time = 3
+? Bot1.Library.Top = Island
+? Bot1.Library.Count = 22
+[T3 Bot1.Main1]
+? Bot1.Exile.Hill Giant.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Exile.Hill Giant.Counters.Time = 1
+[T7 Bot1.Upkeep]
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Attack(Hill Giant > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Exile.Count = 0

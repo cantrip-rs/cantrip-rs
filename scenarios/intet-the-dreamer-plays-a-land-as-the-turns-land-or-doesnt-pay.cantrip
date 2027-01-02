@@ -1,0 +1,56 @@
+# The exiled Mountain is played as the land of the turn, so Plains can't be. On turn 5 Bot1 doesn't pay, and nothing is exiled.
+
+[Bot1 Deck]
+Gleemox x6
+Intet, the Dreamer
+Plains
+Mountain
+Shock
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Intet, the Dreamer.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Intet, the Dreamer > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.PayCost
+[T3 Bot1.Main2]
+Bot1.Exile.Mountain.Play
+! Bot1.Hand.Plains.Play
+? Exile.Count = 0
+[T5 Bot1.Attackers]
+Bot1.Attack(Intet, the Dreamer > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana = {U}{U}{U}
+
+[Expect]
+Turn = 5
+Exile.Count = 0
+Bot2.Life = 8
+Bot1.Library.Count = 20

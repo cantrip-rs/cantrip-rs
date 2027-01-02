@@ -1,0 +1,66 @@
+# Spiny Starfish regenerates for {U}: black mana is refused. Three shields are made and two are used, by Fatal Push and by Shock, so at the
+# beginning of Bot1's end step it makes two 0/1 blue Starfish tokens (Spiny Starfish ruling 2009-10-01: it counts the times it regenerated,
+# not the times the ability resolved). In Bot2's end step it has not regenerated that turn and nothing triggers (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Spiny Starfish
+Mox Jet
+Black Lotus
+Fatal Push
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spiny Starfish.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Spiny Starfish.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Spiny Starfish.Activate
+Bot1.Battlefield.Spiny Starfish.Activate
+Bot1.Battlefield.Spiny Starfish.Activate
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Spiny Starfish)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spiny Starfish.Tapped = true
+? Stack.Count = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Spiny Starfish)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spiny Starfish.Damage = 0
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+? Bot1.Battlefield.Starfish Token#1.Power = 0
+? Bot1.Battlefield.Starfish Token#2.Toughness = 1
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Starfish Token#1.Colors = Blue
+Bot1.Battlefield.Starfish Token#1.Types = Creature
+Bot1.Battlefield.Starfish Token#1.Subtypes = Starfish

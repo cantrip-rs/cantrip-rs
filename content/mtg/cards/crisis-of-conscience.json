@@ -1,0 +1,6 @@
+{
+  "name": "Crisis of Conscience",
+  "manaCost": "{4}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Destroy all tokens.\n• Destroy all nonland, nontoken permanents."
+}

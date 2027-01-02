@@ -1,0 +1,6 @@
+{
+  "name": "Death's Caress",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. If that creature was a Human, you gain life equal to its toughness."
+}

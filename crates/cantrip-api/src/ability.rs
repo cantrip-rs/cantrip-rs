@@ -72,6 +72,9 @@ pub const EXILE_GIVER: Cost = part(&crate::pay::given::EXILE_GIVER, 1);
 /// "Tap [the card that gives this ability]" in an ability another permanent gives (CR 201.5a, 701.26a): Fishing Pole's.
 pub const TAP_GIVER: Cost = part(&crate::pay::given::TAP_GIVER, 1);
 
+/// "Unattach [the card that gives this ability]" in an ability another permanent gives (CR 201.5a, 701.3d): Shuriken's.
+pub const UNATTACH_GIVER: Cost = part(&crate::pay::given::UNATTACH_GIVER, 1);
+
 /// "Discard your hand" (CR 701.9): a part of its own (`pay::chosen::DISCARD_HAND`).
 pub const DISCARD_HAND: Cost = part(&crate::pay::chosen::DISCARD_HAND, 1);
 
@@ -478,19 +481,21 @@ pub struct Trigger {
     /// The zones the trigger condition functions in (CR 113.6, 113.6k; `TriggeredDef::functions`): the battlefield, unless
     /// the condition can't trigger from there.
     pub functions: ZoneKinds,
-    /// An "is dealt damage" condition, made only by `when_dealt_damage` (`TriggeredDef::dealt`).
-    pub dealt: Option<DealtDamageFilter>,
+    /// An "is dealt damage" condition, made only by `when_dealt_damage` and `when_dealt_excess_damage` (`TriggeredDef::dealt`).
+    pub dealt: Option<DealtDamage>,
     /// Its trigger event is a single counter (`Trigger::each_counter`, `TriggeredDef::each_counter`).
     pub each_counter: bool,
     /// The events of one time that it matches trigger it once (`TriggeredDef::once_per_batch`), set by its wording:
     /// `Trigger::for_the_first_time`. A "one or more" ability says so on the ability (`AbilityDef::once_per_batch`).
     pub once_per_batch: bool,
+    /// The damage its source deals at once is one trigger event (`Trigger::all_it_deals`, `TriggeredDef::sums_per_subject`).
+    pub sums_per_subject: bool,
 }
 
 /// The trigger of a triggered ability: `when(EventMask::ZONE_CHANGE, this_enters)`. It functions on the battlefield (CR 113.6).
 /// Never for "is dealt damage", which is `when_dealt_damage`.
 pub const fn when(listens: EventMask, matches: TriggerMatch) -> Trigger {
-    Trigger { listens, matches, asked: None, functions: ON_THE_BATTLEFIELD, dealt: None, each_counter: false, once_per_batch: false }
+    Trigger { listens, matches, asked: None, functions: ON_THE_BATTLEFIELD, dealt: None, each_counter: false, once_per_batch: false, sums_per_subject: false }
 }
 
 /// "Whenever [a creature or player] is dealt damage" - "this creature is dealt damage", "you're dealt damage", "enchanted
@@ -503,7 +508,16 @@ pub const fn when(listens: EventMask, matches: TriggerMatch) -> Trigger {
 /// ability triggers only once"; CR 510.2), where "whenever a source deals damage to ..." (`when`) is one for each source.
 /// The rules decide that from the words, so no card states it; two recipients dealt damage at once are two events.
 pub const fn when_dealt_damage(filter: DealtDamageFilter) -> Trigger {
-    Trigger { listens: EventMask::DAMAGE, matches: crate::card::no_match, asked: None, functions: ON_THE_BATTLEFIELD, dealt: Some(filter), each_counter: false, once_per_batch: false }
+    Trigger { dealt: Some(DealtDamage { filter, excess: false }), ..when(EventMask::DAMAGE, crate::card::no_match) }
+}
+
+/// "Whenever [a permanent] is dealt excess damage" (CR 120.10, 603.2c): `when_dealt_damage`, for a permanent that
+/// its sources together dealt more than was lethal, or than its loyalty or defense - the engine asks that, and `filter` the rest of the
+/// text ("a creature an opponent controls", "noncombat"). `data[0]`, or `.damage_amount()`, is that excess ("that much", "equal to the
+/// excess"), taken once however many sources dealt the damage. Two permanents dealt excess damage at once are two events; a
+/// "one or more" ability is `.once_per_batch()` as well. Toralf, God of Fury and Magmatic Galleon print it.
+pub const fn when_dealt_excess_damage(filter: DealtDamageFilter) -> Trigger {
+    Trigger { dealt: Some(DealtDamage { filter, excess: true }), ..when(EventMask::DAMAGE, crate::card::no_match) }
 }
 
 /// "When you cast this spell" (CR 601.2i, 603.2): the trigger of the spell's own casting, which `matches` is asked of (the
@@ -512,7 +526,7 @@ pub const fn when_dealt_damage(filter: DealtDamageFilter) -> Trigger {
 /// is made here, so none can be left functioning where its spell never is. Storm, cascade, replicate, ripple and casualty
 /// (CR 702.40a, 702.85a, 702.56a, 702.60a, 702.153a) and Emrakul, the Promised End's "When you cast this spell" use it.
 pub const fn when_this_spell_is_cast(matches: TriggerMatch) -> Trigger {
-    Trigger { listens: EventMask::SPELL_CAST, matches, asked: None, functions: ON_THE_STACK, dealt: None, each_counter: false, once_per_batch: false }
+    Trigger { listens: EventMask::SPELL_CAST, matches, asked: None, functions: ON_THE_STACK, dealt: None, each_counter: false, once_per_batch: false, sums_per_subject: false }
 }
 
 /// Where a triggered ability functions unless its trigger condition or its text says otherwise (CR 113.6).
@@ -578,12 +592,26 @@ impl Trigger {
         );
         Trigger { once_per_batch: true, ..self }
     }
+
+    /// "Whenever [something] deals damage" or "deals combat damage", to nothing in particular (CR 120.2, 510.2, 603.2c): all the
+    /// damage one source deals at one time is one trigger event, however many permanents and players are dealt it, and "that much"
+    /// is the sum. `matches` makes the source the trigger's subject where the condition can be about several ("a creature you
+    /// control deals combat damage" is one for each creature), and no subject where it is one alone. Set on the shared trigger
+    /// condition that has the wording, so that no card has to say it; "deals damage to a creature" or "to a player" is one for
+    /// each recipient and never made with it. `cantrip-cards/tests/damage_dealt_matches_text.rs` holds every card to its words.
+    pub const fn all_it_deals(self) -> Trigger {
+        assert!(
+            self.dealt.is_none() && !self.each_counter && self.listens.0 == EventMask::DAMAGE.0,
+            "all_it_deals is a trigger on a source's dealing damage, never on something's being dealt damage, which adds up by recipient"
+        );
+        Trigger { sums_per_subject: true, ..self }
+    }
 }
 
 /// The trigger of a triggered ability whose trigger event says "you": `matches` is told the ability's controller
 /// (`AskedMatch`), which a delayed triggered ability keeps from the spell or ability that created it (CR 603.7d-e).
 pub const fn when_asked(listens: EventMask, matches: AskedMatch) -> Trigger {
-    Trigger { listens, matches: crate::card::no_match, asked: Some(matches), functions: ON_THE_BATTLEFIELD, dealt: None, each_counter: false, once_per_batch: false }
+    Trigger { listens, matches: crate::card::no_match, asked: Some(matches), functions: ON_THE_BATTLEFIELD, dealt: None, each_counter: false, once_per_batch: false, sums_per_subject: false }
 }
 
 /// A triggered ability (CR 603): when `trigger` triggers, `effect` as it resolves.
@@ -596,7 +624,7 @@ pub const fn triggered(trigger: Trigger, effect: Effect, text: &'static str) -> 
         functions: trigger.functions,
         dealt: trigger.dealt,
         each_counter: trigger.each_counter,
-        once_per_batch: trigger.once_per_batch,
+        once_per_batch: trigger.once_per_batch, sums_per_subject: trigger.sums_per_subject,
         effect,
         ..TriggeredDef::BLANK
     })
@@ -611,7 +639,7 @@ pub const fn triggered_mana_combination(trigger: Trigger,
     assert!(colors.0 > 0 && colors.0 & !0b11111 == 0, "a combination needs at least one color");
     AbilityDef::Triggered(TriggeredDef { text, listens: trigger.listens, matches: trigger.matches,
         asked: trigger.asked, functions: trigger.functions, dealt: trigger.dealt, each_counter: trigger.each_counter,
-        once_per_batch: trigger.once_per_batch, produces_mana: true,
+        once_per_batch: trigger.once_per_batch, sums_per_subject: trigger.sums_per_subject, produces_mana: true,
         mana_combination: Some(ManaCombinationEffect { prepare, colors }), ..TriggeredDef::BLANK })
 }
 
@@ -647,7 +675,7 @@ pub const fn modal_triggered(trigger: Trigger, modes: &'static ModalDef, text: &
         functions: trigger.functions,
         dealt: trigger.dealt,
         each_counter: trigger.each_counter,
-        once_per_batch: trigger.once_per_batch,
+        once_per_batch: trigger.once_per_batch, sums_per_subject: trigger.sums_per_subject,
         modal: Some(modes),
         ..TriggeredDef::BLANK
     })
@@ -668,6 +696,16 @@ pub const fn paid_as_it_attacks(option: AttackOption, effect: Effect, text: &'st
 /// functions on the stack (CR 113.6k); `cantrip_mechanics::conspire` builds it (granted casualty, Silverquill, the Disputant's, would too).
 pub const fn paid_as_it_is_cast(option: OptionalCost, effect: Effect, text: &'static str) -> AbilityDef {
     AbilityDef::Triggered(TriggeredDef { text, listens: EventMask::SPELL_CAST, functions: ON_THE_STACK, cast_option: Some(option), effect, ..TriggeredDef::BLANK })
+}
+
+/// An optional additional cost to cast a spell and the triggered ability of the permanent it becomes linked to it (CR 601.2b,
+/// 607.2h): "You may pay an additional [`option`] as you cast this spell. If you do, when this creature enters, [`effect`]." -
+/// offspring (CR 702.175a) as a creature spell has it from another object. The core offers the cost as the spell is cast, as
+/// it does `paid_as_it_is_cast`'s, and the ability triggers as `trigger` says, only where this instance of it was paid
+/// (`TriggeredDef::cast_option`); `cantrip_mechanics::offspring` builds it.
+pub const fn paid_as_it_is_cast_for_its_permanent(option: OptionalCost, trigger: Trigger, effect: Effect, text: &'static str) -> AbilityDef {
+    AbilityDef::Triggered(TriggeredDef { text, listens: trigger.listens, matches: trigger.matches, asked: trigger.asked,
+        functions: trigger.functions, cast_option: Some(option), effect, ..TriggeredDef::BLANK })
 }
 
 /// A delayed triggered ability (CR 603.7), listed in a card's `delayed`: the effect that created it says when it
@@ -1727,6 +1765,12 @@ impl StaticDef {
         StaticDef { makes_world: true, ..self }
     }
 
+    /// What it affects loses these keyword abilities and can't have or gain them (CR 113.11): `StaticDef::cant_have`.
+    pub const fn cant_have(self, banned: Keywords) -> StaticDef {
+        assert!(matches!(self.layer, Layer::Ability), "what can't be had is taken in layer 6 (CR 613.1f)");
+        StaticDef { cant_have: banned, ..self }
+    }
+
     /// It affects objects anywhere, not only permanents (CR 611.3a).
     pub const fn everywhere(self) -> StaticDef {
         StaticDef { everywhere: true, ..self }
@@ -1802,6 +1846,12 @@ pub const fn fixed_mana_replacement(minimum: u32, source: crate::ManaReplacement
         ..ReplacementDef::BLANK }
 }
 
+/// "As [a permanent] enters, it becomes ..." (CR 614.1c): a replacement effect on the entry `applies` says, which has the permanent enter
+/// as `what` says (`ReplacementDef::enters_as`).
+pub const fn enters_as_replacement(applies: ReplacementApplies, what: crate::AlsoBecomes, hint: &'static str) -> ReplacementDef {
+    ReplacementDef { hint, kind: ReplacementKind::ZoneChange, applies, enters_as: Some(what), ..ReplacementDef::BLANK }
+}
+
 impl ReplacementDef {
     /// "If this card would be put into a graveyard from anywhere" (CR 113.6b): it functions in every zone, on its own card.
     pub const fn own_everywhere(self) -> ReplacementDef {
@@ -1847,9 +1897,13 @@ impl ReplacementDef {
         ReplacementDef { optional: Some(question), ..self }
     }
 
-    /// It functions only while its card is in a graveyard, on its owner's draws (CR 702.52a: dredge).
+    /// It functions only while its card is in a graveyard, "you" being its owner (CR 113.6b): on that player's draws (CR 702.52a:
+    /// dredge) or learning (Retriever Phoenix), or on any move to the battlefield (Dearly Departed).
     pub const fn in_graveyard(self) -> ReplacementDef {
-        assert!(matches!(self.kind, ReplacementKind::Draw), "an ability of a card in a graveyard replaces only draws");
+        assert!(
+            matches!(self.kind, ReplacementKind::Draw | ReplacementKind::Learn | ReplacementKind::ZoneChange),
+            "an ability of a card in a graveyard replaces only its owner's draws and learning, and moves to the battlefield"
+        );
         ReplacementDef { in_graveyard: true, ..self }
     }
 
@@ -1862,7 +1916,7 @@ impl ReplacementDef {
 
 /// A replacement effect a resolving spell or ability makes for a while (CR 611.2), about the object it was made for.
 pub const fn granted_replacement(kind: ReplacementKind, applies: GrantedApplies, apply: GrantedApply, hint: &'static str) -> GrantedReplacementDef {
-    GrantedReplacementDef { hint, show_captured_value: false, kind, applies, apply, then: None, turns_face_up: false, damage: None, optional: None, once: false, counted: false, becomes: false, whose_control: false, text: "" }
+    GrantedReplacementDef { hint, show_captured_value: false, kind, applies, apply, then: None, turns_face_up: false, damage: None, optional: None, once: false, counted: false, any_mana: false, becomes: false, whose_control: false, text: "" }
 }
 
 impl GrantedReplacementDef {
@@ -1929,6 +1983,13 @@ impl GrantedReplacementDef {
         GrantedReplacementDef { whose_control: true, ..self }
     }
 
+    /// "Spells and abilities you control that would add [mana] instead add ..." (CR 106.4): it applies to mana however it is added
+    /// (`GrantedReplacementDef::any_mana`).
+    pub const fn of_any_mana(self) -> GrantedReplacementDef {
+        assert!(matches!(self.kind, ReplacementKind::ManaProduction), "it is about mana");
+        GrantedReplacementDef { any_mana: true, ..self }
+    }
+
     /// The effect's words as its card's Oracle text prints them (`GrantedReplacementDef::text`): "If a creature dealt damage
     /// this way would die this turn, exile it instead."
     pub const fn text(self, text: &'static str) -> GrantedReplacementDef {
@@ -1961,6 +2022,13 @@ pub fn has_flashback(q: &dyn crate::Query, card: ObjectId) -> bool {
     let asker = Asker::spell(card, q.obj(card).owner);
     let own = q.card(q.chars(card).card).ways.iter().any(|way| way.kind == WayKind::Flashback && way.condition.is_none_or(|holds| holds(q, &asker)));
     own && !q.lost_all_abilities(card) || q.has_given_flashback(card)
+}
+
+/// "A card with [keyword]", "a spell that has [keyword]", of a keyword that is a way to cast the card (`WayDef::kind`: freerunning, CR
+/// 702.173a): the object has the ability itself, read from what it is now - none for a face-down one, a spell's the face it is cast
+/// as - and hasn't lost it (Yixlid Jailer, CR 613.1f), whether or not the way's `condition` would let its cost be paid now.
+pub fn has_way_of_its_own(q: &dyn crate::Query, id: ObjectId, kind: WayKind) -> bool {
+    q.card(q.chars(id).card).ways.iter().any(|way| way.kind == kind) && !q.lost_all_abilities(id)
 }
 
 /// What casting a card face down costs by morph, megamorph or disguise: {3} rather than its mana cost (CR 702.37a, 702.168a).

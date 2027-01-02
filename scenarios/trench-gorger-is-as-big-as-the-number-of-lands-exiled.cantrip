@@ -1,0 +1,46 @@
+# Bot1 exiles three land cards from its library: Trench Gorger has base power and toughness 3/3. Then it shuffles:
+# Reverse brings Sol Ring from the bottom to the top.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Trench Gorger
+Island x3
+Grizzly Bears
+Mountain
+Forest
+Swamp
+Plains
+Grizzly Bears x11
+Sol Ring
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trench Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Mountain; Forest; Swamp)
+
+[Expect]
+Bot1.Battlefield.Trench Gorger.Power = 3
+Bot1.Battlefield.Trench Gorger.Toughness = 3
+Bot1.Battlefield.Trench Gorger.Keywords = Trample
+Exile.Count = 3
+Bot1.Library.Count = 14
+Bot1.Library.Top = Sol Ring

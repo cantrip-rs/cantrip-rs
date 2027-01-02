@@ -1,0 +1,53 @@
+# Three players: both opponents have a creature card in their graveyard. Bot1 chooses Bot3's Memnite, so Bot3 - and not Bot2 -
+# chooses from Bot1's graveyard. Bot2's Hill Giant stays where it is.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Dawnbreak Reclaimer
+Buried Alive
+Tome Scour
+Tome Scour
+Serra Angel
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Island x14
+
+[Bot3 Deck]
+Island x7
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Serra Angel; Llanowar Elves)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Hand.Tome Scour.Cast(Bot3)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dawnbreak Reclaimer.Cast
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Memnite)
+Bot3.Choose(Llanowar Elves)
+Bot1.Accept
+
+[Expect]
+Bot3.Battlefield = Memnite
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard.Serra Angel.Power = 4

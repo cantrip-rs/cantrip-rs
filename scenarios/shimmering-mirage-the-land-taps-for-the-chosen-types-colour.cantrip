@@ -1,0 +1,30 @@
+# Bot1's own Swamp becomes an Island until end of turn: it taps for blue and no longer for black.
+
+[Bot1 Deck]
+Gleemox x2
+Shimmering Mirage
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Shimmering Mirage.Cast(Bot1.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Swamp.Subtypes = Island
+? Turn = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Swamp.Subtypes = Swamp
+
+[Expect]
+Bot1.Hand.Count = 5

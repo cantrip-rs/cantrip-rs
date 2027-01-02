@@ -1,0 +1,12 @@
+{
+  "name": "Assault Intercessor",
+  "manaCost": "{1}{W}{B}",
+  "type": "Creature — Astartes Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "First strike, menace\nChainsword — Whenever a creature an opponent controls dies, that player loses 2 life.",
+  "keywords": [
+    "FirstStrike",
+    "Menace"
+  ]
+}

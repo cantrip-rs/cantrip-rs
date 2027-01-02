@@ -1,0 +1,53 @@
+# Sigarda's Imprisonment on Bot2's Savannah Lions: "Enchanted creature can't attack or block" (CR 508.1c, 509.1b) only for that creature.
+# Bot2's Ornithopter is untouched. Bot1 attacks with Memnite (no flying, no evasion), so a refusal of the enchanted Lions blocking it
+# comes from the Aura alone. In turn 3 blocking Memnite with the enchanted Lions is refused and the Ornithopter blocks it; in turn 4
+# attacking with the enchanted Lions is refused and the Ornithopter attacks.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Memnite
+Plains
+Sigarda's Imprisonment
+Plains x16
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sigarda's Imprisonment.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Savannah Lions > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Sigarda's Imprisonment.AttachedTo = Savannah Lions

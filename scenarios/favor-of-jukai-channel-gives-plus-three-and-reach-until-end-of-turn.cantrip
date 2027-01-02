@@ -1,0 +1,37 @@
+# Channel discards the card to give a target creature +3/+3 and reach until end of turn only (CR 611.2a, 702.17b, 514.2).
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Grizzly Bears
+Favor of Jukai
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Favor of Jukai.Activate(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+? Bot1.Graveyard = Favor of Jukai
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+? Bot1.Battlefield.Grizzly Bears.Keywords = Reach
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+[Expect]
+Bot1.Graveyard = Favor of Jukai
+Bot1.Battlefield.Grizzly Bears.Power = 2

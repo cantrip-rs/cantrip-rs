@@ -1,0 +1,6 @@
+{
+  "name": "Acorn Catapult",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: This artifact deals 1 damage to any target. That permanent's controller or that player creates a 1/1 green Squirrel creature token."
+}

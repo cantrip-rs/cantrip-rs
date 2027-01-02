@@ -2,18 +2,17 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, effects, select, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "Target land that player controls" (CR 115.1), the player being the opponent the slot is for.
-fn land_the_slots_opponent_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
+/// "Target land that player controls" (CR 115.1), the player being the one the slot is for.
+fn land_the_slots_player_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if targets::controlled_by_slot_opponent(q, id) && q.chars(id).is(CardType::Land))
 }
 
-/// "For each player, ... target land that player controls" (CR 601.2c, 603.3d): one slot for you and one for each opponent. None may be
+/// "For each player, ... target land that player controls" (CR 601.2c, 603.3d): a slot for each of them. None may be
 /// left out, so with a player who controls no land the ability is removed from the stack and no land gets a counter, as the ruling of
 /// 2018-07-13 on Vaevictis Asmadi, the Dire, says of the same wording: "If any player controls no permanents, Vaevictis's ability won't
 /// have sufficient legal targets, so it's removed from the stack without any effect."
-const YOURS: TargetSpec = targets::LAND_YOU_CONTROL.labelled("Land you control to put a contested counter on");
-const FOR_EACH_OPPONENT: TargetSpec = target(land_the_slots_opponent_controls)
-    .between(1, TargetSpec::EACH_OPPONENT)
+const FOR_EACH_PLAYER: TargetSpec = target(land_the_slots_player_controls)
+    .between(1, TargetSpec::EACH_PLAYER)
     .labelled("Land {player} controls to put a contested counter on");
 
 /// One counter on each land that is still a legal target, all at once (CR 608.2b, 122.6).
@@ -64,7 +63,7 @@ pub static CARD: CardDef = CardDef {
             a_contested_counter_on_each,
             "When this enchantment enters, for each player, put a contested counter on target land that player controls.",
         )
-        .targets(&[YOURS, FOR_EACH_OPPONENT]),
+        .targets(&[FOR_EACH_PLAYER]),
         triggered(
             when_asked(EventMask::DAMAGE, a_creature_damages_a_player_with_a_contested_land),
             its_controller_takes_a_contested_land,

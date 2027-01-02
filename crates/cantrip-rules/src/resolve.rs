@@ -137,16 +137,24 @@ pub fn modal_of(cards: &CardTable, state: &GameState, item: &StackItem) -> Optio
     }
 }
 
+/// The players a spec that is for each of some players (`TargetSpec::is_for_each`) is for, `controller` controlling the spell or
+/// ability, in the order of their slots: each seat but the controller's, in seat order, after the controller's where it is for each
+/// player. A player who has left keeps their seat, so the others keep their places.
+pub(crate) fn players_for_each(state: &GameState, spec: &TargetSpec, controller: PlayerId) -> impl Iterator<Item = PlayerId> + use<> {
+    let you = (spec.max == TargetSpec::EACH_PLAYER).then_some(controller);
+    you.into_iter().chain(state.seats().filter(move |&p| p != controller))
+}
+
 /// The slots a list of target specs stands for, for a spell or ability controlled by `controller` (CR 601.2c): one each,
-/// except that a `TargetSpec::EACH_OPPONENT` is a slot of at most one target for each seat but the controller's, in seat
-/// order, each with the opponent it is for (`opponents_slot`). A player who has left keeps their seat, so the others keep their places.
+/// except that one for each opponent or player is a slot of at most one target for each of them (`players_for_each`), each with the
+/// player it is for (`players_slot`).
 /// Each slot also says the index of the spec it comes from, which is what a target chosen for it records
 /// (`StackItem::spec_of`).
 pub(crate) fn expand_specs(state: &GameState, controller: PlayerId, specs: &[TargetSpec]) -> Vec<(TargetSpec, Option<PlayerId>, u8)> {
     let mut out = Vec::with_capacity(specs.len());
     for (i, spec) in specs.iter().enumerate() {
-        if spec.max == TargetSpec::EACH_OPPONENT {
-            out.extend(state.seats().filter(|&p| p != controller).map(|p| (opponents_slot(state, spec, p), Some(p), i as u8)));
+        if spec.is_for_each() {
+            out.extend(players_for_each(state, spec, controller).map(|p| (players_slot(state, spec, p), Some(p), i as u8)));
         } else {
             out.push((*spec, None, i as u8));
         }
@@ -154,16 +162,37 @@ pub(crate) fn expand_specs(state: &GameState, controller: PlayerId, specs: &[Tar
     out
 }
 
-/// The slot a `TargetSpec::EACH_OPPONENT` spec is for `opponent` (CR 601.2c): one target, which must be chosen when the spec's `min` is 1
+/// The slot a spec for each opponent or player is for `player` (CR 601.2c): one target, which must be chosen when the spec's `min` is 1
 /// ("for each opponent, choose target permanent that player controls") and may be left out when it is 0 ("up to one target"). A player who
-/// has left the game has nothing to choose from and is not one of the opponents (CR 800.4a), so nothing need be chosen for them.
-fn opponents_slot(state: &GameState, spec: &TargetSpec, opponent: PlayerId) -> TargetSpec {
-    TargetSpec { min: if state.in_game(opponent) { spec.min } else { 0 }, max: 1, ..*spec }
+/// has left the game has nothing to choose from and is not one of them (CR 800.4a), so nothing need be chosen for them.
+pub(crate) fn players_slot(state: &GameState, spec: &TargetSpec, player: PlayerId) -> TargetSpec {
+    TargetSpec { min: if state.in_game(player) { spec.min } else { 0 }, max: 1, ..*spec }
+}
+
+/// The player each target of `item`, whose targets its controller has just chosen, was chosen for (CR 601.2c, 603.3d): the nth target
+/// of a spec for each opponent or player is the nth of them's (`expand_specs`). Only here is it worked out from who controls the item;
+/// from then on it is what the item recorded (`StackItem::slot_players`), whoever controls it or a copy of it.
+pub(crate) fn slot_players_as_chosen(cards: &CardTable, state: &GameState, item: &StackItem) -> Vec<Option<PlayerId>> {
+    if item.target_count == 0 {
+        return Vec::new();
+    }
+    let mut specs = own_specs(cards, state, item);
+    with_spliced(cards, state, item, &mut specs);
+    if !specs.iter().any(TargetSpec::is_for_each) {
+        return Vec::new();
+    }
+    let for_player = |slot: usize| {
+        let at = state.spec(item, slot) as usize;
+        let spec = specs.get(at).filter(|spec| spec.is_for_each())?;
+        players_for_each(state, spec, item.controller).nth(slot - state.spec_targets(item, at).start)
+    };
+    (0..item.target_count as usize).map(for_player).collect()
 }
 
 /// The spec target `slot` of an item was chosen for, out of `specs` (CR 601.2c): the one it recorded (`StackItem::spec_of`),
-/// wherever in the list a slot of several targets stands. The nth target of a `TargetSpec::EACH_OPPONENT` is a slot of at
-/// most one target for the nth opponent in seat order (`expand_specs`).
+/// wherever in the list a slot of several targets stands. A target of a spec for each opponent or player is the slot of the player it
+/// was chosen for (`StackItem::slot_players`), and of none where that player is no longer one of them: for its controller, one chosen for an
+/// opponent of whoever controlled it then (CR 109.5, 608.2b; Commandeer's ruling).
 fn recorded_spec(state: &GameState, item: &StackItem, specs: &[TargetSpec], slot: usize) -> Option<(TargetSpec, Option<PlayerId>)> {
     let at = state.spec(item, slot) as usize;
     let spec = specs.get(at)?;
@@ -171,12 +200,11 @@ fn recorded_spec(state: &GameState, item: &StackItem, specs: &[TargetSpec], slot
     if spec.opponent_chooses {
         return Some((*spec, item.opponent_choosing));
     }
-    if spec.max != TargetSpec::EACH_OPPONENT {
+    if !spec.is_for_each() {
         return Some((*spec, None));
     }
-    let nth = slot - state.spec_targets(item, at).start;
-    let opponent = state.seats().filter(|&p| p != item.controller).nth(nth)?;
-    Some((opponents_slot(state, spec, opponent), Some(opponent)))
+    let player = state.slot_player(item, slot).filter(|&p| players_for_each(state, spec, item.controller).any(|other| other == p))?;
+    Some((players_slot(state, spec, player), Some(player)))
 }
 
 /// The specs of an item's own targets, before those of any text spliced onto it (CR 601.2c): the printed ones or, for a modal
@@ -185,6 +213,20 @@ pub(crate) fn own_specs(cards: &CardTable, state: &GameState, item: &StackItem) 
     match modal_of(cards, state, item) {
         Some(modal) => Cow::Owned(crate::targets::mode_specs(modal, item.modes)),
         None => Cow::Borrowed(target_specs(cards, state, item)),
+    }
+}
+
+/// How the first target slot of `item`, a spell or an activated ability, divides a total among its targets as they are chosen (CR
+/// 601.2d, `targets::announce_divided`), if it does. The slots of a modal one's modes divide none.
+pub(crate) fn divide_of(cards: &CardTable, state: &GameState, item: &StackItem) -> Option<Divide> {
+    if modal_of(cards, state, item).is_some() {
+        None
+    } else if item.kind == StackKind::Spell {
+        cards.get(face(cards, state, item.object)).divide
+    } else if let AbilityDef::Activated(ability) = cards.ability(item.ability) {
+        ability.divide
+    } else {
+        None
     }
 }
 
@@ -198,8 +240,9 @@ fn with_spliced(cards: &CardTable, state: &GameState, item: &StackItem, specs: &
     }
 }
 
-/// The spec of an item's target `slot`, and the opponent the slot is for if it is one of an each-opponent spec: the slot the
-/// target was chosen for (`recorded_spec`), among the item's own (`own_specs`) and those of the text spliced onto it.
+/// The spec of an item's target `slot`, and the player the slot is for if it is one for each opponent or player: the slot the
+/// target was chosen for (`recorded_spec`), among the item's own (`own_specs`) and those of the text spliced onto it. None for a target
+/// chosen for a player its slots are no longer for, which is illegal.
 pub(crate) fn slot_spec(cards: &CardTable, state: &GameState, item: &StackItem, slot: usize) -> Option<(TargetSpec, Option<PlayerId>)> {
     let mut specs = own_specs(cards, state, item);
     if state.spec(item, slot) as usize >= specs.len() {
@@ -209,32 +252,20 @@ pub(crate) fn slot_spec(cards: &CardTable, state: &GameState, item: &StackItem, 
     Some((spec, opponent.or_else(|| modes_opponent(cards, state, item))))
 }
 
+/// The spec for each opponent or player that target `slot` of `item` was chosen for, as it is printed, if it is one.
+pub(crate) fn for_each_spec(cards: &CardTable, state: &GameState, item: &StackItem, slot: usize) -> Option<TargetSpec> {
+    let at = state.spec(item, slot) as usize;
+    let mut specs = own_specs(cards, state, item);
+    if at >= specs.len() {
+        with_spliced(cards, state, item, &mut specs);
+    }
+    specs.get(at).filter(|spec| spec.is_for_each()).copied()
+}
+
 /// The opponent who chose the modes of a modal item (CR 700.2e, `ModalDef::opponent_chooses`): "that player" of its modes, whom
 /// every target slot of theirs that is no other opponent's asks about.
 pub(crate) fn modes_opponent(cards: &CardTable, state: &GameState, item: &StackItem) -> Option<PlayerId> {
     item.opponent_choosing.filter(|_| modal_of(cards, state, item).is_some_and(|modal| modal.opponent_chooses))
-}
-
-/// Every target spec a spell on the stack chose its targets for, numbered as `StackItem::spec_of` records them (CR 601.2c):
-/// a modal spell's are those of the modes it was cast with, in printed order, a mode chosen twice twice (CR 700.2c-d), each
-/// spec that has no words of its own labelled with its mode's text, so that whoever chooses its targets again knows which
-/// mode they are for; any other spell's are those of the face it is on the stack as (CR 716.3b, 721.3b, 709.3b), an
-/// Aura's its enchant ability (CR 303.4a). Those of the cards spliced onto it follow (CR 702.47d). A copy of a spell
-/// has the same modes and spliced text (CR 707.10, 707.10c), so its targets are read the same way.
-pub(crate) fn spell_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> Vec<TargetSpec> {
-    let mut specs = if let Some(modal) = modal_of(cards, state, item) {
-        let mut specs = Vec::new();
-        for (i, mode) in modal.modes.iter().enumerate() {
-            for _ in 0..modal.times(item.modes, i) {
-                specs.extend(mode.targets.iter().map(|s| if s.label.is_empty() { s.labelled(mode.text) } else { *s }));
-            }
-        }
-        Cow::Owned(specs)
-    } else {
-        Cow::Borrowed(target_specs(cards, state, item))
-    };
-    with_spliced(cards, state, item, &mut specs);
-    specs.into_owned()
 }
 
 /// The cards spliced onto a spell (CR 702.47a-c), in the order they were spliced, any number of them: the first
@@ -261,8 +292,10 @@ fn part(cx: &mut Cx, item: &StackItem, specs: std::ops::Range<usize>) -> StackIt
     // Shares are kept only where a divided total was announced.
     let shares = cx.s().shares(item);
     let shares = if shares.is_empty() { Vec::new() } else { shares[from..to].to_vec() };
+    let players = cx.s().slot_players(item);
     let mut sub = *item;
     cx.st().set_item_targets(&mut sub, &targets, &of, &shares);
+    cx.st().set_slot_players(&mut sub, players.get(from..to).unwrap_or(&[]));
     // They were checked with the rest of the item's, once (CR 608.2b).
     sub.target_check = item.target_check.starting_at(from);
     sub
@@ -428,7 +461,7 @@ fn legal_alone(cards: &'static CardTable, state: &GameState, events: &[Record], 
     let earlier = if item.target_count > 1 { &targets[..slot] } else { &[][..] };
     // An ability's targets are judged by its own text, as it was put on the stack (CR 113.7a, `StackItem::words`).
     let text = item_text(item);
-    let given = Given { q: &q, earlier, subject: item.subject, slot_player, gift: false, x: announced_x(item), data: judged_data(state, events, item), text, chosen: item.chosen, members: item.members };
+    let given = Given { q: &q, earlier, reads_earlier: Default::default(), subject: item.subject, slot_player, gift: false, x: announced_x(item), data: judged_data(state, events, item), text, chosen: item.chosen, members: item.members };
     ((spec.filter)(&given, &asker, target) && layers::can_target(cards, state, events, &asker, target)).then_some(spec)
 }
 
@@ -460,7 +493,7 @@ pub fn item_text(item: &StackItem) -> Option<(ObjectId, Words)> {
 /// `q` reading `item`'s source's words as `item`'s own text has them (`item_text`): what the rule of its targets together is
 /// judged with as they are changed or chosen anew (CR 115.7, 601.2c).
 pub fn as_item<'a>(q: &'a dyn Query, item: &StackItem) -> Given<'a> {
-    Given { q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text: item_text(item), chosen: item.chosen, members: item.members }
+    Given { q, earlier: &[], reads_earlier: Default::default(), subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text: item_text(item), chosen: item.chosen, members: item.members }
 }
 
 /// What `item` carried, as its targets are judged (`Query::event_data`): a triggered ability's event's (`StackItem::data`); for
@@ -497,7 +530,9 @@ pub struct Given<'a> {
     pub earlier: &'a [Target],
     /// The subject of the event the ability triggered on.
     pub subject: Target,
-    /// The opponent the slot is for, when it is one of a `TargetSpec::EACH_OPPONENT`.
+    /// Whether `earlier` was read (`Query::chosen_targets`), so that the answer may turn on what the earlier slots chose.
+    pub reads_earlier: std::cell::Cell<bool>,
+    /// The player the slot is for (`Query::slot_opponent`), when it is one for each opponent or player, or of an opponent's choice.
     pub slot_player: Option<PlayerId>,
     /// The targets are judged as if the spell's gift were promised (`Query::gift_assumed`).
     pub gift: bool,
@@ -517,7 +552,7 @@ pub struct Given<'a> {
 impl<'a> Given<'a> {
     /// `q`, reading `text`'s words of its source (`Given::text`), and saying nothing else.
     pub(crate) fn worded(q: &'a dyn Query, text: Option<(ObjectId, Words)>) -> Given<'a> {
-        Given { q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() }
+        Given { q, earlier: &[], reads_earlier: Default::default(), subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() }
     }
 }
 
@@ -552,6 +587,10 @@ impl Query for Given<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
@@ -655,6 +694,7 @@ impl Query for Given<'_> {
     }
 
     fn chosen_targets(&self) -> &[Target] {
+        self.reads_earlier.set(true);
         self.earlier
     }
 
@@ -749,6 +789,10 @@ impl Query for Reader<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         crate::permissions::has_granted_way(self, self.cards, card)
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        crate::static_rules::has_madness(self, self.cards, card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
@@ -1373,6 +1417,7 @@ pub fn counter_items(cx: &mut Cx, items: &[(ObjectId, usize)]) -> u32 {
 
 /// Whether a spell can be countered (CR 101.2, 701.6a): not one that "can't be countered", printed or given (Frenzied Baloth),
 /// nor one whose own text says so under a condition that is true now (`static_rules::spell_says_it_cant_be_countered`: Demonfire),
+/// nor one a permanent's static ability says so of (`static_rules::spell_cant_be_countered`: Spellbreaker Behemoth),
 /// nor the one a "the next spell you cast this turn can't be countered" effect marked as it was cast (Mistrise Village), nor
 /// one a resolved rule about spells takes in now (`LastingRuleKind::CantBeCountered`, CR 611.2c: Veil of Summer's "spells you
 /// control can't be countered this turn") - or, by what is countering it, `spell_cant_counter`.
@@ -1380,6 +1425,7 @@ fn can_be_countered(cx: &Cx, spell: ObjectId) -> bool {
     !cx.chars(spell).keywords.has(Keyword::CantBeCountered)
         && !cx.s().obj(spell).marks.cant_be_countered
         && !crate::static_rules::spell_says_it_cant_be_countered(cx, spell)
+        && !crate::static_rules::spell_cant_be_countered(cx, spell)
         && crate::static_rules::lasting_rules_on(cx, cx.cards(), spell, LastingRuleKind::CantBeCountered).next().is_none()
         && !spell_cant_counter(cx, spell)
 }

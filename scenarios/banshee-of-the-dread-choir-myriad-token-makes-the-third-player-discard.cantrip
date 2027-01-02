@@ -1,0 +1,48 @@
+# Banshee of the Dread Choir (4/4) with myriad (CR 702.116a): three players. Bot1 attacks Bot2 with Banshee; myriad puts a tapped and
+# attacking token copy aimed at Bot3. Both players are dealt 4, each discards a card (the token has the discard trigger too), and
+# the token is exiled at end of combat. Bot2 and Bot3 each drew on their own turn and discard to seven at cleanup (CR 514.1), so
+# each graveyard also holds an Island from that cleanup.
+[Bot1 Deck]
+Banshee of the Dread Choir
+Black Lotus
+Mox Pearl
+Swamp x20
+[Bot2 Deck]
+Mountain
+Island x20
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Banshee of the Dread Choir.Cast
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Banshee of the Dread Choir > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Island)
+Bot2.Choose(Mountain)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 16
+Bot2.Graveyard = Mountain; Island
+Bot3.Graveyard = Island; Island
+Bot1.Battlefield = Swamp; Mox Pearl; Banshee of the Dread Choir

@@ -1,0 +1,64 @@
+# Rile on a 1/1 Chasm Skulker: it is destroyed only after the card is drawn (the ruling, CR 704.3), so its draw trigger and its
+# dies trigger are both on the stack. A second Rile does nothing, the draw included, when its target dies in response (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Chasm Skulker
+Rile
+Rile
+Grizzly Bears
+Mountain x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chasm Skulker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rile.Cast(Chasm Skulker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Chasm Skulker; Chasm Skulker)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rile.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Chasm Skulker = (absent)
+Bot1.Hand.Count = 2

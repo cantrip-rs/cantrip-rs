@@ -1,0 +1,50 @@
+# Wingspan Mentor's flying counter needs a non-Human target Bot1 controls: Elite Vanguard is a Human and can't be chosen, Memnite can.
+# The second ability then puts a +1/+1 counter on both of Bot1's flyers, Memnite and Lantern Bearer. Elite Vanguard and the Mentor
+# do not fly, and Bot2's Ornithopter flies but is Bot2's.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Pearl
+Wingspan Mentor
+Memnite
+Lantern Bearer
+Elite Vanguard
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lantern Bearer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wingspan Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Elite Vanguard)
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Wingspan Mentor.Activate
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Lantern Bearer.Power = 2
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Battlefield.Wingspan Mentor.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0

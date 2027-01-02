@@ -1,0 +1,23 @@
+# Reconstruct History with no target chosen still resolves and is exiled.
+
+[Bot1 Deck]
+Reconstruct History
+Black Lotus
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reconstruct History.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Reconstruct History
+Bot1.Hand.Count = 4

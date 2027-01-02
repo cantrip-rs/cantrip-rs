@@ -1,0 +1,30 @@
+# Wall Off (CR 601.2f, 118.7): with no creature on the opponent's side it costs its full {3}{W}, so two Plains cannot cast it and
+# nothing is made or gained. Bot1 stays at 20 with the two Plains only.
+
+[Bot1 Deck]
+Plains
+Plains
+Wall Off
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Hand.Wall Off.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 2

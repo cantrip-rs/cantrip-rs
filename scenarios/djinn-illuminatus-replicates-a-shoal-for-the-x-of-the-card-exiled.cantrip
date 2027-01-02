@@ -1,0 +1,53 @@
+# Djinn Illuminatus and Nourishing Shoal ({X}{G}{G}), cast by exiling a green card with mana value X: X is announced though no mana of the
+# spell's holds it (CR 107.3a), and the X of the replicate cost is that X (the ruling of 2006-02-01). With Grizzly Bears X is 2, so one
+# replicate costs {2}{G}{G}, all four of Bot1's mana, and the spell and its copy gain 2 life each.
+
+[Bot1 Deck]
+Black Lotus x2
+Gleemox
+Djinn Illuminatus
+Nourishing Shoal
+Grizzly Bears
+Gleemox x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Djinn Illuminatus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Nourishing Shoal.Cast(Kicked: 1; X: 2; Ability: exile a green card)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 24
+Exile = Grizzly Bears

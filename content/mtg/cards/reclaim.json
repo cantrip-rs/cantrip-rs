@@ -1,0 +1,6 @@
+{
+  "name": "Reclaim",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Put target card from your graveyard on top of your library."
+}

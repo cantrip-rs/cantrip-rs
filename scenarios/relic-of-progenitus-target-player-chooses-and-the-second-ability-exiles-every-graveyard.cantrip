@@ -1,0 +1,56 @@
+# Relic of Progenitus. Turn 2: Bot2 puts two cards into its own graveyard by activating two mana artifacts. Turn 3: Bot1 taps
+# Relic at Bot2, and Bot2 (not Bot1) chooses which card is exiled (the ruling); the other stays. Turn 5: Bot1 puts a card into
+# its own graveyard and pays {1} and Relic itself: both graveyards are exiled and Bot1 draws a card (CR 118.3, 406.2).
+
+[Bot1 Deck]
+Relic of Progenitus
+Black Lotus
+Lotus Petal
+Island x25
+
+[Bot2 Deck]
+Lotus Petal
+Black Lotus
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Relic of Progenitus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Relic of Progenitus.Activate(Bot2; Ability: Target player)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Black Lotus)
+? Bot2.Graveyard = Lotus Petal
+? Exile = Black Lotus
+[T5 Bot1.Main1]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Blue)
+? Bot1.Graveyard = Lotus Petal; Black Lotus
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Relic of Progenitus.Activate(Ability: Exile this)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard =
+Bot2.Graveyard =
+Bot1.Hand.Count = 7
+Bot1.Battlefield.Relic of Progenitus = (absent)
+Bot1.Mana =

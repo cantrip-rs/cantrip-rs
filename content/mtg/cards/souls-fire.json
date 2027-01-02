@@ -1,0 +1,6 @@
+{
+  "name": "Soul's Fire",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature you control deals damage equal to its power to any target."
+}

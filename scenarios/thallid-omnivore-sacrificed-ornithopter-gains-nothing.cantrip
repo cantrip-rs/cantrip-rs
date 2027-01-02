@@ -1,0 +1,50 @@
+# Thallid Omnivore (CR 608.2h): Bot1 sacrifices Ornithopter, a Thopter and not a Saproling, for {1}. The Omnivore still gets +2/+2
+# until end of turn (5/5), but no life is gained (Bot1 stays at 20).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Forest
+Swamp
+Thallid Omnivore
+Ornithopter
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Thallid Omnivore.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Thallid Omnivore.Activate(Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Thallid Omnivore.Power = 5
+? Bot1.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Thallid Omnivore.Power = 5
+Bot1.Battlefield.Ornithopter = (absent)

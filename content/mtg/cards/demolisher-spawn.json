@@ -1,0 +1,12 @@
+{
+  "name": "Demolisher Spawn",
+  "manaCost": "{5}{G}{G}",
+  "type": "Enchantment Creature — Horror",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample, haste\nDelirium — Whenever this creature attacks, if there are four or more card types among cards in your graveyard, other attacking creatures get +4/+4 until end of turn.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

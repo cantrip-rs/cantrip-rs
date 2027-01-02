@@ -1,0 +1,69 @@
+# Glorious Protector ({2}{W}{W}): Bot1 may exile non-Angel creatures it controls: Memnite and Grizzly Bears, not Changeling Outcast, an Angel through its changeling, and not Bot2's Memnite. Both come back at once
+# when Doom Blade destroys the Protector.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Grizzly Bears
+Changeling Outcast
+Glorious Protector
+Plains x15
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Doom Blade
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Glorious Protector.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glorious Protector.Keywords = Flash; Flying
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Changeling Outcast)
+Bot1.Choose(Bot1.Battlefield.Memnite; Bot1.Battlefield.Grizzly Bears)
+? Exile = Grizzly Bears; Memnite
+? Bot2.Battlefield.Memnite.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Glorious Protector)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard = Glorious Protector

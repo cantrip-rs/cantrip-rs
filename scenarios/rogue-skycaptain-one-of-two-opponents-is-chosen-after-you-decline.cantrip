@@ -1,0 +1,31 @@
+# Rogue Skycaptain with two opponents: "If you don't, remove all wage counters from this creature and an opponent gains control of it."
+# Bot1 has not paid, and only then says which opponent (CR 608.2d). Bot1 itself is refused; Bot3 gets the Skycaptain, Bot2 nothing.
+
+[Bot1 Deck]
+Black Lotus
+Rogue Skycaptain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rogue Skycaptain.Cast
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+
+[Expect]
+Bot1.Battlefield =
+Bot2.Battlefield =
+Bot3.Battlefield = Rogue Skycaptain
+Bot3.Battlefield.Rogue Skycaptain.Counters.Wage = (absent)

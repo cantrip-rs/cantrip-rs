@@ -1,0 +1,27 @@
+# Crash cast for no mana by sacrificing a Mountain: the sacrificed Mountain and Crash go to the graveyard and Bot2's Memnite is destroyed.
+
+[Bot1 Deck]
+Mountain x3
+Crash
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Crash.Cast(Bot2.Battlefield.Memnite; Ability: Sacrifice a Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Crash; Mountain

@@ -1,0 +1,59 @@
+# At each of Bot2's upkeeps Bot2 chooses. Turn 2, draw step: no card is drawn. Turn 4, main phase: the draw step goes straight to combat
+# and combat to the end step, both main phases skipped (CR 500.11, 614.10). Turn 6, combat phase: one main phase follows the other, and
+# cards are drawn as usual. Bot1 isn't asked on its own turns.
+
+[Bot1 Deck]
+Gleemox x3
+Fatespinner
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Fatespinner.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(draw step)
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 7
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(main phase)
+[T4 Bot2.Draw]
+? Bot2.Hand.Count = 7
+Bot2.Pass
+Bot1.Pass
+? Step = BeginCombat
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.EndCombat]
+? Bot1.Life = 19
+Bot2.Pass
+Bot1.Pass
+? Step = End
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(combat phase)
+[T6 Bot2.Main1]
+? Bot2.Hand.Count = 8
+Bot2.Pass
+Bot1.Pass
+? Step = Main2
+
+[Expect]
+Turn = 6
+Bot1.Life = 19

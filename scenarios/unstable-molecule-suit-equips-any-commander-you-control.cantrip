@@ -1,0 +1,64 @@
+# "Equip commander" asks for a commander Bot1 controls, whoever owns it (CR 702.6c, 903.3): Bot2's Isamaru isn't a legal target while Bot2
+# controls him, and is once Act of Treason has given him to Bot1.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 10; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Gleemox x8
+Unstable Molecule Suit
+Act of Treason
+Island x30
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Gleemox
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Unstable Molecule Suit.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Command.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Unstable Molecule Suit.Activate(Ability: Equip commander; Isamaru, Hound of Konda)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Unstable Molecule Suit.Activate(Ability: Equip commander; Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Unstable Molecule Suit.AttachedTo = Isamaru, Hound of Konda
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Unstable Molecule Suit.AttachedTo = Isamaru, Hound of Konda
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4

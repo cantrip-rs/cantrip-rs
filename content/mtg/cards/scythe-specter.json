@@ -1,0 +1,11 @@
+{
+  "name": "Scythe Specter",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Specter",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, each opponent discards a card. Each player who discarded a card with the greatest mana value among cards discarded this way loses life equal to that mana value.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,41 @@
+# Leaf-Crowned Elder (Treefolk Shaman): on Bot1's turn 3 upkeep the top card is Great Forest Druid, a Treefolk Druid. It is
+# looked at, revealed and cast from the library without paying its mana cost.
+
+[Bot1 Deck]
+Leaf-Crowned Elder
+Black Lotus
+Mox Emerald
+Island
+Island
+Island
+Island
+Great Forest Druid
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Leaf-Crowned Elder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leaf-Crowned Elder.Subtypes = Shaman; Treefolk
+? Bot1.Battlefield.Leaf-Crowned Elder.Power = 3
+? Bot1.Battlefield.Leaf-Crowned Elder.Toughness = 5
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Great Forest Druid.Power = 0
+Bot1.Battlefield.Count = 3

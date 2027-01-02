@@ -1,0 +1,77 @@
+# Experiment Twelve: disguised, turned face up for {4}{G}, it gets four +1/+1 counters (its power as the ability resolves, CR 608.2h),
+# an 8/8 trampler. Bot1's Willbender turned face up gets one counter for its power of 1; Bot2's Willbender turned face up gets none.
+
+[Variant]
+Bot1: hand 12; maximum 20
+Bot2: hand 9; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Experiment Twelve
+Willbender
+Island x30
+
+[Bot2 Deck]
+Gleemox x5
+Willbender
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Experiment Twelve.Cast(Ability: Disguise)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Willbender.Cast(Ability: Morph)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Willbender.Cast(Ability: Morph)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.#1.Activate(Ability: Disguise)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Experiment Twelve.Power = 8
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.#1.Activate(Ability: Morph)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Experiment Twelve.Toughness = 8
+Bot1.Battlefield.Experiment Twelve.Keywords = Disguise; Trample
+Bot1.Battlefield.Willbender.Power = 2
+Bot2.Battlefield.Willbender.Power = 1

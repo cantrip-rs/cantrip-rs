@@ -1,0 +1,11 @@
+{
+  "name": "Herald of Dromoka",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nOther Warrior creatures you control have vigilance.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

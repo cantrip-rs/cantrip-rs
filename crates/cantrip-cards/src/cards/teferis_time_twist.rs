@@ -15,7 +15,7 @@ fn return_with_a_counter_if_creature(g: &mut dyn Game, item: &StackItem) -> Resu
         _ => g.event_objects(item).to_vec(),
     };
     let entering: Vec<(ObjectId, PlayerId, bool)> = library::still_exiled(g, &cards).into_iter().map(|card| (card, g.obj(card).owner, false)).collect();
-    g.put_all_onto_battlefield_with_counters_if(&entering, CountersIf { amount: 1, parts: IF_CREATURE })?;
+    g.put_all_onto_battlefield_with_counters_if(item, &entering, CountersIf { amount: 1, parts: IF_CREATURE })?;
     Ok(())
 }
 

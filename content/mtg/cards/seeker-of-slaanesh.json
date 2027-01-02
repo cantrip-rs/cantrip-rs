@@ -1,0 +1,11 @@
+{
+  "name": "Seeker of Slaanesh",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Demon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\nAllure of Slaanesh — Each opponent must attack with at least one creature each combat if able.",
+  "keywords": [
+    "Haste"
+  ]
+}

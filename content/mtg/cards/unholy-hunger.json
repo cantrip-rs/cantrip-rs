@@ -1,0 +1,6 @@
+{
+  "name": "Unholy Hunger",
+  "manaCost": "{3}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, you gain 2 life."
+}

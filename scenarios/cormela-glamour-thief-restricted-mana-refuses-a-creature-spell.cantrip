@@ -1,0 +1,44 @@
+# Cormela's mana (CR 106.6): the {U}{B}{R} from her ability may pay only for instant and sorcery spells. On turn 9 Bot1 spends its Island on
+# Cormela's {1}; Swamp, Mountain and Forest stay untapped, so the unrestricted mana is three. Aurochs ({3}{G}) needs four, and it is refused:
+# the restricted {U}{B}{R} would have made it payable. Shock, an instant, is then cast with restricted mana and deals 2 to Bot2.
+
+[Bot1 Deck]
+Cormela, Glamour Thief
+Island
+Swamp
+Mountain
+Forest
+Aurochs
+Shock
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cormela, Glamour Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Cormela, Glamour Thief.Activate
+! Bot1.Hand.Aurochs.Cast(Mana: short)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

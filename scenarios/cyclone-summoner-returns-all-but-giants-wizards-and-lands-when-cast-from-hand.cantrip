@@ -1,0 +1,61 @@
+# Cyclone Summoner cast from hand: every permanent of both players goes to its owner's hand but the Giants, the Wizards and the
+# lands; the Summoner, a Giant Wizard, stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Fugitive Wizard
+Memnite
+Cyclone Summoner
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Hill Giant
+Memnite
+Black Lotus
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cyclone Summoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Cyclone Summoner; Fugitive Wizard; Island
+Bot2.Battlefield = Hill Giant; Mountain
+Bot1.Hand.Count = 3

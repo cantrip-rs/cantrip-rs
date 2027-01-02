@@ -1,0 +1,41 @@
+# Crushing Canopy with its second mode is refused on Bot2's Ornithopter and destroys one of the two enchantments, Pacifism; Holy Strength
+# stays.
+
+[Bot1 Deck]
+Black Lotus
+Crushing Canopy
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Pacifism
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Crushing Canopy.Cast
+Bot1.Modes(Destroy target enchantment)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Holy Strength; Ornithopter
+Bot2.Graveyard = Pacifism; Black Lotus

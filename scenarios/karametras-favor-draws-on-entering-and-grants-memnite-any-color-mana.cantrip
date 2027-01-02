@@ -1,0 +1,49 @@
+# Karametra's Favor enters on Memnite (turn 3, paid by two Forests): its ETB trigger draws the ninth card (Swamp). Enchanted Memnite gets
+# "{T}: Add one mana of any color", which pays for Shock on Bot2 in the same main phase; the pool is then empty.
+
+[Bot1 Deck]
+Forest
+Memnite
+Karametra's Favor
+Forest
+Shock
+Forest
+Mountain
+Island
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Karametra's Favor.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Memnite.Activate(Color: Red; Ability: any color)
+Bot1.Hand.Shock.Cast(Bot2)
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Karametra's Favor.AttachedTo = Memnite
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Karametra's Favor.AttachedTo = Memnite
+Bot2.Life = 18
+Bot1.Hand = Forest; Mountain; Island; Swamp
+Bot1.Mana =

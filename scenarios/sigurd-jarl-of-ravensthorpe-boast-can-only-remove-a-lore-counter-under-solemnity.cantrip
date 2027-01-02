@@ -1,0 +1,48 @@
+# Sigurd's boast, "put a lore counter on target Saga you control or remove one from it", under Solemnity ("counters can't be put on ...
+# enchantments"). Putting one on is impossible and can't be chosen (CR 608.2d), so Bot1 isn't asked and the Saga goes from two
+# lore counters to one.
+
+[Bot1 Deck]
+Gleemox x4
+Sigurd, Jarl of Ravensthorpe
+Kumano Faces Kakkazan
+Solemnity
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sigurd, Jarl of Ravensthorpe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Kumano Faces Kakkazan.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 2
+Bot1.Attack(Sigurd, Jarl of Ravensthorpe > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe.Activate(Bot1.Battlefield.Kumano Faces Kakkazan)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 1

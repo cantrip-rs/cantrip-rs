@@ -1,0 +1,48 @@
+# The only Aura, Wild Growth, is attached to a land, so Seedling Charm's "target Aura attached to a creature" is refused. The regeneration
+# mode (CR 701.19a) saves the green Llanowar Elves from the first Shock and not from the second.
+
+[Bot1 Deck]
+Forest
+Wild Growth
+Mox Emerald
+Llanowar Elves
+Seedling Charm
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wild Growth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Seedling Charm.Cast
+! Bot1.Modes(Return target Aura)
+Bot1.Modes(Regenerate target green creature)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Llanowar Elves = (absent)

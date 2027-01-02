@@ -1,0 +1,57 @@
+# Glimpse the Cosmos: cast from the hand on turn 1 it takes exactly one of three cards, unrevealed, and goes to the graveyard, where without a Giant it may
+# not be cast. On turn 3 Bot1 has Bonecrusher Giant and casts it for the {U} of its Island alone, taking another card; it is exiled as it resolves. It
+# stays a sorcery: with the Giant's spell still on the stack it can't be cast.
+
+[Bot1 Deck]
+Glimpse the Cosmos
+Mox Sapphire
+Island
+Black Lotus
+Bonecrusher Giant
+Memnite
+Memnite
+Shock
+Plains
+Swamp
+Mox Ruby
+Forest
+Ornithopter
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glimpse the Cosmos.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange( | Shock; Plains; Swamp)
+! Bot1.Arrange(Shock; Plains | Swamp)
+Bot1.Arrange(Shock | Plains; Swamp)
+? Bot1.Revealed = (absent)
+! Bot1.Graveyard.Glimpse the Cosmos.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand = Black Lotus; Bonecrusher Giant; Memnite; Memnite; Shock; Mox Ruby
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bonecrusher Giant.Cast
+! Bot1.Graveyard.Glimpse the Cosmos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Glimpse the Cosmos.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Forest; Ornithopter)
+
+[Expect]
+Turn = 3
+Exile = Glimpse the Cosmos
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Memnite; Memnite; Shock; Mox Ruby; Lightning Bolt

@@ -20,7 +20,8 @@ Every name is checked against Scryfall and written as the card files spell it: t
 adventure, flip or meld card, "A // B" for a split card, and a Through the Omenpaths reprint as the original card's name
 (cubecobra-sync.py's mapping, docs/cube-lists/printed-names.json). A name Scryfall does not know is reported on
 standard error, and the exit status is 1, so a typo is never silently dropped; a name only a fuzzy match finds is
-reported there too, with the card it was taken for. Each card is listed once, in the order
+reported there too, with the card it was taken for. Shahrazad and the cards that use stickers are left out and
+reported there (docs/rules-exceptions.md, RX-14). Each card is listed once, in the order
 the source gives them. Without --out the names are printed.
 """
 
@@ -42,6 +43,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HEADERS = {"User-Agent": "cantrip-card-list/1.0", "Accept": "application/json"}
 SECTIONS = {"deck", "main", "mainboard", "sideboard", "commander", "companion", "maybeboard", "considering"}
 EXTRA = {"sideboard", "commander", "companion"}
+STICKER = re.compile(r"\bsticker(s|ed)?\b", re.I)
 NOT_CARDS = {"token", "double_faced_token", "emblem", "art_series", "planar", "scheme", "vanguard"}
 
 
@@ -93,6 +95,17 @@ def set_code(text):
             return s["code"]
     close = [f"{s['name']} ({s['code']})" for s in sets if wanted in s["name"].lower()]
     sys.exit(f"no set {text!r} on Scryfall" + (": did you mean " + ", ".join(close[:8]) + "?" if close else ""))
+
+
+def never_built(card):
+    """Why a Scryfall card is never built here, or None (docs/rules-exceptions.md, RX-14): Shahrazad, and every card whose
+    text uses stickers. The digital "Name Sticker" Goblin, which rolls a die, only has the word in its name."""
+    if card["name"] == "Shahrazad":
+        return "Shahrazad is never built (docs/rules-exceptions.md, RX-14)"
+    for face in card.get("card_faces") or [card]:
+        if STICKER.search((face.get("oracle_text") or "").replace(face["name"], "")):
+            return f"{card['name']} uses stickers, which are never built (docs/rules-exceptions.md, RX-14)"
+    return None
 
 
 def read_decklist(text, main_only):
@@ -183,6 +196,9 @@ def main():
     names = []
     for card in cards:
         if card.get("layout") in NOT_CARDS:
+            continue
+        if never_built(card):
+            print(f"left out: {never_built(card)}", file=sys.stderr)
             continue
         name = card_name(card, omenpaths)
         if name not in names:

@@ -1,0 +1,41 @@
+# Elderwood Scion (CR 601.2f): a spell Bot1 casts that targets it costs {2} less, so its own Go for the Throat ({1}{B}) costs only {B}. On turn 3
+# Bot1 taps Mox Jet for {B} and casts Go for the Throat on its own Scion; the Scion is destroyed and both cards reach the graveyard.
+
+[Bot1 Deck]
+Elderwood Scion
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Go for the Throat
+Plains x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elderwood Scion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Go for the Throat.Cast(Bot1.Battlefield.Elderwood Scion)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Go for the Throat; Elderwood Scion
+Bot2.Life = 20

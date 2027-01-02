@@ -1,0 +1,44 @@
+# Clone is a copy of red Raging Goblin on the battlefield, so it is exiled as it dies (the ruling), and so are the red creatures that
+# die at the same time as Sanctifier; white Sanctifier and white Wrath of God go to the graveyard.
+
+[Bot1 Deck]
+Black Lotus x3
+Sanctifier en-Vec
+Clone
+Mox Ruby
+Raging Goblin
+Wrath of God
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanctifier en-Vec.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Raging Goblin)
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Mox Ruby; Raging Goblin; Raging Goblin; Sanctifier en-Vec
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Clone; Raging Goblin
+Bot1.Graveyard = Wrath of God; Sanctifier en-Vec; Black Lotus; Black Lotus; Black Lotus

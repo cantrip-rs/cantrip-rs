@@ -20,28 +20,29 @@ fn keywords() -> Vec<Keyword> {
 fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
     let (mut colors, mut types, mut subtypes, mut players) = (ColorSet::NONE, TypeSet::NONE, SubtypeSet::NONE, 0u8);
-    let mut without = SubtypeSet::NONE;
-    let (mut colorless, mut colored_spells, mut everything) = (false, false, false);
+    let (mut without, mut creatures_of) = (SubtypeSet::NONE, SubtypeSet::NONE);
+    let (mut color_counts, mut colored_spells, mut everything) = (ColorCounts::NONE, false, false);
     let mut mana_values = ManaValueSet::NONE;
-    // Protection is whatever the creatures are protected from: colors, colorless, card types, creature types (Baneslayer
-    // Angel's Demons and Dragons), creatures without one (Harbinger of Spring's non-Spirit creatures), mana values, colored
-    // spells, players and everything. `Chars` cannot yet hold protection from monocolored, or from type combinations (Tsabo
+    // Protection is whatever the creatures are protected from: colors, numbers of colors, card types, creature types (Baneslayer
+    // Angel's Demons and Dragons), creatures without one (Harbinger of Spring's non-Spirit creatures) or
+    // creatures of one (Riders of Gavony's chosen type), mana values, colored spells, players and everything. `Chars` cannot yet hold protection from type combinations (Tsabo
     // Tavoc): whoever adds such a quality must extend this copy too.
     for &id in &creatures {
         let chars = g.chars(id);
         colors = ColorSet(colors.0 | chars.protection_colors().0);
         types = TypeSet(types.0 | chars.protection_card_types().0);
-        subtypes = subtypes.union(chars.protection_subtypes);
-        without = without.union(chars.protection_creatures_without);
+        let rare = chars.rare_protections();
+        subtypes = subtypes.union(rare.subtypes);
+        without = without.union(rare.creatures_without);
+        creatures_of = creatures_of.union(rare.creatures_of);
         players |= chars.protection_players;
-        colorless |= chars.protection_colorless;
+        color_counts = color_counts.union(chars.protection_color_counts);
         colored_spells |= chars.protection_colored_spells;
         everything |= chars.protection_everything;
-        mana_values = mana_values.union(chars.protection_mana_values);
+        mana_values = mana_values.union(rare.mana_values);
     }
-    // `Chars` has come to hold protection from multicolored (Soldier of the Pantheon), from snow (Ronom Hulk), from permanents with
+    // `Chars` has come to hold protection from snow (Ronom Hulk), from permanents with
     // corruption counters on them (Geyadrone Dihada, made a creature) and from Ring-bearers (a Wraith beside Lord of the Nazgûl) too.
-    let multicolored = creatures.iter().any(|&id| g.chars(id).protection_multicolored);
     let snow = creatures.iter().any(|&id| g.chars(id).protection_snow);
     let corrupted = creatures.iter().any(|&id| g.chars(id).protection_corrupted);
     let ring_bearers = creatures.iter().any(|&id| g.chars(id).protection_ring_bearers);
@@ -57,11 +58,8 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             if !colors.is_empty() {
                 g.add_effect(item.object, id, EffectKind::Protection(colors), Duration::EndOfTurn);
             }
-            if colorless {
-                g.add_effect(item.object, id, EffectKind::ProtectionFromColorless, Duration::EndOfTurn);
-            }
-            if multicolored {
-                g.add_effect(item.object, id, EffectKind::ProtectionFromMulticolored, Duration::EndOfTurn);
+            if !color_counts.is_empty() {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromColorCounts(color_counts), Duration::EndOfTurn);
             }
             if snow {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromSnow, Duration::EndOfTurn);
@@ -86,6 +84,9 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             }
             for subtype in without.iter() {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromCreaturesWithout(subtype), Duration::EndOfTurn);
+            }
+            for subtype in creatures_of.iter() {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromCreaturesOf(subtype), Duration::EndOfTurn);
             }
             if !mana_values.is_empty() {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromManaValues(mana_values), Duration::EndOfTurn);

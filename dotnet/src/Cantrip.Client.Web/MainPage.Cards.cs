@@ -730,9 +730,9 @@ public sealed partial class MainPage
     /// Whether <paramref name="target"/> may be chosen beside the targets already picked: a slot "with total mana value X or
     /// less" (Fire Lord Sozin's) takes no target that would go over it, and a slot whose rule of its targets together the
     /// host judges (<see cref="ChooseTargetPromptMessage.Verdict"/>: Agadeem's Awakening's "each have a different mana value
-    /// X or less") only an object its verdict on the objects picked so far says may be added - asked of the host the first
-    /// time those are picked, and nothing offered until it answers (with one to choose, a click trades, so the object is
-    /// judged alone). A player is no card to the rule, and one already picked may always be clicked (to put it back).
+    /// X or less", or "at least one Flagbearer" where an effect demands it) only one its verdict on the targets picked so far
+    /// says may be added - asked of the host the first time those are picked, and nothing offered until it answers (with one to
+    /// choose, a click trades, so the target is judged alone). One already picked may always be clicked (to put it back).
     /// </summary>
     private bool FitsTogether(GameClient client, TargetMessage target)
     {
@@ -746,15 +746,27 @@ public sealed partial class MainPage
             return false;
         }
 
-        if (asked.Verdict is null || target.IsPlayer)
+        if (asked.Verdict is null)
         {
             return true;
         }
 
-        List<int> picked = [.. _pickedTargets.Where(chosen => !chosen.IsPlayer).Select(chosen => chosen.Object.Value)];
-        SelectionVerdictView? verdict = asked.Count == 1 ? asked.Verdict : CardChoicePresentation.Judged(client, asked, picked);
-        return verdict?.Addable.Contains(target.Object) == true;
+        SelectionVerdictView? verdict = asked.Count == 1 ? asked.Verdict : Judged(client, asked, _pickedTargets);
+        return verdict?.MayAdd(target.Pick) == true;
     }
+
+    /// <summary>The host's word on the targets <paramref name="picked"/> (<see cref="CardChoicePresentation.Judged"/>).</summary>
+    private static SelectionVerdictView? Judged(GameClient client, ISelectionPrompt asked, IEnumerable<TargetMessage> picked) =>
+        CardChoicePresentation.Judged(client, asked, [.. picked.Select(target => target.Pick.Value)]);
+
+    /// <summary>
+    /// Whether <paramref name="target"/> may have a share of a divided total: one that has some, or where the slot has room for
+    /// another and, with an effect that says what must be among the targets (CR 601.2c), the host says it may be added to them.
+    /// </summary>
+    private bool MayTakeShare(GameClient client, ChooseDividedTargetsPromptMessage divide, TargetMessage target, int share) =>
+        share > 0
+        || (divide.MaxTargets == 0 || DividedTargeted < divide.MaxTargets)
+        && (divide.Verdict is null || Judged(client, divide, _selection.DividedOrder)?.MayAdd(target.Pick) == true);
 
     private static bool Same(TargetMessage one, TargetMessage other) =>
         one.Player == other.Player && one.Object == other.Object;

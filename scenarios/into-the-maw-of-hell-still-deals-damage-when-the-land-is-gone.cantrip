@@ -1,0 +1,44 @@
+# Into the Maw of Hell targets Bot2's Strip Mine and Phyrexian Walker (0/3). Bot2 sacrifices the Strip Mine in response, to destroy Bot1's
+# Mountain. The land target is illegal on resolution, but the Walker is still dealt 13 damage and dies (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Into the Maw of Hell
+Island x20
+
+[Bot2 Deck]
+Strip Mine
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Into the Maw of Hell.Cast
+Bot1.Target(Bot2.Battlefield.Strip Mine)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Mountain; Ability: Destroy target land)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mountain = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker; Strip Mine
+Stack.Count = 0

@@ -1,0 +1,62 @@
+# Linvala, the Preserver: "When Linvala enters, if an opponent has more life than you, you gain 5 life." and "When Linvala enters, if an
+# opponent controls more creatures than you, create a 3/3 white Angel creature token with flying." On turn 1 Bot1 plays Ancient Tomb. On
+# turn 2 Bot2 casts two Memnites. On turn 3 Bot1 taps Ancient Tomb for 2 damage (Bot1 goes 20 to 18), then casts Linvala: Bot2 (20 life,
+# 2 creatures) is ahead of Bot1 on both, so Bot1 gains 5 (23) and creates one 3/3 white Angel token with flying.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Linvala, the Preserver
+Black Lotus
+Ancient Tomb
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Hand.Linvala, the Preserver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield = Angel Token; Ancient Tomb; Linvala, the Preserver; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Angel Token.Types = Creature
+Bot1.Battlefield.Angel Token.Colors = White
+Bot1.Battlefield.Angel Token.Power = 3
+Bot1.Battlefield.Angel Token.Toughness = 3
+Bot1.Battlefield.Angel Token.Keywords = Flying
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Linvala, the Preserver.Keywords = Flying

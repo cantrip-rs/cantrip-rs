@@ -1,0 +1,64 @@
+# Three players. Bot2 is chosen first: Bot1 and Bot2 each sacrifice a creature and draw two cards, Bot3 does neither. Bot3 is chosen
+# second: Bot1 returns Memnite, which it had just sacrificed, then Bot3 returns one of its two, Hill
+# Giant, untapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Ornithopter
+Infernal Offering
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Grizzly Bears
+Phyrexian Walker
+Island x18
+
+[Bot3 Deck]
+Black Lotus
+Entomb
+Entomb
+Island x5
+Hill Giant
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Black)
+Bot3.Hand.Entomb.Cast
+Bot3.Search(Hill Giant)
+Bot3.Hand.Entomb.Cast
+Bot3.Search(Grizzly Bears)
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 7
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 5
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infernal Offering.Cast
+Bot1.ChoosePlayer(Bot2)
+Bot1.Choose(Memnite)
+Bot1.ChoosePlayer(Bot3)
+! Bot3.Choose(Hill Giant; Grizzly Bears)
+Bot3.Choose(Hill Giant)
+
+[Expect]
+Bot1.Battlefield = Memnite; Ornithopter
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Phyrexian Walker
+Bot3.Battlefield.Hill Giant.Tapped = false
+Bot3.Graveyard.Grizzly Bears.Power = 2
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 9
+Bot3.Hand.Count = 5

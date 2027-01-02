@@ -1,0 +1,43 @@
+# Scavenged Brawler (6 mana, 4/4 Artifact Creature) is cast from hand with Black Lotus (3 mana) and three moxen (3 mana). It is an
+# artifact creature with printed flying, vigilance, trample and lifelink, shown on the battlefield with no counters.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Scavenged Brawler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scavenged Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scavenged Brawler.Keywords = Flying; Lifelink; Trample; Vigilance
+Bot1.Battlefield.Scavenged Brawler.Types = Artifact; Creature
+Bot1.Battlefield.Scavenged Brawler.Power = 4
+Bot1.Battlefield.Scavenged Brawler.Toughness = 4
+Bot1.Battlefield.Scavenged Brawler.Counters.PlusOnePlusOne = (absent)

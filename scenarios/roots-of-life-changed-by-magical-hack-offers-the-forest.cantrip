@@ -1,0 +1,38 @@
+# Magical Hack changes Island to Forest in the text of Roots of Life on the stack (CR 612.2, 614.12a): it enters choosing Forest or
+# Swamp. Bot1 chooses Forest, so Bot2's Forest tapping on turn 2 gains Bot1 1 life (20 to 21).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Roots of Life
+Magical Hack
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Roots of Life.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Roots of Life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+? Bot1.Battlefield.Roots of Life.ChosenSubtype = Forest
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

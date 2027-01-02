@@ -1,0 +1,119 @@
+# Karn Liberated, all three abilities. +4 has its target exile a card of their choice: Bot1 (Pacifism, then Boros Guildgate) and Bot2
+# (Lightning Bolt); -3 exiles Bot2's Elvish Visionary. -14 is refused at 11 loyalty and leaves him with 1 of 15. The new game (CR 728)
+# leaves the Guildgate and the Visionary in exile, not the Aura nor the instant, which are in their owners' decks again with every other
+# card. Bot1, who restarted it, starts it (CR 728.1a); both keep; then the two enter under Bot1's control before the first untap step,
+# in which the Guildgate, which entered tapped, untaps. The Visionary's trigger is on the stack at the first upkeep, Bot1's life is 20
+# again, there is no draw step on the first turn (CR 103.8a), and the Visionary can attack.
+[Shuffles]
+Keep
+Keep
+[Bot1 Deck]
+Karn Liberated
+Black Lotus
+Gleemox x4
+Pacifism
+Boros Guildgate
+Island x32
+[Bot2 Deck]
+Forest
+Forest
+Mountain
+Elvish Visionary
+Lightning Bolt
+Lightning Bolt
+Grizzly Bears
+Swamp x33
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Hand.Karn Liberated.Cast
+Bot1.Pass
+Bot1.Battlefield.Karn Liberated.Activate(Bot1; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pacifism)
+? Bot1.Battlefield.Karn Liberated.Counters.Loyalty = 10
+? Exile = Pacifism
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Bot2; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Lightning Bolt)
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Visionary.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Bot2.Battlefield.Elvish Visionary; Ability: Exile target permanent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Karn Liberated.Counters.Loyalty = 11
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Karn Liberated.Activate(Ability: Restart; Cost: short)
+Bot1.Battlefield.Karn Liberated.Activate(Bot1; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Boros Guildgate)
+[T9 Bot1.Main1]
+? Turn = 9
+Bot1.Battlefield.Karn Liberated.Activate(Ability: Restart)
+? Bot1.Battlefield.Karn Liberated.Counters.Loyalty = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 0
+? Result = InProgress
+? Bot1.Life = 20
+? Bot1.Battlefield =
+? Exile = Boros Guildgate; Elvish Visionary
+? Bot1.Hand.Count = 7
+? Bot1.Library.Count = 32
+? Bot2.Hand.Count = 7
+? Bot2.Library.Count = 32
+Bot1.Keep
+Bot2.Keep
+[T1 Bot1.Upkeep]
+? Exile =
+? Bot1.Battlefield = Boros Guildgate; Elvish Visionary
+? Bot1.Battlefield.Boros Guildgate.Tapped = false
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+[T1 Bot1.Main1]
+? Bot1.Hand.Count = 8
+? Bot1.Graveyard =
+? Bot2.Graveyard =
+Bot1.Attack(Elvish Visionary > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+[Expect]
+Turn = 2
+Bot2.Hand.Count = 8
+Bot1.Life = 20
+Bot1.Battlefield = Boros Guildgate; Elvish Visionary

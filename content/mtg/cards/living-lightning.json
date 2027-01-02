@@ -1,0 +1,8 @@
+{
+  "name": "Living Lightning",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Elemental Shaman",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature dies, return target instant or sorcery card from your graveyard to your hand."
+}

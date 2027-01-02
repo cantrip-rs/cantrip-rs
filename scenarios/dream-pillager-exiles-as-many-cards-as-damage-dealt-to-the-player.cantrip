@@ -1,0 +1,59 @@
+# "Exile that many cards": with Giant Growth's +3/+3 Dream Pillager deals 7, and seven cards are exiled (CR 120.3). On turn 3 it is
+# blocked by a flying Ornithopter and deals its damage to that, so nothing triggers and no card is exiled.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+Concordant Crossroads
+Dream Pillager
+Giant Growth
+Memnite
+Island x25
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dream Pillager.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Dream Pillager > Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Dream Pillager)
+[T1 Bot1.Main2]
+? Bot2.Life = 13
+? Exile.Count = 7
+? Exile = Island; Island; Island; Island; Island; Island; Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dream Pillager > Bot2)
+Bot2.Block(Ornithopter > Dream Pillager)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 13
+Bot2.Graveyard = Ornithopter
+Exile.Count = 7

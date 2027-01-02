@@ -1,0 +1,8 @@
+{
+  "name": "Abzan Beastmaster",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Dog Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "At the beginning of your upkeep, draw a card if you control the creature with the greatest toughness or tied for the greatest toughness."
+}

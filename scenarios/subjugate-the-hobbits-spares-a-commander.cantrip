@@ -1,0 +1,49 @@
+# Subjugate the Hobbits takes each noncommander creature (CR 903.3): Bot2's commander Memnite, mana value 0, stays Bot2's, and its
+# Ornithopter, of the same mana value, goes to Bot1.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Juggernaut
+
+[Bot1 Deck]
+Gleemox x5
+Subjugate the Hobbits
+Island x20
+
+[Bot2 Commander]
+Memnite
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Command.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Subjugate the Hobbits.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Island; Island; Ornithopter
+Bot2.Battlefield = Memnite

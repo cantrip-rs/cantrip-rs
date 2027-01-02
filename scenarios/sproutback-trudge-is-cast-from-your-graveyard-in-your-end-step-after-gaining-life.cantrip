@@ -1,0 +1,70 @@
+# Sproutback Trudge (CR 603.4, 601.2, 608.2g): Bot2's Desperate Bloodseeker mills Bot1 two on turn 4, putting Sproutback (index 8)
+# and a Forest (index 9) into the graveyard. On turn 9 Bot1 gains 3 from Healing Salve (Plains), then at the beginning of its end step
+# the trigger finds life gained, and Bot1 accepts the cast from the graveyard for {4}{G}{G} (nine less three), paid by Black Lotus
+# (WWW) and four Forests. Power 9 is on the battlefield at the end.
+
+[Bot1 Deck]
+Black Lotus
+Healing Salve
+Plains
+Forest x5
+Sproutback Trudge
+Forest x20
+
+[Bot2 Deck]
+Swamp x2
+Desperate Bloodseeker
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Desperate Bloodseeker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.End]
+? Bot1.Life = 23
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+? Bot1.Mana = {W}{W}{W}{G}{G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sproutback Trudge.Power = 9
+Bot1.Battlefield.Sproutback Trudge.Toughness = 7
+Bot1.Battlefield.Sproutback Trudge.Keywords = Trample
+Bot1.Life = 23

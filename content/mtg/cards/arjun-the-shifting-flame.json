@@ -1,0 +1,11 @@
+{
+  "name": "Arjun, the Shifting Flame",
+  "manaCost": "{4}{U}{R}",
+  "type": "Legendary Creature — Sphinx Wizard",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever you cast a spell, put the cards in your hand on the bottom of your library in any order, then draw that many cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

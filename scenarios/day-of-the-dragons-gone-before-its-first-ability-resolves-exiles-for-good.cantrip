@@ -1,0 +1,72 @@
+# The ruling: if Day of the Dragons leaves before its first ability has resolved, its second sacrifices the Dragons you already control and
+# returns nothing, and then the first exiles your creatures forever, leaving that many Dragons. Bot2 Disenchants it in response: Dragon
+# Hatchling is sacrificed, and Memnite and a Goblin token are exiled for two Dragons (a token counts, by another ruling).
+[Bot1 Deck]
+Gleemox x5
+Dragon Hatchling
+Memnite
+Dragon Fodder
+Day of the Dragons
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Disenchant
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Hatchling.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Goblin Token)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Day of the Dragons.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Day of the Dragons)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Hatchling = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Memnite
+Bot1.Graveyard = Dragon Hatchling; Day of the Dragons; Black Lotus; Dragon Fodder
+Bot1.Battlefield.Dragon Token#2.Power = 5
+Bot1.Battlefield.Dragon Token#3 = (absent)

@@ -1,0 +1,65 @@
+# Bot1 casts two Marshdrinker Giants on turn 7. The first one's trigger is refused on Bot1's own Island and on Bot2's Mountain, and destroys
+# Bot2's Swamp. The second one's trigger then destroys Bot2's Island, its only legal target.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Mox Pearl
+Marshdrinker Giant x2
+Island
+Forest
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Island
+Mountain
+Memnite x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Marshdrinker Giant.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Island)
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Bot2.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Swamp
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Marshdrinker Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Island; Swamp
+Bot2.Battlefield = Mountain
+Stack.Count = 0

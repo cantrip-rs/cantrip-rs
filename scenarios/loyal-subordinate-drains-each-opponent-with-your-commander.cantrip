@@ -1,0 +1,46 @@
+# Loyal Subordinate: "Menace. Lieutenant — At the beginning of combat on your turn, if you control your commander, each opponent
+# loses 3 life." Turn 1 Bot1 plays a Forest and casts Llanowar Elves from the command zone. Turn 3 Black Lotus paid in black
+# casts Loyal Subordinate; the commander is on the battlefield as combat begins, so Bot2 goes from 40 to 37 (CR 119.3, 903.3d).
+# It is "combat on your turn", so Bot2's own combat on turn 4 costs it nothing more.
+
+[Format]
+Commander
+[Bot1 Commander]
+Llanowar Elves
+[Bot1 Deck]
+Forest
+Black Lotus
+Loyal Subordinate
+Forest
+Forest
+Forest
+Forest
+Island x36
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Command.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Loyal Subordinate.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+? Bot1.Battlefield.Loyal Subordinate.Keywords = Menace
+? Bot2.Life = 37
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 37

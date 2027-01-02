@@ -1,0 +1,54 @@
+# Sphere of Annihilation (X = 2) is destroyed by Disenchant with its upkeep trigger on the stack: the trigger still exiles
+# Grizzly Bears (mana value 2), counted as the Sphere last existed, and leaves Hill Giant; the Sphere stays in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Mox Pearl
+Sphere of Annihilation
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Hill Giant
+Disenchant
+Mox Pearl
+Black Lotus
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sphere of Annihilation.Cast(X: 2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Sphere of Annihilation)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Sphere of Annihilation
+Bot2.Battlefield = Hill Giant; Mox Pearl
+Exile = Grizzly Bears

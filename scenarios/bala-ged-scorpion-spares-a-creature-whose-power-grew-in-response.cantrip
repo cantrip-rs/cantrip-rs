@@ -1,0 +1,47 @@
+# Bala Ged Scorpion's trigger targets Bot2's Memnite (power 1). Bot2 answers with Giant Growth, so its power is 4 when the trigger would
+# resolve: the target is illegal and the Memnite stays (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Bala Ged Scorpion
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bala Ged Scorpion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 4
+Bot2.Graveyard = Giant Growth
+Stack.Count = 0

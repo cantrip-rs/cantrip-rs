@@ -1,0 +1,47 @@
+# Wind Drake and Storm Crow both have only flying, so one of them is chosen, not both. Knight of Grace has first strike and "hexproof from
+# black", which is hexproof (CR 702.11e): it can be chosen for hexproof with White Knight for first strike, but Knight of Malice, with the
+# same two, for nothing more. Fencing Ace is chosen for double strike, which isn't first strike. No keyword that can have a card may go
+# without.
+
+[Bot1 Deck]
+Gleemox x6
+Selective Adaptation
+Wind Drake
+Storm Crow
+White Knight
+Knight of Grace
+Knight of Malice
+Fencing Ace
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Selective Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Wind Drake; Storm Crow; White Knight; Knight of Grace; Fencing Ace)
+! Bot1.Choose(Storm Crow; White Knight; Knight of Grace; Knight of Malice; Fencing Ace)
+! Bot1.Choose(Storm Crow; White Knight; Fencing Ace)
+Bot1.Choose(Storm Crow; White Knight; Knight of Grace; Fencing Ace)
+Bot1.Choose(Knight of Grace)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Fencing Ace; Storm Crow; White Knight
+Bot1.Battlefield.Knight of Grace.Power = 2
+Bot1.Graveyard.Count = 4

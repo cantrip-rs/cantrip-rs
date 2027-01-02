@@ -1,0 +1,61 @@
+# Call to Mind ({2}{U}, CR 115.1, 400.3): a sorcery, "Return target instant or sorcery card from your graveyard to your hand". Bot1's
+# graveyard holds its Ornithopter (a creature, refused) and Lightning Bolt (taken, killed the Ornithopter on turn 3); Bot2's Lightning
+# Bolt, cast at Bot1 on turn 2, is refused. Turn 5 has two Islands and a Mountain for {2}{U}.
+
+[Bot1 Deck]
+Island
+Mountain
+Ornithopter
+Lightning Bolt
+Call to Mind
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Lightning Bolt
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Call to Mind.Cast(Bot1.Graveyard.Ornithopter)
+! Bot1.Hand.Call to Mind.Cast(Bot2.Graveyard.Lightning Bolt)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Call to Mind.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Lightning Bolt

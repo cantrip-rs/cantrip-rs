@@ -1,0 +1,49 @@
+# Verdurous Gearhulk: its ETB trigger has "any number of target creatures you control" (Oracle), so zero targets is legal and the trigger
+# puts no counters on anything. Turn 3: a second Forest and three Moxen pay for the Gearhulk ({3}{G}{G}). Bot1 chooses no targets with
+# Divide() and nothing is listed, so the Gearhulk stays a 4/4 with no +1/+1 counters.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Verdurous Gearhulk
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Verdurous Gearhulk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Verdurous Gearhulk.Power = 4
+Bot1.Divide()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Verdurous Gearhulk.Power = 4
+Bot1.Battlefield.Verdurous Gearhulk.Toughness = 4
+Bot1.Battlefield.Verdurous Gearhulk.Counters.PlusOnePlusOne = (absent)

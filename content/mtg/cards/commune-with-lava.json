@@ -1,0 +1,6 @@
+{
+  "name": "Commune with Lava",
+  "manaCost": "{X}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Exile the top X cards of your library. Until the end of your next turn, you may play those cards."
+}

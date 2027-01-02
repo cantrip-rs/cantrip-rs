@@ -1,0 +1,74 @@
+# Sek'Kuar, Deathkeeper: "Whenever another nontoken creature you control dies". On turn 7 Pyroclasm kills Bot1's two Memnites, Bot1's two
+# Goblin tokens and Bot2's Memnite at once: only the two Memnites that Bot1 controlled make a Graveborn each.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Sek'Kuar, Deathkeeper
+Krenko's Command
+Memnite
+Memnite
+Pyroclasm
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sek'Kuar, Deathkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Krenko's Command.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#2.Power = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Sek'Kuar, Deathkeeper; Sek'Kuar, Deathkeeper)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Sek'Kuar, Deathkeeper.Power = 4
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Goblin Token = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Graveborn Token#2.Power = 3
+Bot1.Battlefield.Graveborn Token#3 = (absent)

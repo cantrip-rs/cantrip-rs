@@ -1,0 +1,64 @@
+# Lockjaw, Slobbering Teleporter: "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, put a +1/+1
+# counter on Lockjaw. When you do, Lockjaw and up to one other target creature you control can't be blocked this turn." Lockjaw comes
+# down on turn 3 (paid with two Islands) and Bot1 then casts Mox Ruby, a noncreature spell, so at the beginning of combat Lockjaw gets
+# a counter and the reflexive ability targets Bot1's Memnite, which may not be blocked: Bot2 takes 1. On turn 5 no noncreature spell is
+# cast, so nothing triggers and the turn-3 effect has ended: Bot2's Memnite may block Lockjaw and trades with it.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Lockjaw, Slobbering Teleporter
+Memnite
+Mox Ruby
+Mox Jet
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lockjaw, Slobbering Teleporter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Lockjaw, Slobbering Teleporter.Counters.PlusOnePlusOne = 1
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+? Stack.Count = 0
+Bot1.Attack(Lockjaw, Slobbering Teleporter > Bot2)
+Bot2.Block(Memnite > Lockjaw, Slobbering Teleporter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Lockjaw, Slobbering Teleporter.Power = 2
+Bot1.Battlefield.Lockjaw, Slobbering Teleporter.Counters.PlusOnePlusOne = 1

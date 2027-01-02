@@ -2,12 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{goad, history, lands, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever one or more Dragons you control attack an opponent": the opponent, "that player", is the trigger's subject.
-fn dragons_you_control_attack_an_opponent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    let fired = triggers::one_or_more_of_subtype_you_control_attack_a_player::<{ lands::sub(Subtype::Dragon) }>(q, me, event)?;
-    Some(Fired { subject: Target::Player(PlayerId(fired.data[1] as u8)), ..fired })
-}
-
 /// "If that creature had to attack this combat" (CR 506.7 and the 2022-06-10 ruling): a requirement to attack applied to it as it
 /// was declared as an attacker. A creature put onto the battlefield attacking was never declared (CR 508.4).
 fn had_to_attack_this_combat(q: &dyn Query, creature: ObjectId) -> bool {
@@ -31,7 +25,7 @@ fn grow_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::ATTACKS, dragons_you_control_attack_an_opponent),
+            when_asked(EventMask::ATTACKS, triggers::one_or_more_of_subtype_you_control_attack_a_player::<{ lands::sub(Subtype::Dragon) }>),
             goad::goad_first_target,
             "Whenever one or more Dragons you control attack an opponent, goad target creature that player controls.",
         )

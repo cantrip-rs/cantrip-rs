@@ -1,0 +1,45 @@
+# Titan Hunter's "{1}{B}, Sacrifice a creature: You gain 4 life": with only Mox Ruby and Mox Pearl it cannot be activated; once a Swamp is
+# out the Swamp and a Mox pay for it, and sacrificing Ornithopter takes Bot1 from 20 to 24.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Titan Hunter
+Ornithopter
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Titan Hunter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Titan Hunter.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Titan Hunter.Activate
+Bot1.Choose(Ornithopter)
+[T1 Bot1.End]
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Ornithopter = (absent)

@@ -1,0 +1,30 @@
+# "Up to two target creatures": with no creature on the battlefield the channel may still be activated, for no targets (CR
+# 115.1, 601.2c). The {2}{G} is paid, the card is discarded, and nothing gets a counter.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Jukai Preserver
+Forest x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jukai Preserver.Activate()
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Jukai Preserver
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Jet

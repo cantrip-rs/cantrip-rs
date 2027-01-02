@@ -1,0 +1,34 @@
+# With a Mountain on Bot1's side Summit Apes have menace: one Memnite can't block alone, two can (CR 702.111).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Summit Apes
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Summit Apes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Summit Apes > Bot2)
+? Bot1.Battlefield.Summit Apes.Keywords = Menace
+! Bot2.Block(Memnite#1 > Summit Apes)
+Bot2.Block(Memnite#1 > Summit Apes; Memnite#2 > Summit Apes)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Summit Apes; Black Lotus
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Memnite

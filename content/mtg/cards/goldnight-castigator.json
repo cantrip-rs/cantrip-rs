@@ -1,0 +1,12 @@
+{
+  "name": "Goldnight Castigator",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 9,
+  "oracleText": "Flying, haste\nIf a source would deal damage to you, it deals double that damage to you instead.\nIf a source would deal damage to this creature, it deals double that damage to this creature instead.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

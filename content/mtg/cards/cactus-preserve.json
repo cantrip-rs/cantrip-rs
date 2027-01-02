@@ -1,0 +1,5 @@
+{
+  "name": "Cactus Preserve",
+  "type": "Land — Desert",
+  "oracleText": "This land enters tapped.\n{T}: Add one mana of any type that a land you control could produce.\n{3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land."
+}

@@ -1,0 +1,89 @@
+# Fires of Yavimaya's sacrifice ability gives the target creature +2/+2 until end of turn (CR 611.2a). On turn 9 Aura Gnarlid becomes 4/4
+# and hits Bot2 for 4 (18 to 14); it is back to 2/2 on turn 11.
+
+[Bot1 Deck]
+Mountain
+Forest
+Forest
+Fires of Yavimaya
+Aura Gnarlid
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fires of Yavimaya.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aura Gnarlid.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Aura Gnarlid > Bot2)
+[T7 Bot1.Main2]
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Fires of Yavimaya.Activate(Bot1.Battlefield.Aura Gnarlid)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aura Gnarlid.Power = 4
+? Bot1.Battlefield.Aura Gnarlid.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Aura Gnarlid > Bot2)
+[T9 Bot1.Main2]
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Aura Gnarlid.Power = 2
+Bot1.Battlefield.Aura Gnarlid.Toughness = 2
+Bot1.Battlefield.Fires of Yavimaya = (absent)

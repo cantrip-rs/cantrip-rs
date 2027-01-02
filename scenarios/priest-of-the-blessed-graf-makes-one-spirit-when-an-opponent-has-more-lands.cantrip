@@ -1,0 +1,49 @@
+# Priest of the Blessed Graf ({2}{W}, 1/2): "At the beginning of your end step, create X 1/1 white Spirit creature tokens with flying,
+# where X is the number of opponents who control more lands than you." Priest is paid with three moxen on turn 1. Turn 1 end step:
+# both players have no lands, an equal count, so X is 0 (no Spirit, Bot1 has 4 permanents). Turn 2 Bot2 plays an Island; Bot1 still
+# has none at its turn 3 end step, so X is 1 and exactly one white flying 1/1 Spirit is made.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Priest of the Blessed Graf
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Priest of the Blessed Graf.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Priest of the Blessed Graf; Spirit Token
+Bot1.Battlefield.Spirit Token.Colors = White
+Bot1.Battlefield.Spirit Token.Types = Creature
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Keywords = Flying

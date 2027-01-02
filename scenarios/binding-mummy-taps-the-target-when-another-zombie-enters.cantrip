@@ -1,0 +1,40 @@
+# Binding Mummy ({1}{W}) on the battlefield; Gravecrawler ({B}, a 2/1 Zombie) is cast and enters. Its trigger, "you may tap target artifact
+# or creature", targets Gravecrawler itself and is accepted, so Gravecrawler ends the turn tapped. Gleemox pays: W, W for the Mummy, B for Gravecrawler.
+[Bot1 Deck]
+Gleemox x3
+Binding Mummy
+Gravecrawler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Binding Mummy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Gravecrawler.Tapped = true
+Bot1.Battlefield.Binding Mummy.Tapped = false

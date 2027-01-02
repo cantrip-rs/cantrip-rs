@@ -1,0 +1,8 @@
+{
+  "name": "Omnath, Locus of Mana",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Elemental",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "You don't lose unspent green mana as steps and phases end.\nOmnath gets +1/+1 for each unspent green mana you have."
+}

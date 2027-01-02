@@ -1,0 +1,8 @@
+{
+  "name": "Rat Colony",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature gets +1/+0 for each other Rat you control.\nA deck can have any number of cards named Rat Colony."
+}

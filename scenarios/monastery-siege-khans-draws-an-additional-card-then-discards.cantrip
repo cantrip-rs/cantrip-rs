@@ -1,0 +1,42 @@
+# Monastery Siege, Khans: "At the beginning of your draw step, draw an additional card, then discard a card." Cast for {2}{U} on turn 1. Bot2's draw step
+# triggers nothing. On turn 3 Bot1 draws for the turn and one more (library 10 -> 8), then discards the Island: hand 3 + 2 - 1 = 4.
+
+[Bot1 Deck]
+Gleemox x3
+Monastery Siege
+Island
+Memnite
+Ornithopter
+Swamp x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Monastery Siege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Khans)
+? Bot1.Mana =
+[T2 Bot2.Draw]
+? Stack.Count = 0
+[T3 Bot1.Draw]
+? Bot1.Library.Count = 9
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Island
+Bot1.Library.Count = 8
+Bot1.Hand = Memnite; Ornithopter; Swamp; Swamp
+Bot2.Library.Count = 12

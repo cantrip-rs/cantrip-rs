@@ -1,0 +1,44 @@
+# Horned Stoneseeker's leave trigger sacrifices a Powerstone (CR 701.21a), not any artifact: Bot1's Memnite is also an artifact (cost zero)
+# and stays. Bot2's Cut Down (total power and toughness 4) destroys the Stoneseeker on turn 4.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Horned Stoneseeker
+Memnite
+Island x20
+
+[Bot2 Deck]
+Swamp
+Cut Down
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Horned Stoneseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Cut Down.Cast(Bot1.Battlefield.Horned Stoneseeker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Horned Stoneseeker
+Bot1.Battlefield = Mountain; Mountain; Memnite
+Bot2.Graveyard = Cut Down

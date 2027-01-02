@@ -1,0 +1,42 @@
+# Both players accept: Bot1 discards three Islands and draws four for its own Headliner Scarlett (mana value 4); Bot2 discards its seven cards
+# and draws one for its own Isamaru, Hound of Konda (mana value 1), not four for Bot1's commander.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Headliner Scarlett
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Imposing Grandeur
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Imposing Grandeur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Accept
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 5
+Bot2.Hand.Count = 1
+Bot2.Graveyard.Count = 7

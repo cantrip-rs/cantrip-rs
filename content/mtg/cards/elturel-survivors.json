@@ -1,0 +1,11 @@
+{
+  "name": "Elturel Survivors",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Tiefling Peasant",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Trample, myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\nAs long as this creature is attacking, it gets +X/+0, where X is the number of lands defending player controls.",
+  "keywords": [
+    "Trample"
+  ]
+}

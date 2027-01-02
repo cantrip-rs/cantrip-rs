@@ -1,0 +1,64 @@
+# Bot1 gives Intet to Bot2: Shock may still be cast by Bot1 and by it alone, for Intet remains on the battlefield.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+Intet, the Dreamer
+Harmless Offering
+Lightning Bolt
+Shock
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Intet, the Dreamer.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Intet, the Dreamer > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.PayCost
+? Exile.FaceDown = Shock
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Intet, the Dreamer)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Intet, the Dreamer
+Bot1.Pass
+! Bot2.Exile.Shock.Cast(Bot1)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 12
+Bot1.Graveyard = Shock; Harmless Offering

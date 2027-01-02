@@ -1,0 +1,39 @@
+# Bot1, whose commander has mana value 4, declines and keeps its three Islands. Bot2 owns no commander and accepts all the same: it discards
+# its seven cards and draws none.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Headliner Scarlett
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Imposing Grandeur
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Imposing Grandeur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Accept
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 2
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 7

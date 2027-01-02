@@ -1,0 +1,59 @@
+# Elemental Mastery on Alabaster Wall, a 0/4 (CR 303.4): the enchanted creature has "{T}: Create X 1/1 red Elemental creature tokens with
+# haste, where X is this creature's power." On turn 3 the Wall taps with its power at 0, so X is 0 (CR 107.1b) and no token is created. The
+# ability creates no object for the "exile at the beginning of the next end step" delayed trigger to act on, so no trigger goes on the
+# stack at turn 3's end step. A version that registers that trigger anyway would put one on the stack there, and the "? Stack.Count = 0"
+# at [T3 Bot1.End] would fail. The battlefield stays at 8 (Plains, five Moxen, Alabaster Wall, and the Elemental Mastery Aura) on turn 4.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Alabaster Wall
+Elemental Mastery
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alabaster Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elemental Mastery.Cast(Bot1.Battlefield.Alabaster Wall)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Mastery.AttachedTo = Alabaster Wall
+Bot1.Battlefield.Alabaster Wall.Activate(Ability: Elemental)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+? Bot1.Battlefield.Alabaster Wall.Tapped = true
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Count = 8
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Alabaster Wall.Power = 0
+Bot1.Battlefield.Alabaster Wall.Tapped = true
+Bot1.Battlefield.Elemental Mastery.AttachedTo = Alabaster Wall

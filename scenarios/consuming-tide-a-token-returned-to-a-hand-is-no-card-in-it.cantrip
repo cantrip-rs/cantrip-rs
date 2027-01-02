@@ -1,0 +1,41 @@
+# Bot1 controls no nonland permanent and chooses none; Bot2 keeps one of two Soldier tokens. The other is put into Bot2's hand, but
+# a token is no card (CR 108.2b, 111.7): Bot2 has five cards in hand, no more than Bot1's five, so Bot1 draws nothing.
+[Bot1 Deck]
+Consuming Tide
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Raise the Alarm
+Black Lotus
+Plains x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Raise the Alarm.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Hand.Consuming Tide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Soldier Token#1)
+
+[Expect]
+Bot2.Battlefield = Plains; Soldier Token
+Bot2.Hand.Count = 5
+Bot1.Hand.Count = 5

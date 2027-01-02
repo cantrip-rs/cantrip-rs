@@ -1,0 +1,60 @@
+# "Any number" may be none: the first Marauder takes nothing from Walking Ballista. The second takes its only counter,
+# and the Ballista, a 0/0 now, dies (CR 704.5f).
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Bot1 Deck]
+Aetherborn Marauder
+Aetherborn Marauder
+Walking Ballista
+Gleemox x10
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Aetherborn Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters()
+? Bot1.Battlefield.Aetherborn Marauder.Power = 2
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Hand.Aetherborn Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters(Walking Ballista: 1)
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Walking Ballista
+Bot1.Battlefield.Aetherborn Marauder#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Aetherborn Marauder#2.Counters.PlusOnePlusOne = 1

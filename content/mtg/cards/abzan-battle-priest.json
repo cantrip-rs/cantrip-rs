@@ -1,0 +1,8 @@
+{
+  "name": "Abzan Battle Priest",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Outlast {W} ({W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nEach creature you control with a +1/+1 counter on it has lifelink."
+}

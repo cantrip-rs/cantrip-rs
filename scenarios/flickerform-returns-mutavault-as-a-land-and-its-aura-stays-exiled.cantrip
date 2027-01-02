@@ -1,0 +1,42 @@
+# Mutavault, animated, is exiled with Flickerform on it. It returns as a noncreature land, which Flickerform can't enchant, so Flickerform stays exiled (CR 303.4i, the ruling).
+
+[Bot1 Deck]
+Gleemox x5
+Mutavault
+Black Lotus
+Flickerform
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mutavault.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Flickerform.Cast(Mutavault)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Flickerform.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile = Mutavault; Flickerform
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mutavault.Types = Land
+Exile = Flickerform

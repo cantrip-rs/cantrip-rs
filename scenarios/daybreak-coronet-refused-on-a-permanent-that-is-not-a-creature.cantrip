@@ -1,0 +1,33 @@
+# Daybreak Coronet enchants a creature, so it cannot enchant a land even when that land wears another Aura. On turn 1 Bot1 casts Wild
+# Growth on its Forest; on turn 3 Bot1's cast of Daybreak Coronet onto that Forest (a permanent with another Aura, but not a creature)
+# is refused. Wild Growth stays attached to the Forest.
+
+[Bot1 Deck]
+Forest
+Wild Growth
+Daybreak Coronet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wild Growth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Daybreak Coronet.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wild Growth.AttachedTo = Forest
+
+[Expect]
+Bot1.Battlefield.Wild Growth.AttachedTo = Forest

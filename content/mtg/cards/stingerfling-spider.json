@@ -1,0 +1,11 @@
+{
+  "name": "Stingerfling Spider",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Spider",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Reach\nWhen this creature enters, you may destroy target creature with flying.",
+  "keywords": [
+    "Reach"
+  ]
+}

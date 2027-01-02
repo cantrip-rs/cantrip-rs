@@ -1,0 +1,39 @@
+# Sun Droplet with three charge counters: at Bot1's upkeep Bot1 declines to remove one, so Bot1 keeps all three counters and stays
+# at 17 life (CR 118.12: the "you may" cost is optional, and no life is gained if it is not paid).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Sun Droplet
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sun Droplet.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.Main1]
+? Bot1.Life = 17
+? Bot1.Battlefield.Sun Droplet.Counters.Charge = 3
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot1.Battlefield.Sun Droplet.Counters.Charge = 3

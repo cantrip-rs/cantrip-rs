@@ -1,0 +1,6 @@
+{
+  "name": "The Spear of Leonidas",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "Whenever equipped creature attacks, choose one —\n• Bull Rush — It gains double strike until end of turn.\n• Summon — Create Phobos, a legendary 3/2 red Horse creature token.\n• Revelation — Discard two cards, then draw two cards.\nEquip {2}"
+}

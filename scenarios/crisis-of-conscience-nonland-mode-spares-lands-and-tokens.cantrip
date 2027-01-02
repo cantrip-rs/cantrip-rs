@@ -1,0 +1,50 @@
+# Crisis of Conscience with its second mode destroys Bot1's Mox Pearl and Bot2's Memnite and Pacifism. The lands stay, and so does the Knight
+# token that Bot1's Battle Menu made.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Plains
+Battle Menu
+Crisis of Conscience
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Battle Menu.Cast
+Bot1.Modes(Attack)
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Crisis of Conscience.Cast
+Bot1.Modes(Destroy all nonland)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Knight Token; Plains
+Bot2.Battlefield = Island
+Bot2.Graveyard.Count = 3

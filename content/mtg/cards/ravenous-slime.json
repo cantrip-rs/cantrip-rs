@@ -1,0 +1,8 @@
+{
+  "name": "Ravenous Slime",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Ooze",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature can't be blocked by creatures with power 2 or less.\nIf a creature an opponent controls would die, instead exile it and put a number of +1/+1 counters equal to that creature's power on this creature."
+}

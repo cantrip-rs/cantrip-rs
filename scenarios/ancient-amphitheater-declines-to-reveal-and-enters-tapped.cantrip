@@ -1,0 +1,19 @@
+# Ancient Amphitheater: "you may reveal a Giant card from your hand. If you don't, this land enters tapped." Bot1 holds
+# Bonecrusher Giant and declines: the Amphitheater enters tapped, and nothing is revealed.
+
+[Bot1 Deck]
+Ancient Amphitheater
+Bonecrusher Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ancient Amphitheater.Play
+Bot1.Decline
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Ancient Amphitheater.Tapped = true
+Bot1.Revealed = (absent)

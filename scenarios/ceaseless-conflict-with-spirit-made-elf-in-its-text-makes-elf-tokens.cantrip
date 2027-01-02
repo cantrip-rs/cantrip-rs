@@ -1,0 +1,39 @@
+# Artificial Evolution makes "Spirit" read "Elf" in Ceaseless Conflict while it is on the stack, so the creature token it makes for
+# Bot1's Memnite is an Elf named Elf Token (CR 612.2a, 612.4), still 3/2 red and white.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Memnite
+Ceaseless Conflict
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ceaseless Conflict.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Ceaseless Conflict)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Elf)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Elf Token; Mox Sapphire
+Bot1.Battlefield.Elf Token.Subtypes = Elf
+Bot1.Battlefield.Elf Token.Power = 3
+Bot1.Battlefield.Elf Token.Colors = Red; White

@@ -1,0 +1,38 @@
+# Feast of Worms ({3}{G}{G}) destroys Bot2's Karakas, a legendary land, so Bot2 sacrifices another land of their choice (CR 701.21a). Bot2
+# makes the choice, among lands only: Memnite is refused, the Swamp is taken and the Island stays. Bot1 loses no land.
+[Bot1 Deck]
+Feast of Worms
+Black Lotus
+Forest x18
+[Bot2 Deck]
+Karakas
+Island
+Memnite
+Swamp x17
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Karakas.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Feast of Worms.Cast(Bot2.Battlefield.Karakas)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Memnite)
+Bot2.Choose(Swamp)
+[Expect]
+Turn = 7
+Bot2.Graveyard = Swamp; Karakas
+Bot2.Battlefield.Island.Tapped = false
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Count = 2

@@ -1,0 +1,30 @@
+# Tangletrap's first mode deals 5 damage: Bot2's Hover Barrier (0/6 flying) survives with exactly 5 marked.
+[Bot1 Deck]
+Tangletrap
+Black Lotus
+Forest x18
+[Bot2 Deck]
+Hover Barrier
+Mox Sapphire
+Mox Pearl
+Island x17
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hover Barrier.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tangletrap.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Hover Barrier)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Battlefield.Hover Barrier.Damage = 5

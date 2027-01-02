@@ -1,0 +1,49 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). In a game of
+# three, at Bot2's upkeep on turn 5 Topplegeist's ability may target only a creature Bot2 controls: Bot3's Memnite and Bot1's
+# own Topplegeist are refused.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x5
+Mox Pearl
+Topplegeist
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Ornithopter
+Island x5
+Island x20
+
+[Bot3 Deck]
+Island x7
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Topplegeist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T5 Bot2.Upkeep]
+! Bot1.Target(Bot3.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Topplegeist)
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T5 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot3.Battlefield.Memnite.Tapped = false

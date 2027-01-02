@@ -1,15 +1,15 @@
 use cantrip_api::*;
-use cantrip_mechanics::{pump, triggers};
+use cantrip_mechanics::{keywords_they_have, pump, triggers};
 use cantrip_oracle as oracle;
 
-/// The core keywords the ability names, in its printed order. Hexproof, protection and partner are read by `keywords_named`, having
-/// variants no one keyword covers.
-const NAMED_KEYWORDS: [Keyword; 11] = [
+/// The keywords the ability names, in its printed order, but protection and partner (`keywords_named`).
+const NAMED_KEYWORDS: [Keyword; 12] = [
     Keyword::Flying,
     Keyword::FirstStrike,
     Keyword::DoubleStrike,
     Keyword::Deathtouch,
     Keyword::Haste,
+    Keyword::Hexproof,
     Keyword::Indestructible,
     Keyword::Lifelink,
     Keyword::Menace,
@@ -28,15 +28,14 @@ fn prints_partner(text: &str) -> bool {
 }
 
 /// How many of the keywords the ability names a creature has. One it has twice, or in several variants (protection from black and from
-/// red), counts once (the ruling), and "hexproof from [quality]" is hexproof (CR 702.11e). Partner does nothing in a game (CR
+/// red, trample and trample over planeswalkers), counts once (the ruling). Partner does nothing in a game (CR
 /// 702.124a), so it is read off the texts the permanent has, unless it has lost its abilities.
 fn keywords_named(g: &dyn Game, creature: ObjectId) -> i32 {
     let chars = g.chars(creature);
-    let core = NAMED_KEYWORDS.iter().filter(|&&keyword| chars.has(keyword)).count() as i32;
-    let hexproof = chars.has(Keyword::Hexproof) || !chars.hexproof_from.is_empty();
+    let named = NAMED_KEYWORDS.iter().filter(|&&keyword| !keywords_they_have::listed_of(&chars, Keywords::of(&[keyword])).is_empty()).count() as i32;
     let partner = !g.lost_all_abilities(creature)
         && g.card_table().texts(g.state(), g.obj(creature)).any(|card| prints_partner(g.card(card).text));
-    core + i32::from(hexproof) + i32::from(chars.has_protection()) + i32::from(partner)
+    named + i32::from(chars.has_protection()) + i32::from(partner)
 }
 
 /// "Until end of turn, each other creature you control gets +1/+1 if it has flying, +1/+1 if it has first strike, and so on ..." (CR

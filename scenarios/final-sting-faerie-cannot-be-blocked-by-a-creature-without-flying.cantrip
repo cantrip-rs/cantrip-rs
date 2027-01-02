@@ -1,0 +1,26 @@
+# Final-Sting Faerie (2/2 flying) attacks on turn 3. Bot2's untapped Memnite has neither flying nor reach and can't block it (CR 702.9b), so Bot2
+# takes 2. As the Faerie entered on turn 1 no creature had been dealt damage and its trigger had no target.
+[Bot1 Deck]
+Final-Sting Faerie
+Black Lotus
+Mox Jet
+Swamp x17
+[Bot2 Deck]
+Memnite
+Forest x19
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Final-Sting Faerie.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Final-Sting Faerie > Bot2)
+! Bot2.Block(Memnite > Final-Sting Faerie)
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Tapped = false

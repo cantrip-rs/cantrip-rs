@@ -1,0 +1,63 @@
+# Isochron Scepter's ability has a copy of Lightning Bolt cast as it resolves, and Bot1 chooses its target then: only what an ability of a
+# Psychic Battle chooses doesn't count. Bot2, with Hill Giant on top, turns the copy to Bot1.
+
+[Variant]
+Bot1: hand 12
+
+[Bot1 Deck]
+Gleemox x9
+Isochron Scepter
+Lightning Bolt
+Psychic Battle
+Island x20
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Psychic Battle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 17
+Bot2.Life = 20

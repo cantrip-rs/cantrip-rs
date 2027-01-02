@@ -1,0 +1,36 @@
+# Charging Cinderhorn: in response to turn 2's trigger Bot2 destroys it with Lightning Bolt. It can get no other counter, and
+# deals damage for the one it last had on the battlefield (CR 113.7a, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Charging Cinderhorn
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Charging Cinderhorn.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Charging Cinderhorn)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Charging Cinderhorn; Black Lotus
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19

@@ -1,0 +1,53 @@
+# Crimson Honor Guard (4/5) is Bot1's commander on the battlefield from turn 1. On turn 5 Bot1 casts Noxious Assault ({3}{G}{G}) with
+# two Forests, Mountain, Mox Ruby and Sol Ring (played on turn 3). Creatures Bot1 controls get +2/+2 until end of turn: 6/7.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Crimson Honor Guard
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Sol Ring
+Forest
+Forest
+Noxious Assault
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Command.Crimson Honor Guard.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Noxious Assault.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Crimson Honor Guard.Power = 6
+Bot1.Battlefield.Crimson Honor Guard.Toughness = 7

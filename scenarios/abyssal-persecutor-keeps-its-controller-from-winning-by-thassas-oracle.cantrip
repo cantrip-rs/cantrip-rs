@@ -1,0 +1,44 @@
+# Abyssal Persecutor ({2}{B}{B}, "You can't win the game"): Bot1 controls it on turn 1 (Black Lotus and Mox Jet). On turn 3 Thassa's Oracle
+# (devotion to blue 2) is cast with Island and Mox Sapphire. Bot1's library holds one card, fewer than X, so the Oracle would win the game for
+# Bot1 - but Bot1 can't win, and the game is still in progress.
+
+[Bot1 Deck]
+Swamp
+Island
+Mox Jet
+Mox Sapphire
+Black Lotus
+Abyssal Persecutor
+Thassa's Oracle
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abyssal Persecutor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thassa's Oracle.Cast
+Bot1.Arrange(Plains | )
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Bot1.Battlefield.Abyssal Persecutor.Power = 6

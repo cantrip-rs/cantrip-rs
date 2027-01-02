@@ -1,0 +1,54 @@
+# Run Wild's "Until end of turn, target creature gains ... '{G}: Regenerate this creature.'" (CR 611.2a, 613.1f): cast in response to Bot2's lethal Shock on turn 4, it gives Grizzly Bears the regeneration ability, which Bot1 activates with a second Forest before the Shock resolves, leaving the Bears tapped with no damage.
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Run Wild
+Forest
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Run Wild.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Grizzly Bears.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2

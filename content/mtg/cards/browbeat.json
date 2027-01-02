@@ -1,0 +1,6 @@
+{
+  "name": "Browbeat",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Any player may have Browbeat deal 5 damage to them. If no one does, target player draws three cards."
+}

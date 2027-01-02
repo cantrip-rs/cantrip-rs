@@ -1,0 +1,34 @@
+# Muse Vortex ({X}{U}{U}, CR 608.2c, 608.2g, 118.9): cast for X = 3 with two Black Lotuses (6 blue, 5 spent). The top three cards of
+# Bot1's library are Lightning Bolt, Memnite and Island: all three are exiled. Bot1 casts the Bolt free at Bot2 (20 -> 17); the Memnite
+# and the Island are not instants or sorceries, so they go to the bottom of the library in a random order. Bot1's library is 11 cards.
+
+[Bot1 Deck]
+Black Lotus x2
+Muse Vortex
+Island x4
+Lightning Bolt
+Memnite
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Muse Vortex.Cast(X: 3)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Count = 11
+Bot1.Hand.Count = 4

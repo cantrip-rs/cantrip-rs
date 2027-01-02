@@ -1,0 +1,72 @@
+# Graaz's creature types are words of its text (CR 612.2). One Artificial Evolution changes Juggernaut to Goblin, so Memnite is a 5/3
+# Construct Goblin and Graaz a Goblin, both of which must still attack; another changes Wall to Bear, so Bot2's Grizzly Bears can't
+# block Memnite and its Wall of Wood can. Bot2 takes Graaz's 7.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Graaz, Unstoppable Juggernaut
+Memnite
+Artificial Evolution
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Graaz, Unstoppable Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Graaz, Unstoppable Juggernaut)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Juggernaut)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Graaz, Unstoppable Juggernaut)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wall)
+Bot1.Modes(Bear)
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Goblin
+? Bot1.Battlefield.Graaz, Unstoppable Juggernaut.Subtypes = Goblin
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Graaz, Unstoppable Juggernaut > Bot2; Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Memnite)
+Bot2.Block(Wall of Wood > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot2.Graveyard = Wall of Wood; Black Lotus

@@ -1,0 +1,32 @@
+# Goblin Cadets with three players: "target opponent gains control of it" is any opponent, not the blocking one. Bot2's Memnite blocks
+# and Bot1 targets Bot3, who gets the Cadets. It has left combat (CR 506.4), so neither it nor the Memnite dies.
+
+[Bot1 Deck]
+Mox Ruby
+Goblin Cadets
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Cadets.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Cadets > Bot2)
+Bot2.Block(Memnite > Goblin Cadets)
+Bot1.Target(Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby
+Bot2.Battlefield = Memnite
+Bot3.Battlefield = Goblin Cadets
+Bot2.Life = 20

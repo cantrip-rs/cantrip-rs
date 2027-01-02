@@ -1,0 +1,11 @@
+{
+  "name": "Angler Turtle",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Turtle",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Hexproof\nCreatures your opponents control attack each combat if able.",
+  "keywords": [
+    "Hexproof"
+  ]
+}

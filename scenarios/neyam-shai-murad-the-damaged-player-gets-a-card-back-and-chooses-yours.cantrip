@@ -1,0 +1,112 @@
+# Neyam Shai Murad ({2}{W}{B}, 3/3), three players: it deals combat damage to Bot2. Shock, no permanent card, and Bot3's Memnite can't be the target; one of Bot2's two Memnites returns to Bot2's hand. Then Bot2 chooses Grizzly Bears rather than Hill
+# Giant from Bot1's graveyard, not Entomb, and it enters under Bot1's control.
+
+[Bot1 Deck]
+Gleemox x4
+Neyam Shai Murad
+Entomb
+Entomb
+Plains x15
+Hill Giant
+Grizzly Bears
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Memnite
+Shock
+Shock
+Island x20
+
+[Bot3 Deck]
+Gleemox x2
+Memnite
+Shock
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Neyam Shai Murad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite#1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Hand.Shock.Cast(Bot3.Battlefield.Memnite)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Hill Giant)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Grizzly Bears)
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Neyam Shai Murad > Bot2)
+[T4 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Graveyard.Shock)
+! Bot1.Target(Bot3.Graveyard.Memnite)
+Bot1.Target(Bot2.Graveyard.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+! Bot2.Choose(Entomb)
+Bot2.Choose(Grizzly Bears)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Shock; Memnite; Shock
+Bot2.Hand.Memnite.Power = 1
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard = Entomb; Entomb; Hill Giant

@@ -1,0 +1,58 @@
+# Azorius Aethermage: "Whenever a permanent is returned to your hand, you may pay {1}. If you do, draw a card" (CR 603.2). Turn 1: Island,
+# then Mox Pearl, Mox Jet and Mox Emerald, Memnite (cast for nothing), and the Aethermage ({1}{W}{U}: Pearl, Island, Emerald). Turn 3: Bot1
+# draws a Forest, plays it, and Unsummon ({U}, off the Island) returns its own Memnite to its hand. Bot1 pays {1} off Mox Pearl and draws.
+# Hand: opening 7 - Island - 3 Moxen - Memnite - Aethermage = Unsummon; turn 3 draw (Forest), land (Forest) and cast (Unsummon) leave none;
+# Memnite returns (1), the draw (2).
+
+[Bot1 Deck]
+Azorius Aethermage
+Unsummon
+Memnite
+Mox Pearl
+Mox Jet
+Mox Emerald
+Island
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Azorius Aethermage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Hand.Count = 2

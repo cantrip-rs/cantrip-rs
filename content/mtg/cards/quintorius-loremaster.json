@@ -1,0 +1,11 @@
+{
+  "name": "Quintorius, Loremaster",
+  "manaCost": "{3}{R}{W}",
+  "type": "Legendary Creature — Elephant Cleric",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Vigilance\nAt the beginning of your end step, exile target noncreature, nonland card from your graveyard. Create a 3/2 red and white Spirit creature token.\n{1}{R}{W}, {T}, Sacrifice a Spirit: Choose target card exiled with Quintorius. You may cast that card this turn without paying its mana cost. If that spell would be put into a graveyard, put it on the bottom of its owner's library instead.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

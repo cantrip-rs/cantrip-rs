@@ -1,0 +1,44 @@
+# Vitality Charm's "Regenerate target Beast" (CR 701.19a) saves Leatherback Baloth from the first Murder and not from the second.
+
+[Bot1 Deck]
+Black Lotus
+Leatherback Baloth
+Mox Emerald
+Vitality Charm
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Murder
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Leatherback Baloth.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Leatherback Baloth)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vitality Charm.Cast
+Bot1.Modes(Regenerate target Beast)
+Bot1.Target(Bot1.Battlefield.Leatherback Baloth)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Leatherback Baloth.Tapped = true
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Leatherback Baloth)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Leatherback Baloth = (absent)

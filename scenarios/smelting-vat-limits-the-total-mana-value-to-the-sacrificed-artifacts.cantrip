@@ -1,0 +1,48 @@
+# Smelting Vat: Mind Stone (mana value 2) is sacrificed. Of the revealed cards Mind Stone and Sol Ring together have mana value 3, which is
+# refused; Mind Stone and Welding Jar have 2 and enter. Ornithopter, an artifact creature card of mana value 0, is refused too.
+
+[Bot1 Deck]
+Gleemox x4
+Smelting Vat
+Mind Stone
+Island
+Island
+Mind Stone
+Sol Ring
+Welding Jar
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Smelting Vat.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Smelting Vat.Activate
+Bot1.Choose(Mind Stone)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mind Stone; Sol Ring)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Mind Stone; Welding Jar)
+
+[Expect]
+Bot1.Graveyard = Mind Stone
+Bot1.Battlefield.Mind Stone.Tapped = false
+Bot1.Battlefield.Welding Jar.Tapped = false
+Bot1.Library.Count = 12

@@ -1,0 +1,11 @@
+{
+  "name": "Traxos, Scourge of Kroog",
+  "manaCost": "{4}",
+  "type": "Legendary Artifact Creature — Dragon Construct",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nTraxos enters tapped and doesn't untap during your untap step.\nWhenever you cast a historic spell, untap Traxos. (Artifacts, legendaries, and Sagas are historic.)",
+  "keywords": [
+    "Trample"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Lurking Deadeye",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, destroy target creature that was dealt damage this turn.",
+  "keywords": [
+    "Flash"
+  ]
+}

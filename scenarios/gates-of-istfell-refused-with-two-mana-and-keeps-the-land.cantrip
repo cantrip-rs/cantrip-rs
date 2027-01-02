@@ -1,0 +1,37 @@
+# Gates of Istfell's {2}{W}{U}{U} ability is refused with only two mana in the pool (CR 118.3, 602.2b): Mox Pearl and Mox Sapphire make
+# two of the five, so the Gates is not sacrificed, the player stays at 20, and the Gates is still on the battlefield, untapped.
+
+[Bot1 Deck]
+Gates of Istfell
+Mox Pearl
+Mox Sapphire
+Forest
+Forest
+Grizzly Bears
+Memnite
+Surrak, Elusive Hunter
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gates of Istfell.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}
+! Bot1.Battlefield.Gates of Istfell.Activate(Ability: {2}{W}{U}{U}; Mana: short)
+? Bot1.Mana = {W}{U}
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Battlefield.Gates of Istfell.Tapped = false
+Bot1.Battlefield.Gates of Istfell.Types = Land

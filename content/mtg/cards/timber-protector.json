@@ -1,0 +1,8 @@
+{
+  "name": "Timber Protector",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Treefolk Warrior",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Other Treefolk creatures you control get +1/+1.\nOther Treefolk and Forests you control have indestructible."
+}

@@ -1,0 +1,38 @@
+# Three Memnites block Boros Reckoner (3/3) and deal 1 each to it at the same time: it triggers once, for all 3 (the ruling), and still does
+# though the damage is lethal. Bot1 chooses Bot2, who goes from 20 to 17.
+
+[Bot1 Deck]
+Gleemox x3
+Boros Reckoner
+Island x20
+
+[Bot2 Deck]
+Memnite x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Boros Reckoner.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Boros Reckoner > Bot2)
+Bot2.Block(Memnite#1 > Boros Reckoner; Memnite#2 > Boros Reckoner; Memnite#3 > Boros Reckoner)
+[T3 Bot1.CombatDamage]
+Bot1.Target(Bot2)
+? Stack.Count = 1
+? Bot1.Graveyard = Boros Reckoner
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17

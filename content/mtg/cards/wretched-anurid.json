@@ -1,0 +1,8 @@
+{
+  "name": "Wretched Anurid",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Frog Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever another creature enters, you lose 1 life."
+}

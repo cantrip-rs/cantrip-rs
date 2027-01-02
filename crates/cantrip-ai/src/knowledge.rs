@@ -13,6 +13,9 @@
 //! what it could then (`Event::PlayerControlled`: a hand is seen by the player controlling its player, CR 724.4), never
 //! what it can now, so a fold record by record and one from scratch agree.
 //!
+//! A restart (CR 728) shuffles every card away: of the hidden zones and of which card is which the seat then knows nothing,
+//! only which cards it has seen each opponent's deck hold. So the fold goes through the games before the present one too.
+//!
 //! The record holds engine ids, for the observation to look objects up by. It is never part of an observation.
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -83,17 +86,13 @@ impl Knowledge {
     /// Folds the records added since the last update; from scratch if the history was cut back or went another way.
     /// Under `CANTRIP_VERIFY` it checks the result against a fold from scratch now and then.
     pub fn update(&mut self, game: &Game) {
-        let log = &game.log;
-        let continues = self.folded <= log.len() && (self.folded == 0 || log.get(self.folded - 1) == self.last.as_ref());
+        let len = game.recorded();
+        let continues = self.folded <= len && (self.folded == 0 || game.recorded_at(self.folded - 1) == self.last.as_ref());
         if !continues {
             *self = Knowledge::new(self.seat);
         }
         let before = self.folded;
-        for record in &log[self.folded..] {
-            self.fold(game, record);
-        }
-        self.folded = log.len();
-        self.last = log.last().copied();
+        self.fold_on(game);
         // A fold from scratch is as long as the history: checked each time the history passes another 256 records. Not
         // in a search's fork (`Game::fork_for_search`): its hidden cards were dealt anew at its root (`rebind_hidden`), and a
         // fold from scratch reads the present state, so it would take a past event to be of the card dealt there since
@@ -127,12 +126,19 @@ impl Knowledge {
 
     fn of_scratch(game: &Game, seat: PlayerId) -> Knowledge {
         let mut k = Knowledge::new(seat);
-        for record in &game.log {
-            k.fold(game, record);
-        }
-        k.folded = game.log.len();
-        k.last = game.log.last().copied();
+        k.fold_on(game);
         k
+    }
+
+    /// Folds every event past `folded`, of the games before a restart first.
+    fn fold_on(&mut self, game: &Game) {
+        for at in self.folded..game.recorded() {
+            let record = game.recorded_at(at).expect("an event recorded");
+            self.folded = at;
+            self.fold(game, record);
+            self.last = Some(*record);
+        }
+        self.folded = game.recorded();
     }
 
     /// Whether the seat knows what this hidden object is, and if so whether it knows its place in its library.
@@ -190,12 +196,14 @@ impl Knowledge {
                 // were put (CR 701.24g): what was known of where they are still is. Those are the move's records before
                 // this one.
                 let at = |back: u32| (record.serial as usize).checked_sub(back as usize);
-                let moved = with_move.and_then(at).and_then(|at| game.log.get(at..record.serial as usize)).unwrap_or(&[]);
+                // A record's serial is its place in its own game's history.
+                let place = self.folded - record.serial as usize;
+                let moved: Vec<&Record> = with_move.and_then(at).map_or(Vec::new(), |at| (at..record.serial as usize).filter_map(|i| game.recorded_at(place + i)).collect());
                 let kept = |id: ObjectId| {
                     moved.iter().any(|r| matches!(r.event, Event::ZoneChange { new, to, shuffled_in: false, .. } if new == id && to == library))
                 };
                 for (&id, placed) in self.known.iter_mut() {
-                    if *placed && s.obj(id).zone == library && !kept(id) {
+                    if *placed && s.zone_as_it_ended(id) == library && !kept(id) {
                         *placed = false;
                     }
                 }
@@ -209,6 +217,13 @@ impl Knowledge {
                     *placed = false;
                 }
             }
+            Event::GameRestarted { .. } => {
+                self.known.clear();
+                self.traced.clear();
+                self.controllers.clear();
+                // Any card it sees from here may be one it saw in the game before.
+                self.floating.clone_from(&self.seen);
+            }
             Event::PlayerControlled { player, controller } if controller == player => {
                 self.controllers.remove(&player);
             }
@@ -221,7 +236,7 @@ impl Knowledge {
 
     /// The seat was shown this card: it knows it where it is hidden, and has seen it.
     fn learn(&mut self, game: &Game, id: ObjectId) {
-        let zone = game.state.obj(id).zone;
+        let zone = game.state.zone_as_it_ended(id);
         if !self.looks_into(zone) && zone.kind().is_hidden() {
             self.known.insert(id, zone.is(ZoneKind::Library));
         }
@@ -258,12 +273,12 @@ impl Knowledge {
         if sees_new {
             // It sees what left: that is the one of that name it knew of there, if it knew of one.
             if stored.is_none() {
-                let other = self.known.iter().find(|&(&id, &placed)| !placed && s.obj(id).zone == from && front(game, s.obj(id).card) == card).map(|(&id, _)| id);
+                let other = self.known.iter().find(|&(&id, &placed)| !placed && s.zone_as_it_ended(id) == from && front(game, s.obj(id).card) == card).map(|(&id, _)| id);
                 if let Some(id) = other {
                     self.known.remove(&id);
                 }
             }
-            let other = (!traced).then(|| self.traced.iter().copied().find(|&id| s.obj(id).zone == from && front(game, s.obj(id).card) == card)).flatten();
+            let other = (!traced).then(|| self.traced.iter().copied().find(|&id| s.zone_as_it_ended(id) == from && front(game, s.obj(id).card) == card)).flatten();
             match other {
                 Some(id) => {
                     self.traced.remove(&id);
@@ -276,11 +291,11 @@ impl Knowledge {
             }
         } else {
             // Any of those it knew of there may be the one that left.
-            let lost: Vec<ObjectId> = self.known.iter().filter(|&(&id, &placed)| !placed && s.obj(id).zone == from).map(|(&id, _)| id).collect();
+            let lost: Vec<ObjectId> = self.known.iter().filter(|&(&id, &placed)| !placed && s.zone_as_it_ended(id) == from).map(|(&id, _)| id).collect();
             for id in lost {
                 self.known.remove(&id);
             }
-            let lost: Vec<ObjectId> = self.traced.iter().copied().filter(|&id| s.obj(id).zone == from && self.known.get(&id) != Some(&true)).collect();
+            let lost: Vec<ObjectId> = self.traced.iter().copied().filter(|&id| s.zone_as_it_ended(id) == from && self.known.get(&id) != Some(&true)).collect();
             for id in lost.into_iter().chain(traced.then_some(old)) {
                 self.traced.remove(&id);
                 let o = s.obj(id);

@@ -1,0 +1,69 @@
+# Lurking Deadeye (CR 514.2): damage wears off at cleanup, so Bot2's Hill Giant, Shocked on turn 3, is undamaged on turn 4. Bot1 flashes Lurking Deadeye in during
+# Bot2's turn: its enters trigger has no legal target (no creature was dealt damage this turn), so nothing is destroyed.
+
+[Bot1 Deck]
+Lurking Deadeye
+Shock
+Mountain
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Memnite
+Hill Giant
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lurking Deadeye.Cast
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot2.Battlefield.Count = 7
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Shock
+Stack.Count = 0

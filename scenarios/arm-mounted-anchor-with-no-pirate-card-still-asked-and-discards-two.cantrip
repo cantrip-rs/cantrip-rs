@@ -1,0 +1,59 @@
+# Arm-Mounted Anchor: "Draw two cards. Then discard two cards unless you discard a Pirate card." The same hit as the Pirate scenario, but the two
+# cards drawn are an Island and a Plains, with no Pirate card anywhere in hand. The choice is still offered (CR 400.2: offered only with
+# a Pirate in hand it would tell the other seats one is there), and taking the Pirate option with none to give discards two cards.
+# Bot1 keeps a Forest and a Plains.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Arm-Mounted Anchor
+Grizzly Bears
+Forest
+Forest
+Forest
+Plains
+Island
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arm-Mounted Anchor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Arm-Mounted Anchor.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard a Pirate card)
+Bot1.Choose(Island; Plains)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Plains; Island
+Bot2.Life = 16
+Bot1.Hand.Count = 2

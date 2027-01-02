@@ -1,0 +1,6 @@
+{
+  "name": "Vastwood Surge",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nSearch your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. If this spell was kicked, put two +1/+1 counters on each creature you control."
+}

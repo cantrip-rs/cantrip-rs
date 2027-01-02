@@ -1,0 +1,69 @@
+# Djinn of Wishes: "{2}{U}{U}, Remove a wish counter from this creature: Reveal the top card of your library. You may play that card
+# without paying its mana cost. If you don't, exile it." Turn 1 Bot1 casts Djinn of Wishes for {3}{U}{U} with Black Lotus (blue)
+# and the Moxen. On turn 3 the draw is the Island (8th card), Bot1 plays an Island, and with Mox Sapphire, Mox Pearl, Mox Jet and the
+# Island (UU plus two) the ability is activated. The 9th card, Chromatic Lantern (mana value 3), is revealed and cast for nothing
+# (CR 608.2g, 118.9), so it lands on the battlefield untapped and nothing is exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Djinn of Wishes
+Island
+Island
+Island
+Chromatic Lantern
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Djinn of Wishes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Djinn of Wishes.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Chromatic Lantern
+Bot1.Accept
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chromatic Lantern.Tapped = false
+Bot1.Battlefield.Djinn of Wishes.Power = 4
+Bot1.Battlefield.Djinn of Wishes.Toughness = 4
+Bot1.Hand.Count = 1

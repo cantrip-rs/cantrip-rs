@@ -1,0 +1,85 @@
+# Angel of Glory's Rise ({5}{W}{W}): "exile all Zombies, then return all Human creature cards from your graveyard to the battlefield." Both players' Walking
+# Corpses are exiled. Elite Vanguard and Glory Seeker return to Bot1; Grizzly Bears and the Elite Vanguard in Bot2's graveyard don't.
+
+[Bot1 Deck]
+Gleemox x4
+Buried Alive
+Angel of Glory's Rise
+Walking Corpse
+Black Lotus
+Plains x15
+Elite Vanguard
+Glory Seeker
+Grizzly Bears
+
+[Bot2 Deck]
+Gleemox x3
+Walking Corpse
+Elite Vanguard
+Shock
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Elite Vanguard; Glory Seeker; Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Elite Vanguard)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Angel of Glory's Rise.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Battlefield.Angel of Glory's Rise.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Walking Corpse; Walking Corpse
+Bot1.Battlefield.Elite Vanguard.Tapped = false
+Bot1.Battlefield.Glory Seeker.Power = 2
+Bot1.Graveyard = Black Lotus; Buried Alive; Grizzly Bears
+Bot2.Graveyard = Elite Vanguard; Shock

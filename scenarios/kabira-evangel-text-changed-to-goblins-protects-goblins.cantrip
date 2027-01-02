@@ -1,0 +1,57 @@
+# Artificial Evolution makes Kabira Evangel's "Ally" read "Goblin" (CR 612): a Goblin entering under its controller triggers it,
+# and the Goblins, the Evangel now one of them, gain the protection; the Ally Envoy gains none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Kabira Evangel
+Artificial Evolution
+Expedition Envoy
+Raging Goblin
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kabira Evangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kabira Evangel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ally)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Expedition Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Colors(Black)
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.ProtectionFrom = Black
+Bot1.Battlefield.Kabira Evangel.ProtectionFrom = Black
+Bot1.Battlefield.Expedition Envoy.ProtectionFrom = (absent)

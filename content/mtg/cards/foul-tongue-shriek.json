@@ -1,0 +1,6 @@
+{
+  "name": "Foul-Tongue Shriek",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Target opponent loses 1 life for each attacking creature you control. You gain that much life."
+}

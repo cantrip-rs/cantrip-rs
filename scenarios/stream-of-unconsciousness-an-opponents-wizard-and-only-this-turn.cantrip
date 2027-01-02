@@ -1,0 +1,33 @@
+# The only Wizard is Bot2's Prodigal Sorcerer (1/1), the target: it is a -3/1 this turn and Bot1 draws nothing (6 cards). Next turn
+# it is a 1/1 again.
+
+[Bot1 Deck]
+Gleemox
+Stream of Unconsciousness
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Stream of Unconsciousness.Cast(Bot2.Battlefield.Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Prodigal Sorcerer.Power = -3
+? Bot2.Battlefield.Prodigal Sorcerer.Toughness = 1
+? Bot1.Hand.Count = 6
+? Turn = 3
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Prodigal Sorcerer.Power = 1
+
+[Expect]
+Turn = 4

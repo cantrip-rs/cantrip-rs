@@ -1,0 +1,52 @@
+# Fungal Rebirth: "If a creature died this turn" counts any player's creature. Bot1's Memnite died on turn 2. On turn 3 the only creature
+# to die is Bot2's Memnite, and Fungal Rebirth returns Bot1's Memnite and makes the two Saprolings.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Fungal Rebirth
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fungal Rebirth.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Mox Pearl; Mox Ruby; Mox Sapphire; Saproling Token; Saproling Token
+Bot1.Graveyard = Fungal Rebirth; Lightning Bolt

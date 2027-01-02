@@ -1,0 +1,53 @@
+# Stalwart Pathlighter ({2}{W}, 3/1 vigilance): "At the beginning of combat on your turn, if you control three or more
+# creatures with different powers, creatures you control gain indestructible until end of turn" (coven). Bot1 has
+# Llanowar Elves (1), Grizzly Bears (2) and the Pathlighter (3) by the first combat, so each creature has indestructible
+# in the second main phase; the Bears and Elves have no keyword otherwise.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Llanowar Elves
+Grizzly Bears
+Stalwart Pathlighter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stalwart Pathlighter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Llanowar Elves.Keywords = Indestructible
+? Bot1.Battlefield.Grizzly Bears.Keywords = Indestructible
+
+[Expect]
+Bot1.Battlefield.Stalwart Pathlighter.Power = 3
+Bot1.Battlefield.Stalwart Pathlighter.Keywords = Indestructible; Vigilance

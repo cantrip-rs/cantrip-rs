@@ -1,0 +1,56 @@
+# Living Lore (CR 510.2, 603.2c): a 3/3 with Divination exiled, it is blocked by two Ornithopters and deals 2 damage to one and 1 to the other at
+# the same time. That is one time it deals combat damage, so one trigger goes on the stack and Bot1 is asked once.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Divination
+Living Lore
+Island x15
+
+[Bot2 Deck]
+Ornithopter x2
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Living Lore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+[T5 Bot1.Main1]
+Bot1.Attack(Living Lore > Bot2)
+Bot2.Block(Ornithopter#1 > Living Lore; Ornithopter#2 > Living Lore)
+Bot1.AssignDamage(Living Lore > Ornithopter#1: 2; Living Lore > Ornithopter#2: 1)
+[T5 Bot1.CombatDamage]
+? Stack = Living Lore
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Living Lore.Power = 3
+Exile = Divination

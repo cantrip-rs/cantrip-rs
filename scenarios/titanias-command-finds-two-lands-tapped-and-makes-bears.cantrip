@@ -1,0 +1,36 @@
+# Titania's Command, second and third modes: two lands (a Forest and a Darksteel Citadel) from the library enter tapped, and two
+# 2/2 Bears are made. Nobody gains life.
+
+[Bot1 Deck]
+Titania's Command
+Black Lotus
+Black Lotus
+Mox Emerald
+Island
+Island
+Island
+Forest
+Darksteel Citadel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Titania's Command.Cast
+Bot1.Modes(2; 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest; Darksteel Citadel)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Darksteel Citadel.Tapped = true
+Bot1.Battlefield.Bear Token#1.Power = 2
+Bot1.Battlefield.Count = 4
+Bot1.Shuffles = 1

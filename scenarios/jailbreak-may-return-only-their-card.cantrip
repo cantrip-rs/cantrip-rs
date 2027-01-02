@@ -1,0 +1,39 @@
+# "Up to one": Bot1 targets nothing of its own.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Buried Alive
+Jailbreak
+Mox Sapphire
+Tome Scour
+Island
+Giant Spider
+Island x12
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Giant Spider)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jailbreak.Cast(Bot2.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire
+Bot2.Battlefield = Hill Giant
+Bot1.Graveyard.Giant Spider.Power = 2

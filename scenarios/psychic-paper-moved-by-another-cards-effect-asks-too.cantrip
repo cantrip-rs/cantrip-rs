@@ -1,0 +1,38 @@
+# Balan's ability attaches it, no equip ability: a name and a creature type are chosen all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Balan, Wandering Knight
+Psychic Paper
+Mox Pearl
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Balan, Wandering Knight.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Psychic Paper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Balan, Wandering Knight.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Grizzly Bears)
+Bot1.Modes(Merfolk)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Subtypes = Merfolk
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Psychic Paper.AttachedTo = Grizzly Bears

@@ -1,0 +1,55 @@
+# Drove of Elves ({3}{G}): power and toughness are each the number of green permanents you control (CR 604.3, 613.4a). Cast alone on
+# turn 7 with four Forests (colourless lands), it counts only itself: 1/1. It is hexproof (CR 702.11): on turn 8 Bot2's Lightning Bolt
+# can't target it (CR 115.4), so the Bolt is refused.
+
+[Bot1 Deck]
+Drove of Elves
+Forest x6
+Forest x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Drove of Elves.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Drove of Elves)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Drove of Elves = (absent)
+Bot1.Battlefield.Drove of Elves.Power = 1
+Bot1.Battlefield.Drove of Elves.Toughness = 1
+Bot1.Battlefield.Count = 5
+Bot2.Life = 20

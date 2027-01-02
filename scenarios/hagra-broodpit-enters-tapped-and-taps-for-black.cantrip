@@ -1,0 +1,19 @@
+# Hagra Broodpit, the back face of Hagra Mauling, is played as a land (CR 712.12), enters tapped and adds {B} on a later turn.
+
+[Bot1 Deck]
+Hagra Mauling
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hagra Mauling.Play
+? Bot1.Battlefield.Hagra Broodpit.Tapped = true
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Hagra Broodpit.Tapped = false
+Bot1.Battlefield.Hagra Broodpit.Activate
+
+[Expect]
+Bot1.Mana = {B}
+Bot1.Battlefield.Hagra Broodpit.Tapped = true

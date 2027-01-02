@@ -1,0 +1,49 @@
+# Thraben Foulbloods (3/2 printed, {2}{B}) with four card types in Bot1's graveyard: +1/+1 and menace, 4/3 menace.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Swamp
+Swamp
+Thraben Foulbloods
+Swamp
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thraben Foulbloods.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thraben Foulbloods.Power = 4
+Bot1.Battlefield.Thraben Foulbloods.Toughness = 3
+Bot1.Battlefield.Thraben Foulbloods.Keywords = Menace
+Bot1.Graveyard.Count = 6

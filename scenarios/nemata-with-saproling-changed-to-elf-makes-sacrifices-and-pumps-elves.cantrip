@@ -1,0 +1,51 @@
+# Artificial Evolution makes Nemata's Saproling read Elf (CR 612.2): it makes an Elf token, Devoted Hero can be sacrificed
+# as an Elf, and the token, an Elf, gets +1/+1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Nemata, Grove Guardian
+Artificial Evolution
+Devoted Hero
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nemata, Grove Guardian.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Nemata, Grove Guardian)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Saproling)
+Bot1.Modes(Elf)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Devoted Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Nemata, Grove Guardian.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nemata, Grove Guardian.Activate(Ability: #2)
+Bot1.Choose(Devoted Hero)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elf Token.Power = 2
+Bot1.Graveyard.Count = 5

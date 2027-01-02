@@ -1,0 +1,50 @@
+# Grisly Ritual {5}{B} sorcery: "Destroy target creature or planeswalker. Create two Blood tokens." Two Black Lotuses make six
+# mana (BBB and BBB), which pays the cost exactly. Bot2's Memnite (cost {0}) is the target; it is destroyed, and the two Blood
+# tokens are made together. The Lotuses are sacrificed to pay, so the battlefield is Swamp plus two Blood tokens.
+
+[Bot1 Deck]
+Grisly Ritual
+Black Lotus
+Black Lotus
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}
+Bot1.Hand.Grisly Ritual.Cast(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Swamp; Blood Token; Blood Token
+Bot1.Battlefield.Blood Token#1.Tapped = false
+Bot1.Battlefield.Blood Token#2.Tapped = false
+Bot2.Battlefield = Plains
+Bot2.Graveyard = Memnite
+? Stack.Count = 0

@@ -1,0 +1,34 @@
+# Lava Blister destroys Bot2's Rishadan Port unless Bot2 has Lava Blister deal 6 damage to them. Bot2 declines, so the Port is
+# destroyed (CR 701.8a). Bot2 is asked as the spell resolves, and the Port is destroyed by the other choice (CR 608.2d).
+
+[Bot1 Deck]
+Lava Blister
+Mountain
+Swamp
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Rishadan Port
+Swamp
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Rishadan Port.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Lava Blister.Cast(Bot2.Battlefield.Rishadan Port)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Bot2.Graveyard = Rishadan Port
+Bot2.Life = 20
+Bot1.Graveyard = Lava Blister

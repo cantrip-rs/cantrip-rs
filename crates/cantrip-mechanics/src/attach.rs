@@ -2,7 +2,7 @@
 
 use cantrip_api::{select as api_select, *};
 
-use crate::{choose, select, targets};
+use crate::{choose, library, select, targets};
 
 /// "That player attaches this Aura to a land of their choice" (Steam Vines, `count` exactly one) and "That land's controller may
 /// attach this Aura to a land of their choice" (Kudzu, `count` up to one): `player` chooses among the lands on the battlefield
@@ -154,6 +154,20 @@ pub const fn equip_quality(mana: ManaCost, creature: &'static [TargetSpec], text
     ability(Cost::mana(mana), attach_to_target, text).sorcery_speed().targets(creature).equip()
 }
 
+/// Equip planeswalker [cost], a variant of equip (CR 702.6e): "[Cost]: Attach this permanent to target planeswalker you control as though
+/// that planeswalker were a creature. Activate only as a sorcery." (Luxior, Giada's Gift's ruling). One that is still no creature
+/// once it is attached loses it as a state-based action (CR 704.5n).
+pub const fn equip_planeswalker(mana: ManaCost, text: &'static str) -> AbilityDef {
+    ability(Cost::mana(mana), attach_to_target_as_though_a_creature, text).sorcery_speed().targets(&[targets::PLANESWALKER_YOU_CONTROL]).equip()
+}
+
+fn attach_to_target_as_though_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(planeswalker) = targets::object(g, item, 0) {
+        g.attach_as_though_to_a_creature(item.object, planeswalker);
+    }
+    Ok(())
+}
+
 /// "Equip abilities you activate that target this creature cost {N} less to activate" (CR 601.2f, 602.2b): a static
 /// ability of the creature, read with the targets announced for the equip ability (the total cost is determined after
 /// them, CR 601.2c), taking off generic mana only (CR 118.7a: an equip cost of {G} is not reduced) and never below
@@ -244,6 +258,27 @@ pub fn may_attach_an_equipment_you_control_to(g: &mut dyn Game, player: PlayerId
     let chosen = choose::select(g, player, source, Purpose::Attach, equipment, select::cards(select::up_to(1)).called("Equipment"))?;
     if let Some(&equipment) = chosen.first() {
         g.attach(equipment, creature);
+    }
+    Ok(())
+}
+
+/// "If an Equipment is put onto the battlefield this way, you may attach it to a creature you control" (CR 701.3a, 608.2d): of
+/// `entered`, the permanent just put there, if it is an Equipment still on the battlefield. `player` chooses up to one creature it
+/// can be attached to among those they control, not targeting; with none, nobody is asked. Equipment is the word of `source`'s text
+/// (CR 612.2). Armored Skyhunter and Vault 101: Birthday Party print it.
+pub fn may_attach_entered_equipment_to_a_creature(g: &mut dyn Game, player: PlayerId, source: ObjectId, entered: ObjectId) -> Result<(), Suspend> {
+    let equipment = g.words(source).subtype(Subtype::Equipment);
+    if !g.is_on_battlefield(entered) || !g.chars(entered).has_subtype(equipment) {
+        return Ok(());
+    }
+    let hosts: Vec<ObjectId> =
+        g.permanents_of(player).into_iter().filter(|&id| g.chars(id).is(CardType::Creature) && g.can_attach(entered, id)).collect();
+    if hosts.is_empty() {
+        return Ok(());
+    }
+    let rule = select::cards(select::up_to(1)).called("creature");
+    if let Some(&host) = choose::select(g, player, source, Purpose::Attach, hosts, rule)?.first() {
+        g.attach(entered, host);
     }
     Ok(())
 }
@@ -345,11 +380,69 @@ pub(crate) fn attachments_of<'a>(q: &'a dyn Query, permanent: ObjectId) -> impl 
 
 /// "All Auras attached to [it]" (CR 303.4, 205.3h), through the layers, whoever controls them: those permanents on the battlefield
 /// that are Auras and attached to `permanent`, a creature with bestow that is an Aura now among them. "Aura" is read through the
-/// words of `source`, the spell or ability that says it (CR 612.1). Silence the Believers and Tawnos's Coffin exile them with the
-/// creature, Gauntlets of Chaos destroys them.
+/// words of `source`, the spell or ability that says it (CR 612.1). Silence the Believers and `exile_with_its_auras` exile
+/// them with the creature, Gauntlets of Chaos destroys them.
 pub fn auras_attached_to(q: &dyn Query, source: ObjectId, permanent: ObjectId) -> Vec<ObjectId> {
     let aura = q.words(source).subtype(Subtype::Aura);
     attachments_of(q, permanent).filter(|&id| q.chars(id).has_subtype(aura)).collect()
+}
+
+/// "Exile [a creature] and all Auras attached to it" for an effect that returns them later (CR 406.2, 101.4): the creature and every
+/// Aura attached to it, whoever controls it, are exiled together. Gives back what a delayed ability is to carry
+/// (`return_exiled_with_its_auras`): the creature as it was, whose card or cards in exile it finds then, then the Aura cards that
+/// reached exile, every card of a merged Aura among them. Tawnos's Coffin and Flickerform print it.
+pub fn exile_with_its_auras(g: &mut dyn Game, source: ObjectId, creature: ObjectId) -> Vec<ObjectId> {
+    let auras = auras_attached_to(g, source, creature);
+    let mut exiling = vec![creature];
+    exiling.extend(&auras);
+    g.exile_all(&exiling);
+    let mut carried = vec![creature];
+    carried.extend(auras.iter().flat_map(|&a| g.found_all_after_move(a)).filter(|&card| library::is_still_exiled(g, card)));
+    carried
+}
+
+/// "Return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the
+/// battlefield under their owners' control attached to that creature", of what `exile_with_its_auras` gave the delayed ability to
+/// carry. The creature's card, if it is still in exile (CR 603.7c, 400.7) - every card of a merged creature, each the same way (CR
+/// 731.3c); a token has ceased to exist (CR 111.7) - enters `tapped` or not with the counters `with`, whatever it is now. Only if
+/// one did, the other exiled cards still in exile follow under their owners' control, all at once, each attached to it. With several
+/// returned permanents an Aura could enchant, its controller chooses which (CR 303.4d), each owner as theirs enters, the active
+/// player first (CR 101.4, 101.4b). One no returned permanent can hold is named one anyway and the move decides: an Aura stays
+/// exiled (CR 303.4i), and anything else - a bestowed creature, which is no Aura in exile (CR 400.7, 702.103b) - enters unattached
+/// (CR 303.4h).
+pub fn return_exiled_with_its_auras(g: &mut dyn Game, item: &StackItem, tapped: bool, with: &[(CounterKind, i32)]) -> Result<(), Suspend> {
+    let carried = g.event_objects(item).to_vec();
+    let Some((&creature, auras)) = carried.split_first() else { return Ok(()) };
+    let cards: Vec<(ObjectId, PlayerId, bool)> = g
+        .found_all_after_move(creature)
+        .into_iter()
+        .filter(|&card| library::is_still_exiled(g, card))
+        .map(|card| (card, g.obj(card).owner, tapped))
+        .collect();
+    let returned = g.put_all_onto_battlefield_with_counters(&cards, with)?;
+    let hosts: Vec<ObjectId> = returned.into_iter().filter(|&p| g.is_on_battlefield(p)).collect();
+    if hosts.is_empty() {
+        return Ok(());
+    }
+    g.end_sentence();
+    let apnap: Vec<PlayerId> = g.state().apnap().collect();
+    let mut others = library::still_exiled(g, auras);
+    others.sort_by_key(|&card| apnap.iter().position(|&p| p == g.obj(card).owner));
+    let mut attaching = Vec::new();
+    // Each owner chooses in turn knowing what those before chose (CR 101.4b), and the Auras enter together.
+    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| {
+        for &card in &others {
+            let owner = g.obj(card).owner;
+            let able: Vec<ObjectId> = hosts.iter().copied().filter(|&h| g.could_enter_attached(card, owner, h)).collect();
+            // The one it may be attached to, its owner's pick of several, or - none being possible - any one for the move to judge.
+            let chosen =
+                if able.len() > 1 { choose::select(g, owner, card, Purpose::Attach, able, select::cards(select::exactly(1)))? } else { able };
+            attaching.push((card, owner, chosen.first().copied().unwrap_or(hosts[0])));
+        }
+        Ok(())
+    })?;
+    g.put_all_onto_battlefield_attached(&attaching)?;
+    Ok(())
 }
 
 /// The Equipment attached to `permanent` as an ability about it asks when it resolves (CR 608.2h, 113.7a): those attached now
@@ -364,7 +457,23 @@ pub fn equipment_last_attached_to(q: &dyn Query, permanent: ObjectId) -> Vec<Obj
     let unattached = q.history().select(EventQuery::kind(EventMask::UNATTACHED).object(permanent));
     unattached
         .filter_map(|r| match r.event {
-            Event::Unattached { attachment, from, equipped_left: true } if from == permanent => Some(attachment),
+            Event::Unattached { attachment, from, equipped_left: true, .. } if from == permanent => Some(attachment),
+            _ => None,
+        })
+        .collect()
+}
+
+/// `equipment_last_attached_to` of the Auras and Equipment attached to `permanent` (CR 301.5, 303.4, 608.2h), each once, whoever
+/// controls it (`Event::Unattached::enchanted_left` tells of the Auras). Wyleth, Soul of Steel and Animal Friend count them.
+pub fn auras_and_equipment_last_attached_to(q: &dyn Query, permanent: ObjectId) -> Vec<ObjectId> {
+    if is_live(q, permanent) {
+        let counts = |id: &ObjectId| q.chars(*id).has_subtype(Subtype::Aura) || q.chars(*id).has_subtype(Subtype::Equipment);
+        return attachments_of(q, permanent).filter(counts).collect();
+    }
+    let unattached = q.history().select(EventQuery::kind(EventMask::UNATTACHED).object(permanent));
+    unattached
+        .filter_map(|r| match r.event {
+            Event::Unattached { attachment, from, equipped_left, enchanted_left } if from == permanent && (equipped_left || enchanted_left) => Some(attachment),
             _ => None,
         })
         .collect()
@@ -393,6 +502,15 @@ pub fn auras_and_equipment_attached_to(view: &dyn LayerQuery, host: ObjectId) ->
         .iter()
         .filter(|&&id| view.state().obj(id).attached_to == Some(host) && (view.chars(id).has_subtype(Subtype::Aura) || view.chars(id).has_subtype(Subtype::Equipment)))
         .count()
+}
+
+/// "+P/+T for each Aura and Equipment attached to [this creature]" (CR 613.4c, layer 7c), as a `Layer::PtModify` static on the host: the
+/// count is `auras_and_equipment_attached_to`, worked out through the layers, so it follows each attach and each one that leaves. Kellan,
+/// the Fae-Blooded (+1/+0 to the others) and Heavenly Blademaster (+1/+1) print it.
+pub fn plus_pt_per_auras_and_equipment_attached_to<const P: i32, const T: i32>(view: &dyn LayerQuery, host: ObjectId, chars: &mut Chars) {
+    let n = auras_and_equipment_attached_to(view, host) as i32;
+    chars.power = chars.power.map(|v| v + P * n);
+    chars.toughness = chars.toughness.map(|v| v + T * n);
 }
 
 /// The Equipment attached to `host` (CR 301.5), counted as the layers are worked out: every permanent on the battlefield attached to it
@@ -794,7 +912,7 @@ fn living_weapon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// effect made more than one creature token of it, the ability's controller chooses which (Field-Tested Frying Pan's 2023-06-16
 /// ruling): two alike under Doubling Season, or Chatterfang's Squirrel, to which all the effect says of the token applies too
 /// (its 2021-06-18 ruling). None when the Equipment has left the battlefield or no creature token is there (CR 701.3b, 301.5c).
-/// Cori-Steel Cutter may attach to it, and Grip of Phyresis attaches the Equipment it targets; an Equipment that attaches itself
+/// Cori-Steel Cutter may attach to it, Grip of Phyresis attaches the Equipment it targets, and Ajani's Chosen may attach an Aura; an Equipment that attaches itself
 /// without a choice calls `attach_this_to_the_token`.
 pub fn the_token_to_equip(g: &mut dyn Game, item: &StackItem, equipment: ObjectId, made: &[ObjectId]) -> Result<Option<ObjectId>, Suspend> {
     if !targets::permanent(g, equipment) {

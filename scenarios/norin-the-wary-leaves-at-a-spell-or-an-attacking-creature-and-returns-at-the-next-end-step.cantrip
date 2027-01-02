@@ -1,0 +1,53 @@
+# Norin is exiled by a player's spell and returns at the next end step; attacking, it is exiled by its own attack (the ruling),
+# and each attacking creature triggers it: two attackers, two triggers.
+
+[Bot1 Deck]
+Mox Ruby
+Norin the Wary
+Memnite
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Norin the Wary.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Exile = Norin the Wary
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Battlefield.Norin the Wary.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Norin the Wary
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Norin the Wary.Tapped = false
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Norin the Wary > Bot2; Memnite > Bot2)
+Bot1.Triggers(Norin the Wary; Norin the Wary)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Norin the Wary
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Norin the Wary.Tapped = false

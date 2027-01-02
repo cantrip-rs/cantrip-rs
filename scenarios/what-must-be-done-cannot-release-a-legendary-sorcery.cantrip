@@ -1,0 +1,51 @@
+# What Must Be Done (CR 700.6, 110.4a): Urza's Ruinous Blast is legendary, so it is historic, but a sorcery card is no permanent card and
+# Release Juno can't target it. The Mox Jet beside it in the graveyard can be returned.
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+What Must Be Done
+What Must Be Done
+Black Lotus
+Urza's Ruinous Blast
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Urza's Ruinous Blast)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.What Must Be Done.Cast
+Bot1.Modes(Let the World Burn)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.What Must Be Done.Cast
+Bot1.Modes(Release Juno)
+! Bot1.Target(Bot1.Graveyard.Urza's Ruinous Blast)
+Bot1.Target(Bot1.Graveyard.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Mox Jet

@@ -1,0 +1,11 @@
+{
+  "name": "Merfolk Windrobber",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, that player mills a card. (They put the top card of their library into their graveyard.)\nSacrifice this creature: Draw a card. Activate only if an opponent has eight or more cards in their graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}

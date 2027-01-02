@@ -1,0 +1,32 @@
+# Barbflare Gremlin (tapped after it attacks): Bot1 taps its Forest in the second main phase. The trigger adds one {G}, the mana the
+# Forest produced, and the Forest deals 1 damage to Bot1 (20 to 19). Bot2 takes the 3 from the attack (20 to 17).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Barbflare Gremlin
+Forest
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbflare Gremlin.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main1]
+Bot1.Attack(Barbflare Gremlin > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 17
+Bot1.Battlefield.Barbflare Gremlin.Tapped = true

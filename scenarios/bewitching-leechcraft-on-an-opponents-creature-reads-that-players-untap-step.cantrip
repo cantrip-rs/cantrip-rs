@@ -1,0 +1,47 @@
+# "Your untap step" is the enchanted creature's controller's, who has the ability (CR 109.5). Bot1 puts Leechcraft on Bot2's
+# Memnite, which has no counter: it stays tapped in Bot2's untap steps, and Bot1's untap step does nothing to it. Bot2's
+# Ornithopter beside it, tapped by Twiddle, untaps as usual.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Bewitching Leechcraft
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bewitching Leechcraft.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twiddle.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = false
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true

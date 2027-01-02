@@ -1,0 +1,6 @@
+{
+  "name": "Call the Bloodline",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "{1}, Discard a card: Create a 1/1 black Vampire Knight creature token with lifelink. Activate only once each turn."
+}

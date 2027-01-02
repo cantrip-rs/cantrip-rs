@@ -1,0 +1,49 @@
+# Flickering Ward: white is chosen, so the enchanted Grizzly Bears has protection from white and the white Ward stays (CR
+# 702.16n), while a second white Aura (Holy Strength) on the creature is put into the graveyard (the ruling). Its {W} ability
+# returns it to hand, and the protection ends.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Plains
+Grizzly Bears
+Holy Strength
+Flickering Ward
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Holy Strength.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Flickering Ward.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.ProtectionFrom = White
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Holy Strength = (absent)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Flickering Ward.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Flickering Ward.Colors = White
+Bot1.Battlefield.Flickering Ward = (absent)
+Bot1.Battlefield.Grizzly Bears.ProtectionFrom = (absent)

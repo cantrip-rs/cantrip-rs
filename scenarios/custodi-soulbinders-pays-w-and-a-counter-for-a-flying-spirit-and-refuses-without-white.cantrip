@@ -1,0 +1,57 @@
+# Custodi Soulbinders: "{2}{W}, Remove a +1/+1 counter from this creature: Create a 1/1 white Spirit creature token with flying."
+# Turn 3 Bot1 casts Custodi (three counters: Bot2's three Ornithopters are the other creatures) with the Lotus's WWW and a Plains, and
+# leaves the second Plains in hand so no white source is untapped. Three Moxen give blue, black and green: the ability is refused for want
+# of white. Then the second Plains is played and paid: the Spirit token is made and the creature drops to 2 counters (2/2).
+
+[Bot1 Deck]
+Plains
+Plains
+Black Lotus
+Custodi Soulbinders
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Custodi Soulbinders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Custodi Soulbinders.Activate(Ability: Spirit; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Custodi Soulbinders.Activate(Ability: Spirit; Spend: U, B)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Custodi Soulbinders.Power = 2
+Bot1.Battlefield.Custodi Soulbinders.Toughness = 2
+Bot1.Battlefield.Custodi Soulbinders.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1

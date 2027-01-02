@@ -1,0 +1,8 @@
+{
+  "name": "Thrasher Brute",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Orc Warrior",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Whenever this creature or another Warrior your team controls enters, target opponent loses 1 life and you gain 1 life."
+}

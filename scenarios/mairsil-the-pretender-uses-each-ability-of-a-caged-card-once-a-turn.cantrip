@@ -1,0 +1,94 @@
+# Bot1 exiles Walking Ballista from its graveyard with a cage counter; an instant card in hand, a land card and a card
+# in Bot2's graveyard can't be chosen. Mairsil then has both of the Ballista's abilities, itself their source: each may
+# be activated once this turn (CR 602.5b), the other still after the first, and both again on the next turn.
+
+[Variant]
+Bot1: hand 20; maximum 20
+
+[Bot1 Deck]
+Mairsil, the Pretender
+Walking Ballista
+Shock
+Gleemox x15
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Mairsil, the Pretender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Hand.Shock)
+! Bot1.Choose(Bot1.Hand.Island)
+! Bot1.Choose(Bot2.Graveyard.Memnite)
+Bot1.Choose(Bot1.Graveyard.Walking Ballista)
+? Bot1.Exile.Walking Ballista.Counters.Cage = 1
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Mairsil, the Pretender.Activate(Ability: Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mairsil, the Pretender.Counters.PlusOnePlusOne = 1
+! Bot1.Battlefield.Mairsil, the Pretender.Activate(Ability: Put a +1/+1 counter)
+Bot1.Battlefield.Mairsil, the Pretender.Activate(Bot2; Ability: Remove a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+! Bot1.Battlefield.Mairsil, the Pretender.Activate(Bot2; Ability: Remove a +1/+1 counter)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Mairsil, the Pretender.Activate(Ability: Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mairsil, the Pretender.Activate(Bot2; Ability: Remove a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Mairsil, the Pretender.Power = 4

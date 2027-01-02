@@ -1,0 +1,31 @@
+# Omniscience lets Bot1 cast spells from its hand for nothing: Elite Vanguard, yes; Haakon, no: he is cast from the
+# graveyard and from nowhere else (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Haakon, Stromgald Scourge
+Elite Vanguard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+? Bot1.Battlefield.Omniscience.Types = Enchantment
+! Bot1.Hand.Haakon, Stromgald Scourge.Cast
+Bot1.Hand.Elite Vanguard.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Hand = Haakon, Stromgald Scourge; Island; Island

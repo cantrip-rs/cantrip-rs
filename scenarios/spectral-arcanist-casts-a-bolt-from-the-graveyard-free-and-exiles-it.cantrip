@@ -1,0 +1,53 @@
+# Spectral Arcanist: "When this creature enters, you may cast an instant or sorcery spell with mana value less than or equal to the number of
+# Spirits you control from a graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead"
+# (CR 603.2, 608.2g, 614.1a). Turn 1 Bolt goes to Bot1's graveyard (Bot2 to 17). Turn 3 Spectral Arcanist enters: it is the only Spirit,
+# so the limit is 1 and Lightning Bolt (mana value 1) is castable. Bolt is cast free at Bot2 (to 14) and exiled, not put in the graveyard.
+[Bot1 Deck]
+Mox Sapphire
+Plains
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Spectral Arcanist
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Spectral Arcanist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spectral Arcanist.Power = 3
+? Bot1.Battlefield.Spectral Arcanist.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 14
+? Exile = Lightning Bolt
+? Bot1.Graveyard.Count = 0

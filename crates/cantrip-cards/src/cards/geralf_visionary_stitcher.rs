@@ -4,15 +4,12 @@ use cantrip_mechanics::targets::filters::another_nontoken_creature;
 use cantrip_mechanics::{lands, tokens};
 use cantrip_oracle as oracle;
 
-/// The blue Zombie creature token; its size is given as it is made.
-static BLUE_ZOMBIE: CardDef = CardDef { colors: Some(ColorSet::of(Color::Blue)), power: Some(0), toughness: Some(0), ..tokens::ZOMBIE };
-
 /// "Create an X/X blue Zombie creature token, where X is the sacrificed creature's toughness." (CR 608.2h, 111.4): the
 /// toughness it had as it last existed on the battlefield.
 fn create_a_zombie_as_tough(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(&sacrificed) = g.cost_objects(item).first() else { return Ok(()) };
     let x = g.chars(sacrificed).toughness.unwrap_or(0);
-    tokens::create_sized(g, item.object, item.controller, &BLUE_ZOMBIE, (x, x), 1)?;
+    tokens::create_sized(g, item.object, item.controller, &tokens::BLUE_ZOMBIE, (x, x), 1)?;
     Ok(())
 }
 
@@ -27,4 +24,4 @@ pub static CARD: CardDef = CardDef {
 };
 
 /// The token it makes.
-pub static EXTRA: &[&CardDef] = &[&BLUE_ZOMBIE];
+pub static EXTRA: &[&CardDef] = &[&tokens::BLUE_ZOMBIE];

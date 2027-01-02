@@ -1,0 +1,60 @@
+# Arvad the Cursed gives other legendary creatures you control +2/+2. Bot1's Isamaru, Hound of Konda (legendary 2/2) is
+# a 4/4; Bot2's own Isamaru stays a 2/2, and Arvad stays a 3/3. Both attack unblocked: 7 damage to Bot2, and Arvad's
+# lifelink gains Bot1 3.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Arvad the Cursed
+Isamaru, Hound of Konda
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Isamaru, Hound of Konda
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Arvad the Cursed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot2.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+? Bot1.Battlefield.Arvad the Cursed.Power = 3
+? Bot1.Battlefield.Arvad the Cursed.Toughness = 3
+? Bot1.Battlefield.Arvad the Cursed.Keywords = Deathtouch; Lifelink
+Bot1.Attack(Arvad the Cursed; Isamaru, Hound of Konda > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 23
+Bot2.Life = 13

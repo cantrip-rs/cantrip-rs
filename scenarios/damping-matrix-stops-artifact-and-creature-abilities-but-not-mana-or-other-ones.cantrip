@@ -1,0 +1,82 @@
+# Under Damping Matrix, Bot1 can't equip or ping (nor can Bot2's Prodigal Sorcerer), but still taps Llanowar Elves and Seat of
+# the Synod (an artifact land) for mana, uses Liliana's loyalty ability and cycles Street Wraith from the hand.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Damping Matrix
+Prodigal Sorcerer
+Seat of the Synod
+Street Wraith
+Llanowar Elves
+Bonesplitter
+Black Lotus
+Liliana of the Veil
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Seat of the Synod.Play
+Bot1.Battlefield.Seat of the Synod.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Damping Matrix.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Prodigal Sorcerer.Activate
+! Bot1.Battlefield.Bonesplitter.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Mana = {G}
+Bot1.Hand.Street Wraith.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana of the Veil.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+! Bot2.Battlefield.Prodigal Sorcerer.Activate
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20

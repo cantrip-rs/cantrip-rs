@@ -1,0 +1,75 @@
+# Desperate Sentry with four card types is a 4/2. It attacks, and Bot2's Grizzly Bears (2/2) blocks: 2 damage kills the Sentry, so its
+# "when this creature dies" trigger makes a 3/2 colorless Eldrazi Horror token under Bot1. Bot2's Bears die to 4 damage too.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x3
+Island x2
+Desperate Sentry
+Island x4
+Island x10
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Forest
+Forest
+Grizzly Bears
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Desperate Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Desperate Sentry > Bot2)
+Bot2.Block(Grizzly Bears > Desperate Sentry)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Eldrazi Horror Token.Power = 3
+
+[Expect]
+Bot1.Battlefield.Desperate Sentry = (absent)
+Bot1.Battlefield.Eldrazi Horror Token.Token = true
+Bot1.Battlefield.Eldrazi Horror Token.Power = 3
+Bot1.Battlefield.Eldrazi Horror Token.Toughness = 2
+Bot1.Battlefield.Eldrazi Horror Token#2 = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)

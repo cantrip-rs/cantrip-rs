@@ -1,0 +1,90 @@
+# On turn 3 every Gleemox made white, so the {R} kicker can't be paid; without it Orim's Thunder destroys Bonesplitter
+# and asks for no creature target. On turn 5 it is kicked for exactly {2}{W}{R}, with one creature as a target, not none
+# and not two: Firdoch Core, mana value 3, is destroyed and Giant Spider is dealt 3 damage (CR 702.33g).
+
+[Variant]
+Bot2: hand 12; maximum 12
+
+[Bot1 Deck]
+Orim's Thunder
+Orim's Thunder
+Gleemox x4
+Island x20
+
+[Bot2 Deck]
+Firdoch Core
+Bonesplitter
+Giant Spider
+Memnite
+Gleemox x8
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Firdoch Core.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Orim's Thunder.Cast(Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Firdoch Core)
+Bot1.Target(Bot2.Battlefield.Giant Spider)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Orim's Thunder.Cast
+Bot1.Target(Bot2.Battlefield.Bonesplitter)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Bonesplitter = (absent)
+? Bot2.Battlefield.Giant Spider.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Orim's Thunder.Cast(Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Firdoch Core)
+! Bot1.Target(Count: 0)
+! Bot1.Target(Bot2.Battlefield.Giant Spider; Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Giant Spider)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Firdoch Core; Bonesplitter
+Bot2.Battlefield.Giant Spider.Damage = 3

@@ -1,0 +1,49 @@
+# Shadowgrange Archfiend's madness cost is "{2}{B}, Pay 8 life" (CR 702.35a): discarded to Faithless Looting (paid with
+# a Mox Ruby) with Mana Crypt's {C}{C} and Mox Jet's {B} in the pool, exactly the mana of that cost, it is cast from
+# exile. The pool is empty and Bot1 is at 12 before the spell resolves. Archfiend then enters; with no creature on
+# Bot2's side Bot1 gains nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Shadowgrange Archfiend
+Mana Crypt
+Mox Jet
+Forest x18
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shadowgrange Archfiend; Forest)
+? Bot1.Life = 20
+Bot1.Accept
+? Bot1.Mana =
+? Bot1.Life = 12
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 12
+Bot1.Battlefield = Mana Crypt; Mox Jet; Mox Ruby; Shadowgrange Archfiend
+Bot1.Graveyard = Faithless Looting; Forest
+Exile.Count = 0

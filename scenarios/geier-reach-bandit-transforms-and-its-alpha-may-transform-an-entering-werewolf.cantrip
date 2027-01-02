@@ -1,0 +1,67 @@
+# Geier Reach Bandit has haste and attacks the turn it is cast. No spells were cast in Bot2's turn 2, so at Bot1's turn 3
+# upkeep it becomes Vildin-Pack Alpha. A second Bandit enters and the Alpha may transform it (accepted); a third enters with
+# two Alphas and both are declined, so it stays a Bandit. Bot1 cast two spells in turn 3, so at turn 4's upkeep the Alphas
+# turn back (CR 603.4, 701.27a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Black Lotus
+Geier Reach Bandit
+Geier Reach Bandit
+Geier Reach Bandit
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Geier Reach Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Geier Reach Bandit > Bot2)
+[T3 Bot1.Main1]
+? Bot2.Life = 17
+? Bot1.Battlefield.Vildin-Pack Alpha.Power = 4
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Geier Reach Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Vildin-Pack Alpha#2.Power = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Geier Reach Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Geier Reach Bandit.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Vildin-Pack Alpha = (absent)
+Bot1.Battlefield.Geier Reach Bandit#1.Power = 3
+Bot1.Battlefield.Geier Reach Bandit#2.Power = 3
+Bot1.Battlefield.Geier Reach Bandit#3.Power = 3

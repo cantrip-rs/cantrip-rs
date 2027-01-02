@@ -1,0 +1,28 @@
+# Falkenrath Forebear: "This creature can't block." (CR 604.1). Bot2's Memnite attacks on turn 4; Bot1's untapped Falkenrath Forebear may
+# not block it (refused), so the Memnite's 1 damage goes through and Bot1 goes 20 -> 19.
+
+[Bot1 Deck]
+Black Lotus
+Falkenrath Forebear
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Falkenrath Forebear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Falkenrath Forebear > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Falkenrath Forebear

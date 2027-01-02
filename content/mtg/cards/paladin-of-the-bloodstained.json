@@ -1,0 +1,8 @@
+{
+  "name": "Paladin of the Bloodstained",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Vampire Knight",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a 1/1 white Vampire creature token with lifelink."
+}

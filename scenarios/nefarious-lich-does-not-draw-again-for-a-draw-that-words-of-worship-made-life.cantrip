@@ -1,0 +1,48 @@
+# Nefarious Lich and Words of Worship: Healing Salve's 3 life become three draws, and the first of them becomes "you gain 5 life". The
+# Lich has already acted on this event and doesn't replace it again (the ruling; CR 614.5): Bot1 gains 5 life and draws two cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Nefarious Lich
+Words of Worship
+Mox Pearl
+Healing Salve
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nefarious Lich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Words of Worship.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Words of Worship.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 25
+Bot1.Hand.Count = 2

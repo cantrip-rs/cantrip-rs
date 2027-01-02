@@ -1,0 +1,70 @@
+# Archangel of Strife with three players: Bot1 chooses war, Bot2 peace, Bot3 war. Each one's creatures get their own player's bonus, the
+# Archangel, 9/6, among them.
+
+[Variant]
+Bot1: hand 8; maximum 20
+Bot2: hand 1; maximum 20
+Bot3: hand 1; maximum 20
+
+[Bot1 Deck]
+Gleemox x7
+Archangel of Strife
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Bot3 Deck]
+Memnite
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Archangel of Strife.Cast
+Bot1.Modes(War)
+Bot2.Modes(Peace)
+Bot3.Modes(War)
+? Stack.Count = 0
+? Turn = 4
+? Bot1.Battlefield.Archangel of Strife.ChosenBy.Bot1 = War
+? Bot1.Battlefield.Archangel of Strife.ChosenBy.Bot2 = Peace
+? Bot1.Battlefield.Archangel of Strife.ChosenBy.Bot3 = War
+? Bot1.Battlefield.Archangel of Strife.Power = 9
+? Bot1.Battlefield.Archangel of Strife.Toughness = 6
+? Bot1.Battlefield.Archangel of Strife.Keywords = Flying
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 4
+? Bot3.Battlefield.Memnite.Power = 4
+? Bot3.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Archangel of Strife.ChosenBy.Bot1 = War
+Bot1.Battlefield.Archangel of Strife.ChosenBy.Bot2 = Peace
+Bot1.Battlefield.Archangel of Strife.ChosenBy.Bot3 = War
+Bot1.Battlefield.Archangel of Strife.Power = 9
+Bot1.Battlefield.Archangel of Strife.Toughness = 6
+Bot1.Battlefield.Archangel of Strife.Keywords = Flying
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 4
+Bot3.Battlefield.Memnite.Power = 4
+Bot3.Battlefield.Memnite.Toughness = 1

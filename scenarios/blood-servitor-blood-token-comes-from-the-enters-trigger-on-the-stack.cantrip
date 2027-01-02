@@ -1,0 +1,27 @@
+# Blood Servitor: the Blood token is not made by the spell. Once the creature has resolved, the enters trigger is on
+# the stack and no token exists yet (CR 603.3: the trigger goes on the stack after it enters). Passing resolves it.
+
+[Bot1 Deck]
+Blood Servitor
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blood Servitor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Blood Servitor
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Blood Servitor; Blood Token
+? Stack.Count = 0

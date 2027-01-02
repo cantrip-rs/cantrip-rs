@@ -1,0 +1,38 @@
+# Alistair, the Brigadier attacks on turn 3 with no way to pay {8}. Bot1 declines the optional payment, so creatures get no +X/+X
+# and Bot2 takes only Alistair's 3 combat damage (20 to 17). Bot1 casts nothing historic on turn 3, so no Soldier is made.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Alistair, the Brigadier
+Mox Ruby
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Alistair, the Brigadier.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Alistair, the Brigadier > Bot2)
+Bot1.Decline
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Sapphire; Alistair, the Brigadier
+Bot1.Battlefield.Alistair, the Brigadier.Power = 3

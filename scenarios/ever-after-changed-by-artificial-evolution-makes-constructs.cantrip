@@ -1,0 +1,51 @@
+# Artificial Evolution changes Zombie to Construct in Ever After on the stack (CR 612.2): Grizzly Bears returns as a black Bear Construct.
+
+[Bot1 Deck]
+Gleemox x5
+Entomb
+Ever After
+Black Lotus
+Artificial Evolution
+Plains x15
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ever After.Cast
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Ever After)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Construct)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Construct
+Bot1.Battlefield.Grizzly Bears.Colors = Black; Green

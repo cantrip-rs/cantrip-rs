@@ -1,0 +1,12 @@
+{
+  "name": "Oketra the True",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — God",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "Double strike, indestructible\nOketra can't attack or block unless you control at least three other creatures.\n{3}{W}: Create a 1/1 white Warrior creature token with vigilance.",
+  "keywords": [
+    "DoubleStrike",
+    "Indestructible"
+  ]
+}

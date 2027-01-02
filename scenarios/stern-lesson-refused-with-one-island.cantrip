@@ -1,0 +1,28 @@
+# Stern Lesson {2}{U}: with one Island (one mana) the instant is refused, so nothing is drawn and no Powerstone is made.
+
+[Bot1 Deck]
+Stern Lesson
+Black Lotus
+Island
+Island
+Island
+Island
+Grizzly Bears
+Mountain
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Stern Lesson.Cast(Mana: short)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Hand = Stern Lesson; Black Lotus; Island; Island; Island; Grizzly Bears
+Bot1.Library.Count = 23
+? Stack.Count = 0

@@ -1,0 +1,52 @@
+# Sautekh Immortal: "enters with a +1/+1 counter on it for each creature that died this turn" (CR 614.1c, 700.4): Bot1's Memnite
+# is Shocked on turn 3 (one creature died this turn), and Bot1 casts the Immortal in its own main phase, so it enters with one
+# counter and is a 3/3. The Memnite that died on turn 1 is not counted; Bot1 never cast Shock on turn 1 here.
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Ruby
+Mox Jet
+Memnite
+Shock
+Sautekh Immortal
+Swamp x14
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sautekh Immortal.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sautekh Immortal.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Sautekh Immortal.Power = 3
+Bot1.Battlefield.Sautekh Immortal.Keywords = Flash
+Bot1.Battlefield.Memnite = (absent)
+Stack.Count = 0

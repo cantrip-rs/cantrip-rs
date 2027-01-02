@@ -1,0 +1,56 @@
+# Bamboozling Beeble, {1} and {T}: Bot2's next roll this turn is of one die more, and Bot1 - who sees both - chooses the one to ignore
+# (CR 614.1a, 706.6). Bot2's Six-Sided Die shows 6 and 1; Bot1 ignores the 6, which is considered never to have happened (ruling), so
+# Ornithopter is not exiled and has base toughness 1. The effect is used up: the next Six-Sided Die is the one die that falls, a 3.
+
+[Dice]
+6
+1
+3
+
+[Bot1 Deck]
+Island
+Bamboozling Beeble
+Ornithopter
+Ornithopter
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Six-Sided Die
+Six-Sided Die
+Swamp x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bamboozling Beeble.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Bamboozling Beeble.Activate(Bot2)
+? Bot1.Mana =
+? Bot1.Battlefield.Bamboozling Beeble.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Six-Sided Die.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Ignore the 6)
+? Bot1.Battlefield.Ornithopter.Toughness = 1
+? Bot2.DiceRolled = d6: 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Six-Sided Die.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.DiceRolled = d6: 1; d6: 3
+? Bot2.Life = 23
+
+[Expect]
+Bot1.Battlefield = Bamboozling Beeble; Island

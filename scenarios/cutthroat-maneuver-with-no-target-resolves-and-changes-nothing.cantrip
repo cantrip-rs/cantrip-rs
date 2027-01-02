@@ -1,0 +1,45 @@
+# Cutthroat Maneuver's "up to two target creatures" allows none (CR 115.6): with Memnite and Ornithopter on the
+# battlefield Bot1 chooses no target, and the spell resolves and changes neither.
+
+[Variant]
+Bot1: hand 7; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Ornithopter
+Cutthroat Maneuver
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Cutthroat Maneuver.Cast
+Bot1.Target()
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Cutthroat Maneuver

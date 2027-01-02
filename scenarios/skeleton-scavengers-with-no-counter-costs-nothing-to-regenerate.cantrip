@@ -1,0 +1,57 @@
+# Gore Vassal's -1/-1 counter takes Skeleton Scavengers' only +1/+1 counter with it (CR 704.5q), and Skeletal Grimace keeps it alive as a 1/1.
+# With no +1/+1 counter to count, it regenerates for nothing (CR 602.1a). On turn 3 that shield saves it from Murder and gives it a counter.
+
+[Bot1 Deck]
+Black Lotus
+Skeleton Scavengers
+Black Lotus
+Skeletal Grimace
+Black Lotus
+Gore Vassal
+Black Lotus
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skeleton Scavengers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skeletal Grimace.Cast(Bot1.Battlefield.Skeleton Scavengers)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gore Vassal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gore Vassal.Activate(Bot1.Battlefield.Skeleton Scavengers)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skeleton Scavengers.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Skeleton Scavengers.Toughness = 1
+[T3 Bot1.Main1]
+? Bot1.Mana =
+Bot1.Battlefield.Skeleton Scavengers.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Skeleton Scavengers)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skeleton Scavengers.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Skeleton Scavengers.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Skeleton Scavengers.Toughness = 2

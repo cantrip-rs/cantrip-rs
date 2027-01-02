@@ -1,0 +1,81 @@
+# Desert Warfare: Bot1 sacrifices a Desert it controls and Bot2 owns. The card goes to Bot2's graveyard and comes back under Bot1's
+# control at Bot1's end step. A Desert card milled into Bot2's graveyard, not Bot1's, triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Desert Warfare
+Forest
+Political Trickery
+Crop Rotation
+Tome Scour
+Island x20
+
+[Bot2 Deck]
+Desert of the True
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Desert of the Fervent
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Desert Warfare.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Desert of the True.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Political Trickery.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island#1.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Crop Rotation.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Desert of the True
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Desert of the True.Tapped = true
+? Bot2.Graveyard =
+Bot2.Hand.Island#1.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Island; Island; Island; Island; Desert of the Fervent
+Bot1.Battlefield = Desert Warfare; Desert of the True; Island; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Forest; Island; Island

@@ -60,8 +60,7 @@ pub static CARD: CardDef = CardDef {
         THIS_DEALS_COMBAT_DAMAGE,
         |g, item| effects::draw(g, item, 1),
         "Whenever either of those creatures deals combat damage, you draw a card.",
-    )
-    .once_per_batch()],
+    )],
     ..oracle::TAMIYO_FIELD_RESEARCHER
 };
 

@@ -1,0 +1,45 @@
+# Revelation of Power asks whether its target has a counter as it resolves (CR 608.2c), and any kind will do:
+# Battlegrowth puts a +1/+1 counter on Memnite in response, so it is a 4/4 with flying and lifelink. On turn 3 it is a
+# 2/2 with neither.
+
+[Variant]
+Bot1: hand 6; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Memnite
+Revelation of Power
+Battlegrowth
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Revelation of Power.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Memnite.Keywords = Flying; Lifelink
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = (absent)

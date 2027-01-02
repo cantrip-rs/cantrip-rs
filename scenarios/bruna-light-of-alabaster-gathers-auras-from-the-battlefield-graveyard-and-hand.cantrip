@@ -1,0 +1,59 @@
+# Bruna attacks. Holy Strength, Bot2's Aura on its Memnite, moves to Bruna and stays Bot2's; Flight could too, but isn't chosen.
+# Arcane Flight from the graveyard and Unholy Strength from the hand enter attached to it.
+# Bruna is 5/5 +1/+2, +1/+1 and +2/+1, and deals 9.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bruna, Light of Alabaster
+Mox Jet
+Entomb
+Unholy Strength
+Island
+Island
+Arcane Flight
+Island x12
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Holy Strength
+Mox Sapphire
+Flight
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bruna, Light of Alabaster.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Arcane Flight)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Memnite)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flight.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Attack(Bruna, Light of Alabaster > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength)
+Bot1.Choose(Arcane Flight; Unholy Strength)
+? Bot2.Battlefield.Holy Strength.AttachedTo = Bruna, Light of Alabaster
+? Bot1.Battlefield.Arcane Flight.AttachedTo = Bruna, Light of Alabaster
+? Bot1.Battlefield.Unholy Strength.AttachedTo = Bruna, Light of Alabaster
+? Bot2.Battlefield.Flight.AttachedTo = Memnite
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Bruna, Light of Alabaster.Power = 9
+Bot1.Battlefield.Bruna, Light of Alabaster.Toughness = 9
+Bot2.Life = 11

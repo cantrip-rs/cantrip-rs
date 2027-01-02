@@ -1,0 +1,47 @@
+# Marang River Skeleton (Megamorph {3}{B}): cast face down for {3} (CR 702.37a), then turned face up for exactly {3}{B} (a special action, CR 116.2b) it is a 1/1 with a +1/+1 counter from its megamorph cost (CR 702.37b): a 2/2. On turn 3 three Moxes (one black) make three mana and the turn-up is refused; the second Jet is cast only after that, and its black mana then pays the fourth pip.
+[Bot1 Deck]
+Marang River Skeleton
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Marang River Skeleton.Cast(Ability: Megamorph)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Marang River Skeleton.Power = 2
+Bot1.Battlefield.Marang River Skeleton.Toughness = 2
+Bot1.Battlefield.Marang River Skeleton.Counters.PlusOnePlusOne = 1

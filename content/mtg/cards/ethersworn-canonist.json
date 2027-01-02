@@ -1,0 +1,8 @@
+{
+  "name": "Ethersworn Canonist",
+  "manaCost": "{1}{W}",
+  "type": "Artifact Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells."
+}

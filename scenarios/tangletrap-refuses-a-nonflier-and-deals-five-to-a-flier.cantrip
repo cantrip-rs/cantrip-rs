@@ -1,0 +1,61 @@
+# Tangletrap's first mode is refused for Bot2's Llanowar Elves, which has no flying, and deals 5 damage to Bot2's Silent Observer, a 1/5 creature with flying, destroying it (Oracle text: choose one).
+[Bot1 Deck]
+Tangletrap
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Bot2 Deck]
+Mox Sapphire
+Llanowar Elves
+Silent Observer
+Forest
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Silent Observer.Cast
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tangletrap.Cast
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Silent Observer)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Silent Observer
+Bot2.Battlefield.Llanowar Elves.Power = 1

@@ -1,0 +1,58 @@
+# Smelt-Ward Gatekeepers {3}{R}: "When this creature enters, if you control two or more Gates, gain control of target creature an
+# opponent controls until end of turn. Untap that creature. It gains haste until end of turn." Bot1 has two Azorius Guildgates
+# (Gates) on the battlefield on turn 7, so the trigger goes on the stack (CR 603.4). Bot2's Llanowar Elves attacked on turn 6 and is
+# tapped; it is the only creature an opponent controls, so it is the target. Bot1 gains it, untaps it, and Bot1 takes 1 from its
+# attack on turn 6; Bot2 stays at 20.
+
+[Bot1 Deck]
+Smelt-Ward Gatekeepers
+Azorius Guildgate
+Azorius Guildgate
+Mountain x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Smelt-Ward Gatekeepers.Cast
+Bot1.Battlefield.Azorius Guildgate.Activate(Color: White)
+Bot1.Battlefield.Azorius Guildgate.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Battlefield.Count = 1

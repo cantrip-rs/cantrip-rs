@@ -1,0 +1,41 @@
+# Cobbled Lancer {U}, 3/3: "As an additional cost to cast this spell, exile a creature card from your graveyard." Entomb puts
+# Grizzly Bears (the only creature card) into Bot1's graveyard beside itself on turn 1; on turn 3 the Lancer is cast with {U}
+# from the Island, the Bears are exiled as the additional cost, the Mana pool is empty afterwards and the Lancer is a 3/3.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Cobbled Lancer
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Entomb.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Search(Grizzly Bears)
+? Bot1.Graveyard = Entomb; Grizzly Bears
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Cobbled Lancer.Cast
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cobbled Lancer.Power = 3
+? Bot1.Battlefield.Cobbled Lancer.Toughness = 3
+? Bot1.Graveyard = Entomb
+
+[Expect]
+Exile = Grizzly Bears

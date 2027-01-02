@@ -1,0 +1,8 @@
+{
+  "name": "Epistolary Librarian",
+  "manaCost": "{2}{W}{U}",
+  "type": "Creature — Astartes Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Veil of Time — Whenever this creature attacks, you may cast a spell with mana value X or less from your hand without paying its mana cost, where X is the number of attacking creatures."
+}

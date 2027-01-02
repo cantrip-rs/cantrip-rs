@@ -1,0 +1,5 @@
+{
+  "name": "Hall of Tagsin",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{4}, {T}: Create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")"
+}

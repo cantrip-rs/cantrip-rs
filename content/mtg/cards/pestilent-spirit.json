@@ -1,0 +1,12 @@
+{
+  "name": "Pestilent Spirit",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Menace, deathtouch\nInstant and sorcery spells you control have deathtouch. (Any amount of damage they deal to a creature is enough to destroy it.)",
+  "keywords": [
+    "Menace",
+    "Deathtouch"
+  ]
+}

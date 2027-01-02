@@ -1,0 +1,56 @@
+# Pentavus: "This creature enters with five +1/+1 counters on it" (CR 614.1c, 122.6) and "{1}, Remove a +1/+1 counter from this
+# creature: Create a 1/1 colorless Pentavite artifact creature token with flying" (CR 111.1, 602.2). Bot1 pays its {7} from Black
+# Lotus, Sol Ring and three Moxen, leaving an empty pool (CR 106.4). Its first counter-removal ability costs {1} from Plains, so the
+# Pentavus is a 4/4 and a 1/1 flying Pentavite is on the battlefield.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Sol Ring
+Pentavus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pentavus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pentavus.Counters.PlusOnePlusOne = 5
+? Bot1.Mana =
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Pentavus.Activate(Ability: Remove)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Pentavus.Counters.PlusOnePlusOne = 4
+
+[Expect]
+Bot1.Battlefield.Pentavus.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Pentavus.Power = 4
+Bot1.Battlefield.Pentavus.Toughness = 4
+Bot1.Battlefield.Pentavite Token.Power = 1
+Bot1.Battlefield.Pentavite Token.Toughness = 1
+Bot1.Battlefield.Pentavite Token.Types = Artifact; Creature
+Bot1.Mana =
+Bot1.Battlefield.Pentavus.Types = Artifact; Creature

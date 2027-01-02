@@ -1,0 +1,53 @@
+# Varina, Lich Queen: "{2}, Exile two cards from your graveyard" (CR 602.1a). With two cards in the graveyard and two mana the ability makes a tapped 2/2 black
+# Zombie and the chosen cards are exiled; with only one card left it can't be activated.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Varina, Lich Queen
+Memnite
+Gleemox
+Gleemox
+Opt
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Varina, Lich Queen.Cast(Ability: Without paying)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Opt.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Varina, Lich Queen.Activate
+Bot1.Choose(Show and Tell; Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token.Tapped = true
+? Bot1.Battlefield.Zombie Token.Power = 2
+? Bot1.Battlefield.Zombie Token.Toughness = 2
+? Bot1.Battlefield.Zombie Token.Colors = Black
+? Bot1.Battlefield.Zombie Token.Subtypes = Zombie
+? Bot1.Graveyard = Opt
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Varina, Lich Queen.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Zombie Token.Tapped = false
+Exile.Count = 2

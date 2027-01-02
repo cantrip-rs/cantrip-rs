@@ -1,0 +1,53 @@
+# Boss's Chauffeur (4W, 0/0) enters with a +1/+1 counter for one plus each OTHER creature you control (CR 614.1c, 614.12). On turn 1
+# Bot1 casts Memnite; Bot2 casts its own Memnite on turn 2. On turn 3 Bot1 casts Boss's Chauffeur for exactly five mana (four Moxen
+# and a Plains). It counts Bot1's Memnite (one other creature) and not Bot2's, so it enters with two counters: a 2/2. Its own
+# counters are not among the others.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Memnite
+Plains
+Boss's Chauffeur
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boss's Chauffeur.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Boss's Chauffeur.Power = 2
+? Bot1.Battlefield.Boss's Chauffeur.Toughness = 2
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Boss's Chauffeur.Counters.PlusOnePlusOne = 2

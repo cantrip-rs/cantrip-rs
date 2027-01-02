@@ -1,0 +1,8 @@
+{
+  "name": "Steel Golem",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "You can't cast creature spells."
+}

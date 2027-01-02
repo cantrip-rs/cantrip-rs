@@ -1,0 +1,79 @@
+# Malevolent Awakening ({1}{B}{B} enchantment): {1}{B}{B}, sacrifice a creature: return target creature card from your graveyard to your hand.
+# Bot1 casts Foulmire Knight and an Ornithopter on turn 1; Bot2 Bolts Foulmire on turn 2 and Bot1 Bolts Bot2's Ornithopter on turn 3 (Bot1's
+# Bolt is then in Bot1's graveyard). Bot2 Bolts Bot1's Ornithopter on turn 4. On turn 5 Bot1 casts a second Ornithopter and Malevolent Awakening.
+# On turn 7 Bot1 pays {1}{B}{B} from three lands, sacrificing that Ornithopter. Bot1's graveyard holds Foulmire Knight, the Ornithopter and the
+# Bolt: the trigger's target prompt refuses the Bolt and Bot2's Ornithopter, and Bot1 accepts Foulmire Knight, which returns to hand.
+
+[Bot1 Deck]
+Swamp
+Foulmire Knight
+Ornithopter
+Mountain
+Malevolent Awakening
+Lightning Bolt
+Swamp
+Ornithopter
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Ornithopter
+Lightning Bolt
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Foulmire Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Foulmire Knight)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Malevolent Awakening.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Malevolent Awakening.Activate(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Battlefield.Malevolent Awakening.Activate(Bot2.Graveyard.Ornithopter)
+Bot1.Battlefield.Malevolent Awakening.Activate(Bot1.Graveyard.Foulmire Knight; Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 3

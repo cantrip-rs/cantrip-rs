@@ -1,0 +1,58 @@
+# Wyleth, Soul of Steel: "draw a card for each Aura and Equipment attached to it" with zero attached is zero cards (CR 121.1, 603.2).
+# Bot1 casts Wyleth on turn 1 with three Gleemox and keeps Vibranium Strike Gauntlets and Viridian Longbow in hand, so nothing is
+# attached. On turn 3 Wyleth attacks as a 2/2 with trample and Bot2 (no creatures) takes 2: Bot2 20 -> 18. The attack trigger resolves
+# and draws nothing, so the library goes down by one only (the turn 3 draw). Hand: 7 opening, -4 Gleemox, -Wyleth = 2; +1 turn 3 draw,
+# -1 Swamp played = 2. Library: 28 - 7 - 1 = 20.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Wyleth, Soul of Steel
+Vibranium Strike Gauntlets
+Viridian Longbow
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wyleth, Soul of Steel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Wyleth, Soul of Steel > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Wyleth, Soul of Steel.Power = 2
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 20
+Bot1.Battlefield.Wyleth, Soul of Steel.Keywords = Trample

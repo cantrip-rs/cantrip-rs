@@ -2,26 +2,17 @@ use cantrip_api::*;
 use cantrip_mechanics::{lands, targets, tokens, triggers::{self, THIS_ENTERS}};
 use cantrip_oracle as oracle;
 
-/// A 5/3 green Elemental creature token.
-pub static ELEMENTAL: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Green)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(5),
-    toughness: Some(3),
-    ..token!(Elemental)
-};
-
 /// "Return target land card from your graveyard to the battlefield", if it is still a legal target.
 fn return_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     lands::return_target_land_card_from_graveyard(g, item, 0)
 }
 
 fn create_elemental(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &ELEMENTAL, 1)?;
+    tokens::create(g, item.controller, &tokens::ELEMENTAL_5_3_GREEN, 1)?;
     Ok(())
 }
 
-pub static EXTRA: &[&CardDef] = &[&ELEMENTAL];
+pub static EXTRA: &[&CardDef] = &[&tokens::ELEMENTAL_5_3_GREEN];
 
 pub static CARD: CardDef = CardDef {
     abilities: &[

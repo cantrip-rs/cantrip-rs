@@ -1,0 +1,62 @@
+# Storvald has ward {3} itself (CR 702.21a). Storvald is cast on turn 5 and its mode 2 makes it a 1/1 until end of turn, so a
+# Lightning Bolt that resolves would kill it. Bot2 taps its one Mountain for Lightning Bolt aimed at Storvald on turn 5; Bot2 has no
+# mana left for the {3} ward cost, so the ward trigger counters the Bolt and Storvald survives as a 1/1.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Black Lotus
+Storvald, Frost Giant Jarl
+Island
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Storvald, Frost Giant Jarl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Storvald, Frost Giant Jarl)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Storvald, Frost Giant Jarl.Power = 1
+Bot1.Battlefield.Storvald, Frost Giant Jarl.Toughness = 1

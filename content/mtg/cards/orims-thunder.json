@@ -1,0 +1,6 @@
+{
+  "name": "Orim's Thunder",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\nDestroy target artifact or enchantment. If this spell was kicked, it deals damage equal to that permanent's mana value to target creature."
+}

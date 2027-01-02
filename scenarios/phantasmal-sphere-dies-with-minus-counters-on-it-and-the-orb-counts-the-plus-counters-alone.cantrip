@@ -1,0 +1,36 @@
+# Phantasmal Sphere gets a +1/+1 counter in Bot1's upkeep (paid for) and is 1/2. Puncture Blast (wither) puts three -1/-1 counters on it, and
+# it dies with both kinds on it (CR 704.3). X is the number of +1/+1 counters alone: the Orb is 1/1, not 4/4 (CR 122.1, 608.2h).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Phantasmal Sphere
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Puncture Blast
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phantasmal Sphere.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Phantasmal Sphere.Power = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Puncture Blast.Cast(Bot1.Battlefield.Phantasmal Sphere)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Phantasmal Sphere
+Bot2.Battlefield.Orb Token.Power = 1
+Bot2.Battlefield.Orb Token.Toughness = 1

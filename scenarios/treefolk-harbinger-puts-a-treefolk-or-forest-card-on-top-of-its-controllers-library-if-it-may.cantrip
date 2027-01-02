@@ -1,0 +1,59 @@
+# The first Harbinger finds Nemata, a Treefolk card, the second a Forest; a Mountain is neither. The third declines: no
+# search and no shuffle. Each found card is drawn next.
+
+[Bot1 Deck]
+Black Lotus
+Treefolk Harbinger
+Treefolk Harbinger
+Treefolk Harbinger
+Mox Emerald
+Island
+Island
+Island x10
+Nemata, Grove Guardian
+Mountain
+Forest
+Island x10
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Treefolk Harbinger#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Mountain)
+Bot1.Search(Nemata, Grove Guardian)
+? Bot1.Revealed = Nemata, Grove Guardian
+[T3 Bot1.Main1]
+? Bot1.Hand.Nemata, Grove Guardian.Colors = Green
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Treefolk Harbinger#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+[T5 Bot1.Main1]
+? Bot1.Hand.Forest.Colors.Count = 0
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Treefolk Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Searches = 2
+Bot1.Shuffles = 2
+Bot2.Searches = 0
+Bot1.Battlefield.Treefolk Harbinger#1.Toughness = 3

@@ -27,7 +27,8 @@ pub(crate) enum Origin {
     /// One a spell or ability made (CR 611.2, `EffectKind::Replacement`), named by that effect's timestamp: one of the
     /// `granted_replacements` of the card the effect names.
     Granted(u32),
-    /// Madness's static ability (CR 702.35a), the core's own keyword replacement, of the discarded card itself.
+    /// Madness's static ability (CR 702.35a), the core's own keyword replacement, of the discarded card: the index is its place
+    /// among those the card has (`static_rules::madness`), its own first.
     Madness,
     /// Commander owner's replacement of a move into hand or library (CR 903.9b).
     Commander,
@@ -229,7 +230,7 @@ pub(crate) fn says_how_it_enters(line: &str) -> bool {
 /// Whether some replacement effect could apply to `change`, other than an entering permanent's own (`Entering::own`): the
 /// guard that keeps an entry with nothing to order free of the ordering.
 pub(crate) fn zone_change_possible(cx: &Cx, change: &ZoneChange) -> bool {
-    possible(cx, Some(change.object)) || madness_applies(cx, change) || played_tapped_applies(cx, change) || flashback_applies(change) || change.exile_instead.iter().any(|e| exile_instead_applies(cx, change, e))
+    possible(cx, Some(change.object)) || change.to.is(ZoneKind::Battlefield) && graveyards_replace_entries(cx) || madness_applies(cx, change) || played_tapped_applies(cx, change) || flashback_applies(change) || change.exile_instead.iter().any(|e| exile_instead_applies(cx, change, e))
         || countered_to_applies(change)
         || resolving_applies(change)
         || leaving_applies(cx, change)
@@ -243,6 +244,7 @@ pub(crate) fn sent_instead(cx: &Cx, mut change: ZoneChange, instead: Zone) -> Zo
     change.put_by = None;
     change.tapped = false;
     change.subtypes = SubtypeSet::NONE;
+    change.becomes = AlsoBecomes::NONE;
     change.controller = cx.s().obj(change.object).controller;
     change.counters_by = change.controller;
     change
@@ -271,14 +273,18 @@ fn played_tapped_applies(cx: &Cx, z: &ZoneChange) -> bool {
 }
 
 /// Madness (CR 702.35a): "If a player would discard this card, that player discards it, but exiles it instead of putting
-/// it into their graveyard." A static ability of the card itself, functioning while it is in a hand; once another
-/// effect has sent the card elsewhere than the graveyard it no longer applies (CR 616.1f).
+/// it into their graveyard." A static ability of the card, its own or one a permanent gives it (`static_rules::madness`),
+/// functioning while it is in a hand; once another effect has sent the card elsewhere than the graveyard it no longer applies (CR 616.1f).
 fn madness_applies(cx: &Cx, z: &ZoneChange) -> bool {
     z.reason == ZoneReason::Discard
         && z.from.is(ZoneKind::Hand)
         && z.to.is(ZoneKind::Graveyard)
-        && cx.cards().get(card_of(cx, z.object)).madness.is_some()
-        && !cx.lost_all_abilities(z.object)
+        && !crate::static_rules::madness(cx, cx.cards(), z.object).is_empty()
+}
+
+/// The `index`th madness ability of the discarded `card` (`Origin::Madness`).
+fn madness_of(cx: &Cx, card: ObjectId, index: u8) -> Option<Madness> {
+    crate::static_rules::madness(cx, cx.cards(), card).get(index as usize).copied()
 }
 
 /// Flashback's, harmonize's or aftermath's replacement (CR 702.34a, 702.180a, 702.127a): "exile this card instead of putting it
@@ -474,10 +480,15 @@ impl<T> Printed<T> {
     }
 }
 
-/// `id`'s printed replacement effects (`source_texts`), numbered as `Candidate::index` names them.
+/// `id`'s printed replacement effects (`source_texts`), numbered as `Candidate::index` names them. Of a permanent about to enter,
+/// judged as it would exist (CR 614.12), those that function in a graveyard are the ones of the card it still is there, whatever
+/// text it enters with (CR 614.4: an effect replaces an event only if it exists before it), and come first.
 fn printed_replacements<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = Printed<ReplacementDef>> + 'a {
-    source_texts_linked(cx, id)
-        .flat_map(|(card, by)| cx.cards().get(card).replacements.iter().enumerate().map(move |(k, def)| Printed { def, by, card, k }))
+    let entering = matches!(&cx.entering, Some(w) if w.object == id);
+    let of = |(card, by): (CardId, Option<Linked>)| cx.cards().get(card).replacements.iter().enumerate().map(move |(k, def)| Printed { def, by, card, k });
+    let there = (entering && cx.s().obj(id).zone.is(ZoneKind::Graveyard)).then(|| (card_of(cx, id), None));
+    there.into_iter().flat_map(of).filter(|p| p.def.in_graveyard)
+        .chain(source_texts_linked(cx, id).flat_map(of).filter(move |p| !(entering && p.def.in_graveyard)))
 }
 
 /// `id`'s printed prevention effects, numbered through its definitions as `printed_replacements` are.
@@ -511,6 +522,7 @@ static NO_REPLACEMENT: ReplacementDef = ReplacementDef {
     draws: 0,
     proliferates: 0,
     wins: false,
+    enters_as: None,
     damage: None,
     plus: None,
     chosen: None,
@@ -701,6 +713,13 @@ fn granted_prevention_asker(cx: &Cx, e: &ContinuousEffect, card: CardId, index: 
     crate::static_rules::lasting_asker(cx, e, RuleList::GrantedPreventions, card, usize::from(index))
 }
 
+/// Whether a lasting replacement effect about `affected` has that object still: it is live (CR 400.7), or it is the token
+/// `proposal` puts onto the battlefield, which is in no zone until it has entered (CR 111.1). One that a copy of a permanent spell
+/// becomes has the effects of the spell (CR 608.3f, `ops::carry_effects`).
+fn still_about(state: &GameState, affected: ObjectId, proposal: &Proposal) -> bool {
+    live(state, affected) || matches!(proposal, Proposal::ZoneChange(z) if z.object == affected && z.to.is(ZoneKind::Battlefield))
+}
+
 /// Whether any effect could apply to an event about `subject`: a permanent with replacements, or the subject's own
 /// card, which has some that function from every zone. The guard that keeps the hot path free of replacement work.
 pub(crate) fn possible(cx: &Cx, subject: Option<ObjectId>) -> bool {
@@ -716,8 +735,8 @@ pub(crate) fn possible(cx: &Cx, subject: Option<ObjectId>) -> bool {
     }) {
         return true;
     }
-    // One an object was given as an ability: those that function in a graveyard are looked for by a draw alone
-    // (`graveyard_replaces_draws`).
+    // One an object was given as an ability: those that function in a graveyard are looked for only by the events they replace
+    // (`graveyard_replaces`).
     if given_among(cx, !ReplacementDef::GIVEN_IN_GRAVEYARD, subject) {
         return true;
     }
@@ -744,16 +763,23 @@ pub(crate) fn paying_life_replacers(cx: &Cx, player: PlayerId, amount: u32) -> V
     candidates(cx, &Proposal::LifeChange(LifeChange::paying(player, amount)), &[], None, [None; 8]).into_iter().map(|c| c.source).collect()
 }
 
-/// Whether a card in `player`'s graveyard - a token there is none (CR 108.2b) - has an ability that replaces their draws there
-/// (CR 702.52a: dredge), or could have been given one (CR 613.1f).
-fn graveyard_replaces_draws(cx: &Cx, player: PlayerId) -> bool {
+/// Whether a card in `player`'s graveyard - a token there is none (CR 108.2b) - has an ability that replaces events of `kind` there,
+/// their draws (CR 702.52a: dredge), their learning (Retriever Phoenix) or any move to the battlefield (Dearly Departed), or could
+/// have been given one (CR 613.1f).
+fn graveyard_replaces(cx: &Cx, player: PlayerId, kind: ReplacementKind) -> bool {
     let cards = cx.cards();
     cards.any_replaces
         && cx.s().graveyard_cards(player).any(|id| {
             let card = card_of(cx, id);
-            cards.replaces[card.0 as usize] && cards.get(card).replacements.iter().any(|r| r.in_graveyard)
+            cards.replaces[card.0 as usize] && cards.get(card).replacements.iter().any(|r| r.in_graveyard && r.kind == kind)
         })
         || crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD) && cx.s().graveyard_cards(player).next().is_some()
+}
+
+/// Whether a card in any player's graveyard could replace a move to the battlefield from there (CR 113.6b: Dearly Departed). Asked
+/// beside `possible`, and only as something enters: no other event meets such an effect.
+pub(crate) fn graveyards_replace_entries(cx: &Cx) -> bool {
+    cx.s().seats().any(|player| graveyard_replaces(cx, player, ReplacementKind::ZoneChange))
 }
 
 /// Whether every draw `player` has left of the instruction under way changes nothing (CR 121.4, 121.6): the library has no
@@ -782,7 +808,7 @@ pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: Playe
     let attempted = cx.s().player(player).drew_from_empty || crate::static_rules::cant_draw(cx, cx.cards(), player, 1);
     // A card in the graveyard whose ability replaces draws (dredge) is judged with the rest, by `candidates`: dredge needs
     // cards in the library to mill (CR 702.52b), so it never replaces a draw from an empty one.
-    if !graveyard_replaces_draws(cx, player) && !possible(cx, None) {
+    if !graveyard_replaces(cx, player, ReplacementKind::Draw) && !possible(cx, None) {
         return attempted;
     }
     let draw = Proposal::Draw(CardDraw { player, replaced: false });
@@ -842,17 +868,21 @@ fn subject_of(proposal: &Proposal) -> Option<ObjectId> {
         Proposal::Counters(c) => Some(c.object),
         // The permanent tapped for mana. Its own `own_everywhere` effects are looked at where a cost has moved it (a
         // sacrificed Treasure's): no printed card has one of this kind, which would function from its new zone here.
-        Proposal::ManaProduction(m) => Some(m.permanent),
+        // Mana added otherwise is about none: its source is a spell resolving, or none at all.
+        Proposal::ManaProduction(m) => m.tapped.then_some(m.permanent),
         Proposal::Connive(c) => Some(c.creature),
         Proposal::Explore(e) => Some(e.creature),
         Proposal::Untap(u) => Some(u.permanent),
         Proposal::Tap(t) => Some(t.permanent),
+        Proposal::LoyaltyLoss(l) => Some(l.permanent),
         Proposal::CombatDamageAssignment(a) => Some(a.creature),
         Proposal::DrawInstruction(_)
         | Proposal::Draw(_)
         | Proposal::Proliferate(_)
         | Proposal::GameLoss(_)
         | Proposal::Mill(_)
+        | Proposal::Scry(_)
+        | Proposal::Learn(_)
         | Proposal::SpellCopies(_)
         | Proposal::TokenCreation(_)
         | Proposal::PlayerCounters(_)
@@ -888,6 +918,9 @@ fn affected(cx: &Cx, proposal: &Proposal) -> PlayerId {
         Proposal::DrawInstruction(d) => d.player,
         Proposal::Draw(d) => d.player,
         Proposal::Mill(m) => m.player,
+        Proposal::Scry(s) => s.player,
+        Proposal::Learn(l) => l.player,
+        Proposal::LoyaltyLoss(l) => l.controller,
         Proposal::SpellCopies(c) => c.copier,
         // Whoever controls the conniving creature (last controlled, CR 701.50b), who is the one that draws and discards.
         Proposal::Connive(c) => cx.s().obj(c.creature).controller,
@@ -988,7 +1021,7 @@ pub(crate) fn next_whose_control(cx: &mut Cx, proposal: &Proposal, own: Option<(
             let _others = cx.others_text();
             for (e, index, def) in whose_control_effects(cx, proposal.kind()) {
                 let origin = Origin::Granted(e.timestamp);
-                if (!e.kind.outlives_affected() && matches!(e.kind, EffectKind::Replacement { .. }) && !live(cx.s(), e.affected))
+                if (!e.kind.outlives_affected() && matches!(e.kind, EffectKind::Replacement { .. }) && !still_about(cx.s(), e.affected, proposal))
                     || applied.contains(&(e.source, index, origin))
                 {
                     continue;
@@ -1122,6 +1155,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     {
         return Vec::new();
     }
+    // Nor is learning an effect has replaced (CR 614.6).
+    if let Proposal::Learn(l) = proposal
+        && l.replaced
+    {
+        return Vec::new();
+    }
     // Nor are counters of which none are left to put.
     if let Proposal::Counters(c) = proposal
         && c.counts.iter().all(|&n| n <= 0)
@@ -1168,7 +1207,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     // Whether an object could have been given one that replaces such an event (CR 613.1f), where it functions in a graveyard and
     // where it doesn't.
     let given = given_among(cx, 1 << kind as u32, subject);
-    let given_in_graveyard = kind == ReplacementKind::Draw && crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD);
+    let given_in_graveyard = matches!(kind, ReplacementKind::Draw | ReplacementKind::Learn | ReplacementKind::ZoneChange) && crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD);
     // Or a prevention effect (CR 615.1).
     let given_prevention = kind == ReplacementKind::Damage && given_among(cx, ReplacementDef::GIVEN_PREVENTION, subject);
     // Whether a static ability's prevention effect meets this damage. One that uses up a counter for each 1 damage has one left
@@ -1177,12 +1216,22 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         PreventionAmount::CounterForEach(kind) => counters_left(cx, id, kind) > 0,
         _ => preventable || def.then.is_some(),
     };
+    // Mana not produced by a permanent tapped for mana meets only the effects that say they are of any mana (CR 106.12b, 614.1a).
+    let untapped = matches!(proposal, Proposal::ManaProduction(m) if !m.tapped);
     let mut consider = |id: ObjectId, at: At| {
+        if untapped {
+            return;
+        }
         // A permanent about to enter is judged as it would exist on the battlefield (CR 614.12): the card its replacements
         // of its own are read from is the one it would have there (a copy's), as its abilities are whether it would have
         // lost them (`Query::lost_all_abilities`).
         // A permanent that has lost all its abilities has no replacement effects (CR 613.1f), but those given it since (CR 613.7).
-        let prints = source_text_ids(cx, id).any(|c| cards.replaces[c.0 as usize]) && !cx.lost_all_abilities(id);
+        // What functions in a graveyard is of the card as it is there, though it is the one about to enter.
+        let prints = if at == At::Graveyard {
+            cards.replaces[card_of(cx, id).0 as usize] && !crate::layers::lost_all_abilities(cards, cx.s(), &cx.g.log, id)
+        } else {
+            source_text_ids(cx, id).any(|c| cards.replaces[c.0 as usize]) && !cx.lost_all_abilities(id)
+        };
         let given = if at == At::Graveyard { given_in_graveyard } else { given };
         // A static ability's prevention effects function only while its permanent is on the battlefield (CR 604.1), an emblem's in
         // the command zone (CR 114.4).
@@ -1274,13 +1323,23 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     {
         consider(id, At::Own);
     }
-    // The drawing player's graveyard, whose cards' dredge replaces their draws (CR 702.52a): a token still there as the draw is
-    // made is no card (CR 108.2b).
-    if let Proposal::Draw(d) = proposal
-        && graveyard_replaces_draws(cx, d.player)
+    // The graveyard of the player who would draw, whose cards' dredge replaces their draws (CR 702.52a), or learn: a token still there
+    // as they would is no card (CR 108.2b).
+    if let Proposal::Draw(CardDraw { player, .. }) | Proposal::Learn(Learn { player, .. }) = *proposal
+        && graveyard_replaces(cx, player, kind)
     {
-        for id in cx.s().graveyard_cards(d.player) {
+        for id in cx.s().graveyard_cards(player) {
             consider(id, At::Graveyard);
+        }
+    }
+    // Every graveyard whose cards replace moves to the battlefield (CR 113.6b: Dearly Departed).
+    if let Proposal::ZoneChange(z) = proposal
+        && z.to.is(ZoneKind::Battlefield)
+    {
+        for player in cx.s().seats().filter(|&player| graveyard_replaces(cx, player, kind)) {
+            for id in cx.s().graveyard_cards(player) {
+                consider(id, At::Graveyard);
+            }
         }
     }
     // The replacement effects spells and abilities made, still lasting (CR 611.2): one about an object ends with it.
@@ -1312,7 +1371,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
             }
             _ => continue,
         };
-        if !outlives && !live(cx.s(), e.affected) {
+        if !outlives && !still_about(cx.s(), e.affected, proposal) {
             continue;
         }
         let def = &cards.get(card).granted_replacements[index as usize];
@@ -1320,7 +1379,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         if def.counted && e.kind.replacement_value() == 0 {
             continue;
         }
-        if def.kind != kind || applied.contains(&(e.source, index, Origin::Granted(e.timestamp))) {
+        if def.kind != kind || untapped && !def.any_mana || applied.contains(&(e.source, index, Origin::Granted(e.timestamp))) {
             continue;
         }
         // Whose control it is under was settled before any of these (CR 616.1b, `next_whose_control`).
@@ -1396,9 +1455,9 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     if let (Some(e), Proposal::ZoneChange(z)) = (entry, proposal)
         && z.object == e.object
         && z.to.is(ZoneKind::Battlefield)
-        && let Some(counters) = e.counters_if
+        && let Some((counters, words)) = e.counters_if
         && let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object)
-        && counters.counters(&w.chars).iter().any(|&n| n > 0)
+        && counters.counters(&w.chars, words).iter().any(|&n| n > 0)
     {
         found.push(Candidate { source: e.object, index: 0, origin: Origin::CountersIf });
     }
@@ -1417,11 +1476,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     // The discarded card's own madness (CR 702.35a), ordered with the rest (CR 616.1). It is offered first, as the
     // order its owner almost always wants: declining the cast still puts the card into the graveyard, where the other
     // effects meet it again. A player or bot who takes the first offer keeps the madness.
+    // Of several madness abilities the owner chooses the one that exiles it, each an effect of its own.
     if let Proposal::ZoneChange(z) = proposal
-        && !applied.contains(&(z.object, 0, Origin::Madness))
         && madness_applies(cx, z)
     {
-        found.insert(0, Candidate { source: z.object, index: 0, origin: Origin::Madness });
+        let each = (0..crate::static_rules::madness(cx, cx.cards(), z.object).len()).map(|i| Candidate { source: z.object, index: i as u8, origin: Origin::Madness });
+        found.splice(0..0, each.filter(|c| !applied.contains(&(c.source, c.index, c.origin))));
     }
     // A spell's own replacements of its leaving the stack (CR 702.34a, 614.1a), ordered with the rest (CR 616.1): of the spell
     // itself, which is what the player ordering them is shown. Offered first, as the order its controller almost always wants.
@@ -1555,7 +1615,7 @@ fn granted<'a>(cx: &'a Cx, timestamp: u32) -> Option<(&'a ContinuousEffect, &'st
 }
 
 /// The card among `id`'s definitions (`source_text_ids`) whose printed effect is number `index`, each definition holding
-/// `count` of them: what `printed_replacement` and `printed_prevention` number through.
+/// `count` of them: what `printed_prevention` numbers through.
 fn printed_card(cx: &Cx, id: ObjectId, index: u8, count: fn(&CardDef) -> usize) -> Option<CardId> {
     let mut left = usize::from(index);
     for card in source_text_ids(cx, id) {
@@ -1575,7 +1635,7 @@ fn printed_card(cx: &Cx, id: ObjectId, index: u8, count: fn(&CardDef) -> usize) 
 fn hint_text(cx: &Cx, c: &Candidate) -> Option<(CardId, Words)> {
     match c.origin {
         Origin::Printed if !printed_replacement(cx, c.source, c.index).by_rule => {
-            Some((printed_card(cx, c.source, c.index, |d| d.replacements.len())?, Query::words(cx, c.source)))
+            Some((printed_replacements(cx, c.source).nth(c.index as usize)?.card, Query::words(cx, c.source)))
         }
         Origin::Given(instance) if !static_replacement(cx, *c).by_rule => {
             Some((instance.ability.card, static_words(cx, *c).unwrap_or_else(|| Query::words(cx, c.source))))
@@ -1604,7 +1664,10 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
     match c.origin {
         Origin::Printed | Origin::Given(_) => static_replacement(cx, *c).hint,
         Origin::Granted(timestamp) => granted(cx, timestamp).map_or("", |(_, def)| def.hint),
-        Origin::Madness => MADNESS_HINT,
+        Origin::Madness => match madness_of(cx, c.source, c.index).and_then(|m| m.granter) {
+            Some((granter, i)) => cx.cards().get(granter).granted_madness[i as usize].text,
+            None => MADNESS_HINT,
+        },
         Origin::Commander => "put this commander into the command zone instead",
         Origin::Flashback => FLASHBACK_HINT,
         Origin::ExileInstead => match ExileInsteads::ALL.get(c.index as usize) {
@@ -1785,7 +1848,8 @@ type Entry = (ZoneChange, Entering);
 fn judge(cx: &mut Cx, (z, e): &Entry) {
     cx.entering = None;
     if z.to.is(ZoneKind::Battlefield) {
-        let mut entering = Entering { controller: z.controller, tapped: z.tapped, subtypes: z.subtypes, ..*e };
+        let mut entering =
+            Entering { controller: z.controller, tapped: z.tapped, subtypes: z.subtypes, also_becomes: z.becomes, ..*e };
         crate::ops::add_counters(&mut entering, &z.counters);
         cx.entering = Some(crate::ops::WouldExist { given: z.counters, ..crate::ops::as_it_would_exist(cx, &entering) });
     }
@@ -1867,8 +1931,8 @@ fn outcomes(cx: &mut Cx, (z, e): &Entry, c: Candidate) -> Option<Vec<Entry>> {
             (def.apply)(&WithWords::effect(cx, effect), &asker, effect.affected, &mut after);
         }
         Origin::CountersIf => {
-            let counters = entry.counters_if.take()?;
-            crate::ops::add_counters(&mut entry, &counters.counters(&cx.entering.as_ref()?.chars));
+            let (counters, words) = entry.counters_if.take()?;
+            crate::ops::add_counters(&mut entry, &counters.counters(&cx.entering.as_ref()?.chars, words));
         }
         Origin::EntersWith(ability) => {
             let under = Entering { controller: z.controller, tapped: z.tapped, ..entry };
@@ -1903,7 +1967,7 @@ fn own_decides_what_it_is(cx: &mut Cx, (z, e): (&ZoneChange, &Entering)) -> bool
         return false;
     }
     let mut counts = |tapped: bool, more: i32| {
-        let mut entering = Entering { controller: z.controller, tapped, subtypes: z.subtypes, ..*e };
+        let mut entering = Entering { controller: z.controller, tapped, subtypes: z.subtypes, also_becomes: z.becomes, ..*e };
         crate::ops::add_counters(&mut entering, &z.counters.map(|n| n + more));
         let would = crate::ops::as_it_would_exist(cx, &entering);
         crate::ops::intrinsic_counters(cx, &entering, Some(&would.chars))
@@ -2184,11 +2248,13 @@ enum DamageProgress {
 /// chooses what applies (CR 616.1); what else is of an object is judged as its event is (`Cx::one_event`).
 fn still_happens(cx: &Cx, proposal: &mut Proposal) -> bool {
     match proposal {
-        Proposal::Tap(Tap { permanent, controller }) | Proposal::CombatDamageAssignment(CombatDamageAssignment { creature: permanent, controller }) => {
+        Proposal::Tap(Tap { permanent, controller })
+        | Proposal::LoyaltyLoss(LoyaltyLoss { permanent, controller, .. })
+        | Proposal::CombatDamageAssignment(CombatDamageAssignment { creature: permanent, controller }) => {
             *controller = cx.s().obj(*permanent).controller;
             true
         }
-        Proposal::LifeChange(_) | Proposal::DrawInstruction(_) | Proposal::Draw(_) | Proposal::Mill(_) | Proposal::SpellCopies(_) | Proposal::Proliferate(_) | Proposal::GameLoss(_)
+        Proposal::LifeChange(_) | Proposal::DrawInstruction(_) | Proposal::Draw(_) | Proposal::Mill(_) | Proposal::Scry(_) | Proposal::Learn(_) | Proposal::SpellCopies(_) | Proposal::Proliferate(_) | Proposal::GameLoss(_)
         | Proposal::PlayerCounters(_) | Proposal::TokenCreation(_) | Proposal::ManaProduction(_) => cx.s().in_game(affected(cx, proposal)),
         _ => true,
     }
@@ -2305,7 +2371,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
             Origin::Madness => {
                 if let Proposal::ZoneChange(z) = proposal {
                     z.to = Zone::exile(z.to.player);
-                    z.madness = true;
+                    z.madness = madness_of(cx, source, index);
                 }
             }
             Origin::Commander => {
@@ -2369,12 +2435,12 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
             // them (CR 614.12).
             Origin::CountersIf => {
                 if let (Some(e), Proposal::ZoneChange(z)) = (entry.as_deref_mut(), &mut *proposal)
-                    && let Some(counters) = e.counters_if.take()
+                    && let Some((counters, words)) = e.counters_if.take()
                     && let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object)
                 {
                     e.controller = z.controller;
                     e.tapped = z.tapped;
-                    for (n, with) in e.counters.iter_mut().zip(counters.counters(&w.chars)) {
+                    for (n, with) in e.counters.iter_mut().zip(counters.counters(&w.chars, words)) {
                         *n += with;
                     }
                     cx.entering = Some(crate::ops::as_it_would_exist(cx, e));
@@ -3027,7 +3093,7 @@ pub(crate) enum Afterward {
     /// A lasting replacement effect's, the effect as it was as it first applied.
     Granted { then: cantrip_api::GrantedThen, effect: ContinuousEffect, asker: Asker, parts: Vec<Replaced>, applied: Vec<Applied> },
     /// What a `then` that was run with the event (`MoreDone::WithTheEvent`) returned that is an event of its own after it: the
-    /// damage it deals.
+    /// damage it deals, and the game a player loses.
     Settled { by: Doing, parts: Vec<Together> },
     /// A lasting prevention effect's, the effect as it was when it first applied to the event, with what it prevented of each
     /// part: its `then` (CR 615.5), the use of a "next time" (CR 615.8), and the life it gains with the damage's
@@ -3196,7 +3262,7 @@ pub(crate) fn more_with_the_event(cx: &Cx) -> bool {
 
 /// What the replacement effects on the event under way, all of it formed and none of it done, do as a part of it (CR 614.6,
 /// `MoreDone::WithTheEvent`), each with the effect it is of: their `then`s are run, and what they returned is the caller's to
-/// make happen with the event. The damage they deal waits until the event has happened (`Afterward::Settled`).
+/// make happen with the event. The damage they deal, and a loss of the game, wait until the event has happened (`Afterward::Settled`).
 pub(crate) fn with_the_event(cx: &mut Cx) -> Vec<(Doing, Vec<Together>)> {
     if !more_with_the_event(cx) {
         return Vec::new();
@@ -3208,7 +3274,7 @@ pub(crate) fn with_the_event(cx: &mut Cx) -> Vec<(Doing, Vec<Together>)> {
     let mut done = Vec::with_capacity(run.len());
     for (by, parts) in run {
         let by = by.expect("a replacement effect's doing");
-        let (deals, parts): (Vec<_>, Vec<_>) = parts.into_iter().partition(|part| matches!(part, Together::Damage { .. }));
+        let (deals, parts): (Vec<_>, Vec<_>) = parts.into_iter().partition(|part| matches!(part, Together::Damage { .. } | Together::LoseGame { .. }));
         if !deals.is_empty() && let Some(event) = &mut cx.g.afterward {
             event.rest.push(Afterward::Settled { by: by.clone(), parts: deals });
         }
@@ -3259,7 +3325,7 @@ fn carry_out(cx: &mut Cx, rest: Vec<Afterward>, spared: &[ObjectId]) {
 
 /// Runs the `then` of each effect of `rest`, those of the active player's effects first, then each other player's in turn order
 /// (CR 101.4, 121.2c), in the order they first applied: what each returned, nothing of it done yet, with the effect it is of. A
-/// permanent one has named to sacrifice is on its way (`ops::moves_already`), so the next can't choose it as well.
+/// permanent one has named to sacrifice, or a card to exile, is on its way (`ops::moves_already`), so the next can't choose it as well.
 fn run_thens(cx: &mut Cx, mut rest: Vec<Afterward>) -> Vec<(Option<Doing>, Vec<Together>)> {
     let listed = cx.s().moving_together.borrow().len();
     rest.sort_by_key(|r| match r {
@@ -3303,7 +3369,10 @@ fn run_thens(cx: &mut Cx, mut rest: Vec<Afterward>) -> Vec<(Option<Doing>, Vec<T
             }
         });
         let named = done.last().into_iter().flat_map(|(_, with)| with)
-            .filter_map(|part| if let Together::Sacrifice { permanent, .. } = part { Some(*permanent) } else { None });
+            .filter_map(|part| match *part {
+                Together::Sacrifice { permanent: named, .. } | Together::Exile { card: named } => Some(named),
+                _ => None,
+            });
         cx.s().moving_together.borrow_mut().extend(named);
     }
     cx.s().moving_together.borrow_mut().truncate(listed);
@@ -3433,7 +3502,7 @@ fn chosen_for(cx: &mut Cx, c: Candidate, part: &Proposal) -> Option<(Asker, cant
         optional: false,
         least: 1,
         count: 1,
-        any_number: false,
+        any_number: false, obliged: None,
     };
     let publishes = if cx.publishes_choices() { crate::publishes(cx.s(), &ask) } else { None };
     let object = match cx.ask_publishing(you, ask, publishes) {
@@ -3638,6 +3707,9 @@ fn drop_replaced_arrival(before: &Proposal, after: &mut Proposal) {
         for (n, replaced) in a.counters.iter_mut().zip(b.counters) {
             *n -= replaced;
         }
+        if a.becomes == b.becomes {
+            a.becomes = AlsoBecomes::NONE;
+        }
     }
 }
 
@@ -3663,11 +3735,27 @@ fn reshape(cx: &Cx, c: &Candidate, proposal: &mut Proposal) {
     }
 }
 
+/// Which mana a replacement effect could apply to (`mana_may_be_replaced`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct ManaReplaced {
+    /// What a permanent tapped for mana produces (CR 106.12b).
+    tapped: bool,
+    /// What any other spell or ability adds (`GrantedReplacementDef::any_mana`).
+    added: bool,
+}
+
+impl ManaReplaced {
+    /// Whether it could apply to the mana of an ability that `taps` its permanent for mana, or of one that doesn't.
+    pub(crate) fn of(self, taps: bool) -> bool {
+        if taps { self.tapped } else { self.added }
+    }
+}
+
 /// Whether a replacement effect could apply to the mana a permanent tapped for mana produces (CR 106.12b): a permanent on the
 /// battlefield whose card has one (`CardTable::mana_replaces`) or that could have been given one, or one a spell or ability made, still
 /// lasting. The guard that keeps a tap for mana, and the advice on what one would produce, free of the production's proposal on
-/// nearly every board.
-pub(crate) fn mana_may_be_replaced(cx: &Cx) -> bool {
+/// nearly every board. And whether one could apply to mana any other spell or ability adds, which is nearly never.
+pub(crate) fn mana_may_be_replaced(cx: &Cx) -> ManaReplaced {
     mana_may_be_replaced_in(cx.s(), cx.cards())
 }
 
@@ -3680,15 +3768,42 @@ pub(crate) fn given_holds_back(cx: &Cx, id: ObjectId, moves: bool) -> bool {
 }
 
 /// `mana_may_be_replaced`, of a position.
-pub(crate) fn mana_may_be_replaced_in(s: &GameState, cards: &CardTable) -> bool {
-    s.battlefield().iter().any(|&id| cards.texts(s, s.obj(id)).any(|c| cards.mana_replaces[c.0 as usize]))
+pub(crate) fn mana_may_be_replaced_in(s: &GameState, cards: &CardTable) -> ManaReplaced {
+    let added = added_mana_may_be_replaced(s, cards);
+    let tapped = added || s.battlefield().iter().any(|&id| cards.texts(s, s.obj(id)).any(|c| cards.mana_replaces[c.0 as usize]))
         || crate::layers::replacement_given_possible(cards, s, 1 << ReplacementKind::ManaProduction as u32)
         || s.effects.iter().any(|e| match e.kind {
             EffectKind::Replacement { card, index, .. } | EffectKind::ReplacementRule { card, index, .. } => {
                 cards.get(card).granted_replacements[index as usize].kind == ReplacementKind::ManaProduction
             }
             _ => false,
-        })
+        });
+    ManaReplaced { tapped, added }
+}
+
+/// Whether an effect of a spell or ability lasts that replaces mana however it is added (`GrantedReplacementDef::any_mana`).
+fn added_mana_may_be_replaced(s: &GameState, cards: &CardTable) -> bool {
+    s.effects.iter().any(|e| match e.kind {
+        EffectKind::ReplacementRule { card, index, .. } => cards.get(card).granted_replacements[index as usize].any_mana,
+        _ => false,
+    })
+}
+
+/// What a spell or ability of `player` adds instead of `made`, its source `source`, where no permanent tapped for mana produces it
+/// (`ManaProduction::tapped`): each type of mana the replacement effects leave (CR 614.1a, 616.1), `made` itself nearly always.
+pub(crate) fn added_mana(cx: &mut Cx, made: crate::Produced, source: ObjectId, player: Option<PlayerId>) -> Vec<crate::Produced> {
+    let Some(player) = player.filter(|_| made.amount > 0 && source != ObjectId::NONE && added_mana_may_be_replaced(cx.s(), cx.cards())) else {
+        return vec![made];
+    };
+    let mut mana = ManaPool::default();
+    mana.0[made.mana as usize] = made.amount;
+    let production = ManaProduction { permanent: source, player, to: made.to, mana, restriction: made.restriction, lasts: made.lasts, tapped: false };
+    let left = mana_production(cx, production);
+    Mana::ALL
+        .into_iter()
+        .filter(|&mana| left.mana.get(mana) > 0)
+        .map(|mana| crate::Produced { to: left.to, mana, amount: left.mana.get(mana), restriction: left.restriction, lasts: left.lasts, kinds: made.kinds })
+        .collect()
 }
 
 /// The mana a permanent tapped for mana produces (CR 106.12b): what is left of `production` once every replacement effect that
@@ -3771,7 +3886,7 @@ pub(crate) fn mana_outcomes(cx: &Cx, production: ManaProduction) -> Vec<ManaProd
 /// multiplies it (Mana Reflection), and none reads more than whether there are two or more (Damping Sphere's). Mixed
 /// colors add no distinct output type: every such replacement maps each unit, or the whole total, alike.
 pub(crate) fn combination_types(cx: &Cx, permanent: ObjectId, player: PlayerId, colors: ColorSet,
-    total: Option<u32>, restriction: Option<ManaRestriction>) -> u8 {
+    total: Option<u32>, restriction: Option<ManaRestriction>, tapped: bool) -> u8 {
     if total == Some(0) { return 0; }
     let mut bounds = match total { Some(total) => vec![total], None => vec![1, 2] };
     if total.is_none() {
@@ -3808,7 +3923,7 @@ pub(crate) fn combination_types(cx: &Cx, permanent: ObjectId, player: PlayerId, 
         for color in colors.iter() {
             let mut mana = ManaPool::default();
             mana.0[color.mana() as usize] = total;
-            for outcome in mana_outcomes(cx, ManaProduction { permanent, player, to: player, mana, restriction, lasts: ManaLasts::Step }) {
+            for outcome in mana_outcomes(cx, ManaProduction { permanent, player, to: player, mana, restriction, lasts: ManaLasts::Step, tapped }) {
                 for m in Mana::ALL {
                     if outcome.mana.get(m) > 0 { types |= 1 << m as u8; }
                 }
@@ -4032,7 +4147,7 @@ pub(crate) fn zone_change_of(cx: &mut Cx, change: ZoneChange, enters_as: Option<
         return change;
     }
     let mut proposal = Proposal::ZoneChange(change);
-    // One a replacement gives a subtype is judged from then on (`ops::rejudge_entering`), and no longer once its entry is settled.
+    // One a replacement gives a subtype, or makes something more, is judged from then on (`ops::rejudge_entering`), and no longer once its entry is settled.
     let unjudged = (!cx.entering.as_ref().is_some_and(|w| w.object == change.object)).then(|| cx.entering.clone());
     apply_to_observed(cx, &mut proposal, None, enters_as, None);
     if let Some(outer) = unjudged {
@@ -4167,6 +4282,46 @@ pub fn mill_count(cx: &mut Cx, player: PlayerId, count: u32) -> u32 {
     }
 }
 
+/// An instruction to scry (CR 701.22a): how many cards are looked at once every effect that changes the number has applied (CR
+/// 614.1a), before any is.
+pub fn scry_count(cx: &mut Cx, player: PlayerId, count: u32) -> u32 {
+    if !possible(cx, None) {
+        return count;
+    }
+    let mut proposal = Proposal::Scry(ScryInstruction { player, count });
+    apply(cx, &mut proposal);
+    match proposal {
+        Proposal::Scry(s) => s.count,
+        _ => unreachable!("an effect cannot change the kind of the event"),
+    }
+}
+
+/// A player about to learn (CR 701.48a): whether an effect has replaced it (CR 614.1a), so that it does not happen (CR 614.6). What the
+/// effect does instead, its `then`, is done as it applies. A card in their graveyard may have such an effect (`graveyard_replaces`).
+pub fn would_learn(cx: &mut Cx, player: PlayerId) -> bool {
+    if !graveyard_replaces(cx, player, ReplacementKind::Learn) && !possible(cx, None) {
+        return false;
+    }
+    let mut proposal = Proposal::Learn(Learn { player, replaced: false });
+    apply(cx, &mut proposal);
+    matches!(proposal, Proposal::Learn(Learn { replaced: true, .. }))
+}
+
+/// How many loyalty counters one event's damage removes from `permanent`, of the `amount` it would (CR 120.3c), once every effect that
+/// changes that result has applied (CR 120.4c, 614.1a). `amount` is no more than it has.
+pub fn loyalty_loss(cx: &mut Cx, permanent: ObjectId, amount: u32) -> u32 {
+    if amount == 0 || !possible(cx, None) {
+        return amount;
+    }
+    let controller = cx.s().obj(permanent).controller;
+    let mut proposal = Proposal::LoyaltyLoss(LoyaltyLoss { permanent, controller, amount });
+    apply(cx, &mut proposal);
+    match proposal {
+        Proposal::LoyaltyLoss(l) => l.amount,
+        _ => unreachable!("an effect cannot change the kind of the event"),
+    }
+}
+
 /// An instruction to copy a spell (CR 707.10) that would make `count` copies: how many `copier` makes once every effect that
 /// changes the number has applied (CR 614.1a), before any of them is put onto the stack.
 pub fn spell_copy_count(cx: &mut Cx, spell: ObjectId, copier: PlayerId, count: u32) -> u32 {
@@ -4274,7 +4429,7 @@ pub(crate) fn untap(cx: &mut Cx, untap: Untap) -> Untap {
 /// One card about to be drawn (CR 121.1, 121.6): whether an effect has replaced the draw, so that nothing is drawn. What
 /// the effect does instead is done as it applies, before the draws of an instruction to draw several go on (CR 121.6b).
 pub fn draw_replaced(cx: &mut Cx, player: PlayerId) -> bool {
-    if !possible(cx, None) && !graveyard_replaces_draws(cx, player) {
+    if !possible(cx, None) && !graveyard_replaces(cx, player, ReplacementKind::Draw) {
         return false;
     }
     let mut proposal = Proposal::Draw(CardDraw { player, replaced: false });
@@ -5812,7 +5967,7 @@ mod tests {
         cantrip_api::Game::add_player_effect(&mut cx, ME, source, EffectKind::ReplacementRule { card, index: 0, value: 3, player: None }, Duration::EndOfTurn);
         let mut mana = ManaPool::default();
         mana.0[Mana::G as usize] = 1;
-        let production = ManaProduction { permanent: source, player: ME, to: ME, mana, restriction: None, lasts: ManaLasts::Step };
+        let production = ManaProduction { permanent: source, player: ME, to: ME, mana, restriction: None, lasts: ManaLasts::Step, tapped: true };
         let outcomes = mana_outcomes(&cx, production);
         assert_eq!(outcomes.len(), 1);
         assert_eq!(outcomes[0].mana.get(Mana::G), 3);
@@ -6584,7 +6739,7 @@ mod tests {
         cantrip_api::Game::add_player_effect(&mut cx, ME, source, EffectKind::ReplacementRule { card, index: 0, value: 0, player: None }, Duration::EndOfTurn);
         let mut mana = ManaPool::default();
         mana.0[Mana::G as usize] = 1;
-        let outcomes = mana_outcomes(&cx, ManaProduction { permanent: source, player: ME, to: ME, mana, restriction: None, lasts: ManaLasts::Step });
+        let outcomes = mana_outcomes(&cx, ManaProduction { permanent: source, player: ME, to: ME, mana, restriction: None, lasts: ManaLasts::Step, tapped: true });
         assert_eq!(outcomes.len(), 2);
         assert!(outcomes.iter().any(|m| m.mana.get(Mana::G) == 1));
         assert!(outcomes.iter().any(|m| m.mana.get(Mana::R) == 1));
@@ -6614,11 +6769,13 @@ mod tests {
             counters: with(2, 0),
             counters_by: ME,
             subtypes: SubtypeSet::NONE,
+            becomes: AlsoBecomes::NONE,
             reveal: false,
             shuffle: false,
             is_card: true,
-            madness: false,
+            madness: None,
             pays_characteristic: false,
+            cycled: false,
             exiled_with: Some(linked),
             sent_by: ObjectId::NONE,
             flashback: false,

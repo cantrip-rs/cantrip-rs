@@ -1,0 +1,8 @@
+{
+  "name": "Eternal Scourge",
+  "manaCost": "{3}",
+  "type": "Creature — Eldrazi Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "You may cast this card from exile.\nWhen this creature becomes the target of a spell or ability an opponent controls, exile this creature."
+}

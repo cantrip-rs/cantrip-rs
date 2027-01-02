@@ -1,0 +1,44 @@
+# Syphon Essence {2}{U}: "Counter target creature or planeswalker spell. Create a Blood token." On turn 2 Bot2 casts Mox Pearl, an artifact
+# spell that is neither: with the mana ready it is refused as a target (CR 115.1) and resolves. Then Bot2 casts Jace, the Mind Sculptor, which
+# is countered, and Bot1 makes a Blood token.
+
+[Bot1 Deck]
+Syphon Essence
+Black Lotus
+Island x25
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Black Lotus
+Jace, the Mind Sculptor
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Syphon Essence.Cast(Mox Pearl)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+Bot2.Pass
+Bot1.Hand.Syphon Essence.Cast(Jace, the Mind Sculptor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Blood Token
+Bot1.Graveyard = Syphon Essence; Black Lotus
+Bot2.Battlefield = Island; Mox Pearl
+Bot2.Graveyard = Jace, the Mind Sculptor; Black Lotus

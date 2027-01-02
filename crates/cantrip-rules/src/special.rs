@@ -252,7 +252,7 @@ pub struct OwnSpecialAction {
     pub about: Target,
     pub timing: SpecialActionTiming,
     /// The effect that allows it, which taking it may end (CR 116.2c); none for one a rule gives (`PlayRule::LibraryTopPlot`,
-    /// `PlayRule::HandForetell`).
+    /// `PlayRule::HandForetell`) or a permanent gives any player (`CardDef::any_player_actions`).
     effect: Option<ContinuousEffect>,
 }
 
@@ -286,7 +286,8 @@ pub fn mana_special_action(s: &GameState, player: PlayerId, index: u8) -> Option
 /// the effects that let them take an action at a later time (CR 116.2c), in the order they began; then the plot action a
 /// rule gives them for the top card of their library, where it is not a land (CR 702.170a, `PlayRule::LibraryTopPlot`: "You
 /// may plot nonland cards from the top of your library"), at sorcery timing, which no effect there gives its own timing; then
-/// foretell, any time on their turn, for each nonland card in their hand that has none (CR 702.143a, `PlayRule::HandForetell`).
+/// foretell, any time on their turn, for each nonland card in their hand that has none (CR 702.143a, `PlayRule::HandForetell`);
+/// then those a permanent gives any player, whoever controls it (CR 116.2d, `CardDef::any_player_actions`).
 pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -> Vec<OwnSpecialAction> {
     let s = q.state();
     let mut actions: Vec<OwnSpecialAction> = granted_special_actions(s, player).collect();
@@ -321,6 +322,13 @@ pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -
             }
         }
     }
+    actions.extend(static_rules::any_player_actions(q, cards, player).into_iter().map(|(source, ability)| OwnSpecialAction {
+        source,
+        ability,
+        about: Target::None,
+        timing: SpecialActionTiming::Priority,
+        effect: None,
+    }));
     actions
 }
 
@@ -381,7 +389,7 @@ pub(crate) fn take_mana_special_action(cx: &mut Cx, player: PlayerId, source: Ob
         crate::library_visibility::release(cx);
     }
     let outer = cx.mana_source.replace(source);
-    add_listed(cx, player, def, None);
+    cx.acting_as(player, |cx| add_listed(cx, player, def, None));
     cx.mana_source = outer;
     Ok(())
 }

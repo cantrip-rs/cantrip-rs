@@ -1,0 +1,8 @@
+{
+  "name": "Thundercloud Shaman",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Giant Shaman",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, it deals damage equal to the number of Giants you control to each non-Giant creature."
+}

@@ -4,20 +4,14 @@ use cantrip_mechanics::tokens;
 use cantrip_mechanics::triggers::{self, THIS_ENTERS};
 use cantrip_oracle as oracle;
 
-fn other_artifact_or_creature_the_slots_opponent_controls(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+fn other_artifact_or_creature_the_slots_player_controls(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     let Target::Object(id) = t else { return false };
     id != asker.source && targets::controlled_by_slot_opponent(q, id) && filters::artifact_or_creature(q, asker, id)
 }
 
-fn other_artifact_or_creature_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    let Target::Object(id) = t else { return false };
-    id != asker.source && q.controller(id) == asker.controller && targets::artifact_or_creature_filter(q, asker, t)
-}
-
-/// "For each player" is the controller (a slot of their own) and each opponent (a slot each, in seat order) (CR 601.2c, 115.1).
-const YOUR_OWN: TargetSpec = target(other_artifact_or_creature_you_control).between(0, 1).labelled("Artifact or creature you control");
-const FOR_EACH_OPPONENT: TargetSpec =
-    target(other_artifact_or_creature_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT).labelled("Artifact or creature {player} controls");
+/// "For each player, choose up to one other target artifact or creature that player controls" (CR 601.2c, 115.1).
+const FOR_EACH_PLAYER: TargetSpec =
+    target(other_artifact_or_creature_the_slots_player_controls).between(0, TargetSpec::EACH_PLAYER).labelled("Artifact or creature {player} controls");
 
 /// "For as long as this creature remains on the battlefield, the chosen permanents become Treasure artifacts with '{T}, Sacrifice this
 /// artifact: Add one mana of any color' and lose all other abilities" (CR 611.2a, 613.1d, 613.1f, 613.6, 205.1a): one effect, by which a
@@ -56,7 +50,7 @@ pub static CARD: CardDef = CardDef {
             become_treasures,
             "When this creature enters, for each player, choose up to one other target artifact or creature that player controls. For as long as this creature remains on the battlefield, the chosen permanents become Treasure artifacts with \"{T}, Sacrifice this artifact: Add one mana of any color\" and lose all other abilities.",
         )
-        .targets(&[YOUR_OWN, FOR_EACH_OPPONENT]),
+        .targets(&[FOR_EACH_PLAYER]),
     ],
     delayed: tokens::TREASURE.abilities,
     ..oracle::KITESAIL_LARCENIST

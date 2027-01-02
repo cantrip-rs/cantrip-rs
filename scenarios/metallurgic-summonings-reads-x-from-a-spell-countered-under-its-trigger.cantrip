@@ -1,0 +1,54 @@
+# A Blaze with X = 3 has mana value 4. The opponent counters it while the Summonings' ability is above it: the Construct is
+# 4/4 all the same, from the spell as it last was on the stack (the rulings).
+
+[Bot1 Deck]
+Metallurgic Summonings
+Blaze
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Counterspell
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Metallurgic Summonings.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blaze.Cast(Bot2; X: 3)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Counterspell.Cast(Stack.Blaze)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Construct Token.Power = 4
+Bot1.Battlefield.Construct Token.Toughness = 4
+Bot2.Life = 20

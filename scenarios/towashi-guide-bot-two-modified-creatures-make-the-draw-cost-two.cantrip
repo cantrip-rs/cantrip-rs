@@ -1,0 +1,69 @@
+# Towashi Guide-Bot's draw ability costs {1} less for each modified creature Bot1 controls (CR 601.2f). On turn 1 the first Towashi's enters
+# ability puts its counter on Memnite, the only other creature. On turn 3 the second Towashi (drawn that turn) enters and its counter
+# goes on the first Towashi, so two creatures are modified. On turn 5 the first Towashi's draw costs {2}: two Mox Pearls pay for it,
+# and the third and fourth stay untapped. A cost that fell by only one would leave the draw unpayable with two moxes.
+
+[Bot1 Deck]
+Forest
+Mox Pearl x4
+Memnite
+Towashi Guide-Bot
+Towashi Guide-Bot
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Towashi Guide-Bot.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Towashi Guide-Bot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Towashi Guide-Bot#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Towashi Guide-Bot#1.Activate
+? Bot1.Battlefield.Mox Pearl#3.Tapped = false
+? Bot1.Battlefield.Mox Pearl#4.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Memnite.Power = 2

@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Vineyard",
+  "manaCost": "{G}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "At the beginning of each player's first main phase, that player adds {G}{G}."
+}

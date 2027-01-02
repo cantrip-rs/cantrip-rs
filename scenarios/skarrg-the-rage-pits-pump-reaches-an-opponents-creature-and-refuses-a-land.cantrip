@@ -1,0 +1,41 @@
+# Skarrg's pump takes an opponent's creature: on turn 5 Bot2's Grizzly Bears becomes 3/3. Bot2's Forest, a land, is refused as the target
+# while the red and green mana for the ability is floating.
+
+[Bot1 Deck]
+Skarrg, the Rage Pits
+Mountain
+Forest
+Island x18
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate(Ability: {G})
+Bot2.Battlefield.Island.Activate(Ability: {U})
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Skarrg, the Rage Pits.Play
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+! Bot1.Battlefield.Skarrg, the Rage Pits.Activate(Ability: {R}{G}; Bot2.Battlefield.Forest)
+Bot1.Battlefield.Skarrg, the Rage Pits.Activate(Ability: {R}{G}; Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 3
+? Bot2.Battlefield.Grizzly Bears.Toughness = 3
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 3
+Bot2.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Skarrg, the Rage Pits.Tapped = true

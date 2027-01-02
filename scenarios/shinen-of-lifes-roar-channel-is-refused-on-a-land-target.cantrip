@@ -1,0 +1,45 @@
+# Shinen of Life's Roar: the channel targets a creature, anyone's (CR 115.1c). On turn 3, with {2}{G}{G} in the pool (Forest,
+# Mox Emerald, Mox Jet, Mox Pearl), Bot1's Forest, a land, is refused as the target: the Shinen stays in hand and the mana
+# unspent. Bot2's Ornithopter is accepted, and the Shinen is discarded.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Shinen of Life's Roar
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Shinen of Life's Roar.Activate(Bot1.Battlefield.Forest)
+? Bot1.Hand.Count = 4
+? Bot1.Mana = {W}{B}{G}{G}
+Bot1.Hand.Shinen of Life's Roar.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Shinen of Life's Roar
+Stack.Count = 0

@@ -1,0 +1,66 @@
+# Entering, Roalesk puts two +1/+1 counters on another creature Bot1 controls, never itself nor Bot2's. Dying, it
+# proliferates twice (CR 701.34a): Memnite is chosen both times, Llanowar Elves is there to be chosen when Roalesk
+# enters, and Bot2, with a poison counter, only the second.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus x2
+Roalesk, Apex Hybrid
+Memnite
+Llanowar Elves
+Prologue to Phyresis
+Murder
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Roalesk, Apex Hybrid.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Roalesk, Apex Hybrid)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Roalesk, Apex Hybrid.Keywords = Flying; Trample
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Poison = 1
+[T5 Bot1.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Roalesk, Apex Hybrid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2)
+Bot1.Pass
+
+[Expect]
+Bot2.Poison = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Memnite.Power = 5

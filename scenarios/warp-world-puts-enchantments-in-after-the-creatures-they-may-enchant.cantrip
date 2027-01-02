@@ -1,0 +1,41 @@
+# Three permanents: Reverse brings Rancor, Grizzly Bears and Lightning Bolt to the top. The Bears enter first, then Rancor, which can
+# enchant them, and the Bolt goes to the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Warp World
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x12
+Lightning Bolt
+Grizzly Bears
+Rancor
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+Keep
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Warp World.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Rancor
+Bot1.Battlefield.Rancor.AttachedTo = Grizzly Bears
+Bot1.Library.Count = 16

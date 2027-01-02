@@ -1,0 +1,49 @@
+# Sphere of Resistance makes Myr Superion cost {3}, and all of it is paid with mana produced by creatures: the {C}{C} of Generator
+# Servant, a creature as it was sacrificed for it, and Llanowar Elves' {G}. Gleemox's {U} stays in the pool, and Myr Superion has haste.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Gleemox x6
+Generator Servant
+Llanowar Elves
+Myr Superion
+Sphere of Resistance
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Generator Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sphere of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Generator Servant.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Myr Superion.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Myr Superion.Keywords = Haste

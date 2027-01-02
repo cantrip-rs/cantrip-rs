@@ -1,0 +1,50 @@
+# Bot2's Lightning Bolt kills Bloodcrusher of Khorne (3 damage to a 3/3) on turn 2. Memnite's trample came only from Bloodcrusher's
+# ability (CR 611.3a), so Memnite is left a plain 1/1 with no keyword.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Bloodcrusher of Khorne
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Hand.Bloodcrusher of Khorne.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+? Bot1.Battlefield.Memnite.Keywords = Trample
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bloodcrusher of Khorne)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Bloodcrusher of Khorne
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield = Mountain
+Bot2.Graveyard = Lightning Bolt

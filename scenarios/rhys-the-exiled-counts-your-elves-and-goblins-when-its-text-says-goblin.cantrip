@@ -1,0 +1,53 @@
+# When Rhys the Exiled attacks on turn 3, Bot1 gains 2 life for Rhys and Llanowar Elves, not for Bot2's Elves. On turn 5 Artificial Evolution
+# changes Elf to Goblin in its text and its type line (CR 612.2), and Bot1 gains 2 life for Rhys and Mogg Fanatic, each a Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Rhys the Exiled
+Mox Emerald
+Llanowar Elves
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Mogg Fanatic
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rhys the Exiled.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rhys the Exiled > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 22
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mogg Fanatic.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Rhys the Exiled)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rhys the Exiled > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Rhys the Exiled.Subtypes = Goblin; Warrior
+Bot1.Life = 24

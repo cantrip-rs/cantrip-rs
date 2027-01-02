@@ -1,0 +1,57 @@
+# Goham Djinn's "{1}{B}: Regenerate this creature": red and blue mana is refused. It is the only colored permanent, so black is most common
+# and it is 3/3. The shield saves it from the first Lightning Bolt and not from the second.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Goham Djinn
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Goham Djinn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goham Djinn.Toughness = 3
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Goham Djinn.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goham Djinn)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Goham Djinn.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Goham Djinn.Tapped = true
+? Bot1.Battlefield.Goham Djinn.Damage = 0
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goham Djinn)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Goham Djinn = (absent)

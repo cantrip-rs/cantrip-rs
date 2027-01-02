@@ -1,0 +1,6 @@
+{
+  "name": "Revelation of Power",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+2 until end of turn. If it has a counter on it, it also gains flying and lifelink until end of turn."
+}

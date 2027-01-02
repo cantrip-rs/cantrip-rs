@@ -1,0 +1,11 @@
+{
+  "name": "Djinn of Wishes",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Djinn",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nThis creature enters with three wish counters on it.\n{2}{U}{U}, Remove a wish counter from this creature: Reveal the top card of your library. You may play that card without paying its mana cost. If you don't, exile it.",
+  "keywords": [
+    "Flying"
+  ]
+}

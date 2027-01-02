@@ -1,0 +1,8 @@
+{
+  "name": "Ironclad Slayer",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may return target Aura or Equipment card from your graveyard to your hand."
+}

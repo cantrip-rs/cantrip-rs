@@ -1,0 +1,67 @@
+# Three players. Breeches attacks Bot2 (not Bot3): only Bot2's top card, a Lightning Bolt, is exiled; Bot1 casts it that turn with
+# blue mana (as though it were any color). Grizzly Bears hitting Bot3 is no Pirate. At its next attack a second Bolt is exiled and
+# left there: the following turn the permission is gone.
+
+[Bot1 Deck]
+Gleemox x4
+Breeches, Brazen Plunderer
+Grizzly Bears
+Mox Sapphire
+Island x14
+
+[Bot2 Deck]
+Island x9
+Lightning Bolt
+Island
+Lightning Bolt
+Island x10
+
+[Bot3 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Breeches, Brazen Plunderer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Breeches, Brazen Plunderer > Bot2; Grizzly Bears > Bot3)
+[T7 Bot1.Main2]
+? Exile = Lightning Bolt
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile =
+[T10 Bot1.DeclareAttackers]
+Bot1.Attack(Breeches, Brazen Plunderer > Bot2)
+[T10 Bot1.Main2]
+? Exile = Lightning Bolt
+[T13 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt.Cast
+
+[Expect]
+Bot2.Life = 14
+Bot3.Life = 15
+Exile = Lightning Bolt
+Bot1.Battlefield.Breeches, Brazen Plunderer.Keywords = Menace

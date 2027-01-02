@@ -1,0 +1,11 @@
+{
+  "name": "Gnarlwood Dryad",
+  "manaCost": "{G}",
+  "type": "Creature — Dryad Horror",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Deathtouch\nDelirium — This creature gets +2/+2 as long as there are four or more card types among cards in your graveyard.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

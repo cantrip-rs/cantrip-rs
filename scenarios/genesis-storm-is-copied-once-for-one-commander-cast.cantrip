@@ -1,0 +1,56 @@
+# Genesis Storm: Bot1 has cast its commander Memnite once, so casting the Storm copies it once. The copy reveals Forest and Grizzly Bears, the
+# original Lightning Bolt (no permanent card) and Hill Giant; Bot1 accepts both. The Forest and the Bolt go to the bottom of the library.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Gleemox x6
+Genesis Storm
+Forest
+Grizzly Bears
+Lightning Bolt
+Hill Giant
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Command.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Genesis Storm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Library.Count = 5
+Bot1.Graveyard = Genesis Storm

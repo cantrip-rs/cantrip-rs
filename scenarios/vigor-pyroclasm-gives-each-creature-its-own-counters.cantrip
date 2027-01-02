@@ -1,0 +1,62 @@
+# Vigor: one Pyroclasm deals 2 damage to every creature at once. The prevention is applied once to all of it (CR 615.13), and
+# "that creature" gets a +1/+1 counter for each 1 damage prevented that would have been dealt to it: Bot1's Memnite and
+# Ornithopter get two each, not four on one of them. Vigor itself is dealt its 2, and Bot2's Memnite, which Bot1 doesn't
+# control, dies.
+
+[Bot1 Deck]
+Vigor
+Memnite
+Ornithopter
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Mountain
+Pyroclasm
+Mountain x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vigor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Vigor.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vigor.Damage = 2
+Bot2.Battlefield.Memnite = (absent)

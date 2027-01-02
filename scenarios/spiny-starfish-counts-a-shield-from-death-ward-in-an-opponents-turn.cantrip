@@ -1,0 +1,42 @@
+# Any regeneration counts, not only by its own ability (Spiny Starfish ruling 2009-10-01), and "each end step" is every player's: Death Ward's
+# shield saves the Starfish from Shock in Bot2's turn, and Bot1 gets one token in Bot2's end step.
+
+[Bot1 Deck]
+Black Lotus
+Spiny Starfish
+Mox Pearl
+Death Ward
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spiny Starfish.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Spiny Starfish)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Death Ward.Cast(Bot1.Battlefield.Spiny Starfish)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Spiny Starfish.Tapped = true
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Starfish Token.Power = 0

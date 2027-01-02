@@ -1,0 +1,66 @@
+# Thraben Doomsayer: "you" is the one who controls it (CR 109.5). Bot1 is at 20 life and Bot2 at 5. Under Bot1's control
+# nothing is pumped. When Bot2 takes it with Control Magic, Bot2 has 5 or less life, so Bot2's Memnite is a 3/3 and
+# Bot1's Memnite stays a 1/1.
+
+[Life]
+Bot2: 5
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Thraben Doomsayer
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thraben Doomsayer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Thraben Doomsayer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Life = 5
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 3
+Bot2.Battlefield.Thraben Doomsayer.Power = 2
+Bot1.Battlefield.Memnite.Power = 1

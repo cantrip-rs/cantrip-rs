@@ -1,0 +1,53 @@
+# In response to the trigger Bot2 returns its own Memnite to its hand with Unsummon. The random choice is made between the two targets
+# that are left (its ruling): the die's 2 is the Ornithopter, which would have been the third.
+
+[Dice]
+2
+
+[Bot1 Deck]
+Gleemox x6
+Capricious Efreet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Gleemox
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Capricious Efreet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Target(Capricious Efreet)
+Bot1.Target(Memnite; Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Ornithopter; Unsummon
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Gleemox
+Bot1.Battlefield.Capricious Efreet.Power = 6

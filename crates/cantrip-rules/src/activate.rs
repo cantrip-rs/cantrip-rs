@@ -624,12 +624,16 @@ fn activate_worded(
     };
     if let Some(part) = chosen_cost { mana = mana.plus(&part.mana); }
     // CR 601.2b, 601.2f by way of 602.2b: what the cost takes whose mana cost is part of it ("Exile a creature card from your
-    // graveyard and pay its mana cost") is chosen as it is announced, and its mana is part of the total determined below.
+    // graveyard and pay its mana cost") is chosen as it is announced, and its mana is part of the total determined below. So is,
+    // CR 601.5, what the cost takes that sets the total the ability divides ("damage equal to that Equipment's mana value divided
+    // as you choose"), which its controller considers as they announce the division, before the cost is paid.
     let mut lessened: Vec<Lessened> = Vec::new();
-    if base.parts.adds_mana() {
+    let mut divides = None;
+    if base.parts.adds_mana() || base.parts.sets_division() {
         let asker = Asker::ability(source, player, instance, by);
         announce_less(cx, asker, paid, CostOrigin::CastingWay, &base, &mut |_| None, &mut lessened)?;
         for l in &lessened { mana = mana.plus(&l.adds(cx, asker)); }
+        divides = lessened.iter().find_map(|l| l.divides(cx, asker));
     }
     let granter = if whole.names_granter() {
         match giver_of(&Asker::ability(source, player, instance, by)).filter(|&g| granter_pays(cx, &whole, player, g)) {
@@ -705,7 +709,8 @@ fn activate_worded(
     // CR 602.2a, 701.27g: put on the stack now, before its costs are paid; a slot counted by X reads the X announced.
     // Or, where the text says what X is ("where X is the number of verse counters on this enchantment"), that number as the
     // targets are chosen (CR 601.2c), with the source and its counters still there: its cost is paid later (CR 601.2h).
-    item.counted = def.counted_by.map_or(item.x, |count| count(&*cx, &Asker::ability(source, player, instance, by)));
+    // Or the total its cost sets for it to divide, chosen above.
+    item.counted = divides.unwrap_or_else(|| def.counted_by.map_or(item.x, |count| count(&*cx, &Asker::ability(source, player, instance, by))));
     item.since = cx.g.log.len() as u32;
     item.tapped_since = item.since;
     cx.st().stack_push(item);
@@ -730,7 +735,7 @@ fn activate_worded(
     // CR 601.2c by way of 602.2b: each target becomes the target of this ability's own stack item now, and what triggers on that
     // triggers at this point, before any cost is paid, as for a spell (`cast`).
     if !targets.is_empty() && let Some(&item) = cx.s().stack.last() {
-        ops::became_targets(cx, targets.iter().copied(), &item);
+        ops::announced_targets(cx, targets.iter().copied(), &item);
     }
     // CR 107.3c, 601.2f by way of 602.2b: an X the text defines ("X is twice the mana value of that spell") is read as the
     // total cost is determined, once the targets are announced, and is the ability's X on the stack.

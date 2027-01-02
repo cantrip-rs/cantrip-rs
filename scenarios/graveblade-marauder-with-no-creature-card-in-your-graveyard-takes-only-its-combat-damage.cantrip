@@ -1,0 +1,48 @@
+# Graveblade Marauder's trigger reads the creature cards in Bot1's graveyard as it resolves: with none there, Bot2 loses only the 1
+# combat damage (20 to 19) (Oracle text; CR 510.2, 119.3).
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Graveblade Marauder
+Forest
+Grizzly Bears
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Graveblade Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Graveblade Marauder > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Graveblade Marauder.Keywords = Deathtouch
+Turn = 3
+Bot2.Life = 19

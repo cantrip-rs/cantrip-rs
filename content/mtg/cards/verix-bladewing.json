@@ -1,0 +1,11 @@
+{
+  "name": "Verix Bladewing",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Kicker {3} (You may pay an additional {3} as you cast this spell.)\nFlying\nWhen Verix Bladewing enters, if it was kicked, create Karox Bladewing, a legendary 4/4 red Dragon creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -14,12 +14,13 @@ use cantrip_api::*;
 const CAST_KEYWORDS: [&str; 8] = ["storm", "replicate", "ripple", "gravestorm", "conspire", "cascade", "demonstrate", "casualty"];
 
 /// A printed keyword, with its parameter if any or the condition it has the keyword under ("This spell has cascade as long as ...",
-/// Bloodbraid Marauder), rather than the beginning of a card name such as Storm Seeker.
+/// Bloodbraid Marauder) or with what else the same sentence does ("... has cascade and you may
+/// planeswalk", TARDIS), rather than the beginning of a card name such as Storm Seeker.
 fn starts_with_cast_keyword(text: &str) -> bool {
     CAST_KEYWORDS.iter().any(|keyword| {
         let Some(rest) = text.strip_prefix(keyword) else { return false };
         let rest = rest.trim_start();
-        rest.is_empty() || rest.starts_with(['.', ',']) || rest.starts_with("as long as ")
+        rest.is_empty() || rest.starts_with(['.', ',']) || rest.starts_with("as long as ") || rest.starts_with("and you may ")
             || matches!(*keyword, "replicate" | "ripple" | "casualty")
                 && (rest.starts_with(|c: char| c.is_ascii_digit() || matches!(c, '{' | '\u{2014}' | '-'))
                     || rest == "x" || rest.starts_with("x.") || rest.starts_with("x,") || rest.starts_with("x "))
@@ -180,6 +181,8 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
         if !put_into.contains(zone)
             && (text.contains(&format!("this card from {words}")) || text.contains(&format!("this card is in {words}"))
                 || text.contains(&format!("this creature is in {words}"))
+                // CR 113.6b: it says it can be cast from there (Sproutback Trudge).
+                || text.contains(&format!("cast this creature from {words}"))
                 || zone == ZoneKind::Exile
                     && ["if this card is exiled", "if this card is suspended", "from this card while it's exiled"].iter().any(|w| text.contains(w)))
         {
@@ -224,6 +227,7 @@ fn the_reader_reads_the_printed_forms() {
         ("Whenever you cast a spell, if it's the second creature spell you cast this turn, you may return this card from your graveyard to the battlefield.", "Vengevine", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if this card is in your graveyard, you may pay 1 life. If you do, return it to your hand.", "Master of Death", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if Firemane Angel is in your graveyard or on the battlefield, you may gain 1 life.", "Firemane Angel", ZoneKinds(IN_A_GRAVEYARD.0 | ON_THE_BATTLEFIELD.0)),
+        ("At the beginning of your end step, if you gained life this turn, you may cast this creature from your graveyard.", "Sproutback Trudge", IN_A_GRAVEYARD),
         // Another object on the battlefield is no zone of this one's.
         ("At the beginning of your upkeep, if your commander is on the battlefield or if this card is in your graveyard, you gain 1 life.", "Test", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if Firemane Angel is in your graveyard, you may gain 1 life.", "Firemane Angel", IN_A_GRAVEYARD),
@@ -353,7 +357,11 @@ fn a_card_name_is_not_a_cast_keyword() {
     // Quoted and given to spells, it is a spell's, functioning on the stack (Zhulodok, Void Gorger).
     assert!(cast_keyword("Colorless spells you cast from your hand with mana value 7 or greater have \"Cascade, cascade.\" (When you cast one, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)"));
     // Had under a condition, and gained as spells are cast (Bloodbraid Marauder; Yidris, Maelstrom Wielder).
-    for text in ["This spell has cascade as long as you control a creature.", "As you cast spells this turn, they gain cascade."] {
+    for text in [
+        "This spell has cascade as long as you control a creature.",
+        "As you cast spells this turn, they gain cascade.",
+        "The next spell you cast this turn has cascade and you may planeswalk.",
+    ] {
         assert!(cast_keyword(text), "{text}");
     }
     // Quoted in what the card makes, or given to permanents or cards that are not spells: not a spell's.
@@ -385,8 +393,11 @@ fn oracle_abilities(text: &str) -> Vec<String> {
         let mut current: Option<String> = None;
         for sentence in part.split(". ") {
             let s = sentence.trim();
+            // An ability word or flavor word is up to five words long ("Curse of the Walking Pox", Poxwalkers; CR 207.2c, 207.2d).
             let s = match s.find(" - ") {
-                Some(at) if s[..at].split(' ').count() <= 4 => s[at + 3..].trim(),
+                // An ability word or flavor word before the dash ("Curse of the Walking Pox", five words), never a trigger's
+                // own words ("whenever you attack, choose one -").
+                Some(at) if s[..at].split(' ').count() <= 5 && !s.starts_with("when") && !s.starts_with("at ") => s[at + 3..].trim(),
                 _ => s,
             };
             if s.starts_with("when ") || s.starts_with("whenever ") || s.starts_with("at ") {
@@ -494,8 +505,8 @@ fn functioning_zones_are_what_the_words_say() {
 
 /// The zones the words of a card's static cost changes say they function in (CR 113.6, 113.6b), for a card named `name`:
 /// "as long as [this] is in the command zone or on the battlefield, ... cost {1} less to cast" (eminence, The Ur-Dragon) is
-/// the command zone and the battlefield, "as long as [this] is in the command zone, ..." the command zone alone; any other
-/// the battlefield (CR 113.6). Another object's whereabouts ("a commander you own on the battlefield or in the command zone")
+/// the command zone and the battlefield, "as long as [this] is in the command zone, ..." the command zone alone, "as long as
+/// [this] is on the stack, ..." the stack alone (Kaervek's Torch); any other the battlefield (CR 113.6). Another object's whereabouts ("a commander you own on the battlefield or in the command zone")
 /// and a triggered ability's ("if Edgar is in the command zone", read by `said_zones`) are no zone of its cost changes.
 fn cost_change_zones(text: &str, name: &str) -> ZoneKinds {
     let text = without_reminders(&without_quotes(&text.to_ascii_lowercase().replace('\u{2014}', "-")));
@@ -508,7 +519,7 @@ fn cost_change_zones(text: &str, name: &str) -> ZoneKinds {
             _ => line,
         };
         let Some(rest) = line.strip_prefix("as long as ") else { continue };
-        let Some(at) = rest.find(" is in the command zone") else { continue };
+        let Some(at) = rest.find(" is in the command zone").or_else(|| rest.find(" is on the stack")) else { continue };
         let subject = &rest[..at];
         let itself = subject.starts_with("this ") || (!subject.is_empty() && name.starts_with(subject));
         if !itself || !(rest.contains(" less to ") || rest.contains(" more to ")) {
@@ -516,6 +527,8 @@ fn cost_change_zones(text: &str, name: &str) -> ZoneKinds {
         }
         return if rest[at..].starts_with(" is in the command zone or on the battlefield") {
             ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])
+        } else if rest[at..].starts_with(" is on the stack") {
+            ZoneKinds::of(&[ZoneKind::Stack])
         } else {
             ZoneKinds::of(&[ZoneKind::Command])
         };
@@ -531,6 +544,8 @@ fn the_reader_reads_where_cost_changes_function() {
         ("Eminence \u{2014} As long as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast.\nFlying", "The Ur-Dragon", command_or_battlefield),
         ("Eminence \u{2014} As long as The Ur-Sphinx is in the command zone or on the battlefield, other Sphinx spells you cast cost {1} less to cast.", "The Ur-Sphinx", command_or_battlefield),
         ("As long as this creature is in the command zone, other Dragon spells you cast cost {1} less to cast.", "Test", ZoneKinds::of(&[ZoneKind::Command])),
+        ("As long as Test is on the stack, spells that target it cost {2} more to cast.\nTest deals X damage to any target.", "Test", ZoneKinds::of(&[ZoneKind::Stack])),
+        ("As long as this spell is on the stack, it can't be countered.", "Test", ON_THE_BATTLEFIELD),
         ("Red spells you cast cost {1} less to cast.", "Ruby Medallion", ON_THE_BATTLEFIELD),
         ("Your commander costs {1} less to cast for each time it's been cast from the command zone this game.", "Myth Unbound", ON_THE_BATTLEFIELD),
         // Another object's whereabouts are no zone of this one's.

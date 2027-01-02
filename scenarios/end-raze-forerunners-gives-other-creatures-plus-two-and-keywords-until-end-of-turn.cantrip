@@ -1,0 +1,37 @@
+# End-Raze Forerunners ({5}{G}{G}{G}) is cast from three Black Lotuses (nine green) with Memnite already on the battlefield.
+# Its enters trigger gives other creatures you control +2/+2 and vigilance and trample until end of turn; End-Raze itself
+# is not affected by its own trigger and keeps its printed 7/7 with haste, trample and vigilance (CR 603.6a, 611.2a).
+
+[Bot1 Deck]
+Black Lotus x3
+End-Raze Forerunners
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.End-Raze Forerunners.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Keywords = Trample; Vigilance
+Bot1.Battlefield.End-Raze Forerunners.Power = 7
+Bot1.Battlefield.End-Raze Forerunners.Toughness = 7
+Bot1.Battlefield.End-Raze Forerunners.Keywords = Haste; Trample; Vigilance

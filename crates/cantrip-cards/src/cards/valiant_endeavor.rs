@@ -7,19 +7,11 @@ use cantrip_oracle as oracle;
 /// every modifier, and two equal ones leave nothing to choose. Every creature of that power goes at once, whoever controls it, before
 /// there is a Knight. A result below 0 makes no Knights (CR 107.1b).
 fn destroy_by_one_result_and_make_the_other(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let rolls = g.roll_dice(item.controller, 6, 2);
-    let &[first, second] = &rolls[..] else { return Ok(()) };
-    let results = [first.result, second.result];
-    let chosen = if results[0] == results[1] {
-        0
-    } else {
-        let labels = results.iter().map(|&result| Label::DieResult { result, cost: None }).collect();
-        usize::from(choose::one_of(g, item.controller, item.object, labels)?)
-    };
+    let Some([result, other]) = choose::one_result_of_two_dice(g, item, 6)? else { return Ok(()) };
     let doomed: Vec<ObjectId> =
-        effects::creatures_on_the_battlefield(g).into_iter().filter(|&id| g.chars(id).power.is_some_and(|power| power >= results[chosen])).collect();
+        effects::creatures_on_the_battlefield(g).into_iter().filter(|&id| g.chars(id).power.is_some_and(|power| power >= result)).collect();
     g.destroy_all(&doomed);
-    tokens::create(g, item.controller, &tokens::KNIGHT, results[1 - chosen].max(0) as u32)?;
+    tokens::create(g, item.controller, &tokens::KNIGHT, other.max(0) as u32)?;
     Ok(())
 }
 

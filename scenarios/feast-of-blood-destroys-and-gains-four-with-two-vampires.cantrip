@@ -1,0 +1,52 @@
+# Feast of Blood: "Cast this spell only if you control two or more Vampires. Destroy target creature. You gain 4 life." Bot1 controls two
+# Cordial Vampires on turn 3 and casts Feast on turn 5 at Bot2's Carrion Feeder: it dies and Bot1 gains 4 (20 to 24). Bot2 is unchanged
+# on life; the Cordial Vampires' death triggers only add counters.
+
+[Bot1 Deck]
+Black Lotus
+Cordial Vampire
+Cordial Vampire
+Feast of Blood
+Swamp x20
+
+[Bot2 Deck]
+Carrion Feeder
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cordial Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Hand.Carrion Feeder.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Cordial Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Feast of Blood.Cast(Bot2.Battlefield.Carrion Feeder)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot2.Graveyard = Carrion Feeder
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot2.Graveyard = Carrion Feeder

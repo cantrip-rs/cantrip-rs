@@ -1,0 +1,6 @@
+{
+  "name": "Lethal Protection",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. Return up to one target creature card from your graveyard to your hand."
+}

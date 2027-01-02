@@ -1,0 +1,6 @@
+{
+  "name": "Outlaws' Merriment",
+  "manaCost": "{1}{R}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, choose one at random. Create a red and white creature token with those characteristics.\n• 3/1 Human Warrior with trample and haste.\n• 2/1 Human Cleric with lifelink and haste.\n• 1/2 Human Rogue with haste and \"When this token enters, it deals 1 damage to any target.\""
+}

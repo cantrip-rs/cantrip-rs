@@ -553,15 +553,17 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
             TargetNames(canon, s.targets(item)),
             s.spec_of(item),
             s.shares(item),
+            s.slot_players(item),
             canon.target(i.subject),
             canon.members(i.members),
         )
             .hash(h);
         i.object = ObjectId::NONE;
-        // The targets, their slots and shares are written above, read through the arena: not where the arena keeps them.
+        // The targets, their slots, shares and players are written above, read through the arena: not where the arena keeps them.
         i.inline_targets = [Target::None; cantrip_state::INLINE_TARGETS];
         i.inline_spec_of = [0; cantrip_state::INLINE_TARGETS];
         i.shares = 0;
+        i.slot_players = 0;
         i.spill = 0;
         i.subject = Target::None;
         i.members = cantrip_state::Span::default();
@@ -580,19 +582,20 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
     }
     s.permissions.len().hash(h);
     for p in &s.permissions {
-        // The object a "for as long as you control" or "until you exile another card with" permission is about, by where it
+        // The object a "for as long as you control", "for as long as [it] remains on the battlefield" or "until you exile another card with" permission is about, by where it
         // is, as every object is.
         let (source, expiry) = match p.grant.expiry {
             Expiry::WhileControls(id) => (Some(canon.id(id)), Expiry::WhileControls(ObjectId::NONE)),
+            Expiry::WhileOnBattlefield(id) => (Some(canon.id(id)), Expiry::WhileOnBattlefield(ObjectId::NONE)),
             Expiry::UntilAnotherExiledWith(id) => (Some(canon.id(id)), Expiry::UntilAnotherExiledWith(ObjectId::NONE)),
             expiry => (None, expiry),
         };
-        let grant = PlayGrant { expiry, one_of: None, ..p.grant };
+        let grant = PlayGrant { expiry, among: None, ..p.grant };
         match p.what {
             Playable::Card(card) => (0u8, canon.id(card)).hash(h),
             Playable::ExiledWith { by, one, owned } => (1u8, canon.id(by.object), by.text, canon.acquired(by.acquired), one, owned).hash(h),
         }
-        (p.player, grant, source, p.grant.one_of.map(|id| canon.id(id)), p.turn, canon.rank(p.timestamp)).hash(h);
+        (p.player, grant, source, p.grant.among.map(|a| (canon.id(a.first), a.left)), p.turn, canon.rank(p.timestamp)).hash(h);
     }
     s.triggers.len().hash(h);
     for t in &s.triggers {
@@ -867,7 +870,7 @@ mod tests {
             any_number: false,
             label: "",
             slot_player: None,
-            together: None,
+            together: None, obliged: None,
         };
         assert!(forced(&choose(vec![Target::Object(ObjectId(1))], false)));
         assert!(!forced(&choose(vec![Target::Object(ObjectId(1))], true)), "choosing none is another answer");
@@ -883,7 +886,7 @@ mod tests {
             any_number: false,
             label: "",
             slot_player: None,
-            together: None,
+            together: None, obliged: None,
         };
         assert!(!forced(&one_or_two));
         assert!(!forced(&RequestKind::May { source: ObjectId(0), purpose: Purpose::Optional }));

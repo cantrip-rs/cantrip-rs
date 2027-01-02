@@ -1,0 +1,50 @@
+# Curator's Ward on Bot2's Isamaru: it has hexproof, so Bot1 can't Shock it but Bot2 can. It was legendary, so when it leaves
+# Bot1, the Ward's controller, draws two cards. Bot2 draws none.
+
+[Bot1 Deck]
+Black Lotus
+Curator's Ward
+Shock
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Isamaru, Hound of Konda
+Mox Pearl
+Shock
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Curator's Ward.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = Hexproof
+! Bot1.Hand.Shock.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 4
+Bot1.Graveyard = Curator's Ward; Black Lotus

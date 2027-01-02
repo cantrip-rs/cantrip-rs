@@ -1,0 +1,50 @@
+# Bot2 kills the attacking Death Tyrant, which sees its own death (CR 603.10a) and makes a Zombie. {5}{B} from the
+# graveyard: three red and three green mana can't pay the {B}; with a black one too it returns tapped, and one mana is left.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus x6
+Death Tyrant
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Death Tyrant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Death Tyrant > Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Death Tyrant)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Graveyard.Death Tyrant.Activate(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Death Tyrant.Activate
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Death Tyrant.Tapped = true
+Bot1.Battlefield.Death Tyrant.Power = 4

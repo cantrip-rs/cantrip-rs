@@ -1,0 +1,15 @@
+{
+  "name": "Yavimaya Bloomsage",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Dryad Druid",
+  "oracleText": "At the beginning of your end step, put a +1/+1 counter on target creature you control. Then if that creature has power 7 or greater, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+  "power": 2,
+  "toughness": 2,
+  "keywords": [],
+  "prepare": {
+    "name": "Channel",
+    "manaCost": "{G}{G}",
+    "type": "Sorcery",
+    "oracleText": "Until end of turn, any time you could activate a mana ability, you may pay 1 life. If you do, add {C}."
+  }
+}

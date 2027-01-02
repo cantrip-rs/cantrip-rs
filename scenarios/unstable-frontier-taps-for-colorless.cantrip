@@ -1,0 +1,24 @@
+# Unstable Frontier's first ability taps it for {C} on the turn it is played (a land has no summoning sickness).
+
+[Bot1 Deck]
+Forest
+Unstable Frontier
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Unstable Frontier.Play
+Bot1.Battlefield.Unstable Frontier.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Unstable Frontier.Tapped = true

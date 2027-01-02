@@ -1,0 +1,38 @@
+# Raze to the Ground destroys Mox Pearl, a mana value 0 artifact, and then draws a card (Oracle text: if its mana value was 1 or less, draw a card).
+[Bot1 Deck]
+Raze to the Ground
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Forest
+Forest
+Mountain x20
+[Bot2 Deck]
+Mox Pearl
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raze to the Ground.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot1.Hand.Count = 5

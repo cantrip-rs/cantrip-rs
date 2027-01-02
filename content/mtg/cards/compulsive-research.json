@@ -1,0 +1,6 @@
+{
+  "name": "Compulsive Research",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player draws three cards. Then that player discards two cards unless they discard a land card."
+}

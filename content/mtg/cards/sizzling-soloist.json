@@ -1,0 +1,8 @@
+{
+  "name": "Sizzling Soloist",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Citizen",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Alliance — Whenever another creature you control enters, target creature an opponent controls can't block this turn. If this is the second time this ability has resolved this turn, that creature attacks during its controller's next combat phase if able."
+}

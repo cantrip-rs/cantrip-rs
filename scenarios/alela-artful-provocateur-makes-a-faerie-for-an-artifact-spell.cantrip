@@ -1,0 +1,57 @@
+# Alela (2/3 flying, deathtouch, lifelink; four mana) is cast on turn 1 with four Moxen: Pearl (white), Sapphire (blue), Jet
+# (black) and Ruby (generic). Then Mox Emerald (an artifact spell) is cast: a 1/1 blue Faerie with flying comes at Alela's trigger,
+# and Alela's +1/+0 to other fliers makes it 2/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Alela, Artful Provocateur
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alela, Artful Provocateur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faerie Token = (absent)
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Alela, Artful Provocateur.Power = 2
+Bot1.Battlefield.Faerie Token.Power = 2
+Bot1.Battlefield.Faerie Token.Toughness = 1
+Bot1.Battlefield.Faerie Token.Colors = Blue
+Bot1.Battlefield.Faerie Token.Keywords = Flying
+Bot1.Battlefield.Faerie Token#2 = (absent)
+Bot1.Battlefield.Alela, Artful Provocateur.Keywords = Deathtouch; Flying; Lifelink

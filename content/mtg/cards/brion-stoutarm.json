@@ -1,0 +1,11 @@
+{
+  "name": "Brion Stoutarm",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Giant Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Lifelink\n{R}, {T}, Sacrifice another creature: Brion Stoutarm deals damage equal to the sacrificed creature's power to target player or planeswalker.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

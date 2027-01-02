@@ -1,0 +1,8 @@
+{
+  "name": "The Fourth Doctor",
+  "manaCost": "{2}{G}{U}",
+  "type": "Legendary Creature — Time Lord Doctor",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "You may look at the top card of your library any time.\nWould You Like A...? — Once each turn, you may play a historic land or cast a historic spell from the top of your library. When you do, create a Food token. (Artifacts, legendaries, and Sagas are historic.)"
+}

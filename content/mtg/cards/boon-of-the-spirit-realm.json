@@ -1,0 +1,6 @@
+{
+  "name": "Boon of the Spirit Realm",
+  "manaCost": "{3}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Constellation — Whenever this enchantment or another enchantment you control enters, put a blessing counter on this enchantment.\nCreatures you control get +1/+1 for each blessing counter on this enchantment."
+}

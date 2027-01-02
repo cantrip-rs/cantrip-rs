@@ -301,6 +301,10 @@ impl Query for AsSpell<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         self.q.has_given_flashback(card)
     }
@@ -476,6 +480,10 @@ impl Query for WithWords<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
@@ -805,26 +813,13 @@ pub(crate) fn casts_judged_on_the_stack(cx: &mut Cx, player: PlayerId, options: 
         {
             let whole = cx.card(cx.s().obj(card).card);
             let face = cast_face(whole, o.index);
-            let face_id = (!std::ptr::eq(face, whole)).then(|| cx.card_id(face));
-            let (way, announced) = (o.index, targets_with_way(cx, cx.s().obj(card).card, face, o.index));
+            let announced = targets_with_way(cx, player, cx.s().obj(card).card, face, o.index);
             // Targets announced with the cast, none of which anything refuses for the spell targeting it, are its own there.
             if announced && !o.target_candidates.iter().any(|&t| readers.read_by(t)) {
                 kept.push(o);
                 continue;
             }
-            let by = way_of_spell(cx, cx.cards(), o.granted_by, player);
-            let x = announced_x_of(cx, player, &o, card);
-            let (legal, candidates) = ops::as_cast(cx, card, face_id, by, player, |cx| {
-                let mut there = ActionOption::on(ActionKind::CastSpell, card, way);
-                let legal = legal_with_some_x(cx, player, card, face, x, &mut |cx| {
-                    there = ActionOption::on(ActionKind::CastSpell, card, way);
-                    offer_begun(cx, &Asker::spell(card, player), face, &mut there)
-                });
-                (legal, there.target_candidates)
-            });
-            if !legal {
-                continue;
-            }
+            let Some(candidates) = targets_on_the_stack(cx, player, &o, card) else { continue };
             if announced {
                 o.target_candidates.retain(|t| candidates.contains(t));
                 if o.target_candidates.is_empty() && !o.targets_optional {
@@ -839,6 +834,24 @@ pub(crate) fn casts_judged_on_the_stack(cx: &mut Cx, player: PlayerId, options: 
         kept.push(o);
     }
     *options = kept;
+}
+
+/// The targets that would be announced with the cast `o` of `card` by `player`, judged on the stack as the spell it would be
+/// (`ops::as_cast`): those of the face it casts, whatever lets it be cast now. `None` where its modes and targets could not be announced.
+pub(crate) fn targets_on_the_stack(cx: &mut Cx, player: PlayerId, o: &ActionOption, card: ObjectId) -> Option<Vec<Target>> {
+    let whole = cx.card(cx.s().obj(card).card);
+    let face = cast_face(whole, o.index);
+    let face_id = (!std::ptr::eq(face, whole)).then(|| cx.card_id(face));
+    let by = way_of_spell(cx, cx.cards(), o.granted_by, player);
+    let x = announced_x_of(cx, player, o, card);
+    ops::as_cast(cx, card, face_id, by, player, |cx| {
+        let mut there = ActionOption::on(ActionKind::CastSpell, card, o.index);
+        let legal = legal_with_some_x(cx, player, card, face, x, &mut |cx| {
+            there = ActionOption::on(ActionKind::CastSpell, card, o.index);
+            offer_begun(cx, &Asker::spell(card, player), face, &mut there)
+        });
+        legal.then_some(there.target_candidates)
+    })
 }
 
 /// The face `def` is of the card `card`, where it is one of its faces rather than the card itself (an Adventure, an Omen, a
@@ -905,6 +918,10 @@ impl Query for AsFace<'_> {
     fn has_granted_way(&self, card: ObjectId) -> bool {
         let as_cast = (card == self.spell).then(|| has_granted_way_as_cast(self.cx, card, Some(self.face))).flatten();
         as_cast.unwrap_or_else(|| self.cx.has_granted_way(card))
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.cx.has_madness(card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
@@ -1131,6 +1148,10 @@ impl Query for QueryAsFace<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         self.q.has_given_flashback(card)
     }
@@ -1280,6 +1301,10 @@ impl Query for WithX<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {

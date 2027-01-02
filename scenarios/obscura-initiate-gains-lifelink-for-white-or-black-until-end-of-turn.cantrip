@@ -1,0 +1,52 @@
+# Obscura Initiate's "{1}{W/B}: This creature gains lifelink until end of turn": three green mana can't pay for it on
+# turn 1, {G} and {W} can on turn 3, and {G} and {B} on turn 5. The lifelink of turn 3 is gone on turn 5.
+
+[Variant]
+Bot1: hand 7; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Obscura Initiate
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Obscura Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Obscura Initiate.Keywords = Flying
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+! Bot1.Battlefield.Obscura Initiate.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Obscura Initiate.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Obscura Initiate.Keywords = Flying; Lifelink
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Obscura Initiate.Keywords = Flying
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Obscura Initiate.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Obscura Initiate.Keywords = Flying; Lifelink

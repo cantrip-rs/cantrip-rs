@@ -1,0 +1,77 @@
+# Heron's Grace Champion (Flash, Lifelink, 3/3 Human Knight) enters on turn 3 with Akroan Jailer (1/1 Human Soldier) and Memnite (1/1 Construct) on
+# Bot1's battlefield, and Assassin Initiate (1/1 Human Assassin) on Bot2's. The enters trigger gives Akroan Jailer +1/+1 and lifelink until end of turn:
+# it becomes 2/2 with Lifelink. Memnite is not a Human and gets nothing. Bot2's Assassin Initiate is a Human but not one Bot1 controls, so it stays
+# 1/1 with no keywords. Heron does not count itself: it stays 3/3 with only its printed Flash and Lifelink. On turn 5 the Jailer is back to 1/1 with
+# no keywords, because the effect ended at the cleanup step of turn 3.
+
+[Bot1 Deck]
+Heron's Grace Champion
+Akroan Jailer
+Memnite
+Mox Pearl
+Mox Emerald
+Plains
+Forest
+Plains x20
+
+[Bot2 Deck]
+Assassin Initiate
+Swamp x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akroan Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Hand.Assassin Initiate.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Heron's Grace Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Akroan Jailer.Power = 2
+? Bot1.Battlefield.Akroan Jailer.Toughness = 2
+? Bot1.Battlefield.Akroan Jailer.Keywords = Lifelink
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Heron's Grace Champion.Power = 3
+? Bot1.Battlefield.Heron's Grace Champion.Toughness = 3
+? Bot1.Battlefield.Heron's Grace Champion.Keywords = Flash; Lifelink
+? Bot2.Battlefield.Assassin Initiate.Power = 1
+? Bot2.Battlefield.Assassin Initiate.Toughness = 1
+? Bot2.Battlefield.Assassin Initiate.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Akroan Jailer.Power = 1
+? Bot1.Battlefield.Akroan Jailer.Toughness = 1
+? Bot1.Battlefield.Akroan Jailer.Keywords = (absent)
+? Bot1.Battlefield.Heron's Grace Champion.Keywords = Flash; Lifelink
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Pearl; Mox Emerald; Memnite; Akroan Jailer; Forest; Heron's Grace Champion
+Bot2.Battlefield = Assassin Initiate; Swamp

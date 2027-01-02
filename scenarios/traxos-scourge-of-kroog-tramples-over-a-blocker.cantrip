@@ -1,0 +1,45 @@
+# Traxos, Scourge of Kroog (7/7 trample): on turn 3 a Mox Pearl untaps it and it attacks. Bot2's Memnite blocks; Bot1 assigns 1 damage to
+# the blocker and tramples over for 6 (CR 702.19b): Bot2 goes from 20 to 14.
+
+[Bot1 Deck]
+Mox Pearl x4
+Traxos, Scourge of Kroog
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Traxos, Scourge of Kroog.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Traxos, Scourge of Kroog > Bot2)
+Bot2.Block(Memnite > Traxos, Scourge of Kroog)
+Bot1.AssignDamage(Traxos, Scourge of Kroog > Memnite: 1; Traxos, Scourge of Kroog > Bot2: 6)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Bot2.Graveyard = Memnite

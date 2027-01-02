@@ -1,0 +1,69 @@
+# Magical Hack changes "Island" to "Swamp" all through Stormtide Leviathan's text (CR 612.2): it has swampwalk, all lands are Swamps too, and creatures
+# without flying or swampwalk can't attack: Bot2's Bog Wraith may attack, Segovian Leviathan, with islandwalk, may not.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox x3
+Stormtide Leviathan
+Magical Hack
+Forest
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Gleemox x4
+Bog Wraith
+Segovian Leviathan
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Stormtide Leviathan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Stormtide Leviathan)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Swamp)
+? Bot1.Battlefield.Stormtide Leviathan.Keywords = Swampwalk
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Forest.Play
+? Bot2.Battlefield.Forest.Subtypes = Forest; Swamp
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Bog Wraith.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Segovian Leviathan.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+! Bot2.Attack(Segovian Leviathan > Bot1)
+Bot2.Attack(Bog Wraith)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 17

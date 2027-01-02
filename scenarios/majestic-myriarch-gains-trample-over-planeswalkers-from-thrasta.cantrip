@@ -1,0 +1,41 @@
+# Trample over planeswalkers is a variant of trample (CR 702.19c), and Majestic Myriarch gains the variants of the abilities it names (the
+# 2020-01-24 ruling): from Thrasta, Tempest's Roar it gains both tramples, haste and the hexproof Thrasta has this turn.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Gleemox x7
+Majestic Myriarch
+Thrasta, Tempest's Roar
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Majestic Myriarch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Thrasta, Tempest's Roar.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Majestic Myriarch.Keywords = Haste; Hexproof; Trample; TrampleOverPlaneswalkers

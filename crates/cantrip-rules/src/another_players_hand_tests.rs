@@ -28,7 +28,7 @@ static ENGINE: CardDef = CardDef { name: "Another Hand Test Engine", types: Type
 
 /// Your main phase, you holding priority, with a permanent of yours to be the effects' source.
 fn game() -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&SOURCE, &INSTANT, &SORCERY, &LAND, &ENGINE])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&SOURCE, &INSTANT, &SORCERY, &LAND, &ENGINE, &EVERY_GRAVEYARD, &YOUR_GRAVEYARD])));
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     game.state.update_turn(|t| {
         t.active = YOU;
@@ -166,4 +166,37 @@ fn the_named_player_activates_nothing_but_takes_special_actions() {
     effect(&mut game, source, EffectKind::PlayerCantActivate(THEM));
     assert_eq!(barred(&mut game, THEM), [true, true, false]);
     assert_eq!(barred(&mut game, YOU), [false; 3]);
+}
+
+fn a_land_card(q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> Option<Cost> {
+    (player == asker.controller && q.chars(card).is(CardType::Land)).then_some(Cost::NONE)
+}
+
+/// "You may play lands from graveyards", and the same of your graveyard alone.
+static EVERY_GRAVEYARD: CardDef = CardDef {
+    name: "Another Hand Test Every Graveyard",
+    types: TypeSet::of(&[CardType::Artifact]),
+    granted_ways: &[GrantedWay { text: "Play a land from any graveyard.", cost: a_land_card, lands: true, permission: true, any_graveyard: true, ..GrantedWay::CAST }],
+    ..CardDef::BLANK
+};
+static YOUR_GRAVEYARD: CardDef = CardDef {
+    name: "Another Hand Test Your Graveyard",
+    types: TypeSet::of(&[CardType::Artifact]),
+    granted_ways: &[GrantedWay { text: "Play a land from your graveyard.", cost: a_land_card, lands: true, permission: true, ..GrantedWay::CAST }],
+    ..CardDef::BLANK
+};
+
+/// CR 305.1, 601.3: a permission to play lands that names every graveyard is offered for a land card in another player's graveyard and
+/// in your own; one that says "your graveyard" for your own alone, also while the other is there. Neither is the other player's.
+#[test]
+fn a_land_in_another_players_graveyard_is_played_by_a_way_that_names_every_graveyard() {
+    let (mut game, _) = game();
+    let theirs = put(&mut game, &LAND, THEM, Zone::graveyard(THEM));
+    let yours = put(&mut game, &LAND, YOU, Zone::graveyard(YOU));
+    put(&mut game, &YOUR_GRAVEYARD, YOU, Zone::BATTLEFIELD);
+    assert_eq!([theirs, yours].map(|land| offered(&mut game, YOU, ActionKind::PlayLand, land)), [0, 1]);
+    put(&mut game, &EVERY_GRAVEYARD, YOU, Zone::BATTLEFIELD);
+    assert_eq!([theirs, yours].map(|land| offered(&mut game, YOU, ActionKind::PlayLand, land)), [1, 2]);
+    game.state.update_turn(|t| t.active = THEM);
+    assert_eq!([theirs, yours].map(|land| offered(&mut game, THEM, ActionKind::PlayLand, land)), [0, 0]);
 }

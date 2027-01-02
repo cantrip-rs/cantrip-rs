@@ -1,0 +1,62 @@
+# "{2}{W}, Exile this card from your graveyard: Create two 1/1 white Spirit creature tokens with flying. Activate only as a
+# sorcery." (CR 602.2, 111.1, 602.5d): the Chaplain costs {3}{W} and is cast with four Moxen on turn 1, then Shock kills it on
+# Bot2's turn. On Bot1's turn 3 Mox Pearl (W), Mox Ruby and Mox Jet pay {2}{W} exactly, leaving Mox Sapphire untapped; two
+# Spirits enter.
+
+[Bot1 Deck]
+Nearheath Chaplain
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain x20
+
+[Bot2 Deck]
+Shock
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nearheath Chaplain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Nearheath Chaplain.Keywords = Lifelink
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Nearheath Chaplain)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Nearheath Chaplain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Nearheath Chaplain
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Jet; Mox Sapphire; Spirit Token; Spirit Token
+Bot1.Battlefield.Spirit Token#1.Token = true
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#1.Toughness = 1
+Bot1.Battlefield.Spirit Token#1.Colors = White
+Bot1.Battlefield.Spirit Token#1.Subtypes = Spirit
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+Bot1.Battlefield.Spirit Token#2.Token = true
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Spirit Token#2.Toughness = 1
+Bot1.Battlefield.Spirit Token#2.Colors = White
+Bot1.Battlefield.Spirit Token#2.Keywords = Flying
+Stack.Count = 0

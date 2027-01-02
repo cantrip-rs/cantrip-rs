@@ -1,0 +1,59 @@
+# Aspiring Champion ({3}{R}, 3/3), three players: it deals combat damage to Bot2 and is sacrificed; Archfiend of Depravity (5/4 flying Demon) is the first creature
+# card from the top, enters, and deals 5 damage to each opponent. The Shock revealed before it is shuffled into the library: with this shuffle, the reverse of the order before, the Mountain from the bottom is on top.
+
+[Bot1 Deck]
+Gleemox x4
+Aspiring Champion
+Plains
+Plains
+Plains
+Plains
+Shock
+Archfiend of Depravity
+Grizzly Bears
+Plains x20
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Aspiring Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Aspiring Champion.Keywords = Menace
+? Bot1.Mana =
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Aspiring Champion > Bot2)
+? Bot1.Library.Count = 24
+[T4 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Library.Count = 23
+? Bot1.Library.Top = Mountain
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Archfiend of Depravity.Power = 5
+Bot1.Battlefield.Archfiend of Depravity.Tapped = false
+Bot1.Graveyard = Aspiring Champion
+Bot1.Life = 20
+Bot2.Life = 12
+Bot3.Life = 15

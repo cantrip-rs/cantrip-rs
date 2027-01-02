@@ -1,0 +1,8 @@
+{
+  "name": "Towashi Guide-Bot",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, put a +1/+1 counter on target creature you control.\n{4}, {T}: Draw a card. This ability costs {1} less to activate for each modified creature you control. (Equipment, Auras you control, and counters are modifications.)"
+}

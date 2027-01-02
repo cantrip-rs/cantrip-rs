@@ -1,0 +1,59 @@
+# Act of Authority: "At the beginning of your upkeep, you may exile target artifact or enchantment. If you do, its controller
+# gains control of this enchantment." Bot1 declines the enters trigger on T5, so Memnite (Bot2's) stays. On Bot1's T7 upkeep
+# Bot1 exiles it; Bot2, its controller before the exile, gains control of the Act.
+
+[Bot1 Deck]
+Act of Authority
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Act of Authority.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[Bot1.End]
+[T8 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T9 Bot1.Main1]
+
+[Expect]
+Exile = Memnite
+Bot2.Battlefield = Act of Authority
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Count = 3

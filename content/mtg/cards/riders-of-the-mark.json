@@ -1,0 +1,12 @@
+{
+  "name": "Riders of the Mark",
+  "manaCost": "{6}{R}",
+  "type": "Creature — Human Knight",
+  "power": 7,
+  "toughness": 4,
+  "oracleText": "Affinity for Humans (This spell costs {1} less to cast for each Human you control.)\nTrample, haste\nAt the beginning of your end step, if this creature attacked this turn, return it to its owner's hand. If you do, create a number of 1/1 white Human Soldier creature tokens equal to its toughness.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

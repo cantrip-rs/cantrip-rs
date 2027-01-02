@@ -1,0 +1,6 @@
+{
+  "name": "Breath of the Sleepless",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "You may cast Spirit spells as though they had flash.\nWhenever you cast a creature spell during an opponent's turn, tap up to one target creature."
+}

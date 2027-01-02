@@ -1,0 +1,58 @@
+# Shuriken: "unless it was unattached from a Ninja" looks back at the unattaching, a cost (CR 602.2b, 608.2i). Moon-Circuit Hacker is a
+# Ninja as Bot1 pays it. In response Unnatural Selection makes the Hacker a Goblin: the Shuriken still stays Bot1's.
+
+[Bot1 Deck]
+Black Lotus x2
+Moon-Circuit Hacker
+Shuriken
+Mox Jet
+Mox Pearl
+Unnatural Selection
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Moon-Circuit Hacker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shuriken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Unnatural Selection.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shuriken.Activate(Ability: Equip; Moon-Circuit Hacker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Moon-Circuit Hacker.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Unnatural Selection.Activate(Bot1.Battlefield.Moon-Circuit Hacker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Moon-Circuit Hacker.Subtypes = Goblin
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot2.Battlefield =
+Bot1.Battlefield = Island; Moon-Circuit Hacker; Mox Jet; Mox Pearl; Shuriken; Unnatural Selection
+Bot1.Battlefield.Shuriken.AttachedTo = (absent)

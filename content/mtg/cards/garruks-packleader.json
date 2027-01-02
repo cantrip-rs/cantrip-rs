@@ -1,0 +1,8 @@
+{
+  "name": "Garruk's Packleader",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever another creature you control with power 3 or greater enters, you may draw a card."
+}

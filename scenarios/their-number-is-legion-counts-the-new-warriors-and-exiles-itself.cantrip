@@ -1,0 +1,36 @@
+# X = 2: two tapped 2/2 black Necron Warrior artifact creatures, then 3 life for them and Memnite, Bot2's Ornithopter
+# not counted. The card exiles itself.
+
+[Bot1 Deck]
+Black Lotus x2
+Their Number Is Legion
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Their Number Is Legion.Cast(X: 2)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Necron Warrior Token#2.Tapped = true
+Bot1.Battlefield.Necron Warrior Token#2.Power = 2
+Bot1.Battlefield.Necron Warrior Token#2.Toughness = 2
+Bot1.Battlefield.Necron Warrior Token#2.Colors = Black
+Bot1.Battlefield.Necron Warrior Token#2.Types = Artifact; Creature
+Bot1.Battlefield.Necron Warrior Token#3 = (absent)
+Exile = Their Number Is Legion

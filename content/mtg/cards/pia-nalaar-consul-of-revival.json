@@ -1,0 +1,8 @@
+{
+  "name": "Pia Nalaar, Consul of Revival",
+  "manaCost": "{R}{W}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Thopters you control have haste.\nWhenever you play a land from exile or cast a spell from exile, create a 1/1 colorless Thopter artifact creature token with flying."
+}

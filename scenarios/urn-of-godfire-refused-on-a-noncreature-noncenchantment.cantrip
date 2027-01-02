@@ -1,0 +1,53 @@
+# Urn of Godfire's destroy ability cannot target Bot2's Mox Pearl, which is neither a creature nor an enchantment (Oracle text, CR 115.1), so the Urn stays on the battlefield.
+[Bot1 Deck]
+Urn of Godfire
+Mox Jet
+Mox Ruby
+Forest
+Swamp
+Mox Emerald
+Swamp
+Swamp x20
+[Bot2 Deck]
+Mox Pearl
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Urn of Godfire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Urn of Godfire.Activate(Bot2.Battlefield.Mox Pearl; Ability: Destroy target creature)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Count = 0

@@ -18,9 +18,23 @@ pub fn become_foretold(g: &mut dyn Game, exiled: ObjectId) {
     if let Some(cost) = g.card(card.card).foretell {
         allow_foretold(g, exiled, Some(cost), Foretell::Printed);
     } else if card.zone.is(ZoneKind::Exile) {
+        // It is a foretold card all the same (CR 702.143d), one no cost casts: a permission that lets nothing be cast or
+        // played records that, as `foretold_cards_in_exile` reads it, and lets its owner look at it.
         let owner = card.owner;
         g.look_at(owner, &[exiled]);
+        g.allow_play(exiled, owner, PlayGrant { foretell: Foretell::Printed, spells: SpellsAllowed::None, ..PlayGrant::CAST });
     }
+}
+
+/// How many foretold cards `owner` has in exile (CR 702.143c-d): those exiled by foretell's special action, the card's own or the one
+/// a rule gives a hand (`PlayRule::HandForetell`), and those an effect made foretold, each known by the permission it was given as it
+/// became one, whatever it allows, and counted once. A token is no card (CR 108.2b). Alrund, God of the Cosmos prints it.
+pub fn foretold_cards_in_exile(state: &GameState, owner: PlayerId) -> usize {
+    state
+        .zone(Zone::exile(owner))
+        .iter()
+        .filter(|&&card| state.obj(card).is_card() && state.permissions.iter().any(|p| p.what == Playable::Card(card) && p.grant.foretell != Foretell::No))
+        .count()
 }
 
 /// "It becomes foretold. Its foretell cost is its mana cost reduced by {N}" (CR 702.143d): cast for the mana cost of the face cast,

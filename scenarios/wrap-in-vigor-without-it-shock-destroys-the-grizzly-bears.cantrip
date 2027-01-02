@@ -1,0 +1,40 @@
+# Control for Wrap in Vigor: with no regeneration made, Shock destroys Bot1's Grizzly Bears on turn 2 and it goes to the graveyard.
+[Bot1 Deck]
+Forest
+Mox Pearl
+Black Lotus
+Grizzly Bears
+Llanowar Elves
+Wrap in Vigor
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Black Lotus
+Shock
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Grizzly Bears; Black Lotus

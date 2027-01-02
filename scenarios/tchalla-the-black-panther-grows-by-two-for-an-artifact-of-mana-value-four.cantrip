@@ -1,0 +1,51 @@
+# T'Challa, the Black Panther: "Whenever you cast an artifact spell with mana value 4 or greater, put two +1/+1 counters on T'Challa."
+# Vibranium Mining Mech costs {4}, exactly the limit, so casting it puts two counters on T'Challa (2/2 -> 4/4). (CR 603.2, 202.3, 601.2i)
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+T'Challa, the Black Panther
+Island
+Island
+Vibranium Mining Mech
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.T'Challa, the Black Panther.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vibranium Mining Mech.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.T'Challa, the Black Panther.Power = 4
+
+[Expect]
+Bot1.Battlefield.T'Challa, the Black Panther.Power = 4
+Bot1.Battlefield.T'Challa, the Black Panther.Toughness = 4

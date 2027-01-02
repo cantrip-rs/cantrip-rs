@@ -1,0 +1,73 @@
+# Lockjaw, Slobbering Teleporter: "When you do, Lockjaw and up to one other target creature you control can't be blocked this turn." On
+# turn 3 Bot1 casts Mox Ruby, so the reflexive ability asks for its target: Lockjaw itself is refused (the target is "other") and Bot2's
+# Memnite is refused (a creature you control). Bot1 then chooses no target ("up to one"). On turn 5 Bot1 casts Mox Jet, so the ability
+# triggers again: this time Bot1 targets its own Memnite, and Lockjaw (its counter now 2) and Memnite are both unblockable. Bot2 takes
+# 3 + 1 = 4 damage.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Lockjaw, Slobbering Teleporter
+Memnite
+Mox Ruby
+Mox Jet
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lockjaw, Slobbering Teleporter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Lockjaw, Slobbering Teleporter)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Lockjaw, Slobbering Teleporter.Counters.PlusOnePlusOne = 2
+Bot1.Attack(Lockjaw, Slobbering Teleporter > Bot2; Memnite > Bot2)
+! Bot2.Block(Memnite > Lockjaw, Slobbering Teleporter)
+! Bot2.Block(Memnite > Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Lockjaw, Slobbering Teleporter.Power = 3
+Bot1.Battlefield.Lockjaw, Slobbering Teleporter.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Lockjaw, Slobbering Teleporter.Keywords = Vigilance

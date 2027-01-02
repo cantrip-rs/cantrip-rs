@@ -1,0 +1,64 @@
+# Wedding Security: "you may sacrifice a Blood TOKEN". Bot1 has Blood Servitor's Blood token and a Sculpting Steel that entered as a copy of it:
+# a Blood, but a card and not a token (CR 111.1, 707.2). Attacking on turn 3 the copy is refused and the token is taken: a +1/+1
+# counter, a card, Bot2 20 to 15, and the copy stays.
+
+[Bot1 Deck]
+Wedding Security
+Blood Servitor
+Black Lotus
+Black Lotus
+Mox Jet
+Sculpting Steel
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wedding Security.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood Servitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Blood Token)
+? Bot1.Hand.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wedding Security > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Blood Token#2)
+Bot1.Choose(Blood Token#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 1
+Bot1.Battlefield = Swamp; Swamp; Mox Jet; Blood Servitor; Wedding Security; Blood Token
+Bot1.Battlefield.Wedding Security.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Black Lotus; Black Lotus

@@ -1,0 +1,8 @@
+{
+  "name": "Hercules, Olympian Hero",
+  "manaCost": "{3}{W}{W}",
+  "type": "Legendary Creature — Demigod Warrior Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever Hercules attacks, put a +1/+1 counter on him. He gains indestructible until end of turn.\nWhenever Hercules is dealt damage for the first time each turn, put that many +1/+1 counters on him. (He must survive the damage to get the counters.)"
+}

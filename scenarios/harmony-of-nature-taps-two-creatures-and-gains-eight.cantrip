@@ -1,0 +1,46 @@
+# Harmony of Nature: "Tap any number of untapped creatures you control. You gain 4 life for each creature tapped this way." Bot1 casts
+# Mox Pearl, Mox Emerald, Ornithopter and Savannah Lions on turn 1 (Mox Pearl pays {W} for the Lions). On turn 3, Harmony is cast with
+# Mox Emerald, Forest and Mox Pearl. Bot1 taps the Lions and Ornithopter and gains 8 (20 to 28).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Savannah Lions
+Ornithopter
+Harmony of Nature
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmony of Nature.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions; Ornithopter)
+? Bot1.Life = 28
+
+[Expect]
+Bot1.Life = 28
+Bot2.Life = 20
+Bot1.Battlefield.Savannah Lions.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true

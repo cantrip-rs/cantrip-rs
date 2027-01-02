@@ -3,15 +3,16 @@ use cantrip_mechanics::{boast, choose, effects, lands, targets};
 use cantrip_oracle as oracle;
 
 /// "Put a lore counter on target Saga you control or remove one from it." (CR 122.1): the controller chooses which as the
-/// ability resolves, not as it is activated (CR 608.2d). A Saga with no lore counter has none to remove, and an impossible
-/// option can't be chosen (CR 608.2d), so one is put on it and nothing is asked. Putting one on can trigger a chapter
+/// ability resolves, not as it is activated (CR 608.2d). A Saga with no lore counter has none to remove, and one that
+/// can't have a counter put on it (Solemnity) can only lose one: an impossible option can't be chosen (CR 608.2d), so the other is
+/// done and nothing is asked. Putting one on can trigger a chapter
 /// ability (CR 715.2b); removing one triggers none.
 fn put_a_lore_counter_or_remove_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(saga) = targets::object(g, item, 0) else { return Ok(()) };
     let card = g.card_id(&CARD);
-    if g.obj(saga).counters(CounterKind::Lore) > 0
-        && choose::one_of(g, item.controller, item.object, vec![Label::Card(card, 0), Label::Card(card, 1)])? == 1
-    {
+    let can_remove = g.obj(saga).counters(CounterKind::Lore) > 0;
+    let can_put = !g.counters_banned(saga, g.controller(saga), CounterKind::Lore);
+    if can_remove && (!can_put || choose::one_of(g, item.controller, item.object, vec![Label::Card(card, 0), Label::Card(card, 1)])? == 1) {
         g.remove_counters(saga, CounterKind::Lore, 1);
     } else {
         g.add_counters(saga, CounterKind::Lore, 1);

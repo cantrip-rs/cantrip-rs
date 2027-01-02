@@ -1,0 +1,45 @@
+# Tyranid Harridan: Shrieking Gargoyles triggers once for the Harridan and once for Venomthrope, another Tyranid, connecting together
+# on turn 3 (CR 510.2, 603.2), and not for the Memnite beside them. Each token is a 1/1 blue Tyranid Gargoyle with flying, and as a Tyranid
+# it makes another when it connects on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Tyranid Harridan
+Venomthrope
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Tyranid Harridan.Cast(Ability: Without paying)
+Bot1.Hand.Venomthrope.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Tyranid Harridan.Keywords = Flying
+Bot1.Attack(Tyranid Harridan > Bot2; Venomthrope > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+? Bot1.Battlefield.Tyranid Gargoyle Token#1.Power = 1
+? Bot1.Battlefield.Tyranid Gargoyle Token#1.Toughness = 1
+? Bot1.Battlefield.Tyranid Gargoyle Token#1.Colors = Blue
+? Bot1.Battlefield.Tyranid Gargoyle Token#1.Keywords = Flying
+? Bot1.Battlefield.Tyranid Gargoyle Token#1.Subtypes = Gargoyle; Tyranid
+? Bot1.Battlefield.Count = 6
+[T5 Bot1.Main1]
+Bot1.Attack(Tyranid Gargoyle Token#1 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Count = 7

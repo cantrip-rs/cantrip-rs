@@ -1,0 +1,6 @@
+{
+  "name": "To the Slaughter",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Target player sacrifices a creature or planeswalker of their choice.\nDelirium — If there are four or more card types among cards in your graveyard, instead that player sacrifices a creature and a planeswalker of their choice."
+}

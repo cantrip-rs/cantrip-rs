@@ -38,6 +38,9 @@ static BINOX: CardDef = CardDef {
 /// The same creature without assist.
 static PLAIN_BINOX: CardDef = CardDef { name: "Assist Test Plain Binox", pay_with: PayWith::NONE, ..BINOX };
 
+/// "Spend only mana produced by creatures to cast this spell", with assist.
+static FUSSY: CardDef = CardDef { name: "Assist Test Fussy", mana_only_from: SourceKinds::of(SourceKind::Creature), ..BINOX };
+
 /// "Spells you cast have assist."
 static GRANTER: CardDef = CardDef {
     name: "Assist Test Granter",
@@ -47,7 +50,7 @@ static GRANTER: CardDef = CardDef {
 };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &FOREST, &BINOX, &PLAIN_BINOX, &GRANTER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &FOREST, &BINOX, &PLAIN_BINOX, &GRANTER, &FUSSY])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -180,6 +183,29 @@ fn the_chosen_player_pays_part_of_the_generic_mana() {
     let spell = g.state.stack.last().expect("the spell").object;
     assert_eq!(g.state.obj(spell).controller, YOU);
     assert_eq!(g.state.obj(spell).spent.total(), 6, "all the mana spent to cast it, theirs included");
+}
+
+/// "Spend only mana produced by creatures to cast this spell" is said of all the mana spent to cast it, the assisting player's too (CR
+/// 106.3, 702.132a): they may pay no more than creatures made them.
+#[test]
+fn the_chosen_player_pays_a_spell_only_what_its_text_lets_pay_for_it() {
+    let mut g = game();
+    let card = put(&mut g, &FUSSY, YOU, Zone::hand(YOU));
+    for (player, kinds, mana, n) in [(YOU, SourceKind::Creature, Mana::G, 4), (THEM, SourceKind::Artifact, Mana::C, 5), (THEM, SourceKind::Creature, Mana::C, 2)] {
+        let source = g.state.zone(Zone::library(player))[0];
+        g.state.add_mana_riding(player, mana, n, source, None, ManaLasts::Step, SourceKinds::of(kinds), 0);
+    }
+    let option = cast_option(&mut g, card).expect("the cast");
+    answer(&mut g, Answer::Act(Action::of(&option)));
+    answer(&mut g, Answer::Yes);
+    let r = next(&mut g);
+    let RequestKind::PayCosts { most, assist: AssistStep::HelperAnnounces, .. } = r.kind else { panic!("{:?}", r.kind) };
+    assert_eq!(most, 2);
+    g.answer(r.id, r.player, Answer::Announce(2)).expect("both of it");
+    pay_rest(&mut g);
+    assert_eq!(g.state.stack.len(), 1);
+    let left: Vec<_> = g.state.mana_from_of(THEM).map(|e| (e.kinds.has(SourceKind::Creature), e.pool.total())).collect();
+    assert_eq!(left, [(false, 5)]);
 }
 
 /// CR 702.132a: the caster may choose no one, and pays it all.

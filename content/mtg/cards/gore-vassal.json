@@ -1,0 +1,8 @@
+{
+  "name": "Gore Vassal",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Phyrexian Dog",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Put a -1/-1 counter on target creature. Then if that creature's toughness is 1 or greater, regenerate it."
+}

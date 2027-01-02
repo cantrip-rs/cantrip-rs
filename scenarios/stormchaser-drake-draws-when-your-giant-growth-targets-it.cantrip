@@ -1,0 +1,49 @@
+# Stormchaser Drake: "Whenever this creature becomes the target of a spell you control, draw a card" (CR 115.1, 603.2). Turn 1: Island,
+# Mox Jet and Mox Emerald, then the Drake ({1}{U}) off Jet and Island. Turn 3: Island, then Giant Growth ({G}, off Emerald) targets it:
+# the trigger draws a card above the spell. Hand: 7 - Island - Jet - Emerald - Drake = 3 (Giant Growth, two Islands); turn 3 draws an
+# Island (4), plays it (3), casts Giant Growth (2), the Drake's draw (3).
+
+[Bot1 Deck]
+Stormchaser Drake
+Giant Growth
+Mox Jet
+Mox Emerald
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stormchaser Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Stormchaser Drake)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Stormchaser Drake.Power = 5
+Bot1.Hand.Count = 3

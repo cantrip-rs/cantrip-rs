@@ -1,0 +1,41 @@
+# Lacerate Flesh deals damage to target creature only (CR 115.1, 601.2c): on turn 9 Bot1 has five untapped Mountains, enough for {4}{R},
+# so the cast would be payable, yet aiming it at Bot2 is refused. Bot2 stays at 20 and no Blood token appears.
+
+[Bot1 Deck]
+Lacerate Flesh
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Lacerate Flesh.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Count = 5

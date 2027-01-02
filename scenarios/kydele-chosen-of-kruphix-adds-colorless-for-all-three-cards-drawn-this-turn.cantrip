@@ -1,0 +1,54 @@
+# Kydele, Chosen of Kruphix: "{T}: Add {C} for each card you've drawn this turn."
+# On turn 9 Bot1 draws its draw-step card, then casts Divination (two cards): three cards drawn this turn, so Kydele adds {C}{C}{C}.
+
+[Bot1 Deck]
+Kydele, Chosen of Kruphix
+Forest
+Island
+Forest
+Island
+Forest
+Island
+Divination
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kydele, Chosen of Kruphix.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kydele, Chosen of Kruphix.Activate(Ability: #1)
+? Bot1.Mana = {C}{C}{C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Kydele, Chosen of Kruphix.Tapped = true

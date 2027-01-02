@@ -1,0 +1,75 @@
+# Akim, the Soaring Wind (CR 702.4, 611.2c, 111.2): "{3}{U}{R}{W}: Creature tokens you control gain double strike until end of turn."
+# On turn 5 Bot1 has five mana sources (Plains, three Moxes and Mox Emerald), one short of the six the ability costs: refused. With the
+# Mountain played as the sixth source, the Soldier and Bird tokens gain double strike until the end of the turn.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Akim, the Soaring Wind
+Raise the Alarm
+Raise the Alarm
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Akim, the Soaring Wind.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akim, the Soaring Wind.Power = 3
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bird Token.Power = 1
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Akim, the Soaring Wind.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Akim, the Soaring Wind.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token#1.Keywords = DoubleStrike
+? Bot1.Battlefield.Bird Token.Keywords = DoubleStrike; Flying
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Soldier Token#1.Keywords = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Akim, the Soaring Wind.Keywords = Flying

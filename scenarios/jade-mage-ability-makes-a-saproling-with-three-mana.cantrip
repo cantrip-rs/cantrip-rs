@@ -1,0 +1,42 @@
+# Jade Mage ({1}{G}, 2/1): "{2}{G}: Create a 1/1 green Saproling creature token" (CR 111.1, 602.2). Cast on turn 3 with two Forests;
+# on turn 5 three Forests pay for one activation: a 1/1 green Saproling, Jade Mage stays 2/1, and the pool is empty afterwards.
+
+[Bot1 Deck]
+Jade Mage
+Forest x6
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Jade Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Jade Mage.Activate(Ability: Saproling)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Toughness = 1
+Bot1.Battlefield.Saproling Token.Colors = Green
+Bot1.Battlefield.Saproling Token.Token = true
+Bot1.Battlefield.Saproling Token.Subtypes = Saproling
+Bot1.Battlefield.Jade Mage.Power = 2
+Bot1.Battlefield.Jade Mage.Toughness = 1
+Bot1.Battlefield.Count = 5

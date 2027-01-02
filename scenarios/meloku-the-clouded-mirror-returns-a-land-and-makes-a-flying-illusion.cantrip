@@ -1,0 +1,59 @@
+# Meloku's "{1}, Return a land you control to its owner's hand: Create a 1/1 blue Illusion creature token with flying." On turn 1 Bot1 casts
+# Meloku with five Moxes (0 mana each, enough for {4}{U}). On turn 3 Bot1 plays its only land, then pays {1} with Mox Jet and returns that
+# Island as the cost (CR 118.8), making one 1/1 blue flying Illusion. A second activation has no land to return and is refused (Cost: short).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Meloku the Clouded Mirror
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Meloku the Clouded Mirror.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Meloku the Clouded Mirror.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Meloku the Clouded Mirror.Activate(Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Illusion Token.Power = 1
+Bot1.Battlefield.Illusion Token.Toughness = 1
+Bot1.Battlefield.Illusion Token.Colors = Blue
+Bot1.Battlefield.Illusion Token.Keywords = Flying
+Bot1.Battlefield.Illusion Token.Token = true
+Bot1.Battlefield.Island = (absent)
+Bot1.Battlefield.Meloku the Clouded Mirror.Power = 2
+Bot1.Battlefield.Meloku the Clouded Mirror.Keywords = Flying

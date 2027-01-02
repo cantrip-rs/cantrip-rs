@@ -1,0 +1,43 @@
+# Wizened Mentor (CR 603.2, 110.1): "Whenever an opponent activates an ability of a permanent". On turn 2 Bot2 cycles Lonely Sandbar, an
+# ability of a card in a hand and not of a permanent; on turn 3 Bot1, the Mentor's controller, makes its own Mishra's Factory a creature.
+# Neither makes a Zombie.
+
+[Bot1 Deck]
+Mox Pearl
+Mishra's Factory
+Wizened Mentor
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Lonely Sandbar
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: {C})
+Bot1.Hand.Wizened Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Lonely Sandbar.Activate(Ability: Cycling)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Wizened Mentor.Tapped = false
+Bot1.Battlefield.Zombie Token = (absent)

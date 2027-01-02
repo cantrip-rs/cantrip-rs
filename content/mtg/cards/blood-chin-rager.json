@@ -1,0 +1,8 @@
+{
+  "name": "Blood-Chin Rager",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, Warrior creatures you control gain menace until end of turn. (They can't be blocked except by two or more creatures.)"
+}

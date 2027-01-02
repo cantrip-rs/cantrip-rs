@@ -1,0 +1,52 @@
+# Gunner Conscript (1G, 2/2 trample; +1/+1 for each Aura and Equipment attached to it). Bonesplitter (+2/+0, equip {1}) on it makes
+# it 5/3 with one Equipment attached. On turn 5 it attacks, Memnite (1/1) blocks it, and trample sends 4 damage through to Bot2.
+# Expect: Gunner Conscript 5 power and Bot2 at 16 (without trample it would be 20).
+
+[Bot1 Deck]
+Forest
+Gunner Conscript
+Bonesplitter
+Forest x19
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Gunner Conscript.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Gunner Conscript)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gunner Conscript.Power = 5
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gunner Conscript > Bot2)
+Bot2.Block(Memnite > Gunner Conscript)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Gunner Conscript.Power = 5
+Bot1.Battlefield.Gunner Conscript.Toughness = 3
+Bot2.Life = 16

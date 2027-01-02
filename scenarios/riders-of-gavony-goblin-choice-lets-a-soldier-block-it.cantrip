@@ -1,0 +1,43 @@
+# Riders of Gavony: the protection is from the type chosen as it entered, not from every creature. Bot1 chooses Goblin, so Bot2's Akroan Crusader (a Human Soldier, not a Goblin) may block the Riders (CR 702.16b, 614.12a). The Riders takes its one damage and the Crusader takes three.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Riders of Gavony
+Memnite
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Akroan Crusader
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Riders of Gavony.Cast
+Bot1.Pass
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Akroan Crusader.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Riders of Gavony > Bot2)
+Bot2.Block(Akroan Crusader > Riders of Gavony)
+[T3 Bot1.EndCombat]
+? Bot1.Battlefield.Riders of Gavony.ChosenSubtype = Goblin
+? Bot1.Battlefield.Riders of Gavony.Damage = 1
+? Bot2.Life = 20
+? Bot1.Battlefield.Riders of Gavony.Keywords = Vigilance

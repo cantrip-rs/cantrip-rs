@@ -1,0 +1,32 @@
+# The basic land type Unstable Frontier gives the Forest ends at the end of turn 3 (CR 514.2): on turn 5 the Forest taps for {G} again.
+
+[Bot1 Deck]
+Forest
+Unstable Frontier
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Unstable Frontier.Play
+Bot1.Battlefield.Unstable Frontier.Activate(Ability: basic land type; Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+? Bot1.Battlefield.Forest.Subtypes = Island
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true

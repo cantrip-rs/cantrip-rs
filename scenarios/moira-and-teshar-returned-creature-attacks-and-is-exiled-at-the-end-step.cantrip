@@ -1,0 +1,52 @@
+# Moira and Teshar: casting the historic Memnite on turn 3 returns Hill Giant from Bot1's graveyard. It has haste and attacks at once (Bot2 from
+# 20 to 17), and it is exiled at the beginning of the next end step. Entomb is not historic and triggers nothing.
+
+[Bot1 Deck]
+Gleemox x5
+Moira and Teshar
+Entomb
+Memnite
+Island x10
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Moira and Teshar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moira and Teshar.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant.Power = 3
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Exile = Hill Giant
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 17

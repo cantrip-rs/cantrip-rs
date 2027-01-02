@@ -1,0 +1,81 @@
+# Fencing Ace, Gladecover Scout, Darksteel Myr, Boggart Brute, Giant Spider and War Mammoth in Bot1's graveyard have
+# double strike, hexproof, indestructible, menace, reach and trample. Doubling Season puts two counters on for each,
+# twelve put "this way", and then doubles the twelve +1/+1 counters to 24 (CR 614.1).
+
+[Variant]
+Bot1: hand 18; maximum 18
+
+[Bot1 Deck]
+Kathril, Aspect Warper
+Buried Alive x2
+Doubling Season
+Gleemox x12
+Swamp x20
+Fencing Ace
+Gladecover Scout
+Darksteel Myr
+Boggart Brute
+Giant Spider
+War Mammoth
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Fencing Ace; Gladecover Scout; Darksteel Myr)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Boggart Brute; Giant Spider; War Mammoth)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Kathril, Aspect Warper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kathril, Aspect Warper)
+Bot1.Choose(Kathril, Aspect Warper)
+Bot1.Choose(Kathril, Aspect Warper)
+Bot1.Choose(Kathril, Aspect Warper)
+Bot1.Choose(Kathril, Aspect Warper)
+Bot1.Choose(Kathril, Aspect Warper)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Kathril, Aspect Warper.Counters.PlusOnePlusOne = 24
+Bot1.Battlefield.Kathril, Aspect Warper.Counters.Trample = 2
+Bot1.Battlefield.Kathril, Aspect Warper.Keywords = DoubleStrike; Hexproof; Indestructible; Menace; Reach; Trample

@@ -1,0 +1,28 @@
+# "Sacrifice an untapped Mountain instead": Bot1's only Mountain is tapped, so the Trading Post goes to the graveyard. Next turn the
+# untapped Mountain is sacrificed for the second one, which taps for {C}{R}.
+
+[Bot1 Deck]
+Mountain
+Balduvian Trading Post
+Balduvian Trading Post
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Balduvian Trading Post.Play
+? Bot1.Battlefield = Mountain
+? Bot1.Graveyard = Balduvian Trading Post
+[T5 Bot1.Main1]
+Bot1.Hand.Balduvian Trading Post.Play
+? Bot1.Battlefield.Balduvian Trading Post.Tapped = false
+Bot1.Battlefield.Balduvian Trading Post.Activate(Ability: Add)
+? Bot1.Mana = {R}{C}
+
+[Expect]
+Bot1.Battlefield = Balduvian Trading Post
+Bot1.Graveyard = Mountain; Balduvian Trading Post

@@ -1,0 +1,8 @@
+{
+  "name": "Kargan Warleader",
+  "manaCost": "{1}{R}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Other Warriors you control get +1/+1."
+}

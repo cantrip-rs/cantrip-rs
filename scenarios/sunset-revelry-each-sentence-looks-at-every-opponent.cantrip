@@ -1,0 +1,45 @@
+# Sunset Revelry, three players, on Bot1's turn 4. Bot2 has two creatures and five cards in hand, Bot3 no creature and seven cards. Bot1 has no
+# creature and six cards as the spell resolves, so it creates two Humans because of Bot2 and draws because of Bot3. All are at 20 life.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Sunset Revelry
+Island x17
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Forest x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sunset Revelry.Cast
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 5
+? Bot3.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 7
+Bot1.Battlefield = Plains; Mox Pearl; Human Token; Human Token

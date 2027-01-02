@@ -1,0 +1,61 @@
+# Stir the Grave at X = 0: only a creature card with mana value 0 or less qualifies. Bot1's Ornithopter (mana value 0) dies to Bot2's
+# Bolt on turn 2 and Bot1's Foulmire Knight (mana value 1) to Bot2's second Bolt on turn 4. On turn 5 Bot1 casts Stir the Grave for {B}
+# alone with X = 0: the Knight, one past the limit, is refused; the Ornithopter, at exactly 0, returns.
+
+[Bot1 Deck]
+Swamp
+Ornithopter
+Foulmire Knight
+Stir the Grave
+Mountain
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Foulmire Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Foulmire Knight)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stir the Grave.Cast(X: 0)
+! Bot1.Target(Foulmire Knight)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2
+Stack.Count = 0

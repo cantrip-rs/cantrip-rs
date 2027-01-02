@@ -1,0 +1,8 @@
+{
+  "name": "Inquisitor's Ox",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Ox",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Delirium — This creature gets +1/+0 and has vigilance as long as there are four or more card types among cards in your graveyard."
+}

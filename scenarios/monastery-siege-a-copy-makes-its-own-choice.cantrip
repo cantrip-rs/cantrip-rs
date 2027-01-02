@@ -1,0 +1,56 @@
+# Monastery Siege's ruling (2014-11-24): a permanent that enters as a copy of a Siege makes its own choice. The Siege chooses Khans; Copy Enchantment
+# copies it and chooses Dragons, so Bot2's Shock at Bot1 can't be paid for with {R} alone, and only one trigger comes in Bot1's draw step.
+
+[Bot1 Deck]
+Gleemox x6
+Monastery Siege
+Copy Enchantment
+Plains x15
+
+[Bot2 Deck]
+Gleemox x3
+Shock
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Monastery Siege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Khans)
+[T3 Bot1.Draw]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Copy Enchantment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Name(Dragons)
+? Bot1.Battlefield.Monastery Siege#1.ChosenOption = Khans
+? Bot1.Battlefield.Monastery Siege#2.ChosenOption = Dragons
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+[T5 Bot1.Draw]
+? Stack.Count = 1
+
+[Expect]
+Turn = 5
+Bot1.Life = 20

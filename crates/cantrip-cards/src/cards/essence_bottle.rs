@@ -22,7 +22,7 @@ pub static CARD: CardDef = CardDef {
             "{3}, {T}: Put an elixir counter on this artifact.",
         ),
         ability(
-            TAP.and(part(&REMOVE_ALL_ELIXIR_COUNTERS, 1)),
+            TAP.and(part(&REMOVE_ALL_ELIXIR_COUNTERS, 0)),
             gain_two_for_each_counter_removed,
             "{T}, Remove all elixir counters from this artifact: You gain 2 life for each elixir counter removed this way.",
         )

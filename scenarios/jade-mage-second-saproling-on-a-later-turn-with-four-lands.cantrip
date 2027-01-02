@@ -1,0 +1,50 @@
+# Jade Mage ({1}{G}, 2/1): the ability has no tap symbol, so it can be used again on a later turn (CR 602.2). On turn 5 three Forests
+# make one Saproling; on turn 7 four Forests make a second, leaving {G} floating. Seven permanents at the end: four Forests,
+# Jade Mage and two Saprolings.
+
+[Bot1 Deck]
+Jade Mage
+Forest x6
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Jade Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Jade Mage.Activate(Ability: Saproling)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Jade Mage.Activate(Ability: Saproling)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Saproling Token#2.Power = 1
+Bot1.Battlefield.Saproling Token#2.Colors = Green
+Bot1.Battlefield.Jade Mage.Power = 2
+Bot1.Battlefield.Count = 7

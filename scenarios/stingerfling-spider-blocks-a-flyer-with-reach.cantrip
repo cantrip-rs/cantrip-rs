@@ -1,0 +1,65 @@
+# Stingerfling Spider (Reach, CR 702.17b): a creature with reach can block a creature with flying. Bot1 casts the Spider on turn 3 and declines its
+# enters trigger, so Bot2's Wind Drake survives to attack on turn 4. The Spider blocks the Drake; the Drake (2 damage) dies and the Spider (5 toughness) survives.
+
+[Bot1 Deck]
+Stingerfling Spider
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Wind Drake
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stingerfling Spider.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wind Drake > Bot1)
+Bot1.Block(Stingerfling Spider > Wind Drake)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Stingerfling Spider.Power = 2
+Bot2.Graveyard = Wind Drake
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Count = 4
+Stack.Count = 0

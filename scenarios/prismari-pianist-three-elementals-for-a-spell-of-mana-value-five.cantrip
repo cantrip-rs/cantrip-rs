@@ -1,0 +1,49 @@
+# Prismari Pianist: "Whenever you cast an instant or sorcery spell, create a 1/1 blue and red Elemental creature token. If that spell's
+# mana value is 5 or greater, create three of those tokens instead." Turn 1: Mountain, Mox Ruby and Mox Sapphire pay {1}{R}{R} for the
+# Pianist. Turn 3: Black Lotus (blue, UUU) plus Mox Sapphire and Mox Ruby pay Aetherspouts ({3}{U}{U}, mana value 5, no targets), so the
+# trigger makes three Elementals and none more.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mountain
+Black Lotus
+Prismari Pianist
+Aetherspouts
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prismari Pianist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aetherspouts.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Prismari Pianist.Power = 2
+Bot1.Battlefield.Elemental Token#1.Power = 1
+Bot1.Battlefield.Elemental Token#2.Power = 1
+Bot1.Battlefield.Elemental Token#3.Power = 1
+Bot1.Battlefield.Elemental Token#4 = (absent)

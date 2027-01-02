@@ -1,0 +1,48 @@
+# Gunner Conscript with nothing attached is a 2/2. One Savannah Lions blocks it: both die. Neither "if it was enchanted" nor "if it was
+# equipped" is met, so no Junk token is made. Expect only the 3 Forests on Bot1's battlefield (3 permanents).
+
+[Bot1 Deck]
+Forest
+Gunner Conscript
+Rancor
+Forest x19
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Gunner Conscript.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gunner Conscript > Bot2)
+Bot2.Block(Savannah Lions > Gunner Conscript)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Gunner Conscript = (absent)
+Bot1.Battlefield.Count = 3

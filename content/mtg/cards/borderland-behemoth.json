@@ -1,0 +1,11 @@
+{
+  "name": "Borderland Behemoth",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Giant Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nThis creature gets +4/+4 for each other Giant you control.",
+  "keywords": [
+    "Trample"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Run Wild",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, target creature gains trample and \"{G}: Regenerate this creature.\""
+}

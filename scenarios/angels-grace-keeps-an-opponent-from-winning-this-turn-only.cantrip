@@ -1,0 +1,54 @@
+# Angel's Grace: "your opponents can't win the game this turn." Thassa's Oracle finds two cards in Bot2's library with devotion to blue of
+# two, and Bot2 doesn't win. Another Oracle on turn 4 wins.
+
+[Bot1 Deck]
+Mox Pearl
+Angel's Grace
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Thassa's Oracle
+Thassa's Oracle
+Island
+Island
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Island.Play
+Bot2.Hand.Thassa's Oracle.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angel's Grace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange( | Mountain; Mountain)
+? Bot2.CantWin = true
+? Stack.Count = 0
+? Result = InProgress
+[T4 Bot2.Main1]
+? Turn = 4
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Thassa's Oracle.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Result = Bot2 won

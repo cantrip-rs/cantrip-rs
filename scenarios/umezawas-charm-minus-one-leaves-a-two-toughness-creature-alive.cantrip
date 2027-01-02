@@ -1,0 +1,50 @@
+# Umezawa's Charm, second mode: "Target creature gets -1/-1 until end of turn." Bot2's Grizzly Bears (2/2) becomes 1/1 and survives. A
+# -1/-2 change would make it 1/0 and it would die.
+
+[Bot1 Deck]
+Swamp x2
+Umezawa's Charm
+Island x20
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Umezawa's Charm.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot2.Graveyard.Count = 0
+Bot1.Life = 20

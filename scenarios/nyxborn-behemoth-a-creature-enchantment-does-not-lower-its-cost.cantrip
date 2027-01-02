@@ -1,0 +1,67 @@
+# Nyxborn Behemoth (CR 601.2f, 118.7a): "costs {X} less, where X is the total mana value of noncreature enchantments you control." Alseid of
+# Life's Bounty (an enchantment creature, mana value 1) is on the battlefield, so it does not reduce the Behemoth. The full cost {10}{G}{G}
+# is twelve mana; on turn 11 Bot1 taps all eleven sources (five Moxes, three Forests, Black Lotus) and the cast is refused one short.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Alseid of Life's Bounty
+Black Lotus
+Nyxborn Behemoth
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Alseid of Life's Bounty.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Nyxborn Behemoth.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Nyxborn Behemoth = (absent)
+Bot1.Battlefield.Alseid of Life's Bounty.Tapped = false
+Bot1.Battlefield.Count = 9

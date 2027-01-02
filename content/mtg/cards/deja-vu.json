@@ -1,0 +1,6 @@
+{
+  "name": "Déjà Vu",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return target sorcery card from your graveyard to your hand."
+}

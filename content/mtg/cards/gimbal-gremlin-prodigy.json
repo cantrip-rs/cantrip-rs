@@ -1,0 +1,8 @@
+{
+  "name": "Gimbal, Gremlin Prodigy",
+  "manaCost": "{2}{G}{U}{R}",
+  "type": "Legendary Creature — Gremlin Artificer",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Artifact creatures you control have trample.\nAt the beginning of your end step, create a 0/0 red Gremlin artifact creature token. Put X +1/+1 counters on it, where X is the number of differently named artifact tokens you control."
+}

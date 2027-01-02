@@ -1,0 +1,22 @@
+# Sleeper Agent: when it enters, target opponent gains control of it (CR 611.2a, indefinitely). Bot1 casts it on turn 1 with a
+# Swamp; Bot2 is the only opponent, so the target is not asked for. After the trigger resolves Bot2 controls the 3/3 and Bot1 has none.
+
+[Bot1 Deck]
+Sleeper Agent
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Sleeper Agent.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp
+Bot2.Battlefield = Sleeper Agent

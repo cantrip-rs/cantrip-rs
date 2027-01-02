@@ -1,0 +1,46 @@
+# Falkenrath Gorger ({R}): Faithless Looting discards Vampire Nighthawk and Grizzly Bears. The Nighthawk, a Vampire creature card, has madness {1}{B}{B}, its mana cost, and is
+# cast from exile for exactly that; the Bears card goes to the graveyard.
+
+[Bot1 Deck]
+Gleemox x5
+Falkenrath Gorger
+Faithless Looting
+Vampire Nighthawk
+Grizzly Bears
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Falkenrath Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Vampire Nighthawk; Grizzly Bears)
+? Exile = Vampire Nighthawk
+? Bot1.Graveyard = Faithless Looting; Grizzly Bears
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Vampire Nighthawk.Power = 2

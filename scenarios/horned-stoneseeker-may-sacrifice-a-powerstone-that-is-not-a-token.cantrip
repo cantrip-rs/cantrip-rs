@@ -1,0 +1,50 @@
+# Horned Stoneseeker: "When this creature leaves the battlefield, sacrifice a Powerstone" - any Powerstone, a token or not (CR 205.3g, 701.21a).
+# Sculpting Steel enters as a copy of the Stoneseeker's Powerstone token: a Powerstone, untapped, since entering tapped is no part of
+# the token's definition (the 2022-10-14 ruling). Bot2's Cut Down destroys the Stoneseeker and Bot1 sacrifices the copy, keeping the token.
+
+[Bot1 Deck]
+Horned Stoneseeker
+Black Lotus
+Black Lotus
+Sculpting Steel
+Mountain x20
+
+[Bot2 Deck]
+Swamp
+Cut Down
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Horned Stoneseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Powerstone Token#1.Tapped = true
+? Bot1.Battlefield.Powerstone Token#2.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Cut Down.Cast(Bot1.Battlefield.Horned Stoneseeker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Powerstone Token#2)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Powerstone Token
+Bot1.Graveyard = Sculpting Steel; Horned Stoneseeker; Black Lotus; Black Lotus

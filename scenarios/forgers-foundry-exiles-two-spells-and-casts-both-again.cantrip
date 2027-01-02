@@ -1,0 +1,82 @@
+# Forger's Foundry: its mana is spent on Ancestral Recall (turn 1) and on Divination, whose mana value is exactly 3 (turn 3), and both are exiled
+# as they resolve. On turn 5 {3}{U}{U} casts both for free. "Activate only as a sorcery" (CR 307.5): with Memnite on the stack the ability is
+# refused. The two spells were not cast with the Foundry's mana this time, so they go to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Forger's Foundry
+Ancestral Recall
+Divination
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Forger's Foundry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forger's Foundry.Activate(Ability: #1)
+Bot1.Hand.Ancestral Recall.Cast(Bot2)
+? Stack = Forger's Foundry; Ancestral Recall
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Ancestral Recall
+? Bot2.Hand.Count = 10
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forger's Foundry.Activate(Ability: #1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Divination.Cast
+? Stack = Forger's Foundry; Divination
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile.Count = 2
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Memnite.Cast
+? Stack = Memnite
+! Bot1.Battlefield.Forger's Foundry.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forger's Foundry.Activate(Ability: #2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+Bot1.Choose(Ancestral Recall)
+Bot1.Target(Bot2)
+? Stack = Ancestral Recall; Divination
+? Exile.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard = Divination; Ancestral Recall; Black Lotus
+Bot1.Battlefield.Forger's Foundry.Tapped = true

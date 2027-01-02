@@ -1,0 +1,49 @@
+# The Night of the Doctor: the counter is your choice of three (CR 608.2d): the first Saga's chapter II puts a first strike counter on Isamaru, and the second one's a lifelink counter.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Night of the Doctor
+Isamaru, Hound of Konda
+The Night of the Doctor
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Isamaru, Hound of Konda.Cast(Ability: Without paying)
+Bot1.Hand.The Night of the Doctor.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(First strike counter)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = FirstStrike
+Bot1.Hand.The Night of the Doctor.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Omniscience; The Night of the Doctor
+[T5 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Lifelink counter)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Lifelink
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.Lifelink = 1

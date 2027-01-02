@@ -1,0 +1,31 @@
+# Hidden Hideout's mana ability ({T}: one mana of a colour in the commander's colour identity) pays the {1} of Sol Ring on turn 3.
+# The Hideout is tapped afterwards; Sol Ring is on the battlefield.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Hidden Hideout
+Sol Ring
+Island x5
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hidden Hideout.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hidden Hideout.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Hidden Hideout; Sol Ring
+Bot1.Battlefield.Hidden Hideout.Tapped = true

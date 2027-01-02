@@ -1,0 +1,64 @@
+# Obscura Initiate (2/2 flying, {2}{U}) gains lifelink until end of turn for {1}{W/B}. Cast on turn 5; on turn 7 it is activated with Plains
+# and Swamp and attacks for 2 flying lifelink: Bot2 20 to 18, Bot1 20 to 22.
+
+[Bot1 Deck]
+Plains
+Island
+Swamp
+Obscura Initiate
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Obscura Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Obscura Initiate.Keywords = Flying
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Obscura Initiate.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Obscura Initiate > Bot2)
+[T7 Bot1.Main2]
+? Bot1.Life = 22
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18

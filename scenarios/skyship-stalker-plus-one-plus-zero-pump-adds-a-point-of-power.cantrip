@@ -1,0 +1,53 @@
+# Skyship Stalker (3/3 flying, {R}: +1/+0): cast on turn 1 for {2}{R}{R} from Mox Ruby, a Mountain and two moxen. On turn 3 Bot1 pays {R}
+# from the second Mountain for the pump, so the unblocked Stalker deals 4 instead of 3 (life 16).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Skyship Stalker
+Plains x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skyship Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Skyship Stalker.Activate(Ability: gets +1/+0)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skyship Stalker > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Skyship Stalker.Power = 4
+? Bot1.Battlefield.Skyship Stalker.Toughness = 3
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Skyship Stalker.Toughness = 3

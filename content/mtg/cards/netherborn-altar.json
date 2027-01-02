@@ -1,0 +1,6 @@
+{
+  "name": "Netherborn Altar",
+  "manaCost": "{1}{B}",
+  "type": "Artifact",
+  "oracleText": "{T}, Put a soul counter on this artifact: Put your commander into your hand from the command zone. Then you lose 3 life for each soul counter on this artifact."
+}

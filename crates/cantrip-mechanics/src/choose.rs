@@ -17,7 +17,7 @@ use cantrip_api::*;
 pub fn one_target(g: &mut dyn Game, player: PlayerId, source: ObjectId, candidates: Vec<Target>, label: &'static str) -> Result<Option<Target>, Suspend> {
     if candidates.is_empty() { return Ok(None) }
     let ask = RequestKind::ChooseTarget { source, purpose: Purpose::Choose, candidates, optional: false, least: 1, count: 1,
-        any_number: false, label, slot_player: None, together: None, replacing: None, ability: None };
+        any_number: false, label, slot_player: None, together: None, replacing: None, ability: None, obliged: None };
     Ok(match g.ask(player, ask)? { Answer::Targets(chosen) => chosen.first().copied(), _ => None })
 }
 
@@ -30,7 +30,7 @@ pub fn any_number_of_targets(g: &mut dyn Game, player: PlayerId, source: ObjectI
     let count = count_u32(candidates.len());
     let ask = RequestKind::ChooseTarget {
         source, purpose: Purpose::Choose, candidates, optional: true, least: 0, count, any_number: true, label,
-        slot_player: None, together: None, replacing: None, ability: None,
+        slot_player: None, together: None, replacing: None, ability: None, obliged: None,
     };
     Ok(match g.ask(player, ask)? { Answer::Targets(chosen) => chosen.to_vec(), _ => Vec::new() })
 }
@@ -242,7 +242,7 @@ pub fn card_from(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: 
 /// "An opponent" of an effect that names no opponent of its own: which one is the controller's choice as the effect applies
 /// (CR 608.2d), without targeting, asked only when they have more than one; none when they have no opponent left (CR 800.4a).
 /// `verb` and `amount` say what the chosen player will do, as in `player`. Baleful Mastery (who draws), Wishclaw
-/// Talisman and Khârn the Betrayer (who gains control), Gollum, Scheming Guide (who guesses), Devastating Mastery (who returns permanents), Callous Oppressor
+/// Talisman (who gains control), Gollum, Scheming Guide (who guesses), Devastating Mastery (who returns permanents), Callous Oppressor
 /// (who names the type) and Bend or Break (who chooses a pile, for each player) use it; `opponent_chooses` asks a choice among cards.
 pub fn an_opponent(g: &mut dyn Game, controller: PlayerId, source: ObjectId, verb: &'static str, amount: u32) -> Result<Option<PlayerId>, Suspend> {
     let opponents: Vec<PlayerId> = g.state().opponents(controller).collect();
@@ -382,6 +382,20 @@ pub fn one_of(g: &mut dyn Game, player: PlayerId, source: ObjectId, mut modes: V
     one_of_captured(g, player, source, modes)
 }
 
+/// "Roll two d[`sides`] and choose one result" (CR 706.2, 608.2d): the chosen result, then the other one. They are the results after every
+/// modifier, below zero ones too, and two equal ones leave nothing to choose. None if no two dice were rolled. Grave Endeavor, Reckless
+/// Endeavor, Valiant Endeavor and Wild Endeavor print it.
+pub fn one_result_of_two_dice(g: &mut dyn Game, item: &StackItem, sides: u32) -> Result<Option<[i32; 2]>, Suspend> {
+    let rolls = g.roll_dice(item.controller, sides, 2);
+    let &[first, second] = &rolls[..] else { return Ok(None) };
+    let (first, second) = (first.result, second.result);
+    if first == second {
+        return Ok(Some([first, second]));
+    }
+    let labels = [first, second].map(|result| Label::DieResult { result, cost: None }).to_vec();
+    Ok(Some(if one_of(g, item.controller, item.object, labels)? == 0 { [first, second] } else { [second, first] }))
+}
+
 /// "Choose a counter on [a permanent]" (CR 122.1, 608.2d) as the ability resolves: one of `kinds`, chosen by the ability's controller; not
 /// asked when there is only one, and none when there is no counter to choose. Aven Courier and Ichormoon Gauntlet print it.
 pub fn counter_kind(g: &mut dyn Game, item: &StackItem, kinds: &[CounterKind]) -> Result<Option<CounterKind>, Suspend> {
@@ -396,7 +410,7 @@ pub fn counter_kind(g: &mut dyn Game, item: &StackItem, kinds: &[CounterKind]) -
 
 /// The labels already carry the text offering them. In particular an entry
 /// whose new text is printed must not recapture its underlying object's words.
-fn one_of_captured(g: &mut dyn Game, player: PlayerId, source: ObjectId, modes: Vec<Label>) -> Result<u8, Suspend> {
+pub fn one_of_captured(g: &mut dyn Game, player: PlayerId, source: ObjectId, modes: Vec<Label>) -> Result<u8, Suspend> {
     let eligible = (0..modes.len() as u8).collect();
     let ask = RequestKind::ChooseModes { source, modes, eligible, count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
     match g.ask(player, ask)? {

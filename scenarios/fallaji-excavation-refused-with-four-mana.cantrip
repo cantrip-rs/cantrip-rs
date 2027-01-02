@@ -1,0 +1,32 @@
+# Fallaji Excavation {3}{G}{G}: a Black Lotus and one Forest make four mana, one short of five, so the cast is refused with the
+# mana still in the pool. No Powerstone is made and Bot1's life stays at 20.
+
+[Bot1 Deck]
+Fallaji Excavation
+Black Lotus
+Forest
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Fallaji Excavation.Cast(Mana: short)
+? Bot1.Mana = {G}{G}{G}{G}
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Forest
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Fallaji Excavation; Forest; Island; Island; Island
+? Stack.Count = 0

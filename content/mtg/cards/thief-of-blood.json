@@ -1,0 +1,11 @@
+{
+  "name": "Thief of Blood",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nAs this creature enters, remove all counters from all permanents. This creature enters with a +1/+1 counter on it for each counter removed this way.",
+  "keywords": [
+    "Flying"
+  ]
+}

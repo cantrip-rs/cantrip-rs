@@ -1,0 +1,75 @@
+# Eight cards are exiled and Forest is put onto the battlefield, which is no land played. One instant is cast free, and Shock, a second
+# one, can't be. Memnite and Ornithopter are artifact creatures: one is cast as the artifact spell and the other as the creature spell,
+# and then Sol Ring can't be cast. A sorcery and an enchantment follow.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Aminatou's Augury
+Island
+Lightning Bolt
+Shock
+Memnite
+Ornithopter
+Sol Ring
+Lava Spike
+Glorious Anthem
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Aminatou's Augury.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Forest)
+? Bot1.Library.Count = 20
+? Exile = Glorious Anthem; Lava Spike; Lightning Bolt; Memnite; Ornithopter; Shock; Sol Ring
+? Bot1.Mana =
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+! Bot1.Exile.Shock.Cast(Bot2)
+! Bot1.Exile.Lava Spike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Sol Ring.Cast
+Bot1.Exile.Lava Spike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 1
+Exile = Shock; Sol Ring
+Bot2.Life = 14
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Forest.Tapped = False

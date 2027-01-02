@@ -1,0 +1,74 @@
+# Seeds of Strength with the Dragon as each of its three targets sets Mirrorwing Dragon off (the ruling, 2016-07-13): each copy
+# targets one other creature with all three, so both Memnites are 4/4. Argothian Enchantress has shroud and gets no copy.
+# With two targets the Dragon and one a Memnite, nothing is copied.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mirrorwing Dragon
+Argothian Enchantress
+Memnite
+Memnite
+Seeds of Strength
+Seeds of Strength
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 11; maximum 11
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mirrorwing Dragon.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Argothian Enchantress.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seeds of Strength#1.Cast
+Bot1.Target(Mirrorwing Dragon)
+Bot1.Target(Mirrorwing Dragon)
+Bot1.Target(Mirrorwing Dragon)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite#1)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirrorwing Dragon.Power = 7
+? Bot1.Battlefield.Memnite#1.Power = 4
+? Bot1.Battlefield.Memnite#2.Power = 4
+? Bot1.Battlefield.Argothian Enchantress.Power = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seeds of Strength.Cast
+Bot1.Target(Mirrorwing Dragon)
+Bot1.Target(Mirrorwing Dragon)
+Bot1.Target(Memnite#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mirrorwing Dragon.Power = 6
+Bot1.Battlefield.Memnite#1.Power = 2
+Bot1.Battlefield.Memnite#2.Power = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Echoing Calm",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target enchantment and all other enchantments with the same name as that enchantment."
+}

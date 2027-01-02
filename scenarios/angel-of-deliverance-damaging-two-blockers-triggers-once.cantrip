@@ -1,0 +1,69 @@
+# Angel of Deliverance, with delirium (Wheel of Fortune, Ornithopter and Island are in Bot1's graveyard), is blocked by two Ornithopters
+# and deals 3 damage to each at the same time. It dealt damage once (CR 510.2, 603.2c), so its ability triggers once, and exiles the one
+# Ornithopter that didn't block.
+
+[Bot1 Deck]
+Gleemox x3
+Wheel of Fortune
+Ornithopter
+Island x2
+Gleemox x5
+Angel of Deliverance
+Island x30
+
+[Bot2 Deck]
+Island x7
+Ornithopter x3
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Angel of Deliverance.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Angel of Deliverance > Bot2)
+Bot2.Block(Ornithopter > Angel of Deliverance; Ornithopter#2 > Angel of Deliverance)
+Bot1.AssignDamage(Angel of Deliverance > Ornithopter: 3; Angel of Deliverance > Ornithopter#2: 3)
+[T5 Bot1.CombatDamage]
+? Bot2.Graveyard = Ornithopter; Ornithopter; Island; Island; Island; Island; Island; Island; Island
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Exile = Ornithopter
+Bot2.Life = 20

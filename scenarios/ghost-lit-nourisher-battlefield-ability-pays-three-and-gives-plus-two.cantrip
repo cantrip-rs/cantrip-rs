@@ -1,0 +1,57 @@
+# Ghost-Lit Nourisher is cast on turn 1 with three Moxen, so on turn 3 its {2}{G}, {T} ability is no longer summoning sick.
+# Three Moxen pay exactly three, the pool is empty, and the 0/2 Ornithopter becomes 2/4 until end of turn: on turn 4 it is 0/2
+# again (CR 611.2a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Ghost-Lit Nourisher
+Ornithopter
+Plains x20
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ghost-Lit Nourisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ghost-Lit Nourisher.Activate(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield = Ghost-Lit Nourisher; Mox Emerald; Mox Ruby; Mox Jet; Ornithopter
+Bot1.Battlefield.Ghost-Lit Nourisher.Power = 2
+Bot1.Battlefield.Ghost-Lit Nourisher.Toughness = 1
+Bot1.Battlefield.Ghost-Lit Nourisher.Tapped = true
+Stack.Count = 0

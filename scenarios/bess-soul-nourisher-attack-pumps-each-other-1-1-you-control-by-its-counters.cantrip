@@ -1,0 +1,71 @@
+# Bess, Soul Nourisher attacks with one +1/+1 counter (from Bot1's Memnite): Bot1's other 1/1 Memnite gets +1/+1 until end of turn
+# (2/2); Bess herself (1 base + 1 counter = 2 power) is not pumped; Ornithopter (base 0/2) and Bot2's Memnite (its opponent's) are not.
+# Bess deals 2, so Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Bess, Soul Nourisher
+Memnite
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bess, Soul Nourisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bess, Soul Nourisher > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Bess, Soul Nourisher.Power = 2
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Bess, Soul Nourisher.Power = 2
+Bot1.Battlefield.Bess, Soul Nourisher.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Memnite.Power = 1

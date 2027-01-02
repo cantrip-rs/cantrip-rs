@@ -1,0 +1,23 @@
+# Ancient Amphitheater: "you may reveal a Giant card from your hand. If you don't, this land enters tapped" (CR 614.12, 701.20a).
+# Bot1's hand holds Bonecrusher Giant, a Giant, so revealing it leaves the Amphitheater untapped and able to tap for {R}.
+
+[Bot1 Deck]
+Ancient Amphitheater
+Bonecrusher Giant
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ancient Amphitheater.Play
+Bot1.Accept
+Bot1.Choose(Bonecrusher Giant)
+? Bot1.Revealed = Bonecrusher Giant
+? Bot1.Battlefield.Ancient Amphitheater.Tapped = false
+Bot1.Battlefield.Ancient Amphitheater.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Ancient Amphitheater.Tapped = true

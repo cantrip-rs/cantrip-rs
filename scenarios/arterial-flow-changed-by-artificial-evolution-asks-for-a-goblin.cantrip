@@ -1,0 +1,40 @@
+# Arterial Flow: "If you control a Vampire" names a creature type, read through the words of its text (CR 612.2). Artificial Evolution
+# changes Vampire to Goblin in it on the stack: Bot1 controls a Raging Goblin and no Vampire, so Bot2 loses 2 life (20 to 18) and
+# Bot1 gains 2 (20 to 22), after Bot2 discards two cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Raging Goblin
+Artificial Evolution
+Arterial Flow
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Arterial Flow.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Arterial Flow)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Island)
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot2.Graveyard.Count = 2

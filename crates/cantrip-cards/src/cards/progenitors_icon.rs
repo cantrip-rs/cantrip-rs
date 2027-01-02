@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// spell of that type its controller casts uses it up, whether or not it needed it. With no chosen type it does nothing (the ruling).
 fn the_next_spell_of_the_chosen_type_as_though_flash(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(chosen) = g.state().chosen_subtype(g.linked(item)) {
-        g.add_player_effect(item.controller, item.object, EffectKind::NextSpellAsThoughFlash(chosen), Duration::EndOfTurn);
+        g.add_player_effect(item.controller, item.object, EffectKind::NextSpellAsThoughFlash(SpellsNamed::WithSubtype(chosen)), Duration::EndOfTurn);
     }
     Ok(())
 }

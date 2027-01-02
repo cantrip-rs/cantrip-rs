@@ -1,0 +1,12 @@
+{
+  "name": "Slippery Bogbonder",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nHexproof\nWhen this creature enters, put a hexproof counter on target creature. Then move any number of counters from among creatures you control onto that creature.",
+  "keywords": [
+    "Flash",
+    "Hexproof"
+  ]
+}

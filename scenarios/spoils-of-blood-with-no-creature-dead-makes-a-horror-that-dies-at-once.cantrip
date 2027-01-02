@@ -1,0 +1,28 @@
+# Spoils of Blood with no creature dead this turn makes an X/X Horror with X = 0: the 0/0 token dies at once (CR 704.5f), so no Horror
+# remains and only Spoils itself is in Bot1's graveyard.
+
+[Bot1 Deck]
+Swamp
+Spoils of Blood
+Island x12
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+? Turn = 1
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Spoils of Blood.Cast
+Bot1.Battlefield.Swamp.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Horror Token = (absent)
+Bot1.Battlefield.Count = 1
+Bot1.Graveyard.Count = 1

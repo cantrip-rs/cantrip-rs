@@ -1,0 +1,57 @@
+# Armory Paladin: "Whenever you cast an Aura or Equipment spell, exile the top card of your library. You may play that card until the
+# end of your next turn." Bot1 casts Skullclamp (an Equipment) on turn 3; the trigger exiles Sol Ring, the top card, and Bot1 plays it
+# that same turn. The Moxes and the Paladin itself are cast before the Paladin is on the battlefield, so they trigger nothing.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Armory Paladin
+Skullclamp
+Island
+Island
+Island
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Armory Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Armory Paladin.Keywords = Trample
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Skullclamp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Plains; Mox Ruby; Mox Pearl; Armory Paladin; Island; Skullclamp; Sol Ring
+Bot1.Library.Count = 20

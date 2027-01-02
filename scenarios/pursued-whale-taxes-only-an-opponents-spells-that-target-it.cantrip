@@ -1,0 +1,52 @@
+# Pursued Whale: "Spells your opponents cast that target this creature cost {3} more to cast." (CR 601.2f) Bot2's Swords to
+# Plowshares at the Whale takes all four mana of a Mox Pearl and a Black Lotus, while its Lightning Bolt at Bot1 costs {R}.
+# Bot1's own Unsummon at the Whale costs {U}. Bot2's Pirate Token must attack and deals 1 more.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Pursued Whale
+Unsummon
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Black Lotus
+Swords to Plowshares
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Hand.Pursued Whale.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Pursued Whale)
+? Bot2.Mana =
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Pursued Whale)
+? Bot1.Mana =
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Exile.Count = 0
+Bot2.Graveyard.Count = 3
+Bot1.Hand = Island; Pursued Whale

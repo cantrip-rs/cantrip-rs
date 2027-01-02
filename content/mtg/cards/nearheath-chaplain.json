@@ -1,0 +1,11 @@
+{
+  "name": "Nearheath Chaplain",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Lifelink\n{2}{W}, Exile this card from your graveyard: Create two 1/1 white Spirit creature tokens with flying. Activate only as a sorcery.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

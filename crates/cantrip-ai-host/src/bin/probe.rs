@@ -790,10 +790,10 @@ fn play_game(
                     if matches!(request.kind, RequestKind::Priority { .. }) && game.state.stack.is_empty() {
                         root_windows += 1;
                         root_window_evals += s.evaluations as u64;
-                        let now = (game.state.turn.number, game.log.len());
+                        let now = (game.state.turn.number, game.recorded());
                         if let Some((turn, len)) = last_window[p]
                             && turn == now.0
-                            && game.log[len.min(now.1)..now.1].iter().all(|r| matches!(r.event, Event::StepBegan { .. }))
+                            && game.recorded_from(len).iter().all(|r| matches!(r.event, Event::StepBegan { .. }))
                         {
                             root_same += 1;
                             root_same_evals += s.evaluations as u64;

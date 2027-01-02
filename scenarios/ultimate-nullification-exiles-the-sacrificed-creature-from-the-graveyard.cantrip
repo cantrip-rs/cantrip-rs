@@ -1,0 +1,60 @@
+# Isamaru, Hound of Konda, no commander here, is sacrificed for Ultimate Nullification and lies in the graveyard as it resolves, so it is
+# exiled. A Memnite can't pay the cost, being no legend, and Mox Amber can't either, being no creature; the Mox stays on the battlefield. The spell
+# goes under the one card of the library, and is on top once that is drawn.
+
+[Variant]
+Bot1: hand 11; maximum 20
+
+[Bot1 Deck]
+Gleemox x7
+Ultimate Nullification
+Isamaru, Hound of Konda
+Memnite
+Mox Amber
+Island
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Amber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Ultimate Nullification.Cast(Sacrifice: Memnite)
+! Bot1.Hand.Ultimate Nullification.Cast(Sacrifice: Mox Amber)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ultimate Nullification.Cast(Sacrifice: Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Island
+? Bot1.Library.Count = 2
+[T3 Bot1.Main1]
+? Turn = 3
+? Exile = Isamaru, Hound of Konda; Memnite
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Mox Amber
+? Bot1.Library.Top = Ultimate Nullification
+? Bot1.Library.Count = 1
+
+[Expect]
+Turn = 3
+Exile = Isamaru, Hound of Konda; Memnite
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Mox Amber
+Bot1.Library.Top = Ultimate Nullification
+Bot1.Library.Count = 1

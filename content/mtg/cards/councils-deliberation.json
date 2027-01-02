@@ -1,0 +1,6 @@
+{
+  "name": "Council's Deliberation",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Draw a card.\nWhenever you scry, if you control an Island, you may exile this card from your graveyard. If you do, draw a card."
+}

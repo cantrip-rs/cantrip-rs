@@ -1,0 +1,37 @@
+# Bob, Reluctant HYDRA Agent: "return him to his owner's hand. If you do, each opponent loses 2 life and you gain 2 life." Bob is Bot1's
+# commander, and Bot1 puts him into the command zone instead of its hand (CR 903.9b). "If you do" asks whether the return was begun,
+# regardless of what then happened (CR 118.12), so the drain still happens: 40 to 42 and 40 to 38.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Bob, Reluctant HYDRA Agent
+
+[Bot1 Deck]
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Command.Bob, Reluctant HYDRA Agent.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bob, Reluctant HYDRA Agent > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Command = Bob, Reluctant HYDRA Agent
+Bot1.Life = 42
+Bot2.Life = 38

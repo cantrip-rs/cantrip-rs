@@ -1,0 +1,35 @@
+# Ready to Rumble's first mode deals 5 damage: Bot2's Hover Barrier (0/6) survives with exactly 5 marked.
+[Bot1 Deck]
+Ready to Rumble
+Black Lotus
+Mox Ruby
+Mountain x17
+[Bot2 Deck]
+Hover Barrier
+Mox Sapphire
+Mox Pearl
+Island x17
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hover Barrier.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ready to Rumble.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Hover Barrier)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Battlefield.Hover Barrier.Damage = 5

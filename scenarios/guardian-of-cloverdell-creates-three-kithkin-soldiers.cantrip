@@ -1,0 +1,50 @@
+# Guardian of Cloverdell: "When this creature enters, create three 1/1 white Kithkin Soldier creature tokens." Bot1 pays {5}{G}{G} on turn 7
+# with Black Lotus (three green) and four Forests. Its entry makes three Kithkin Soldiers: the third exists and a fourth does not.
+
+[Bot1 Deck]
+Black Lotus
+Guardian of Cloverdell
+Forest x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Guardian of Cloverdell.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kithkin Soldier Token#3.Power = 1
+? Bot1.Battlefield.Kithkin Soldier Token#4 = (absent)
+
+[Expect]
+Bot1.Battlefield.Guardian of Cloverdell.Power = 4
+Bot1.Battlefield.Guardian of Cloverdell.Toughness = 5
+Bot1.Battlefield.Kithkin Soldier Token#4 = (absent)
+Bot1.Life = 20

@@ -1,0 +1,12 @@
+{
+  "name": "Phoenix Chick",
+  "manaCost": "{R}",
+  "type": "Creature — Phoenix",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying, haste\nThis creature can't block.\nWhenever you attack with three or more creatures, you may pay {R}{R}. If you do, return this card from your graveyard to the battlefield tapped and attacking with a +1/+1 counter on it.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

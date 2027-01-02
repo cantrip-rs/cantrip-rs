@@ -1,0 +1,8 @@
+{
+  "name": "Ondu Cleric",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Cleric Ally",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature or another Ally you control enters, you may gain life equal to the number of Allies you control."
+}

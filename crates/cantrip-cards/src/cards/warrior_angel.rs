@@ -6,11 +6,10 @@ use cantrip_oracle as oracle;
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when(EventMask::DAMAGE, triggers::this_deals_damage),
+            triggers::THIS_DEALS_DAMAGE,
             effects::gain_matched_damage_life,
             "Whenever this creature deals damage, you gain that much life.",
         )
-        .sums_per_subject()
         .damage_amount(),
     ],
     ..oracle::WARRIOR_ANGEL

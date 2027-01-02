@@ -43,7 +43,6 @@ fn once_each_of_your_turns(q: &dyn Query, asker: &Asker, spell: ObjectId, player
         && q.state().turn.active == player
         && q.obj(spell).zone == Zone::hand(player)
         && (c.is(CardType::Instant) || c.is(CardType::Sorcery))
-        && !q.history().this_turn().iter().any(|r| matches!(r.event, Event::PaidAlternative { by, .. } if by.object == asker.source))
 }
 
 static TEMPEST: CardDef = CardDef {
@@ -52,6 +51,7 @@ static TEMPEST: CardDef = CardDef {
     spell_alternatives: &[SpellAlternative {
         text: "Once during each of your turns",
         applies: once_each_of_your_turns,
+        once_each_turn: true,
         cost: InsteadOfManaCost::WithoutPaying,
         flash: false,
         ..SpellAlternative::PLAIN
@@ -77,7 +77,7 @@ static SCROLL: CardDef = CardDef {
 static EXILER: CardDef = CardDef {
     name: "Paid Test Exiler",
     types: TypeSet::of(&[CardType::Enchantment]),
-    exile_casts: &[ExileCast { text: "Cast from exile", from: ZoneKind::Exile, allows: any_card, additional: Cost::NONE, any_type: false, any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],
+    exile_casts: &[ExileCast { text: "Cast from exile", from: ZoneKind::Exile, allows: any_card, additional: Cost::NONE, any_type: false, any_color: false, snow_as_any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],
     ..CardDef::BLANK
 };
 

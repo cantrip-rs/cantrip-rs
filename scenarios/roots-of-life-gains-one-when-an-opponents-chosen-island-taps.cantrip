@@ -1,0 +1,58 @@
+# Roots of Life (CR 614.12a, 603.2): with Island chosen, an opponent's Island tapping on turn 6 gains Bot1 1 life (20
+# to 21). On turn 7 Bot1's own Island taps and nothing triggers.
+
+[Bot1 Deck]
+Forest
+Forest
+Roots of Life
+Island
+Island
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Roots of Life.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+? Bot1.Battlefield.Roots of Life.ChosenSubtype = Island
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Island#1.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 21
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Battlefield.Roots of Life.ChosenSubtype = Island

@@ -105,6 +105,9 @@ impl GameState {
             commander: _,
             outside_supply: _,
             minimum_deck_size: _,
+            // Of the game: no mana ability restarts one.
+            began: _,
+            ended: _,
             // No part of the position: derived from it, a count of the game's, or set only for the length of a question.
             loop_index: _,
             next_request: _,
@@ -197,7 +200,7 @@ impl GameState {
             }
         }
         self.carry_effects(&from.effects, effects, &copies);
-        if let Some(new) = carried_list(&from.permissions, permissions, &self.permissions, |p| *p, |p| *p) {
+        if let Some(new) = carried_list(&from.permissions, permissions, &self.permissions, permission_key, |p| *p) {
             self.relist(new, |s| &s.permissions, |at, p| Undo::PermissionRemoved(at, Box::new(p)), Undo::PermissionInserted);
         }
         if let Some(new) = carried_list(&from.triggers, triggers, &self.triggers, |t| *t, |t| moved_trigger(t, place)) {
@@ -330,13 +333,13 @@ impl GameState {
 fn moved_item(item: &StackItem, place: &dyn Fn(u32) -> u32) -> StackItem {
     let StackItem {
         kind, object, ability, controller, inline_targets, target_count, inline_spec_of, x, kicked, counted, paid, way, modes, choice, subject, data,
-        event_amount, members, serial, gift, opponent_choosing, shares, spill, exile_instead, flashback, attacking, since, tapped_since, copied,
+        event_amount, members, serial, gift, opponent_choosing, shares, slot_players, spill, exile_instead, flashback, attacking, since, tapped_since, copied,
         cast_known, acquired, instance, words, chosen, target_check,
     } = *item;
     let (since, tapped_since) = (place(since), place(tapped_since));
     StackItem {
         kind, object, ability, controller, inline_targets, target_count, inline_spec_of, x, kicked, counted, paid, way, modes, choice, subject, data,
-        event_amount, members, serial, gift, opponent_choosing, shares, spill, exile_instead, flashback, attacking, since, tapped_since, copied,
+        event_amount, members, serial, gift, opponent_choosing, shares, slot_players, spill, exile_instead, flashback, attacking, since, tapped_since, copied,
         cast_known, acquired, instance, words, chosen, target_check,
     }
 }
@@ -351,6 +354,13 @@ fn moved_delayed(delayed: &Delayed, place: &dyn Fn(u32) -> u32) -> Delayed {
     let Delayed { when, source, controller, ability, subject, members, since, acquired, words, unless, chosen } = *delayed;
     let since = place(since);
     Delayed { when, source, controller, ability, subject, members, since, acquired, words, unless, chosen }
+}
+
+/// A play permission without how many cards of its group are left to play (`PlayGrant::among`): the cast that is reversed had taken
+/// one off, and the permission is the same one.
+fn permission_key(p: &PlayPermission) -> PlayPermission {
+    let among = p.grant.among.map(|a| Among::one(a.first));
+    PlayPermission { grant: PlayGrant { among, ..p.grant }, ..*p }
 }
 
 /// What a lasting effect is told apart by, whatever becomes of its numbers.
@@ -460,6 +470,32 @@ fn counted<T: Copy + PartialEq + Eq + Hash>(from: &[T], to: &[T], here: &[T], ke
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A part of a cast by "you may play up to two of those cards" that is reversed took a card of the group away (CR 734.1): its
+    /// permission is gone here too, and the others have the two plays the cast had not taken here.
+    #[test]
+    fn a_card_of_a_group_gone_while_a_cast_that_is_reversed_was_paid_for_loses_its_permission_alone() {
+        let mut here = GameState::new(2, 1);
+        let you = PlayerId(0);
+        let cards: Vec<ObjectId> = (0..3).map(|_| here.push_obj(Obj::new(CardId(1), you, Zone::exile(you)))).collect();
+        let among = Among::up_to_two(cards[0]);
+        for &card in &cards {
+            let grant = PlayGrant { among: Some(among), ..PlayGrant::CAST };
+            here.permission_push(PlayPermission { what: Playable::Card(card), player: you, grant, by: Grant::NONE, turn: 1, timestamp: 0 });
+        }
+        let without = |s: &GameState, card: ObjectId| {
+            let mut s = s.clone();
+            s.permissions_retain(|p| p.what != Playable::Card(card));
+            s
+        };
+        let mut cast = here.clone();
+        cast.permission_group_played(among, you, cards[0]);
+        let from = without(&cast, cards[0]);
+        let to = without(&from, cards[1]);
+        let ought = without(&here, cards[1]);
+        here.carry(&from, &to, &|at| at);
+        assert_eq!(here.permissions, ought.permissions);
+    }
 
     /// A part ended a copy effect over which another was still applied here, ended since by what is reversed: the object has the values
     /// of the later one still, applied over what the ended one had been (CR 613.2a).

@@ -1,0 +1,33 @@
+# Reinforced Ronin (2/2 haste artifact creature, {R}): "At the beginning of your end step, return this creature to its owner's
+# hand." (CR 603.2, 400.3) Turn 1 Bot1 casts it off the Mountain with the haste keyword, and it attacks at once: Bot2 (no
+# creature) takes 2 and drops to 18. At Bot1's end step the trigger returns the Ronin to hand, so the hand is back to six cards.
+
+[Bot1 Deck]
+Mountain
+Reinforced Ronin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Reinforced Ronin.Cast
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reinforced Ronin.Keywords = Haste
+[T1 Bot1.BeginCombat]
+Bot1.Attack(Reinforced Ronin > Bot2)
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reinforced Ronin = (absent)
+? Bot1.Hand.Count = 6
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18

@@ -1,0 +1,42 @@
+# Destroyed on turn 1, the Phoenix leaves a 0/1 red Elemental. At Bot1's next upkeep the token is sacrificed and the Phoenix returns; it has
+# haste and attacks at once, and the haste is gone on Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rekindling Phoenix
+Mox Ruby
+Murder
+Island x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rekindling Phoenix.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Rekindling Phoenix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Toughness = 1
+? Bot1.Battlefield.Elemental Token.Colors = Red
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Rekindling Phoenix
+? Bot1.Battlefield.Rekindling Phoenix.Keywords = Flying; Haste
+[T3 Bot1.Main1]
+Bot1.Attack(Rekindling Phoenix > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Rekindling Phoenix.Keywords = Flying

@@ -1,0 +1,38 @@
+# Take Heart: "You gain 1 life for each attacking creature you control." Bot1 has no attackers on turn 3 (Take Heart is cast in its first main
+# phase). The Lion gets +2/+2 (power 4) and Bot1 gains nothing: 20 stays 20.
+
+[Bot1 Deck]
+Black Lotus
+Savannah Lions
+Savannah Lions
+Take Heart
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Take Heart.Cast(Bot1.Battlefield.Savannah Lions#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot1.Battlefield.Savannah Lions#1.Power = 4
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Savannah Lions#1.Power = 4

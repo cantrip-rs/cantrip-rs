@@ -1,0 +1,35 @@
+# Bob, Reluctant HYDRA Agent: its trigger needs an attack alone. Bob is cast on turn 3 and does not attack on turn 5, so nothing
+# returns to hand and no life changes (Bot1 20, Bot2 20). Bob is on the battlefield at the end.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Bob, Reluctant HYDRA Agent
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Bob, Reluctant HYDRA Agent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Battlefield.Bob, Reluctant HYDRA Agent.Power = 2

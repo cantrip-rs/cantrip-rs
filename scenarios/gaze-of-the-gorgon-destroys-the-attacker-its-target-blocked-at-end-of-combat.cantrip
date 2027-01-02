@@ -1,0 +1,62 @@
+# Gaze of the Gorgon's delayed ability (CR 603.7, 509.1h): Bot1 targets its blocking Ornithopter, so the Phyrexian Walker it blocked
+# (the attacker) is destroyed at this turn's end of combat. The Ornithopter itself is not destroyed.
+[Bot1 Deck]
+Ornithopter
+Mox Jet
+Swamp
+Swamp
+Swamp
+Gaze of the Gorgon
+Island
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+Bot1.Block(Ornithopter > Phyrexian Walker)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Gaze of the Gorgon.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Phyrexian Walker; Island
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Gaze of the Gorgon

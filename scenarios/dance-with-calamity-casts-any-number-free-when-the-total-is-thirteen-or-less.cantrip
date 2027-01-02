@@ -1,0 +1,69 @@
+# Four cards of total mana value 10 are exiled one after another, each seen before the next choice. Three of them are cast as Dance with
+# Calamity resolves, a sorcery and a creature too; Hill Giant isn't and stays exiled.
+
+[Shuffles]
+Keep
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Dance with Calamity
+Divination
+Lightning Bolt
+Grizzly Bears
+Hill Giant
+Serra Angel
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dance with Calamity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Divination
+Bot1.Accept
+? Exile = Divination; Lightning Bolt
+Bot1.Accept
+Bot1.Accept
+Bot1.Decline
+? Exile = Divination; Grizzly Bears; Hill Giant; Lightning Bolt
+Bot1.Choose(Divination)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose()
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile = Hill Giant
+Bot2.Life = 17
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand = Plains; Serra Angel

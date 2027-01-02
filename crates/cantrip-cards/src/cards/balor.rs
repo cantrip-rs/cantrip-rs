@@ -33,21 +33,16 @@ fn damage_for_their_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     Ok(())
 }
 
-/// "Each mode must target a different player" (CR 700.2, 601.2c): a target opponent none of the modes before it took.
-fn a_different_opponent(q: &dyn Query, asker: &Asker, target: Target) -> bool {
-    (targets::OPPONENT.filter)(q, asker, target) && !q.chosen_targets().contains(&target)
-}
-
 /// The most modes that could be chosen (CR 700.2a, 603.3c): as many as opponents this ability can target.
 fn opponents_it_can_target(q: &dyn Query, asker: &Asker) -> u32 {
     q.state().opponents(asker.controller).filter(|&player| q.can_target(asker, Target::Player(player))).count() as u32
 }
 
 static MODAL: ModalDef = modes(&[
-    mode(draw_three_discard_three, "Target opponent draws three cards, then discards three cards at random.").targets(&[target(a_different_opponent)]),
-    mode(sacrifice_a_nontoken_artifact, "Target opponent sacrifices a nontoken artifact of their choice.").targets(&[target(a_different_opponent)]),
+    mode(draw_three_discard_three, "Target opponent draws three cards, then discards three cards at random.").targets(&[targets::OPPONENT_OTHER_THAN_THOSE_CHOSEN]),
+    mode(sacrifice_a_nontoken_artifact, "Target opponent sacrifices a nontoken artifact of their choice.").targets(&[targets::OPPONENT_OTHER_THAN_THOSE_CHOSEN]),
     mode(damage_for_their_hand, "This creature deals damage to target opponent equal to the number of cards in their hand.")
-        .targets(&[target(a_different_opponent)]),
+        .targets(&[targets::OPPONENT_OTHER_THAN_THOSE_CHOSEN]),
 ])
 .choose(1, ModalDef::COUNTED);
 

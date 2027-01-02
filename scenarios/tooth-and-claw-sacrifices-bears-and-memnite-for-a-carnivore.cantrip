@@ -1,0 +1,79 @@
+# Tooth and Claw (enchantment, {3}{R}): "Sacrifice two creatures: Create a 3/1 red Beast creature token named Carnivore." Turn 1 Bot1
+# casts four Moxes and Grizzly Bears (Forest and Mox Ruby). On turn 3 it casts Tooth and Claw with the four Moxes, then casts Memnite
+# (drawn on turn 3, cost {0}). Sacrificing the Bears and Memnite makes one Carnivore token (CR 111.4, 118.3). Two cards go to the
+# graveyard (the Moxes stay in play).
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Tooth and Claw
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tooth and Claw.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tooth and Claw.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Carnivore.Power = 3
+Bot1.Battlefield.Carnivore.Toughness = 1
+Bot1.Battlefield.Carnivore.Colors = Red
+Bot1.Battlefield.Carnivore.Token = true
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Carnivore.Subtypes = Beast

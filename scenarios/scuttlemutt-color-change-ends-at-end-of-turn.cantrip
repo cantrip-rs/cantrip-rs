@@ -1,0 +1,39 @@
+# The color Scuttlemutt gives its target lasts only until the end of turn 3 (CR 514.2): on turn 5 Scuttlemutt is colorless again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Scuttlemutt
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scuttlemutt.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scuttlemutt.Activate(Ability: becomes; Bot1.Battlefield.Scuttlemutt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Blue)
+? Bot1.Battlefield.Scuttlemutt.Colors = Blue
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Scuttlemutt.Colors = (absent)
+
+[Expect]
+Bot1.Battlefield.Scuttlemutt.Colors = (absent)

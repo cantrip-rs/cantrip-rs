@@ -1,0 +1,6 @@
+{
+  "name": "Sunset Revelry",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "If an opponent has more life than you, you gain 4 life.\nIf an opponent controls more creatures than you, create two 1/1 white Human creature tokens.\nIf an opponent has more cards in hand than you, draw a card."
+}

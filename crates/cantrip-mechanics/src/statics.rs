@@ -17,6 +17,14 @@ pub fn your_creatures_of_the_chosen_color(q: &dyn LayerQuery, source: ObjectId, 
     q.state().chosen_color(q.linked_to(source)).is_some_and(|color| so_far.colors.has(color)) && your_creatures(q, source, affected, so_far)
 }
 
+/// "Commander creatures you control" (CR 903.3, 613.1f): `your_creatures` that are commanders, whoever owns them (rulings, 2015-11-04).
+/// The commander flag is read from the object, not from what the earlier layers made it, so a commander stays a commander when it
+/// stops being a creature. Bastion Protector, Guardian Augmenter, Bloodsworn Steward and Everett K. Ross, Hapless Attaché print it, as
+/// `StaticDef::affects`.
+pub fn your_commander_creatures(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    your_creatures(q, source, affected, so_far) && q.state().obj(affected).commander
+}
+
 /// "Creatures you control but don't own" (CR 108.3, 109.4, 613.1): `your_creatures` whose owner is another player. A token is owned by the
 /// player who created it (CR 111.2), so one of yours is not. Laughing Jasper Flint, Garland, Royal Kidnapper and Don Andres, the
 /// Renegade print it, as `StaticDef::affects`.
@@ -112,6 +120,14 @@ pub fn other_artifact_creatures_you_control(q: &dyn LayerQuery, source: ObjectId
 /// layers made the object. Hexing Squelcher, Ulvenwald Oddity and Suki, Courageous Rescuer use it as `StaticDef::affects`.
 pub fn other_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     affected != source && your_creatures(q, source, affected, so_far)
+}
+
+/// "As long as you control exactly one creature, that creature ..." (CR 604.1, 613.6) as `StaticDef::affects`: `your_creatures`,
+/// while the source's controller controls no other creature, as the earlier layers leave who controls what and what is a creature.
+/// Homicidal Seclusion and Deadly Wanderings print it.
+pub fn exactly_one_creature_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    your_creatures(q, source, affected, so_far)
+        && !q.state().battlefield().iter().any(|&id| other_creatures_you_control(q, affected, id, &q.chars(id)))
 }
 
 /// "A transformed permanent" (CR 701.27h): a double-faced permanent with its back face up, however it came to show it, a modal
@@ -396,7 +412,7 @@ pub fn itself_with_life_at_least<const N: i32>(q: &dyn LayerQuery, source: Objec
 /// characteristics are computed, so it turns on and off with the hand.
 pub fn itself_while_no_cards_in_hand(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     let state = q.state();
-    source == affected && state.zone(Zone::hand(state.obj(source).controller)).is_empty()
+    source == affected && state.hand_cards(state.obj(source).controller).next().is_none()
 }
 
 /// "As long as you have at least 7 life more than your starting life total, creatures you control get +N/+N" as a static ability's
@@ -547,7 +563,7 @@ pub fn plus_one_per_card_type_in_your_graveyard<const TYPE: u8>(view: &dyn Layer
 /// Terror and Geralf's Masterpiece print it.
 pub fn minus_one_minus_one_per_card_in_your_hand(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let state = view.state();
-    let n = state.zone(Zone::hand(state.obj(source).controller)).len() as i32;
+    let n = state.hand_cards(state.obj(source).controller).count() as i32;
     chars.power = chars.power.map(|v| v - n);
     chars.toughness = chars.toughness.map(|v| v - n);
 }
@@ -907,7 +923,7 @@ pub fn does_not_untap(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 /// (CR 604.3, 613.4a): characteristic-defining. "Your" hand is its controller's (CR 109.5). Psychosis Crawler and Aeon Chronicler
 /// print it.
 pub fn power_and_toughness_are_cards_in_your_hand(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let cards = q.state().zone(Zone::hand(q.controller(source))).len() as i32;
+    let cards = q.state().hand_cards(q.controller(source)).count() as i32;
     chars.power = Some(cards);
     chars.toughness = Some(cards);
 }
@@ -940,6 +956,18 @@ pub fn have_flying(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 /// for its enchanted creature.
 pub fn lose_flying(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = Keywords(chars.keywords.0 & !(1 << Keyword::Flying as u8));
+}
+
+/// "... loses trample" (CR 613.1f, layer 6) as a static ability's `StaticDef::apply`. Archetype of Aggression prints it.
+pub fn lose_trample(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = Keywords(chars.keywords.0 & !(1 << Keyword::Trample as u8));
+}
+
+/// "... loses hexproof" (CR 613.1f, layer 6) as a static ability's `StaticDef::apply`, every "hexproof from [quality]" with it
+/// (CR 702.11e). Archetype of Endurance prints it.
+pub fn lose_hexproof(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = Keywords(chars.keywords.0 & !(1 << Keyword::Hexproof as u8));
+    chars.hexproof_from = HexproofFrom::NONE;
 }
 
 /// "... has reach" (CR 702.17, layer 6). Web, Hawkeye's Bow, The Black Arrow and Web-Shooters grant it.
@@ -1006,6 +1034,12 @@ pub fn have_vigilance_trample_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: 
     chars.keywords = chars.keywords.with(Keyword::Vigilance).with(Keyword::Trample).with(Keyword::Haste);
 }
 
+/// "... has vigilance and haste" (CR 702.20, 702.10, layer 6) as a static ability's `StaticDef::apply`: both in the one layer-6 effect.
+/// Harmonious Emergence prints it.
+pub fn have_vigilance_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Vigilance).with(Keyword::Haste);
+}
+
 /// "... has flying, menace and haste" (CR 702.9, 702.111, 702.10, layer 6). K'Vort-Class Raider's 4+ striation prints
 /// it.
 pub fn have_flying_menace_and_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
@@ -1034,10 +1068,27 @@ pub fn have_shroud(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Shroud);
 }
 
+/// "[This] gets +1/+1 for each poison counter your opponents have." (CR 122.1f, 613.4c) as a static ability's `StaticDef::apply` with
+/// `itself`: all opponents' counters together, read whenever characteristics are computed, so counters given by combat damage
+/// count at once. Vishgraz, the Doomhive and Mycosynth Fiend print it.
+pub fn plus_one_per_opposing_poison(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let state = q.state();
+    let you = state.obj(source).controller;
+    let poison: i32 = state.opponents(you).map(|opponent| state.player(opponent).poison() as i32).sum();
+    chars.power = chars.power.map(|v| v + poison);
+    chars.toughness = chars.toughness.map(|v| v + poison);
+}
+
 /// "... has intimidate" (CR 702.13, layer 6) as a static ability's `StaticDef::apply`. Cavern Lampad's enchanted creature,
 /// Nuka-Nuke Launcher's and Executioner's Hood's equipped creatures print it.
 pub fn have_intimidate(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Intimidate);
+}
+
+/// "... have horsemanship" (CR 702.31, layer 6) as a static ability's `StaticDef::apply`. Herald of Hoofbeats and The Girl in the
+/// Fireplace print it.
+pub fn have_horsemanship(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Horsemanship);
 }
 
 /// "[These] have split second" (CR 702.61a, layer 6): `StaticDef::apply` for a static ability that grants it, with
@@ -1246,7 +1297,7 @@ pub fn plus_one_plus_one_per_land_you_control(view: &dyn LayerQuery, source: Obj
 /// the creature that gets it, and the hand is counted whenever characteristics are computed. Empyrial Plate and Vision of the
 /// Unspeakable print it.
 pub fn plus_one_plus_one_per_card_in_your_hand(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let n = view.state().zone(Zone::hand(view.controller(source))).len() as i32;
+    let n = view.state().hand_cards(view.controller(source)).count() as i32;
     chars.power = chars.power.map(|v| v + n);
     chars.toughness = chars.toughness.map(|v| v + n);
 }
@@ -1434,6 +1485,13 @@ pub fn creature_dying_triggers_again(q: &dyn Query, asker: &Asker, event: &Event
 /// attacking does, such as becoming tapped (the rulings). Isshin, Two Heavens as One and Windcrag Siege (Mardu) print it.
 pub fn creature_attacking_triggers_again(_: &dyn Query, asker: &Asker, event: &Event, triggering: &Triggering) -> bool {
     matches!(event, Event::Attacks { .. } | Event::AttackersDeclared { .. }) && triggering.of_a_permanent_controlled_by(asker.controller)
+}
+
+/// "Room abilities of dungeons you own trigger an additional time" (CR 603.2d, 309.4c): the ability's source is a dungeon card its
+/// controller owns. The same room's ability triggers again; the venture marker moves once (the 2021-07-23 ruling on Hama Pashar, Ruin
+/// Seeker, which prints it; Dungeon Delver gives it to commander creatures).
+pub fn room_of_a_dungeon_you_own_triggers_again(q: &dyn Query, asker: &Asker, _: &Event, triggering: &Triggering) -> bool {
+    q.obj(triggering.source).owner == asker.controller && q.chars(triggering.source).is(CardType::Dungeon)
 }
 
 /// "Creatures entering don't cause abilities to trigger" (CR 603.2, 603.6a) as a `CardDef::trigger_rules` entry: an
@@ -1744,7 +1802,8 @@ pub fn spells_you_cast(_: &dyn Query, asker: &Asker, _: ObjectId, caster: Player
 
 /// "You may cast creature spells as though they had flash" (CR 702.8a, 601.3) as a `CardDef::flash_rules` entry: each creature spell
 /// the source's controller casts, from whatever zone, judged as the card that would be cast; a noncreature spell is not affected and
-/// no opponent's spell is. Prophet of Kruphix and Vivien, Champion of the Wilds print it.
+/// no opponent's spell is. Prophet of Kruphix and Vivien, Champion of the Wilds print it, and "each creature spell you cast" has
+/// emerge by it, as a `SpellAlternative::applies` (Herigast, Erupting Nullkite).
 pub fn creature_spells_you_cast(q: &dyn Query, asker: &Asker, card: ObjectId, caster: PlayerId) -> bool {
     caster == asker.controller && q.chars(card).is(CardType::Creature)
 }
@@ -1997,6 +2056,12 @@ pub fn you_control_your_commander_in_layers(q: &dyn LayerQuery, source: ObjectId
     })
 }
 
+/// "Lieutenant — As long as you control your commander, this creature ..." (CR 903.3d, 613.1) as `StaticDef::affects`: `itself` while
+/// `you_control_your_commander_in_layers`. Angelic Field Marshal, Stormsurge Kraken and Tyrant's Familiar print it.
+pub fn itself_while_you_control_your_commander(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    itself(q, source, affected, so_far) && you_control_your_commander_in_layers(q, source)
+}
+
 /// "Commander creatures you own" (CR 903.3, 108.3, 613.1f) as `StaticDef::affects`: a commander that the earlier layers left a creature,
 /// whoever controls it. Popular Entertainer and Shameless Charlatan print it.
 pub fn commander_creatures_you_own(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
@@ -2070,6 +2135,13 @@ pub fn attacks_you_or_your_planeswalker(q: &dyn Query, asker: &Asker, target: Ta
         Target::Object(id) => q.chars(id).is(CardType::Planeswalker) && q.controller(id) == asker.controller,
         _ => false,
     }
+}
+
+/// "Enchanted creature can't attack you or planeswalkers you control" (CR 508.1c, 303.4) as a `CardDef::attack_rules` entry: false for
+/// the creature the source enchants attacking the source's controller, whoever controls the creature, or a planeswalker they control. A
+/// rule of the Aura's, no ability of the creature (CR 113.1a). The Vows (of Duty, Flight, Malice, Torment and Wildness) print it.
+pub fn enchanted_creature_cant_attack_you_or_your_planeswalkers(q: &dyn Query, asker: &Asker, attacker: ObjectId, at: Target) -> bool {
+    q.attached_to(asker.source) != Some(attacker) || !attacks_you_or_your_planeswalker(q, asker, at)
 }
 
 /// "Artifacts and creatures entering don't cause abilities to trigger" (CR 603.2, 603.6a) as a `CardDef::trigger_rules` entry:

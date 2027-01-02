@@ -1,0 +1,45 @@
+# Drumhunter's end-step trigger (CR 603.4) is checked as Bot1's end step begins: Ammit Eternal (power 5) is on the battlefield, so the
+# trigger goes on the stack and Bot1 accepts the "may" to draw. Black Lotus pays for Ammit on turn 1; the three Moxen and an Island pay for
+# Drumhunter on turn 3, leaving the mana pool empty.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Mox Emerald
+Mox Jet
+Mox Pearl
+Ammit Eternal
+Drumhunter
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ammit Eternal.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drumhunter.Cast
+? Bot1.Mana =
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ammit Eternal.Power = 5
+Bot1.Battlefield.Drumhunter.Power = 2
+Bot1.Hand = Forest; Forest
+Bot1.Graveyard = Black Lotus
+Bot1.Mana =

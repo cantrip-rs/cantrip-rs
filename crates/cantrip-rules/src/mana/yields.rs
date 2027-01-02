@@ -30,7 +30,7 @@ pub(crate) fn producible_types_in(game: &crate::Game, permanent: ObjectId) -> (C
 
 /// A rules query over a read-only state, as target and cost checks outside a frame read it.
 pub(crate) fn producible_types_on(cards: &'static CardTable, state: &GameState, events: &[Record], permanent: ObjectId) -> (ColorSet, bool) {
-    let mut copy = crate::Game { state: state.clone(), log: events.to_vec(), tree: crate::tree::Tree::new(), at: crate::tree::NodeId::ROOT, cards, verify: false, max_events: crate::MAX_GAME_EVENTS, history_end: None, check: crate::StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: crate::OneEvent::NONE };
+    let mut copy = crate::Game { state: state.clone(), log: events.to_vec(), past: Vec::new(), tree: crate::tree::Tree::new(), at: crate::tree::NodeId::ROOT, cards, verify: false, max_events: crate::MAX_GAME_EVENTS, history_end: None, check: crate::StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: crate::OneEvent::NONE };
     let cx = Cx { g: &mut copy, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     producible_types(&cx, permanent)
 }
@@ -140,8 +140,8 @@ pub(crate) fn producible_types(cx: &Cx, land: ObjectId) -> (ColorSet, bool) {
             if let ManaCapability::FiniteBundles(bundles, _) = capability {
                 let restriction = def.restricted.map(|r| restriction_from(cx, land, r, by));
                 for bundle in bundles {
-                    let outcomes = if replaceable && def.cost.taps() {
-                        replaced_yields(cx, land, controller, bundle.0, 0, 0, restriction)
+                    let outcomes = if replaceable.of(def.cost.taps()) {
+                        replaced_yields(cx, land, controller, bundle.0, 0, 0, restriction, def.cost.taps())
                     } else { None };
                     let pools: Vec<ManaPool> = outcomes.map_or_else(|| vec![*bundle], |v| v.into_iter().map(|p| p.mana).collect());
                     for pool in pools {
@@ -157,9 +157,9 @@ pub(crate) fn producible_types(cx: &Cx, land: ObjectId) -> (ColorSet, bool) {
                     (colors, Some(chars.power.unwrap_or(0).max(0) as u32)),
             };
             if total == Some(0) { continue; }
-            if replaceable && def.cost.taps() {
+            if replaceable.of(def.cost.taps()) {
                 let restriction = def.restricted.map(|r| restriction_from(cx, land, r, by));
-                types |= crate::replace::combination_types(cx, land, controller, colors, total, restriction);
+                types |= crate::replace::combination_types(cx, land, controller, colors, total, restriction, def.cost.taps());
             } else {
                 types |= colors.0;
             }
@@ -185,8 +185,8 @@ pub(crate) fn producible_types(cx: &Cx, land: ObjectId) -> (ColorSet, bool) {
         let restriction = def.restricted.map(|r| restriction_from(cx, land, r, by));
         for made in productions {
             // A stack ability with a tap cost is not a tap for mana (CR 106.12, 106.12b, 605.1a).
-            let outcomes: Option<Vec<[u32; 6]>> = if replaceable && def.is_mana_ability() && def.cost.taps() {
-                replaced_yields(cx, land, controller, made, 0, 0, restriction).map(|o| o.into_iter().map(|p| p.mana.0).collect())
+            let outcomes: Option<Vec<[u32; 6]>> = if def.is_mana_ability() && replaceable.of(def.cost.taps()) {
+                replaced_yields(cx, land, controller, made, 0, 0, restriction, def.cost.taps()).map(|o| o.into_iter().map(|p| p.mana.0).collect())
             } else {
                 None
             };

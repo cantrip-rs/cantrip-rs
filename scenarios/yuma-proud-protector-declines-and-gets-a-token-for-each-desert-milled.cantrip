@@ -1,0 +1,77 @@
+# Yuma, Proud Protector: Bot1 declines to sacrifice a land as Yuma enters and as it attacks (CR 608.2d), so draws nothing. On
+# turn 3 Tome Scour mills two Deserts, an Island and two Memnites: the ability triggers once for each Desert card (CR 603.2c). A
+# Desert card put into Bot2's graveyard doesn't count.
+
+[Bot1 Deck]
+Mox Sapphire
+Tome Scour
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Yuma, Proud Protector
+Forest
+Mountain x4
+Memnite
+Tome Scour
+Desert x2
+Island
+Memnite x2
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Tome Scour
+Island x5
+Island
+Desert
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Yuma, Proud Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Hand.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Tome Scour.Cast(Bot2)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Plant Warrior Token = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yuma, Proud Protector > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Plant Warrior Token#2.Power = 4
+Bot1.Battlefield.Plant Warrior Token#3 = (absent)

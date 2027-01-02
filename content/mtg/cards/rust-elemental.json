@@ -1,0 +1,11 @@
+{
+  "name": "Rust Elemental",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your upkeep, sacrifice another artifact. If you can't, tap this creature and you lose 4 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

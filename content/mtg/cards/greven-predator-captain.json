@@ -1,0 +1,11 @@
+{
+  "name": "Greven, Predator Captain",
+  "manaCost": "{3}{B}{R}",
+  "type": "Legendary Creature — Phyrexian Human Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Menace\nGreven gets +X/+0, where X is the amount of life you've lost this turn.\nWhenever Greven attacks, you may sacrifice another creature. If you do, you draw cards equal to that creature's power and you lose life equal to that creature's toughness.",
+  "keywords": [
+    "Menace"
+  ]
+}

@@ -1,0 +1,86 @@
+# Lieutenant (CR 903.3d): with its commander Elvish Mystic on the battlefield Bot1's Familiar is 7/7, and attacking Bot2
+# it deals 7 damage to a creature Bot2 controls. Bot3's Memnite is no legal target, nor is Bot1's own Mystic. Flying, it
+# isn't blocked by Darksteel Myr, which is indestructible and keeps the 7 damage.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Elvish Mystic
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Bot1 Deck]
+Tyrant's Familiar
+Gleemox x8
+Island x20
+
+[Bot2 Deck]
+Darksteel Myr
+Memnite
+Gleemox x3
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Command.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Tyrant's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Tyrant's Familiar.Power = 7
+? Bot1.Battlefield.Tyrant's Familiar.Toughness = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Tyrant's Familiar > Bot2)
+! Bot1.Target(Bot3.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Elvish Mystic)
+Bot1.Target(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Darksteel Myr.Damage = 7
+! Bot2.Block(Darksteel Myr > Tyrant's Familiar)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 33
+Bot3.Life = 40
+Bot3.Battlefield.Memnite.Damage = 0

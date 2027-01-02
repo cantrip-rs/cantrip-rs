@@ -1,0 +1,5 @@
+{
+  "name": "Skybridge Towers",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {W} or {U}.\n{2}{W}{U}, {T}, Sacrifice this land: Draw a card."
+}

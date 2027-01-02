@@ -1,0 +1,67 @@
+# Synthetic Destiny: Bot1 controls Memnite, Ornithopter, Twin-Silk Spider and its Spider token, Bot2 a Memnite. Four
+# creatures are exiled (the token counts), so at the next end step four creature cards are revealed and put onto the
+# battlefield; the lands stay in the library, the fifth creature card too, and the exiled cards stay exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Ornithopter
+Twin-Silk Spider
+Synthetic Destiny
+Island
+Island
+Grizzly Bears
+Island
+Llanowar Elves
+Hill Giant
+Craw Wurm
+Runeclaw Bear
+Island x8
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Twin-Silk Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Synthetic Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield =
+? Bot2.Battlefield = Memnite
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield = Craw Wurm; Grizzly Bears; Hill Giant; Llanowar Elves
+Bot2.Battlefield = Memnite
+Exile = Memnite; Ornithopter; Twin-Silk Spider
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

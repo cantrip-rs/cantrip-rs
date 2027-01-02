@@ -1,0 +1,36 @@
+# "If you cast it" (CR 603.4): Show and Tell puts Crackling Spellslinger onto the battlefield uncast, so nothing triggers and Shock isn't copied.
+
+[Bot1 Deck]
+Gleemox x4
+Show and Tell
+Crackling Spellslinger
+Shock
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Crackling Spellslinger)
+Bot2.Choose()
+? Bot1.Battlefield.Crackling Spellslinger.Power = 2
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 18

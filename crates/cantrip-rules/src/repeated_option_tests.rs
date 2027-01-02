@@ -159,6 +159,21 @@ fn a_repeated_cost_equal_to_the_spells_mana_cost_is_that_cost_each_time() {
     }
 }
 
+/// The same with {X} in its mana cost (the shape of Blaze given replicate by Djinn Illuminatus).
+static ITS_OWN_X_COST: CardDef = CardDef { name: "Repeated Own X Cost Test Spell", cost: mana("{X}{1}"), ..ITS_OWN_COST };
+
+/// CR 107.3i: every {X} of an object has one value - with X 2, the spell and each payment of its mana cost take {2}{1}.
+#[test]
+fn a_repeated_cost_equal_to_a_mana_cost_with_x_has_the_x_of_the_spell() {
+    for (times, left) in [(0, 7), (1, 4), (2, 1)] {
+        let (mut g, spell) = kicker_game(&ITS_OWN_X_COST, 0, 10, &[]);
+        let life = g.state.player(YOU).life;
+        cast(&mut g, spell, &[times, 2]);
+        assert_eq!(g.state.player(YOU).life, life + times as i32);
+        assert_eq!(g.state.player(YOU).pool.get(Mana::C), left, "paid {times} times");
+    }
+}
+
 /// The same without a mana cost, castable for {2} from the hand all the same (an alternative cost, CR 118.6a).
 static NO_MANA_COST: CardDef = CardDef {
     name: "Repeated No Mana Cost Test Spell",
@@ -167,6 +182,43 @@ static NO_MANA_COST: CardDef = CardDef {
     ways: &[way(Cost::mana(mana("{2}")), ZoneKind::Hand, "{2} instead")],
     ..ITS_OWN_COST
 };
+
+/// A mana cost with {X}, castable for {2} instead (an alternative cost with no {X}).
+static X_COST_OR_TWO: CardDef = CardDef {
+    name: "Repeated X Cost Or Two Test Spell",
+    ways: &[way(Cost::mana(mana("{2}")), ZoneKind::Hand, "{2} instead")],
+    ..ITS_OWN_X_COST
+};
+
+/// CR 107.3b: cast for an alternative cost with no {X}, the spell has X 0, so each payment of its mana cost {X}{1} is {1}.
+#[test]
+fn a_repeated_cost_with_x_has_x_zero_where_the_spell_announces_none() {
+    let (mut g, spell) = kicker_game(&X_COST_OR_TWO, 0, 8, &[]);
+    let r = next(&mut g);
+    let RequestKind::Priority { options } = &r.kind else { panic!("priority first, got {:?}", r.kind) };
+    let o = options.iter().filter(|o| o.kind == ActionKind::CastSpell && o.source == Some(spell)).nth(1).expect("the other way is offered");
+    g.answer(r.id, r.player, Answer::Act(Action::of(o))).expect("the cast");
+    let r = next(&mut g);
+    assert!(matches!(r.kind, RequestKind::PayCosts { announcing: true, .. }), "how many times it is paid, got {:?}", r.kind);
+    g.answer(r.id, r.player, Answer::Announce(2)).expect("two payments");
+    while g.state.player(YOU).pool.get(Mana::C) == 8 || !matches!(next(&mut g).kind, RequestKind::Priority { .. }) {
+        let r = next(&mut g);
+        match &r.kind {
+            RequestKind::ChooseCostPayment { choices, .. } => {
+                let chosen = choices.iter().position(|c| c.kind == CostPaymentKind::Mana).unwrap_or(0);
+                g.answer(r.id, r.player, Answer::CostPayment(chosen)).expect("a legal cost order");
+            }
+            RequestKind::PayCosts { announcing: false, options, .. } => {
+                let o = options.iter().find(|o| o.kind == ActionKind::AssignMana)
+                    .or_else(|| options.iter().find(|o| o.kind == ActionKind::ConfirmCasting))
+                    .expect("the payment goes on");
+                g.answer(r.id, r.player, Answer::Act(Action::of(o))).expect("a legal payment");
+            }
+            other => panic!("no X is announced, got {other:?}"),
+        }
+    }
+    assert_eq!(g.state.player(YOU).pool.get(Mana::C), 4, "{{2}} and twice {{1}}");
+}
 
 /// CR 118.6: a cost based on the mana cost of an object that has none is unpayable - never free, so no payment is announced.
 #[test]

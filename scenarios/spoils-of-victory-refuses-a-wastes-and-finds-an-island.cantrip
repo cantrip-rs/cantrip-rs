@@ -1,0 +1,34 @@
+# Spoils of Victory: the top card of the library is a Wastes, a basic land but not a Plains, Island, Swamp, Mountain or Forest card, so
+# it is not offered (`! Bot1.Search(Wastes)`); the Island below it is, and it is found and put onto the battlefield untapped. The
+# Wastes stays in the library, so the library is 11 cards (the Wastes and ten Islands). Paid with Black Lotus (GGG). CR 701.23.
+
+[Bot1 Deck]
+Spoils of Victory
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Wastes
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spoils of Victory.Cast
+Bot1.Pass
+! Bot1.Search(Wastes)
+Bot1.Search(Island)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Graveyard = Spoils of Victory; Black Lotus
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 11

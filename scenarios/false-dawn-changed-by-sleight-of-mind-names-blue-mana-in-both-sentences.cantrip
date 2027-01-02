@@ -1,0 +1,41 @@
+# Sleight of Mind on the False Dawn on the stack makes its "white" blue in both sentences (CR 612.1, 612.2): Mox Jet adds {U}, and blue
+# mana, not white, may be spent as though it were mana of any color. The {W} left over can't pay Shock's {R}; the {U} can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+False Dawn
+Sleight of Mind
+Shock
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.False Dawn.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.False Dawn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+! Bot1.Hand.Shock.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{U}
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+
+[Expect]
+Bot2.Life = 18

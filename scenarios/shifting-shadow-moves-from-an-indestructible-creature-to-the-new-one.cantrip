@@ -1,0 +1,43 @@
+# The ruling of 2017-08-25: Darksteel Myr can't be destroyed, and Bot1 still gets a new creature, to which Shifting Shadow becomes
+# attached. On turn 5 the Grizzly Bears are destroyed and there is no creature card left: the whole library is revealed and put back, and
+# Shifting Shadow goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus x2
+Darksteel Myr
+Shifting Shadow
+Island x3
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Darksteel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shifting Shadow.Cast(Bot1.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield = Darksteel Myr; Grizzly Bears; Shifting Shadow
+? Bot1.Battlefield.Shifting Shadow.AttachedTo = Grizzly Bears
+? Bot1.Library.Count = 10
+[T5 Bot1.Upkeep]
+? Bot1.Library.Count = 9
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Darksteel Myr
+Bot1.Graveyard = Shifting Shadow; Grizzly Bears; Black Lotus; Black Lotus
+Bot1.Library.Count = 9

@@ -1,0 +1,59 @@
+# Dress Down takes all abilities from Bot1's creatures once myriad has made the token. The legend rule now applies (CR
+# 704.5j) and Bot1 keeps the token. No permanent stops Bot1's trigger any more, so the token is exiled at end of combat
+# (CR 702.116a).
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Bot1 Deck]
+The Master, Multiplied
+Dress Down
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.The Master, Multiplied.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(The Master, Multiplied > Bot2)
+Bot1.Target(Bot3)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(The Master, Multiplied#2)
+[T4 Bot1.EndCombat]
+? Stack.Count = 1
+? Bot1.Graveyard = The Master, Multiplied
+? Bot1.Battlefield.The Master, Multiplied.Token = true
+? Bot3.Life = 16
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.The Master, Multiplied = (absent)
+Bot1.Graveyard = The Master, Multiplied
+Bot2.Life = 20
+Bot3.Life = 16

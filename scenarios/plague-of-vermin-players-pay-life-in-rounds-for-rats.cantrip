@@ -1,0 +1,57 @@
+# Bot2 casts Plague of Vermin: starting with Bot2 (then Bot3, Bot1), each may pay any amount of life, round after round until a
+# round in which nobody pays; Bot3 pays nothing at first and 1 in the second. Each gets a Rat per life paid, and
+# nobody can pay more life than they have as they are asked (Bot2 can't pay 21 at 20, nor 19 after paying 2: the ruling).
+[Bot1 Deck]
+Swamp x20
+
+[Bot2 Deck]
+Plague of Vermin
+Black Lotus
+Black Lotus
+Mox Jet
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Plague of Vermin.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot2.Number(21)
+Bot2.Number(2)
+Bot3.Number(0)
+Bot1.Number(3)
+! Bot2.Number(19)
+Bot2.Number(0)
+Bot3.Number(1)
+Bot1.Number(0)
+Bot2.Number(0)
+Bot3.Number(0)
+Bot1.Number(0)
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 18
+Bot3.Life = 19
+Bot1.Battlefield = Rat Token; Rat Token; Rat Token
+Bot3.Battlefield = Rat Token
+Bot2.Battlefield = Mox Jet; Rat Token; Rat Token

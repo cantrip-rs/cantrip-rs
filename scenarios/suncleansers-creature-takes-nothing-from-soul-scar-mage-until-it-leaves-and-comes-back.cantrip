@@ -1,0 +1,60 @@
+# Soul-Scar Mage: "If a source you control would deal noncombat damage to a creature an opponent controls, put that many -1/-1 counters
+# on that creature instead." For the Memnite Suncleanser chose, the damage is replaced and no counter can be put on it, so nothing
+# happens to it (ruling 2018-07-13). Cloudshift exiles and returns it, a new object the effect knows nothing of (CR 400.7): the next
+# Lightning Bolt kills it.
+
+[Variant]
+Bot2: hand 14; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Suncleanser
+Cloudshift
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Soul-Scar Mage
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Suncleanser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Soul-Scar Mage.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Damage = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cloudshift.Cast(Memnite)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+
+[Expect]
+Bot1.Graveyard = Memnite; Cloudshift; Black Lotus
+Bot1.Battlefield = Plains; Suncleanser

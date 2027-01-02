@@ -1,0 +1,53 @@
+# Black Bolt, Inhuman King: Bot1's own Lightning Bolt at him gives +2/+2 but does not trigger Lethal Voice (two objects on the stack, not three).
+# Bot2's Bolt at Bot1's Memnite does not trigger it either. Bot2's Bolt at Black Bolt does, and its target must be a nonland permanent Bot2
+# controls: not Bot2's Mountain, not Bot1's Mox Ruby, but Bot2's Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Memnite
+Lightning Bolt
+Black Bolt, Inhuman King
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Ornithopter
+Lightning Bolt x2
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Bolt, Inhuman King.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Black Bolt, Inhuman King)
+? Stack.Count = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Black Bolt, Inhuman King.Toughness = 3
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+[T2 Bot2.Main2]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Black Bolt, Inhuman King)
+! Bot1.Target(Bot2.Battlefield.Mountain)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T2 Bot2.End]
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Mox Ruby.Tapped = true
+Bot2.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Black Bolt, Inhuman King = (absent)

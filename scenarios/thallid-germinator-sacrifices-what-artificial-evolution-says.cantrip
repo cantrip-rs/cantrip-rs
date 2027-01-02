@@ -1,0 +1,42 @@
+# Thallid Germinator's "Sacrifice a Saproling" read through its text (CR 612.2): with Saproling changed to Goblin, Bot1 sacrifices its
+# Goblin Piker for +1/+1.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+Thallid Germinator
+Goblin Piker
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Thallid Germinator.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Thallid Germinator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Saproling)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Thallid Germinator.Activate(Bot1.Battlefield.Thallid Germinator; Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thallid Germinator.Power = 3
+Bot1.Graveyard.Goblin Piker.Power = 2

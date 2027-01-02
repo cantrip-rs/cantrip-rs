@@ -1,0 +1,54 @@
+# Rift Bolt, mana value 3, has suspend and gains no second one: one time counter comes off each upkeep. The next turn a
+# land is exiled with no counter, and nothing is ever cast for it; the turn after, Bot1 exiles nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+The Eleventh Doctor
+Rift Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Eleventh Doctor.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(The Eleventh Doctor > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Rift Bolt)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+[T5 Bot1.Main1]
+? Bot1.Exile.Rift Bolt.Counters.Time = 2
+Bot1.Attack(The Eleventh Doctor > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+[T5 Bot1.Main2]
+? Bot1.Exile.Mountain.Counters.Time = (absent)
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+[T7 Bot1.Main1]
+Bot1.Attack(The Eleventh Doctor > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T7 Bot1.Main2]
+
+[Expect]
+Exile = Mountain; Rift Bolt
+Bot1.Exile.Rift Bolt.Counters.Time = 1
+Bot2.Life = 11

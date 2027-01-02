@@ -1,0 +1,37 @@
+# The Spires enter tapped on turn 3, and their trigger targets Bot2's Ornithopter (Bot1's own Ornithopter is also a legal creature,
+# so a prompt appears). The refused tap comes after the trigger resolves; on turn 5 the untapped Spires tap for {R} and the pool holds
+# exactly {R}.
+
+[Bot1 Deck]
+Ornithopter
+Smoldering Spires
+Island x19
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Smoldering Spires.Play
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smoldering Spires.Tapped = true
+! Bot1.Battlefield.Smoldering Spires.Activate
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Smoldering Spires.Activate
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Smoldering Spires.Tapped = true

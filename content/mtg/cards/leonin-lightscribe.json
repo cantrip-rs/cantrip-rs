@@ -1,0 +1,8 @@
+{
+  "name": "Leonin Lightscribe",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Cat Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, creatures you control get +1/+1 until end of turn."
+}

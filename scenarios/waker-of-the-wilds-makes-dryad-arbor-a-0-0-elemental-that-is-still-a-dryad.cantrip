@@ -1,0 +1,41 @@
+# Waker of the Wilds on Dryad Arbor, a 1/1 land creature: "It's still a land" keeps the types it had (CR 205.1b), so it is a Dryad and
+# an Elemental. Its base power and toughness become 0/0, so with the one counter of X 1 it is a 1/1, not a 2/2.
+
+[Bot1 Deck]
+Gleemox x4
+Waker of the Wilds
+Dryad Arbor
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Waker of the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Waker of the Wilds.Activate(X: 1; Bot1.Battlefield.Dryad Arbor)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Dryad Arbor.Power = 1
+Bot1.Battlefield.Dryad Arbor.Toughness = 1
+Bot1.Battlefield.Dryad Arbor.Types = Land; Creature
+Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Elemental; Forest
+Bot1.Battlefield.Dryad Arbor.Keywords = Haste

@@ -12,12 +12,13 @@ pub fn colors(q: &dyn Query, asker: &Asker) -> ColorSet {
 
 /// "Your commanders" and "a commander you own" (CR 903.3): the cards designated as commanders that `player` owns, whichever zone
 /// they are in and whoever controls them. `Obj::became` leaves out the objects a commander was before it changed zones (CR 400.7),
-/// and a phased-out one is treated as though it does not exist (CR 702.26b). Tangleweave Armor and Visions of Duplicity ask the
+/// its being in a zone at all the one it was in a game that was restarted (CR 728.1), which became nothing, and a phased-out one
+/// is treated as though it does not exist (CR 702.26b). Tangleweave Armor and Visions of Duplicity ask the
 /// greatest mana value among them, the latter of those on the battlefield or in the command zone alone.
 pub fn owned_by(state: &GameState, player: PlayerId) -> impl Iterator<Item = ObjectId> + '_ {
     (0..state.objects.len() as u32).map(ObjectId).filter(move |&id| {
         let o = state.obj(id);
-        o.commander && o.owner == player && o.became.is_none() && o.marks.phased.is_none()
+        o.commander && o.owner == player && o.became.is_none() && !o.zone.is(ZoneKind::Gone) && o.marks.phased.is_none()
     })
 }
 
@@ -109,6 +110,14 @@ pub const MANA: AbilityDef = mana_ability(
 )
 .colors_from(colors);
 
+/// "For each time [a player has] cast a commander from the command zone this game" (CR 903.8): every cast by `player`, from the
+/// command zone, of any commander, whoever owns it, a cast later countered included; a copy is not cast (CR 707.10). Jeska, Thrice Reborn
+/// ("you") and Commander's Insight ("they") print it.
+pub fn times_cast_a_commander_from_the_command_zone(q: &dyn Query, player: PlayerId) -> u32 {
+    let commander = |spell: ObjectId| q.state().obj(spell).commander_id.is_some();
+    q.history().all().iter().filter(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Command && c.player == player && commander(c.spell))).count() as u32
+}
+
 /// "When you cast this spell, copy it for each time you've cast your commander from the command zone this game", with `NEW_TARGETS` "You
 /// may choose new targets for the copies" (CR 707.10, 707.10c, 903.8): counted as the ability resolves, so a commander cast in response
 /// counts, and one instruction to copy however many times. Fury Storm prints it with new targets; Empyrial Storm, Skull Storm and
@@ -123,7 +132,12 @@ pub fn copy_this_spell_for_each_time_cast<const NEW_TARGETS: bool>(g: &mut dyn G
 /// zone, of a commander they own, all of a player's commanders together, a cast later countered included (the rulings); a copy
 /// is not cast (CR 707.10). Fury Storm prints it, as do the other Commander storms and Henzie "Toolbox" Torre.
 pub fn times_cast_from_the_command_zone(q: &dyn Query, player: PlayerId) -> u32 {
-    let state = q.state();
+    casts_of_your_commander(q.state(), q.history(), player)
+}
+
+/// `times_cast_from_the_command_zone`, read from the state and its history, so that a static ability counts it too
+/// (`LayerQuery::history`): Vanguard of the Restless's +1/+1 for each.
+pub fn casts_of_your_commander(state: &GameState, history: History<'_>, player: PlayerId) -> u32 {
     let theirs = |spell: ObjectId| state.obj(spell).commander_id.is_some() && state.obj(spell).owner == player;
-    q.history().all().iter().filter(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Command && c.player == player && theirs(c.spell))).count() as u32
+    history.all().iter().filter(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Command && c.player == player && theirs(c.spell))).count() as u32
 }

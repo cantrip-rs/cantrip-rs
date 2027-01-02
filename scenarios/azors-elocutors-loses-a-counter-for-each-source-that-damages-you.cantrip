@@ -1,0 +1,73 @@
+# Two of Bot2's creatures deal combat damage to Bot1 at once: each source removes a filibuster counter (the ruling: one per
+# source, not per damage), so 3 counters go to 1 although Hill Giant dealt 3; then a Bolt removes the last, and a second Bolt
+# with none left removes nothing. Damage to another player removes none.
+[Bot1 Deck]
+Azor's Elocutors
+Black Lotus
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Hill Giant
+Memnite
+Lightning Bolt
+Lightning Bolt
+Black Lotus
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Hand.Azor's Elocutors.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Azor's Elocutors.Counters.Filibuster = 3
+[T8 Bot2.Main1]
+Bot2.Attack(Hill Giant > Bot1; Memnite > Bot1)
+[T8 Bot2.Main2]
+? Bot1.Life = 16
+? Bot1.Battlefield.Azor's Elocutors.Counters.Filibuster = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Azor's Elocutors.Counters.Filibuster = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Azor's Elocutors.Counters.Filibuster = (absent)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 10
+Bot1.Battlefield.Azor's Elocutors.Counters.Filibuster = (absent)
+Result = InProgress

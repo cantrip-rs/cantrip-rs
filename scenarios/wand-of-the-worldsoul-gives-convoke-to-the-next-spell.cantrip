@@ -1,0 +1,46 @@
+# The Wand's second ability makes the next spell Bot1 casts this turn have convoke (CR 702.51a): Llanowar Mentor is tapped to pay {1}
+# of Shaman en-Kor's {1}{W}, and Mox Pearl pays the {W}.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Emerald
+Mox Jet
+Llanowar Mentor
+Wand of the Worldsoul
+Shaman en-Kor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wand of the Worldsoul.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wand of the Worldsoul.Activate(Ability: next spell)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shaman en-Kor.Cast(Convoke: Llanowar Mentor)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Mentor.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Llanowar Mentor.Tapped = true

@@ -514,7 +514,8 @@ impl StateDump {
                 }
             }
             // How they lost (CR 104.3), from the history: absent for a player who has not, or who left another way.
-            if let Some(reason) = game.log.iter().find_map(|r| match r.event {
+            // One who had left a game that was restarted (CR 728) lost that one.
+            if let Some(reason) = game.past.iter().chain(&game.log).find_map(|r| match r.event {
                 Event::GameLost { player, reason, .. } if player == p => Some(reason),
                 _ => None,
             }) {
@@ -1060,11 +1061,15 @@ impl StateDump {
                         colors.sort();
                         d.list(&format!("{key}.Colors"), colors, true);
                     }
-                    let mut keywords: Vec<String> =
-                        (0..128u8).filter(|&k| c.keywords.0 & (1u128 << k) != 0).map(|k| keyword_name(k).to_string()).collect();
+                    // Devoid has a key of its own, beside the colors it defines (CR 702.114a).
+                    let listed = c.keywords.0 & !Keywords::of(&[Keyword::Devoid]).0;
+                    let mut keywords: Vec<String> = (0..128u8).filter(|&k| listed & (1u128 << k) != 0).map(|k| keyword_name(k).to_string()).collect();
                     if !keywords.is_empty() {
                         keywords.sort();
                         d.list(&format!("{key}.Keywords"), keywords, true);
+                    }
+                    if c.keywords.has(Keyword::Devoid) {
+                        d.set(format!("{key}.Devoid"), "true".to_string());
                     }
                     // Its total toxic value (CR 702.164b).
                     if c.toxic > 0 {
@@ -1099,22 +1104,28 @@ impl StateDump {
                         d.list(&format!("{key}.ProtectionFrom"), colors, true);
                     }
                     // Its protection from creature types (CR 702.16a), as the types' words: `Demon; Dragon`.
-                    if !c.protection_subtypes.is_empty() {
-                        let mut types: Vec<String> = c.protection_subtypes.iter().map(|s| s.name().to_string()).collect();
+                    if !c.rare_protections().subtypes.is_empty() {
+                        let mut types: Vec<String> = c.rare_protections().subtypes.iter().map(|s| s.name().to_string()).collect();
                         types.sort();
                         d.list(&format!("{key}.ProtectionFromSubtypes"), types, true);
                     }
                     // Its protection from creatures without a creature type (CR 702.16a), as the types' words: `Spirit`.
-                    if !c.protection_creatures_without.is_empty() {
-                        let mut types: Vec<String> = c.protection_creatures_without.iter().map(|s| s.name().to_string()).collect();
+                    if !c.rare_protections().creatures_without.is_empty() {
+                        let mut types: Vec<String> = c.rare_protections().creatures_without.iter().map(|s| s.name().to_string()).collect();
                         types.sort();
                         d.list(&format!("{key}.ProtectionFromCreaturesWithout"), types, true);
                     }
+                    // Its protection from creatures of a creature type (CR 702.16a), as the types' words: `Soldier`.
+                    if !c.rare_protections().creatures_of.is_empty() {
+                        let mut types: Vec<String> = c.rare_protections().creatures_of.iter().map(|s| s.name().to_string()).collect();
+                        types.sort();
+                        d.list(&format!("{key}.ProtectionFromCreaturesOf"), types, true);
+                    }
                     // Its protection from mana values (CR 702.16a): the least of "mana value N or greater", else the set in words.
-                    if let Some(least) = c.protection_mana_values.and_greater() {
+                    if let Some(least) = c.rare_protections().mana_values.and_greater() {
                         d.set(format!("{key}.ProtectionFromManaValue"), least);
-                    } else if !c.protection_mana_values.is_empty() {
-                        d.list(&format!("{key}.ProtectionFromManaValue"), c.protection_mana_values.phrases(), true);
+                    } else if !c.rare_protections().mana_values.is_empty() {
+                        d.list(&format!("{key}.ProtectionFromManaValue"), c.rare_protections().mana_values.phrases(), true);
                     }
                     // Its protection from spells that are one or more colors (CR 702.16a), printed or granted.
                     if c.protection_colored_spells {
@@ -1125,8 +1136,12 @@ impl StateDump {
                         d.list(&format!("{key}.ProtectionFromSpellTypes"), c.protection_spell_types.iter().map(|t| t.name().to_string()).collect(), true);
                     }
                     // Its protection from multicolored (CR 702.16a), printed or granted.
-                    if c.protection_multicolored {
+                    if c.protection_color_counts.0 & ColorCounts::MULTICOLORED.0 != 0 {
                         d.set(format!("{key}.ProtectionFromMulticolored"), true);
+                    }
+                    // Its protection from monocolored (CR 702.16a), printed or granted.
+                    if c.protection_color_counts.0 & ColorCounts::MONOCOLORED.0 != 0 {
+                        d.set(format!("{key}.ProtectionFromMonocolored"), true);
                     }
                     // Its protection from snow (CR 702.16a), printed or granted.
                     if c.protection_snow {
@@ -1182,6 +1197,14 @@ impl StateDump {
                     if let Some([first, second]) = s.chosen_player_pair(own) {
                         d.set(format!("{key}.FirstChosenPlayer"), bot(first));
                         d.set(format!("{key}.SecondChosenPlayer"), bot(second));
+                    }
+                    // The word each player chose as it entered (CR 614.12a).
+                    if let Some(chosen) = s.chosen_players_options(own) {
+                        for player in s.players.iter().enumerate().map(|(at, _)| PlayerId(at as u8)) {
+                            if let Some(index) = chosen.of(player) {
+                                d.set(format!("{key}.ChosenBy.{}", bot(player)), game.cards.get(chosen.card).labels[usize::from(index)]);
+                            }
+                        }
                     }
                     for (kind, n) in obj.counter_kinds() {
                         d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
@@ -1251,6 +1274,7 @@ impl StateDump {
             let one = match property.split_once('.') {
                 None => true,
                 Some(("Counters", kind)) => !kind.contains('.'),
+                Some(("ChosenBy", player)) => !player.contains('.'),
                 Some((p, "Count")) => !p.contains('.'),
                 Some(_) => false,
             };
@@ -1365,9 +1389,10 @@ const PLAYER_KEYS: &[&str] = &[
 /// The keys the dump writes of a permanent, after `BotN.Battlefield.<name>.` (or `.PhasedOut.`), beside `Counters.<Kind>`.
 const PERMANENT_KEYS: &[&str] = &[
     "Flipped",
-    "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous", "ChosenNames",
+    "Tapped", "Toxic", "Riot", "Devoid", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous", "ChosenNames",
     "Solved", "Renowned", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "CantBlockAttacker", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "FirstChosenPlayer", "SecondChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject", "TextBox",
     "ProtectionFromMulticolored",
+    "ProtectionFromMonocolored",
     "ProtectionFromSnow",
     "ProtectionFromCorrupted",
     "ProtectionFromRingBearers",
@@ -1375,7 +1400,7 @@ const PERMANENT_KEYS: &[&str] = &[
     "ProtectionFromSpells",
     "ProtectionFromCastThisTurn",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
-    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenColors", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
+    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromCreaturesOf", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenColors", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
 ];
 
 /// The keys the dump writes of a card in a hand, a graveyard, a library, a sideboard or exile, after `BotN.<zone>.<name>.`,
@@ -1463,6 +1488,10 @@ fn writable(key: &str) -> bool {
         }
     }
     for zone in ["Battlefield", "PhasedOut"] {
+        // `ChosenBy.BotN`: what each player chose as the permanent entered.
+        if let Some((_, player)) = rest.strip_prefix(zone).and_then(|r| r.strip_prefix('.')).and_then(|r| r.rsplit_once(".ChosenBy.Bot")) {
+            return player.parse::<u8>().is_ok_and(|n| (1..=4).contains(&n));
+        }
         if let Some(p) = property(zone) {
             return PERMANENT_KEYS.contains(&p);
         }
@@ -1516,7 +1545,7 @@ mod tests {
                 let key = &piece[..piece.find(close).unwrap()];
                 checked += 1;
                 let sample = key.replace("{b}", "Bot1").replace("{owner_bot}", "Bot2").replace("{key}", "Bot1.Battlefield.Card").replace("{row}", "Battlefield").replace("{label}", "Card");
-                let sample = if key.contains(".DamageTo.") { sample.replace("{}", "Bot2") } else { sample.replace("{}", CounterKind::ALL[0].token()) };
+                let sample = if key.contains(".DamageTo.") || key.contains(".ChosenBy.") { sample.replace("{}", "Bot2") } else { sample.replace("{}", CounterKind::ALL[0].token()) };
                 if !writable(&sample) && !writable(&key.replace("{b}", "Bot1").replace("{key}", "Bot1.Graveyard.Card")) {
                     missing.push(key.to_string());
                 }

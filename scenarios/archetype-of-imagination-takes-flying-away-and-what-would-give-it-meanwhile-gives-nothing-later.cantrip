@@ -1,0 +1,61 @@
+# Archetype of Imagination: Bot2's Ornithopter loses flying, and Jump on its Memnite gives nothing (CR 113.11). With the Archetype gone the
+# Ornithopter flies again; the Memnite, which could not gain flying as Jump resolved, still has none.
+
+[Variant]
+Bot2: hand 8; maximum 20
+
+[Bot1 Deck]
+Gleemox x6
+Archetype of Imagination
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Ornithopter
+Memnite
+Jump
+Murder
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Archetype of Imagination.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Keywords = (absent)
+? Bot1.Battlefield.Archetype of Imagination.Keywords = Flying
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Jump.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Archetype of Imagination)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Archetype of Imagination
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Battlefield.Memnite.Keywords = (absent)

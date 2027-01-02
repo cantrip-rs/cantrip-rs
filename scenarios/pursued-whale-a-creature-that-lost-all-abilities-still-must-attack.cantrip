@@ -1,0 +1,43 @@
+# Pursued Whale: the Pirate token's "Creatures you control attack each combat if able." is a rule of the token's and no ability its
+# controller's creatures have (CR 613.11, 508.1d). Bot2's Memnite, a Frog with no abilities since Bot1's Turn to Frog, may not stay
+# home while the Pirate attacks. The Pirate attacked alone on turn 2, before Memnite could.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Pursued Whale
+Turn to Frog
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pursued Whale.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Turn to Frog.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Subtypes = Frog
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Pirate Token > Bot1; Alone: yes)
+Bot2.Attack(Pirate Token > Bot1; Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17

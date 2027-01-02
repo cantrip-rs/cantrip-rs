@@ -1,0 +1,55 @@
+# Soldevi Sentry's "{1}: Choose target opponent. Regenerate this creature. When it regenerates this way, that player may draw a card." (CR
+# 701.19a, 603.12): Bot1 itself is refused as the target. Murder uses the shield, and Bot2 says yes and draws; Bot1 does not. The shield is
+# used up, so the second Murder destroys the Sentry.
+
+[Bot1 Deck]
+Mox Jet
+Soldevi Sentry
+Mox Ruby
+Black Lotus
+Murder
+Black Lotus
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soldevi Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Soldevi Sentry.Activate(Bot1)
+Bot1.Battlefield.Soldevi Sentry.Activate(Bot2)
+? Bot1.Mana =
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 7
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Soldevi Sentry)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Soldevi Sentry.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot2.Hand.Count = 8
+? Bot1.Hand.Count = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Soldevi Sentry)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Soldevi Sentry = (absent)
+Bot2.Hand.Count = 8

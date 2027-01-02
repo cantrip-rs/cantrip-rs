@@ -1,0 +1,8 @@
+{
+  "name": "Shao Jun",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Leap Strike — During your turn, Shao Jun has flying and first strike.\nRope Dart — Tap two untapped artifacts you control: Shao Jun deals 1 damage to each opponent."
+}

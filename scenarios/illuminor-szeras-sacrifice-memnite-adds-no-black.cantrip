@@ -1,0 +1,34 @@
+# Illuminor Szeras sacrificing Memnite (mana value 0) adds an amount of {B} equal to 0, so the pool stays empty, and Illuminor stays
+# on the battlefield (tapped).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Illuminor Szeras
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Illuminor Szeras.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Illuminor Szeras.Activate(Sacrifice: Memnite)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Illuminor Szeras.Tapped = true

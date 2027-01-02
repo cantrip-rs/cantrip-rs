@@ -1,0 +1,57 @@
+# Pest Rescuer (CR 603.4, 702.73a): Firdoch Core has changeling, so a token copy of it is a Pest, but it is no creature. "If you don't
+# control a Pest creature token" is true with that token in play, so a Pest is made on turn 6. Bot1 casts Firdoch Core on turn 1, copies
+# it with Three Steps Ahead ({U} plus {3}) on turn 3 and casts the Rescuer on turn 5.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Firdoch Core
+Three Steps Ahead
+Pest Rescuer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Three Steps Ahead.Cast
+Bot1.Modes(Create a token)
+Bot1.Target(Bot1.Battlefield.Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firdoch Core#2.Token = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pest Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Pest Token.Power = 1
+Bot1.Battlefield.Pest Token#2 = (absent)
+Bot1.Battlefield.Firdoch Core#2.Token = true

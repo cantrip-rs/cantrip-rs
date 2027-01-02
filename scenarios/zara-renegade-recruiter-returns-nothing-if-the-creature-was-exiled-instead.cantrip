@@ -1,0 +1,51 @@
+# Bot2's Containment Priest exiles Grizzly Bears instead of letting it enter (CR 614.1a). No creature was put onto the battlefield, so nothing returns to Bot2's hand
+# at the end step, and only Zara deals damage.
+
+[Bot1 Deck]
+Gleemox x5
+Zara, Renegade Recruiter
+Island x12
+
+[Bot2 Deck]
+Gleemox x2
+Containment Priest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Zara, Renegade Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Containment Priest.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zara, Renegade Recruiter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Exile = Grizzly Bears
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Exile = Grizzly Bears
+Bot2.Hand.Grizzly Bears = (absent)
+Bot2.Life = 16

@@ -1,0 +1,54 @@
+# Study Hall's colored mana pays part of the tax of Rograkh, Son of Rohgahh's second cast from the command zone: the land's ability triggers as
+# the mana is spent (CR 106.6), counts that cast, and scries 2 while Rograkh is still on the stack.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 5; maximum 20
+
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Study Hall
+Gleemox x3
+Unsummon
+Mountain
+Plains
+Forest
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Study Hall.Play
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Rograkh, Son of Rohgahh)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Study Hall.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+? Stack.Count = 2
+Bot1.Arrange(Plains | Mountain)
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Study Hall
+? Stack = Rograkh, Son of Rohgahh
+? Bot1.Library.Top = Plains
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Rograkh, Son of Rohgahh; Study Hall
+Bot1.Commander.Rograkh, Son of Rohgahh.CastCount = 2

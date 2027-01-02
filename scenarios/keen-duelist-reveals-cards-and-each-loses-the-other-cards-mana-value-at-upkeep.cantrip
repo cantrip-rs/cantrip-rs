@@ -1,0 +1,45 @@
+# Keen Duelist's upkeep trigger: Bot1 (its controller) and Bot2 (the one opponent, auto-targeted) each reveal the top card of their
+# library. Bot1 reveals Grizzly Bears (mana value 2) and Bot2 reveals Lightning Bolt (mana value 1), so Bot1 loses 1 (20 to 19) and
+# Bot2 loses 2 (20 to 18); each puts the revealed card into hand. Bot2 draws Island on its turn 2, so its top card on turn 3 is the
+# Bolt (Bot2 plays an Island on turn 2 so it keeps seven cards at cleanup); Bot1 has not drawn yet at its upkeep, so its top card is the first Grizzly Bears.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Keen Duelist
+Swamp
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Grizzly Bears
+Swamp x10
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Keen Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Stack.Count = 0
+? Bot1.Life = 19
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 18
+Bot2.Hand.Count = 8
+Bot1.Revealed = Grizzly Bears
+Bot2.Revealed = Lightning Bolt

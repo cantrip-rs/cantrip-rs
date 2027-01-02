@@ -1,0 +1,64 @@
+# Roshan: Bot1's other creatures and creature cards off the battlefield are Assassins too, Bot2's aren't. Bot1's face-down
+# creature has menace; turned face up it loses it, and Bot1 draws a card and loses 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Roshan, Hidden Magister
+Abomination of Gudul
+Mox Jet
+Memnite
+Memnite
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Roshan, Hidden Magister.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Abomination of Gudul.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Keywords = Menace
+? Bot1.Battlefield..Subtypes = Assassin
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Subtypes = Assassin; Construct
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Roshan, Hidden Magister.Subtypes = Assassin; Human
+? Bot1.Hand.Memnite.Subtypes = Assassin; Construct
+? Bot2.Battlefield.Memnite.Subtypes = Construct
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Abomination of Gudul.Keywords = Flying; Morph
+Bot1.Battlefield.Abomination of Gudul.Subtypes = Assassin; Horror

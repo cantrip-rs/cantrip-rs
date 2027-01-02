@@ -1,0 +1,41 @@
+# Conflux needn't find all five (the ruling): Bot1 takes only a black card, and still shuffles.
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Conflux
+Grizzly Bears
+Typhoid Rats
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Conflux.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Typhoid Rats)
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Hand.Typhoid Rats.Power = 1
+Bot1.Shuffles = 1

@@ -1,0 +1,37 @@
+# Cast with flash in answer to Shock, it is umbra armor on Bot1's own Memnite: it goes instead of the creature, which attacks.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Dog Umbra
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Memnite)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dog Umbra.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Dog Umbra; Memnite
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Memnite
+? Bot1.Graveyard = Dog Umbra; Black Lotus
+? Bot1.Battlefield.Memnite.Damage = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

@@ -1,0 +1,52 @@
+# Feast of Dreams: "Destroy target enchanted creature or enchantment creature." Bot1's own Memnite is enchanted by Bot1's Pacifism,
+# so it is a legal target and is destroyed (Pacifism goes with it). Bot2's Llanowar Elves has no Aura on it, so it is refused.
+# Mox Pearl (white) and Mox Jet (black) pay {1}{B}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Memnite
+Pacifism
+Feast of Dreams
+Island x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Feast of Dreams.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Feast of Dreams.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot1.Battlefield = Mox Pearl; Mox Jet
+Bot1.Graveyard = Pacifism; Feast of Dreams; Memnite
+Stack.Count = 0

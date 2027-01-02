@@ -1,0 +1,39 @@
+# Prakhata Pillar-Bug's "{B}: This creature gains lifelink until end of turn": {W} can't pay for it on turn 1 and {B}
+# can on turn 3. On turn 4 the lifelink is gone.
+
+[Variant]
+Bot1: hand 5; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Prakhata Pillar-Bug
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Prakhata Pillar-Bug.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+! Bot1.Battlefield.Prakhata Pillar-Bug.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Prakhata Pillar-Bug.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prakhata Pillar-Bug.Keywords = Lifelink
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Prakhata Pillar-Bug.Keywords = (absent)

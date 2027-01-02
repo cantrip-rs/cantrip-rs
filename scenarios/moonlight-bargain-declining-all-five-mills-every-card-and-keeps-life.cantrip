@@ -1,0 +1,38 @@
+# Moonlight Bargain: Bot1 declines to pay 2 life for each of the top five cards (Lightning Bolt, Memnite, Island, Mountain, Island), so all
+# five go to its graveyard and none to its hand. Bot1 keeps its 20 life; the hand is the four Islands from the opening hand and the
+# graveyard holds the five cards and the two Black Lotuses.
+
+[Bot1 Deck]
+Black Lotus x2
+Moonlight Bargain
+Island x4
+Lightning Bolt
+Memnite
+Island
+Mountain
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Moonlight Bargain.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+Bot1.Decline
+Bot1.Decline
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 8

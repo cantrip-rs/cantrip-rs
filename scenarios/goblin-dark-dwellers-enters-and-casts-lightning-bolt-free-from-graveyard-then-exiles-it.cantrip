@@ -1,0 +1,53 @@
+# Goblin Dark-Dwellers: menace; on entering, Bot1 may cast target instant or sorcery with mana value 3 or less from its graveyard
+# without paying its mana cost. Bot1 casts Lightning Bolt (turn 1) to put it in the graveyard, then on turn 3 casts the Goblin for
+# {3}{R}{R}, targets the Bolt, accepts, and aims the free Bolt at Bot2: 3 damage, and the Bolt is exiled instead of going to the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mountain
+Lightning Bolt
+Goblin Dark-Dwellers
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Graveyard = Lightning Bolt
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Goblin Dark-Dwellers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Goblin Dark-Dwellers.Keywords = Menace
+Exile = Lightning Bolt

@@ -1,0 +1,44 @@
+# Canoptek Wraith finds "basic land cards which have the same name as the chosen land". Bot1's only land is Tropical Island, so the second
+# Tropical Island in the library, which is not basic, isn't found, nor is an Island: the Wraith is paid for and nothing enters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Canoptek Wraith
+Tropical Island
+Sol Ring
+Sol Ring
+Island x3
+Tropical Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Canoptek Wraith.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Canoptek Wraith > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Mana =
+Bot1.Graveyard = Canoptek Wraith
+Bot1.Battlefield = Mox Ruby; Mox Ruby; Mox Ruby; Tropical Island

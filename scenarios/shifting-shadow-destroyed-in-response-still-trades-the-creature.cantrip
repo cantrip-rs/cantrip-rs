@@ -1,0 +1,43 @@
+# The ruling of 2017-08-25: Bot2's Disenchant destroys Shifting Shadow with its ability on the stack. The ability is Memnite's own and still
+# resolves: Memnite is destroyed and Grizzly Bears enter, with no Aura and no haste.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Shifting Shadow
+Island x4
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shifting Shadow.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Shifting Shadow)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Graveyard = Memnite; Shifting Shadow; Black Lotus

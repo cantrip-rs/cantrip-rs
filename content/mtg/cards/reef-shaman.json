@@ -1,0 +1,8 @@
+{
+  "name": "Reef Shaman",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk Shaman",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "{T}: Target land becomes the basic land type of your choice until end of turn."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Dryad's Caress",
+  "manaCost": "{4}{G}{G}",
+  "type": "Instant",
+  "oracleText": "You gain 1 life for each creature on the battlefield. If {W} was spent to cast this spell, untap all creatures you control."
+}

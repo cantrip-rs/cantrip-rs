@@ -1,0 +1,46 @@
+# Willbreaker: "Whenever a creature an opponent controls becomes the target". Bot1's Shatter on Bot2's Mox Ruby, an artifact that is no
+# creature, is alone on the stack; on Bot2's Memnite, an artifact creature, it has the trigger above it and Bot1 gets the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Willbreaker
+Shatter
+Shatter
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Willbreaker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Mox Ruby)
+? Stack.Count = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Stack.Count = 1
+
+[Expect]
+Bot2.Battlefield =
+Bot2.Graveyard = Memnite; Mox Ruby

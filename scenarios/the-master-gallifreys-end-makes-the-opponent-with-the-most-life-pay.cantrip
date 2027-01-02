@@ -1,0 +1,92 @@
+# The Master, Gallifrey's End: Bot1's Memnite dies and Bot1 exiles it; Bot2 and Bot3 are tied for the most life, so Bot1 picks Bot3, who loses 4 life. As the Ornithopter
+# dies next only Bot2 has the most life, and Bot2 has Bot1 create a copy of it. The token's death, the Grizzly Bears', that of Bot2's Memnite and the sacrifice of a Black Lotus trigger nothing.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Master, Gallifrey's End
+Memnite
+Ornithopter
+Grizzly Bears
+Murder x5
+Black Lotus
+Island
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot3.Choose()
+Bot1.Hand.The Master, Gallifrey's End.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Murder.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Stack.Count = 0
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+? Exile = Memnite
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+Bot3.Modes(You lose 4 life)
+? Bot3.Life = 16
+? Bot2.Life = 20
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Ornithopter; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot2.Modes(The Master's controller creates a token that's a copy of the exiled card)
+? Bot1.Battlefield.Ornithopter.Token = true
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Life = 20
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Ornithopter; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Omniscience; The Master, Gallifrey's End
+Exile = Memnite; Ornithopter

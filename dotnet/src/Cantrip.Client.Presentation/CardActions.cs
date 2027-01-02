@@ -312,6 +312,10 @@ public sealed class CardActions
                 {
                     notes.Add("a creature spell it pays for gains riot");
                 }
+                else if (option.Effect == ManaSpendEffectView.GainsLastingHaste)
+                {
+                    notes.Add("a creature spell it pays for gains haste for good");
+                }
 
                 if (notes.Count > 0)
                 {
@@ -415,6 +419,12 @@ public sealed class CardActions
             ActionKindView.CastSpell => "Cast",
             _ => option.Kind.ToString(),
         };
+
+        // Whose permission or cost it is, where two permanents offer the same.
+        if (Givers.Words(client, option, giver => Givers.Told(client, giver)) is { Length: > 0 } givers)
+        {
+            ellipsis = $" ({givers}){ellipsis}";
+        }
 
         // Cast face down by morph or disguise (CR 702.37c, 702.168b, 708.4): not the card for its cost, but a nameless 2/2 with
         // no text for {3} - with ward {2}, disguised - beside the keyword line it is cast by, which says what turns it up.
@@ -785,9 +795,14 @@ public sealed class CardActions
         ManaSpendFilterView.KickedSpells => "kicked spells",
         ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells => "instant, sorcery and kicked spells",
         ManaSpendFilterView.MulticoloredSpells => "multicolored spells",
+        ManaSpendFilterView.DevoidSpells => "spells with devoid",
         ManaSpendFilterView.PowerUpAbilities => "power-up abilities",
         ManaSpendFilterView.NotSpells => "anything but spells",
         ManaSpendFilterView.ColorlessSpellsOrAnyAbility => "colorless spells and abilities",
+        ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities =>
+            $"{Subtypes(subtypes)} spells, spells with freerunning and abilities of {Subtypes(subtypes)} sources",
+        ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells => $"{Subtypes(subtypes)} spells and spells with freerunning",
+        ManaSpendFilterView.SpellsYouDontOwn => "spells you don't own",
         ManaSpendFilterView.Nothing => "nothing",
         ManaSpendFilterView.NotGenericCosts => "anything but generic costs",
         ManaSpendFilterView.SpellsNotGenericCosts => "the symbols of spells' costs, never generic costs",
@@ -868,6 +883,7 @@ public sealed class CardActions
             (ManaSpendFilterView.MonocoloredGreenSpells, _) => "monocolored green spells",
             // Boseiju, Who Shelters All's and Arena of Glory's, tapped with Piracy: any spell, and what the mana does to some.
             (ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste) => "spells · haste",
+            (ManaSpendFilterView.Spells, ManaSpendEffectView.GainsLastingHaste) => "spells · lasting haste",
             (ManaSpendFilterView.Spells, ManaSpendEffectView.CantBeCountered) => "spells · uncounterable",
             (ManaSpendFilterView.Spells, ManaSpendEffectView.GainsRiot) => "spells · riot",
             (ManaSpendFilterView.Spells, _) => "spells",
@@ -881,9 +897,13 @@ public sealed class CardActions
             (ManaSpendFilterView.KickedSpells, _) => "kicked spells",
             (ManaSpendFilterView.InstantOrSorcerySpellsOrKickedSpells, _) => "instants, sorceries & kicked spells",
             (ManaSpendFilterView.MulticoloredSpells, _) => "multicolored spells",
+            (ManaSpendFilterView.DevoidSpells, _) => "devoid spells",
             (ManaSpendFilterView.PowerUpAbilities, _) => "power-up abilities",
             (ManaSpendFilterView.NotSpells, _) => "not spells",
             (ManaSpendFilterView.ColorlessSpellsOrAnyAbility, _) => "colorless spells & abilities",
+            (ManaSpendFilterView.SubtypeSpellsOrFreerunningSpellsOrAbilities, _) => $"{named} & freerunning spells, {named} abilities",
+            (ManaSpendFilterView.SubtypeSpellsOrFreerunningSpells, _) => $"{named} & freerunning spells",
+            (ManaSpendFilterView.SpellsYouDontOwn, _) => "spells you don't own",
             (ManaSpendFilterView.Nothing, _) => "nothing",
             (ManaSpendFilterView.NotGenericCosts, _) => "not generic costs",
             (ManaSpendFilterView.SpellsNotGenericCosts, _) => "spells, not generic costs",
@@ -891,6 +911,7 @@ public sealed class CardActions
             (ManaSpendFilterView.GainingClassLevels, _) => "Class levels",
             (ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels, _) => "instants, sorceries & Class levels",
             (_, ManaSpendEffectView.GainsHaste) => "haste",
+            (_, ManaSpendEffectView.GainsLastingHaste) => "lasting haste",
             (_, ManaSpendEffectView.CantBeCountered) => "uncounterable",
             (_, ManaSpendEffectView.GainsRiot) => "riot",
             _ => "restricted",

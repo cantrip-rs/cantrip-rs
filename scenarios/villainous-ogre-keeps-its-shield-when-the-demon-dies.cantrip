@@ -1,0 +1,57 @@
+# With Universal Automaton, a Demon, Bot1 may regenerate Villainous Ogre for {B} (CR 613.1f), not for blue mana. The shield is made in
+# response to Shock. Bot2 then kills the Automaton: the Ogre has lost the ability, but the shield stays (CR 701.19a) and saves it. The third
+# Shock destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Villainous Ogre
+Mox Ruby
+Universal Automaton
+Mox Sapphire
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Villainous Ogre.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Villainous Ogre.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Villainous Ogre)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Villainous Ogre.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Universal Automaton)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Villainous Ogre.Activate
+Bot1.Pass
+? Bot1.Battlefield.Villainous Ogre.Tapped = true
+? Bot1.Battlefield.Villainous Ogre.Damage = 0
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Villainous Ogre)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Villainous Ogre = (absent)

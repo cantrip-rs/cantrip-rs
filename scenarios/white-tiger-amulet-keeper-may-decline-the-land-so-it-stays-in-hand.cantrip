@@ -1,0 +1,53 @@
+# White Tiger, Amulet Keeper: the graveyard ability's land entry is optional. Same setup as the draw scenario; Bot1 declines the
+# put, so the Forest stays in hand, the drawn card is kept, and the Tiger is still exiled as a cost.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+White Tiger, Amulet Keeper
+Forest
+Island
+Island x19
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.White Tiger, Amulet Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.White Tiger, Amulet Keeper)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.White Tiger, Amulet Keeper.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Choose()
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Forest = (absent)
+? Bot1.LandsPlayed = 0
+
+[Expect]
+Exile = White Tiger, Amulet Keeper
+

@@ -43,7 +43,7 @@ pub(crate) fn enter_blocking(cx: &mut Cx, entered: &[(ObjectId, Option<ObjectId>
         blockers.push(blocker);
         for attacker in group {
             blocks.push(Block { blocker, attacker, first_strike: false });
-            events.push(Event::EnteredBlocking { blocker, attacker });
+            events.push(Event::EnteredBlocking { blocker, attacker, blocker_was: InBlock::of(&chars) });
             let a = attackers.iter_mut().find(|a| a.id == attacker).unwrap();
             if !a.blocked {
                 a.blocked = true;
@@ -54,6 +54,11 @@ pub(crate) fn enter_blocking(cx: &mut Cx, entered: &[(ObjectId, Option<ObjectId>
     if attackers != cx.s().attackers { cx.st().set_attackers(attackers); }
     if blocks != cx.s().blocks { cx.st().set_blocks(blocks); }
     if blockers != cx.s().blockers { cx.st().set_blockers(blockers); }
+}
+
+/// The event of `blocker` blocking `attacker` (CR 509.1g), with what each is as it is made.
+pub(crate) fn block_event(cx: &Cx, blocker: ObjectId, attacker: ObjectId, declared: bool) -> Event {
+    Event::Blocks { blocker, attacker, declared, blocker_was: InBlock::of(&cx.chars(blocker)), attacker_was: InBlock::of(&cx.chars(attacker)) }
 }
 
 pub(crate) fn change_blocks(cx: &mut Cx, removed: &[ObjectId], ending: &[(ObjectId, ObjectId)], starting: &[(ObjectId, ObjectId)]) {
@@ -85,7 +90,7 @@ pub(crate) fn change_blocks(cx: &mut Cx, removed: &[ObjectId], ending: &[(Object
             // An end/add pair is unchanged unless the creature actually left combat. Jarkeld preserves a shared
             // blocker; Sorrow's Path removes and reassigns it, producing fresh blocking events.
             if removed.contains(&blocker) || !before.iter().any(|b| b.blocker == blocker && b.attacker == attacker) {
-                events.push(Event::Blocks { blocker, attacker, declared: first });
+                events.push(block_event(cx, blocker, attacker, first));
             }
             let a = attackers.iter_mut().find(|a| a.id == attacker).unwrap();
             if !a.blocked {

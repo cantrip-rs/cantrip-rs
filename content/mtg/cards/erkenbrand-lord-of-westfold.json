@@ -1,0 +1,8 @@
+{
+  "name": "Erkenbrand, Lord of Westfold",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever Erkenbrand or another Human you control enters, creatures you control get +1/+0 until end of turn."
+}

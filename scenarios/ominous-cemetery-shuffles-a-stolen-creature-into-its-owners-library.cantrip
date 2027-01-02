@@ -1,0 +1,57 @@
+# "Target creature's owner shuffles it into their library" (CR 108.3): Bot1 controls Bot2's Memnite through Act of Treason and targets it. The Memnite goes
+# into Bot2's library (19 cards, then 20), and Bot2 shuffles, not Bot1. The exiled card is Ominous Cemetery.
+
+[Bot1 Deck]
+Ominous Cemetery
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Act of Treason
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Ominous Cemetery.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Library.Count = 19
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ominous Cemetery.Activate(Ability: Exile this land; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot2.Library.Count = 20
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Exile = Ominous Cemetery

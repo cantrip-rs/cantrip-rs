@@ -1,0 +1,55 @@
+# On Bot2's turn Bot1 can't cast Memnite. After Ride the Avalanche it can cast Grizzly Bears as though it had flash (CR
+# 702.8a), and that spell's mana value, 2, is put on Memnite in counters. Bot2's Ornithopter triggered nothing, and
+# Bot1's next spell, the second Memnite, has no flash.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Ride the Avalanche
+Grizzly Bears
+Memnite x2
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ride the Avalanche.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Memnite.Cast
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand = Memnite

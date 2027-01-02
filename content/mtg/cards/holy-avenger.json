@@ -1,0 +1,6 @@
+{
+  "name": "Holy Avenger",
+  "manaCost": "{2}{W}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature has double strike.\nWhenever equipped creature deals combat damage, you may put an Aura card from your hand onto the battlefield attached to it.\nEquip {2}{W}"
+}

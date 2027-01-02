@@ -1,0 +1,42 @@
+# Illusory Ambusher on the battlefield is not dealt damage when Bot2's Bolt goes to Bot1 itself: the trigger is for the creature
+# being dealt damage, so Bot1 draws nothing. Bot1 goes to 17, the Ambusher stays, and the library keeps its three Islands.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Illusory Ambusher
+Island x7
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Swamp x5
+Swamp x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Illusory Ambusher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Battlefield = Illusory Ambusher; Island
+Bot1.Library.Count = 3
+Bot1.Hand.Count = 3

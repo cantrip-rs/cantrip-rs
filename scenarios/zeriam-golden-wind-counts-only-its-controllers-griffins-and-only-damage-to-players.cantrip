@@ -1,0 +1,47 @@
+# Zeriam, Golden Wind: "a Griffin you control ... to a player". Bot2's own Assault Griffin
+# hits Bot1 on turn 4 and makes nothing, and on turn 5 Zeriam's damage goes to the Birds of Paradise that blocks it, so no token enters.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Zeriam, Golden Wind
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Gleemox
+Assault Griffin
+Birds of Paradise
+Gleemox
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Zeriam, Golden Wind.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Assault Griffin.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Birds of Paradise.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Assault Griffin > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+? Bot1.Battlefield.Count = 2
+[T5 Bot1.Main1]
+Bot1.Attack(Zeriam, Golden Wind > Bot2)
+Bot2.Block(Birds of Paradise > Zeriam, Golden Wind)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Zeriam, Golden Wind.Keywords = Flying
+Bot2.Life = 20
+Bot2.Graveyard = Birds of Paradise; Black Lotus
+Bot1.Battlefield.Count = 2

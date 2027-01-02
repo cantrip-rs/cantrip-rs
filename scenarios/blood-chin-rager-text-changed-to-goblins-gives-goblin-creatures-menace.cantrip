@@ -1,0 +1,54 @@
+# Artificial Evolution turns Blood-Chin Rager's "Warrior" into "Goblin" (CR 612.2): Mons's Goblin Raiders gains menace and the
+# Warrior Rushblade Commander (which is no Goblin) does not. Rager, now a Goblin
+# and no Warrior, loses the Commander's haste with it.
+[Bot1 Deck]
+Blood-Chin Rager
+Rushblade Commander
+Mons's Goblin Raiders
+Artificial Evolution
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood-Chin Rager.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rushblade Commander.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Blood-Chin Rager)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Blood-Chin Rager > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mons's Goblin Raiders.Keywords = Menace
+Bot1.Battlefield.Rushblade Commander.Keywords = Haste
+Bot1.Battlefield.Blood-Chin Rager.Keywords = Menace

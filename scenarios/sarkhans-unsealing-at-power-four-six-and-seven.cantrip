@@ -1,0 +1,100 @@
+# The limits exactly: power 4 (Serra Angel) and 6 (Craw Wurm) trigger the first ability alone, 7 (Scaled Wurm) the second alone, whose
+# damage Bot2's planeswalker takes too and nothing of Bot1's does.
+[Variant]
+Bot1: hand 14; maximum 20
+
+[Bot1 Deck]
+Sarkhan's Unsealing
+Serra Angel
+Craw Wurm
+Scaled Wurm
+Mox Ruby
+Black Lotus x8
+Mountain x20
+
+[Bot2 Deck]
+Jace, the Mind Sculptor
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sarkhan's Unsealing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Hand.Serra Angel.Cast
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Hand.Craw Wurm.Cast
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Hand.Scaled Wurm.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 8
+Bot2.Battlefield.Jace, the Mind Sculptor = (absent)
+Bot1.Life = 20
+Bot1.Battlefield.Serra Angel.Damage = 0

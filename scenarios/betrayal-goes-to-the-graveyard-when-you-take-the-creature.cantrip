@@ -1,0 +1,39 @@
+# "Enchant creature an opponent controls": Bot1 takes the enchanted Memnite with Act of Treason, Memnite is no longer an opponent's and
+# Betrayal goes to the graveyard (CR 303.4c). No card is drawn: 7 - 6 cards + the turn 3 draw = 2.
+
+[Bot1 Deck]
+Mox Sapphire
+Gleemox x3
+Betrayal
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Betrayal.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Betrayal.AttachedTo = Memnite
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Betrayal; Act of Treason
+Bot1.Hand.Count = 2

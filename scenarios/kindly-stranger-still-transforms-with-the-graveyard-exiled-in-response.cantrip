@@ -1,0 +1,52 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). The four card
+# types are asked only as Kindly Stranger's ability is activated (CR 602.5b, the ruling): Bot2 exiles the graveyard with
+# Tormod's Crypt in response, and it transforms all the same. Bot1 declines to destroy the target, Memnite, which stays.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x4
+Mox Jet
+Mox Pearl
+Mox Ruby
+Kindly Stranger
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x7
+Tormod's Crypt
+Memnite
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kindly Stranger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Kindly Stranger.Activate
+? Stack.Count = 1
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Demon-Possessed Witch.Power = 4
+Bot2.Battlefield = Memnite
+Bot1.Graveyard.Count = 0

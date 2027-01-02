@@ -1,0 +1,11 @@
+{
+  "name": "Malanthrope",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Tyranid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nScavenge the Dead — When this creature enters, exile target player's graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way.",
+  "keywords": [
+    "Flying"
+  ]
+}

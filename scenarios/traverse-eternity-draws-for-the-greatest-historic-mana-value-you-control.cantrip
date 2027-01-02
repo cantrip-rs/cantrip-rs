@@ -1,0 +1,39 @@
+# Traverse Eternity ({2}{U}{U}): Bot1 has Mox Sapphire and Mox Jet (artifacts, mana value 0, historic) and Sol Ring (artifact,
+# mana value 1). The greatest historic mana value it controls is 1, so Traverse Eternity draws one card: the hand is 3 cards
+# after the draw. Sol Ring is cast on turn 1 with Mox Jet's black mana.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Sol Ring
+Traverse Eternity
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Traverse Eternity.Cast
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 3
+Bot1.Battlefield = Island; Island; Mox Sapphire; Mox Jet; Sol Ring

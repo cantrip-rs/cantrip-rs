@@ -1,0 +1,47 @@
+# Spiritual Focus, "you gain 2 life and you may draw a card": the same Hostile Investigator discard as the accepted case, but Bot1
+# declines the optional draw. Bot1 still gains 2 life (22); the hand is Island x3 with nothing drawn.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Spiritual Focus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Hostile Investigator
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Spiritual Focus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hostile Investigator.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Hand.Count = 3

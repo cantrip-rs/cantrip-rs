@@ -1,0 +1,50 @@
+# Rust Elemental: at Bot1's upkeep it must sacrifice another artifact (the ruling), never itself, and Bot2's Mox is not one of
+# Bot1's. Turn 3 Bot1 chooses between two Moxen, turn 5 the last is taken, and on turn 7 there is none: the Elemental becomes
+# tapped and Bot1 loses 4 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Rust Elemental
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rust Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rust Elemental.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Rust Elemental)
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+? Bot1.Battlefield.Mox Ruby = (absent)
+? Bot1.Battlefield.Rust Elemental.Tapped = false
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mox Jet = (absent)
+? Bot1.Life = 20
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Rust Elemental.Tapped = true
+Bot2.Battlefield.Mox Pearl.Tapped = false
+Bot1.Graveyard.Count = 3

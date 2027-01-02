@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 /// "Until end of turn, creatures you control gain 'Whenever this creature deals damage, you gain that much life.'" (CR 611.2c,
 /// 613.1f): each creature you control as the spell resolves gets the card's own delayed ability in layer 6. The gain is the
-/// damage that creature dealt, frozen by `.damage_amount()`, and `.sums_per_subject()` adds up the damage it deals at once.
+/// damage that creature dealt, frozen by `.damage_amount()`, all it deals at once added up.
 fn grant_lifegain(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
     let this = g.card_id(&CARD);
@@ -32,11 +32,10 @@ pub static CARD: CardDef = CardDef {
     optional_cost: Some(entwine::cost(cost("{1}{W}"))),
     labels: &["Cast without entwine (choose one)", "Entwine {1}{W} (choose both)"],
     delayed: &[triggered(
-        when(EventMask::DAMAGE, triggers::this_deals_damage),
+        triggers::THIS_DEALS_DAMAGE,
         effects::gain_matched_damage_life,
         "Whenever this creature deals damage, you gain that much life.",
     )
-    .damage_amount()
-    .sums_per_subject()],
+    .damage_amount()],
     ..oracle::STIR_THE_PRIDE
 };

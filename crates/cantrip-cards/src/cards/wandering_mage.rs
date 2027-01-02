@@ -1,13 +1,6 @@
-use cantrip_api::pay::{chosen, PayParts, PayRule};
 use cantrip_api::*;
-use cantrip_mechanics::{prevention, targets};
+use cantrip_mechanics::{counters, prevention, targets};
 use cantrip_oracle as oracle;
-
-/// "Put a -1/-1 counter on a creature you control" (CR 118.3): `chosen::BLIGHT`'s payment under its own words. It is not blighting,
-/// which is a keyword action this card's text does not use (CR 701.68a), so nothing that asks how much a cost blights counts it.
-static PUT_A_COUNTER: PayRule = PayRule { words: |_, _| "Put a -1/-1 counter on a creature you control".into(), ..chosen::BLIGHT };
-
-const PUT_ONE: Cost = Cost { parts: PayParts::one_of(&PUT_A_COUNTER, 1, CounterKind::MinusOne), ..Cost::NONE };
 
 /// "Target Cleric or Wizard creature" (CR 115.1): by either creature type as this card's words name it now (CR 612.2).
 fn cleric_or_wizard_creature(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -28,7 +21,7 @@ pub static CARD: CardDef = CardDef {
         ability(cost("{U}"), shield::<1, 1>, "{U}: Prevent the next 1 damage that would be dealt to target Cleric or Wizard creature this turn.")
             .targets(&[target(cleric_or_wizard_creature)]),
         ability(
-            cost("{B}").and(PUT_ONE),
+            cost("{B}").and(counters::PUT_A_MINUS_ONE_ON_A_CREATURE_YOU_CONTROL),
             shield::<2, 2>,
             "{B}, Put a -1/-1 counter on a creature you control: Prevent the next 2 damage that would be dealt to target player or planeswalker this turn.",
         )

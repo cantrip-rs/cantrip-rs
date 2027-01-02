@@ -1,0 +1,52 @@
+# At Bot1's upkeep it chooses one nonland permanent it controls and two Bot2 controls: no land, and never a third of Bot2's. Of the three
+# targets the second one falls (the die shows 2), Bot2's Memnite, and the others stay (CR 701.8a).
+
+[Dice]
+2
+
+[Bot1 Deck]
+Gleemox x6
+Capricious Efreet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Capricious Efreet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Target(Memnite)
+Bot1.Target(Capricious Efreet)
+! Bot1.Target(Bot2.Battlefield.Island)
+! Bot1.Target(Memnite; Ornithopter; Bot2.Battlefield.Gleemox)
+Bot1.Target(Memnite; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Memnite
+? Bot1.Graveyard =
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Gleemox; Island; Ornithopter
+Bot1.Battlefield.Capricious Efreet.Power = 6

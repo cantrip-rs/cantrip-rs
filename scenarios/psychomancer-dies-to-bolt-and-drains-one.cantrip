@@ -1,0 +1,43 @@
+# Psychomancer: "this creature ... is put into a graveyard from the battlefield" (CR 700.7): Psychomancer itself counts. Turn 1 Bot1 casts
+# Psychomancer (Island and Mox Jet), then Lightning Bolt on its own Psychomancer (Mox Ruby for R). The Bolt kills it: its trigger makes Bot2
+# lose 1 (20 to 19) and Bot1 gain 1 (20 to 21).
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Jet
+Psychomancer
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Psychomancer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 21
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot1.Battlefield.Psychomancer = (absent)

@@ -1,0 +1,83 @@
+# Seeds of Strength with Silverfur Partisan as two of its targets makes one Wolf. One that targets the Partisan, Breakneck
+# Rider (a Werewolf) and Bot2's Partisan makes one for each of Bot1's two, and one for Bot2. An equip ability targeting the
+# Partisan makes none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Silverfur Partisan
+Breakneck Rider
+Seeds of Strength
+Seeds of Strength
+Mox Emerald
+Shuko
+Memnite
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Silverfur Partisan
+Island x20
+
+[Variant]
+Bot1: hand 12; maximum 12
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Silverfur Partisan.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Breakneck Rider.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shuko.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Shuko.Activate(Silverfur Partisan)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seeds of Strength#1.Cast
+Bot1.Target(Silverfur Partisan)
+Bot1.Target(Silverfur Partisan)
+Bot1.Target(Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Silverfur Partisan.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seeds of Strength.Cast
+Bot1.Target(Bot1.Battlefield.Silverfur Partisan)
+Bot1.Target(Breakneck Rider)
+Bot1.Target(Bot2.Battlefield.Silverfur Partisan)
+Bot1.Pass
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wolf Token#3.Power = 2
+Bot1.Battlefield.Wolf Token#4 = (absent)
+Bot2.Battlefield.Wolf Token.Power = 2

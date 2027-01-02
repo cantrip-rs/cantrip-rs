@@ -1,0 +1,38 @@
+# Wolfbriar Elemental, {2}{G}{G} kicked twice with {G} each (CR 702.33c): six mana, paid by two Black Lotuses in green. Its enter
+# trigger makes one 2/2 Wolf for each time it was kicked, two, beside the 4/4 Elemental.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Wolfbriar Elemental
+Island x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wolfbriar Elemental.Cast(Kicked: 2)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Wolfbriar Elemental.Power = 4
+Bot1.Battlefield.Wolfbriar Elemental.Toughness = 4
+Bot1.Battlefield.Wolf Token#1.Power = 2
+Bot1.Battlefield.Wolf Token#1.Toughness = 2
+Bot1.Battlefield.Wolf Token#1.Colors = Green
+Bot1.Battlefield.Wolf Token#2.Power = 2
+Bot1.Battlefield.Wolf Token#2.Toughness = 2
+Bot1.Battlefield.Wolf Token#2.Colors = Green

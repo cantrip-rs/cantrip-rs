@@ -1,0 +1,55 @@
+# Baral and Kari Zev: "If you don't, create First Mate Ragavan, a legendary 2/1 red Monkey Pirate creature token. It gains haste
+# until end of turn." Bot1 declines to cast Night's Whisper; Ragavan attacks at once for 2 (CR 702.10b), and has no haste on
+# turn 4 (CR 514.2). Bot1's second sorcery of turn 3 triggers nothing.
+
+[Bot1 Deck]
+Baral and Kari Zev
+Mox Sapphire
+Mox Ruby
+Mountain
+Divination
+Night's Whisper
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Baral and Kari Zev.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.First Mate Ragavan.Keywords = Haste
+? Bot1.Battlefield.First Mate Ragavan.Token = true
+? Bot1.Battlefield.First Mate Ragavan.Colors = Red
+? Bot1.Battlefield.First Mate Ragavan.Subtypes = Monkey; Pirate
+? Bot1.Battlefield.First Mate Ragavan.Supertypes = Legendary
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Night's Whisper.Cast
+Bot1.Pass
+? Stack.Count = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(First Mate Ragavan > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 18
+Bot1.Battlefield.First Mate Ragavan.Keywords = (absent)
+Bot1.Battlefield.First Mate Ragavan.Power = 2
+Bot1.Battlefield.First Mate Ragavan.Toughness = 1

@@ -10,8 +10,7 @@ pub static CARD: CardDef = CardDef {
             effects::gain_matched_damage_life,
             "Whenever enchanted creature deals damage, you gain that much life.",
         )
-        .damage_amount()
-        .sums_per_subject(),
+        .damage_amount(),
         triggered(triggers::THIS_DIES, effects::return_what_it_became_to_hand, "When this Aura is put into a graveyard from the battlefield, return it to its owner's hand."),
     ],
     ..oracle::SPIRIT_LOOP

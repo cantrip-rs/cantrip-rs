@@ -28,6 +28,15 @@ const REVEAL_FROM_OPENING_HAND: Question = Question::new(
     "Keep it hidden",
 );
 
+/// What a player with a companion their deck allows is asked as a restarted game begins (CR 103.2b, 728.1).
+pub const REVEAL_COMPANION: Question = Question::new(
+    "RevealCompanion",
+    "Reveal {source} as your companion?",
+    "It stays outside the game either way. If you do, everyone sees it, and you may put it into your hand later",
+    "Reveal it",
+    "Don't reveal it",
+);
+
 /// Shuffles a zone with the state's own generator (Fisher-Yates).
 pub fn shuffle(state: &mut GameState, zone: Zone) {
     let mut cards: Vec<ObjectId> = state.zone(zone).to_vec();
@@ -134,6 +143,16 @@ fn empty_pools(s: &mut GameState, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])
     s.drop_spent_mana_riders();
 }
 
+/// Whether some player loses life with the mana they lose as the step ends (`static_rules::lost_mana_costs_life`), asked only where
+/// there is mana to lose.
+fn lost_mana_costs_life(game: &mut Game, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])]) -> bool {
+    if !game.state.apnap().any(|p| game.state.would_lose_mana(p, ends, kept_of(kept, p))) {
+        return false;
+    }
+    let cx = Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    crate::static_rules::lost_mana_costs_life(&cx)
+}
+
 /// The players who choose which of several effects turns the mana they would lose as the step ends into other mana (CR
 /// 616.1), in APNAP order (CR 101.4): those still in the game with more than one such type and some mana to lose.
 fn mana_choosers(s: &GameState, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])], becomes: &[(PlayerId, Mana, ObjectId)]) -> Vec<PlayerId> {
@@ -144,12 +163,12 @@ fn mana_choosers(s: &GameState, ends: ManaLasts, kept: &[(PlayerId, [bool; 6])],
 }
 
 /// Moves the game on to its next step, or its first turn, and puts that step's work on the agenda. Mana empties as the step
-/// ends (CR 500.5); where a player chooses what their lost mana becomes (CR 616.1), that is a frame of its own
-/// (`FrameKind::EmptyMana`, `empty_mana_step`), which then moves the game on.
+/// ends (CR 500.5); where a player chooses what their lost mana becomes, or loses life with it, which effects may replace (CR
+/// 616.1), that is a frame of its own (`FrameKind::EmptyMana`, `empty_mana_step`), which then moves the game on.
 pub fn next_step(game: &mut Game) {
     if game.state.turn.number > 0 {
         let (ends, kept, becomes) = mana_emptying(game);
-        if !mana_choosers(&game.state, ends, &kept, &becomes).is_empty() {
+        if !mana_choosers(&game.state, ends, &kept, &becomes).is_empty() || lost_mana_costs_life(game, ends, &kept) {
             game.state.frame_push(Frame::new(FrameKind::EmptyMana));
             return;
         }
@@ -160,7 +179,9 @@ pub fn next_step(game: &mut Game) {
 
 /// The pools empty as the step ends (CR 500.5), each player who has more than one effect that would turn the mana they lose
 /// into other mana choosing which applies (CR 616.1), in APNAP order (CR 101.4); then the game moves on to the next step.
-/// Every question is asked before any pool empties, so a run replayed with its answers does the same.
+/// Every such question is asked before any pool empties, so a run replayed with its answers does the same. The life lost with the
+/// mana (`static_rules::lost_mana_costs_life`) is one loss of every player's at once (CR 500.5, 119.3), without the stack; what it
+/// triggers and the state-based actions wait for the next time a player would get priority (CR 603.3, 704.3).
 pub(crate) fn empty_mana_step(cx: &mut Cx) -> R<Flow> {
     cx.at_once(empty_mana)
 }
@@ -180,9 +201,14 @@ fn empty_mana(cx: &mut Cx) -> R<Flow> {
             chosen.push((p, mana));
         }
     }
-    empty_pools(cx.st(), ends, &kept, |p| {
-        chosen.iter().find(|&&(q, _)| q == p).map(|&(_, m)| m).or_else(|| crate::static_rules::only_mana_lost_becomes(&becomes, p))
-    });
+    let becomes = |p| chosen.iter().find(|&&(q, _)| q == p).map(|&(_, m)| m).or_else(|| crate::static_rules::only_mana_lost_becomes(&becomes, p));
+    let losses: Vec<(PlayerId, i32)> = if crate::static_rules::lost_mana_costs_life(cx) {
+        cx.s().apnap().filter(|&p| becomes(p).is_none()).map(|p| (p, cx.s().mana_to_lose(p, ends, kept_of(&kept, p)) as i32)).collect()
+    } else {
+        Vec::new()
+    };
+    empty_pools(cx.st(), ends, &kept, becomes);
+    ops::lose_life_together(cx, &losses);
     advance(cx.g);
     Ok(Flow::Done)
 }
@@ -512,8 +538,8 @@ fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
     if s.effects.iter().any(waits) {
         s.effects_retain(|e| !waits(e));
     }
-    // A permission to play cards that lasts until their next turn too (`Expiry::UntilNextTurnOf`).
-    s.permissions_retain(|perm| perm.grant.expiry != Expiry::UntilNextTurnOf(p));
+    // A permission to play cards that lasts until their next turn, or until the end step of it, too.
+    s.permissions_retain(|perm| !matches!(perm.grant.expiry, Expiry::UntilNextTurnOf(q) | Expiry::UntilNextEndStepOf(q) if q == p));
     for at in (0..s.delayed.len()).rev() {
         if s.delayed[at].when.until_next_turn_of() == Some(p)
             || matches!(s.delayed[at].when, DelayedWhen::NextTurnStep { player: q, .. } | DelayedWhen::ThroughNextTurnOf { player: q, .. } if q == p)
@@ -523,17 +549,18 @@ fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
     }
 }
 
-/// The start of the game (CR 103): who goes first, the opening hands, mulligans.
 /// The mulligans of `taken` that count (CR 103.5c): in a multiplayer game the first is free, putting no card on the
-/// bottom and not counting toward the number a player may take. That is the number of cards put on the bottom on keeping.
-pub fn counted_mulligans(s: &GameState, taken: u8) -> u8 {
-    if s.players.len() >= 3 { taken.saturating_sub(1) } else { taken }
+/// bottom and not counting toward the number a player may take. That is how many cards the last of them put on the bottom.
+fn counted_mulligans(s: &GameState, taken: u8) -> u8 {
+    if s.players_at_start() >= 3 { taken.saturating_sub(1) } else { taken }
 }
 
+/// The start of the game (CR 103): who goes first, the opening hands, mulligans.
 pub fn opening(cx: &mut Cx) -> R<Flow> {
     // A scenario's fixed deal has dealt and kept the hands already, and goes straight to the opening-hand actions.
     let dealt = cx.s().seats().all(|p| cx.s().player(p).kept);
-    if !dealt {
+    // Nor is it chosen who starts a restarted game (CR 728.1a, `restart`).
+    if !dealt && !cx.s().restarted() {
         let chooser = cx.s().turn.starting;
         let candidates: Vec<PlayerId> = cx.s().seats().collect();
         if let Answer::Player(first) =
@@ -547,7 +574,7 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
     let order: Vec<PlayerId> = cx.s().apnap().collect();
-    reveal_companions(cx, &order);
+    reveal_companions(cx, &order)?;
     choose_commander_colors(cx, &order)?;
     if !dealt {
         // CR 103.5: each player draws their starting hand size, seven unless a variant says otherwise.
@@ -558,8 +585,8 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
 
-    // The London mulligan (CR 103.5): undecided players decide in turn order, those who mulligan redraw together,
-    // and the round repeats.
+    // The London mulligan (CR 103.5): undecided players declare in turn order, then those who mulligan do so together, and
+    // the round repeats.
     loop {
         // A player who has left decides nothing (CR 800.4a).
         let undecided: Vec<PlayerId> = order.iter().copied().filter(|&p| !cx.s().player(p).kept && !cx.s().player(p).lost).collect();
@@ -568,41 +595,23 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
         let mut redraw = Vec::new();
         for p in undecided {
-            let mulligans = cx.s().player(p).mulligans;
-            // As many counted mulligans as the starting hand size and the player keeps: another would leave an opening
-            // hand of zero cards (CR 103.5; `docs/rules-exceptions.md` RX-6), and they put the whole hand on the bottom as
-            // any keep does.
-            let answer = if counted_mulligans(cx.s(), mulligans) >= cx.s().player(p).starting_hand_size {
+            act_before_declaring(cx, p)?;
+            // A player may mulligan until their opening hand would be zero cards (CR 103.5), as it is once their counted
+            // mulligans are as many as their starting hand size: with no card left in it they keep, and are not asked.
+            let answer = if cx.s().zone(Zone::hand(p)).is_empty() {
                 Some(Answer::No)
             } else {
+                let mulligans = cx.s().player(p).mulligans;
                 cx.ask_rule(p, RequestKind::Mulligan { mulligans })?
             };
             match answer {
                 None => continue,
                 Some(Answer::Yes) => redraw.push(p),
-                Some(_) => {
-                    cx.st().update_player(p, |pl| pl.kept = true);
-                    let bottom = counted_mulligans(cx.s(), mulligans);
-                    if bottom > 0 {
-                        let hand = cx.s().zone(Zone::hand(p)).to_vec();
-                        let answer = cx.ask_rule(
-                            p,
-                            RequestKind::choose_cards(hand[0], Purpose::Discard, hand.clone(), hand, u32::from(bottom), false, ""),
-                        )?;
-                        if let Some(Answer::Cards(bottom)) = answer {
-                            for card in bottom {
-                                let library = Zone::library(p);
-                                let new = ops::move_to(cx, card, library);
-                                // To the bottom, not the top.
-                                cx.st().zone_remove(library, new);
-                                cx.st().zone_push(library, new);
-                            }
-                        }
-                    }
-                }
+                Some(_) => cx.st().update_player(p, |pl| pl.kept = true),
             }
         }
-        for p in redraw {
+        // Every hand of the round is shuffled away and drawn again before any player chooses what goes on the bottom.
+        for &p in &redraw {
             // One who left as a later player was asked has no hand to draw again (CR 800.4a).
             if cx.s().player(p).lost {
                 continue;
@@ -615,6 +624,9 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
                 ops::draw(cx, p);
             }
             cx.st().update_player(p, |pl| pl.mulligans += 1);
+        }
+        for p in redraw {
+            mulligan_to_the_bottom(cx, p)?;
         }
     }
 
@@ -654,6 +666,47 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
     Ok(Flow::Done)
 }
 
+/// CR 103.5b: as `p` would declare whether they will take a mulligan, they may do what a card in their hand lets them "any time
+/// [they] could mulligan", and again with the hand it leaves them; then they declare. Two copies of a card offer the same, so
+/// one that is declined is not followed by the other.
+fn act_before_declaring(cx: &mut Cx, p: PlayerId) -> R<()> {
+    let mut declined: Vec<CardId> = Vec::new();
+    loop {
+        let offered = cx.s().zone(Zone::hand(p)).iter().find_map(|&id| {
+            let card = cx.s().obj(id).card;
+            cx.card(card).mulligan_time.filter(|_| !declined.contains(&card)).map(|action| (id, card, action))
+        });
+        let Some((id, card, action)) = offered else { return Ok(()) };
+        match cx.ask_rule(p, RequestKind::May { source: id, purpose: Purpose::Ask(action.ask) })? {
+            Some(Answer::Yes) => (action.act)(cx, id, p),
+            // Declined, or a player who has left, who does nothing more (CR 800.4a).
+            Some(_) => declined.push(card),
+            None => return Ok(()),
+        }
+    }
+}
+
+/// The end of taking a mulligan (CR 103.5): as many cards of the new hand as `p` has taken counted mulligans go on the bottom of
+/// their library in any order, before they next declare.
+fn mulligan_to_the_bottom(cx: &mut Cx, p: PlayerId) -> R<()> {
+    let hand = cx.s().zone(Zone::hand(p)).to_vec();
+    let count = u32::from(counted_mulligans(cx.s(), cx.s().player(p).mulligans)).min(u32::try_from(hand.len()).unwrap_or(u32::MAX));
+    if count == 0 {
+        return Ok(());
+    }
+    let ask = RequestKind::choose_cards(hand[0], Purpose::Discard, hand.clone(), hand, count, false, "");
+    if let Some(Answer::Cards(bottom)) = cx.ask_rule(p, ask)? {
+        for card in bottom {
+            let library = Zone::library(p);
+            let new = ops::move_to(cx, card, library);
+            // To the bottom, not the top.
+            cx.st().zone_remove(library, new);
+            cx.st().zone_push(library, new);
+        }
+    }
+    Ok(())
+}
+
 /// CR 103.6b: `p` may reveal each card of their opening hand that says so, once each, and what it says happens. The card is shown
 /// to every player and stays in the hand.
 fn reveal_from_opening_hand(cx: &mut Cx, p: PlayerId) -> R<()> {
@@ -675,8 +728,24 @@ fn reveal_from_opening_hand(cx: &mut Cx, p: PlayerId) -> R<()> {
 /// companion they chose as their deck was built, if their starting deck fulfils its condition (`Game::new` judged it as the
 /// deck was dealt). The card stays outside the game, revealed (`Player::companion`). Nothing is asked: the choice was made at
 /// deck building, so no question - or its absence - says anything of a player's sideboard.
-fn reveal_companions(cx: &mut Cx, order: &[PlayerId]) {
+///
+/// As a restarted game begins the choice is made anew (CR 728.1): a card brought into the game before is in the deck now, so another
+/// card's condition may be the one the deck fulfils, or none. Each player with such a card is asked of each until they reveal one,
+/// and only they know that they are asked (`cantrip_host::session`, `asked_in_secret`).
+fn reveal_companions(cx: &mut Cx, order: &[PlayerId]) -> R<()> {
     for &p in order {
+        if cx.s().restarted() && !cx.s().player(p).lost {
+            for card in eligible_companions(cx, p) {
+                match cx.ask_rule(p, RequestKind::May { source: card, purpose: Purpose::Ask(&REVEAL_COMPANION) })? {
+                    Some(Answer::Yes) => {
+                        cx.st().update_player(p, |pl| pl.companion_to_reveal = Some(card));
+                        break;
+                    }
+                    Some(_) => {}
+                    None => break,
+                }
+            }
+        }
         let Some(card) = cx.s().player(p).companion_to_reveal else { continue };
         cx.st().update_player(p, |pl| pl.companion_to_reveal = None);
         // A player who has left reveals nothing (CR 800.4a).
@@ -686,6 +755,7 @@ fn reveal_companions(cx: &mut Cx, order: &[PlayerId]) {
         cx.st().update_player(p, |pl| pl.companion = Some(card));
         cx.record(Event::Revealed { player: p, card });
     }
+    Ok(())
 }
 
 /// The commanders of `player` in the command zone whose color their owner chooses before the game begins (CR 903.4b).
@@ -748,9 +818,11 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
     let active = turn.active;
     if turn.step() != Step::Untap {
         // CR 103.8a skips the first draw STEP, including its triggers and priority, not just its draw action.
-        let first_draw = turn.step() == Step::Draw && turn.number == 1 && active == turn.starting && cx.s().players.len() == 2 && !turn.phase_additional;
+        let first_draw = turn.step() == Step::Draw && turn.number == 1 && active == turn.starting && cx.s().players_at_start() == 2 && !turn.phase_additional;
         // That is the game's rule and no effect: it leaves no choice, and uses up no effect that would skip the step.
-        if first_draw || (matches!(turn.step(), Step::Upkeep | Step::Draw) && skip_step(cx, active, turn.step())?) {
+        // A main phase is one step here, and is skipped whole as a step is (CR 500.11, 505).
+        let skippable = matches!(turn.step(), Step::Upkeep | Step::Draw) || turn.step().is_main();
+        if first_draw || (skippable && skip_step(cx, active, turn.step())?) {
             return Ok(Flow::Done);
         }
         // The first step of a combat phase that is not skipped begins it (CR 507.1, 724.1b): the player is controlled during it
@@ -991,6 +1063,7 @@ fn step_skip(cx: &mut Cx, player: PlayerId, step: Step) -> R<Option<StepSkip>> {
         Step::Draw => Some(SkippedPart::DrawStep),
         // Only a permanent's static ability skips an upkeep step.
         Step::Upkeep => None,
+        _ if step.is_main() => Some(SkippedPart::MainPhase),
         _ if step.phase() == Phase::Combat => Some(SkippedPart::CombatPhase),
         _ => None,
     };
@@ -2051,6 +2124,24 @@ pub(crate) fn maximum_blockers(cx: &Cx, attacker: ObjectId, rule_sources: &[Obje
     most
 }
 
+/// The fewest creatures that may block `attacker` (CR 509.1b): its own menace or "except by three or more creatures"
+/// (`Chars::minimum_blockers`), and each minimum a static ability of a permanent among `rule_sources` sets for it
+/// (`CardDef::blocker_minimums`: Tromokratis's every creature the defending player controls). The restrictions are cumulative: the
+/// greatest holds.
+pub(crate) fn minimum_blockers(cx: &Cx, attacker: ObjectId, rule_sources: &[ObjectId]) -> usize {
+    let mut fewest = cx.chars(attacker).minimum_blockers();
+    let _others = cx.others_text();
+    for &id in rule_sources {
+        let minimums: Vec<_> = cx.cards().texts(cx.s(), cx.s().obj(id)).flat_map(|card| cx.card(card).blocker_minimums.iter().copied()).collect();
+        for minimum in minimums {
+            if let Some(n) = minimum(cx, id, attacker) {
+                fewest = fewest.max(n);
+            }
+        }
+    }
+    fewest
+}
+
 /// How many attackers `blocker` can block (CR 509.1a): one, and what each resolved "can block any number of creatures this
 /// turn" or "an additional creature" on it (`EffectKind::BlockCapacity`) and each static ability of a permanent among
 /// `rule_sources` (`CardDef::block_capacities`, its own among them) adds (`BlockCapacity::total`); `u32::MAX` for any number.
@@ -2096,7 +2187,7 @@ pub(crate) fn block_capacity(cx: &Cx, blocker: ObjectId, rule_sources: &[ObjectI
 
 /// The requirements on a declaration of attackers by `eligible` among `targets` (CR 508.1d), one for each source: each
 /// instance of "attacks each combat if able" it has (printed or gained, `Chars::must_attack`); one for each static ability of a
-/// permanent that says so of it (an Aura's, `static_rules::attack_requirements`); one for each "attacks if able",
+/// permanent that says so of it (an Aura's, or its own that names whom to attack, `static_rules::attack_requirements`); one for each "attacks if able",
 /// "attacks you if able" or "attacks [this permanent] if able" rule about a set that takes it in, and two for each that also says
 /// "attacks a player other than you if able" (`LastingRuleKind`); for each player who goaded it,
 /// two (CR 701.15b-c: attack, and attack a player other than that one), goad being an effect and no ability, which a creature
@@ -2109,7 +2200,7 @@ pub(crate) fn block_capacity(cx: &Cx, blocker: ObjectId, rule_sources: &[ObjectI
 /// ability sets (CR 508.1c); with the most of them any declaration obeys attacking for free, and one that does
 /// (`AttackRules::solve`).
 fn attack_rules(cx: &Cx, eligible: &[ObjectId], targets: &[Target], barred: Vec<(ObjectId, Target)>, costs: &[AttackCost]) -> AttackRules {
-    let (mut required, if_any) = crate::static_rules::attack_requirements(cx, eligible);
+    let (mut required, if_any) = crate::static_rules::attack_requirements(cx, eligible, targets);
     // The static abilities that goad, found once for every creature.
     let goad_sources = crate::static_rules::goad_sources(cx, cx.cards());
     for &id in eligible {
@@ -2280,7 +2371,7 @@ pub(crate) fn block_reassignment_allowed(cx: &Cx, ending: &[(ObjectId, ObjectId)
         groups: crate::static_rules::combat_groups(cx,CombatRole::Blocker,&blockers),
         required: graph.iter().map(|&(b,a)| RequiredBlock {blocker:Some(b),attacker:Some(a), exactly_one: false}).collect(),
         bands: cx.s().attackers.iter().filter(|a| a.band != 0).map(|a| (a.id,a.band)).collect(),
-        limits: changed_attackers.iter().copied().map(|a| (a,count_u32(cx.chars(a).minimum_blockers()),u32::try_from(maximum_blockers(cx,a,&sources)).unwrap_or(u32::MAX))).collect(),
+        limits: changed_attackers.iter().copied().map(|a| (a,count_u32(minimum_blockers(cx,a,&sources)),u32::try_from(maximum_blockers(cx,a,&sources)).unwrap_or(u32::MAX))).collect(),
         capacities: blockers.iter().copied().map(|b| (b,if changed_blockers.contains(&b) {block_capacity(cx,b,&sources)} else {u32::MAX})).collect(),
         ..Default::default()
     };
@@ -2392,7 +2483,7 @@ fn ask_blocks(cx: &mut Cx, defender: PlayerId, taken_back: bool) -> R<Asked> {
         .iter()
         .copied()
         .filter(|&a| {
-            let fewest = cx.chars(a).minimum_blockers();
+            let fewest = minimum_blockers(cx, a, &rule_sources);
             allowed.iter().filter(|p| p.1 == a).count() < fewest || fewest > maximum_blockers(cx, a, &rule_sources)
         })
         .collect();
@@ -2455,7 +2546,7 @@ fn make_blocks(cx: &mut Cx, defender: PlayerId, blocks: Vec<(ObjectId, ObjectId)
             // unqualified "blocks" trigger is once for the whole declaration, not once per attacked creature.
             if list.iter().any(|b: &Block| b.blocker == blocker && b.attacker == attacker) { continue; }
             let first = !list.iter().any(|b: &Block| b.blocker == blocker);
-            events.push(Event::Blocks { blocker, attacker, declared: first });
+            events.push(crate::combat_changes::block_event(cx, blocker, attacker, first));
             list.push(Block { blocker, attacker, first_strike: false });
             if let Some(a) = attackers.iter_mut().find(|a| a.id == attacker) {
                 if !a.blocked {
@@ -2605,7 +2696,7 @@ fn block_rules(cx: &Cx, attackers: &[ObjectId], allowed: &[(ObjectId, ObjectId)]
 fn block_limits(cx: &Cx, attackers: &[ObjectId], allowed: &[(ObjectId, ObjectId)], rule_sources: &[ObjectId]) -> BlockRequirements {
     let limits = attackers
         .iter()
-        .map(|&a| (a, count_u32(cx.chars(a).minimum_blockers()), u32::try_from(maximum_blockers(cx, a, rule_sources)).unwrap_or(u32::MAX)))
+        .map(|&a| (a, count_u32(minimum_blockers(cx, a, rule_sources)), u32::try_from(maximum_blockers(cx, a, rule_sources)).unwrap_or(u32::MAX)))
         .collect();
     // The creatures that can block more than one attacker (CR 509.1a): none without a static ability that limits or widens
     // blocking or a resolved effect that widens it.
@@ -2867,27 +2958,35 @@ fn assigns_as_though_unblocked(cx: &Cx, id: ObjectId) -> bool {
     crate::static_rules::lasting_rules_on(cx, cx.cards(), id, LastingRuleKind::AssignsDamageAsThoughUnblocked).next().is_some()
 }
 
-/// `attackers` as they assign their combat damage: each one whose controller chooses to have it assign as though it weren't
-/// blocked is an unblocked one here, and only here (CR 609.4), so that no division is asked of it and what it attacks is
-/// assigned all of it (CR 510.1b). A choice for each creature, made before any damage is assigned.
-fn attackers_as_they_assign(cx: &mut Cx, attackers: &[Attacker]) -> R<Vec<Attacker>> {
-    let mut assigning = attackers.to_vec();
-    for attacker in &mut assigning {
-        // One a resolved rule says assigns as though it weren't blocked does, with no choice of anyone's.
-        if live(cx.s(), attacker.id) && attacker.blocked && assigns_as_though_unblocked(cx, attacker.id) {
-            attacker.blocked = false;
-            continue;
-        }
-        if live(cx.s(), attacker.id) && may_assign_as_though_unblocked(cx, attacker) {
-            let ask = RequestKind::May { source: attacker.id, purpose: Purpose::Ask(&ASSIGN_AS_THOUGH_UNBLOCKED) };
-            if cx.ask_rule(cx.s().obj(attacker.id).controller, ask)? == Some(Answer::Yes) {
-                attacker.blocked = false;
+/// The player who chooses how `attacker`'s combat damage is assigned: its controller (CR 510.1c), or the defending player where a
+/// creature with banding blocks it (CR 702.22j).
+fn assigner_of(cx: &Cx, attacker: ObjectId) -> PlayerId {
+    let blockers = blockers_of(cx, attacker);
+    let by = if crate::banding::controls_assignment(cx, &blockers) { blockers[0] } else { attacker };
+    cx.s().obj(by).controller
+}
+
+/// Asks the players of `order` up to `player`, those not asked yet (`chose` have been), of each of `attackers` whose combat damage
+/// is theirs to assign (`assigner_of`; the ruling on Tornado Elemental) and that may assign it as though it weren't blocked. Each
+/// one they have do so is an unblocked one here, and only here (CR 609.4), so that no division is asked of it and what it attacks
+/// is assigned all of it (CR 510.1b). A choice for each creature, before that player divides any damage. Whether any was asked.
+fn choose_as_though_unblocked(cx: &mut Cx, attackers: &mut Vec<Attacker>, order: &[PlayerId], chose: &mut usize, player: PlayerId) -> R<bool> {
+    let mut asked = false;
+    while *chose < order.len() && !order[..*chose].contains(&player) {
+        for attacker in attackers.iter_mut() {
+            if live(cx.s(), attacker.id) && may_assign_as_though_unblocked(cx, attacker) && assigner_of(cx, attacker.id) == order[*chose] {
+                asked = true;
+                let ask = RequestKind::May { source: attacker.id, purpose: Purpose::Ask(&ASSIGN_AS_THOUGH_UNBLOCKED) };
+                if cx.ask_rule(order[*chose], ask)? == Some(Answer::Yes) {
+                    attacker.blocked = false;
+                }
             }
         }
+        *chose += 1;
     }
     // A player who left as they were asked took their creatures with them (CR 800.4a).
-    assigning.retain(|a| live(cx.s(), a.id));
-    Ok(assigning)
+    attackers.retain(|a| live(cx.s(), a.id));
+    Ok(asked)
 }
 
 /// The combat damage `attackers` and `blockers` assign (CR 510.1), each player announcing that of their creatures in APNAP order,
@@ -2896,21 +2995,31 @@ fn attackers_as_they_assign(cx: &mut Cx, attackers: &[Attacker]) -> R<Vec<Attack
 /// is dealt with the rest (CR 510.2), though its source has left - to whatever is still there to be dealt it
 /// (`ops::damage_source_order`). Each player knows the divisions announced before theirs (CR 101.4b, `Cx::at_once`).
 fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectId]) -> R<Vec<(ObjectId, Target, u32)>> {
-    let attackers = &attackers_as_they_assign(cx, attackers)?[..];
-    let divisions_now = |cx: &Cx| {
+    let mut attackers = attackers.to_vec();
+    // One a resolved rule says assigns as though it weren't blocked does, with no choice of anyone's.
+    for attacker in &mut attackers {
+        if attacker.blocked && live(cx.s(), attacker.id) && assigns_as_though_unblocked(cx, attacker.id) {
+            attacker.blocked = false;
+        }
+    }
+    let order: Vec<PlayerId> = cx.s().apnap().collect();
+    let mut chose = 0;
+    let active = cx.s().turn.active;
+    choose_as_though_unblocked(cx, &mut attackers, &order, &mut chose, active)?;
+    let divisions_now = |cx: &Cx, attackers: &[Attacker]| {
         let mut divisions = attacker_divisions(cx, attackers);
         divisions.extend(blocker_divisions(cx, blockers));
         divisions
     };
     let mut chosen: Vec<(ObjectId, Option<ObjectId>, u32)> = Vec::new();
-    let mut divisions = divisions_now(cx);
+    let mut divisions = divisions_now(cx, &attackers);
     // The creatures whose division has been announced.
     let mut divided: Vec<ObjectId> = Vec::new();
     // Once somebody has left: the creatures whose damage was assigned before, and that damage.
     let mut announced: Vec<ObjectId> = Vec::new();
     let mut assigned: Vec<(ObjectId, Target, u32)> = Vec::new();
     // What the attackers assign now: what was assigned before somebody left, and the rest as it is divided so far.
-    let attackers_assign = |cx: &Cx, assigned: &[(ObjectId, Target, u32)], announced: &[ObjectId], chosen: &[(ObjectId, Option<ObjectId>, u32)]| {
+    let attackers_assign = |cx: &Cx, attackers: &[Attacker], assigned: &[(ObjectId, Target, u32)], announced: &[ObjectId], chosen: &[(ObjectId, Option<ObjectId>, u32)]| {
         let attacking: Vec<Attacker> = attackers.iter().copied().filter(|a| live(cx.s(), a.id) && !announced.contains(&a.id)).collect();
         let mut all = assigned.to_vec();
         all.extend(combat_assignments(cx, &attacking, &[], chosen));
@@ -2925,22 +3034,30 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
         if cx.conceding_here().next().is_some() {
             // Those before them in that order have announced theirs, with a division or without.
             let before: Vec<PlayerId> = cx.s().apnap().take_while(|&p| p != player).collect();
-            let now = |id: ObjectId| {
-                let by = divisions.iter().find(|(_, d)| d.source == id).map_or(cx.s().obj(id).controller, |&(by, _)| by);
-                live(cx.s(), id) && before.contains(&by) && !announced.contains(&id)
-            };
-            let attacking: Vec<Attacker> = attackers.iter().copied().filter(|a| now(a.id)).collect();
-            let blocking: Vec<ObjectId> = blockers.iter().copied().filter(|&b| now(b)).collect();
+            let now = |id: ObjectId, by: PlayerId| live(cx.s(), id) && before.contains(&by) && !announced.contains(&id);
+            // An attacker whose assigner hasn't been asked yet whether it assigns as though it weren't blocked isn't announced.
+            let asked = &order[..chose];
+            let attacking: Vec<Attacker> = attackers
+                .iter()
+                .copied()
+                .filter(|a| live(cx.s(), a.id) && asked.contains(&assigner_of(cx, a.id)) && now(a.id, assigner_of(cx, a.id)))
+                .collect();
+            let divider = |id: ObjectId| divisions.iter().find(|(_, d)| d.source == id).map_or(cx.s().obj(id).controller, |&(by, _)| by);
+            let blocking: Vec<ObjectId> = blockers.iter().copied().filter(|&b| now(b, divider(b))).collect();
             assigned.extend(combat_assignments(cx, &attacking, &blocking, &chosen));
             announced.extend(attacking.iter().map(|a| a.id).chain(blocking));
             cx.concessions_here();
-            divisions = divisions_now(cx);
+            divisions = divisions_now(cx, &attackers);
             continue;
         }
         if past.is_none() && player != cx.s().turn.active {
-            let theirs = attackers_assign(cx, &assigned, &announced, &chosen);
-            past = Some(past_planeswalkers(cx, attackers, &theirs)?);
-            divisions = divisions_now(cx);
+            let theirs = attackers_assign(cx, &attackers, &assigned, &announced, &chosen);
+            past = Some(past_planeswalkers(cx, &attackers, &theirs)?);
+            divisions = divisions_now(cx, &attackers);
+            continue;
+        }
+        if choose_as_though_unblocked(cx, &mut attackers, &order, &mut chose, player)? {
+            divisions = divisions_now(cx, &attackers);
             continue;
         }
         let mine: Vec<DamageDivision> =
@@ -2966,10 +3083,14 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
     let past = match past {
         Some(past) => past,
         None => {
-            let theirs = attackers_assign(cx, &assigned, &announced, &chosen);
-            past_planeswalkers(cx, attackers, &theirs)?
+            let theirs = attackers_assign(cx, &attackers, &assigned, &announced, &chosen);
+            past_planeswalkers(cx, &attackers, &theirs)?
         }
     };
+    // Those who divide nothing may still have that choice to make.
+    if let Some(&last) = order.last() {
+        choose_as_though_unblocked(cx, &mut attackers, &order, &mut chose, last)?;
+    }
     let attacking: Vec<Attacker> = attackers.iter().copied().filter(|a| live(cx.s(), a.id) && !announced.contains(&a.id)).collect();
     let blocking: Vec<ObjectId> = blockers.iter().copied().filter(|&b| live(cx.s(), b) && !announced.contains(&b)).collect();
     assigned.extend(combat_assignments(cx, &attacking, &blocking, &chosen));
@@ -3390,7 +3511,8 @@ pub(crate) fn cleanup(cx: &mut Cx) -> R<()> {
                     Expiry::EndOfTurn => false,
                     // The turn had no combat phase to end the second at, if it still stands.
                     Expiry::EndOfYourNextTurn | Expiry::EndOfCombatOnYourNextTurn => !(p.player == active && number > p.turn),
-                    Expiry::UntilYourNextEndStep | Expiry::UntilYourNextStep(_) | Expiry::UntilNextTurnOf(_) | Expiry::WhileControls(_) | Expiry::UntilAnotherExiledWith(_) => true,
+                    Expiry::UntilNextEndStepOf(_) | Expiry::UntilYourNextStep(_) | Expiry::UntilNextTurnOf(_) => true,
+                    Expiry::WhileControls(_) | Expiry::WhileOnBattlefield(_) | Expiry::UntilAnotherExiledWith(_) => true,
                 }
         });
     }

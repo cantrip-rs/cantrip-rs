@@ -1,0 +1,69 @@
+# Eelectrocute: any die that shows a 6 will do, a d20 too (the ruling), but it must be your roll and this turn's. On turn 2 Bot2
+# rolls a 6 on Contact Other Plane's d20 and Bot1 may not cast either Eelectrocute from its graveyard. On turn 3 Bot1 rolls a 6 on
+# its own and casts one of them; on turn 4 it may not cast the other.
+
+[Dice]
+6; 6
+
+[Bot1 Deck]
+Eelectrocute
+Eelectrocute
+Mox Ruby
+Black Lotus
+Black Lotus
+Contact Other Plane
+Island
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Contact Other Plane
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eelectrocute.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eelectrocute.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Contact Other Plane.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.DiceRolled = d20: 6
+Bot2.Pass
+! Bot1.Graveyard.Eelectrocute.Cast(Bot2)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Contact Other Plane.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.DiceRolled = d20: 6
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Eelectrocute.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Exile = Eelectrocute
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Graveyard.Eelectrocute.Cast(Bot2)
+
+[Expect]
+Turn = 4
+Bot2.Life = 14
+Exile = Eelectrocute

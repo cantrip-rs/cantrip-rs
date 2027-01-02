@@ -1,0 +1,39 @@
+# Search for Blex: two of the top five go to hand, three to the graveyard, and Bot1 loses 6 life. The life total is no limit on
+# how many are taken (the ruling): with 5 life taking two is allowed and loses the game.
+
+[Bot1 Deck]
+Gleemox x4
+Blex, Vexing Pest
+Grizzly Bears
+Memnite
+Forest
+Swamp
+Island
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Life]
+Bot1: 5
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Blex, Vexing Pest.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp; Mountain | Forest; Island; Plains)
+
+[Expect]
+Bot1.Life = -1
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 4

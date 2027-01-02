@@ -1,0 +1,49 @@
+# At Bot1's end step it chooses Hill Giant in Bot2's graveyard (the instant there is no creature card), then Bot2 chooses Serra
+# Angel over Memnite in Bot1's. Accepted, both return at once, each under its owner's control.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dawnbreak Reclaimer
+Buried Alive
+Mox Sapphire
+Tome Scour
+Serra Angel
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Grizzly Bears
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Serra Angel; Memnite)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dawnbreak Reclaimer.Cast
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Hill Giant)
+Bot2.Choose(Serra Angel)
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot2.Battlefield = Hill Giant
+Bot1.Graveyard.Memnite.Power = 1
+Bot2.Graveyard.Grizzly Bears.Power = 2
+Bot1.Battlefield.Dawnbreak Reclaimer.Keywords = Flying

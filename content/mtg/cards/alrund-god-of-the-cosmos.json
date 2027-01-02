@@ -1,0 +1,19 @@
+{
+  "name": "Alrund, God of the Cosmos",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Creature — God",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Alrund gets +1/+1 for each card in your hand and each foretold card you own in exile.\nAt the beginning of your end step, choose a card type, then reveal the top two cards of your library. Put all cards of the chosen type revealed this way into your hand and the rest on the bottom of your library in any order.",
+  "backFace": {
+    "name": "Hakka, Whispering Raven",
+    "manaCost": "{1}{U}",
+    "type": "Legendary Creature — Bird",
+    "power": 2,
+    "toughness": 3,
+    "oracleText": "Flying\nWhenever Hakka deals combat damage to a player, return it to its owner's hand, then scry 2.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

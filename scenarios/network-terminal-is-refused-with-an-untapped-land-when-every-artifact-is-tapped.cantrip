@@ -1,0 +1,47 @@
+# The other untapped permanents are lands, which are not artifacts: on turn 3 the three Moxen are tapped for mana (their pool pays the Terminal's {1}),
+# so the Terminal has no other untapped artifact to tap. Forest and Mountain are untapped and could pay {1}, but Network Terminal's tap cost refuses them.
+
+[Bot1 Deck]
+Network Terminal
+Mox Pearl
+Mox Ruby
+Mox Jet
+Forest
+Mountain
+Island
+Lightning Bolt
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Network Terminal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Network Terminal.Activate(Ability: {1}; Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Network Terminal.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true

@@ -1,0 +1,62 @@
+# Arthur (4/5, haste) and Memnite attack: of the top six cards Bot1 puts Hill Giant onto the battlefield tapped and attacking (CR 508.4),
+# not Shock, which is no creature card, and no second creature. The three deal 4 + 1 + 3 to Bot2, and at end of combat the Hill Giant
+# returns to Bot1's hand. The five cards left go to the bottom: Bot1 draws the seventh card, Mountain, on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Arthur, Marigold Knight
+Memnite
+Ornithopter
+Forest
+Island x2
+Shock
+Hill Giant
+Island
+Grizzly Bears
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Arthur, Marigold Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Arthur, Marigold Knight > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Library.Count = 28
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand = Forest; Island; Ornithopter
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arthur, Marigold Knight > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shock)
+! Bot1.Choose(Hill Giant; Grizzly Bears)
+Bot1.Choose(Hill Giant)
+? Turn = 3
+? Bot1.Battlefield.Hill Giant.Tapped = true
+? Combat.Attackers = Arthur, Marigold Knight > Bot2; Hill Giant > Bot2; Memnite > Bot2
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant = (absent)
+? Bot1.Library.Count = 26
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 8
+Bot1.Hand = Forest; Hill Giant; Island; Mountain; Ornithopter
+Bot1.Library.Count = 25

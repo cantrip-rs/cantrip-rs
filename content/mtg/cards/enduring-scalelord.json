@@ -1,0 +1,11 @@
+{
+  "name": "Enduring Scalelord",
+  "manaCost": "{4}{G}{W}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever one or more +1/+1 counters are put on another creature you control, you may put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

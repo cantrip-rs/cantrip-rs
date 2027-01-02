@@ -1,0 +1,64 @@
+# Crackling Spellslinger, cast fourth this turn after two Black Lotuses and a Gleemox: the next instant or sorcery spell has storm. Memnite, the fifth spell, isn't one.
+# Shock is copied for each of the five spells before it (CR 702.40a): 12 damage in all. The second Shock has no storm: 2 more.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Crackling Spellslinger
+Memnite
+Shock
+Shock
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crackling Spellslinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target()
+Bot1.Target()
+Bot1.Target()
+Bot1.Target()
+? Stack.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 8
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Life = 6

@@ -61,8 +61,8 @@ pub(crate) fn at_least(mut cost: ManaCost, least: u8) -> ManaCost {
 /// The objects whose static abilities change costs where they are (CR 601.2f, 113.6): the permanents on the battlefield
 /// whose cards have such abilities there, then the objects in the command zone that have them there - an emblem, all of
 /// whose abilities function there (CR 113.6p), or a card (a commander) whose cost changes say they function there (CR
-/// 113.6b: eminence, `CardDef::cost_changes_function_in`). A permanent that was given a cost change as an ability
-/// (`AbilityDef::CostChange`, CR 613.1f) is one of them, whatever its card prints. Found from the board and the command zone, not
+/// 113.6b: eminence, `CardDef::cost_changes_function_in`) - and the spells on the stack whose cost changes say they do. A permanent that was given a cost change as an ability
+/// (`AbilityDef::CostChange`, CR 613.1f) is one of them, whatever its card prints. Found from those zones, not
 /// from the card table (which holds every card), and empty, so unallocated, in nearly every game.
 pub(crate) fn cost_change_sources(cx: &Cx) -> Vec<ObjectId> {
     cost_changers(cx.cards(), cx).collect()
@@ -79,7 +79,11 @@ pub(crate) fn cost_changers<'a>(cards: &'a CardTable, q: &'a dyn Query) -> impl 
         let emblem = cards.is_emblem(obj);
         cards.texts(s, obj).any(|c| cards.command_cost_changes[c.0 as usize] || (emblem && cards.cost_changes[c.0 as usize])) && !q.lost_all_abilities(id)
     });
-    on_battlefield.chain(in_command_zone)
+    // A spell's ability that says it functions on the stack (CR 113.6b), a copy's too (CR 707.10): Kaervek's Torch.
+    let on_stack = s.stack.iter().filter(|i| i.kind == StackKind::Spell).map(|i| i.object).filter(move |&id| {
+        cards.texts(s, s.obj(id)).any(|c| cards.stack_cost_changes[c.0 as usize]) && !q.lost_all_abilities(id)
+    });
+    on_battlefield.chain(in_command_zone).chain(on_stack)
 }
 
 /// Whether `id` has among its abilities a cost change it was given (`AbilityDef::CostChange`, CR 613.1f).
@@ -106,12 +110,12 @@ pub(crate) fn given_cost_changes(cx: &Cx, source: ObjectId, given: bool) -> Vec<
 
 /// The texts of `source`, one `cost_changers` found, whose cost changes, additions and options function where `source` is, each
 /// with its link (`CardTable::texts_linked`): in the command zone those of a card there that says so, or of an emblem (CR 113.6b,
-/// 113.6p); else those that function on the battlefield. None of one that lost its abilities, which is a source for a cost
+/// 113.6p); on the stack those of a spell that says so (CR 113.6b); else those that function on the battlefield. None of one that lost its abilities, which is a source for a cost
 /// change it was given since (CR 613.7): asked only where one could have been (`given`).
 fn cost_change_texts<'a>(cx: &'a Cx, source: ObjectId, given: bool) -> impl Iterator<Item = (CardId, Option<Linked>)> + 'a {
     let obj = cx.s().obj(source);
     let emblem = cx.cards().is_emblem(obj);
-    let zone = if obj.zone.is(ZoneKind::Command) { ZoneKind::Command } else { ZoneKind::Battlefield };
+    let zone = [ZoneKind::Command, ZoneKind::Stack].into_iter().find(|&z| obj.zone.is(z)).unwrap_or(ZoneKind::Battlefield);
     let lost = given && cx.lost_all_abilities(source);
     cx.cards().texts_linked(cx.s(), source).filter(move |&(card, _)| !lost && (emblem || cx.card(card).cost_changes_function_in.contains(zone)))
 }
@@ -194,7 +198,8 @@ pub(super) fn cost_options(cx: &Cx, sources: &[ObjectId], q: &dyn Query, player:
 
 /// Whether casting `card` as `face` looks payable (`looks`) with some of the optional additional costs static abilities let
 /// `player` pay (`cost_options`), each choice of them that `pays` says could be paid judged with what it takes off the total
-/// (`cast_change`). Only the largest choices are judged, since paying more of them never leaves more mana to pay. With more than
+/// (`cast_change`). Only the largest choices are judged, since paying more of them never leaves more mana to pay. One that asks for
+/// any amount of mana (`CostOption::any_number`) only ever adds to the total, so it is left out. With more than
 /// six options it is said to without judging: a guess (`advice::looks_payable`) that may offer too much, never too little, the cast
 /// itself asking about every one.
 pub(crate) fn looks_payable_by_options(cx: &Cx, sources: &[ObjectId], player: PlayerId, card: ObjectId, face: Option<CardId>, pays: &dyn Fn(&Cost) -> bool, looks: &dyn Fn() -> bool) -> bool {
@@ -215,7 +220,8 @@ pub(crate) fn looks_payable_by_options(cx: &Cx, sources: &[ObjectId], player: Pl
         Some(view) => view,
         None => as_face,
     };
-    let options = cost_options(cx, sources, q, player, card);
+    let mut options = cost_options(cx, sources, q, player, card);
+    options.retain(|(_, _, option)| option.any_number.is_none());
     if options.len() > 6 {
         return true;
     }
@@ -260,9 +266,8 @@ pub(crate) struct CastParts {
     /// additional cost and what the permission adds (`WayCosts::extra` is their totals, without the permanents they take).
     pub(crate) way: Cost,
     pub(crate) owed: [Cost; 2],
-    /// The generic mana the permission it is cast by takes off the total (`CastTerms::reduced`), a change of its cost
-    /// (`cast_change`).
-    pub(crate) reduced: u32,
+    /// What the permission it is cast by does to the total (`permission_change`).
+    pub(crate) by_permission: PermissionChange,
     /// The keyword whose cost it is cast for (CR 118.9, `casts_for`).
     pub(crate) kind: Option<WayKind>,
 }
@@ -309,7 +314,7 @@ pub(super) fn cast_parts_by(
         way: cost,
         // A waterbend cost among them is paid with the mana, which `base` has (`Cost::bends`), and no step of its own.
         owed: [def.additional_cost.unwrap_or(Cost::NONE).without_bends(), by.additional.without_bends()],
-        reduced: terms.reduced,
+        by_permission: PermissionChange { less: terms.reduced, rule: terms.cost_change },
         kind: casts_for(whole, option.index, &terms, &by),
     })
 }
@@ -811,7 +816,7 @@ fn deltas_each(
         } else { 0 }
     } else { 0 };
     // What its cast changes itself: the permission it is cast by, the parts of its own cost (`Game::cast_changes`).
-    let of_cast: Vec<CostDelta> =
+    let of_cast: Vec<CastDelta> =
         cx.g.cast_changes.borrow().iter().filter(|&&(of, _)| matches!(costed, Costed::Spell(spell) if spell == of)).map(|&(_, delta)| delta).collect();
     if sources.is_empty() && own.is_empty() && of_way.is_none() && ability_own.is_none() && !lasting && commander_tax == 0 && of_cast.is_empty() {
         return Deltas::NONE;
@@ -891,8 +896,12 @@ fn deltas_each(
     if let Some(change) = of_way {
         add(change(q, id, player, costed, targets));
     }
-    for delta in of_cast {
-        add(delta);
+    for change in of_cast {
+        match change {
+            CastDelta::Of(delta) => add(delta),
+            // Read as the spell's own changes are, with the targets announced, each time a total is worked out (CR 601.2f).
+            CastDelta::Rule(card, index) => add((cx.card(card).lasting_cost_changes[usize::from(index)].change)(q, id, player, costed, targets)),
+        }
     }
     // Asked as the ability it is (CR 607.5).
     if let Some((change, ability, by)) = ability_own {
@@ -1676,6 +1685,17 @@ pub(crate) fn mana_more(cx: &Cx, asker: Asker, paid: Option<CostFor>, cost: &Cos
     each
 }
 
+/// Whether a part of `cost`, that of the ability `asker` is, may take now an object that sets the total the ability divides
+/// (`PayRule::divides`) to something: a total of nothing gives no target its share (CR 601.2d).
+pub(crate) fn can_set_division(cx: &Cx, asker: Asker, cost: &Cost) -> bool {
+    cost.parts.iter().any(|part| {
+        let Some(divides) = part.rule.divides else { return false };
+        let paying = pay::Payment::of(asker, None, &part, &[]);
+        let take = crate::pay::bans::takes(cx, Some(CostFor::Ability), &paying, part.rule);
+        take.rule.among.unwrap_or(take.from).into_iter().any(|c| divides(cx, &paying, &[c]) > 0)
+    })
+}
+
 /// Whether a part of `cost` takes mana of each type off the total (`PayRule::less_mana`).
 pub(crate) fn lessens_mana(cost: &Cost) -> bool {
     cost.parts.lessening().any(|(_, p)| p.rule.less_mana.is_some())
@@ -1699,11 +1719,49 @@ pub(crate) fn as_reduction(cost: ManaCost) -> ManaCost {
     out
 }
 
+/// One of the cost changes the cast of a spell makes itself (`Game::cast_changes`).
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) enum CastDelta {
+    /// This much, whatever is announced.
+    Of(CostDelta),
+    /// What one of a card's `lasting_cost_changes` says of the spell with its targets as announced: "if that spell doesn't
+    /// target a creature you control, it costs {8} more to cast this way" (Mavinda, Students' Advocate, `PlayGrant::cost_change`).
+    Rule(CardId, u8),
+}
+
+/// What the permission a spell is cast by does to its total cost (CR 601.2f): the generic mana it takes off
+/// (`CastTerms::reduced`) and what it says of the spell cast (`CastTerms::cost_change`), each a change of its own.
+#[derive(Clone, Copy)]
+pub(crate) struct PermissionChange {
+    pub(crate) less: u32,
+    pub(crate) rule: Option<(CardId, u8)>,
+}
+
+impl PermissionChange {
+    pub(crate) fn is_none(self) -> bool {
+        self.less == 0 && self.rule.is_none()
+    }
+
+    /// Each of them, as the cast makes it.
+    pub(crate) fn each(self) -> impl Iterator<Item = CastDelta> {
+        let less = (self.less > 0).then(|| CastDelta::Of(CostDelta::less(self.less)));
+        less.into_iter().chain(self.rule.map(|(card, index)| CastDelta::Rule(card, index)))
+    }
+}
+
+/// While the value lives, casting `card` is judged with what the permission it is cast by does to its cost (`cast_change`).
+pub(crate) fn permission_change<'a>(cx: &'a Cx, card: ObjectId, by: PermissionChange) -> CastChange<'a> {
+    let changes = &cx.g.cast_changes;
+    let was = changes.borrow().len();
+    changes.borrow_mut().extend(by.each().map(|change| (card, change)));
+    CastChange { changes, was }
+}
+
 /// While the value lives, casting `card` is judged with `delta` one more of the changes its cast makes itself
-/// (`Game::cast_changes`): the total the cast would come to by that permission (`CastParts::reduced`) or if that were chosen
+/// (`Game::cast_changes`): the total the cast would come to by that permission (`CastParts::by_permission`) or if that were chosen
 /// (`mana_less`; advice, CR 601.2b, 601.2f). One that lives inside another's adds to it, and ends first.
 pub(crate) struct CastChange<'a> {
-    changes: &'a std::cell::RefCell<Vec<(ObjectId, CostDelta)>>,
+    changes: &'a std::cell::RefCell<Vec<(ObjectId, CastDelta)>>,
     was: usize,
 }
 
@@ -1711,7 +1769,7 @@ pub(crate) fn cast_change<'a>(cx: &'a Cx, card: ObjectId, delta: CostDelta) -> C
     let changes = &cx.g.cast_changes;
     let was = changes.borrow().len();
     if delta != CostDelta::NONE {
-        changes.borrow_mut().push((card, delta));
+        changes.borrow_mut().push((card, CastDelta::Of(delta)));
     }
     CastChange { changes, was }
 }

@@ -51,8 +51,11 @@ static BEAR: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// A creature for {G} with devoid (CR 702.114a).
+static DRONE: CardDef = CardDef { name: "Text Box Test Drone", oracle: true, cost: mana("{G}"), keywords: Keywords::NONE, devoid: true, ..BEAR };
+
 fn game() -> (Game, &'static CardTable) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&TRADER, &ELF, &BEAR])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&TRADER, &ELF, &BEAR, &DRONE, &BLUE_TRADER])));
     (Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() }), table)
 }
 
@@ -96,6 +99,25 @@ fn an_exchange_moves_the_rules_text_alone_and_is_undone() {
     cx.st().rollback(mark);
     assert_eq!(seen(cx, elf), (ELF.name, ELF.name, Some(5), Some(5)));
     assert!(cx.chars(elf).keywords.has(Keyword::Flying));
+}
+
+static BLUE_TRADER: CardDef = CardDef { name: "Text Box Test Blue Trader", oracle: true, cost: mana("{U}"), ..TRADER };
+
+/// Devoid is of the text box (CR 702.114a, 612.5): the creature that gets it is colorless, and the one that gave it has its mana cost's
+/// color. A copy whose colors an exception says has no devoid to give (CR 707.9d), and keeps those colors.
+#[test]
+fn devoid_goes_with_the_text_box() {
+    let (green, red) = (ColorSet::of(Color::Green), ColorSet::of(Color::Red));
+    let colors = |cx: &Cx, id| (cx.chars(id).colors, cx.chars(id).has(Keyword::Devoid));
+    let (mut game, table) = game();
+    let cx = &mut cx(&mut game);
+    let drone = token(cx, &DRONE);
+    assert_eq!(colors(cx, drone), (ColorSet::NONE, true));
+    let trader = token(cx, &BLUE_TRADER);
+    assert_eq!((colors(cx, trader), colors(cx, drone)), ((ColorSet::NONE, true), (green, false)));
+    let painted = tokens(cx, Copiable::of(table.id_of(&DRONE)).colored(red), 1)[0];
+    let trader = token(cx, &BLUE_TRADER);
+    assert_eq!((colors(cx, trader), colors(cx, painted)), ((ColorSet::of(Color::Blue), false), (red, false)));
 }
 
 /// CR 612.1, 612.2, 613.7: a text changed before the exchange goes as it was changed; a change made to the creature that gave it doesn't

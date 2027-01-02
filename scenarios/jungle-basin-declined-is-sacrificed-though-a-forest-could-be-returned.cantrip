@@ -1,0 +1,22 @@
+# Returning a Forest is a payment that may be declined (CR 118.12): with an untapped Forest Bot1 declines, so Jungle
+# Basin is sacrificed and the Forest stays.
+
+[Bot1 Deck]
+Forest
+Jungle Basin
+Mountain x18
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Jungle Basin.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Forest
+Bot1.Graveyard = Jungle Basin

@@ -1,0 +1,60 @@
+# "Exile the top card of each of those opponents' libraries. You may play those cards this turn, and you may spend mana as though it were mana
+# of any color to cast those spells." Breeches hits Bot2 and Cloud Pirates Bot3: one trigger exiles both top cards. Bot1 casts Memnite, and
+# Lightning Bolt with the blue mana of its Island.
+
+[Bot1 Deck]
+Gleemox x5
+Breeches, Brazen Plunderer
+Cloud Pirates
+Island x25
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x8
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Breeches, Brazen Plunderer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Cloud Pirates.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot1.Attackers]
+Bot1.Attack(Breeches, Brazen Plunderer > Bot2; Cloud Pirates > Bot3)
+[T4 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Exile = Lightning Bolt; Memnite
+[T4 Bot1.Main2]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 17
+Bot3.Life = 16

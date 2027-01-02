@@ -1,0 +1,8 @@
+{
+  "name": "Archetype of Aggression",
+  "manaCost": "{1}{R}{R}",
+  "type": "Enchantment Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Creatures you control have trample.\nCreatures your opponents control lose trample and can't have or gain trample."
+}

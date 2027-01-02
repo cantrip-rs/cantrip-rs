@@ -1218,7 +1218,7 @@ static RULES: CardDef = CardDef {
     activation_rules: &[|q, me, _, _, _| hear(q, me.source, "activation", true)],
     cost_changes: &[|q, source, _, _, _| hear(q, source, "cost change", CostDelta::NONE)],
     cost_additions: &[|q, source, _, _| hear(q, source, "cost addition", None)],
-    cost_options: &[CostOption { applies: |q, source, _, _| hear(q, source, "cost option", false), cost: Cost::NONE, change: CostDelta::NONE }],
+    cost_options: &[CostOption { applies: |q, source, _, _| hear(q, source, "cost option", false), cost: Cost::NONE, change: CostDelta::NONE, any_number: None }],
     grants_pay_with: &[|q, source, _, _| hear(q, source, "pay with", PayWith::NONE)],
     ability_alternatives: &[|q, me, _, _, _| hear(q, me.source, "ability alternative", None)],
     spend_any_mana: &[|q, me, _| hear(q, me.source, "spend any", AnyMana::No)],
@@ -1237,6 +1237,7 @@ static RULES: CardDef = CardDef {
     }],
     exile_casts: &[ExileCast { allows: |q, me, _, _| hear(q, me.source, "exile cast", false), from: ZoneKind::Exile, lands: true, ..cantrip_mechanics::cast_from_your_graveyard::PERMISSION }],
     granted_miracles: &[GrantedMiracle { text: "", has: |q, me, _| hear(q, me.source, "miracle", false), cost: |_, _| None, less: 0 }],
+    granted_madness: &[GrantedMadness { text: "", has: |q, me, _| hear(q, me.source, "madness", false), cost: |_, _| None }],
     play_rules: &[
         PlayRule::LibraryTop,
         PlayRule::LibraryTopSpells(|q, me, _| hear(q, me.source, "library top", false), None),
@@ -1251,6 +1252,9 @@ static RULES: CardDef = CardDef {
     additional_blocks: &[|q, source, _| hear(q, source, "additional blocks", 0)],
     block_capacities: &[|q, source, _| hear(q, source, "block capacity", None)],
     blocker_limits: &[|q, source, _| hear(q, source, "blocker limit", None)],
+    blocker_minimums: &[|q, source, _| hear(q, source, "blocker minimum", None)],
+    counter_removal_bans: &[|q, me, _, _, _| hear(q, me.source, "counter removal", false)],
+    any_player_actions: &[AnyPlayerAction { ability: 0, offered: |q, me, _| hear(q, me.source, "any player's action", false) }],
     block_requirements: &[|q, source, _, _| hear(q, source, "block requirement", false)],
     blocks_each_combat: &[|q, source, _| hear(q, source, "blocks each combat", false)],
     must_be_blocked: &[|q, source, _| hear(q, source, "must be blocked", false)],
@@ -1260,6 +1264,7 @@ static RULES: CardDef = CardDef {
     attack_requirements: &[|q, me, _| hear(q, me.source, "attack requirement", false)],
     attack_demands: &[|q, me, _, _| hear(q, me.source, "attack demand", false)],
     attack_requirements_if_any: &[|q, me, _| hear(q, me.source, "attack requirement if any", false)],
+    attack_requirements_on_players: &[|q, me, _, _| hear(q, me.source, "attack requirement on players", false)],
     attack_costs: &[|q, me, _, _| hear(q, me.source, "attack cost", None)],
     attack_cost_rules: &[AttackPayment { applies: |q, me, _, _| hear(q, me.source, "attack sacrifice", false), cost: sacrifice(1, a_goblin), grouped: false, one: "", many: "" }],
     attack_limits: &[|q, me, _| hear(q, me.source, "attack limit", None)],
@@ -1270,6 +1275,7 @@ static RULES: CardDef = CardDef {
     wither_damage: &[|q, me| hear(q, me.source, "wither damage", false)],
     unredirectable_damage: &[|q, me, _, _, _| hear(q, me.source, "unredirectable", false)],
     uncounterable_abilities: &[|q, me, _| hear(q, me.source, "uncounterable", false)],
+    uncounterable_spells: &[|q, me, _| hear(q, me.source, "uncounterable spell", false)],
     uncounterable_if: &[|q, me| hear(q, me.source, "uncounterable itself", false)],
     mana_kept: &[|q, me, _, _| hear(q, me.source, "mana kept", false)],
     mana_lost_becomes: &[|q, me, _| hear(q, me.source, "mana becomes", None)],
@@ -1278,6 +1284,7 @@ static RULES: CardDef = CardDef {
     cant_draw: &[|q, me, _, _| hear(q, me.source, "draw", false)],
     cant_venture: &[|q, me, _| hear(q, me.source, "venture", false)],
     sacrifice_bans: &[|q, me, _| hear(q, me.source, "sacrifice", false)],
+    triggered_cause_bans: &[|q, me, _, _| hear(q, me.source, "triggered cause", false)],
     regeneration_bans: &[|q, me, _| hear(q, me.source, "regeneration", false)],
     damage_by_toughness: &[|q, me, _| hear(q, me.source, "damage by toughness", false)],
     lethal_by_power: &[|q, me, _| hear(q, me.source, "lethal by power", false)],
@@ -1369,21 +1376,23 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         // What besides mana may pay for a spell (CR 702.51a), which a cast's payment asks: no offer judges it.
         let grantors = crate::cast::payable::pay_with_grantors(cx);
         crate::cast::payable::pay_with(cx, &grantors, YOU, big, &BIG, None);
-        rules::spend_as_though(cx, &[rules::RuleText::of(cx, source, cx.cards().id_of(&RULES), None)], &SpendingAsked { player: YOU, source: None, purpose: SpendingFor::Other }, [0; 6]);
+        rules::spend_as_though(cx, &[rules::RuleText::of(cx, source, cx.cards().id_of(&RULES), None)], &SpendingAsked { player: YOU, source: None, purpose: SpendingFor::Other }, rules::AS_ITSELF);
         rules::symbol_life(cx, YOU);
         rules::symbol_life_sources(cx, YOU);
         rules::grants_flash(cx, &rules::flash_granters(cx), YOU, big);
         rules::activates_as_though_haste(cx, YOU, creature);
         rules::instant_activation(cx, YOU, source, 0);
         rules::miracles(cx, cards, big);
+        rules::madness(cx, cards, big);
         crate::turn::can_block(cx, creature, walker, &[source]);
         crate::turn::can_block(cx, creature, flyer, &[source]);
         crate::turn::maximum_blockers(cx, creature, &[source]);
+        crate::turn::minimum_blockers(cx, creature, &[source]);
         crate::turn::block_capacity(cx, creature, &[source]);
         rules::block_requirements(cx, &[(creature, creature)]);
         rules::block_costs(cx, &[(creature, creature)]);
         rules::attacks_barred(cx, cards, &[creature], &[opponent]);
-        rules::attack_requirements(cx, &[creature]);
+        rules::attack_requirements(cx, &[creature], &[opponent]);
         rules::attack_demands(cx, YOU, &[opponent]);
         rules::attack_costs(cx, &[creature], &[opponent]);
         rules::attack_sacrifices(cx, &[creature], &[opponent]);
@@ -1394,6 +1403,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::damage_cant_be_prevented(cx, creature, opponent, false);
         rules::damage_cant_be_redirected(cx, creature, opponent, false);
         rules::ability_cant_be_countered(cx, &item);
+        rules::spell_cant_be_countered(cx, creature);
         rules::mana_kept(cx);
         rules::mana_lost_becomes(cx);
         rules::damage_as_though_wither(cx, cards);
@@ -1403,6 +1413,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::cant_venture(cx, cards, YOU);
         rules::cant_be_sacrificed(cx, cards, creature);
         rules::cant_be_regenerated(cx, cards, creature);
+        rules::counter_removal_banned(cx, cards, creature, CounterKind::Stun);
         rules::combat_damage_of(cx, creature);
         rules::lethal_damage_to(cx, creature, &cx.chars(creature));
         rules::tapped_power(cx, source, 1, creature);
@@ -1426,7 +1437,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 74, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 80, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.

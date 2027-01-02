@@ -1,0 +1,48 @@
+# Mister Gutsy ({2}, 1/1): on turn 1 Bot1 casts Mister Gutsy, then Mox Sapphire and Mox Pearl. Those are artifact spells, not Aura or
+# Equipment spells, so Mister Gutsy gets no counter and stays 1/1 (CR 603.2, 601.2i). On turn 2 Bot2 Bolts it; with no counters on it
+# when it dies, X is zero and no Junk token is created (CR 111.1, 608.2h).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mister Gutsy
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mister Gutsy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mister Gutsy.Power = 1
+? Bot1.Battlefield.Mister Gutsy.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Mister Gutsy)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Mister Gutsy
+Bot1.Battlefield.Count = 4

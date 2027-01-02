@@ -1,0 +1,11 @@
+{
+  "name": "Gouged Zealot",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Cyclops Berserker",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Reach\nDelirium — Whenever this creature attacks, if there are four or more card types among cards in your graveyard, this creature deals 1 damage to each creature defending player controls.",
+  "keywords": [
+    "Reach"
+  ]
+}

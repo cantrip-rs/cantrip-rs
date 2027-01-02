@@ -1,0 +1,48 @@
+# Wretched Banquet spares Grizzly Bears, because Llanowar Elves has less power (1 against 2), so the Bears do not have the least power (Oracle text: destroy target creature if it has the least power or is tied for least power among creatures on the battlefield).
+[Bot1 Deck]
+Wretched Banquet
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Llanowar Elves
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Wretched Banquet.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Wretched Banquet

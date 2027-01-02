@@ -1,0 +1,8 @@
+{
+  "name": "Merchant Raiders",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever this creature or another Pirate you control enters, tap up to one target creature. That creature doesn't untap during its controller's untap step for as long as you control this creature."
+}

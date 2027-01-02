@@ -1,0 +1,40 @@
+# Call to Mind ({2}{U}, CR 115.1, 400.3): Bot1 has three Mountains by turn 5 and no Island, so the {U} cannot be paid, though its
+# graveyard holds a Lightning Bolt to target.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Call to Mind
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Forest x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Call to Mind.Cast(Bot1.Graveyard.Lightning Bolt; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Lightning Bolt

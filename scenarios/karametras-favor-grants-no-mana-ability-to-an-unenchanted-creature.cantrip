@@ -1,0 +1,48 @@
+# Only the enchanted creature gets the granted "{T}: Add one mana of any color." Ornithopter, a creature Bot1 controls without the Aura, has no
+# such ability and is refused. Memnite (enchanted) taps for {U}; the pool holds exactly that mana, and the Ornithopter stays untapped.
+
+[Bot1 Deck]
+Forest
+Memnite
+Ornithopter
+Karametra's Favor
+Forest
+Forest
+Mountain
+Island
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Karametra's Favor.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ornithopter.Activate(Color: Blue; Ability: any color)
+Bot1.Battlefield.Memnite.Activate(Color: Blue; Ability: any color)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Karametra's Favor.AttachedTo = Memnite
+Bot1.Mana =

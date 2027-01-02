@@ -1,0 +1,32 @@
+# Blackmail can target its caster, and a hand of fewer than three is revealed whole (the ruling): Bot1 empties its hand down to Swamp and
+# Memnite, then chooses the Memnite.
+
+[Bot1 Deck]
+Mox Jet
+Blackmail
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blackmail.Cast(Bot1)
+Bot1.Choose(Memnite; Swamp)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Blackmail; Memnite
+Bot1.Hand = Swamp

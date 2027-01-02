@@ -1,0 +1,44 @@
+# Lone Revenant (the ruling): Bot1's Memnite attacks beside it, is blocked by Bot2's Memnite and takes lethal damage as the Revenant damages
+# Bot2. The Memnite is still on the battlefield as the ability would trigger, so it does not: no card is looked at.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Lone Revenant
+Memnite
+Island x12
+
+[Bot2 Deck]
+Memnite
+Forest x19
+
+[Actions]
+Bot1.Hand.Island#1.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Lone Revenant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Lone Revenant > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Library.Count = 7
+Bot1.Looked = (absent)

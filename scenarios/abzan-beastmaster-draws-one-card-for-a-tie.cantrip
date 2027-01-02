@@ -1,0 +1,50 @@
+# Abzan Beastmaster: Bot1's two Grizzly Bears tie Bot2's for the greatest toughness, so Bot1 controls a greatest one; exactly one
+# card (the 2014-11-24 ruling).
+
+[Bot1 Deck]
+Abzan Beastmaster
+Black Lotus
+Black Lotus
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Plains
+Plains x20
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Abzan Beastmaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Abzan Beastmaster.Subtypes = Dog; Shaman
+? Bot1.Battlefield.Abzan Beastmaster.Power = 2
+? Bot1.Battlefield.Abzan Beastmaster.Toughness = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2

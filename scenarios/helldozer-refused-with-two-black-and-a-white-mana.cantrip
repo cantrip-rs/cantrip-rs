@@ -1,0 +1,46 @@
+# Helldozer's {B}{B}{B} (CR 601.2h): on turn 3 Bot1 has only two black sources (Swamp and Mox Jet) plus Mox Pearl's white. The activation is refused; nothing is destroyed.
+
+[Bot1 Deck]
+Helldozer
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Helldozer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Helldozer.Activate(Bot2.Battlefield.Island; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Helldozer.Tapped = false
+Stack.Count = 0

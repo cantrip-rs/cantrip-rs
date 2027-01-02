@@ -13,7 +13,7 @@ fn target_player_mills_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(
 /// "Whenever this creature deals damage, target player mills that many cards." (CR 120.2, 510.2, 701.17a): damage to anything, in
 /// combat or not; one trigger for all the damage it deals at the same time, its sum the number of cards.
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(when(EventMask::DAMAGE, triggers::this_deals_damage), target_player_mills_that_many,
-        "Whenever this creature deals damage, target player mills that many cards.").targets(&[targets::PLAYER]).sums_per_subject()],
+    abilities: &[triggered(triggers::THIS_DEALS_DAMAGE, target_player_mills_that_many,
+        "Whenever this creature deals damage, target player mills that many cards.").targets(&[targets::PLAYER])],
     ..oracle::TOWERING_WAVE_MYSTIC
 };

@@ -1,0 +1,39 @@
+# The Ur-Sphinx's eminence (CR 113.6b, 601.2f) from the command zone: Goliath Sphinx, {5}{U}{U}, costs six mana, not five; Phyrexian Hulk, no Sphinx, costs its full {6}.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+The Ur-Sphinx
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Goliath Sphinx
+Phyrexian Hulk
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+! Bot1.Hand.Phyrexian Hulk.Cast(Mana: short)
+! Bot1.Hand.Goliath Sphinx.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Goliath Sphinx.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goliath Sphinx.Power = 8

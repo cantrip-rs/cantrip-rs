@@ -1,0 +1,48 @@
+# Trample over planeswalkers is a variant of trample (CR 702.19c), had with it as Soulflayer's 2020-01-24 ruling has it for the same words:
+# Death-Mask Duplicant exiles Thrasta, Tempest's Roar from the graveyard and has both tramples and haste.
+
+[Variant]
+Bot1: hand 11; maximum 20
+
+[Bot1 Deck]
+Gleemox x9
+Thought Scour
+Death-Mask Duplicant
+Thrasta, Tempest's Roar
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Death-Mask Duplicant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Death-Mask Duplicant.Activate(Thrasta, Tempest's Roar)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Thrasta, Tempest's Roar
+Bot1.Battlefield.Death-Mask Duplicant.Keywords = Haste; Trample; TrampleOverPlaneswalkers

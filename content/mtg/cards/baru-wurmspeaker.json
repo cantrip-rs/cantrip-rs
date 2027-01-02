@@ -1,0 +1,8 @@
+{
+  "name": "Baru, Wurmspeaker",
+  "manaCost": "{2}{G}{G}",
+  "type": "Legendary Creature — Human Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Wurms you control get +2/+2 and have trample.\n{7}{G}, {T}: Create a 4/4 green Wurm creature token. This ability costs {X} less to activate, where X is the greatest power among Wurms you control."
+}

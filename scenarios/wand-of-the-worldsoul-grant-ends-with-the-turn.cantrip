@@ -1,0 +1,38 @@
+# "This turn" (CR 514.2): Bot1 activates the Wand on turn 3 and casts nothing. On turn 5, with only Mox Pearl's
+# {W} left, Raise the Alarm ({1}{W}) has no convoke and Memnite cannot help to pay.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Wand of the Worldsoul
+Memnite
+Raise the Alarm
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wand of the Worldsoul.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wand of the Worldsoul.Activate(Ability: next spell)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Wand of the Worldsoul.Activate(Ability: Add {W})
+[T5 Bot1.Main2]
+! Bot1.Hand.Raise the Alarm.Cast(Convoke: Memnite; Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false

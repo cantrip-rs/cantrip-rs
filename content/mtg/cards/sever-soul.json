@@ -1,0 +1,6 @@
+{
+  "name": "Sever Soul",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target nonblack creature. It can't be regenerated. You gain life equal to its toughness."
+}

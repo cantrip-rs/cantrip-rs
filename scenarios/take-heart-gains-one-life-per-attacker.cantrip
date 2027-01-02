@@ -1,0 +1,45 @@
+# Take Heart: "Target creature gets +2/+2 until end of turn. You gain 1 life for each attacking creature you control." Bot1's two Savannah
+# Lions (2/1) attack Bot2. Take Heart is cast on the first Lion after both are declared attacking: it becomes 4/3, and Bot1 gains 2
+# (20 to 22), one for each attacking creature.
+
+[Bot1 Deck]
+Black Lotus
+Savannah Lions
+Savannah Lions
+Take Heart
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions#1 > Bot2; Savannah Lions#2 > Bot2)
+? Bot1.Battlefield.Savannah Lions#1.Tapped = true
+? Bot1.Battlefield.Savannah Lions#2.Tapped = true
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Take Heart.Cast(Bot1.Battlefield.Savannah Lions#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 22
+? Bot1.Battlefield.Savannah Lions#1.Power = 4
+? Bot1.Battlefield.Savannah Lions#1.Toughness = 3
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Savannah Lions#1.Power = 4
+Bot1.Battlefield.Savannah Lions#1.Toughness = 3

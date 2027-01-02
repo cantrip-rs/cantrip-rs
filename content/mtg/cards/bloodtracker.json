@@ -1,0 +1,11 @@
+{
+  "name": "Bloodtracker",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Vampire Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{B}, Pay 2 life: Put a +1/+1 counter on this creature.\nWhen this creature leaves the battlefield, draw a card for each +1/+1 counter on it.",
+  "keywords": [
+    "Flying"
+  ]
+}

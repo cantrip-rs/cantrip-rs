@@ -1,0 +1,43 @@
+# The ruling: at 20 life, exactly the limit, with "you can't lose the game" (Platinum Angel) the state trigger repeats for ever and the game
+# is a draw (CR 104.4b).
+[Bot1 Deck]
+Transcendence
+Platinum Angel
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Hand.Platinum Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Hand.Transcendence.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Result = Draw
+DrawReason = MandatoryLoop

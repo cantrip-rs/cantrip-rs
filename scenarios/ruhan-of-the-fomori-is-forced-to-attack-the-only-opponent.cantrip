@@ -1,0 +1,38 @@
+# Ruhan of the Fomori: at the beginning of combat on its controller's turn it attacks a random opponent if able (CR 506.1, 508.1d).
+# With one opponent the choice is Bot2, and Ruhan's 7 damage goes through the empty board: Bot2 goes from 20 to 13 on turn 3.
+# Ruhan is cast on turn 1 with four moxes (blue, red, white, and one generic), so it is not summoning sick on turn 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Ruhan of the Fomori
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ruhan of the Fomori.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13

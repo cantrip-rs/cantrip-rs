@@ -1,0 +1,59 @@
+# Zara attacks Bot2's Liliana, so Bot2 is the defending player (CR 508.5). Grizzly Bears, put in from Bot2's hand, may attack Liliana or Bot2: Bot1 has it attack Bot2.
+# Zara's damage removes Liliana. The Bears die in the turn's second main phase: they are no longer the object that entered, and stay in the graveyard.
+
+[Bot1 Deck]
+Gleemox x5
+Zara, Renegade Recruiter
+Shock
+Island x12
+
+[Bot2 Deck]
+Gleemox x3
+Liliana of the Veil
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Zara, Renegade Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zara, Renegade Recruiter > Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot2.Battlefield.Liliana of the Veil = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears; Liliana of the Veil
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Liliana of the Veil
+Bot2.Hand.Grizzly Bears = (absent)
+Bot1.Battlefield.Zara, Renegade Recruiter.Power = 4

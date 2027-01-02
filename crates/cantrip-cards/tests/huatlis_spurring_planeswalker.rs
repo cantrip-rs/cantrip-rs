@@ -47,7 +47,7 @@ fn spurred(beside: Option<(&'static CardDef, PlayerId)>) -> (i32, i32) {
         inline_targets, target_count: 1, inline_spec_of: [0; INLINE_TARGETS],
         x: 0, kicked: 0, counted: 0, paid: 0, modes: 0, way: 0, choice: 0,
         subject: Target::None, data: [0; 2], members: Span::default(), serial: 0,
-        gift: None, shares: StackItem::NO_SHARES, opponent_choosing: None, target_check: Default::default(), spill: 0, exile_instead: ExileInsteads::NONE,
+        gift: None, shares: StackItem::NO_SHARES, slot_players: StackItem::NO_SHARES, opponent_choosing: None, target_check: Default::default(), spill: 0, exile_instead: ExileInsteads::NONE,
         flashback: false, attacking: false, since: 0, tapped_since: 0, copied: false, cast_known: u32::MAX,
         acquired: Acquired::OWN, instance: AbilityAcquisition::OWN, words: Words::NONE,
     });

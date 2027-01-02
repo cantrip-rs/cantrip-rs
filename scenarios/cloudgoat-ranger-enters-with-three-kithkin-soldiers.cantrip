@@ -1,0 +1,40 @@
+# Cloudgoat Ranger (3/3) is cast on turn 1 for five mana (Black Lotus, Mox Pearl and Plains). Its enter trigger creates three 1/1 white
+# Kithkin Soldier tokens. Plains, Mox Pearl, Cloudgoat Ranger and the three tokens remain: six permanents, the Lotus is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Cloudgoat Ranger
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cloudgoat Ranger.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Cloudgoat Ranger.Power = 3
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Kithkin Soldier Token#3.Power = 1
+Bot1.Battlefield.Kithkin Soldier Token#3.Colors = White
+Bot1.Battlefield.Kithkin Soldier Token#3.Subtypes = Kithkin; Soldier

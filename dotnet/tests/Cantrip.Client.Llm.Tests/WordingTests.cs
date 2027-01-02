@@ -368,6 +368,29 @@ public sealed class WordingTests
         Assert.Contains("a creature you tap for this mana can be the one returned", row, StringComparison.Ordinal);
     }
 
+    /// <summary>Two As Foretolds each give a card the same cost (CR 113.2c): the model is told whose each row's is.</summary>
+    [Fact]
+    public void A_cost_two_permanents_of_one_name_give_says_whose_it_is()
+    {
+        var chooser = new ScriptedChooser([0]);
+        ObjectView one = In(Card(3, "As Foretold", "{2}{U}"), ZoneKindView.Battlefield, Me);
+        ObjectView other = In(Card(4, "As Foretold", "{2}{U}"), ZoneKindView.Battlefield, Me);
+        var asked = new PriorityPromptMessage
+        {
+            Player = Me,
+            Options = [.. new[] { 3, 4 }.Select(giver => new ActionOptionMessage
+            {
+                Kind = ActionKindView.CastSpell, Source = Handle(2), Affordable = true, AbilityIndex = 1, Description = "Once each turn", Givers = [Handle(giver)],
+            })],
+        };
+        GameClient client = Seated([Card(2, "Memnite", "{0}"), one, other], asked);
+
+        new Decisions(chooser).Answer(client, asked);
+
+        Assert.Contains("This is by As Foretold #3,", chooser.Asked[0].Choices[0], StringComparison.Ordinal);
+        Assert.Contains("This is by As Foretold #4,", chooser.Asked[0].Choices[1], StringComparison.Ordinal);
+    }
+
     [Fact]
     public void A_tapped_creature_returned_for_web_slinging_is_called_a_tapped_creature()
     {

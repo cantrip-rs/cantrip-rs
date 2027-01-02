@@ -1,0 +1,46 @@
+# "Sphinx" changed to Bear in The Ur-Sphinx's text (CR 612.2): Goliath Sphinx attacking alone on turn 3 triggers nothing; on turn 5 Grizzly Bears attacks and each player mills one.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Ur-Sphinx
+Goliath Sphinx
+Grizzly Bears
+Artificial Evolution
+Island x16
+
+[Bot2 Deck]
+Island x30
+
+[Life]
+Bot2: 40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.The Ur-Sphinx.Cast(Ability: Without paying)
+Bot1.Hand.Goliath Sphinx.Cast(Ability: Without paying)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.The Ur-Sphinx; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sphinx)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Attack(Goliath Sphinx > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 30
+Bot1.Graveyard = Island; Artificial Evolution; Show and Tell; Black Lotus

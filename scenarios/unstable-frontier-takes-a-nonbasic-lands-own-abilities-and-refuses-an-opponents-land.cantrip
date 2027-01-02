@@ -1,0 +1,38 @@
+# Unstable Frontier targets only a land Bot1 controls: Bot2's Island is refused. Terrain Generator made a Mountain loses the abilities of its own text (CR 305.7):
+# with two Moxen to pay {2}, its put-a-land ability is refused, and so is its {C}; it taps for {R}.
+
+[Bot1 Deck]
+Terrain Generator
+Unstable Frontier
+Mox Emerald
+Mox Jet
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Terrain Generator.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Unstable Frontier.Play
+! Bot1.Battlefield.Unstable Frontier.Activate(Ability: basic land type; Bot2.Battlefield.Island)
+Bot1.Battlefield.Unstable Frontier.Activate(Ability: basic land type; Bot1.Battlefield.Terrain Generator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+! Bot1.Battlefield.Terrain Generator.Activate(Ability: {2})
+! Bot1.Battlefield.Terrain Generator.Activate(Ability: Add {C})
+Bot1.Battlefield.Terrain Generator.Activate
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Terrain Generator.Subtypes = Mountain
+Bot1.Battlefield.Terrain Generator.Supertypes = (absent)

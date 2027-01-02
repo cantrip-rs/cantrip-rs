@@ -1,0 +1,45 @@
+# Memnite is Bot1's commander, cast from the command zone for {0} on turn 1. On turn 3 Mox Pearl and two Plains pay {2}{W} for We Ride at Dawn,
+# and Memnite (the commander) attacks Bot2. "Whenever your commander attacks" fires, so a 1/1 Mercenary token is on the battlefield with
+# its ability; Bot2 takes Memnite's 1 damage (40 to 39) on the way.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Plains
+We Ride at Dawn
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.We Ride at Dawn.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mercenary Token.Power = 1
+Bot1.Battlefield.Mercenary Token.Toughness = 1
+Bot1.Battlefield.Memnite.Tapped = true

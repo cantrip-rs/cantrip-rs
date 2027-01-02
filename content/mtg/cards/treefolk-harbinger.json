@@ -1,0 +1,8 @@
+{
+  "name": "Treefolk Harbinger",
+  "manaCost": "{G}",
+  "type": "Creature — Treefolk Druid",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may search your library for a Treefolk or Forest card, reveal it, then shuffle and put that card on top."
+}

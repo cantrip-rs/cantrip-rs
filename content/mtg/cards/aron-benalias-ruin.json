@@ -1,0 +1,11 @@
+{
+  "name": "Aron, Benalia's Ruin",
+  "manaCost": "{W}{W}{B}",
+  "type": "Legendary Creature — Phyrexian Human",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\n{W}{B}, {T}, Sacrifice another creature: Put a +1/+1 counter on each creature you control.",
+  "keywords": [
+    "Menace"
+  ]
+}

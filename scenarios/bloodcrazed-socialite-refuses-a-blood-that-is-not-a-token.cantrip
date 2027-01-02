@@ -1,0 +1,51 @@
+# Bloodcrazed Socialite: "you may sacrifice a Blood TOKEN". Bot1 has the Socialite's Blood token and a Sculpting Steel that entered as a copy
+# of it: a Blood, but a card and not a token (CR 111.1, 707.2). Attacking on turn 3 the copy is refused and the token is taken: 5/5,
+# Bot2 20 to 15, and the copy stays.
+
+[Bot1 Deck]
+Bloodcrazed Socialite
+Black Lotus
+Black Lotus
+Mox Jet
+Sculpting Steel
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodcrazed Socialite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Blood Token)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodcrazed Socialite > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Blood Token#2)
+Bot1.Choose(Blood Token#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield = Mox Jet; Bloodcrazed Socialite; Blood Token
+Bot1.Battlefield.Bloodcrazed Socialite.Power = 5
+Bot1.Graveyard = Black Lotus; Black Lotus

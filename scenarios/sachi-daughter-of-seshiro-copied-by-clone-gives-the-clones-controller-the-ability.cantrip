@@ -1,0 +1,38 @@
+# Clone enters as a copy of Bot2's Sachi and has both lines for its own controller (CR 707.2): on turn 5 it taps for {G}{G}. Each Sachi is a Snake,
+# but neither is an "other Snake creature you control" of the opposing one, so both keep toughness 3.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Clone
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Sachi, Daughter of Seshiro
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sachi, Daughter of Seshiro.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sachi, Daughter of Seshiro.Activate(Ability: Add {G}{G})
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Sachi, Daughter of Seshiro.Tapped = true
+Bot1.Battlefield.Sachi, Daughter of Seshiro.Toughness = 3
+Bot2.Battlefield.Sachi, Daughter of Seshiro.Toughness = 3

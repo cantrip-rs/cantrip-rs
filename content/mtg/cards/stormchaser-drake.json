@@ -1,0 +1,11 @@
+{
+  "name": "Stormchaser Drake",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature becomes the target of a spell you control, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

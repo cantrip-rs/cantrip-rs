@@ -1,0 +1,68 @@
+# Censor is in the graveyard as soon as it is discarded to pay for cycling, so Bot1 may cast it from there in response to its own cycling ability (the ruling). Its target,
+# Bot2's Memnite, is countered. Landcycling is cycling too: Chartooth Cougar, mountaincycled, goes to the graveyard and may be cast from there, but not cycled again.
+
+[Bot1 Deck]
+Gleemox x4
+Abandoned Sarcophagus
+Censor
+Chartooth Cougar
+Mountain x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Abandoned Sarcophagus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Chartooth Cougar.Activate(Ability: Mountaincycling)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+? Bot1.Graveyard = Chartooth Cougar
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Hand.Censor.Activate(Ability: Cycling)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+? Stack.Count = 2
+Bot1.Graveyard.Censor.Cast(Stack.Memnite; Ability: You may cast spells)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Exile = Censor
+? Bot2.Graveyard = Memnite; Island
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Chartooth Cougar.Activate
+Bot1.Graveyard.Chartooth Cougar.Cast(Ability: You may cast spells)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+? Bot1.Graveyard =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chartooth Cougar.Power = 4
+Bot1.Graveyard =

@@ -1,0 +1,9 @@
+{
+  "name": "Brilliant Wings",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature you control\nEnchanted creature has flying and hexproof.\nWhenever a creature you control enters, you may pay {1}. If you do, attach this Aura to that creature.",
+  "keywords": [
+    "Flash"
+  ]
+}

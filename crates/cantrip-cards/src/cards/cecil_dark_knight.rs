@@ -38,8 +38,7 @@ pub static BACK: CardDef = CardDef {
 };
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(when(EventMask::DAMAGE, triggers::this_deals_damage), darkness, "Darkness \u{2014} Whenever Cecil deals damage, you lose that much life. Then if your life total is less than or equal to half your starting life total, untap Cecil and transform it.").damage_amount()
-        .sums_per_subject()],
+    abilities: &[triggered(triggers::THIS_DEALS_DAMAGE, darkness, "Darkness \u{2014} Whenever Cecil deals damage, you lose that much life. Then if your life total is less than or equal to half your starting life total, untap Cecil and transform it.").damage_amount()],
     back: Some(&BACK),
     ..oracle::CECIL_DARK_KNIGHT
 };

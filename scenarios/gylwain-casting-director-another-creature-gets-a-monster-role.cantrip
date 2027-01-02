@@ -1,0 +1,50 @@
+# Gylwain's trigger also fires for another nontoken creature Bot1 controls: Memnite (cost {0}) enters on turn 5 and Bot1
+# chooses the Monster mode, so the Monster Role (+1/+1, trample) attaches to Memnite, not to Gylwain (CR 603.2, 303.7).
+# Gylwain keeps its 2/3 stats, and Bot2's Island and its own creatures do not trigger it.
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Gylwain, Casting Director
+Memnite
+Plains
+Plains
+Plains
+Plains x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gylwain, Casting Director.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Create a Royal Role token attached to that creature.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Create a Monster Role token attached to that creature.)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Monster.AttachedTo = Memnite
+Bot1.Battlefield.Royal.AttachedTo = Gylwain, Casting Director

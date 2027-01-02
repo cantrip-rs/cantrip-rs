@@ -216,6 +216,45 @@ fn several_dice_are_one_roll() {
     assert_eq!(results(&[&DICE], &[4], &[], 0), (vec![], vec![], vec![]));
 }
 
+/// "The next time target player would roll one or more dice this turn, instead they roll that many dice plus one and you choose one of
+/// those rolls to ignore": the effect's controller, not the roller, is asked, with every die seen; the ignored roll is not recorded.
+/// It is one roll of the player named, however many dice, and is used up by it: the next is as it falls. Two such effects each add a
+/// die and each ignore one; the lowest that a static ability ignores goes besides. Dice that all show the same ask nothing.
+#[test]
+fn the_controller_of_a_next_roll_effect_chooses_the_roll_to_ignore() {
+    let game = |relics: &[&'static CardDef], effects: usize, faces: &[u8], answers: &[u8]| {
+        let mut game = game_with(relics, faces, answers);
+        for _ in 0..effects {
+            cantrip_api::Game::add_player_effect(&mut cx(&mut game), YOU, ObjectId::NONE, EffectKind::NextRollOneMoreAndIgnoreOne(THEM), Duration::EndOfTurn);
+        }
+        game
+    };
+    let six = |cx: &mut Cx, player, dice| -> Vec<i32> { cantrip_api::Game::roll_dice(cx, player, 6, dice).iter().map(|r| r.result).collect() };
+    let ignored = |natural| Label::IgnoredRoll { natural };
+    let mut unanswered = game(&[], 1, &[5, 2, 5], &[]);
+    six(&mut cx(&mut unanswered), THEM, 2);
+    assert_eq!(asked(&unanswered), Some(vec![ignored(2), ignored(5)]));
+    assert_eq!(unanswered.state.agenda.last().unwrap().pending.as_ref().unwrap().player, YOU);
+
+    let mut once = game(&[], 1, &[4, 5, 2, 3, 6], &[1]);
+    let mut run = cx(&mut once);
+    assert_eq!(six(&mut run, YOU, 1), [4], "a roll of another player");
+    assert_eq!(six(&mut run, THEM, 1), [2], "the 5 is ignored");
+    assert_eq!(six(&mut run, THEM, 2), [3, 6], "used up");
+    assert_eq!(once.log.iter().filter(|r| matches!(r.event, Event::DieRolled { .. })).count(), 4);
+
+    let mut twice = game(&[], 2, &[1, 6, 3], &[2, 1]);
+    assert_eq!(six(&mut cx(&mut twice), THEM, 1), [1], "the 6, then the 3");
+    let mut same = game(&[], 1, &[4, 4], &[]);
+    assert_eq!(six(&mut cx(&mut same), THEM, 1), [4]);
+    assert!(asked(&same).is_none());
+
+    let mut own = game_with(&[&DICE], &[3, 1, 6], &[1]);
+    let mut run = cx(&mut own);
+    cantrip_api::Game::add_player_effect(&mut run, YOU, ObjectId::NONE, EffectKind::NextRollOneMoreAndIgnoreOne(YOU), Duration::EndOfTurn);
+    assert_eq!(six(&mut run, YOU, 1), [3], "the lowest, and the 6 chosen of the other two");
+}
+
 /// Each of several players rolls one die at one time (CR 608.2e): the first to decide has seen every die, and the next what the one
 /// before made of theirs (CR 101.4b). The rolls are recorded together, with the results they have in the end; nothing is told
 /// where nobody can change one.
@@ -239,4 +278,36 @@ fn dice_rolled_by_each_player_are_all_seen_before_one_is_changed() {
     let mut game = game_with(&[], &[4, 5], &[]);
     cantrip_api::Game::roll_die_each(&mut cx(&mut game), &[YOU, THEM], 6);
     assert!(told(&game).is_empty());
+}
+
+/// Two players' effects about one roll have them choose in turn order (CR 101.4), whichever effect was made first; where several
+/// players roll one die each, every die is rolled and told before the first choice.
+#[test]
+fn rolls_are_ignored_in_turn_order_with_every_die_seen() {
+    let effect = |game: &mut Game, by: PlayerId, roller: PlayerId| {
+        cantrip_api::Game::add_player_effect(&mut cx(game), by, ObjectId::NONE, EffectKind::NextRollOneMoreAndIgnoreOne(roller), Duration::EndOfTurn);
+    };
+    let asked_of = |game: &Game| game.state.agenda.last().unwrap().pending.as_ref().unwrap().player;
+    let first = |game: &Game| game.state.apnap().next().unwrap();
+
+    let mut game = game_with(&[], &[1, 6, 3], &[]);
+    let active = first(&game);
+    let other = if active == YOU { THEM } else { YOU };
+    effect(&mut game, other, YOU);
+    effect(&mut game, active, YOU);
+    cantrip_api::Game::roll_dice(&mut cx(&mut game), YOU, 6, 1);
+    assert_eq!(asked_of(&game), active);
+
+    let mut game = game_with(&[], &[1, 6, 3], &[]);
+    effect(&mut game, active, YOU);
+    cantrip_api::Game::roll_die_each(&mut cx(&mut game), &[YOU, THEM], 6);
+    assert_eq!(asked_of(&game), active);
+    let told: Vec<(PlayerId, i32)> =
+        game.log.iter().filter_map(|r| if let Event::Chose { player, choice: ChoiceMade::Die(shown), .. } = r.event { Some((player, shown)) } else { None }).collect();
+    assert_eq!(told, [(YOU, 1), (YOU, 6), (THEM, 3)]);
+
+    let mut game = game_with(&[], &[1, 6, 3], &[1]);
+    effect(&mut game, active, YOU);
+    let rolls = cantrip_api::Game::roll_die_each(&mut cx(&mut game), &[YOU, THEM], 6);
+    assert_eq!(rolls.iter().map(|r| r.natural).collect::<Vec<_>>(), [1, 3]);
 }

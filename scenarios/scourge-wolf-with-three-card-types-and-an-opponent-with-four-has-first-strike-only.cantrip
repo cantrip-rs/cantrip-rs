@@ -1,0 +1,51 @@
+# Scourge Wolf with three card types in Bot1's graveyard (Bot2's graveyard has four, which must not count). The printed first strike stays; there is no double strike.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Island
+Island
+Island
+Island
+Mountain
+Mountain
+Scourge Wolf
+Mountain
+Island x5
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scourge Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scourge Wolf.Power = 2
+Bot1.Battlefield.Scourge Wolf.Toughness = 2
+Bot1.Battlefield.Scourge Wolf.Keywords = FirstStrike
+Bot1.Graveyard.Count = 6

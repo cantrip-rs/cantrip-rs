@@ -1,0 +1,8 @@
+{
+  "name": "Departed Deckhand",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Spirit Pirate",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature becomes the target of a spell, sacrifice it.\nThis creature can't be blocked except by Spirits.\n{3}{U}: Another target creature you control can't be blocked this turn except by Spirits."
+}

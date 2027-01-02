@@ -1,0 +1,57 @@
+# Urborg Uprising targets Skirk Prospector and Raging Goblin in Bot1's graveyard; Bot2's Scavenging Ooze exiles Raging Goblin in response.
+# Skirk Prospector is returned and Bot1 draws a card (CR 608.2b): 2 cards in hand, which was empty.
+
+[Bot1 Deck]
+Gleemox x5
+Skirk Prospector
+Urborg Uprising
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Scavenging Ooze
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Skirk Prospector.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Scavenging Ooze.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Raging Goblin)
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Skirk Prospector)
+Bot1.Hand.Urborg Uprising.Cast
+Bot1.Target(Skirk Prospector; Raging Goblin)
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Exile = Raging Goblin
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Urborg Uprising
+Bot1.Hand.Count = 2

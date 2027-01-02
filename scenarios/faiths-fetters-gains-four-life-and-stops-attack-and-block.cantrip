@@ -1,0 +1,51 @@
+# Faith's Fetters ({3}{W}, Enchant permanent): "When this Aura enters, you gain 4 life." Black Lotus (white) and Mox Sapphire pay the
+# cost on turn 3 and the Aura goes on Bot2's Savannah Lions. Bot1 goes from 20 to 24, and the Lions can't attack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Faith's Fetters
+Memnite
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Plains
+Savannah Lions
+Ornithopter
+Plains x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faith's Fetters.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Faith's Fetters.AttachedTo = Savannah Lions

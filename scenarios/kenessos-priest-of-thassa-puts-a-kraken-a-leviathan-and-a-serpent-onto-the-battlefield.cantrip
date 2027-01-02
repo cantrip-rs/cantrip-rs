@@ -1,0 +1,54 @@
+# Each of the other three creature types is enough: Deep-Sea Kraken, Leviathan (which enters tapped) and Sandbar Serpent, one an
+# activation.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Kenessos, Priest of Thassa
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Deep-Sea Kraken
+Leviathan
+Sandbar Serpent
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kenessos, Priest of Thassa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Kenessos, Priest of Thassa.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Library.Top = Leviathan
+Bot1.Battlefield.Kenessos, Priest of Thassa.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Library.Top = Sandbar Serpent
+Bot1.Battlefield.Kenessos, Priest of Thassa.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Deep-Sea Kraken; Island; Kenessos, Priest of Thassa; Leviathan; Mox Sapphire; Sandbar Serpent
+Bot1.Battlefield.Deep-Sea Kraken.Tapped = false

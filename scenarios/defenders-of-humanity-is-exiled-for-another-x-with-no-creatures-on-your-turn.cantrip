@@ -1,0 +1,44 @@
+# Cast with X = 0 it makes nothing. Not on Bot2's turn (CR 602.5b); on Bot1's, Bot2's Memnite doesn't matter, three
+# black mana can't pay {2}{W}, and paid with X = 1, an X of its own (the ruling), it makes one Warrior.
+
+[Bot1 Deck]
+Black Lotus x3
+Defenders of Humanity
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Defenders of Humanity.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Astartes Warrior Token = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+! Bot1.Battlefield.Defenders of Humanity.Activate(X: 0)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Defenders of Humanity.Activate(X: 0; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Defenders of Humanity.Activate(X: 1)
+Bot1.Choose(Confirm X)
+? Exile = Defenders of Humanity
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Astartes Warrior Token.Power = 2
+Bot1.Battlefield.Astartes Warrior Token#2 = (absent)

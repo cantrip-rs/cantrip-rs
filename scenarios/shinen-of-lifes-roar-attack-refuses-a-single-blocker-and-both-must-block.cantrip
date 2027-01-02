@@ -1,0 +1,42 @@
+# Shinen of Life's Roar (1/2, {1}{G}): "All creatures able to block this creature do so." (CR 509.1c) Cast on turn 1 with Forest,
+# Mox Emerald and Mox Jet. On turn 3 it attacks: Bot2's Phyrexian Walker and Ornithopter are both able to block it, so each alone
+# is refused and both must block. Bot2 stays at 20 and the Shinen takes no damage from 0-power blockers.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Shinen of Life's Roar
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shinen of Life's Roar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shinen of Life's Roar > Bot2)
+! Bot2.Block(Phyrexian Walker > Shinen of Life's Roar)
+! Bot2.Block(Ornithopter > Shinen of Life's Roar)
+Bot2.Block(Phyrexian Walker > Shinen of Life's Roar; Ornithopter > Shinen of Life's Roar)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot1.Battlefield.Shinen of Life's Roar.Power = 1

@@ -1,0 +1,53 @@
+# Call for Unity ({3}{W}{W}): revolt means a permanent you controlled left the battlefield this turn. Bot1 sacrifices Black Lotus for mana
+# (it leaves the battlefield under Bot1's control), so at Bot1's end step Call for Unity gets a unity counter (CR 701.21a: sacrifice).
+# Black Lotus (white x3), Mox Pearl (W) and Mox Ruby (R) pay the five mana. On turn 3 Bot1 casts Savannah Lions (2/1): with one unity
+# counter it is 3/2 (CR 613.4c: the counter pumps each creature Bot1 controls).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Call for Unity
+Savannah Lions
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Call for Unity.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Call for Unity.Counters.Unity = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Call for Unity.Counters.Unity = 1
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Graveyard = Black Lotus

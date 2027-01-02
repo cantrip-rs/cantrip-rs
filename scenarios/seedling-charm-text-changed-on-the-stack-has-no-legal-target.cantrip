@@ -1,0 +1,47 @@
+# Bot2 answers Seedling Charm with Sleight of Mind, which changes green to white in it (CR 612.2). Llanowar Elves is no white creature, so the
+# target is illegal as the Charm resolves (CR 608.2b), no shield is made and Shock destroys the Elves.
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Forest
+Seedling Charm
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mountain
+Shock
+Sleight of Mind
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Seedling Charm.Cast
+Bot1.Modes(Regenerate target green creature)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sleight of Mind.Cast(Stack.Seedling Charm)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(Green)
+Bot2.Colors(White)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Llanowar Elves = (absent)

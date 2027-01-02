@@ -1,0 +1,61 @@
+# Three players: Mindblade Render, itself a Warrior, damages Bot2 and Goblin Piker, another, Bot3 at the same time: one
+# card and 1 life (CR 603.2c). Later Bot2's Goblin Piker attacking Bot3 draws Bot1 a card too, and attacking Bot1
+# doesn't.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus
+Mindblade Render
+Goblin Piker
+Island x2
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Goblin Piker
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mindblade Render.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Mindblade Render > Bot2; Goblin Piker > Bot3)
+[T4 Bot1.Main2]
+? Bot1.Hand.Count = 5
+? Bot1.Life = 19
+[T5 Bot2.Main1]
+Bot2.Attack(Goblin Piker > Bot3)
+[T5 Bot2.Main2]
+? Bot1.Hand.Count = 6
+? Bot1.Life = 18
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 7
+[T8 Bot2.Main1]
+Bot2.Attack(Goblin Piker > Bot1)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Hand.Count = 7
+Bot2.Life = 19
+Bot3.Life = 16

@@ -1,0 +1,6 @@
+{
+  "name": "Banefire",
+  "manaCost": "{X}{R}",
+  "type": "Sorcery",
+  "oracleText": "Banefire deals X damage to any target.\nIf X is 5 or more, this spell can't be countered and the damage can't be prevented."
+}

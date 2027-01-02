@@ -1,0 +1,51 @@
+# Vision, Spectral Synthezoid: once during each of Bot1's turns a noncreature or Robot spell from hand may be cast free. Turn 1:
+# a Lightning Bolt; a second Bolt is then refused, and so is Grizzly Bears (a creature, not a Robot). On Bot2's turn the Bolt is
+# refused. Turn 3: the Robot Monoist Sentry is cast free, which uses that turn's once too.
+
+[Bot1 Deck]
+Vision, Spectral Synthezoid
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Grizzly Bears
+Monoist Sentry
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vision, Spectral Synthezoid.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vision, Spectral Synthezoid.Subtypes = Hero; Robot
+? Bot1.Battlefield.Vision, Spectral Synthezoid.Power = 2
+? Bot1.Battlefield.Vision, Spectral Synthezoid.Toughness = 5
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Monoist Sentry.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot1.Battlefield = Monoist Sentry; Vision, Spectral Synthezoid
+Bot1.Battlefield.Vision, Spectral Synthezoid.Keywords = Flying
+Bot2.Life = 17

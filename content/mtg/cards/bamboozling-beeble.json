@@ -1,0 +1,8 @@
+{
+  "name": "Bamboozling Beeble",
+  "manaCost": "{U}",
+  "type": "Creature — Beeble",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Protection from Robots\n{1}, {T}: The next time target player would roll one or more dice this turn, instead they roll that many dice plus one and you choose one of those rolls to ignore."
+}

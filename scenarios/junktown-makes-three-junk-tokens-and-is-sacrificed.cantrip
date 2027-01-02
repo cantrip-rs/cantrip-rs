@@ -1,0 +1,46 @@
+# Junktown: "{4}{R}, {T}, Sacrifice this land: Create three Junk tokens." Black Lotus gives three red and two Mountains give two more:
+# five mana with one red. Junktown is tapped and sacrificed as part of the cost, so it cannot tap for its own cost. Once the ability
+# has resolved the battlefield holds two Mountains and three untapped Junk tokens: five permanents, no Junktown, no Black Lotus.
+
+[Bot1 Deck]
+Junktown
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Junktown.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Junktown.Activate(Ability: {4}{R})
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Junk Token; Junk Token; Junk Token
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Junk Token#1.Tapped = false
+Bot1.Battlefield.Junk Token#2.Tapped = false
+Bot1.Battlefield.Junk Token#3.Tapped = false
+? Stack.Count = 0

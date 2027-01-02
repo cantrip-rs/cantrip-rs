@@ -1,0 +1,8 @@
+{
+  "name": "Bellowing Mauler",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Ogre Warrior",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "At the beginning of your end step, each player loses 4 life unless they sacrifice a nontoken creature of their choice."
+}

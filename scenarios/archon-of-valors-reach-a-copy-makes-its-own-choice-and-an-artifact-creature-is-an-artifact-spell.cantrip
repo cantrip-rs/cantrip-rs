@@ -1,0 +1,71 @@
+# Archon of Valor's Reach's choice is made anew by a Clone of it (CR 707.5). The Archon chooses artifact, so Memnite, an artifact creature, can't be cast; the Clone
+# chooses sorcery, so Divination can't either. Prodigal Sorcerer, of neither type, can.
+
+[Bot1 Deck]
+Gleemox x6
+Archon of Valor's Reach
+Clone
+Plains x15
+
+[Bot2 Deck]
+Gleemox x3
+Memnite
+Divination
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Archon of Valor's Reach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Artifact)
+[T4 Bot2.Main1]
+! Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Library.Count = 15
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Name(Sorcery)
+[T6 Bot2.Main1]
+! Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Archon of Valor's Reach#1.ChosenOption = Artifact
+Bot1.Battlefield.Archon of Valor's Reach#2.ChosenOption = Sorcery
+Bot2.Battlefield.Prodigal Sorcerer.Power = 1

@@ -1,0 +1,56 @@
+# Darksteel Juggernaut counts artifacts you control (CR 604.3, 613.4a). Bot1's Ornithopter (cast for {0} on turn 1) and the Juggernaut
+# make it 2/2; Bot2's Ornithopter, cast on turn 2, is not counted. Seven permanents at the end: five Mountains, Ornithopter, Juggernaut.
+
+[Bot1 Deck]
+Darksteel Juggernaut
+Ornithopter
+Mountain x5
+Mountain x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Darksteel Juggernaut.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darksteel Juggernaut.Power = 2
+
+[Expect]
+Bot1.Battlefield.Darksteel Juggernaut.Power = 2
+Bot1.Battlefield.Darksteel Juggernaut.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Count = 7

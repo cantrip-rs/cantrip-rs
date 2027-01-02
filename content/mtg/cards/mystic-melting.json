@@ -1,0 +1,6 @@
+{
+  "name": "Mystic Melting",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment.\nDraw a card at the beginning of the next turn's upkeep."
+}

@@ -1,0 +1,50 @@
+# Cryptothrall ({4}, 3/3 artifact creature): "Other artifact creatures you control have hexproof." Bot1 casts it with four Mox Pearls and
+# Memnite (an artifact creature). On Bot2's turn 2 Bot2's Lightning Bolt may not target Memnite (refused, CR 702.11b), while Cryptothrall
+# itself has no hexproof from its own text (the keyword is not on it).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Cryptothrall
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Cryptothrall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+? Bot1.Battlefield.Memnite.Keywords = Hexproof
+? Bot1.Battlefield.Cryptothrall.Keywords = (absent)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = Hexproof
+Bot1.Battlefield.Cryptothrall.Power = 3
+Bot1.Battlefield.Cryptothrall.Toughness = 3
+Bot1.Battlefield.Cryptothrall.Keywords = (absent)

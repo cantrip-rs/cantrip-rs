@@ -1,0 +1,45 @@
+# Bot2 attacks with Bot1's Memnite, taken by Act of Treason. Both creatures are Bot1's: both go into Bot1's
+# library and Bot1 alone shuffles (Reverse is its shuffle: Bot2's Sol Ring stays at the bottom).
+
+[Bot1 Deck]
+Black Lotus
+Gomazoa
+Memnite
+Island x4
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x17
+Sol Ring
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gomazoa.Cast
+Bot1.Hand.Memnite.Cast
+? Bot1.Battlefield.Gomazoa.Keywords = Defender; Flying
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Memnite)
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Gomazoa > Memnite)
+Bot2.Pass
+Bot1.Battlefield.Gomazoa.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield.Count = 0
+Bot1.Library.Count = 14
+Bot2.Library.Count = 11
+Bot1.Library.Top = Island
+Bot2.Library.Top = Island
+Bot1.Life = 20

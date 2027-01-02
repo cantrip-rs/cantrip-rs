@@ -1,0 +1,8 @@
+{
+  "name": "Nullmage Shepherd",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Tap four untapped creatures you control: Destroy target artifact or enchantment."
+}

@@ -1,0 +1,56 @@
+# Kargan Warleader: "Other Warriors you control get +1/+1." Bot1's Dromoka Warrior (3/1) is 4/2; the Warleader does not pump
+# itself, Bot1's Memnite (no Warrior) stays 1/1, and Bot2's Goblin Assailant (2/2) stays 2/2.
+
+[Bot1 Deck]
+Kargan Warleader
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Memnite
+Dromoka Warrior
+Plains
+Plains x20
+
+[Bot2 Deck]
+Goblin Assailant
+Mox Jet
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kargan Warleader.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kargan Warleader.Subtypes = Human; Warrior
+? Bot1.Battlefield.Kargan Warleader.Power = 3
+? Bot1.Battlefield.Kargan Warleader.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Goblin Assailant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dromoka Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dromoka Warrior.Power = 4
+Bot1.Battlefield.Dromoka Warrior.Toughness = 2
+Bot1.Battlefield.Kargan Warleader.Power = 3
+Bot1.Battlefield.Kargan Warleader.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Goblin Assailant.Power = 2

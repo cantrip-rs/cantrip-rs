@@ -1,0 +1,8 @@
+{
+  "name": "Drooling Ogre",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Ogre",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a player casts an artifact spell, that player gains control of this creature. (This effect lasts indefinitely.)"
+}

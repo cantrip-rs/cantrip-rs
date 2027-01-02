@@ -1,0 +1,43 @@
+# Grisly Ritual {5}{B}: "Destroy target creature or planeswalker. Create two Blood tokens." Bot2 has Mox Pearl, an artifact that is neither, and
+# Jace, the Mind Sculptor. With six mana ready the Mox is refused as a target (CR 115.1); Jace is destroyed and Bot1 makes two Blood tokens.
+
+[Bot1 Deck]
+Grisly Ritual
+Black Lotus
+Black Lotus
+Island x24
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Black Lotus
+Jace, the Mind Sculptor
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+! Bot1.Hand.Grisly Ritual.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Hand.Grisly Ritual.Cast(Bot2.Battlefield.Jace, the Mind Sculptor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Blood Token; Blood Token
+Bot2.Battlefield = Island; Mox Pearl
+Bot2.Graveyard = Jace, the Mind Sculptor; Black Lotus

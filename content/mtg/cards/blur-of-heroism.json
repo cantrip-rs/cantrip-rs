@@ -1,0 +1,6 @@
+{
+  "name": "Blur of Heroism",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, draw a card.\nYou may cast Hero spells as though they had flash."
+}

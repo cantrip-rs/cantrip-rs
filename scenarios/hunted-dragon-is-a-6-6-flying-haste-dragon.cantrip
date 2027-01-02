@@ -1,0 +1,38 @@
+# Hunted Dragon is a 6/6 with flying and haste (CR 702.9, 702.10). Its enters trigger still gives Bot2 the three Knights after it resolves.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Hunted Dragon
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hunted Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hunted Dragon.Power = 6
+? Bot1.Battlefield.Hunted Dragon.Toughness = 6
+? Bot1.Battlefield.Hunted Dragon.Keywords = Flying; Haste
+
+[Expect]
+Bot1.Battlefield = Hunted Dragon; Mountain; Mox Ruby
+Bot2.Battlefield = Knight Token; Knight Token; Knight Token
+Bot1.Life = 20
+Bot2.Life = 20

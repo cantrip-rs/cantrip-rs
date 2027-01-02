@@ -36,6 +36,34 @@ public sealed class GameJournalTests
     }
 
     [Fact]
+    public void A_restarted_game_begins_under_a_heading_of_its_own()
+    {
+        // CR 728: the opening hands of the new game are not of the turn the old one ended in.
+        (GameClient client, Queue<ServerMessage> inbox) = Client();
+        inbox.Enqueue(new LogMessage
+        {
+            Entries =
+            [
+                Entry(1, turn: 1, active: 1, TurnStepView.PrecombatMain, "You restart the game."),
+                Entry(2, turn: 0, active: 0, step: null, "You keep 7 cards."),
+                Entry(3, turn: 1, active: 1, TurnStepView.PrecombatMain, "You play [Swamp]."),
+            ],
+        });
+
+        var journal = new GameJournal();
+        client.Pump();
+        journal.Follow(client);
+
+        Assert.Equal(
+            [
+                "You Turn 1", "Precombat Main:", "You restart the game.",
+                "New game", "You keep 7 cards.",
+                "You Turn 1", "Precombat Main:", "You play [Swamp].",
+            ],
+            journal.Lines.Select(line => line.Text));
+    }
+
+    [Fact]
     public void The_whole_log_sent_again_replaces_the_lines_and_says_they_changed()
     {
         (GameClient client, Queue<ServerMessage> inbox) = Client();

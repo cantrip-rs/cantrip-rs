@@ -1,0 +1,70 @@
+# Each opponent faces the choice in turn order, one carried out before the next (CR 701.55d). Bot2 has no creature and may choose to sacrifice one all the same (CR 701.55b); Bot3
+# has Bot1 create a Dalek. On turn 4 Bot2 has Bot1 create one, there already as Bot3, with two creatures, picks the Memnite to sacrifice. Sol Ring, no creature, can't be the one. No opponent's combat asks anything.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The Dalek Emperor
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Memnite
+Sol Ring
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot3.Choose()
+Bot1.Hand.The Dalek Emperor.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(You sacrifice a creature)
+? Bot1.Battlefield.Count = 2
+Bot3.Modes(The ability's controller creates a 3/3 token with menace)
+? Bot1.Battlefield = Omniscience; The Dalek Emperor; Dalek Token
+? Bot1.Battlefield.Dalek Token.Power = 3
+? Bot1.Battlefield.Dalek Token.Toughness = 3
+? Bot1.Battlefield.Dalek Token.Colors = Black
+? Bot1.Battlefield.Dalek Token.Types = Artifact; Creature
+? Bot1.Battlefield.Dalek Token.Subtypes = Dalek
+? Bot1.Battlefield.Dalek Token.Keywords = Haste; Menace
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Black)
+Bot3.Hand.Sol Ring.Cast
+[T3 Bot3.Main2]
+? Stack.Count = 0
+[T4 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(The ability's controller creates a 3/3 token with menace)
+? Bot1.Battlefield.Count = 4
+Bot3.Modes(You sacrifice a creature)
+! Bot3.Choose(Sol Ring)
+Bot3.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield = Omniscience; The Dalek Emperor; Dalek Token; Dalek Token
+Bot3.Battlefield = Ornithopter; Gleemox; Sol Ring
+Bot3.Graveyard = Memnite

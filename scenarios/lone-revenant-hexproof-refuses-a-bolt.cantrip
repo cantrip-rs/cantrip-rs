@@ -1,0 +1,39 @@
+# Lone Revenant has hexproof (CR 702.11): Bot1 casts it on turn 1 (Mox Sapphire, Black Lotus blue, Island). On turn 2 Bot2 plays a Mountain
+# with Lightning Bolt in hand, and the Bolt cannot target the Revenant on the battlefield, so the cast is refused. The Revenant keeps 4
+# power and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Lone Revenant
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lone Revenant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lone Revenant)
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Lone Revenant.Power = 4

@@ -15,11 +15,10 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     spell: spell(&[targets::CREATURE], effect),
     delayed: &[triggered(
-        when(EventMask::DAMAGE, triggers::this_deals_damage),
+        triggers::THIS_DEALS_DAMAGE,
         effects::gain_matched_damage_life,
         "Whenever target creature deals damage, you gain that much life.",
     )
-    .sums_per_subject()
     .damage_amount()],
     ..oracle::SPIRITUALIZE
 };

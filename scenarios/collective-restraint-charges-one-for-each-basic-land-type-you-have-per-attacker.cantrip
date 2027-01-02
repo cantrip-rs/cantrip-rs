@@ -1,0 +1,84 @@
+# Collective Restraint (domain; CR 508.1h, 305.6): with no lands Bot2's Memnite attacks Bot1 free. With a Plains it costs {1};
+# with a Plains and two Islands two Memnites cost {2} each, not {3}. Attacking Bot1's planeswalker is free (the ruling of 2014-02-01).
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Collective Restraint
+Black Lotus
+Jace Beleren
+Plains
+Island
+Island
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Collective Restraint.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+? Bot2.Battlefield.Island#1.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Battlefield.Island#1.Activate
+[T6 Bot2.Main2]
+? Bot1.Life = 18
+? Bot2.Battlefield.Island#1.Tapped = true
+? Bot2.Battlefield.Island#2.Tapped = false
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T10 Bot2.Main1]
+Bot2.Attack(Memnite#1; Memnite#2 > Bot1)
+? Combat.AttackCost = {4}
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+[T10 Bot2.Main2]
+? Bot1.Life = 16
+? Bot2.Battlefield.Island#1.Tapped = true
+? Bot2.Battlefield.Island#4.Tapped = true
+[T11 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Jace Beleren)
+[T12 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Battlefield.Island#1.Tapped = false
+Bot2.Battlefield.Island#2.Tapped = false

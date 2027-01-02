@@ -1,0 +1,47 @@
+# Channel {1}{B} from the hand: Mox Jet (B) and Mox Pearl pay exactly two, and the pool is empty after the activation. The
+# opposing Ornithopter can't block this turn: our Ornithopter attacks and the block is refused; on turn 5 the same block is
+# allowed. The card goes to the graveyard (CR 602.1, 509.1a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Ornithopter
+Shinen of Fear's Chill
+Plains x20
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shinen of Fear's Chill.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ornithopter > Bot2)
+! Bot2.Block(Ornithopter > Ornithopter)
+[T5 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Block(Ornithopter > Ornithopter)
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Shinen of Fear's Chill
+Stack.Count = 0

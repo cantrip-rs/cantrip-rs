@@ -1,0 +1,42 @@
+# Soul Partition on Bot1's own Mind Stone: Bot1 is not its own opponent, so the Stone is recast for its {2} alone.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+Mind Stone
+Soul Partition
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Soul Partition.Cast(Bot1.Battlefield.Mind Stone)
+Bot1.Pass
+Bot2.Pass
+? Exile = Mind Stone
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Exile.Mind Stone.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot1.Battlefield.Mind Stone.Tapped = false

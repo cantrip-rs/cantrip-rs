@@ -1,0 +1,73 @@
+# Captain Marvel ({5}{R}{W}): Bot1's Travel Preparations puts a +1/+1 counter on Bot1's Memnite and on Bot2's: one trigger for each. Bot1 accepts one and declines
+# the other. The counter put on Captain Marvel itself, a Kree, triggers nothing, and nor does the counter Bot2 puts on its Memnite on turn 4.
+
+[Bot1 Deck]
+Gleemox x5
+Black Lotus
+Captain Marvel, Apex Avenger
+Travel Preparations
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Battlegrowth
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Captain Marvel, Apex Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Captain Marvel, Apex Avenger.Keywords = DoubleStrike; Flying; Indestructible
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Travel Preparations.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Captain Marvel, Apex Avenger; Captain Marvel, Apex Avenger)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Battlefield.Captain Marvel, Apex Avenger.Counters.PlusOnePlusOne = 1
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Battlegrowth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Captain Marvel, Apex Avenger.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Captain Marvel, Apex Avenger.Power = 5

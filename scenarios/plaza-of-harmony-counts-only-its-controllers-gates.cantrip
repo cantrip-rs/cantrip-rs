@@ -1,0 +1,32 @@
+# Bot2's Simic Guildgate is no Gate Bot1 controls: the first Plaza gains no life and makes no mana with its last
+# ability. With Basilisk Gate that ability makes colorless mana. One Gate is still too few for the second Plaza.
+
+[Bot1 Deck]
+Plaza of Harmony
+Plaza of Harmony
+Basilisk Gate
+Island x20
+
+[Bot2 Deck]
+Simic Guildgate
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Simic Guildgate.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plaza of Harmony.Play
+? Stack.Count = 0
+Bot1.Battlefield.Plaza of Harmony.Activate(Ability: any type)
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Hand.Basilisk Gate.Play
+Bot1.Battlefield.Plaza of Harmony.Activate(Ability: any type)
+? Bot1.Mana = {C}
+[T7 Bot1.Main1]
+Bot1.Hand.Plaza of Harmony.Play
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Life = 20

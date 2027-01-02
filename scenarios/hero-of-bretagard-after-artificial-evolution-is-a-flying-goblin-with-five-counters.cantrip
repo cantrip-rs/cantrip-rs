@@ -1,0 +1,57 @@
+# "Angel" is a word of Hero of Bretagard's text (CR 612.2). Artificial Evolution changes it to Goblin. Merciless Eviction then exiles
+# five artifacts, five counters: the Hero has flying and is a Goblin, but with fewer than ten it is no God and not indestructible.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Hero of Bretagard
+Merciless Eviction
+Artificial Evolution
+Mox Pearl x2
+Mox Jet x2
+Mox Sapphire
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hero of Bretagard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Hero of Bretagard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Angel)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merciless Eviction.Cast
+Bot1.Modes(Exile all artifacts.)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hero of Bretagard.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Hero of Bretagard.Keywords = Flying
+Bot1.Battlefield.Hero of Bretagard.Subtypes = Goblin; Human; Warrior

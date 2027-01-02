@@ -1,0 +1,36 @@
+# Aegis Turtle (0/5) under Weakness is -2/4: sacrificed, it draws no cards (CR 107.1b), and Bot1 gains 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Aegis Turtle
+Weakness
+Momentous Fall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weakness.Cast(Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aegis Turtle.Power = -2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Momentous Fall.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Hand.Count = 0

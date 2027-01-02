@@ -1,0 +1,6 @@
+{
+  "name": "Overwhelming Victory",
+  "manaCost": "{4}{R}",
+  "type": "Instant — Lesson",
+  "oracleText": "Overwhelming Victory deals 5 damage to target creature. Each creature you control gains trample and gets +X/+0 until end of turn, where X is the amount of excess damage dealt this way."
+}

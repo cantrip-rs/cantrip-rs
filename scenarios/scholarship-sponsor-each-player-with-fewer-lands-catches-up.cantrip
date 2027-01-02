@@ -1,0 +1,54 @@
+# Three players. Bot3 has two lands, the most; Bot2 has one and Bot1 none. Bot1 finds two basic lands, Bot2 one - it can't take two - and
+# Bot3 doesn't search. They enter tapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Scholarship Sponsor
+Memnite x4
+Plains x15
+
+[Bot2 Deck]
+Island
+Forest x6
+Forest x15
+
+[Bot3 Deck]
+Mox Emerald
+Exploration
+Mountain x5
+Mountain x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Exploration.Cast
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Mountain.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Scholarship Sponsor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Plains; Plains)
+! Bot2.Search(Forest; Forest)
+Bot2.Search(Forest)
+! Bot3.Search
+
+[Expect]
+Bot1.Battlefield = Plains; Plains; Scholarship Sponsor
+Bot1.Battlefield.Plains#1.Tapped = true
+Bot1.Battlefield.Plains#2.Tapped = true
+Bot2.Battlefield = Forest; Island
+Bot2.Battlefield.Forest.Tapped = true
+Bot3.Battlefield.Count = 4

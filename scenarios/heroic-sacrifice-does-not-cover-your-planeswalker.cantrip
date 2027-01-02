@@ -1,0 +1,53 @@
+# "You and creatures you control": Bot2's Shock at Bot1's Gideon of the Trials is dealt to Gideon, which loses two loyalty counters, and the
+# chosen Darksteel Myr takes nothing.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Gleemox x6
+Darksteel Myr
+Gideon of the Trials
+Heroic Sacrifice
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Darksteel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gideon of the Trials.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Heroic Sacrifice.Cast(Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Gideon of the Trials)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Gideon of the Trials.Counters.Loyalty = 1
+Bot1.Battlefield.Darksteel Myr.Damage = 0

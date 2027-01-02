@@ -1,0 +1,31 @@
+# Muse Vortex with X = 1: Merfolk Secretkeeper is a creature card, but Venture Deeper, its Adventure, is a sorcery spell of mana value 1. It is
+# cast free and Bot2 mills four (13 -> 9).
+
+[Bot1 Deck]
+Gleemox x3
+Muse Vortex
+Island x3
+Merfolk Secretkeeper
+Island x12
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Muse Vortex.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Merfolk Secretkeeper)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 9
+Exile = Merfolk Secretkeeper

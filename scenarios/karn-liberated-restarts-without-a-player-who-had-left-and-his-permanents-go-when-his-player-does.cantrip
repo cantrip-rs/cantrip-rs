@@ -1,0 +1,69 @@
+# Karn Liberated in a game of four (his rulings; CR 728.1, 800.4a). Bot3, who conceded, is not in the new game: three begin it, so its
+# starting player draws on the first turn (CR 103.8a). Bot2's Memnite, exiled with Karn, enters under Bot1's control; when Bot1 leaves the
+# new game, the Memnite is exiled, and Bot2 and Bot4 play on.
+[Shuffles]
+Keep
+Keep
+Keep
+[Bot1 Deck]
+Karn Liberated
+Black Lotus
+Gleemox x4
+Island
+Island x33
+[Bot2 Deck]
+Memnite
+Swamp x39
+[Bot3 Deck]
+Swamp x40
+[Bot4 Deck]
+Swamp x40
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Hand.Karn Liberated.Cast
+Bot1.Pass
+Bot1.Battlefield.Karn Liberated.Activate(Bot2; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot2.Choose(Memnite)
+[T5 Bot1.Main1]
+Bot3.Concede
+Bot1.Battlefield.Karn Liberated.Activate(Bot4; Ability: +4)
+[T8 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Ability: Restart)
+? Turn = 8
+Bot1.Pass
+Bot2.Pass
+Bot4.Pass
+Bot1.Keep
+Bot2.Keep
+Bot4.Keep
+? Bot3.Hand.Count = 0
+? Bot3.Library.Count = 0
+[T1 Bot1.Main1]
+? Bot1.Hand.Count = 8
+? Bot1.Battlefield = Memnite; Swamp
+Bot1.Concede
+[T2 Bot2.Main1]
+[Expect]
+Turn = 2
+Exile = Memnite; Swamp
+Bot3.LostTo = Conceded
+Bot2.Hand.Count = 8
+Result = InProgress

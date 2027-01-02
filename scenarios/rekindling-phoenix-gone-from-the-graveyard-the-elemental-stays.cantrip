@@ -1,0 +1,49 @@
+# Cremate exiles the Phoenix. At Bot1's upkeep the token's ability has no target - Serra Angel has another name - so nothing happens and
+# the token is not sacrificed (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rekindling Phoenix
+Mox Ruby
+Murder
+Mox Jet
+Entomb
+Serra Angel
+Island x12
+
+[Bot2 Deck]
+Cremate
+Mox Jet
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Serra Angel)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rekindling Phoenix.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Rekindling Phoenix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Cremate.Cast(Bot1.Graveyard.Rekindling Phoenix)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Elemental Token; Mox Jet; Mox Ruby
+Bot1.Graveyard.Serra Angel.Power = 4
+Exile = Rekindling Phoenix
+Bot1.Battlefield.Elemental Token.Power = 0

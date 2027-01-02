@@ -1,0 +1,49 @@
+# Phantom General ({3}{W}, 2/3): "Creature tokens you control get +1/+1." Bot1 casts it with four Mox Pearls on turn 1 and keeps two Mox Pearls.
+# On turn 3 it casts Raise the Alarm for {1}{W}: the two 1/1 Soldier tokens are 2/2 (CR 111.4, 613.4c). The General itself stays 2/3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Phantom General
+Raise the Alarm
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Phantom General.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#5.Activate
+Bot1.Battlefield.Mox Pearl#6.Activate
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phantom General.Power = 2
+Bot1.Battlefield.Phantom General.Toughness = 3
+Bot1.Battlefield.Soldier Token#1.Power = 2
+Bot1.Battlefield.Soldier Token#1.Toughness = 2
+Bot1.Battlefield.Soldier Token#2.Power = 2
+Bot1.Battlefield.Soldier Token#2.Toughness = 2

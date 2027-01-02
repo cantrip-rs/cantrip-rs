@@ -1,0 +1,52 @@
+# Urza's Command, modes 2 and 3: "Create a tapped Powerstone token." and the tapped 0/0 Construct, which "gets +1/+1 for each
+# artifact you control". Bot1's artifacts are its Memnite, the Powerstone token (an artifact, CR 111.10h) and the Construct itself:
+# 3, so the Construct is 3/3. The Powerstone and the Construct both enter tapped. No card is drawn: the hand stays at 4.
+[Bot1 Deck]
+Memnite
+Urza's Command
+Island x20
+[Bot2 Deck]
+Memnite
+Plains x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Urza's Command.Cast
+Bot1.Modes(2; 3)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Construct Token.Tapped = true
+Bot1.Battlefield.Construct Token.Power = 3
+Bot1.Battlefield.Construct Token.Toughness = 3
+Bot1.Battlefield.Powerstone Token.Tapped = true
+Bot1.Battlefield = Island; Island; Island; Island; Memnite; Powerstone Token; Construct Token
+Bot1.Hand.Count = 4

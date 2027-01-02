@@ -1,0 +1,72 @@
+# Daring Fiendbonder, graveyard: "{1}{B}, Exile this card from your graveyard: Put an indestructible counter on target creature.
+# Activate only as a sorcery." Turn 1 Bot1 casts Memnite and pays for Fiendbonder with four Moxen; it attacks alone in its haste
+# (CR 508.1d). Turn 2 Bot2 Lightning Bolts Fiendbonder (5/1) into Bot1's graveyard. Turn 3 Bot1 exiles it for {1}{B} from Mox
+# Jet and Mox Pearl (pool empty) and puts an indestructible counter on Memnite. Turn 4 Bot2 Bolts Memnite for 3, and Memnite
+# survives as a 1/1 (CR 122.1b, 702.12b).
+
+[Bot1 Deck]
+Memnite
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Daring Fiendbonder
+Forest x20
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Daring Fiendbonder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Daring Fiendbonder > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Daring Fiendbonder)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Graveyard.Daring Fiendbonder.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Daring Fiendbonder
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = Indestructible
+Stack.Count = 0

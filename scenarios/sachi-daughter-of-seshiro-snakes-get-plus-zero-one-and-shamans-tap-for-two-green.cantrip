@@ -1,0 +1,49 @@
+# Sachi's two lines (CR 613.4c, 613.1f): other Snake creatures Bot1 controls get +0/+1, so Ankle Biter is 1/2 while Sachi stays 1/3, and Sachi,
+# a Shaman, has the granted "{T}: Add {G}{G}." ability. On turn 3 Sachi taps for {G}{G}, and the spare {G} pays for Ankle Biter.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Sachi, Daughter of Seshiro
+Ankle Biter
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sachi, Daughter of Seshiro.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sachi, Daughter of Seshiro.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Ankle Biter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ankle Biter.Toughness = 2
+? Bot1.Battlefield.Ankle Biter.Power = 1
+? Bot1.Battlefield.Sachi, Daughter of Seshiro.Toughness = 3
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Ankle Biter; Forest; Forest; Mox Emerald; Mox Jet; Mox Pearl; Sachi, Daughter of Seshiro
+Bot1.Battlefield.Ankle Biter.Toughness = 2
+Bot1.Battlefield.Sachi, Daughter of Seshiro.Toughness = 3
+Bot1.Battlefield.Sachi, Daughter of Seshiro.Tapped = true

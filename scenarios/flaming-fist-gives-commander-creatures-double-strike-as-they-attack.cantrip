@@ -1,0 +1,48 @@
+# Flaming Fist: commander creatures Bot1 owns have "Whenever this creature attacks, it gains double strike until end of turn."
+# Bot1's commander Isamaru attacks and gains it (Memnite beside it, no commander, does not), and it is gone by the next turn.
+# Double strike makes Isamaru's 2 power deal 4.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Flaming Fist
+Mox Pearl
+Black Lotus
+Memnite
+Plains x14
+
+[Bot2 Commander]
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Flaming Fist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flaming Fist.Subtypes = Background
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = DoubleStrike
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 35
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)

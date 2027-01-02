@@ -1,0 +1,80 @@
+# Leatherhead, Swamp Stalker sheds her hexproof counter on turn 4 and destroys a Gleemox. On turn 6 Bot1, with Fear of Sleep Paralysis, flashes in
+# One with the Kami as she attacks and stuns her: that counter can't be removed (CR 101.2), so nothing is asked and nothing is destroyed.
+
+[Bot1 Deck]
+Gleemox x6
+Fear of Sleep Paralysis
+One with the Kami
+Island x20
+
+[Bot2 Deck]
+Gleemox x6
+Leatherhead, Swamp Stalker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Leatherhead, Swamp Stalker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Fear of Sleep Paralysis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Leatherhead, Swamp Stalker)
+Bot1.Block()
+Bot2.Accept
+Bot2.Target(Bot1.Battlefield.Gleemox)
+[T4 Bot2.Main2]
+? Bot1.Graveyard = Gleemox
+? Bot1.Life = 15
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Leatherhead, Swamp Stalker)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.One with the Kami.Cast(Bot1.Battlefield.Fear of Sleep Paralysis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Leatherhead, Swamp Stalker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Block()
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 10
+Bot1.Graveyard = Gleemox
+Bot2.Battlefield.Leatherhead, Swamp Stalker.Counters.Stun = 1

@@ -1,0 +1,44 @@
+# Equipped Memnite attacks: a 2/2 Astartes Warrior with vigilance joins, attacking and untapped, and then both attackers have menace, so Bot2's
+# one creature blocks neither. The menace is gone the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Inquisitorial Rosette
+Ornithopter
+Island x2
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Inquisitorial Rosette.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Inquisitorial Rosette.Activate(Memnite)
+? Bot1.Mana = {W}
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Astartes Warrior Token.Keywords = Menace; Vigilance
+? Bot1.Battlefield.Astartes Warrior Token.Tapped = false
+? Bot1.Battlefield.Astartes Warrior Token.Colors = White
+? Bot1.Battlefield.Memnite.Keywords = Menace
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+! Bot2.Block(Phyrexian Walker > Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Astartes Warrior Token.Keywords = Vigilance
+Bot1.Battlefield.Memnite.Keywords = (absent)

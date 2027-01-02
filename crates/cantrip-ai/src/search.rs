@@ -645,7 +645,7 @@ impl Kept {
                     cancel::board_hash(&w.game.state),
                     std::mem::discriminant(&p.request.kind),
                     p.request.player,
-                    w.game.log.len(),
+                    w.game.recorded(),
                     window,
                     p.turn,
                 ));
@@ -669,7 +669,7 @@ impl Kept {
                 w.game.goto(w.positions[i].node);
                 let mut at = i;
                 while let Some(&up) = parent[wi].get(&at) {
-                    let quiet = w.game.log[facts[up].3.min(f.3)..f.3]
+                    let quiet = w.game.recorded_from(facts[up].3)
                         .iter()
                         .all(|r| matches!(r.event, Event::StepBegan { .. }));
                     if !quiet || facts[up].5 != f.5 {
@@ -781,6 +781,17 @@ pub(crate) fn random_before(game: &Game) -> bool {
         .iter()
         .filter(|f| f.pending.is_some() || !f.answers.is_empty())
         .any(|f| !f.staged && game.state.random_since(Mark(f.mark)))
+}
+
+/// Whether another seat has answered, in the opening still being run, a question their hand had them asked: what they may do any
+/// time they could mulligan (CR 103.5b) or with their opening hand (CR 103.6). A world deals them another hand, for which the
+/// opening re-run (`Game::answer`) asks other questions, and their answers would answer those. With nothing drawn on the generator
+/// in the run (`random_before`), a player answers yes or no once, as they keep: a second such answer is to a question of the hand.
+pub(crate) fn asked_of_anothers_hand(game: &Game, seat: PlayerId) -> bool {
+    let Some(frame) = game.state.agenda.last().filter(|f| f.kind == FrameKind::Opening) else { return false };
+    game.state.seats().filter(|&p| p != seat).any(|p| {
+        frame.answers.iter().filter(|(by, answer)| *by == Some(p) && matches!(answer, Answer::Yes | Answer::No)).count() > 1
+    })
 }
 
 /// The difference a prior or a value may show between two evaluations of the same input: a remote evaluator batches
@@ -2217,7 +2228,8 @@ impl Search<'_> {
         let mut shape = Shape::default();
         let mut line = true;
         for w in self.forks.worlds.iter().filter(|w| !w.dead) {
-            let turns = |n: usize| w.positions[self.nodes[n].pos].turn - w.root_turn;
+            // A line into a game restarted (CR 728) is on an earlier turn than its root.
+            let turns = |n: usize| w.positions[self.nodes[n].pos].turn.saturating_sub(w.root_turn);
             let below = |n: usize, e: &Edge| match e.child {
                 Child::Node(c) if e.n > 0 => Some((c, usize::from(self.nodes[c].pos != self.nodes[n].pos))),
                 _ => None,
@@ -4095,7 +4107,8 @@ pub fn search_valued(
     // (`Game::answer`), and a fork's generator is another (`Game::reseed`), so in every world it would draw otherwise -
     // a mulligan's shuffle and redraw dealt again, a hand the seat never had. No world can be both dealt anew and the
     // game the seat saw: the network answers alone. (The fix is in the engine: such a run asked in stages.)
-    if random_before(game) {
+    // Nor one of another hand than the one that had its player asked something of it already.
+    if random_before(game) || asked_of_anothers_hand(game, request.player) {
         return network();
     }
     if mode == InfoMode::Hidden && prior.is_empty() {

@@ -1,0 +1,53 @@
+# Jiwari, the Earth Aflame, battlefield {X}{R} with X = 0 is paid with one red mana; Bot1 has no green source (Moxen Ruby,
+# Pearl, Jet, Sapphire and a Mountain). Bot2's Phyrexian Walker takes 0 damage and stays on the battlefield (CR 601.2b-f,
+# 107.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Jiwari, the Earth Aflame
+Mountain x20
+[Bot2 Deck]
+Phyrexian Walker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jiwari, the Earth Aflame.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Jiwari, the Earth Aflame.Activate(X: 0; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Phyrexian Walker
+Bot1.Battlefield.Jiwari, the Earth Aflame.Tapped = true
+Stack.Count = 0

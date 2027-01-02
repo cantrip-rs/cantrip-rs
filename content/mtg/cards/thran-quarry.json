@@ -1,0 +1,5 @@
+{
+  "name": "Thran Quarry",
+  "type": "Land",
+  "oracleText": "At the beginning of the end step, if you control no creatures, sacrifice this land.\n{T}: Add one mana of any color."
+}

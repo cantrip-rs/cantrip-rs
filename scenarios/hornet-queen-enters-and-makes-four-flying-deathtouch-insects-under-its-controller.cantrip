@@ -1,0 +1,39 @@
+# Hornet Queen: "When this creature enters, create four 1/1 green Insect creature tokens with flying and deathtouch." Turn 1
+# has seven mana and nothing else: Black Lotus gives GGG, Mox Jet, Mox Pearl and Mox Ruby give one each, and Forest gives the last
+# one. The Queen and the four Insects are checked for every characteristic the text gives them (size, colour, keywords, controller).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Hornet Queen
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hornet Queen.Cast
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Hornet Queen.Power = 2
+Bot1.Battlefield.Hornet Queen.Toughness = 2
+Bot1.Battlefield.Hornet Queen.Keywords = Deathtouch; Flying
+Bot1.Battlefield.Insect Token#1.Colors = Green
+Bot1.Battlefield.Insect Token#1.Power = 1
+Bot1.Battlefield.Insect Token#1.Toughness = 1
+Bot1.Battlefield.Insect Token#4.Keywords = Deathtouch; Flying
+Bot1.Mana =

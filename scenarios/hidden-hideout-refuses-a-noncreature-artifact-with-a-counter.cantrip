@@ -1,0 +1,41 @@
+# Hidden Hideout's {2}, {T} ability targets a creature you control with a counter. Chalice of the Void (an artifact with charge counters,
+# not a creature) is refused as the target on turn 5, so the Hideout stays untapped. On turn 3 the Hideout's white mana pays for Sol Ring,
+# Sol Ring's two colourless pay for Chalice of the Void with X = 1 (one charge counter).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Hidden Hideout
+Sol Ring
+Chalice of the Void
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hidden Hideout.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hidden Hideout.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Chalice of the Void.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Hidden Hideout.Activate(Ability: {2}; Bot1.Battlefield.Chalice of the Void)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Hidden Hideout.Tapped = false

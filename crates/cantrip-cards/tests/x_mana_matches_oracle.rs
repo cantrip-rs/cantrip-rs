@@ -90,6 +90,23 @@ fn x_mana_is_declared_exactly_where_the_oracle_text_says_it() {
     assert!(wrong.is_empty(), "\"Spend only ... mana on X\" declared otherwise than the Oracle text says:\n{}", wrong.join("\n"));
 }
 
+/// "Spend only mana produced by creatures to cast this spell" (CR 106.3, 601.2h) is `CardDef::mana_only_from`, and nothing else is.
+#[test]
+fn mana_only_from_is_declared_exactly_where_the_oracle_text_says_it() {
+    let table = CardTable::new(cantrip_cards::all());
+    let wrong: Vec<_> = table
+        .cards
+        .iter()
+        .filter(|card| {
+            let text = plain(card.text);
+            let says = if text.contains("spend only mana produced by creatures to cast this spell") { SourceKinds::of(SourceKind::Creature) } else { SourceKinds::NONE };
+            card.mana_only_from != says || says.is_empty() && text.contains("spend only mana produced by")
+        })
+        .map(|card| card.name)
+        .collect();
+    assert!(wrong.is_empty(), "mana_only_from declared otherwise than the Oracle text says: {wrong:?}");
+}
+
 #[test]
 fn each_restriction_is_read_as_the_mana_it_names() {
     assert_eq!(named(&plain("Spend only black mana on X.")), Some(XMana::only(Mana::B)));

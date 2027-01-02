@@ -1,0 +1,53 @@
+# Two Thieves of Blood entering at the same time (the 2015-11-04 ruling, CR 614.12): the replacement effect of one is applied
+# first and takes the only counter there is, so that one enters with a +1/+1 counter and the other with none. Living Death
+# returns both from Bot1's graveyard, where Faithless Looting discarded them; the counter is Everflowing Chalice's.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Thief of Blood
+Thief of Blood
+Everflowing Chalice
+Mana Crypt
+Black Lotus
+Living Death
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Thief of Blood; Thief of Blood)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Everflowing Chalice.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Thief of Blood#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Thief of Blood#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = (absent)

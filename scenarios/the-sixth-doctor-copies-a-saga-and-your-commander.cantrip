@@ -1,0 +1,80 @@
+# The Sixth Doctor as Bot1's commander does not see its own casting. On turn 1 it copies History of Benalia, a Saga that is neither legendary
+# nor an artifact, for two Knights; on turn 3 the other commander, whose copy is no commander: only the card returns to the command zone.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 11; maximum 20
+
+[Bot1 Commander]
+The Sixth Doctor
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Gleemox x9
+History of Benalia
+Unsummon
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Command.The Sixth Doctor.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.History of Benalia.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight Token#2.Power = 2
+? Bot1.Battlefield.Knight Token#3 = (absent)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Power = 2
+? Turn = 3
+? Bot1.Commander.Isamaru, Hound of Konda.CastCount = 1
+
+[Expect]
+Turn = 3
+Bot1.Commander.Isamaru, Hound of Konda.CastCount = 1

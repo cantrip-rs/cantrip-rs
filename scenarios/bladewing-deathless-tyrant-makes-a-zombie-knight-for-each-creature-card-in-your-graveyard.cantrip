@@ -1,0 +1,46 @@
+# Bladewing, Deathless Tyrant: "Whenever Bladewing deals combat damage to a player or planeswalker, for each creature card in
+# your graveyard, create a 2/2 black Zombie Knight creature token with menace." Tome Scour has put Grizzly Bears, Memnite and
+# three Islands into Bot1's graveyard; with haste Bladewing hits Bot2 on turn 1 and Bot1 gets two tokens. The noncreature cards
+# there don't count.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Tome Scour
+Bladewing, Deathless Tyrant
+Island
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bladewing, Deathless Tyrant.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Bladewing, Deathless Tyrant > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Zombie Knight Token#2.Power = 2
+Bot1.Battlefield.Zombie Knight Token#2.Toughness = 2
+Bot1.Battlefield.Zombie Knight Token#2.Keywords = Menace
+Bot1.Battlefield.Zombie Knight Token#2.Colors = Black
+Bot1.Battlefield.Zombie Knight Token#2.Subtypes = Knight; Zombie
+Bot1.Battlefield.Zombie Knight Token#3 = (absent)
+Bot1.Battlefield.Bladewing, Deathless Tyrant.Keywords = Flying; Haste

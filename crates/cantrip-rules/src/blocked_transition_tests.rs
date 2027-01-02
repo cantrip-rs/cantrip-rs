@@ -236,6 +236,6 @@ fn a_band_expands_one_declaration_and_refuses_redundant_members() {
     assert_eq!(game.log, history);
     block(&mut game, request, &[(blocker, attacker)]);
     assert_eq!(game.state.blocks.iter().filter(|b| b.blocker == blocker).count(), 2);
-    let events: Vec<_> = game.log.iter().filter_map(|r| match r.event { Event::Blocks { blocker: b, attacker, declared } if b == blocker => Some((attacker, declared)), _ => None }).collect();
+    let events: Vec<_> = game.log.iter().filter_map(|r| match r.event { Event::Blocks { blocker: b, attacker, declared, .. } if b == blocker => Some((attacker, declared)), _ => None }).collect();
     assert_eq!(events, vec![(attacker, true), (other, false)]);
 }

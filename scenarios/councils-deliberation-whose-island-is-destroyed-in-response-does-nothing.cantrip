@@ -1,0 +1,54 @@
+# "If you control an Island" is asked again as the trigger resolves (CR 603.4): Bot2 destroys the Island with Strip Mine while
+# the trigger is on the stack, so nothing is asked, the card stays in the graveyard and only Opt draws (hand 5).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Council's Deliberation
+Opt
+Island
+Island
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Council's Deliberation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Arrange(Island | )
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Step = Main1
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Count = 5

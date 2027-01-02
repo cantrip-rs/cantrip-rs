@@ -1,0 +1,8 @@
+{
+  "name": "Rayami, First of the Fallen",
+  "manaCost": "{1}{B}{G}{U}",
+  "type": "Legendary Creature — Vampire",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "If a nontoken creature would die, exile that card with a blood counter on it instead.\nAs long as an exiled creature card with a blood counter on it has flying, Rayami has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance."
+}

@@ -1,0 +1,58 @@
+# Scuttletide (CR 602.2, 111.1) with three card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune; land:
+# discarded Islands and Plains). Without delirium the Crab stays 0/3.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Plains
+Island
+Island
+Island
+Island
+Scuttletide
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Scuttletide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Scuttletide.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crab Token.Toughness = 3
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Crab Token.Power = 0
+Bot1.Battlefield.Crab Token.Toughness = 3

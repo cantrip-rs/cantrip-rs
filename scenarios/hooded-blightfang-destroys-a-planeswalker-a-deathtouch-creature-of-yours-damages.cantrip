@@ -1,0 +1,74 @@
+# Hooded Blightfang: Gilacorn's combat damage destroys Bot2's Jace Beleren (the attack drains too), though 1 damage would not
+# have removed its loyalty. Noncombat damage does the same: Prodigal Pyromancer with a Basilisk Collar pings a second Jace.
+
+[Bot1 Deck]
+Hooded Blightfang
+Gilacorn
+Prodigal Pyromancer
+Black Lotus
+Black Lotus
+Mox Jet
+Basilisk Collar
+Mox Ruby
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Jace Beleren
+Black Lotus
+Jace Beleren
+Black Lotus
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hooded Blightfang.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gilacorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Prodigal Pyromancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Gilacorn > Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T3 Bot1.Main2]
+? Bot2.Graveyard.Count = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Basilisk Collar.Activate(Prodigal Pyromancer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Revival Experiment",
+  "manaCost": "{4}{B}{G}",
+  "type": "Sorcery",
+  "oracleText": "For each permanent type, return up to one card of that type from your graveyard to the battlefield. You lose 3 life for each card returned this way. Exile Revival Experiment."
+}

@@ -1,0 +1,72 @@
+# With Bot1's commander Memnite on the battlefield, abilities of cards in Bot1's graveyard cost {2} less, but at least one mana. On turn 3
+# the milled T'Chaka's {3} ability costs {1}, the last mana Bot1 has, and Halo Scarab's {2} ability is refused with none left. On turn 5 it is
+# activated for one: the second Gleemox stays untapped. On turn 7 Suspicious Shambler's {4}{B}{B} takes four mana.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Gleemox x4
+Convergence of Dominion
+Island x2
+Island
+T'Chaka, Venerable King
+Halo Scarab
+Suspicious Shambler
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Command.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Convergence of Dominion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Convergence of Dominion.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Suspicious Shambler; Halo Scarab; T'Chaka, Venerable King
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Graveyard.T'Chaka, Venerable King.Activate
+! Bot1.Graveyard.Halo Scarab.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Exile = T'Chaka, Venerable King
+? Turn = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Graveyard.Halo Scarab.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Bot1.Battlefield.Gleemox#2.Tapped = false
+? Turn = 5
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Graveyard.Suspicious Shambler.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Graveyard =
+Bot1.Battlefield.Zombie Token#2.Power = 2

@@ -1,0 +1,42 @@
+# Phantom Nantuko's {T} ability puts one +1/+1 counter on it (CR 602.2, 122.1a): cast on turn one with two Black Lotus-paid counters,
+# it has two counters and is 2/2. On turn three it taps for a third counter and is 3/3. A second activation the same turn is refused,
+# since the Nantuko is tapped (CR 602.2b, 602.5a).
+
+[Bot1 Deck]
+Black Lotus
+Phantom Nantuko
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Phantom Nantuko.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phantom Nantuko.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Phantom Nantuko.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phantom Nantuko.Tapped = True
+! Bot1.Battlefield.Phantom Nantuko.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phantom Nantuko.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Phantom Nantuko.Power = 3
+Bot1.Battlefield.Phantom Nantuko.Toughness = 3
+Bot1.Battlefield.Phantom Nantuko.Tapped = True
+Bot1.Life = 20
+Bot1.Battlefield.Phantom Nantuko.Keywords = Trample

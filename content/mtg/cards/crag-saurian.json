@@ -1,0 +1,8 @@
+{
+  "name": "Crag Saurian",
+  "manaCost": "{R}{R}{R}",
+  "type": "Creature — Lizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever a source deals damage to this creature, that source's controller gains control of this creature."
+}

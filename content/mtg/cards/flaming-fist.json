@@ -1,0 +1,6 @@
+{
+  "name": "Flaming Fist",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Enchantment — Background",
+  "oracleText": "Commander creatures you own have \"Whenever this creature attacks, it gains double strike until end of turn.\""
+}

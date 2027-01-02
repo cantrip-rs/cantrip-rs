@@ -1,0 +1,26 @@
+# Foundry of the Consuls' {5} cost cannot be paid by Foundry itself, since its {T} is part of the same cost: with four Islands
+# the second ability is refused on turn 9, and Foundry and the four Islands stay on the battlefield.
+
+[Bot1 Deck]
+Foundry of the Consuls
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Foundry of the Consuls.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Foundry of the Consuls.Activate(Ability: #2; Cost: short)
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Foundry of the Consuls.Tapped = false

@@ -9,13 +9,14 @@ use crate::cast::announce::{
     announce_twobrids_for, SymbolLifePaid, x_mana_as_paid,
 };
 use crate::cast::as_cast::{AsFace, face_of};
+use crate::static_rules::{AnyColorFrom, AS_ITSELF, AsThough, SNOW};
 use crate::mana::search::{Demand, Supply, transport_flow, transport_flow_as, transports};
 use crate::mana::spending::{GENERIC, ManaGroup, pays, pays_only_as, pays_owed, Spending, stands_for, Symbol};
 use crate::pay::bans;
 use crate::pay::executor::PaymentScope;
 use crate::pay::bans::life_paid;
 use crate::pay::offer::rest_payable;
-use crate::permissions::exile_casts_of;
+use crate::permissions::{exile_casts_of, spell_has_way};
 
 // --- Paying ----------------------------------------------------------------------------------------------------------
 
@@ -73,7 +74,7 @@ impl Unit {
 /// has one way.
 fn unit_pays(how: &Spending, on_any: AnyMana, on: &ManaCost, owed: &ManaCost, unit: &Unit) -> Vec<(ManaCost, ManaCost)> {
     let mut out: Vec<(ManaCost, ManaCost)> = Vec::new();
-    let types = how.types(1 << unit.mana as u8);
+    let types = how.types(1 << unit.mana as u8, unit.snow);
     let shared = if on_any != AnyMana::No && any_type_part(on) { stands_for(on_any) } else { 0 };
     let x_part = owed.x_part();
     let snow = (unit.snow && !unit.apart && owed.snow > 0).then(|| (ManaCost { snow: owed.snow - 1, ..*owed }, *on));
@@ -290,13 +291,13 @@ fn paid_with(any: AnyMana, on_any: AnyMana, on: &ManaCost, total: &ManaCost, pai
     // What paid generic mana other than with mana takes X's part first, as the payment takes it (`ManaCost::x_part`).
     cost.generic -= generic_paid.min(cost.generic);
     let mut supply: Vec<Supply> = Vec::new();
-    for SpentAs { stood, paid, snow, apart } in std::iter::once(SpentAs { stood: [0; 6], paid: *paid, snow: *snow, apart: false }).chain(wider.iter().copied()) {
+    for SpentAs { stood, paid, snow, apart } in std::iter::once(SpentAs { stood: AS_ITSELF, paid: *paid, snow: *snow, apart: false }).chain(wider.iter().copied()) {
         // Mana that can't pay generic costs (CR 106.6) paid only symbols.
         let restriction = apart.then_some(ManaRestriction::NotGeneric);
         for m in 0..6 {
             let plain = paid.0[m] - snow[m].min(paid.0[m]);
             supply.push(Supply { snow: false, stage: 0, types: 1 << m | stood[m], restriction, n: plain });
-            supply.push(Supply { snow: true, stage: 0, types: 1 << m | stood[m], restriction, n: snow[m].min(paid.0[m]) });
+            supply.push(Supply { snow: true, stage: 0, types: 1 << m | stood[m] | stood[SNOW], restriction, n: snow[m].min(paid.0[m]) });
         }
     }
     for &colors in convoking {
@@ -337,10 +338,10 @@ fn paid_with(any: AnyMana, on_any: AnyMana, on: &ManaCost, total: &ManaCost, pai
 }
 
 /// Mana spent under one reading of what it could be spent as (`paid_with`): by type, how much of it from snow sources, the types each
-/// type of it stood for besides its own, and whether it can't pay generic costs (`ManaRestriction::pays_generic`).
+/// type of it, and what of it came from a snow source, stood for besides its own, and whether it can't pay generic costs (`ManaRestriction::pays_generic`).
 #[derive(Clone, Copy)]
 struct SpentAs {
-    stood: [u8; 6],
+    stood: AsThough,
     paid: ManaPool,
     snow: [u32; 6],
     apart: bool,
@@ -365,7 +366,7 @@ fn use_up_mana_cost_spend_rule(cx: &mut Cx, player: PlayerId, spell: ObjectId, a
     let mut wider: Vec<SpentAs> = readings
         .into_iter()
         .filter(|&a| a > base && spent_under[a as usize].0 != ManaPool::default())
-        .map(|a| SpentAs { stood: [stands_for(a); 6], paid: spent_under[a as usize].0, snow: spent_under[a as usize].1, apart: false })
+        .map(|a| SpentAs { stood: [stands_for(a); 7], paid: spent_under[a as usize].0, snow: spent_under[a as usize].1, apart: false })
         .collect();
     wider.extend(spent_as_though.iter().map(|&(_, spent)| spent));
     let (paid, snow) = &spent_under[base as usize];
@@ -527,11 +528,12 @@ fn pool_groups(pool: &ManaPool) -> Vec<ManaGroup> {
     Mana::ALL.into_iter().filter(|&m| pool.get(m) > 0).map(|m| ManaGroup { mana: m, snow: false, restriction: None, from: None, n: pool.get(m) }).collect()
 }
 
-/// The mana in `player`'s pool `how` may spend (its restriction lets it pay for what is paid for, CR 106.6), as groups: by type,
+/// The mana in `player`'s pool `how` may spend (its restriction lets it pay for what is paid for, CR 106.6, and its source was one whose
+/// mana may be, CR 106.3), as groups: by type,
 /// snow source (CR 107.4h), restriction, and the source a rule tells it apart by among `told` (CR 106.3).
 pub(super) fn quality_groups(cx: &Cx, player: PlayerId, how: &Spending, told: &[ManaPart]) -> Vec<ManaGroup> {
     let mut groups: Vec<ManaGroup> = Vec::new();
-    for row in cx.s().mana_from_of(player).filter(|e| how.admits(e.restriction)) {
+    for row in cx.s().mana_from_of(player).filter(|e| how.admits(e.restriction) && how.admits_source(e.kinds)) {
         let from = told.iter().find(|p| p.holds(row)).copied();
         for mana in Mana::ALL {
             let n = row.pool.get(mana);
@@ -653,7 +655,7 @@ fn quality_assign_options(groups: &[ManaGroup], owed: &ManaCost, how: &Spending)
         }
         // A unit the payer may spend as though it were another type (CR 609.4b) is offered so too, wherever that pays what it
         // would not as its own: which way it is spent is the payer's choice (CR 601.2h).
-        let as_though = how.as_though_of()[g.mana as usize];
+        let as_though = how.as_others(g);
         if as_though == 0 { continue; }
         for spent_as in Mana::ALL.into_iter().filter(|&t| as_though & (1 << t as u8) != 0 && pays_only_as(g, owed, t)) {
             let mut option = ActionOption::simple(ActionKind::AssignMana);
@@ -673,8 +675,8 @@ fn quality_assign_options(groups: &[ManaGroup], owed: &ManaCost, how: &Spending)
 /// `told` is what the payment tells apart (`static_rules::mana_told_apart`).
 pub(crate) fn viable_pool_assignments(state: &GameState, player: PlayerId, remaining: &ManaCost, options: &[ActionOption], told: &[ManaPart]) -> Vec<usize> {
     let mut groups: Vec<ManaGroup> = Vec::new();
-    // What a unit of each type is offered as though it were (CR 609.4b): the payment's reading of it, as its options say.
-    let mut as_though = [0u8; 6];
+    // What a unit of each group is offered as though it were (CR 609.4b): the payment's reading of it, as its options say.
+    let mut as_though: Vec<u8> = Vec::new();
     let mut mapped = Vec::new();
     for (index, option) in options.iter().enumerate().filter(|(_, o)| o.kind == ActionKind::AssignMana) {
         let Some(mana) = option.mana else { continue };
@@ -686,29 +688,35 @@ pub(crate) fn viable_pool_assignments(state: &GameState, player: PlayerId, remai
                 let n = state.mana_from_of(player).filter(|row| row.restriction == option.restriction && pick.takes(row))
                     .map(|row| row.pool.get(mana)).sum();
                 groups.push(ManaGroup { mana, snow: option.snow, restriction: option.restriction, from, n });
+                as_though.push(0);
                 groups.len() - 1
             }
         };
         // A unit offered as though it were another type may be spent so (CR 609.4b).
         if let Some(t) = option.spend_as {
-            as_though[mana as usize] |= 1 << t as u8;
+            as_though[at] |= 1 << t as u8;
         }
         mapped.push((index, at));
     }
-    let how = Spending::as_though(as_though).telling_apart(groups.iter().any(|g| g.judged().is_some()));
+    let how = Spending::PLAIN.telling_apart(groups.iter().any(|g| g.judged().is_some()));
     mapped.into_iter().filter_map(|(index, at)| {
         if groups[at].n == 0 { return None; }
         let option = &options[index];
         let mut with = groups.clone();
         with[at].n -= 1;
-        let pays = |rest: &ManaCost| quality_plan(&with, rest, &how).is_some();
+        let mut supply = group_supply(&with);
+        for (unit, others) in supply.iter_mut().zip(&as_though) { unit.types |= others; }
+        let pays = |rest: &ManaCost| Demand::shapes(rest, 1, &how).into_iter().any(|mut demand| {
+            demand.retain(|d| d.n > 0);
+            transports(&supply, &demand)
+        });
         if option.pay_snow {
             return (option.snow && remaining.snow > 0 && pays(&ManaCost { snow: remaining.snow - 1, ..*remaining })).then_some(index);
         }
         // Spent as the option says, on any symbol but {S}.
         let mana = option.spend_as.unwrap_or(groups[at].mana);
         let unit = Unit { apart: groups[at].judged().is_some(), ..Unit::plain(mana) };
-        unit_pays(&how.as_itself(), AnyMana::No, &ManaCost::ZERO, remaining, &unit).iter().any(|(rest, _)| pays(rest)).then_some(index)
+        unit_pays(&how, AnyMana::No, &ManaCost::ZERO, remaining, &unit).iter().any(|(rest, _)| pays(rest)).then_some(index)
     }).collect()
 }
 
@@ -854,8 +862,8 @@ pub(crate) fn activation_any_of(cx: &Cx, player: PlayerId, source: ObjectId, def
 pub(crate) fn payment_for(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying) -> ManaPayment {
     match purpose {
         Paying::Casting { symbols } if cx.s().obj(source).zone.is(ZoneKind::Stack) => {
-            // The subtypes, only where some of the player's mana is limited by them.
-            spell_payment(cx, player, source, cx.s().restricted_of(player).any(|(r, _)| r.reads_subtypes_or_colors()), symbols)
+            // Only what some of the player's mana is limited by is worked out.
+            spell_payment(cx, player, source, SpellReads::of(cx.s().restricted_of(player).map(|(r, _)| r)), symbols)
         }
         Paying::Activating(payment, _) => payment,
         Paying::CumulativeUpkeep => ManaPayment::CumulativeUpkeep,
@@ -879,14 +887,34 @@ pub(crate) fn spending_for(cx: &Cx, source: ObjectId, purpose: Paying) -> Spendi
     }
 }
 
+/// What of a spell the mana at hand is limited by that takes working out (CR 106.6), and is worked out only where some of it asks
+/// (`ManaRestriction::reads_subtypes_or_colors`, `ManaRestriction::reads_freerunning`).
+#[derive(Clone, Copy)]
+pub(crate) struct SpellReads {
+    pub(crate) subtypes: bool,
+    pub(crate) freerunning: bool,
+}
+
+impl SpellReads {
+    const NONE: SpellReads = SpellReads { subtypes: false, freerunning: false };
+
+    pub(crate) fn of(restrictions: impl Iterator<Item = ManaRestriction>) -> SpellReads {
+        restrictions.fold(SpellReads::NONE, |reads, r| SpellReads {
+            subtypes: reads.subtypes || r.reads_subtypes_or_colors(),
+            freerunning: reads.freerunning || r.reads_freerunning(),
+        })
+    }
+}
+
 /// Casting `spell`, a spell on the stack, as it is there (CR 601.2g): its card types, supertypes, mana value with X as
 /// announced (CR 202.3e: 0 for a copy with no mana cost or of a back face, CR 707.9b, 202.3b, and for a face-down spell,
 /// CR 708.4; the cast half's alone, CR 709.3b), whether its mana cost has {X} and the zone it was cast from (CR 601.2a), its
-/// colors (CR 105.2: a face-down spell's none, CR 708.2); its subtypes only `with_subtypes`, where some mana at hand is
-/// limited by them; `symbols`, whether its total cost contains {X} or {C} (CR 601.2f), as the cast determined it.
-pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subtypes: bool, symbols: CostSymbols) -> ManaPayment {
+/// colors (CR 105.2: a face-down spell's none, CR 708.2) and whether it has devoid; its subtypes, and whether it has freerunning (as its controller's
+/// spell, whoever pays), only where some mana at hand `reads` them; `symbols`, whether its total cost contains {X} or {C} (CR
+/// 601.2f), as the cast determined it.
+pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, reads: SpellReads, symbols: CostSymbols) -> ManaPayment {
     let chars = cx.chars(spell);
-    let subtypes = if with_subtypes { chars.subtypes } else { SubtypeSet::NONE };
+    let subtypes = if reads.subtypes { chars.subtypes } else { SubtypeSet::NONE };
     ManaPayment::Spell {
         types: chars.types,
         subtypes,
@@ -902,6 +930,8 @@ pub(crate) fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subt
         flashback: cx.g.cast_for.get().is_some_and(|cast| cast.spell == spell && cast.had_flashback),
         face_down: cx.s().obj(spell).face_down,
         kicked: is_kicked(cx, spell, cx.s().obj(spell).kicked),
+        freerunning: reads.freerunning && spell_has_way(cx, spell, WayKind::Freerunning),
+        devoid: chars.keywords.has(Keyword::Devoid),
         symbols,
     }
 }
@@ -965,7 +995,7 @@ fn spent_effects(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, r
         return restriction.effects();
     }
     let payment = match purpose {
-        Paying::Casting { symbols } if cx.s().obj(source).zone.is(ZoneKind::Stack) => spell_payment(cx, player, source, true, symbols),
+        Paying::Casting { symbols } if cx.s().obj(source).zone.is(ZoneKind::Stack) => spell_payment(cx, player, source, SpellReads { subtypes: true, ..SpellReads::NONE }, symbols),
         _ => payment_for(cx, player, source, purpose),
     };
     restriction.effects_on(&payment)
@@ -973,11 +1003,25 @@ fn spent_effects(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, r
 
 /// How `player` may spend mana on the payment for `source` (`Paying`), `any` and `as_though` what they may spend it as though it
 /// were (CR 609.4b, `spend_any_now`): what it pays for is worked out only where some of their mana is restricted (CR 106.6).
-pub(crate) fn spending(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, any: AnyMana, as_though: [u8; 6]) -> Spending {
+pub(crate) fn spending(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, any: AnyMana, as_though: AsThough) -> Spending {
     let payment = payment_now(cx, player, source, purpose);
     // Where some of it is restricted, whether some can't pay generic costs.
     let apart = payment.is_some() && holds_apart(cx, player);
-    Spending::new(payment, any, as_though).telling_apart(apart)
+    Spending::new(payment, any, as_though).telling_apart(apart).only_from(mana_only_from(cx, source, purpose))
+}
+
+/// What the source of all the mana spent on `source` must have been as it produced it, one of these kinds (CR 106.3): what the text of
+/// a spell being cast says of it (CR 113.6e, 601.2h, `CardDef::mana_only_from`), read as it is paid for; none for anything else, and
+/// for a face-down spell, which has no text (CR 708.2a).
+pub(crate) fn mana_only_from(cx: &Cx, source: ObjectId, purpose: Paying) -> SourceKinds {
+    if !purpose.casting() {
+        return SourceKinds::NONE;
+    }
+    let spell = cx.s().obj(source);
+    if !spell.zone.is(ZoneKind::Stack) || spell.face_down {
+        return SourceKinds::NONE;
+    }
+    cx.cards().texts(cx.s(), spell).fold(SourceKinds::NONE, |kinds, card| kinds.and(cx.card(card).mana_only_from))
 }
 
 /// Whether some mana in `player`'s pool can't pay generic costs (CR 106.6, `ManaRestriction::pays_generic`).
@@ -987,6 +1031,9 @@ fn holds_apart(cx: &Cx, player: PlayerId) -> bool {
 
 /// How much of `player`'s pool could pay generic mana on what `how` pays for (CR 107.4b, 106.6).
 pub(crate) fn generic_payable(cx: &Cx, player: PlayerId, how: &Spending) -> u32 {
+    if how.by_source() {
+        return quality_groups(cx, player, how, &[]).iter().filter(|g| g.judged().is_none()).map(|g| g.n).sum();
+    }
     let restricted = restricted_for(cx, player, how).into_iter().filter(|(r, _)| r.pays_generic()).map(|(_, pool)| pool.total());
     cx.s().player(player).pool.total() + restricted.sum::<u32>()
 }
@@ -1007,6 +1054,12 @@ fn restricted_for(cx: &Cx, player: PlayerId, how: &Spending) -> Vec<(ManaRestric
 
 /// The pool a cost may be paid from as `how` spends mana: unrestricted mana and the restricted mana that may pay for it.
 pub(crate) fn spendable(cx: &Cx, player: PlayerId, how: &Spending) -> ManaPool {
+    if how.by_source() {
+        return quality_groups(cx, player, how, &[]).iter().fold(ManaPool::default(), |mut pool, g| {
+            pool.0[g.mana as usize] += g.n;
+            pool
+        });
+    }
     let mut pool = cx.s().player(player).pool;
     for (_, restricted) in restricted_for(cx, player, how) {
         for m in Mana::ALL {
@@ -1433,23 +1486,22 @@ fn checkpoint_mana(cx: &mut Cx, player: PlayerId, source: ObjectId, purpose: Pay
 /// asked, while no permanent has such a rule.
 /// Both are the payment's `Spending` (`mana::spending`), with what it pays for as it is now (`payment_now`).
 pub(crate) fn spend_any_now(cx: &Cx, player: PlayerId, source: ObjectId, helpers: &Helpers) -> Spending {
-    let given = match helpers.any_by {
-        // A permanent's permission gone, or no longer its controller's (CR 109.5, 611.3a), lets nothing.
-        Some((g, controller)) if helpers.any != AnyMana::No && !exile_casts_of(cx.cards(), cx.s(), &cx.g.log).iter().any(|c| c.grant == g && c.controller == controller) => AnyMana::No,
-        _ => helpers.any,
-    };
+    // A permanent's permission gone, or no longer its controller's (CR 109.5, 611.3a), lets nothing.
+    let gone = helpers.any_by.is_some_and(|(g, controller)| !exile_casts_of(cx.cards(), cx.s(), &cx.g.log).iter().any(|c| c.grant == g && c.controller == controller));
+    let given = if gone { AnyMana::No } else { helpers.any };
     let spenders = static_rules::any_mana_spenders(cx);
     let asked = SpendingAsked { player, source: Some(source), purpose: spending_for(cx, source, helpers.purpose) };
     let any = given.max(static_rules::lets_spend_any_mana(cx, &spenders, &asked));
     // What a resolved effect lets be spent on the ability being activated ("spend blue mana as though ... to activate those abilities").
     let own = match helpers.purpose {
         Paying::Activating(_, instance) => static_rules::activating_as_though(cx, player, source, instance),
-        _ => [0; 6],
+        _ => AS_ITSELF,
     };
-    let as_though = if spenders.is_empty() && own == [0; 6] { own } else { static_rules::spend_as_though(cx, &spenders, &asked, own) };
-    // The permission a spell is being cast by may say it of colorless mana, for that spell and its caster alone.
-    let by_cast = cx.g.casting.is_some_and(|c| c.colorless_as_any_color && c.player == player && c.spell == source);
-    spending(cx, player, source, helpers.purpose, any, static_rules::colorless_as_any_color(as_though, by_cast))
+    let as_though = if own == AS_ITSELF && !static_rules::may_spend_as_though(cx, &spenders) { own } else { static_rules::spend_as_though(cx, &spenders, &asked, own) };
+    // The permission a spell is being cast by may say it of colorless mana or of mana from a snow source, for that spell and its
+    // caster alone.
+    let by_cast = cx.g.casting.filter(|c| !gone && c.player == player && c.spell == source).map_or(AnyColorFrom::default(), |c| c.any_color_from);
+    spending(cx, player, source, helpers.purpose, any, static_rules::as_any_color(as_though, by_cast))
 }
 
 /// `uncovered`, where `how` lets the payer spend some mana as though it were another type (CR 609.4b): as a flow. `owed` is the
@@ -1461,7 +1513,7 @@ pub(super) fn uncovered_as(pool: &ManaPool, owed: &ManaCost, how: &Spending) -> 
 /// What of `due` the pool of `player` does not cover now, `how` what they may spend and on what (its view of the cost already in `due`):
 /// matched as a flow where the kinds of mana there tell more than their types (CR 107.4h, 609.4b, 106.6).
 pub(super) fn uncovered_now(cx: &Cx, player: PlayerId, how: &Spending, due: &ManaCost) -> ManaCost {
-    if due.snow > 0 || how.tells_apart() {
+    if due.snow > 0 || how.tells_apart() || how.by_source() || how.reads_snow() {
         quality_uncovered(&quality_groups(cx, player, how, &[]), due, &how.viewed())
     } else {
         uncovered_as(&spendable(cx, player, how), due, &how.viewed())
@@ -1980,7 +2032,7 @@ mod tests {
 
     /// What one unit of `mana` leaves of `owed` in the first way it may pay it (`unit_pays`), none where it pays nothing.
     fn spend_on(any: AnyMana, on_any: AnyMana, on: &mut ManaCost, owed: &mut ManaCost, mana: Mana) {
-        if let Some(&first) = unit_pays(&Spending::new(None, any, [0; 6]), on_any, on, owed, &Unit::plain(mana)).first() {
+        if let Some(&first) = unit_pays(&Spending::new(None, any, AS_ITSELF), on_any, on, owed, &Unit::plain(mana)).first() {
             (*owed, *on) = first;
         }
     }
@@ -1994,7 +2046,7 @@ mod tests {
         ManaCost { as_generic: AsGeneric::of(n), ..mana(cost) }
     }
 
-    fn spent_as(stood: [u8; 6], paid: ManaPool, apart: bool) -> SpentAs {
+    fn spent_as(stood: AsThough, paid: ManaPool, apart: bool) -> SpentAs {
         SpentAs { stood, paid, snow: [0; 6], apart }
     }
 
@@ -2051,7 +2103,7 @@ mod tests {
         assert!(all(&[apart(R), Unit::plain(R), Unit::plain(U)], mana("{1}{R}"), &how));
         assert!(all(&[apart(R), Unit::plain(R), Unit::plain(G)], mana("{1}{R/G}"), &how));
 
-        let mut white_as_red = [0u8; 6];
+        let mut white_as_red = AS_ITSELF;
         white_as_red[W as usize] = 1 << R as u8;
         let sunglasses = Spending::as_though(white_as_red);
         for lead in [W, R] {
@@ -2075,7 +2127,7 @@ mod tests {
             let mut ways = way(mana(cost), ManaCost::ZERO);
             (0..units).map(|_| { spend_unit(&mut ways, &how, AnyMana::No, &Unit::plain(unit), 0, &[]); ways.len() }).max()
         };
-        assert_eq!(most("{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}", Spending::new(None, AnyMana::Color, [0; 6]), Mana::R, 10), Some(51));
+        assert_eq!(most("{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}", Spending::new(None, AnyMana::Color, AS_ITSELF), Mana::R, 10), Some(51));
         assert_eq!(most("{G/W}{G/U}{B/G}{R/G}", Spending::PLAIN, Mana::G, 4), Some(6));
         assert_eq!(most("{W}{W}{W}{W}{W}", Spending::PLAIN, Mana::W, 5), Some(1));
     }
@@ -2148,9 +2200,9 @@ mod tests {
 
         let red = ManaPool([0, 0, 0, 1, 0, 0]);
         let none = ManaPool::default();
-        let with = |cost: &str| paid_with(AnyMana::No, AnyMana::No, &ManaCost::ZERO, &mana(cost), &none, &[0; 6], &[spent_as([0; 6], red, true)], &[], 0);
+        let with = |cost: &str| paid_with(AnyMana::No, AnyMana::No, &ManaCost::ZERO, &mana(cost), &none, &[0; 6], &[spent_as(AS_ITSELF, red, true)], &[], 0);
         assert!(with("{R}") && !with("{1}") && !with("{U}"));
-        assert!(paid_with(AnyMana::No, AnyMana::Type, &mana("{U}"), &mana("{U}"), &none, &[0; 6], &[spent_as([0; 6], red, true)], &[], 0));
+        assert!(paid_with(AnyMana::No, AnyMana::Type, &mana("{U}"), &mana("{U}"), &none, &[0; 6], &[spent_as(AS_ITSELF, red, true)], &[], 0));
     }
 
     /// CR 702.51a: many creatures of every color leave each way of paying a wide cost once, at most one for each number of each kind of
@@ -2208,8 +2260,22 @@ mod tests {
             let mut cx = cx(&mut game);
             let offered = crate::actions::payable_options(&mut cx, ME).iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(bear));
             assert_eq!(offered, owner == ME, "the cast is offered for the restricted mana only to the commander's owner ({owner:?})");
-            let ManaPayment::Spell { commander, .. } = spell_payment(&cx, ME, bear, false, CostSymbols::NONE) else { panic!("a spell's payment") };
+            let ManaPayment::Spell { commander, .. } = spell_payment(&cx, ME, bear, SpellReads::NONE, CostSymbols::NONE) else { panic!("a spell's payment") };
             assert_eq!(commander, owner == ME, "the spell is the payer's commander only if the payer owns it ({owner:?})");
+        }
+    }
+
+    /// "Spend this mana only to cast spells you don't own" (Thieving Varmint, CR 106.6, 108.3): cards in exile a player may cast are
+    /// offered for the {G}{G} so restricted only where another player owns them.
+    #[test]
+    fn mana_for_spells_you_dont_own_pays_for_another_players_card_alone() {
+        for owner in [ME, THEM] {
+            let (mut game, ids) = table(&[(&EXILER, Zone::BATTLEFIELD, ME), (&BEAR, Zone::exile(owner), owner)]);
+            let bear = ids[1];
+            game.state.add_mana(ME, Mana::G, 2, ids[0], Some(ManaRestriction::SpellsYouDontOwn), ManaLasts::Step, false);
+            let mut cx = cx(&mut game);
+            let offered = crate::actions::payable_options(&mut cx, ME).iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(bear));
+            assert_eq!(offered, owner == THEM, "{owner:?}");
         }
     }
 
@@ -2314,8 +2380,8 @@ mod tests {
         // spent after the Lattice left, it did.
         let (share, total) = (mana("{1}{G}"), mana("{1}{G}"));
         let blue = |n: u32| ManaPool([0, n, 0, 0, 0, 0]);
-        let color = [stands_for(AnyMana::Color); 6];
-        let any_type = [stands_for(AnyMana::Type); 6];
+        let color = [stands_for(AnyMana::Color); 7];
+        let any_type = [stands_for(AnyMana::Type); 7];
         assert!(paid_with(AnyMana::No, AnyMana::No, &share, &total, &blue(1), &[0; 6], &[spent_as(color, blue(1), false)], &[], 0));
         assert!(!paid_with(AnyMana::No, AnyMana::No, &share, &total, &blue(2), &[0; 6], &[], &[], 0));
         // Mana as though it were of any color pays no {C} (CR 105.1); mana of any type does (CR 106.1b).
@@ -2332,7 +2398,7 @@ mod tests {
         let (share, total) = (mana("{R}"), mana("{R}"));
         let white = ManaPool([1, 0, 0, 0, 0, 0]);
         let blue = ManaPool([0, 1, 0, 0, 0, 0]);
-        let mut white_as_red = [0u8; 6];
+        let mut white_as_red = AS_ITSELF;
         white_as_red[Mana::W as usize] = 1 << Mana::R as u8;
         assert!(paid_with(AnyMana::No, AnyMana::No, &share, &total, &ManaPool::default(), &[0; 6], &[spent_as(white_as_red, white, false)], &[], 0));
         assert!(!paid_with(AnyMana::No, AnyMana::No, &share, &total, &white, &[0; 6], &[], &[], 0));

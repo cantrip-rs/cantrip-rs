@@ -1,0 +1,93 @@
+# Shaman of the Great Hunt: haste. Each creature Bot1 controls that deals combat damage to a player gets a counter: the Shaman
+# and later Memnite; Bot2's Bears do not. Then {2}{G/U}{G/U} draws one card per creature with power 4 or greater: the Shaman (7)
+# and Alpine Grizzly (4), not Memnite (3).
+
+[Bot1 Deck]
+Shaman of the Great Hunt
+Black Lotus
+Mox Ruby
+Memnite
+Mox Emerald
+Mox Sapphire
+Alpine Grizzly
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shaman of the Great Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shaman of the Great Hunt.Subtypes = Orc; Shaman
+? Bot1.Battlefield.Shaman of the Great Hunt.Power = 4
+? Bot1.Battlefield.Shaman of the Great Hunt.Toughness = 2
+Bot1.Attack(Shaman of the Great Hunt > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Shaman of the Great Hunt > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Shaman of the Great Hunt > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Shaman of the Great Hunt.Activate(Spend: G, U, W, B)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Shaman of the Great Hunt.Power = 7
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Alpine Grizzly.Power = 4
+Bot2.Battlefield.Grizzly Bears.Power = 2

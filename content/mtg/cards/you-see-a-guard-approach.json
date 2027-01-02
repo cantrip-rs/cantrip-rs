@@ -1,0 +1,6 @@
+{
+  "name": "You See a Guard Approach",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Distract the Guard — Tap target creature.\n• Hide — Target creature you control gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)"
+}

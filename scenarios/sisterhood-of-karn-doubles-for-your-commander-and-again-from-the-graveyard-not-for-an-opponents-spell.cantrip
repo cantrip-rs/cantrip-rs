@@ -1,0 +1,68 @@
+# Sisterhood of Karn: "Whenever you cast a spell from anywhere other than your hand, double the number of +1/+1 counters
+# on this creature" (CR 701.10e). Bot2 casting its commander on turn 2 does nothing. On turn 3 Bot1 casts its commander
+# Raging Goblin from the command zone, for 2 counters, and Faithless Looting with flashback from the graveyard, for 4.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sisterhood of Karn
+Mountain
+Faithless Looting
+Memnite
+Savannah Lions
+Island x30
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Plains x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sisterhood of Karn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Savannah Lions)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot1.Battlefield.Sisterhood of Karn.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sisterhood of Karn.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sisterhood of Karn.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Sisterhood of Karn.Power = 4

@@ -384,3 +384,21 @@ it answers "not able", and the card is not played. No other card and no other pa
 
 **Cards and cases it covers.** Word of Command only. A later card that must be cast "if able" is not covered by this
 entry: its own case is put to the owner.
+
+### RX-14: Shahrazad and stickers are never built
+
+| Rule | Category | Decided by | Date |
+| --- | --- | --- | --- |
+| CR 123, 730 | niche and complex | jschibel | 2027-01-01 |
+
+**What the rules say.** Shahrazad makes the players play a subgame (CR 730). Stickers (CR 123) are put on cards and
+permanents from sticker sheets and change names, abilities, power and toughness.
+
+**What the engine does instead, and why.** Neither exists here, and neither is ever added. Shahrazad is blacklisted. The
+sticker mechanic is banned from the engine, and a card that uses stickers is treated like a silver-border card: a joke,
+not a real card. Nobody claims, builds or reviews one, and a pull request that includes one is rejected for that reason.
+
+**Cards and cases it covers.** Shahrazad, and every card whose text uses stickers (`_____ Goblin` and the others of
+Unfinity). Not "Name Sticker" Goblin, the version of that card fixed for Magic Online, which rolls a die instead: it uses no
+sticker, and is built here.
+`card-list.py`'s `never_built` names them to the card tools, which refuse to claim or list one.

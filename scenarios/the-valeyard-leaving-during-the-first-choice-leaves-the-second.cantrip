@@ -1,0 +1,65 @@
+# CR 701.55c: The Valeyard replaces the one instruction with facing the choice twice, so once that has begun its leaving changes nothing. Bot3
+# controls it and concedes as Bot2 faces the choice of Bot1's Davros, Dalek Creator the first time: Bot2 still faces it a second time.
+
+[Variant]
+Bot1: hand 8; maximum 20
+Bot2: hand 7; maximum 20
+Bot3: hand 6; maximum 20
+
+[Bot1 Deck]
+Gleemox x6
+Davros, Dalek Creator
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Gleemox x5
+The Valeyard
+Island x30
+
+[Actions]
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Battlefield.Gleemox.Activate(Color: Black)
+Bot3.Battlefield.Gleemox.Activate(Color: Red)
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Hand.The Valeyard.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Davros, Dalek Creator.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T4 Bot1.End]
+? Bot2.Hand.Count = 8
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Concede
+Bot2.Modes(You discard a card)
+Bot2.Modes(You discard a card)
+[T5 Bot2.Upkeep]
+
+[Expect]
+Turn = 5
+Bot3.Status = Lost
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 6

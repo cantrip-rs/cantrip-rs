@@ -1,0 +1,52 @@
+# Guilty Conscience on Bot1's Grizzly Bears: it deals 1 combat damage to each of two blockers at once, so the Aura triggers
+# once and deals 2 to the Bears, which die (CR 510.2, 603.2c).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Guilty Conscience
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Guilty Conscience.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter#1 > Grizzly Bears; Ornithopter#2 > Grizzly Bears)
+Bot1.AssignDamage(Grizzly Bears > Ornithopter#1: 1; Grizzly Bears > Ornithopter#2: 1)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+? Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Guilty Conscience; Grizzly Bears
+Bot2.Battlefield = Ornithopter; Ornithopter

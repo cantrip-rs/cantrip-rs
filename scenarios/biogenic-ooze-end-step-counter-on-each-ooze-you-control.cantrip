@@ -1,0 +1,51 @@
+# Biogenic Ooze and the Ooze token it made on turn 1 each get a +1/+1 counter at the beginning of Bot1's end step (CR 603.2, 122.1),
+# so both are 3/3 on turn 2. Bot2 has no Ooze, so nothing of its gets a counter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Forest
+Forest
+Biogenic Ooze
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Biogenic Ooze.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Ooze Token.Power = 3
+? Bot1.Battlefield.Biogenic Ooze.Power = 3
+
+[Expect]
+Bot1.Battlefield.Biogenic Ooze.Power = 3
+Bot1.Battlefield.Ooze Token.Power = 3

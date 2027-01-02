@@ -1,0 +1,8 @@
+{
+  "name": "Signal Pest",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Pest",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nThis creature can't be blocked except by creatures with flying or reach."
+}

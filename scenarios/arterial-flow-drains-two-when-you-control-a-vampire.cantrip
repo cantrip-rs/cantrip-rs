@@ -1,0 +1,50 @@
+# Arterial Flow: "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life." Bot1
+# puts a Cordial Vampire on the battlefield on turn 1, then casts Arterial Flow on turn 5 with three Swamps. Bot2 discards two cards
+# (7 down to 5) and loses 2 (20 to 18); Bot1 gains 2 (20 to 22).
+
+[Bot1 Deck]
+Black Lotus
+Cordial Vampire
+Arterial Flow
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cordial Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Arterial Flow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Island)
+? Stack.Count = 0
+? Bot2.Hand.Count = 5
+? Bot2.Life = 18
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot2.Hand.Count = 5

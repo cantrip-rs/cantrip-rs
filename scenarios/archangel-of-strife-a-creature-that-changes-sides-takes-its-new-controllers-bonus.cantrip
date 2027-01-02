@@ -1,0 +1,64 @@
+# Bot1 chose war and Bot2 peace for Archangel of Strife. Taken by Act of Treason, the Archangel is a creature of a player who chose peace
+# (6/9) and Bot2's choice stays Bot2's. Memnites cast later get their controller's bonus too.
+
+[Variant]
+Bot1: hand 9; maximum 20
+Bot2: hand 5; maximum 20
+
+[Bot1 Deck]
+Gleemox x7
+Archangel of Strife
+Memnite
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Act of Treason
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Archangel of Strife.Cast
+Bot1.Modes(War)
+Bot2.Modes(Peace)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Archangel of Strife)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Archangel of Strife.Power = 6
+? Bot2.Battlefield.Archangel of Strife.Toughness = 9
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot2.Battlefield.Memnite.Toughness = 4
+[T3 Bot1.Upkeep]
+? Turn = 3
+? Bot1.Battlefield.Archangel of Strife.Power = 9
+? Bot1.Battlefield.Archangel of Strife.Toughness = 6
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Archangel of Strife.Power = 9
+Bot1.Battlefield.Archangel of Strife.Toughness = 6

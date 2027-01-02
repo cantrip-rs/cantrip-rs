@@ -1,0 +1,55 @@
+# Red Ghost, Intangible Genius, "Ward {2}" (CR 702.21a): Bot2's Lightning Bolt targets Red Ghost with only the one Mountain that
+# pays for the Bolt, so the ward cost of {2} cannot be paid: the Bolt is countered and Red Ghost stays on the battlefield, 2/3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Red Ghost, Intangible Genius
+Curate
+Island
+Lightning Bolt
+Counterspell
+Mana Leak
+Island x11
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Red Ghost, Intangible Genius.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Red Ghost, Intangible Genius)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Red Ghost, Intangible Genius.Power = 2
+Bot1.Battlefield.Red Ghost, Intangible Genius.Toughness = 3
+Bot2.Graveyard = Lightning Bolt

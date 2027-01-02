@@ -29,6 +29,6 @@ pub static CARD: CardDef = CardDef {
         "{R}: Until end of turn, another target Goblin you control gains flying and \"When this creature deals combat damage, sacrifice it.\"",
     )
     .targets(&[target(targets::another_permanent_of_subtype_you_control::<{ lands::sub(Subtype::Goblin) }>)])],
-    delayed: &[triggered(THIS_DEALS_COMBAT_DAMAGE, effects::sacrifice_self, "When this creature deals combat damage, sacrifice it.").once_per_batch()],
+    delayed: &[triggered(THIS_DEALS_COMBAT_DAMAGE, effects::sacrifice_self, "When this creature deals combat damage, sacrifice it.")],
     ..oracle::DROPKICK_BOMBER
 };

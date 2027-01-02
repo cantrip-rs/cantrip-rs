@@ -19,17 +19,15 @@ const ASK: Question = Question::new(
 );
 
 /// "You may move a counter from this artifact onto that creature." (CR 122.5, 608.2d): a counter of any kind it has, chosen as this
-/// resolves. A counter the creature can't have is not moved (CR 122.5).
+/// resolves among those that can be moved: not one the creature can't have (CR 122.5).
 fn may_move_a_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(entered) = item.subject else { return Ok(()) };
     let can_move = targets::permanent(g, item.object) && targets::permanent(g, entered) && g.obj(item.object).has_counters();
     if !can_move || !effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
         return Ok(());
     }
-    if let Some(kind) = g.choose_counter_kind(item.controller, item.object, item.object)? {
-        if !g.counters_banned(entered, g.controller(entered), kind) {
-            g.move_counters(item.object, entered, kind, 1);
-        }
+    if let Some(kind) = g.choose_counter_kind_to_remove(item.controller, item.object, item.object, Some(entered))? {
+        g.move_counters(item.object, entered, kind, 1);
     }
     Ok(())
 }

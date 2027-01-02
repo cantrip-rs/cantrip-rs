@@ -1,0 +1,11 @@
+{
+  "name": "The Ur-Sphinx",
+  "manaCost": "{6}{W}{U}{B}",
+  "type": "Legendary Creature — Sphinx Avatar",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "Eminence — As long as The Ur-Sphinx is in the command zone or on the battlefield, other Sphinx spells you cast cost {1} less to cast.\nFlying\nWhenever one or more Sphinxes you control attack, each player mills that many cards. For each player, you may cast a card that player milled this way without paying its mana cost.",
+  "keywords": [
+    "Flying"
+  ]
+}

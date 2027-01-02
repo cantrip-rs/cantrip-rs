@@ -1,0 +1,8 @@
+{
+  "name": "T'Challa, the Black Panther",
+  "manaCost": "{1}{G}{W}",
+  "type": "Legendary Creature — Human Noble Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever T'Challa enters or attacks, create a tapped Vibranium token. (It's an artifact with indestructible and \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")\nWhenever you cast an artifact spell with mana value 4 or greater, put two +1/+1 counters on T'Challa."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Geist of the Lonely Vigil",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Defender, flying\nDelirium — This creature can attack as though it didn't have defender as long as there are four or more card types among cards in your graveyard.",
+  "keywords": [
+    "Defender",
+    "Flying"
+  ]
+}

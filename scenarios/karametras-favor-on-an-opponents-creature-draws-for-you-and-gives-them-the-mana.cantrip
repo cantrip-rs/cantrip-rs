@@ -1,0 +1,36 @@
+# Bot1 enchants Bot2's Memnite: the draw is Bot1's (Swamp, the ninth card), and the mana ability is the creature's, so Bot2, who controls it, taps it for red on
+# turn 4 (CR 602.2: only an object's controller can activate its ability).
+
+[Bot1 Deck]
+Forest
+Forest
+Karametra's Favor
+Island
+Island
+Island
+Island
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Karametra's Favor.Cast(Bot2.Battlefield.Memnite)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Memnite.Activate(Color: Red; Ability: any color)
+? Bot2.Mana = {R}
+
+[Expect]
+Turn = 4
+Bot1.Hand = Island; Island; Island; Island; Island; Swamp
+Bot2.Battlefield.Memnite.Tapped = true

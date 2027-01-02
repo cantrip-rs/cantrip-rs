@@ -1,0 +1,47 @@
+# Utopia Vow leaves the granted "{T}: Add one mana of any color." in place: enchanted Memnite taps for red, which pays for Shock on Bot2 in the
+# same main phase. The pool is empty afterwards and Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Forest
+Memnite
+Utopia Vow
+Forest
+Shock
+Forest
+Mountain
+Island
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Utopia Vow.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Memnite.Activate(Color: Red; Ability: any color)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Utopia Vow.AttachedTo = Memnite
+Bot1.Hand = Forest; Mountain; Island
+Bot1.Mana =

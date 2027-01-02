@@ -1,0 +1,6 @@
+{
+  "name": "Necklace of Girion",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Artifact",
+  "oracleText": "Whenever you cast a green spell and whenever a Forest you control enters, put a +1/+1 counter on target creature you control.\n{T}: Add {G}."
+}

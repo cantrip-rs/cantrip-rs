@@ -4,6 +4,8 @@
 mod carry;
 mod counters;
 
+use std::num::NonZeroU32;
+
 use crate::vocab::*;
 use counters::Counters;
 
@@ -379,6 +381,8 @@ pub enum Kept {
     PlayerPair([PlayerId; 2]),
     /// Two or more different colors chosen by one text as it entered (CR 607.2d), in no order.
     Colors(ColorSet),
+    /// The word each player chose as it entered, of the two its text offers them (CR 607.2f, 614.12a).
+    PlayersOptions(PlayersOptions),
     Color(Color),
     /// One of the words an ability offered as it resolved (CR 607.2f), not as the permanent entered (`Choices::option`).
     Option(ChosenOption),
@@ -398,6 +402,37 @@ pub enum Kept {
     /// 114.2, 400.7), that ability being the `Chosen`'s text and way of acquiring it. Read with `Choices::maker`, by any
     /// ability of the emblem, whatever has become of that object.
     Maker(ObjectId),
+}
+
+/// "As this creature enters, each player chooses war or peace" (CR 614.12a, 607.2f): which of the two words of `card`'s `labels`
+/// each player chose. A player who made no choice, one who has left the game as it was asked, chose neither. Archangel of
+/// Strife prints it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct PlayersOptions {
+    /// The card whose text offers the words.
+    pub card: CardId,
+    /// For each word, the players who chose it: a bit for each by seat.
+    chose: [u8; 2],
+}
+
+impl PlayersOptions {
+    /// Nobody has chosen yet.
+    pub fn none(card: CardId) -> PlayersOptions {
+        PlayersOptions { card, chose: [0; 2] }
+    }
+
+    /// `player` chooses the word `index`, the only one they choose.
+    pub fn choose(&mut self, player: PlayerId, index: u8) {
+        for (word, chose) in self.chose.iter_mut().enumerate() {
+            *chose &= !(1 << player.0);
+            *chose |= u8::from(word == usize::from(index)) << player.0;
+        }
+    }
+
+    /// The word `player` chose, by its index.
+    pub fn of(&self, player: PlayerId) -> Option<u8> {
+        (0..self.chose.len() as u8).find(|&word| self.chose[usize::from(word)] >> player.0 & 1 != 0)
+    }
 }
 
 impl Kept {
@@ -475,6 +510,8 @@ pub struct Entered {
     pub player_pair: Option<[PlayerId; 2]>,
     /// The different colors chosen together as it entered (`Kept::Colors`).
     pub colors: Option<ColorSet>,
+    /// The word each player chose as it entered (`Kept::PlayersOptions`).
+    pub players_options: Option<PlayersOptions>,
     pub player: Option<PlayerId>,
     /// The player chosen in secret, and the player who chose them (`Kept::SecretPlayer`).
     pub secret_player: Option<(PlayerId, PlayerId)>,
@@ -521,6 +558,7 @@ impl ChoiceRecord for Choices {
             made.subtype_pair.map(Kept::SubtypePair),
             made.player_pair.map(Kept::PlayerPair),
             made.colors.map(Kept::Colors),
+            made.players_options.map(Kept::PlayersOptions),
             made.secret_player.map(|(player, chooser)| Kept::SecretPlayer(player, chooser)),
         ];
         debug_assert!(values.iter().flatten().count() <= CHOSEN_KEPT, "one text chose more as it entered than is kept");
@@ -591,7 +629,11 @@ impl ChoiceRecord for Choices {
             Kept::Colors(colors) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some(colors),
             _ => None,
         });
-        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player_pair, colors, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
+        let players_options = self.kept.iter().flatten().find_map(|c| match c.value {
+            Kept::PlayersOptions(options) if Some(c.text) == self.by && c.acquired == Acquired::OWN => Some(options),
+            _ => None,
+        });
+        (self.by, Entered { color: self.color, subtype: self.subtype, subtype_pair, player_pair, colors, players_options, player: self.player, secret_player, card, option: self.option, number: self.number, object: self.object })
     }
 
     fn objects_raw(&self) -> [Option<ObjectId>; 1 + CHOSEN_KEPT] {
@@ -655,6 +697,11 @@ impl Choices {
     /// The different colors chosen together by the linked text (CR 607.2d).
     pub fn colors(&self, by: Linked) -> Option<ColorSet> {
         self.kept_to(by, |k| match k { Kept::Colors(colors) => Some(colors), _ => None })
+    }
+
+    /// The word each player chose, to `by`, of the two its text offered them as it entered (CR 607.2f).
+    pub fn players_options(&self, by: Linked) -> Option<PlayersOptions> {
+        self.kept_to(by, |k| match k { Kept::PlayersOptions(options) => Some(options), _ => None })
     }
 
     /// The player chosen, to `by`: as the permanent entered, or by `by` as it resolved or as the permanent transformed.
@@ -1251,6 +1298,19 @@ impl CdaExclusions {
     pub fn union(self, other: Self) -> Self {
         Self(self.0 | other.0)
     }
+
+    /// The keywords that define an excluded characteristic, and so are not copied: changeling, which defines creature types (CR
+    /// 702.73a), and devoid, which defines colors (CR 702.114a).
+    pub fn keywords(self) -> Keywords {
+        let mut keywords = Keywords::NONE;
+        if self.contains(Self::TYPES) {
+            keywords = keywords.with(Keyword::Changeling);
+        }
+        if self.contains(Self::COLOR) {
+            keywords = keywords.with(Keyword::Devoid);
+        }
+        keywords
+    }
 }
 
 /// The texts the exceptions of a copy's values add, each instance once (`Copiable::extra_texts`). A walk of a few slots kept
@@ -1310,65 +1370,73 @@ impl ExtraAbility {
     }
 }
 
-/// The exceptions almost no copy's values have, which every object would pay for in full (`Copiable::rare`).
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-struct RareExceptions {
-    /// Subtypes exceptions added that only one of a double-faced object's faces gained (`Copiable::one_face_subtypes`).
-    one_face_subtypes: SubtypeSet,
-    /// The words the text of each slot of `Copiable::extra_abilities` was given in (`Copiable::with_text_in`).
-    text_words: [Words; Copiable::EXTRA_ABILITIES],
+/// What almost no object has, which every one would pay for in full, kept in four bytes as a `RareKey`: a `Copiable`'s rare
+/// exceptions, an object's rare protections.
+pub trait RareValue: Copy + Eq + std::hash::Hash + std::fmt::Debug + 'static {
+    /// None of it: key 0, which never touches the shared table.
+    const NONE: Self;
+    /// The values that keys name (entry `n - 1` for key `n`), each once. Entries are only ever added, so a key stays good for the
+    /// life of the process, through every undo and copy of a game, as a `Words`'s interned changes do.
+    fn table() -> &'static std::sync::RwLock<Vec<Self>>;
 }
 
-impl RareExceptions {
-    const NONE: RareExceptions = RareExceptions { one_face_subtypes: SubtypeSet::NONE, text_words: [Words::NONE; Copiable::EXTRA_ABILITIES] };
+/// A `RareValue` in four bytes: 0 for none of it, else its entry in the shared table. Equal ones always have one key, so `==` is
+/// their equality; `Hash` hashes the value itself, never the entry's place, so a hash is the same in every process.
+pub struct RareKey<T>(u32, std::marker::PhantomData<fn() -> T>);
+
+impl<T> Clone for RareKey<T> {
+    fn clone(&self) -> Self {
+        *self
+    }
 }
 
-/// The `RareExceptions` that `RareKey` names (entry `n - 1` for key `n`), each once. Entries are only ever added, so a key stays
-/// good for the life of the process, through every undo and copy of a game, as a `Words`'s interned changes do.
-fn rare_exceptions() -> &'static std::sync::RwLock<Vec<RareExceptions>> {
-    static TABLE: std::sync::OnceLock<std::sync::RwLock<Vec<RareExceptions>>> = std::sync::OnceLock::new();
-    TABLE.get_or_init(Default::default)
+impl<T> Copy for RareKey<T> {}
+
+impl<T> PartialEq for RareKey<T> {
+    fn eq(&self, other: &Self) -> bool {
+        self.0 == other.0
+    }
 }
 
-/// A `RareExceptions` in four bytes: 0 for none of them, which never touches the shared table, else its entry there. Equal ones
-/// always have one key, so `==` is their equality; `Hash` hashes the exceptions themselves, never the entry's place, so a hash is
-/// the same in every process. An entry is a distinct set of the subtypes cards' copy exceptions name, of which there are a few
-/// dozen, or the words of a changed text that quotes an exception's.
-#[derive(Clone, Copy, PartialEq, Eq, Default)]
-pub struct RareKey(u32);
+impl<T> Eq for RareKey<T> {}
 
-impl RareKey {
-    const NONE: RareKey = RareKey(0);
+impl<T: RareValue> RareKey<T> {
+    pub const NONE: RareKey<T> = RareKey::entry(0);
 
-    fn of(rare: RareExceptions) -> RareKey {
-        if rare == RareExceptions::NONE {
+    const fn entry(n: u32) -> RareKey<T> {
+        RareKey(n, std::marker::PhantomData)
+    }
+
+    pub fn of(rare: T) -> RareKey<T> {
+        if rare == T::NONE {
             return RareKey::NONE;
         }
-        let place = |all: &[RareExceptions]| all.iter().position(|r| *r == rare).map(|at| RareKey(at as u32 + 1));
-        if let Some(key) = place(&rare_exceptions().read().unwrap_or_else(|e| e.into_inner())) {
+        let place = |all: &[T]| all.iter().position(|r| *r == rare).map(|at| RareKey::entry(at as u32 + 1));
+        if let Some(key) = place(&T::table().read().unwrap_or_else(|e| e.into_inner())) {
             return key;
         }
-        let mut all = rare_exceptions().write().unwrap_or_else(|e| e.into_inner());
+        let mut all = T::table().write().unwrap_or_else(|e| e.into_inner());
         place(&all).unwrap_or_else(|| {
             all.push(rare);
-            RareKey(all.len() as u32)
+            RareKey::entry(all.len() as u32)
         })
     }
 
     #[inline]
-    fn is_none(self) -> bool {
-        self == RareKey::NONE
+    pub fn is_none(self) -> bool {
+        self.0 == 0
     }
 
-    fn get(self) -> RareExceptions {
+    #[inline]
+    pub fn get(self) -> T {
         if self.is_none() {
-            return RareExceptions::NONE;
+            return T::NONE;
         }
-        rare_exceptions().read().unwrap_or_else(|e| e.into_inner())[self.0 as usize - 1]
+        T::table().read().unwrap_or_else(|e| e.into_inner())[self.0 as usize - 1]
     }
 }
 
-impl std::hash::Hash for RareKey {
+impl<T: RareValue> std::hash::Hash for RareKey<T> {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
         if self.is_none() {
             return state.write_u8(0);
@@ -1377,9 +1445,56 @@ impl std::hash::Hash for RareKey {
     }
 }
 
-impl std::fmt::Debug for RareKey {
+impl<T: RareValue> std::fmt::Debug for RareKey<T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         self.get().fmt(f)
+    }
+}
+
+/// The exceptions almost no copy's values have (`Copiable::rare`). An entry of its table is a distinct set of the subtypes cards'
+/// copy exceptions name, of which there are a few dozen, or the words of a changed text that quotes an exception's.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct RareExceptions {
+    /// Subtypes exceptions added that only one of a double-faced object's faces gained (`Copiable::one_face_subtypes`).
+    one_face_subtypes: SubtypeSet,
+    /// The words the text of each slot of `Copiable::extra_abilities` was given in (`Copiable::with_text_in`).
+    text_words: [Words; Copiable::EXTRA_ABILITIES],
+}
+
+impl RareValue for RareExceptions {
+    const NONE: RareExceptions = RareExceptions { one_face_subtypes: SubtypeSet::NONE, text_words: [Words::NONE; Copiable::EXTRA_ABILITIES] };
+
+    fn table() -> &'static std::sync::RwLock<Vec<RareExceptions>> {
+        static TABLE: std::sync::RwLock<Vec<RareExceptions>> = std::sync::RwLock::new(Vec::new());
+        &TABLE
+    }
+}
+
+/// The protections few objects have whose qualities take a whole set to hold (CR 702.16a), together (`Chars::protection_rare`,
+/// `LastKnown::protection_rare`). An entry of its table is a distinct combination of what the cards with such protections name or
+/// choose.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct RareProtections {
+    /// From objects with any of these subtypes: "protection from Demons and from Dragons", a source that is of one of those types.
+    pub subtypes: SubtypeSet,
+    /// From creatures that lack a subtype, one instance for each subtype here: "protection from non-Spirit creatures". An instance
+    /// covers a source that is a creature and doesn't have its subtype.
+    pub creatures_without: SubtypeSet,
+    /// From creatures that have a subtype, one instance for each subtype here: "protection from creatures of the chosen type". A
+    /// source with the subtype that is no creature (a Kindred card) is not covered, as `subtypes` covers it.
+    pub creatures_of: SubtypeSet,
+    /// From objects with any of these mana values (CR 202.3): "protection from mana value 3 or greater", "from each mana value of the
+    /// chosen quality" (odd or even), "from each mana value other than the chosen number", "from each mana value among artifacts you
+    /// control".
+    pub mana_values: ManaValueSet,
+}
+
+impl RareValue for RareProtections {
+    const NONE: RareProtections = RareProtections { subtypes: SubtypeSet::NONE, creatures_without: SubtypeSet::NONE, creatures_of: SubtypeSet::NONE, mana_values: ManaValueSet::NONE };
+
+    fn table() -> &'static std::sync::RwLock<Vec<RareProtections>> {
+        static TABLE: std::sync::RwLock<Vec<RareProtections>> = std::sync::RwLock::new(Vec::new());
+        &TABLE
     }
 }
 
@@ -1439,7 +1554,7 @@ pub struct Copiable {
     pub cda_exclusions: [u8; 3],
     /// The exceptions almost no values have, in four bytes: `one_face_subtypes`, and the words of an exception's text that are not
     /// those it is printed with (`with_text_in`).
-    pub rare: RareKey,
+    pub rare: RareKey<RareExceptions>,
 }
 
 impl Copiable {
@@ -1518,9 +1633,7 @@ impl Copiable {
             }
         }
         self.set_cda_bits(bits);
-        if excluded.contains(CdaExclusions::TYPES) {
-            self.extra_keywords.0 &= !Keywords::of(&[Keyword::Changeling]).0;
-        }
+        self.extra_keywords.0 &= !excluded.keywords().0;
         self
     }
 
@@ -2085,6 +2198,12 @@ pub struct StackItem {
     /// `targets`, starts in the game's share arena (`GameState::shares`); `StackItem::NO_SHARES` for an item with no share
     /// above 0, which is every other item.
     pub shares: u32,
+    /// For a spell or ability with a slot for each opponent or each player ("for each opponent, target permanent that player
+    /// controls", `TargetSpec::is_for_each`): where the player each target was chosen for, parallel to `targets`, starts in the
+    /// share arena (`GameState::slot_player`); `StackItem::NO_SHARES` for every other item. Recorded as the targets are chosen (CR
+    /// 601.2c), since who controls the item afterwards - a copy's controller (CR 707.10), one who took it over (CR 112.2) - says
+    /// nothing of it.
+    pub slot_players: u32,
     /// For an item with more than `INLINE_TARGETS` targets, where all `target_count` of them and their slots start in the
     /// game's target arena (`GameState::targets`); 0 otherwise.
     pub spill: usize,
@@ -2183,7 +2302,7 @@ impl StackItem {
         self.event_amount.unwrap_or(0)
     }
 
-    /// No shares: every target's is 0.
+    /// No shares: every target's is 0. No slot players: none of its targets was chosen for a player.
     pub const NO_SHARES: u32 = u32::MAX;
 
     /// The creature type chosen as the spell's cost was announced (`PayRule::announces`, CR 601.2b), kept in `choice` as its place
@@ -2257,6 +2376,15 @@ pub struct ContinuousEffect {
     pub words: Words,
 }
 
+/// The spells "the next [such] spell you cast" speaks of, by one quality (`EffectKind::NextSpellAsThoughFlash`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum SpellsNamed {
+    /// Those with one of these card types ("creature").
+    WithType(TypeSet),
+    /// Those with this subtype, creature spells or not ("the chosen type").
+    WithSubtype(Subtype),
+}
+
 /// When the effect lets its controller take a special action (CR 116.2c).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum SpecialActionTiming {
@@ -2271,26 +2399,28 @@ pub enum EffectKind {
     RetainedStatic(RetainedStatic),
     /// Protection from these colors (CR 702.16), layer 6.
     Protection(ColorSet),
-    /// Protection from colorless (CR 702.16a, 105.2c), layer 6.
-    ProtectionFromColorless,
+    /// Protection from objects of these numbers of colors (CR 702.16a, 105.2a-c): "protection from colorless", "from monocolored"
+    /// or "from multicolored", layer 6. Several add up (`Chars::protection_color_counts`).
+    ProtectionFromColorCounts(ColorCounts),
     /// Protection from objects of these card types (CR 702.16a): "protection from creatures", layer 6.
     ProtectionFromTypes(TypeSet),
     /// Protection from objects that have this subtype (CR 702.16a): "protection from Dragons", layer 6. One instance per
     /// subtype, as "protection from Demons and from Dragons" is two (CR 702.16j).
     ProtectionFromSubtype(Subtype),
     /// Protection from creatures that don't have this subtype (CR 702.16a): "protection from non-Spirit creatures", layer 6. One
-    /// instance per subtype, each covering the creatures that lack its own (`Chars::protection_creatures_without`).
+    /// instance per subtype, each covering the creatures that lack its own (`RareProtections::creatures_without`).
     ProtectionFromCreaturesWithout(Subtype),
+    /// Protection from creatures that have this subtype (CR 702.16a): "protection from creatures of the chosen type", layer 6. One
+    /// instance per subtype (`RareProtections::creatures_of`).
+    ProtectionFromCreaturesOf(Subtype),
     /// Protection from objects with any of these mana values (CR 702.16a, 202.3): "protection from mana value 3 or greater",
-    /// layer 6. Several instances add up (`Chars::protection_mana_values`).
+    /// layer 6. Several instances add up (`RareProtections::mana_values`).
     ProtectionFromManaValues(ManaValueSet),
     /// Protection from spells that are one or more colors (CR 702.16a): Emrakul, the Aeons Torn's quality, layer 6.
     ProtectionFromColoredSpells,
     /// Protection from spells of these card types (CR 702.16a, 112.1), layer 6 (`Chars::protection_spell_types`): "protection from
     /// instant spells and from sorcery spells". Not from an ability of such a card, as `ProtectionFromTypes` is.
     ProtectionFromSpellTypes(TypeSet),
-    /// Protection from objects that are two or more colors (CR 702.16a, 105.2b): "protection from multicolored", layer 6.
-    ProtectionFromMulticolored,
     /// Protection from snow (CR 702.16a), in layer 6 (`Chars::protection_snow`): what Concerted Effort gives where a creature has it.
     ProtectionFromSnow,
     /// Protection from permanents with corruption counters on them (CR 702.16a), in layer 6 (`Chars::protection_corrupted`): what
@@ -2580,14 +2710,19 @@ pub enum EffectKind {
     /// permanent's static ability (`static_rules::mana_kept`). About the player, not its `affected` object, which is only the
     /// source. The Last Agni Kai's "until end of turn, you don't lose unspent red mana".
     ManaKept(Mana),
+    /// "You may spend [white] mana as though it were mana of any color" (CR 609.4b), for as long as the effect lasts: the effect's
+    /// controller's mana of that type, on every payment (`static_rules::spend_as_though`), as `CardDef::spend_as_though` lets it be for
+    /// a permanent's static ability. About the player, not its `affected` object, which is only the source. False Dawn's.
+    SpendAsAnyColor(Mana),
     /// "You may cast [spells of these types] as though they had flash" (CR 307.5, 702.8): the effect's controller may
     /// cast them whenever they could cast an instant. Outlives its `affected` object, the source.
     CastAsThoughFlash(TypeSet),
     /// "The next spell of the chosen type you cast this turn can be cast as though it had flash" (CR 601.3b, 611.2c, 702.8a;
-    /// Progenitor's Icon): the effect's controller may cast a spell with this subtype whenever they could cast an instant, and
-    /// the first such spell they cast uses the permission up, whether or not it needed it. It gives the spell nothing. The type is
-    /// the one chosen as the ability resolved. Outlives its `affected` object, the source.
-    NextSpellAsThoughFlash(Subtype),
+    /// Progenitor's Icon; "the next creature card you play this turn can be played as though it had flash", Scout's Warning): the
+    /// effect's controller may cast a spell of this type or subtype whenever they could cast an instant, and the first such spell
+    /// they cast uses the permission up, whether or not it needed it. It gives the spell nothing. A chosen type is the one chosen
+    /// as the ability resolved. Outlives its `affected` object, the source.
+    NextSpellAsThoughFlash(SpellsNamed),
     /// "You may activate loyalty abilities of [Jace] planeswalkers you control on any player's turn any time you could cast
     /// an instant" (CR 606.3, 611.2c; Jace's Machinations): the effect's controller may activate the loyalty abilities of the
     /// planeswalkers they control that have this planeswalker type (every planeswalker for `None`) whenever they have
@@ -2655,6 +2790,11 @@ pub enum EffectKind {
     /// over as a monarch leaves the game (CR 726.4). It takes nothing from a player who is the monarch already. About the
     /// player, so it outlives its `affected` object, which is only the source.
     CantBecomeMonarch(PlayerId),
+    /// The player can't get counters (CR 101.2, 122.1), of any kind: Suncleanser's "that player can't get counters for as long as this
+    /// creature remains on the battlefield". What would give them some gives none, and a cost that puts some on them can't be paid (CR
+    /// 118.3). A static ability with the same words (Solemnity) is a `CardDef::player_counter_bans`, which ends as its permanent loses
+    /// its abilities; this doesn't. About the player, so it outlives its `affected` object, which is only the source.
+    PlayerCantGetCounters(PlayerId),
     /// The player can't cast spells from these zones (CR 101.2, 601.3, 611.2c): Avatar's Wrath's "until your next turn, your
     /// opponents can't cast spells from anywhere other than their hands", one effect for each player affected, who are the
     /// opponents as it resolves - every zone but their own hand, another player's hand among them (`CastZones`, CR 400.3).
@@ -2828,6 +2968,11 @@ pub enum EffectKind {
     /// Biomancer's Familiar): about its `affected` object, and used up by the next time it adapts, whether or not it had any
     /// (`Game::begin_to_adapt`). It puts on and takes off no counter itself.
     AdaptsAsThoughNoCounters,
+    /// "The next time target player would roll one or more dice this turn, instead they roll that many dice plus one and you choose
+    /// one of those rolls to ignore" (CR 614.1a, 706.6): about the player named, not its `affected` object, which is only the source,
+    /// and used up by that player's next roll. The effect's controller chooses, once every die has been seen. It is in the core as
+    /// `CardDef::dice_rules` is, because the dice are rolled there. Bamboozling Beeble prints it.
+    NextRollOneMoreAndIgnoreOne(PlayerId),
     /// "The next spell you cast this turn can't be countered" (CR 611.2c, 601.2, 701.5a; Mistrise Village): a rule about the
     /// effect's controller that reaches a spell that does not exist yet, so it outlives its `affected` object, which is only the
     /// source. It marks the next spell that player casts, as it is cast and before anyone has priority, and is used up by it.
@@ -2893,6 +3038,10 @@ pub enum EffectKind {
     /// object, which is only the source. When it ends, the legend rule applies at once to what they control (its ruling).
     /// The static abilities with these words (Mirror Box, Brothers Yamazaki's pair) are not built.
     NoLegendRule(PlayerId),
+    /// "For that player to ignore this effect until end of turn" (CR 116.2d, 611.2a): this player ignores what the static ability
+    /// of the effect's `source` says - that one object, not another of the same name - for as long as it lasts, which is until
+    /// the cleanup step (CR 514.2). The ability itself asks for it. Leonin Arbiter.
+    IgnoresEffect(PlayerId),
     /// "Artifact spells you cast this turn cost {1} less to cast" (CR 611.2c, 601.2f, 118.7): a cost change a resolved spell
     /// or ability made, which changes the total cost of the spells `player` casts for as long as it lasts, whether or not
     /// its source is still on the battlefield (CR 611.2a). It is the `index`th of the
@@ -2921,8 +3070,9 @@ pub enum EffectKind {
     /// with the effect's controller as "you"), so it reaches cards that arrive later and outlives its `affected` object, which is
     /// only the source. `words` are those of the text that made it as it resolved (CR 612.1, 608.2h). With `once`, it is a
     /// way to cast one card ("you may cast a creature spell from your graveyard this turn"): the first cast by it uses it up, and
-    /// each such effect a source makes gives one cast.
-    LastingWay { card: CardId, index: u8, player: PlayerId, words: Words, once: bool },
+    /// each such effect a source makes gives one cast. With `whose`, it reaches that player's graveyard alone, which the resolving
+    /// spell or ability found ("that player's graveyard": Whispersteel Dagger).
+    LastingWay { card: CardId, index: u8, player: PlayerId, words: Words, once: bool, whose: Option<PlayerId> },
     /// It has the enchant ability (CR 702.5a, layer 6) that `card` gives the objects its effects make Auras
     /// (`CardDef::becomes_aura_enchant`): what it may enchant as it enters (CR 303.4f) and for as long as it is attached
     /// (CR 303.4c, 704.5m). Necromancy's "it becomes an Aura with 'enchant creature put onto the battlefield with
@@ -2933,6 +3083,10 @@ pub enum EffectKind {
     /// neither a shield nor a static regeneration replacement saves it. This is
     /// an effect on the permanent, not an ability it loses in layer 6.
     CantBeRegenerated,
+    /// "It can't have counters put on it" (CR 101.2, 122.6), of any kind, for as long as this effect lasts: Suncleanser. An effect on
+    /// the object, and no ability it could lose; what it becomes after changing zones is a new object (CR 400.7), free of it. A static
+    /// ability with the same words (Solemnity, Melira) is a `CardDef::counter_bans`.
+    CantHaveCounters,
     /// This spell has the ability by which it was cast, given to its card where the card was (CR 400.7g: "that ability will
     /// continue to apply to the new object that card became after it moved to the stack as a result of being cast this way"):
     /// escape Underworld Breach gave it, warp Tannuk did, retrace, miracle or suspend it was given. `Query::has_granted_way`
@@ -2963,6 +3117,7 @@ impl EffectKind {
             EffectKind::SetCreatureType(s) => EffectKind::SetCreatureType(words.subtype(s)),
             EffectKind::ProtectionFromSubtype(s) => EffectKind::ProtectionFromSubtype(words.subtype(s)),
             EffectKind::ProtectionFromCreaturesWithout(s) => EffectKind::ProtectionFromCreaturesWithout(words.subtype(s)),
+            EffectKind::ProtectionFromCreaturesOf(s) => EffectKind::ProtectionFromCreaturesOf(words.subtype(s)),
             EffectKind::Protection(colors) => EffectKind::Protection(words.colors(colors)),
             EffectKind::PlayerProtection(colors) => EffectKind::PlayerProtection(words.colors(colors)),
             EffectKind::SetColors(colors) => EffectKind::SetColors(words.colors(colors)),
@@ -2990,6 +3145,7 @@ impl EffectKind {
                 | EffectKind::PlayerProtectionFromPlayer(_)
                 | EffectKind::PlayerProtection(_)
                 | EffectKind::ManaKept(_)
+                | EffectKind::SpendAsAnyColor(_)
                 | EffectKind::CastAsThoughFlash(_)
                 | EffectKind::NextSpellAsThoughFlash(_)
                 | EffectKind::SpendAsAnyColorToActivate { .. }
@@ -3005,6 +3161,7 @@ impl EffectKind {
                 | EffectKind::CantLoseGame(_)
                 | EffectKind::CantWinGame(_)
                 | EffectKind::CantBecomeMonarch(_)
+                | EffectKind::PlayerCantGetCounters(_)
                 | EffectKind::CantCastSpellsFrom(..)
                 | EffectKind::PlayerCantActivate(_)
                 | EffectKind::ReplacementRule { .. }
@@ -3018,6 +3175,7 @@ impl EffectKind {
                 | EffectKind::PlayerPlayRule(_)
                 | EffectKind::PlayerSpecialAction { .. }
                 | EffectKind::NextSpellCantBeCountered
+                | EffectKind::NextRollOneMoreAndIgnoreOne(_)
                 | EffectKind::ManaCostRuleForOneSpell { .. }
                 | EffectKind::SkipNext { .. }
                 | EffectKind::SkipNextTurn(_)
@@ -3026,6 +3184,7 @@ impl EffectKind {
                 | EffectKind::ControlsPlayer(_)
                 | EffectKind::LandManaOnly { .. }
                 | EffectKind::NoLegendRule(_)
+                | EffectKind::IgnoresEffect(_)
                 | EffectKind::SpellCostChange { .. }
                 | EffectKind::SpellAlternative { .. }
                 | EffectKind::SpellGain { .. }
@@ -3099,6 +3258,9 @@ pub enum SkippedPart {
     UntapStep,
     /// "Skip your next draw step": the whole step, its draw, its triggers and its priority (CR 504).
     DrawStep,
+    /// "Skips each main phase": the whole phase, precombat or postcombat, its turn-based actions, triggers and priority (CR 505,
+    /// 500.11). Skipping it skips nothing around it: combat still comes between the two.
+    MainPhase,
     /// "Skips their next combat phase": one combat phase, of the ordinary one and any additional ones the next to begin.
     CombatPhase,
 }
@@ -3109,6 +3271,7 @@ impl SkippedPart {
         match self {
             SkippedPart::UntapStep => "untap step",
             SkippedPart::DrawStep => "draw step",
+            SkippedPart::MainPhase => "main phase",
             SkippedPart::CombatPhase => "combat phase",
         }
     }
@@ -3291,8 +3454,11 @@ pub enum Expiry {
     /// turn ends, not as its end of combat step begins, and with that turn if the turn has no combat phase. A combat phase of the
     /// turn it was granted on, or of another player's turn, does not end it. Brazen Cannonade prints it.
     EndOfCombatOnYourNextTurn,
-    /// "Until your next end step" (CR 500.4): ends as the holder's next end step begins, before its triggers.
-    UntilYourNextEndStep,
+    /// "Until [a player's] next end step" (CR 500.4): it ends as that player's next end step begins, before its triggers, whoever
+    /// holds it. The player is the one the effect's words name, who is usually the holder, but not always: Rocco, Street Chef lets
+    /// each player play the card they exiled until its controller's next end step. Where that player has left the game, it ends as
+    /// their next turn would have begun (CR 800.4m).
+    UntilNextEndStepOf(PlayerId),
     /// Until the holder's next step of this kind begins (CR 500.4): Elkin Bottle's next upkeep. Skipped steps don't expire it.
     UntilYourNextStep(Step),
     /// "For as long as you control [this permanent]" (CR 611.2b): it lasts while the holder controls this object on the
@@ -3302,6 +3468,11 @@ pub enum Expiry {
     /// Lightning, Security Sergeant (exile the top card of your library, play it) print it; Victor Mancha, Runaway, Taster
     /// of Wares, Hama, the Bloodbender and Kotose, the Silent Spider word theirs about other cards they exile.
     WhileControls(ObjectId),
+    /// "For as long as [this permanent] remains on the battlefield" (CR 611.2b): `WhileControls` whoever controls the object. It
+    /// ends for good the first time the object is not on the battlefield - it leaves (a returned one is a new object, CR 400.7)
+    /// or phases out (CR 702.26f) - and it does nothing if that is already so as it would begin. Another player gaining
+    /// control of it ends nothing. Intet, the Dreamer prints it.
+    WhileOnBattlefield(ObjectId),
     /// "Until [a player's] next turn" (CR 611.2a): it ends as that player's next turn begins, whoever holds it, as
     /// `Duration::UntilNextTurnOf` ends an effect. The player is the one the effect's words name (its controller's "your"), which
     /// is not always the holder: Memory Vessel lets each player play the cards they exiled until its controller's next turn.
@@ -3319,6 +3490,15 @@ impl Expiry {
         match self {
             Expiry::WhileControls(source) => Some(source),
             _ => None,
+        }
+    }
+
+    /// The permanent a "for as long as" permission tracks (CR 611.2b, 702.26f): the one the holder must control
+    /// (`controlled`), or the one that must remain on the battlefield (`Expiry::WhileOnBattlefield`), if it is either.
+    pub fn tracked(self) -> Option<ObjectId> {
+        match self {
+            Expiry::WhileOnBattlefield(source) => Some(source),
+            other => other.controlled(),
         }
     }
 }
@@ -3350,6 +3530,9 @@ pub struct PlayGrant {
     /// Colorless mana may be spent as though it were mana of any color to cast it (CR 609.4b): one {C} pays a colored symbol, or a
     /// hybrid one, of its cost, which is not changed, and colored mana is spent as itself. Abstruse Appropriation's.
     pub colorless_as_any_color: bool,
+    /// Mana from a snow source, whatever its type, may be spent as though it were mana of any color to cast it (CR 609.4b, 107.4h). The
+    /// permission `ExileCast::snow_as_any_color` gives: Draugr Necromancer's.
+    pub snow_as_any_color: bool,
     /// Generic mana added to what casting it costs (CR 601.2f): Elite Spellbinder's "costs {2} more to cast".
     pub more: u8,
     /// Generic mana taken off what casting it costs (CR 601.2f, 118.7a): Urianger Augurelt's "spells you cast this way cost {2}
@@ -3358,6 +3541,9 @@ pub struct PlayGrant {
     /// "If you do, it has affinity for artifacts" (CR 702.41a): a spell cast by it costs {1} less for each artifact its caster controls,
     /// counted as the cast begins, beside any affinity it has of its own (CR 702.41b). Chiss-Goria, Forge Tyrant.
     pub affinity_for_artifacts: bool,
+    /// "That spell has undaunted" (CR 702.125a): a spell cast by it costs {1} less for each opponent of its caster still in the game,
+    /// beside any undaunted it has of its own (CR 702.125c). Durnan of the Yawning Portal.
+    pub undaunted: bool,
     /// It may be played only on a turn after the one it was granted on: warp's "cast this card from exile on a later
     /// turn" (CR 702.185a).
     pub later_turns: bool,
@@ -3396,16 +3582,50 @@ pub struct PlayGrant {
     /// waterbending {X} rather than paying its mana cost" (Hama, the Bloodbender). It is the alternative cost (CR 118.9),
     /// paid as a waterbend cost is, an untapped artifact or creature tapped for each of its generic mana and no other.
     pub waterbend: bool,
+    /// What the effect says of the total cost of a spell cast by it (CR 601.2f), read as the total is determined: the
+    /// `lasting_cost_changes` entry of the card that made it. "If that spell doesn't target a creature you control, it costs
+    /// {8} more to cast this way" (Mavinda, Students' Advocate).
+    pub cost_change: Option<(CardId, u8)>,
     /// The cost it is cast for is a foretell cost (CR 702.143a), and which.
     pub foretell: Foretell,
-    /// "You may play one of those cards", "you may cast a spell from among those cards" (CR 601.3, 611.2a): the cards one
-    /// instruction names, in any zone, each with a permission of its own that names the first of them here, an object no other
-    /// group has (CR 400.7). The first card played by one of the group's permissions ends them all; a card of the group played by
-    /// something else ends only its own, as it moves. None where nothing limits how many are played. "[A card] exiled with
-    /// [this]", which reaches cards exiled later, is `Playable::ExiledWith`.
-    pub one_of: Option<ObjectId>,
+    /// "You may play one of those cards", "you may cast a spell from among those cards", "you may play up to two of those cards"
+    /// (CR 601.3, 611.2a): the cards one instruction names, in any zone, each with a permission of its own that names their group
+    /// here, and how many of them may still be played by it (`Among`). None where nothing limits how many are played. "[A card]
+    /// exiled with [this]", which reaches cards exiled later, is `Playable::ExiledWith`.
+    pub among: Option<Among>,
     /// Which spells it lets the card be cast as (CR 601.3e): any, or those of some quality.
     pub spells: SpellsAllowed,
+}
+
+/// The group a permission for some of several cards belongs to (`PlayGrant::among`), the same in each permission of the group. A card
+/// played by one of them takes one off what is left for all, and the last ends them all (`use_up_permission`); a card of the group
+/// played by something else ends only its own, as it moves.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Among {
+    /// The first of the cards: an object no other group has (CR 400.7), which tells the group from every other.
+    pub first: ObjectId,
+    /// How many of the cards may still be played. Never 0: the last one played ends the group. (So an `Option<Among>` takes the
+    /// eight bytes an `Option<ObjectId>` does.)
+    pub left: NonZeroU32,
+}
+
+const _: () = assert!(size_of::<Option<Among>>() == size_of::<Option<ObjectId>>());
+
+impl Among {
+    /// "One of those cards": the group whose first card is `first`.
+    pub const fn one(first: ObjectId) -> Among {
+        Among { first, left: NonZeroU32::MIN }
+    }
+
+    /// "Up to two of those cards" (March of Reckless Joy).
+    pub const fn up_to_two(first: ObjectId) -> Among {
+        Among { first, left: NonZeroU32::MIN.saturating_add(1) }
+    }
+
+    /// The group once one more of its cards has been played, none where that was the last.
+    pub fn one_played(self) -> Option<Among> {
+        NonZeroU32::new(self.left.get() - 1).map(|left| Among { left, ..self })
+    }
 }
 
 /// The spells a permission lets a card be cast as, judged on the spell that would be cast - the face of it (CR 709.3a, 712.6a, 716.3a), face
@@ -3423,10 +3643,17 @@ pub enum SpellsAllowed {
     Permanent,
     /// "You may cast it if it's a creature spell": Vivien, Champion of the Wilds.
     Creature,
+    /// "You may cast noncreature spells from among those cards": Narset, Enlightened Master.
+    Noncreature,
     /// "You may cast an artifact spell from among them": Chiss-Goria, Forge Tyrant.
     Artifact,
     /// "You may cast Equipment spells this way": Nahiri, Forged in Fury.
     Equipment,
+    /// "For each nonland card type, you may cast a spell of that type from among the exiled cards": Aminatou's Augury. The spells
+    /// cast by the permissions one spell or ability gave (`Cast::by`) this turn and this one, each with a nonland card type of its
+    /// own among the types it has: a spell of two types takes either, whichever leaves the others theirs, and no one declares
+    /// which. Nothing is asked of a turn before, so it goes with a permission for the turn.
+    OneOfEachCardType,
     /// "You may play lands from among those cards" (CR 305.1, `PlayGrant::lands`): no spell, whatever faces the card has. The Omenkeel.
     None,
 }
@@ -3572,7 +3799,7 @@ impl PlayGrant {
     /// "It becomes plotted" (CR 702.170a, 702.170d): its owner may cast it without paying its mana cost, as a sorcery, on a later turn.
     pub const PLOT: PlayGrant = PlayGrant { instead: Some(ManaCost::ZERO), later_turns: true, sorcery_speed: true, ..PlayGrant::CAST };
     /// "You may cast it": for as long as it stays where it is, for its mana cost.
-    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, colorless_as_any_color: false, more: 0, less: 0, affinity_for_artifacts: false, later_turns: false, flashback: false, harmonize: false, gained: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, one_of: None, spells: SpellsAllowed::Any };
+    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, colorless_as_any_color: false, snow_as_any_color: false, more: 0, less: 0, affinity_for_artifacts: false, undaunted: false, later_turns: false, flashback: false, harmonize: false, gained: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, among: None, spells: SpellsAllowed::Any, cost_change: None };
 
     /// Whether it is an ability its card was given: flashback or harmonize (CR 702.34a, 702.180a), or one its text says it gains.
     pub fn is_an_ability(&self) -> bool {
@@ -4002,22 +4229,17 @@ pub struct LastKnown {
     /// Its total toxic value as it last had it (CR 702.164b).
     pub toxic: u16,
     pub protection: ColorSet,
-    pub protection_colorless: bool,
+    /// Its protection from numbers of colors as it last had it (`Chars::protection_color_counts`).
+    pub protection_color_counts: ColorCounts,
     pub protection_players: u8,
     pub protection_types: TypeSet,
-    /// Its protection from creature types as it last had it (`Chars::protection_subtypes`).
-    pub protection_subtypes: SubtypeSet,
-    /// Its protection from creatures without a subtype as it last had it (`Chars::protection_creatures_without`).
-    pub protection_creatures_without: SubtypeSet,
-    /// Its protection from mana values as it last had it (`Chars::protection_mana_values`).
-    pub protection_mana_values: ManaValueSet,
+    /// Its rare protections as it last had them (`Chars::protection_rare`).
+    pub protection_rare: RareKey<RareProtections>,
     /// Its protection from a name, as it last had it (`Chars::protection_name`).
     pub protection_name: Option<&'static str>,
     pub spell: bool,
     pub protection_colored_spells: bool,
     pub protection_spell_types: TypeSet,
-    /// Its protection from multicolored as it last had it (`Chars::protection_multicolored`).
-    pub protection_multicolored: bool,
     /// Its protection from snow as it last had it (`Chars::protection_snow`).
     pub protection_snow: bool,
     /// Whether it was a permanent with a corruption counter on it (`Chars::corrupted`), and its protection from those.
@@ -4083,6 +4305,9 @@ pub struct LastKnown {
     pub abilities: [Option<AbilityRef>; MAX_ABILITIES],
     /// The words of its text as it last had them (CR 612): an ability of it that resolves after it has gone reads them.
     pub words: Words,
+    /// Whether it had madness as it left where it was (CR 702.35a, 608.2h), its own or one a permanent gave it, which may have left
+    /// since: "if it has madness" of a card discarded and then cast asks this (`Query::has_madness`).
+    pub madness: bool,
 }
 
 /// A player (CR 102).
@@ -4296,6 +4521,10 @@ pub enum ManaRestriction {
     /// "If that mana is spent on a creature spell, it gains haste until end of turn" (CR 106.6; Arena of Glory): it may
     /// be spent on anything, and does that to a creature spell it pays for.
     GainsHaste,
+    /// "If that mana is spent on a creature spell, it gains haste" (CR 106.6; Hall of the Bandit Lord), with no duration: it may be
+    /// spent on anything, and does that to a creature spell it pays for - for as long as that is a spell and the permanent it becomes
+    /// (CR 611.2a, 400.7a; the 2004-12-01 ruling).
+    GainsLastingHaste,
     /// "If that mana is spent on a [subtype] creature spell, it gains haste until end of turn" (CR 106.6; Carnelian Orb of
     /// Dragonkind's Dragon): an effect of the mana itself, no triggered ability (CR 603.1), so nothing goes on the stack. It
     /// may be spent on anything, as `GainsHaste`'s may, and gives haste only to a creature spell with one of these subtypes as
@@ -4432,10 +4661,17 @@ pub enum ManaRestriction {
     /// its caster announced they would pay (CR 601.2b) - on any part of its total cost, not only the kicker's - never on the same
     /// spell unkicked, nor for another optional cost paid. Elfhame Druid; as a part of a union, Volshe Tideturner's.
     KickedSpells,
+    /// "Spend this mana only to cast a spell with devoid" (CR 106.6, 702.114a): only on casting a spell that has the ability as it is
+    /// on the stack (`Keyword::Devoid`) - never another colorless spell. Corrupted Crossroads.
+    DevoidSpells,
     /// "Spend this mana only to cast a multicolored spell" (CR 106.6, 105.2b): only on casting a spell of two or more colors as it is
     /// on the stack (CR 601.2a, 601.2g) - its colors the layers' (CR 105.3, 613.1e), a hybrid symbol's both (CR 202.2d) - never a
     /// colorless or monocolored one, nor an ability. Pillar of the Paruns.
     MulticoloredSpells,
+    /// "Spend this mana only to cast spells you don't own" (CR 106.6, 108.3, 112.2): only on casting a spell another player owns, from
+    /// whatever zone it is cast and by whatever lets the payer cast it - never a spell of their own, nor an ability, whoever owns its
+    /// source. Thieving Varmint.
+    SpellsYouDontOwn,
     /// "Spend this mana only to activate power-up abilities" (CR 106.6, 602.2b): only on activating an ability whose activation cost is
     /// introduced by "Power-up", of any source - no other ability, no spell and no special action. Quinjet Technician.
     PowerUpAbilities,
@@ -4479,6 +4715,8 @@ pub enum ManaRestriction {
     /// `GainsHaste`'s mana that may be spent only to cast spells as well (CR 106.6; `only_to_cast_spells`): any spell, and a creature
     /// spell gains haste. Piracy's Arena of Glory.
     OnlySpellsGainsHaste,
+    /// `GainsLastingHaste`'s mana that may be spent only to cast spells as well (`only_to_cast_spells`).
+    OnlySpellsGainsLastingHaste,
     /// `GainsRiot`'s mana that may be spent only to cast spells as well (`only_to_cast_spells`).
     OnlySpellsGainsRiot,
     /// `SubtypeGainsHaste`'s mana that may be spent only to cast spells as well (`only_to_cast_spells`).
@@ -4596,6 +4834,20 @@ impl SpellKinds {
     }
 }
 
+/// What else mana for spells with some subtypes pays for (CR 106.6, `SubtypeSpells::besides`): one such thing at most, as the
+/// cards print it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Besides {
+    Nothing,
+    /// "... or activate equip abilities" (CR 602.2b, 702.6a): it pays too for activating an equip ability, whatever the
+    /// subtypes of its source - not another ability of an Equipment (a reconfigure cost, an ability of its own) nor a
+    /// triggered ability's cost. Ronin, Shadow Stalker's Equipment spells.
+    EquipAbilities,
+    /// "... and unlock doors" (CR 709.5e): it pays too for the special action of unlocking a door, whatever the subtypes of
+    /// the permanent - not an ability, nor any other special action. Smoky Lounge's Room spells.
+    UnlockingDoors,
+}
+
 /// "Spend this mana only to cast [a] [subtype] [or [subtype]] [creature] spell[s]" (CR 106.6, 205.3).
 /// Dragon spells: Desolation of Smaug, Sarkhan, Fireblood. A Dragon spell or an Omen spell: Maelstrom of the Spirit
 /// Dragon. A creature spell of the chosen type: Unclaimed Territory, Pillar of Origins, and Cavern of Souls, whose spell
@@ -4627,13 +4879,12 @@ pub struct SubtypeSpells {
     /// permanent (`AbilitiesOf::Permanents`, CR 109.2: the rulings of Smokebraider and Myr Reservoir) - never a special
     /// action or a triggered ability's cost. None: spells only.
     pub abilities: Option<AbilitiesOf>,
-    /// "... or activate equip abilities" (CR 106.6, 602.2b, 702.6a): it pays too for activating an equip ability, whatever
-    /// the subtypes of its source - not another ability of an Equipment (a reconfigure cost, an ability of its own) nor a
-    /// triggered ability's cost. Ronin, Shadow Stalker's Equipment spells.
-    pub equip: bool,
-    /// "... and unlock doors" (CR 106.6, 709.5e): it pays too for the special action of unlocking a door, whatever the
-    /// subtypes of the permanent - not an ability, nor any other special action. Smoky Lounge's Room spells.
-    pub unlock: bool,
+    /// "... or activate equip abilities", "... and unlock doors" (CR 106.6): what else than spells and abilities of the subtypes'
+    /// sources it pays for.
+    pub besides: Besides,
+    /// "... or a spell that has freerunning" (CR 106.6, 702.173a): it pays too for casting a spell that has the ability, whatever
+    /// its subtypes and whatever it is cast for (`ManaPayment::Spell::freerunning`). Brotherhood Headquarters' Assassin spells.
+    pub freerunning: bool,
     /// "... or a legendary creature spell", "instant, sorcery, [subtype], and [subtype] spells" (CR 106.6): it pays too for casting a
     /// spell of these kinds, whatever its subtypes, and so though no type was ever chosen (`chosen`). The Ringhart Crest, Séance Board.
     pub or_spells: SpellKinds,
@@ -4642,7 +4893,7 @@ pub struct SubtypeSpells {
 impl SubtypeSpells {
     /// Spells with one of no subtypes, which none is: what the forms below say more of.
     const NOTHING: SubtypeSpells =
-        SubtypeSpells { subtypes: SubtypeSet::NONE, chosen: false, creature: false, colorless: false, uncounterable: false, abilities: None, equip: false, unlock: false, or_spells: SpellKinds::NONE };
+        SubtypeSpells { subtypes: SubtypeSet::NONE, chosen: false, creature: false, colorless: false, uncounterable: false, abilities: None, besides: Besides::Nothing, freerunning: false, or_spells: SpellKinds::NONE };
 
     /// "Spend this mana only to cast a creature spell of the chosen type."
     pub const CHOSEN_TYPE_CREATURE: SubtypeSpells = SubtypeSpells { chosen: true, creature: true, ..SubtypeSpells::NOTHING };
@@ -4686,12 +4937,17 @@ impl SubtypeSpells {
 
     /// "... or activate equip abilities" (CR 702.6a): Ronin, Shadow Stalker's Equipment spells.
     pub const fn or_equip_abilities(self) -> SubtypeSpells {
-        SubtypeSpells { equip: true, ..self }
+        SubtypeSpells { besides: Besides::EquipAbilities, ..self }
+    }
+
+    /// "... or a spell that has freerunning" (CR 702.173a): Brotherhood Headquarters' Assassin spells.
+    pub const fn or_freerunning_spells(self) -> SubtypeSpells {
+        SubtypeSpells { freerunning: true, ..self }
     }
 
     /// "... and unlock doors" (CR 709.5e): Smoky Lounge's Room spells.
     pub const fn or_unlocking_doors(self) -> SubtypeSpells {
-        SubtypeSpells { unlock: true, ..self }
+        SubtypeSpells { besides: Besides::UnlockingDoors, ..self }
     }
 
     /// "... or activate abilities of [subtype]s", permanents only (CR 109.2): Smokebraider's Elementals, Myr Reservoir's Myr.
@@ -4772,7 +5028,11 @@ pub enum ManaPayment {
     /// `face_down`: whether it is a face-down spell (CR 708.4), as it is cast by morph or disguise (CR 702.37c, 702.168b).
     /// `kicked`: whether a kicker of it was announced to be paid (CR 702.33d), a printed one alone, never buyback's or offspring's; for
     /// the advice whether a card could be cast, which judges it unkicked, false.
-    Spell { types: TypeSet, subtypes: SubtypeSet, colors: ColorSet, legendary: bool, mana_value: u32, x: bool, from: ZoneKind, own_card: bool, commander: bool, card: ObjectId, flashback: bool, face_down: bool, kicked: bool, symbols: CostSymbols },
+    /// `freerunning`: whether it has freerunning (CR 702.173a), its own or given it, whether or not that cost could be paid now and
+    /// whatever cost it is cast for; worked out only where some mana at hand reads it (`ManaRestriction::reads_freerunning`), and
+    /// false otherwise.
+    /// `devoid`: whether it has devoid (`Keyword::Devoid`); for the advice, worked out with its subtypes and colors.
+    Spell { types: TypeSet, subtypes: SubtypeSet, colors: ColorSet, legendary: bool, mana_value: u32, x: bool, from: ZoneKind, own_card: bool, commander: bool, card: ObjectId, flashback: bool, face_down: bool, kicked: bool, freerunning: bool, devoid: bool, symbols: CostSymbols },
     /// Activating an ability whose source has these card types, subtypes and colors as it is activated (CR 602.2b, 605.3a):
     /// all always filled, from the source's characteristics. `on_battlefield`: whether the source is a permanent (CR
     /// 109.2), not a card in a hand, a graveyard or exile.
@@ -4823,16 +5083,17 @@ impl ManaPayment {
     }
 }
 
-/// What mana spent on a spell does to it (CR 106.6), as bits of `ManaRestriction::effects`: it gains haste, it can't be
-/// countered, and from the third bit up how many instances of riot it gains (CR 702.136b; `mana_effects_with`).
+/// What mana spent on a spell does to it (CR 106.6), as bits of `ManaRestriction::effects`: it gains haste until end of
+/// turn, it can't be countered, it gains haste for good, and from the fourth bit up how many instances of riot it gains (CR 702.136b; `mana_effects_with`).
 pub const MANA_GIVES_HASTE: u32 = 1;
 pub const MANA_MAKES_UNCOUNTERABLE: u32 = 2;
-pub const MANA_GIVES_RIOT: u32 = 4;
+pub const MANA_GIVES_LASTING_HASTE: u32 = 4;
+pub const MANA_GIVES_RIOT: u32 = 8;
 
 /// What the mana spent so far does to a spell (`so_far`), with `n` more spent that each do `more` (CR 106.6): haste and not being
 /// countered once however many do it, riot once for each (CR 702.136b).
 pub const fn mana_effects_with(so_far: u32, more: u32, n: u32) -> u32 {
-    const ONCE: u32 = MANA_GIVES_HASTE | MANA_MAKES_UNCOUNTERABLE;
+    const ONCE: u32 = MANA_GIVES_RIOT - 1;
     ((so_far | more) & ONCE) | ((so_far & !ONCE) + (more & !ONCE) * n)
 }
 
@@ -4949,12 +5210,13 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 56] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 60] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::Colorless, "ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
         (ManaRestriction::GainsHaste, "GainsHaste"),
+        (ManaRestriction::GainsLastingHaste, "GainsLastingHaste"),
         (ManaRestriction::GainsRiot, "GainsRiot"),
         (ManaRestriction::InstantOrSorceryUncounterable, "InstantOrSorcerySpellsCantBeCountered"),
         (ManaRestriction::LegendaryUncounterable, "LegendarySpells, CantBeCountered"),
@@ -4985,7 +5247,9 @@ impl ManaRestriction {
         (ManaRestriction::SPELLS_FROM_YOUR_GRAVEYARD, "SpellsFromYourGraveyard"),
         (ManaRestriction::FlashbackSpellsFromGraveyards, "FlashbackSpellsFromGraveyards"),
         (ManaRestriction::KickedSpells, "KickedSpells"),
+        (ManaRestriction::DevoidSpells, "DevoidSpells"),
         (ManaRestriction::MulticoloredSpells, "MulticoloredSpells"),
+        (ManaRestriction::SpellsYouDontOwn, "SpellsYouDontOwn"),
         (ManaRestriction::PowerUpAbilities, "PowerUpAbilities"),
         (ManaRestriction::NotSpells, "NotSpells"),
         (ManaRestriction::NOT_SPELLS_FROM_HAND, "NotSpellsFromHand"),
@@ -4999,6 +5263,7 @@ impl ManaRestriction {
         (ManaRestriction::ARTIFACT_OR_CREATURE_SPELLS, "ArtifactOrCreatureSpells"),
         (ManaRestriction::CLASS_LEVELS, "ClassLevels"),
         (ManaRestriction::OnlySpellsGainsHaste, "Spells, GainsHaste"),
+        (ManaRestriction::OnlySpellsGainsLastingHaste, "Spells, GainsLastingHaste"),
         (ManaRestriction::OnlySpellsGainsRiot, "Spells, GainsRiot"),
         (ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, "Spells, InstantOrSorcerySpellsCantBeCountered"),
         (ManaRestriction::OnlySpellsXCosts, "SpellsWithXCosts"),
@@ -5015,6 +5280,7 @@ impl ManaRestriction {
     pub const fn only_to_cast_spells(self) -> ManaRestriction {
         match self {
             ManaRestriction::GainsHaste => ManaRestriction::OnlySpellsGainsHaste,
+            ManaRestriction::GainsLastingHaste => ManaRestriction::OnlySpellsGainsLastingHaste,
             ManaRestriction::GainsRiot => ManaRestriction::OnlySpellsGainsRiot,
             ManaRestriction::SubtypeGainsHaste(subtypes) => ManaRestriction::OnlySpellsSubtypeGainsHaste(subtypes),
             ManaRestriction::InstantOrSorceryUncounterable => ManaRestriction::OnlySpellsInstantOrSorceryUncounterable,
@@ -5024,7 +5290,7 @@ impl ManaRestriction {
             ManaRestriction::NotNonartifactSpells => ManaRestriction::ARTIFACT_SPELLS,
             ManaRestriction::NotSpellsFrom(zone) => ManaRestriction::SpellsNotFrom(zone),
             ManaRestriction::SpellsOrAbilities(types, _) => ManaRestriction::Spells(types),
-            ManaRestriction::Subtypes(s) => ManaRestriction::Subtypes(SubtypeSpells { abilities: None, equip: false, unlock: false, ..s }),
+            ManaRestriction::Subtypes(s) => ManaRestriction::Subtypes(SubtypeSpells { abilities: None, besides: Besides::Nothing, ..s }),
             ManaRestriction::AnyOf(parts) => {
                 // One of restrictions each already only for spells is itself (Volshe Tideturner's).
                 let mut spells = ManaRestriction::Nothing;
@@ -5072,9 +5338,12 @@ impl ManaRestriction {
             | ManaRestriction::SpellsFromYour(_)
             | ManaRestriction::FlashbackSpellsFromGraveyards
             | ManaRestriction::KickedSpells
+            | ManaRestriction::DevoidSpells
             | ManaRestriction::MulticoloredSpells
+            | ManaRestriction::SpellsYouDontOwn
             | ManaRestriction::Card(_)
             | ManaRestriction::OnlySpellsGainsHaste
+            | ManaRestriction::OnlySpellsGainsLastingHaste
             | ManaRestriction::OnlySpellsGainsRiot
             | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
             | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable
@@ -5091,6 +5360,7 @@ impl ManaRestriction {
             | (ManaRestriction::XCosts, ManaRestriction::XCosts)
             | (ManaRestriction::Colorless, ManaRestriction::Colorless)
             | (ManaRestriction::GainsHaste, ManaRestriction::GainsHaste)
+            | (ManaRestriction::GainsLastingHaste, ManaRestriction::GainsLastingHaste)
             | (ManaRestriction::GainsRiot, ManaRestriction::GainsRiot)
             | (ManaRestriction::InstantOrSorceryUncounterable, ManaRestriction::InstantOrSorceryUncounterable)
             | (ManaRestriction::LegendaryUncounterable, ManaRestriction::LegendaryUncounterable)
@@ -5101,12 +5371,15 @@ impl ManaRestriction {
             | (ManaRestriction::ColoredSpellsWithoutX, ManaRestriction::ColoredSpellsWithoutX)
             | (ManaRestriction::FlashbackSpellsFromGraveyards, ManaRestriction::FlashbackSpellsFromGraveyards)
             | (ManaRestriction::KickedSpells, ManaRestriction::KickedSpells)
+            | (ManaRestriction::DevoidSpells, ManaRestriction::DevoidSpells)
             | (ManaRestriction::MulticoloredSpells, ManaRestriction::MulticoloredSpells)
+            | (ManaRestriction::SpellsYouDontOwn, ManaRestriction::SpellsYouDontOwn)
             | (ManaRestriction::PowerUpAbilities, ManaRestriction::PowerUpAbilities)
             | (ManaRestriction::NotSpells, ManaRestriction::NotSpells)
             | (ManaRestriction::ClassLevels, ManaRestriction::ClassLevels)
             | (ManaRestriction::MorphOrManifested, ManaRestriction::MorphOrManifested)
             | (ManaRestriction::OnlySpellsGainsHaste, ManaRestriction::OnlySpellsGainsHaste)
+            | (ManaRestriction::OnlySpellsGainsLastingHaste, ManaRestriction::OnlySpellsGainsLastingHaste)
             | (ManaRestriction::OnlySpellsGainsRiot, ManaRestriction::OnlySpellsGainsRiot)
             | (ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, ManaRestriction::OnlySpellsInstantOrSorceryUncounterable)
             | (ManaRestriction::OnlySpellsXCosts, ManaRestriction::OnlySpellsXCosts)
@@ -5148,13 +5421,20 @@ impl ManaRestriction {
     /// than "colorless [subtype] spells or abilities of colorless [subtype]s" (Eldrazi Temple's), the one a card prints, and
     /// "colorless [subtype] spells", what that is as `only_to_cast_spells`; and of the unions with spells of other kinds
     /// (`SubtypeSpells::or_spells`), the two a card prints: "instant, sorcery, [subtype] ... spells" and "a creature spell of [the
-    /// subtype] or a legendary creature spell".
+    /// subtype] or a legendary creature spell"; and with spells that have freerunning, "[subtype] spells or spells with freerunning, or
+    /// abilities of [subtype] sources" (Brotherhood Headquarters), and its spells alone.
     pub const fn is_known(self) -> bool {
+        if let ManaRestriction::Subtypes(s) = self
+            && s.freerunning
+        {
+            let abilities = !matches!(s.abilities, Some(AbilitiesOf::Permanents));
+            return abilities && s.or_spells.is_none() && !s.creature && !s.colorless && !s.uncounterable && matches!(s.besides, Besides::Nothing);
+        }
         if let ManaRestriction::Subtypes(s) = self
             && !s.or_spells.is_none()
         {
             let kinds = if s.creature { SpellKinds::LEGENDARY_CREATURE } else { SpellKinds::INSTANT_OR_SORCERY };
-            return s.or_spells.0 == kinds.0 && !s.colorless && !s.uncounterable && s.abilities.is_none() && !s.equip && !s.unlock;
+            return s.or_spells.0 == kinds.0 && !s.colorless && !s.uncounterable && s.abilities.is_none() && matches!(s.besides, Besides::Nothing);
         }
         if let ManaRestriction::Subtypes(SubtypeSpells { creature: true, abilities: Some(AbilitiesOf::Permanents), .. }) = self {
             return false;
@@ -5162,7 +5442,7 @@ impl ManaRestriction {
         if let ManaRestriction::Subtypes(s) = self
             && s.colorless
         {
-            return !s.creature && !matches!(s.abilities, Some(AbilitiesOf::Sources)) && !s.equip && !s.unlock;
+            return !s.creature && !matches!(s.abilities, Some(AbilitiesOf::Sources)) && matches!(s.besides, Besides::Nothing);
         }
         if let ManaRestriction::Subtypes(_)
         | ManaRestriction::SubtypeGainsHaste(_)
@@ -5195,7 +5475,8 @@ impl ManaRestriction {
 
     /// Whether it limits mana by the subtypes of the spell it pays for - and with them, where it says so, its colors
     /// (`SubtypeSpells::colorless`) - or by its colors alone (`ColorlessSpells`, `MulticoloredSpells`, `Colorless`, as itself or as a part of a union), or does
-    /// something only to a spell of some subtypes (`SubtypeGainsHaste`), which only then need working out.
+    /// something only to a spell of some subtypes (`SubtypeGainsHaste`), which only then need working out; `DevoidSpells` with them,
+    /// which asks for the ability that defines a spell's colors.
     pub fn reads_subtypes_or_colors(self) -> bool {
         match self {
             ManaRestriction::Subtypes(_)
@@ -5205,6 +5486,7 @@ impl ManaRestriction {
             | ManaRestriction::MonocoloredSpells(_)
             | ManaRestriction::ColoredSpellsWithoutX
             | ManaRestriction::MulticoloredSpells
+            | ManaRestriction::DevoidSpells
             | ManaRestriction::Colorless
             | ManaRestriction::OnlySpellsColorless => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_subtypes_or_colors()),
@@ -5214,8 +5496,8 @@ impl ManaRestriction {
 
     /// Whether it limits mana by the colors of the spell it pays for (CR 105.2c): "colorless [subtype] spells"
     /// (`SubtypeSpells::colorless`), "colorless spells" (`ColorlessSpells`, `Colorless`), monocolored ones of a color
-    /// (`MonocoloredSpells`), multicolored ones (`MulticoloredSpells`) or those that have one (`ColoredSpellsWithoutX`), as itself or as
-    /// a part of a union. Only then does a spell's color need working out.
+    /// (`MonocoloredSpells`), multicolored ones (`MulticoloredSpells`) or those that have one (`ColoredSpellsWithoutX`), or by whether
+    /// it has devoid (`DevoidSpells`, CR 702.114a), as itself or as a part of a union. Only then does a spell's color need working out.
     pub fn reads_colors(self) -> bool {
         match self {
             ManaRestriction::Subtypes(s) => s.colorless,
@@ -5224,16 +5506,35 @@ impl ManaRestriction {
             | ManaRestriction::OnlySpellsColorless
             | ManaRestriction::MonocoloredSpells(_)
             | ManaRestriction::ColoredSpellsWithoutX
+            | ManaRestriction::DevoidSpells
             | ManaRestriction::MulticoloredSpells => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_colors()),
             _ => false,
         }
     }
 
+    /// Whether it lets mana pay for a spell because it has freerunning (`SubtypeSpells::freerunning`), as itself or as a part of a
+    /// union. Only then does whether a spell has it need working out. What does also `reads_subtypes_or_colors`.
+    pub fn reads_freerunning(self) -> bool {
+        match self {
+            ManaRestriction::Subtypes(s) => s.freerunning,
+            ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_freerunning()),
+            _ => false,
+        }
+    }
+
     /// Whether it limits what the mana may be spent on at all: mana that only does something to what it pays for, and may
-    /// pay for anything (`GainsHaste`, `SubtypeGainsHaste`, `GainsRiot`, `InstantOrSorceryUncounterable`), is spent as ordinary mana is (CR 106.6).
+    /// pay for anything (`GainsHaste`, `GainsLastingHaste`, `SubtypeGainsHaste`, `GainsRiot`, `InstantOrSorceryUncounterable`), is spent
+    /// as ordinary mana is (CR 106.6).
     pub fn limits(self) -> bool {
-        !matches!(self, ManaRestriction::GainsHaste | ManaRestriction::GainsRiot | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable)
+        !matches!(
+            self,
+            ManaRestriction::GainsHaste
+                | ManaRestriction::GainsLastingHaste
+                | ManaRestriction::GainsRiot
+                | ManaRestriction::SubtypeGainsHaste(_)
+                | ManaRestriction::InstantOrSorceryUncounterable
+        )
     }
 
     /// Whether it lets the mana pay generic mana (CR 107.4b), X's included, of what it may be spent on: all but `NotGeneric`'s.
@@ -5274,6 +5575,7 @@ impl ManaRestriction {
             // Mana that does something to what it pays for and may be spent only to cast spells: any spell.
             (
                 ManaRestriction::OnlySpellsGainsHaste
+                | ManaRestriction::OnlySpellsGainsLastingHaste
                 | ManaRestriction::OnlySpellsGainsRiot
                 | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
                 | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable
@@ -5302,7 +5604,14 @@ impl ManaRestriction {
             (ManaRestriction::NotSpellsFrom(_), _) => true,
             (ManaRestriction::SpellsFromYour(zone), ManaPayment::Spell { from, own_card, .. }) => from == zone && own_card,
             (ManaRestriction::FlashbackSpellsFromGraveyards, ManaPayment::Spell { from, flashback, .. }) => from == ZoneKind::Graveyard && flashback,
-            (ManaRestriction::GainsHaste | ManaRestriction::GainsRiot | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable, _) => true,
+            (
+                ManaRestriction::GainsHaste
+                | ManaRestriction::GainsLastingHaste
+                | ManaRestriction::GainsRiot
+                | ManaRestriction::SubtypeGainsHaste(_)
+                | ManaRestriction::InstantOrSorceryUncounterable,
+                _,
+            ) => true,
             (ManaRestriction::LegendaryUncounterable | ManaRestriction::LegendarySpells, ManaPayment::Spell { legendary, .. }) => legendary,
             (ManaRestriction::YourCommander, ManaPayment::Spell { commander, .. }) => commander,
             (ManaRestriction::Card(only), ManaPayment::Spell { card, .. }) => only != ObjectId::NONE && card == only,
@@ -5316,18 +5625,20 @@ impl ManaRestriction {
             (ManaRestriction::SpellsOrAbilities(allowed, of), ManaPayment::Ability { source, on_battlefield, .. }) => {
                 of.admits(on_battlefield) && allowed.0 & source.0 != 0
             }
-            (ManaRestriction::Subtypes(s), ManaPayment::Spell { types, ref subtypes, colors, legendary, .. }) => {
-                s.admits(types, subtypes, colors) || s.or_spells.admits(types, legendary)
+            (ManaRestriction::Subtypes(s), ManaPayment::Spell { types, ref subtypes, colors, legendary, freerunning, .. }) => {
+                s.admits(types, subtypes, colors) || s.or_spells.admits(types, legendary) || s.freerunning && freerunning
             }
             (ManaRestriction::Subtypes(s), ManaPayment::Ability { source, ref subtypes, colors, on_battlefield, equip, .. }) => {
-                (s.equip && equip) || (s.abilities.is_some_and(|of| of.admits(on_battlefield)) && s.admits(source, subtypes, colors))
+                (s.besides == Besides::EquipAbilities && equip) || (s.abilities.is_some_and(|of| of.admits(on_battlefield)) && s.admits(source, subtypes, colors))
             }
-            (ManaRestriction::Subtypes(s), ManaPayment::UnlockDoor) => s.unlock,
+            (ManaRestriction::Subtypes(s), ManaPayment::UnlockDoor) => s.besides == Besides::UnlockingDoors,
             (ManaRestriction::UnlockDoors, ManaPayment::UnlockDoor) => true,
             (ManaRestriction::ClassLevels, ManaPayment::Ability { class_level, .. }) => class_level,
             (ManaRestriction::PowerUpAbilities, ManaPayment::Ability { power_up, .. }) => power_up,
             (ManaRestriction::KickedSpells, ManaPayment::Spell { kicked, .. }) => kicked,
+            (ManaRestriction::DevoidSpells, ManaPayment::Spell { devoid, .. }) => devoid,
             (ManaRestriction::MulticoloredSpells, ManaPayment::Spell { colors, .. }) => colors.iter().count() >= 2,
+            (ManaRestriction::SpellsYouDontOwn, ManaPayment::Spell { own_card, .. }) => !own_card,
             // "Can't be spent to cast spells": everything else.
             (ManaRestriction::NotSpells, payment) => !matches!(payment, ManaPayment::Spell { .. }),
             (ManaRestriction::FaceDownSpells, ManaPayment::Spell { face_down, .. }) => face_down,
@@ -5340,8 +5651,8 @@ impl ManaRestriction {
         }
     }
 
-    /// What spending this mana on a spell may do to it (CR 106.6): `MANA_GIVES_HASTE`, `MANA_MAKES_UNCOUNTERABLE`, `MANA_GIVES_RIOT`. What it
-    /// does to the one it is spent on is `effects_on`.
+    /// What spending this mana on a spell may do to it (CR 106.6): `MANA_GIVES_HASTE`, `MANA_MAKES_UNCOUNTERABLE`,
+    /// `MANA_GIVES_LASTING_HASTE`, `MANA_GIVES_RIOT`. What it does to the one it is spent on is `effects_on`.
     pub fn effects(self) -> u32 {
         match self {
             ManaRestriction::GainsHaste
@@ -5352,6 +5663,7 @@ impl ManaRestriction {
             | ManaRestriction::InstantOrSorceryUncounterable
             | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable => MANA_MAKES_UNCOUNTERABLE,
             ManaRestriction::Subtypes(s) if s.uncounterable => MANA_MAKES_UNCOUNTERABLE,
+            ManaRestriction::GainsLastingHaste | ManaRestriction::OnlySpellsGainsLastingHaste => MANA_GIVES_LASTING_HASTE,
             ManaRestriction::GainsRiot | ManaRestriction::OnlySpellsGainsRiot => MANA_GIVES_RIOT,
             _ => 0,
         }
@@ -5421,17 +5733,19 @@ impl ManaRestriction {
                 name.insert_str(0, "Colorless");
             }
             name.push_str(if s.creature { "CreatureSpells" } else { "Spells" });
+            if s.freerunning {
+                name.push_str("OrFreerunningSpells");
+            }
             match s.abilities {
                 Some(AbilitiesOf::Sources) => name.push_str("OrAbilities"),
                 Some(AbilitiesOf::Permanents) => name.push_str("OrAbilitiesOfPermanents"),
                 None => {}
             }
-            if s.equip {
-                name.push_str("OrEquipAbilities");
-            }
-            if s.unlock {
-                name.push_str("OrUnlockingDoors");
-            }
+            name.push_str(match s.besides {
+                Besides::Nothing => "",
+                Besides::EquipAbilities => "OrEquipAbilities",
+                Besides::UnlockingDoors => "OrUnlockingDoors",
+            });
             if !s.or_spells.is_none() {
                 name.push_str(&format!("Or{}", s.or_spells.name()));
             }
@@ -5497,18 +5811,20 @@ impl ManaRestriction {
             .into_iter()
             .find_map(|kinds| Some((limit.strip_suffix(&format!("or{}", kinds.name().to_ascii_lowercase()))?, kinds)))
             .unwrap_or((limit.as_str(), SpellKinds::NONE));
-        let (limit, unlock) = match limit.strip_suffix("orunlockingdoors") {
-            Some(rest) => (rest, true),
-            None => (limit, false),
-        };
-        let (limit, equip) = match limit.strip_suffix("orequipabilities") {
-            Some(rest) => (rest, true),
-            None => (limit, false),
+        let (limit, besides) = match (limit.strip_suffix("orunlockingdoors"), limit.strip_suffix("orequipabilities")) {
+            (Some(rest), _) => (rest, Besides::UnlockingDoors),
+            (None, Some(rest)) => (rest, Besides::EquipAbilities),
+            (None, None) => (limit, Besides::Nothing),
         };
         let (limit, abilities) = match (limit.strip_suffix("orabilities"), limit.strip_suffix("orabilitiesofpermanents")) {
             (Some(rest), _) => (rest, Some(AbilitiesOf::Sources)),
             (None, Some(rest)) => (rest, Some(AbilitiesOf::Permanents)),
             (None, None) => (limit, None),
+        };
+        // "AssassinSpellsOrFreerunningSpellsOrAbilities".
+        let (limit, freerunning) = match limit.strip_suffix("orfreerunningspells") {
+            Some(rest) => (rest, true),
+            None => (limit, false),
         };
         let (body, creature) = match limit.strip_suffix("creaturespells") {
             Some(body) => (body, true),
@@ -5531,7 +5847,7 @@ impl ManaRestriction {
             None => (body, false),
         };
         let subtypes = if body == "notype" { SubtypeSet::NONE } else { names(body)? };
-        Some(ManaRestriction::Subtypes(SubtypeSpells { subtypes, chosen: false, creature, colorless, uncounterable, abilities, equip, unlock, or_spells }))
+        Some(ManaRestriction::Subtypes(SubtypeSpells { subtypes, chosen: false, creature, colorless, uncounterable, abilities, besides, freerunning, or_spells }))
     }
 }
 
@@ -5569,6 +5885,18 @@ impl Player {
             starting_hand_size: Player::STARTING_HAND_SIZE,
             maximum_hand_size: Player::MAXIMUM_HAND_SIZE,
             ..Player::default()
+        }
+    }
+
+    /// This player as they begin the game this one is restarted as (CR 728.1): with the starting life total and hand sizes they
+    /// began this one with (CR 103.4, 103.5), and nothing else. A player who has left stays out of it.
+    pub fn restarting(&self) -> Player {
+        Player {
+            starting_hand_size: self.starting_hand_size,
+            maximum_hand_size: self.maximum_hand_size,
+            manual_mana: self.manual_mana,
+            lost: self.lost,
+            ..Player::starting(self.starting_life)
         }
     }
 
@@ -5977,6 +6305,24 @@ mod tests {
     }
 
     #[test]
+    fn the_word_each_player_chose_as_it_entered_is_linked_to_its_text() {
+        let text = CardId(4);
+        let own = Linked { object: ObjectId(2), text, acquired: Acquired::OWN };
+        let mut words = PlayersOptions::none(text);
+        for (player, word) in [(0, 1), (1, 0), (3, 1), (1, 1), (0, 0)] {
+            words.choose(PlayerId(player), word);
+        }
+        let choices = Choices::entered(text, Entered { players_options: Some(words), ..Default::default() });
+        let kept = choices.players_options(own).expect("it keeps them");
+        assert_eq!([0, 1, 2, 3].map(|p| kept.of(PlayerId(p))), [Some(0), Some(1), None, Some(1)], "each player's last word, and none for one never asked");
+        assert_eq!(choices.entered_raw().1.players_options, Some(words));
+        assert_eq!(choices.option(own), None, "no one word of the permanent's own");
+        assert_eq!(choices.players_options(Linked { text: CardId(5), ..own }), None);
+        let copy = Acquired { by: AcquiredBy::Copy, stamp: 7, part: 0, ..Acquired::OWN };
+        assert_eq!(choices.players_options(Linked { acquired: copy, ..own }), None);
+    }
+
+    #[test]
     fn a_word_chosen_as_an_ability_resolves_is_that_abilitys_and_its_last_one() {
         let text = CardId(4);
         let own = Linked { object: ObjectId(2), text, acquired: Acquired::OWN };
@@ -6111,7 +6457,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let ability = ManaPayment::Ability { source: TypeSet::NONE, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE };
@@ -6144,7 +6490,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE.or_x(x_cost),
         };
         let ability = |x_cost| ManaPayment::Ability { source: TypeSet::NONE, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE.or_x(x_cost) };
@@ -6171,7 +6517,7 @@ mod tests {
         let none = CostSymbols::NONE;
         let with_c = CostSymbols { x: false, colorless: true };
         let blue = ColorSet::of(Color::Blue);
-        let spell = |colors, symbols| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols };
+        let spell = |colors, symbols| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols };
         let ability = |colors, on_battlefield, symbols| ManaPayment::Ability { source: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors, on_battlefield, equip: false, class_level: false, power_up: false, symbols };
         assert!(r.may_pay(&spell(ColorSet::NONE, none)) && r.may_pay(&spell(blue, with_c)));
         assert!(!r.may_pay(&spell(blue, none)) && !r.may_pay(&spell(blue, CostSymbols::X)));
@@ -6224,6 +6570,8 @@ mod tests {
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors()));
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless().or_abilities_of_permanents()));
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless()));
+        all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Assassin).or_freerunning_spells().or_abilities()));
+        all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Assassin).or_freerunning_spells()));
         all.push(ManaRestriction::OnlySpellsSubtypeGainsHaste(SubtypeSet::of(&[Subtype::Dragon])));
         all.push(ManaRestriction::mana_value_at_least(4));
         all.push(ManaRestriction::mana_value_at_least_or_x(5));
@@ -6253,6 +6601,7 @@ mod tests {
             ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_abilities_of_permanents()),
             ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_equip_abilities()),
             ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_unlocking_doors()),
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_freerunning_spells().or_abilities()),
             ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).colorless().or_abilities_of_permanents()),
             ManaRestriction::Subtypes(SubtypeSpells { creature: true, ..SubtypeSpells::of(Subtype::Elf).or_abilities() }),
             ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_spells(SpellKinds::INSTANT_OR_SORCERY)),
@@ -6268,7 +6617,7 @@ mod tests {
                 for from in [ZoneKind::Hand, ZoneKind::Exile] {
                     for bit in [false, true] {
                         spells.push(ManaPayment::Spell { types: TypeSet::of(types), subtypes, colors, legendary: bit, mana_value: if bit { 5 } else { 2 }, x: bit,
-                            from, own_card: true, commander: bit, card: if bit { ObjectId(7) } else { ObjectId::NONE }, flashback: bit, face_down: bit, kicked: bit, symbols: CostSymbols { x: bit, colorless: bit } });
+                            from, own_card: true, commander: bit, card: if bit { ObjectId(7) } else { ObjectId::NONE }, flashback: bit, face_down: bit, kicked: bit, freerunning: bit, devoid: bit, symbols: CostSymbols { x: bit, colorless: bit } });
                     }
                 }
             }
@@ -6301,6 +6650,47 @@ mod tests {
         assert_eq!(std::mem::size_of::<ManaFrom>(), 120);
     }
 
+    /// "Spend this mana only to cast an Assassin spell or a spell that has freerunning, or to activate an ability of an Assassin
+    /// source" (CR 106.6, 702.173a; Brotherhood Headquarters): an Assassin spell without freerunning, another spell with it, an Assassin
+    /// source's ability wherever the source is (its ruling of 2024-07-05), and nothing else. No other mana for spells of a subtype
+    /// asks about freerunning.
+    #[test]
+    fn mana_for_a_subtype_or_freerunning_pays_for_either() {
+        let r = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Assassin).or_freerunning_spells().or_abilities());
+        let assassin = SubtypeSet::of(&[Subtype::Assassin]);
+        let spell = |subtypes, freerunning| ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning, devoid: false, symbols: CostSymbols::NONE };
+        let ability = |subtypes, on_battlefield| ManaPayment::Ability { source: TypeSet::of(&[CardType::Creature]), subtypes, colors: ColorSet::NONE, on_battlefield, equip: true, class_level: false, power_up: false, symbols: CostSymbols::NONE };
+        assert!(r.may_pay(&spell(assassin, false)) && r.may_pay(&spell(SubtypeSet::NONE, true)) && !r.may_pay(&spell(SubtypeSet::NONE, false)));
+        assert!(r.may_pay(&ability(assassin, true)) && r.may_pay(&ability(assassin, false)) && !r.may_pay(&ability(SubtypeSet::NONE, true)));
+        for other in [ManaPayment::OTHER, ManaPayment::UnlockDoor, ManaPayment::TurnFaceUp { creature: true, morph_or_manifested: true, symbols: CostSymbols::NONE }] {
+            assert!(!r.may_pay(&other), "{other:?}");
+        }
+        let plain = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Assassin).or_abilities());
+        assert!(!plain.may_pay(&spell(SubtypeSet::NONE, true)));
+        assert!(r.reads_freerunning() && r.reads_subtypes_or_colors() && !plain.reads_freerunning());
+        assert!(r.is_known() && r.limits() && r.effects() == 0);
+        assert_eq!(r.name(), "AssassinSpellsOrFreerunningSpellsOrAbilities");
+    }
+
+    /// "Spend this mana only to cast a spell with devoid" (CR 106.6, 702.114a; Corrupted Crossroads): a spell with the ability, never
+    /// one that is only colorless, and nothing else.
+    #[test]
+    fn mana_for_devoid_spells_pays_for_the_ability_and_not_for_colorlessness() {
+        let spell = |colors, devoid| ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid, symbols: CostSymbols { x: false, colorless: true } };
+        let r = ManaRestriction::DevoidSpells;
+        // One with devoid an effect gave a color has it still (CR 105.3).
+        assert!(r.may_pay(&spell(ColorSet::NONE, true)) && r.may_pay(&spell(ColorSet::of(Color::Green), true)));
+        assert!(!r.may_pay(&spell(ColorSet::NONE, false)) && !r.may_pay(&spell(ColorSet::of(Color::Green), false)));
+        let ability = ManaPayment::Ability { source: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE };
+        for other in [ability, ManaPayment::OTHER, ManaPayment::UnlockDoor, ManaPayment::TurnFaceUp { creature: true, morph_or_manifested: true, symbols: CostSymbols::NONE }] {
+            assert!(!r.may_pay(&other), "{other:?}");
+        }
+        assert!(r.is_known() && r.limits() && r.effects() == 0 && r.reads_subtypes_or_colors() && r.reads_colors());
+        assert_eq!(r.only_to_cast_spells(), r);
+        assert_eq!(ManaRestriction::parse([r.name().as_str()].into_iter()), Some(r));
+        assert_eq!(std::mem::size_of::<ManaPayment>(), 96);
+    }
+
     /// "Spend this mana only to cast instant, sorcery, Demon, and Spirit spells" (Séance Board) and "... a creature spell of the chosen
     /// type or a legendary creature spell" (The Ringhart Crest; CR 106.6): the second kind is whatever its subtypes, so with no type
     /// chosen it still is paid for; no ability is.
@@ -6308,7 +6698,7 @@ mod tests {
     fn mana_for_subtypes_or_other_kinds_of_spells_pays_for_either() {
         let spell = |types: &[CardType], subtypes: &[Subtype], legendary| ManaPayment::Spell {
             types: TypeSet::of(types), subtypes: SubtypeSet::of(subtypes), colors: ColorSet::NONE, legendary, mana_value: 2, x: false,
-            from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE,
+            from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE,
         };
         let board = ManaRestriction::Subtypes(SubtypeSpells::of_any(&[Subtype::Demon, Subtype::Spirit]).or_spells(SpellKinds::INSTANT_OR_SORCERY));
         let crest = |chosen: &[Subtype]| {
@@ -6360,7 +6750,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let creature = TypeSet::of(&[CardType::Creature]);
@@ -6396,7 +6786,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let creature = TypeSet::of(&[CardType::Creature]);
@@ -6440,7 +6830,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let restriction = ManaRestriction::SubtypeGainsHaste(SubtypeSet::of(&[Subtype::Dragon]));
@@ -6479,7 +6869,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let restriction = ManaRestriction::YourCommander;
@@ -6518,7 +6908,7 @@ mod tests {
             card,
             flashback: false,
             face_down: false,
-            kicked: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         let restriction = ManaRestriction::Card(ObjectId(7));
@@ -6559,7 +6949,7 @@ mod tests {
             card: ObjectId::NONE,
             flashback: false,
             face_down: false,
-            kicked: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE,
         };
         for subtype in [Subtype::Dragon, Subtype::Omen, Subtype::Elf] {
@@ -6576,7 +6966,7 @@ mod tests {
     fn equipment_spells_or_equip_abilities() {
         let restriction = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Equipment).or_equip_abilities());
         let artifact = TypeSet::of(&[CardType::Artifact]);
-        let spell = |subtypes| ManaPayment::Spell { types: artifact, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE };
+        let spell = |subtypes| ManaPayment::Spell { types: artifact, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let ability = |subtypes, equip| ManaPayment::Ability { source: artifact, subtypes, colors: ColorSet::NONE, on_battlefield: true, equip, class_level: false, power_up: false, symbols: CostSymbols::NONE };
         let equipment = SubtypeSet::of(&[Subtype::Equipment]);
         assert!(restriction.may_pay(&spell(equipment)));
@@ -6597,7 +6987,7 @@ mod tests {
     fn room_spells_and_unlocking_doors() {
         let restriction = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors());
         let enchantment = TypeSet::of(&[CardType::Enchantment]);
-        let spell = |subtypes| ManaPayment::Spell { types: enchantment, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE };
+        let spell = |subtypes| ManaPayment::Spell { types: enchantment, subtypes, colors: ColorSet::NONE, legendary: false, mana_value: 3, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let room = SubtypeSet::of(&[Subtype::Room]);
         assert!(restriction.may_pay(&spell(room)));
         assert!(!restriction.may_pay(&spell(SubtypeSet::NONE)), "an enchantment that is no Room");
@@ -6616,7 +7006,7 @@ mod tests {
     #[test]
     fn instant_or_sorcery_spells_and_class_levels() {
         let restriction = ManaRestriction::INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS;
-        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE };
+        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let enchantment = TypeSet::of(&[CardType::Enchantment]);
         let ability = |class_level| ManaPayment::Ability { source: enchantment, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level, power_up: false, symbols: CostSymbols::NONE };
         for paid in [spell(TypeSet::of(&[CardType::Instant])), spell(TypeSet::of(&[CardType::Sorcery])), ability(true)] {
@@ -6641,7 +7031,7 @@ mod tests {
         let creature = TypeSet::of(&[CardType::Creature]);
         let eldrazi = SubtypeSet::of(&[Subtype::Eldrazi]);
         let green = ColorSet::of(Color::Green);
-        let spell = |subtypes, colors| ManaPayment::Spell { types: creature, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE };
+        let spell = |subtypes, colors| ManaPayment::Spell { types: creature, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let ability = |subtypes, colors, on_battlefield| ManaPayment::Ability { source: creature, subtypes, colors, on_battlefield, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE };
         assert!(restriction.may_pay(&spell(eldrazi, ColorSet::NONE)), "a colorless Eldrazi spell");
         assert!(!restriction.may_pay(&spell(eldrazi, green)), "a colored Eldrazi spell");
@@ -6673,7 +7063,7 @@ mod tests {
         let restriction = ManaRestriction::COLORLESS_SPELLS;
         let artifact = TypeSet::of(&[CardType::Artifact]);
         let creature = TypeSet::of(&[CardType::Creature]);
-        let spell = |types, subtypes, colors, face_down| ManaPayment::Spell { types, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down, kicked: false, symbols: CostSymbols::NONE };
+        let spell = |types, subtypes, colors, face_down| ManaPayment::Spell { types, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let none = ColorSet::NONE;
         assert!(restriction.may_pay(&spell(artifact, SubtypeSet::NONE, none, false)), "a colorless artifact spell");
         assert!(restriction.may_pay(&spell(creature, SubtypeSet::of(&[Subtype::Eldrazi]), none, false)), "a colorless Eldrazi spell");
@@ -6702,7 +7092,7 @@ mod tests {
     #[test]
     fn monocolored_spells_of_a_color() {
         let green = ManaRestriction::MonocoloredSpells(Some(Color::Green));
-        let spell = |card, colors| ManaPayment::Spell { types: TypeSet::of(&[card]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE };
+        let spell = |card, colors| ManaPayment::Spell { types: TypeSet::of(&[card]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let only = ColorSet::of(Color::Green);
         assert!(green.may_pay(&spell(CardType::Creature, only)) && green.may_pay(&spell(CardType::Artifact, only)));
         for colors in [ColorSet::NONE, ColorSet::of(Color::White), only.with(Color::White)] {
@@ -6723,7 +7113,7 @@ mod tests {
     #[test]
     fn colored_spells_without_x() {
         let nest = ManaRestriction::ColoredSpellsWithoutX;
-        let spell = |colors, x, in_total| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, kicked: false, face_down: false, symbols: CostSymbols::NONE.or_x(in_total) };
+        let spell = |colors, x, in_total| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, kicked: false, freerunning: false, devoid: false, face_down: false, symbols: CostSymbols::NONE.or_x(in_total) };
         let red = ColorSet::of(Color::Red);
         assert!(nest.may_pay(&spell(red, false, false)) && nest.may_pay(&spell(red.with(Color::White), false, false)));
         assert!(nest.may_pay(&spell(red, false, true)), "an {{X}} of another cost");
@@ -6755,7 +7145,7 @@ mod tests {
             commander,
             card: ObjectId::NONE,
             flashback: false, face_down,
-            kicked: false,
+            kicked: false, freerunning: false, devoid: false,
             symbols: CostSymbols::NONE.or_x(x_cost),
         };
         for types in [
@@ -6803,7 +7193,7 @@ mod tests {
     /// another player's (CR 109.5, 400.3: Sen Triplets) or from any other zone; only the first pays for what is no spell.
     #[test]
     fn your_hand_is_the_payers_own_and_only_one_of_the_two_pays_for_abilities() {
-        let spell = |from, own_card| ManaPayment::Spell { types: TypeSet::of(&[CardType::Artifact]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE };
+        let spell = |from, own_card| ManaPayment::Spell { types: TypeSet::of(&[CardType::Artifact]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let ability = ManaPayment::Ability { source: TypeSet::of(&[CardType::Artifact]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE };
         for (restriction, not_spells) in [(ManaRestriction::NOT_SPELLS_FROM_HAND, true), (ManaRestriction::SPELLS_NOT_FROM_HAND, false)] {
             assert!(!restriction.may_pay(&spell(ZoneKind::Hand, true)));
@@ -6814,6 +7204,25 @@ mod tests {
             }
             assert_eq!(ManaRestriction::parse([restriction.name().as_str()].into_iter()), Some(restriction));
         }
+    }
+
+    /// "Only to cast spells you don't own" (Thieving Varmint; CR 106.6, 108.3) asks who owns the spell, not where it is cast from, and
+    /// pays for nothing but a spell.
+    #[test]
+    fn mana_for_spells_you_dont_own_asks_the_owner_alone() {
+        let restriction = ManaRestriction::SpellsYouDontOwn;
+        for from in [ZoneKind::Hand, ZoneKind::Exile, ZoneKind::Graveyard, ZoneKind::Library, ZoneKind::Stack] {
+            for own_card in [true, false] {
+                let spell = ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE, devoid: false, freerunning: false };
+                assert_eq!(restriction.may_pay(&spell), !own_card, "{from:?}");
+            }
+        }
+        for other in [ManaPayment::OTHER, ManaPayment::UnlockDoor, ManaPayment::CumulativeUpkeep, ManaPayment::PlayerAbility { symbols: CostSymbols::NONE }] {
+            assert!(!restriction.may_pay(&other), "{other:?}");
+        }
+        assert_eq!(ManaRestriction::parse([restriction.name().as_str()].into_iter()), Some(restriction));
+        assert!(restriction.is_known() && restriction.limits() && restriction.effects() == 0 && !restriction.reads_subtypes_or_colors());
+        assert_eq!(restriction.only_to_cast_spells(), restriction);
     }
 
     /// What "kicked spells", "a multicolored spell", "power-up abilities" and "can't be spent to cast spells" let mana pay for (CR 106.6),
@@ -6835,6 +7244,8 @@ mod tests {
             flashback: false,
             face_down: false,
             kicked,
+            freerunning: false,
+            devoid: false,
             symbols: CostSymbols { x: false, colorless: true },
         };
         let ability = |colors, power_up| ManaPayment::Ability {
@@ -6886,7 +7297,7 @@ mod tests {
     /// spells with flashback from a graveyard" (Altar of the Lost; CR 106.6, 702.34a) what the card has, not whose graveyard it is.
     #[test]
     fn mana_for_spells_from_your_graveyard_and_for_flashback_from_any() {
-        let spell = |from, own_card, flashback| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback, face_down: false, kicked: false, symbols: CostSymbols::NONE };
+        let spell = |from, own_card, flashback| ManaPayment::Spell { types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from, own_card, commander: false, card: ObjectId::NONE, flashback, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let (creeper, altar) = (ManaRestriction::SPELLS_FROM_YOUR_GRAVEYARD, ManaRestriction::FlashbackSpellsFromGraveyards);
         for own_card in [true, false] {
             for flashback in [true, false] {
@@ -6910,7 +7321,7 @@ mod tests {
     #[test]
     fn artifact_or_creature_spells() {
         let restriction = ManaRestriction::ARTIFACT_OR_CREATURE_SPELLS;
-        let spell = |types: &[CardType]| ManaPayment::Spell { types: TypeSet::of(types), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE };
+        let spell = |types: &[CardType]| ManaPayment::Spell { types: TypeSet::of(types), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         for types in [&[CardType::Artifact][..], &[CardType::Creature], &[CardType::Artifact, CardType::Creature], &[CardType::Enchantment, CardType::Creature]] {
             assert!(restriction.may_pay(&spell(types)), "{types:?}");
         }
@@ -6935,7 +7346,7 @@ mod tests {
         let artifact = TypeSet::of(&[CardType::Artifact]);
         let elemental = || SubtypeSet::of(&[Subtype::Elemental]);
         let ability = |source, subtypes, on_battlefield| ManaPayment::Ability { source, subtypes, colors: ColorSet::NONE, on_battlefield, equip: false, class_level: false, power_up: false, symbols: CostSymbols::NONE };
-        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, symbols: CostSymbols::NONE };
+        let spell = |types| ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, kicked: false, freerunning: false, devoid: false, symbols: CostSymbols::NONE };
         let castle = ManaRestriction::CREATURE_SPELLS_OR_ABILITIES_OF_CREATURES;
         assert!(castle.may_pay(&spell(creature)));
         assert!(!castle.may_pay(&spell(artifact)));

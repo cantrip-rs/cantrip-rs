@@ -1,0 +1,8 @@
+{
+  "name": "Utopia Mycon",
+  "manaCost": "{G}",
+  "type": "Creature — Fungus",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: Create a 1/1 green Saproling creature token.\nSacrifice a Saproling: Add one mana of any color."
+}

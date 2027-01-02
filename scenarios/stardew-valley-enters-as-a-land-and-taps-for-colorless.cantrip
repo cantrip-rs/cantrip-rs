@@ -1,0 +1,27 @@
+# Stardew Valley: a land that taps for {C}. Bot1 plays it on T1 and taps it for colorless mana on T3 (mana ability, no stack).
+
+[Bot1 Deck]
+Stardew Valley
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Stardew Valley.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Stardew Valley.Activate
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Stardew Valley;
+Bot1.Battlefield.Count = 1

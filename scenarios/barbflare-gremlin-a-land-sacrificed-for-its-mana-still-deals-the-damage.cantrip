@@ -1,0 +1,33 @@
+# Barbflare Gremlin: Crystal Vein's "{T}, Sacrifice this land: Add {C}{C}" taps a land for mana too (CR 106.12). The trigger is a mana ability
+# (its ruling), so the third {C} and the 1 damage come at once, without the stack, and the Vein deals it though it is already in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Barbflare Gremlin
+Crystal Vein
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbflare Gremlin.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main1]
+Bot1.Attack(Barbflare Gremlin > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Crystal Vein.Play
+Bot1.Battlefield.Crystal Vein.Activate(Ability: Sacrifice)
+? Bot1.Mana = {C}{C}{C}
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 17
+Bot1.Graveyard = Crystal Vein; Black Lotus

@@ -1,0 +1,13 @@
+{
+  "name": "End-Raze Forerunners",
+  "manaCost": "{5}{G}{G}{G}",
+  "type": "Creature — Boar",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Vigilance, trample, haste\nWhen this creature enters, other creatures you control get +2/+2 and gain vigilance and trample until end of turn.",
+  "keywords": [
+    "Vigilance",
+    "Trample",
+    "Haste"
+  ]
+}

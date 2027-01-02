@@ -1,0 +1,62 @@
+# Radiant Scrollwielder exiles one instant or sorcery card at random: of Volcanic Hammer and Shock, the Hammer on turn 3 and Shock on turn 5
+# (the only one left). Volcanic Hammer is a sorcery and may not be cast in the upkeep (the ruling). Bot1 leaves
+# it, and on turn 5 may no longer cast it, but may cast Shock.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Radiant Scrollwielder
+Mox Ruby
+Volcanic Hammer
+Mountain
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Radiant Scrollwielder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Exile = Volcanic Hammer
+! Bot1.Exile.Volcanic Hammer.Cast(Bot2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Exile = Volcanic Hammer; Shock
+[T5 Bot1.Main1]
+! Bot1.Exile.Volcanic Hammer.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 13
+Bot1.Life = 27
+Exile = Volcanic Hammer; Shock

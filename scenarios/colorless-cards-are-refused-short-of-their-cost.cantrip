@@ -1,0 +1,23 @@
+# Smokestack ({4}) and Eternal Scourge ({3}): with two mana neither can be paid for.
+
+[Bot1 Deck]
+Mox Sapphire
+Eternal Scourge
+Smokestack
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Eternal Scourge.Cast(Mana: short)
+! Bot1.Hand.Smokestack.Cast(Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 2

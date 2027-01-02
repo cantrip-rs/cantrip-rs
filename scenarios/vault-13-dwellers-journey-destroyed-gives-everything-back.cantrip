@@ -1,0 +1,45 @@
+# Disenchant destroys Vault 13: Dweller's Journey after its first chapter: Bot2's Grizzly Bears and Bot1's Omniscience, an enchantment, come back at once (CR 610.3).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vault 13: Dweller's Journey
+Island x25
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Pearl
+Plains
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Vault 13: Dweller's Journey.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Omniscience)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile = Omniscience; Grizzly Bears
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Vault 13: Dweller's Journey)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot1.Battlefield = Omniscience
+Bot2.Battlefield.Grizzly Bears.Tapped = false

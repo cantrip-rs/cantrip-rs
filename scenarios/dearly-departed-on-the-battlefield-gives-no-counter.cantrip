@@ -1,0 +1,31 @@
+# Dearly Departed's counters come only while it is in its owner's graveyard: with it on the battlefield, Elite Vanguard, a Human,
+# enters as the 2/1 it is.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Dearly Departed
+Elite Vanguard
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dearly Departed.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Dearly Departed; Elite Vanguard
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Battlefield.Elite Vanguard.Toughness = 1

@@ -1,0 +1,71 @@
+# Vexilus Praetor as Bot1's commander protects itself: Bot2's Unsummon can't target it, nor Bot1's own. Bot2's commander has protection
+# while Bot1 controls it by Act of Treason, and none once Bot2 has it back.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 9; maximum 20
+Bot2: hand 3; maximum 20
+
+[Bot1 Commander]
+Vexilus Praetor
+
+[Bot1 Deck]
+Gleemox x7
+Act of Treason
+Unsummon
+Island x30
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Gleemox x2
+Unsummon
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Command.Vexilus Praetor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Unsummon.Cast(Vexilus Praetor)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Act of Treason.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Unsummon.Cast(Vexilus Praetor)
+! Bot1.Hand.Unsummon.Cast(Isamaru, Hound of Konda)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+? Turn = 4
+? Bot2.Battlefield = Gleemox; Gleemox
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Gleemox; Gleemox

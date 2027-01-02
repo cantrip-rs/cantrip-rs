@@ -1,0 +1,11 @@
+{
+  "name": "Foul Watcher",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Nightmare Bird",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\nDelirium — This creature gets +1/+0 as long as there are four or more card types among cards in your graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}

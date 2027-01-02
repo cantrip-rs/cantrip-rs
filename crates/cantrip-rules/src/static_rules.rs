@@ -206,6 +206,12 @@ pub fn mana_lost_becomes(cx: &Cx) -> Vec<(PlayerId, Mana, ObjectId)> {
     becomes
 }
 
+/// Whether a player losing unspent mana loses that much life with it (`CardDef::lost_mana_costs_life`): one permanent that says so
+/// is as good as several.
+pub(crate) fn lost_mana_costs_life(cx: &Cx) -> bool {
+    sources(cx, &[RuleList::LostManaCostsLife]).next().is_some()
+}
+
 /// The one type `player`'s mana would become where `becomes` (`mana_lost_becomes`) names only one for them, None where it
 /// names none or more than one (`choose_mana_lost_becomes` asks then).
 pub(crate) fn only_mana_lost_becomes(becomes: &[(PlayerId, Mana, ObjectId)], player: PlayerId) -> Option<Mana> {
@@ -619,6 +625,14 @@ fn resolved_rule_on_recipient(cx: &Cx, target: Target, rule: LastingRuleKind) ->
 pub fn ability_cant_be_countered(cx: &Cx, item: &StackItem) -> bool {
     sources(cx, &[RuleList::UncounterableAbilities]).any(|t| {
         t.def.uncounterable_abilities.iter().enumerate().any(|(k, rule)| rule(cx, &t.asker(cx, RuleList::UncounterableAbilities, k), item))
+    })
+}
+
+/// Whether a static ability of a permanent on the battlefield keeps the spell `spell` from being countered (CR 101.2, 613.11,
+/// 701.6a, `CardDef::uncounterable_spells`). Asked only as an effect would counter it.
+pub fn spell_cant_be_countered(cx: &Cx, spell: ObjectId) -> bool {
+    sources(cx, &[RuleList::UncounterableSpells]).any(|t| {
+        t.def.uncounterable_spells.iter().enumerate().any(|(k, rule)| rule(cx, &t.asker(cx, RuleList::UncounterableSpells, k), spell))
     })
 }
 
@@ -1105,13 +1119,30 @@ pub fn any_mana_spenders(cx: &Cx) -> Vec<RuleText> {
     sources(cx, &[RuleList::SpendAnyMana, RuleList::SpendAsThough]).collect()
 }
 
+/// For each type of mana (as `Mana` orders them), the other types a unit of it may be spent as though it were (CR 609.4b), a bit for
+/// each `Mana`; and last, at `SNOW`, the types a unit from a snow source may be, whatever its own (Draugr Necromancer).
+pub type AsThough = [u8; 7];
+
+/// The place in `AsThough` of what mana from a snow source may be spent as though it were.
+pub const SNOW: usize = 6;
+
+/// Each type spent as itself alone.
+pub const AS_ITSELF: AsThough = [0; 7];
+
 /// For each type of mana (as `Mana` orders them), the other types the `spenders` (from `any_mana_spenders`) let a unit of
 /// it be spent on the payment `spending` as though it were (CR 609.4b, `CardDef::spend_as_though`: Sunglasses of Urza's white as
 /// though red, Quicksilver Elemental's blue as though each color for its own abilities), a bit for each `Mana`. One that satisfies another applies with it (CR 609.4a): white as though red, and
 /// red as though green, let white be spent as though green. `own` is what a resolved effect lets be spent for this payment
 /// (`activating_as_though`), and applies with them. All zero where no such rule applies - and never asked then.
-pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], spending: &SpendingAsked, own: [u8; 6]) -> [u8; 6] {
+pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], spending: &SpendingAsked, own: AsThough) -> AsThough {
     let mut extra = own;
+    for e in &q.state().effects {
+        if let EffectKind::SpendAsAnyColor(mana) = e.kind
+            && e.controller == spending.player
+        {
+            extra[mana as usize] |= any_other_color(mana);
+        }
+    }
     for t in spenders {
         for (k, rule) in t.def.spend_as_though.iter().enumerate() {
             let asker = t.asker(q, RuleList::SpendAsThough, k);
@@ -1138,12 +1169,23 @@ pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], spending: &Spending
     }
 }
 
+/// The colors a unit of `mana` is spent as though it were, where it may be spent as though it were mana of any color (CR 609.4b).
+fn any_other_color(mana: Mana) -> u8 {
+    0b1_1111 & !(1 << mana as u8)
+}
+
+/// Whether anything may let mana be spent as though it were of another type for a payment whatever it is for: a permanent's rule, of
+/// the `spenders` (from `any_mana_spenders`), or a resolved effect (`EffectKind::SpendAsAnyColor`). `spend_as_though` is asked only then.
+pub fn may_spend_as_though(cx: &Cx, spenders: &[RuleText]) -> bool {
+    !spenders.is_empty() || cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::SpendAsAnyColor(_)))
+}
+
 /// For each type of mana, the other types a resolved effect lets `player` spend it as though it were to activate the ability
 /// `instance` of `source` (CR 609.4b, `EffectKind::SpendAsAnyColorToActivate`): any color, for an ability that effect's
 /// instruction gave `source`, also one it lost and has again (`GameState::effect_named`). All zero for every other, as in nearly
 /// every game.
-pub fn activating_as_though(cx: &Cx, player: PlayerId, source: ObjectId, instance: AbilityInstance) -> [u8; 6] {
-    let mut extra = [0u8; 6];
+pub fn activating_as_though(cx: &Cx, player: PlayerId, source: ObjectId, instance: AbilityInstance) -> AsThough {
+    let mut extra = AS_ITSELF;
     let acquired = instance.acquisition.acquired;
     if acquired.by != AcquiredBy::Grant {
         return extra;
@@ -1153,20 +1195,41 @@ pub fn activating_as_though(cx: &Cx, player: PlayerId, source: ObjectId, instanc
             && acquired.source == ObjectId::NONE
             && gained == cx.s().effect_named(source, acquired).stamp
         {
-            extra[mana as usize] |= 0b1_1111 & !(1 << mana as u8);
+            extra[mana as usize] |= any_other_color(mana);
         }
     }
     extra
 }
 
-/// {C} spent as though it were mana of any color (CR 609.4b), as `spend_as_though` says it.
-pub const COLORLESS_AS_ANY_COLOR: [u8; 6] = [0, 0, 0, 0, 0, 0b0001_1111];
+/// The mana a permission to cast one spell lets be spent on that spell as though it were mana of any color (CR 609.4b), where it says
+/// so of some mana only: a bit for each such mana, kept to a byte because `Available` holds one.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct AnyColorFrom(u8);
 
-/// `as_though`, with colorless mana spent as though it were mana of any color where `lets` says so: a permission to cast one spell
-/// that says it of that spell (`CastTerms::colorless_as_any_color`). Colorless mana then stands for each color, whatever that color
-/// may stand for in turn (CR 609.4a), so nothing more follows from the two together.
-pub fn colorless_as_any_color(as_though: [u8; 6], lets: bool) -> [u8; 6] {
-    if lets { std::array::from_fn(|m| as_though[m] | COLORLESS_AS_ANY_COLOR[m]) } else { as_though }
+impl AnyColorFrom {
+    /// Colorless mana (`CastTerms::colorless_as_any_color`: Abstruse Appropriation).
+    pub const COLORLESS: AnyColorFrom = AnyColorFrom(1);
+    /// Mana from a snow source, of any type (`CastTerms::snow_as_any_color`: Draugr Necromancer).
+    pub const SNOW: AnyColorFrom = AnyColorFrom(2);
+
+    /// What the permission `terms` come from says (CR 609.4b).
+    pub fn of(terms: &CastTerms) -> AnyColorFrom {
+        let said = |says: bool, mana: AnyColorFrom| if says { mana.0 } else { 0 };
+        AnyColorFrom(said(terms.colorless_as_any_color, Self::COLORLESS) | said(terms.snow_as_any_color, Self::SNOW))
+    }
+
+    fn names(self, mana: AnyColorFrom) -> bool {
+        self.0 & mana.0 != 0
+    }
+}
+
+/// `as_though`, with the mana `from` names spent as though it were mana of any color. It then stands for each color, whatever that
+/// color may stand for in turn (CR 609.4a), so nothing more follows from the two together.
+pub fn as_any_color(mut as_though: AsThough, from: AnyColorFrom) -> AsThough {
+    for (at, lets) in [(Mana::C as usize, from.names(AnyColorFrom::COLORLESS)), (SNOW, from.names(AnyColorFrom::SNOW))] {
+        if lets { as_though[at] |= 0b0001_1111; }
+    }
+    as_though
 }
 
 /// What the `spenders` (from `any_mana_spenders`) let the payment `spending` be made with, as though the mana spent were of
@@ -1266,8 +1329,8 @@ pub fn tapped_power(cx: &Cx, creature: ObjectId, power: i32, permanent: ObjectId
 pub enum FlashSpells {
     /// Those with one of these card types (`EffectKind::CastAsThoughFlash`).
     OfTypes(TypeSet),
-    /// The next one with this subtype (`EffectKind::NextSpellAsThoughFlash`): the effect is gone once it has been cast.
-    NextOf(Subtype),
+    /// The next one of these (`EffectKind::NextSpellAsThoughFlash`): the effect is gone once it has been cast.
+    NextOf(SpellsNamed),
 }
 
 impl FlashSpells {
@@ -1275,7 +1338,8 @@ impl FlashSpells {
     pub fn has(self, spell: &Chars) -> bool {
         match self {
             FlashSpells::OfTypes(types) => spell.types.0 & types.0 != 0,
-            FlashSpells::NextOf(subtype) => spell.has_subtype(subtype),
+            FlashSpells::NextOf(SpellsNamed::WithType(types)) => spell.types.0 & types.0 != 0,
+            FlashSpells::NextOf(SpellsNamed::WithSubtype(subtype)) => spell.has_subtype(subtype),
         }
     }
 }
@@ -1285,7 +1349,7 @@ impl FlashSpells {
 pub fn flash_effects<'a>(cx: &'a Cx, player: PlayerId) -> impl Iterator<Item = (ObjectId, FlashSpells)> + 'a {
     cx.s().effects.iter().filter(move |e| e.controller == player).filter_map(|e| match e.kind {
         EffectKind::CastAsThoughFlash(t) => Some((e.source, FlashSpells::OfTypes(t))),
-        EffectKind::NextSpellAsThoughFlash(t) => Some((e.source, FlashSpells::NextOf(t))),
+        EffectKind::NextSpellAsThoughFlash(spells) => Some((e.source, FlashSpells::NextOf(spells))),
         _ => None,
     })
 }
@@ -1511,10 +1575,11 @@ pub fn goaders(q: &dyn Query, cards: &CardTable, creature: ObjectId) -> Vec<Play
 
 /// The requirements to attack that the static abilities of the permanents on the battlefield with their abilities (CR 613.1f)
 /// put on `eligible` (CR 508.1d, `CardDef::attack_requirements`: "enchanted creature ... attacks each combat if able"): one for
-/// each such ability and each creature it is about, so two on a creature make two. With them, those that bind only a
+/// each such ability and each creature it is about, so two on a creature make two; one that names whom to attack
+/// (`CardDef::attack_requirements_on_players`) is one too, on any of the players among `targets` it is true of. With them, those that bind only a
 /// declaration with an attacker in it (`CardDef::attack_requirements_if_any`). A board with no such permanent, nearly every
 /// board, makes none.
-pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId]) -> (Vec<RequiredAttack>, Vec<RequiredAttack>) {
+pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId], targets: &[Target]) -> (Vec<RequiredAttack>, Vec<RequiredAttack>) {
     let (mut required, mut if_any) = (Vec::new(), Vec::new());
     for t in sources(cx, &[RuleList::AttackRequirements]) {
         for (k, rule) in t.def.attack_requirements.iter().enumerate() {
@@ -1527,6 +1592,14 @@ pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId]) -> (Vec<RequiredAttac
         for (k, rule) in t.def.attack_requirements_if_any.iter().enumerate() {
             let asker = t.asker(cx, RuleList::AttackRequirements, t.def.attack_requirements.len() + t.def.attack_demands.len() + k);
             if_any.extend(eligible.iter().filter(|&&id| rule(cx, &asker, id)).map(|&attacker| RequiredAttack { attacker, aim: AttackAim::Anything }));
+        }
+        let before = t.def.attack_requirements.len() + t.def.attack_demands.len() + t.def.attack_requirements_if_any.len();
+        for (k, rule) in t.def.attack_requirements_on_players.iter().enumerate() {
+            let asker = t.asker(cx, RuleList::AttackRequirements, before + k);
+            required.extend(eligible.iter().filter_map(|&attacker| {
+                let players = targets.iter().filter_map(|at| at.player()).filter(|&p| rule(cx, &asker, attacker, p));
+                AttackAim::one_of(players).map(|aim| RequiredAttack { attacker, aim })
+            }));
         }
     }
     (required, if_any)
@@ -1808,6 +1881,25 @@ pub fn doesnt_lose(q: &dyn Query, cards: &'static CardTable, player: PlayerId, r
         || any_given_game_end(q, cards, |end, q, asker| (end.loses)(q, asker, player, reason))
 }
 
+/// The actions permanents let `player` take any time they have priority, whoever controls them (CR 116.2d,
+/// `CardDef::any_player_actions`), in the battlefield's order: each permanent and the ability its text gives them. One that has
+/// lost its abilities gives none (CR 613.1f).
+pub fn any_player_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -> Vec<(ObjectId, AbilityRef)> {
+    let mut all = Vec::new();
+    for id in crate::layers::rule_sources(cards, q.state(), RuleList::AnyPlayerActions.bit(), false) {
+        for (card, by) in cards.texts_linked(q.state(), id) {
+            let actions = cards.get(card).any_player_actions;
+            if actions.is_empty() || q.lost_all_abilities(id) {
+                continue;
+            }
+            let t = RuleText::of(q, id, card, by);
+            let offered = actions.iter().enumerate().filter(|(k, action)| (action.offered)(q, &t.asker(q, RuleList::AnyPlayerActions, *k), player));
+            all.extend(offered.map(|(_, action)| (id, AbilityRef::delayed(card, action.ability))));
+        }
+    }
+    all
+}
+
 /// Every miracle ability a card in its owner's hand has (CR 702.94a): its own first, then those the permanents on the
 /// battlefield give it (`CardDef::granted_miracles`: Lorehold, the Historian), in the battlefield's order, each rules text of
 /// a merged permanent's included (CR 702.140e), each named by the card it is printed on.
@@ -1830,6 +1922,39 @@ pub fn miracles(q: &dyn Query, cards: &'static CardTable, card: ObjectId) -> Vec
         }
     }
     all
+}
+
+/// Every madness ability `card` has where it is (CR 702.35a): its own first, unless it has lost its abilities, then those the
+/// permanents on the battlefield give it (`CardDef::granted_madness`: Falkenrath Gorger). One given twice by the same text is
+/// listed once: which of the two exiles the card is no choice.
+pub fn madness(q: &dyn Query, cards: &CardTable, card: ObjectId) -> Vec<Madness> {
+    let mut all = Vec::new();
+    if q.card(q.obj(card).card).madness.is_some() && !q.lost_all_abilities(card) {
+        all.push(Madness { granter: None });
+    }
+    let s = q.state();
+    for id in crate::layers::rule_sources(cards, s, RuleList::GrantedMadness.bit(), true) {
+        for (granter, by) in cards.texts_linked(s, id) {
+            let grants = cards.get(granter).granted_madness;
+            // A permanent that has lost all its abilities gives nothing (CR 613.1f).
+            if grants.is_empty() || q.lost_all_abilities(id) {
+                continue;
+            }
+            let t = RuleText::of(q, id, granter, by);
+            for (i, grant) in grants.iter().enumerate() {
+                let given = Madness { granter: Some((granter, i as u8)) };
+                if !all.contains(&given) && (grant.has)(q, &t.asker(q, RuleList::GrantedMadness, i), card) {
+                    all.push(given);
+                }
+            }
+        }
+    }
+    all
+}
+
+/// `Query::has_madness`: whether `card` has madness where it is, or had it as it left (CR 608.2h, `LastKnown::madness`).
+pub fn has_madness(q: &dyn Query, cards: &CardTable, card: ObjectId) -> bool {
+    q.state().last_known(card).map_or_else(|| !madness(q, cards, card).is_empty(), |known| known.madness)
 }
 
 /// Whether `player` can't draw `n` more cards right now (CR 121.2b, 121.3, 614.17, `Game::cant_draw`): "each player can't
@@ -1957,9 +2082,25 @@ pub fn colorless_as_damage_source(q: &dyn Query, cards: &CardTable, source: Obje
 
 /// Whether `object`, controlled by `controller` (as it enters, the player it enters under), can't have `kind` counters put on
 /// it (CR 122.6, 101.2): Melira, Sylvok Outcast's "creatures you control can't have -1/-1 counters put on them"
-/// (`CardDef::counter_bans`).
+/// (`CardDef::counter_bans`), or a resolved effect on that very object (`EffectKind::CantHaveCounters`: Suncleanser).
 pub fn counters_banned(q: &dyn Query, cards: &'static CardTable, object: ObjectId, controller: PlayerId, kind: CounterKind) -> bool {
-    any_static(q, cards, RuleList::CounterBans, |d| d.counter_bans, |rule, asker| rule(q, asker, object, controller, kind))
+    q.state().effects.iter().any(|e| e.affected == object && e.kind == EffectKind::CantHaveCounters)
+        || any_static(q, cards, RuleList::CounterBans, |d| d.counter_bans, |rule, asker| rule(q, asker, object, controller, kind))
+}
+
+/// Whether `kind` counters can't be removed from the permanent `id` (CR 122.1, 101.2): Fear of Sleep Paralysis's "stun counters
+/// can't be removed from permanents your opponents control" (`CardDef::counter_removal_bans`).
+pub fn counter_removal_banned(q: &dyn Query, cards: &CardTable, id: ObjectId, kind: CounterKind) -> bool {
+    let obj = q.obj(id);
+    obj.zone.is(ZoneKind::Battlefield)
+        && any_static(q, cards, RuleList::CounterRemovalBans, |d| d.counter_removal_bans, |rule, asker| rule(q, asker, id, obj.controller, kind))
+}
+
+/// Whether `id` has a stun counter that can't be removed (CR 122.1d, 101.2). It then can't be untapped to pay a cost (CR 118.3):
+/// the untap would be replaced by removing that counter, which can't be done, so nothing would be paid (the ruling on Fear of
+/// Sleep Paralysis). An effect untapping it still has the replacement, and does nothing.
+pub fn stun_counter_stays(q: &dyn Query, cards: &CardTable, id: ObjectId) -> bool {
+    q.obj(id).counters(CounterKind::Stun) > 0 && counter_removal_banned(q, cards, id, CounterKind::Stun)
 }
 
 /// Whether a permanent on the battlefield has a rule about the counters a permanent can't have put on it
@@ -1970,9 +2111,9 @@ pub fn counter_bans_possible(state: &GameState, cards: &'static CardTable) -> bo
 }
 
 /// Whether `player` can't get `kind` counters (CR 122.1, 101.2): Melira's "you can't get poison counters"
-/// (`CardDef::player_counter_bans`).
+/// (`CardDef::player_counter_bans`), or a resolved effect about them (`EffectKind::PlayerCantGetCounters`: Suncleanser).
 pub fn player_counters_banned(q: &dyn Query, cards: &'static CardTable, player: PlayerId, kind: PlayerCounter) -> bool {
-    any_static(q, cards, RuleList::PlayerCounterBans, |d| d.player_counter_bans, |rule, asker| rule(q, asker, player, kind))
+    resolved_effect(q, EffectKind::PlayerCantGetCounters(player)) || any_static(q, cards, RuleList::PlayerCounterBans, |d| d.player_counter_bans, |rule, asker| rule(q, asker, player, kind))
 }
 
 /// The life a static ability lets a player pay rather than the mana of each colored symbol in a cost (CR 601.2h,
@@ -2219,6 +2360,12 @@ pub fn land_play_barred(cx: &Cx, player: PlayerId, land: ObjectId, face: CardId)
         .any(|e| lasting_rule_takes_in(&QueryAsFace { q: cx, cards: cx.cards(), spell: land, face }, cx.cards(), e, land))
 }
 
+/// Whether a resolved rule forbids `player` to search libraries now (CR 101.2, 701.23; `LastingRuleKind::CantSearch`), whichever
+/// library it is and whatever has them search it. One look at the effects, which is all it costs where none is such a rule.
+pub(crate) fn search_barred(cx: &Cx, player: PlayerId) -> bool {
+    lasting_rules_binding(cx, cx.cards(), player, LastingRuleKind::CantSearch).any(|e| !waits(cx, e))
+}
+
 /// Who asks a rule a resolved spell or ability made for a duration (CR 611.2a): the `k`th of `kind` that `card`, the card whose
 /// spell or ability made `effect`, lists, as the effect's source and controller. Named by its place in that card's text, which
 /// is the text the effect was made by whatever its source is now, so no object's acquisition of it (`Acquired::OWN`).
@@ -2304,6 +2451,13 @@ pub fn cant_be_sacrificed(q: &dyn Query, cards: &'static CardTable, id: ObjectId
                     || e.kind == EffectKind::CantBeSacrificedByYou && e.controller == q.state().obj(id).controller)
         })
         || any_static(q, cards, RuleList::SacrificeBans, |d| d.sacrifice_bans, |rule, asker| rule(q, asker, id))
+}
+
+/// Whether a triggered ability `player` controls can't cause them to sacrifice or exile the permanent `id` (CR 101.2): a
+/// static ability of a permanent or of an emblem says so (`CardDef::triggered_cause_bans`: The Master, Multiplied). Asked
+/// only while such an ability resolves (`Cx::triggered_ability_controller`), of what it would have them sacrifice or exile.
+pub fn triggered_ability_cant_cause(q: &dyn Query, cards: &'static CardTable, player: PlayerId, id: ObjectId) -> bool {
+    any_static(q, cards, RuleList::TriggeredCauseBans, |d| d.triggered_cause_bans, |rule, asker| rule(q, asker, player, id))
 }
 
 /// Whether a continuous effect or a functioning static ability forbids

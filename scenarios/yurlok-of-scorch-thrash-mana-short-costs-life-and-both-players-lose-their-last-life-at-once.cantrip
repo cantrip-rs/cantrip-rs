@@ -1,0 +1,70 @@
+# Yurlok of Scorch Thrash: mana lost to an effect costs life too. Mana Short takes Bot2's {R}{G} while its Memnite waits on the stack,
+# and Bot2 loses 2 life then, with nothing added to the stack. On turn 3 both players, at 3 life, lose {B}{R}{G} as the main phase ends:
+# one loss of life for both at once, and the state-based actions that follow have them lose together (CR 704.5a, 104.4a).
+
+[Life]
+Bot1: 3
+Bot2: 5
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Yurlok of Scorch Thrash
+Black Lotus
+Mana Short
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yurlok of Scorch Thrash.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+? Bot2.Mana = {R}{G}
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mana Short.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Stack = Memnite
+? Bot2.Mana =
+? Bot2.Life = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Yurlok of Scorch Thrash.Activate
+? Turn = 3
+? Bot1.Life = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.LostTo = Life
+Bot2.LostTo = Life

@@ -1,0 +1,47 @@
+# Invasive Surgery counters Bot2's Duress, but Bot1's graveyard holds only three card types after Wheel of Fortune (artifact: Black Lotus;
+# sorcery: Wheel; land: Islands and a Plains; no creature), so there is no delirium and no search. The other two Duress stay where they are
+# (CR 701.6a, 608.2). Wheel of Fortune also discards Bot2's seven opening Memnites, so Bot2's graveyard holds those seven plus the countered Duress: eight cards.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Wheel of Fortune
+Plains
+Island
+Island
+Island
+Invasive Surgery
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite x7
+Swamp
+Duress
+Duress
+Memnite x5
+Duress
+Memnite x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot1.Hand.Invasive Surgery.Cast(Stack.Duress)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard.Count = 8
+Bot2.Hand.Count = 6
+Stack.Count = 0

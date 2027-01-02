@@ -1,0 +1,57 @@
+# Vigilance and lifelink are chosen. With three Humans there is no +2/+2; a fourth brings it. Bot2's Human and Bot1's
+# Memnite get nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Greymond, Avacyn's Stalwart
+Eager Cadet
+Elite Vanguard
+Mox Pearl
+Memnite
+Eager Cadet
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Eager Cadet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Greymond, Avacyn's Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vigilance and lifelink)
+Bot1.Hand.Eager Cadet#1.Cast
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greymond, Avacyn's Stalwart.Power = 3
+? Bot1.Battlefield.Elite Vanguard.Power = 2
+? Bot1.Battlefield.Elite Vanguard.Keywords = Lifelink; Vigilance
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Eager Cadet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Greymond, Avacyn's Stalwart.Power = 5
+Bot1.Battlefield.Greymond, Avacyn's Stalwart.Toughness = 6
+Bot1.Battlefield.Greymond, Avacyn's Stalwart.Keywords = Lifelink; Vigilance
+Bot1.Battlefield.Elite Vanguard.Power = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Eager Cadet.Keywords = (absent)
+Bot2.Battlefield.Eager Cadet.Power = 1

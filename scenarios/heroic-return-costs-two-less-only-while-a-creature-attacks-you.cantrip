@@ -1,0 +1,47 @@
+# "This spell costs {2} less to cast if a creature is attacking you." On turn 3 Bot1's four Gleemox are short of {4}{W}{W}, and on turn 4, while
+# Bot2's Memnite attacks Bot1, the same four pay it.
+
+[Bot1 Deck]
+Gleemox x4
+Agent Maria Hill
+Heroic Return
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Agent Maria Hill.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Agent Maria Hill)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Heroic Return.Cast(Agent Maria Hill; Mana: short)
+[T4 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Heroic Return.Cast(Agent Maria Hill)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Agent Maria Hill.Power = 4

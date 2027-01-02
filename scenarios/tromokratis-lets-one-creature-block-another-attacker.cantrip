@@ -1,0 +1,61 @@
+# Only Tromokratis asks for every creature: Grizzly Bears alone blocks Memnite, attacking beside it. On turn 5 Bot2's two creatures, one of them no artifact,
+# block Tromokratis together; Bot2's Gleemoxes, no creatures, don't count against that.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Memnite
+Tromokratis
+Island x12
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tromokratis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tromokratis; Memnite)
+! Bot2.Block(Grizzly Bears > Tromokratis)
+Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Battlefield.Memnite = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Tromokratis)
+Bot2.Block(Grizzly Bears > Tromokratis; Ornithopter > Tromokratis)
+Bot1.AssignDamage(Tromokratis > Grizzly Bears: 2; Tromokratis > Ornithopter: 6)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 12
+Bot2.Graveyard = Ornithopter; Grizzly Bears

@@ -1,0 +1,8 @@
+{
+  "name": "Primeval Protector",
+  "manaCost": "{10}{G}",
+  "type": "Creature — Avatar",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "This spell costs {1} less to cast for each creature your opponents control.\nWhen this creature enters, put a +1/+1 counter on each other creature you control."
+}

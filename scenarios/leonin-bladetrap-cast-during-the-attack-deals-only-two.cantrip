@@ -1,0 +1,45 @@
+# Leonin Bladetrap has flash: Bot1 casts it after Bot2 has attacked and sacrifices it for 2 damage to each attacker. Grizzly Bears (2/2) dies
+# and Hill Giant (3/3) survives, so Bot1 takes 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Leonin Bladetrap
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Ruby
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Hill Giant > Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Leonin Bladetrap.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Leonin Bladetrap.Activate
+? Bot1.Mana =
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 17
+Bot2.Graveyard = Grizzly Bears; Black Lotus; Black Lotus
+Bot2.Battlefield.Hill Giant.Toughness = 3

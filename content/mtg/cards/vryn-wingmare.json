@@ -1,0 +1,11 @@
+{
+  "name": "Vryn Wingmare",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Pegasus",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nNoncreature spells cost {1} more to cast.",
+  "keywords": [
+    "Flying"
+  ]
+}

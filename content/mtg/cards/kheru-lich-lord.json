@@ -1,0 +1,8 @@
+{
+  "name": "Kheru Lich Lord",
+  "manaCost": "{3}{B}{G}{U}",
+  "type": "Creature — Zombie Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, you may pay {2}{B}. If you do, return a creature card at random from your graveyard to the battlefield. It gains flying, trample, and haste. Exile that card at the beginning of your next end step. If it would leave the battlefield, exile it instead of putting it anywhere else."
+}

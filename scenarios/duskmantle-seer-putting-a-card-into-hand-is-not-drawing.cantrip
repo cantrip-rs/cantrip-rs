@@ -1,0 +1,39 @@
+# Duskmantle Seer: the cards are put into the players' hands, not drawn (CR 121.5). Bot2's Underworld Dreams, "Whenever an
+# opponent draws a card, this enchantment deals 1 damage to that player.", doesn't trigger in turn 3's upkeep, and does for the
+# draw that follows. In Bot2's own upkeep on turn 2 the Seer did nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Duskmantle Seer
+Island x4
+Divination
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Underworld Dreams
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duskmantle Seer.Cast
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Underworld Dreams.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+? Stack.Count = 0
+? Bot1.Life = 17
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 20

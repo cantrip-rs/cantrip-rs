@@ -1,0 +1,8 @@
+{
+  "name": "Mycosynth Fiend",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Phyrexian Horror",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This creature gets +1/+1 for each poison counter your opponents have."
+}

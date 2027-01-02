@@ -1,0 +1,64 @@
+# Still in the library as Evolving Wilds enters, the Shade gets no permission when Entomb puts it into the graveyard
+# afterwards. On Bot2's turn Bot1 finds a Swamp with Evolving Wilds: it isn't Bot1's turn, so nothing triggers. On its
+# own turn 3 Bot1 plays a land and may cast it. On turn 4 the Shade can't block; Ornithopter can.
+
+[Variant]
+Bot1: hand 6; maximum 6
+
+[Bot1 Deck]
+Entomb
+Ornithopter
+Evolving Wilds
+Gleemox x3
+Swamp
+Skyclave Shade
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Evolving Wilds.Play
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Skyclave Shade)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+! Bot1.Graveyard.Skyclave Shade.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Swamp)
+? Bot1.Battlefield.Swamp.Tapped = true
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+! Bot1.Graveyard.Skyclave Shade.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Skyclave Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Skyclave Shade > Memnite)
+Bot1.Block(Ornithopter > Memnite)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Skyclave Shade.Power = 3

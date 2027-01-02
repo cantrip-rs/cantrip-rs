@@ -1,0 +1,31 @@
+# Terisiare's Devastation costs {X}{2}{B}{B}, so even X = 0 costs four mana. On turn 5 Bot1 has three Swamps and nothing else, so
+# the cast with X = 0 is refused: no life is lost, no Powerstone is created, and the card stays in hand. Bot1 with four Swamps
+# can cast it for X = 0 (scenario "x-zero-changes-nothing"), so the refusal is about the cost. Bot2 is at 20 and has no creature.
+
+[Bot1 Deck]
+Swamp x3
+Terisiare's Devastation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Terisiare's Devastation.Cast(X: 0; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Swamp; Swamp; Swamp
+Bot1.Hand = Terisiare's Devastation; Island; Island; Island; Island; Island

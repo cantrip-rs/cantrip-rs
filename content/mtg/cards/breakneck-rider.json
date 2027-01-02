@@ -1,0 +1,18 @@
+{
+  "name": "Breakneck Rider",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Human Scout Werewolf",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "backFace": {
+    "name": "Neck Breaker",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 4,
+    "toughness": 3,
+    "oracleText": "Attacking creatures you control get +1/+0 and have trample.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+  }
+}

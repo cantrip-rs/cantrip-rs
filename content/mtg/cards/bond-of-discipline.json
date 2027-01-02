@@ -1,0 +1,6 @@
+{
+  "name": "Bond of Discipline",
+  "manaCost": "{4}{W}",
+  "type": "Sorcery",
+  "oracleText": "Tap all creatures your opponents control. Creatures you control gain lifelink until end of turn."
+}

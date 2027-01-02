@@ -20,13 +20,13 @@ use crate::lands::{sub, word};
 use crate::select::{Selection, exactly};
 use cantrip_api::*;
 
-/// "Sacrifice it unless you exile another [quality] you control" (CR 702.72a, 118.12a): with no other such permanent there is
-/// nothing to ask. Otherwise the ability's controller says whether they exile one and then which, even when the champion is no
+/// "Sacrifice it unless you exile another [quality] you control" (CR 702.72a, 118.12a): with no other such permanent that can be
+/// exiled (`Game::can_exile`) there is nothing to ask. Otherwise the ability's controller says whether they exile one and then which, even when the champion is no
 /// longer there to be sacrificed.
 fn exile_another_or_sacrifice_this(g: &mut dyn Game, item: &StackItem, quality: ObjectFilter, other: &'static str, question: &'static Question) -> Result<(), Suspend> {
     let (this, you) = (item.object, item.controller);
     let asker = g.item_asker(item, you);
-    let candidates: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| id != this && quality(&*g, &asker, id)).collect();
+    let candidates: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| id != this && quality(&*g, &asker, id) && g.can_exile(id)).collect();
     if candidates.is_empty() || !crate::effects::ask_may(g, you, this, Purpose::Ask(question))? {
         g.sacrifice(you, &[this]);
         return Ok(());

@@ -1,0 +1,6 @@
+{
+  "name": "Lucid Dreams",
+  "manaCost": "{3}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw X cards, where X is the number of card types among cards in your graveyard."
+}

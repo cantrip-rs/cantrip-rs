@@ -1,0 +1,47 @@
+# Prossh, Skyraider of Kher: the ability triggers as the spell is cast and resolves whatever becomes of it (CR 113.7a). Bot2
+# counters Prossh with the trigger still on the stack, and Bot1 creates six Kobolds of Kher Keep, the mana spent to cast it read
+# as it last was (CR 608.2h).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Prossh, Skyraider of Kher
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Prossh, Skyraider of Kher.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Prossh, Skyraider of Kher)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Prossh, Skyraider of Kher; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kobolds of Kher Keep#6.Toughness = 1
+Bot1.Battlefield.Kobolds of Kher Keep#7 = (absent)
+Bot1.Battlefield.Prossh, Skyraider of Kher = (absent)

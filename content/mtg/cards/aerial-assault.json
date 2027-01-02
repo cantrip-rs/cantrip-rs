@@ -1,0 +1,6 @@
+{
+  "name": "Aerial Assault",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target tapped creature. You gain 1 life for each creature you control with flying."
+}

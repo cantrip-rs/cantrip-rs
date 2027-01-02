@@ -1,0 +1,69 @@
+# Jocasta, Automaton Avenger: Bot1's commander Raging Goblin deals combat damage to Bot2, so she gets one +1/+1 counter. Her own damage and
+# the Memnite's give none, and neither does Bot2's commander on turn 4.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 6; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Gleemox x4
+Jocasta, Automaton Avenger
+Memnite
+Island x30
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Gleemox
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Jocasta, Automaton Avenger.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Command.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Raging Goblin > Bot2; Jocasta, Automaton Avenger > Bot2; Memnite > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Jocasta, Automaton Avenger.Counters.PlusOnePlusOne = 1
+? Bot2.Life = 36
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Isamaru, Hound of Konda)
+[T4 Bot2.Main2]
+? Bot1.Life = 38
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+[T5 Bot1.Main2]
+? Turn = 5
+? Bot2.Life = 35
+? Bot1.Battlefield.Jocasta, Automaton Avenger.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Jocasta, Automaton Avenger.Power = 3
+? Bot1.Battlefield.Jocasta, Automaton Avenger.Keywords = Flying
+
+[Expect]
+Turn = 5
+Bot2.Life = 35
+Bot1.Battlefield.Jocasta, Automaton Avenger.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Jocasta, Automaton Avenger.Power = 3
+Bot1.Battlefield.Jocasta, Automaton Avenger.Keywords = Flying

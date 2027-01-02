@@ -1,0 +1,53 @@
+# Kargan Warleader's ruling: damage stays marked, so a Warrior that survived it under the bonus dies when the Warleader leaves.
+# Elvish Warrior (2/3, 3/4 with the Warleader) takes a Lightning Bolt's 3, then a second Bolt kills the Warleader (CR 704.5g).
+
+[Bot1 Deck]
+Kargan Warleader
+Elvish Warrior
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Forest
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kargan Warleader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elvish Warrior)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Elvish Warrior.Damage = 3
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kargan Warleader)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Elvish Warrior = (absent)

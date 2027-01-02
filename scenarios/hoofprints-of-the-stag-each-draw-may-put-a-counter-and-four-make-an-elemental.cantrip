@@ -1,0 +1,64 @@
+# "Whenever you draw a card, you may put a hoofprint counter on this enchantment" (CR 121.2): Ancestral Recall draws three cards one at a
+# time, and Bot1 says yes, yes and no: two counters. A second one brings the third, and with three the ability's cost can't be paid; the
+# fourth pays for a 4/4 white Elemental with flying (CR 602.2b).
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+Hoofprints of the Stag
+Ancestral Recall x2
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Hoofprints of the Stag.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Accept
+Bot1.Accept
+Bot1.Decline
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Hoofprints of the Stag.Counters.Hoofprint = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Accept
+! Bot1.Battlefield.Hoofprints of the Stag.Activate(Cost: short)
+? Bot1.Battlefield.Hoofprints of the Stag.Counters.Hoofprint = 3
+Bot1.Accept
+Bot1.Decline
+? Bot1.Battlefield.Hoofprints of the Stag.Counters.Hoofprint = 4
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Hoofprints of the Stag.Activate
+? Bot1.Battlefield.Hoofprints of the Stag.Counters.Hoofprint = (absent)
+? Bot1.Battlefield.Elemental Token = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Elemental Token.Power = 4
+Bot1.Battlefield.Elemental Token.Toughness = 4
+Bot1.Battlefield.Elemental Token.Colors = White
+Bot1.Battlefield.Elemental Token.Types = Creature
+Bot1.Battlefield.Elemental Token.Subtypes = Elemental
+Bot1.Battlefield.Elemental Token.Keywords = Flying

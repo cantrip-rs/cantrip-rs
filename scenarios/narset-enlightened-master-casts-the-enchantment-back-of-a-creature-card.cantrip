@@ -1,0 +1,44 @@
+# Narset, Enlightened Master: Esika, God of the Tree is a creature card whose back face, The Prismatic Bridge, is an enchantment: a
+# noncreature spell (CR 601.3e). In the second main phase the creature is refused and the back face is cast without paying: no
+# Gleemox is tapped or sacrificed for it, and three of the four cards stay in exile.
+
+[Bot1 Deck]
+Gleemox x6
+Narset, Enlightened Master
+Island
+Esika, God of the Tree
+Island x12
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Narset, Enlightened Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Narset, Enlightened Master > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Exile.Esika, God of the Tree.Cast(Ability: #1)
+Bot1.Exile.Esika, God of the Tree.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Narset, Enlightened Master; The Prismatic Bridge
+Bot1.Battlefield.Gleemox#1.Tapped = false
+Exile.Count = 3

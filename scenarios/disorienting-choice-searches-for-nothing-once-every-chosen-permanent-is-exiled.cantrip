@@ -1,0 +1,35 @@
+# Disorienting Choice: the opponent exiles the one chosen artifact, so no chosen permanent is left and no library is searched.
+
+[Bot1 Deck]
+Disorienting Choice
+Black Lotus
+Mox Emerald
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Disorienting Choice.Cast
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Mox Ruby)
+! Bot1.Search
+
+[Expect]
+Exile = Mox Ruby
+Bot1.Searches = 0
+Bot1.Shuffles = 0

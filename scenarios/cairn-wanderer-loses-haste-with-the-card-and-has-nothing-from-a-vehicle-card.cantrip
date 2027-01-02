@@ -1,0 +1,45 @@
+# Bot1's Thought Scour puts Raging Goblin and Smuggler's Copter into its graveyard. Cairn Wanderer has haste from the Goblin and attacks at
+# once, but has no flying: the Copter is no creature card there. Tormod's Crypt exiles the graveyard, and the haste is gone (CR 604.1).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Cairn Wanderer
+Thought Scour
+Tormod's Crypt
+Raging Goblin
+Smuggler's Copter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Cairn Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Thought Scour; Smuggler's Copter; Raging Goblin; Black Lotus
+? Bot1.Battlefield.Cairn Wanderer.Keywords = Changeling; Haste
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Cairn Wanderer > Bot2)
+[T1 Bot1.Main2]
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 16
+Bot1.Battlefield.Cairn Wanderer.Keywords = Changeling

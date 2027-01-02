@@ -1,0 +1,63 @@
+# Turn 1: Black Lotus (three red), Mox Ruby and Mountain pay for Sol Ring and Skyfire Phoenix ({2}{R}{R}). On turn 2 Bot2 kills the 3/3
+# Phoenix with Lightning Bolt, so it is in Bot1's graveyard. On turn 3 Bot1 casts Crimson Honor Guard, its commander, from the command
+# zone; the Phoenix's trigger returns it from the graveyard to the battlefield as a 3/3.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Crimson Honor Guard
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Sol Ring
+Skyfire Phoenix
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Skyfire Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Skyfire Phoenix)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Command.Crimson Honor Guard.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Skyfire Phoenix.Power = 3
+Bot1.Battlefield.Skyfire Phoenix.Toughness = 3
+Bot1.Battlefield.Skyfire Phoenix.Keywords = Flying; Haste
+Bot1.Battlefield.Crimson Honor Guard.Power = 4

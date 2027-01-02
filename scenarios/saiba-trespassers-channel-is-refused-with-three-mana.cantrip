@@ -1,0 +1,38 @@
+# Saiba Trespassers channel refused: {3}{U} needs four mana, and Mox Sapphire, Mox Jet and Mox Ruby, all tapped into the pool,
+# make three, the blue among them. The card stays in hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Saiba Trespassers
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Saiba Trespassers.Activate(Mana: short)
+? Bot1.Hand.Count = 4
+? Bot1.Graveyard =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20

@@ -31,6 +31,7 @@
 //! | `TurnEnded` (an effect ended the turn, CR 725.1)   | `TurnEndedEvent`                                    |
 //! | `Scried`, `Surveilled` (CR 701.22, 701.25)        | `ScriedEvent`, `SurveilledEvent` (the number)       |
 //! | `Chose` (one question's records together)          | `ChoiceMadeEvent`, a card the seat may not see as none (CR 101.4a-b) |
+//! | `GameRestarted` (CR 728)                          | `GameRestartedEvent`                                |
 //! | the answers to the opening's questions            | `StartingPlayerChosenEvent`, `MulliganTakenEvent`, `HandKeptEvent` |
 //!
 //! Not told, because the engine has no event or state for it: untaps, shuffles (`LibraryShuffledEvent`), where a scry
@@ -90,6 +91,8 @@ pub enum Proto {
     Coin { player: PlayerId, result: CoinFlip },
     /// An effect ended the turn of `player` (CR 725.1).
     TurnEnded { player: PlayerId },
+    /// An effect `player` controls restarted the game (CR 728).
+    Restarted { player: PlayerId },
     /// `player` scried `count` (CR 701.22).
     Scried { player: PlayerId, count: i32 },
     /// `player` surveilled `count` (CR 701.25).
@@ -330,6 +333,25 @@ impl Tracker {
         out
     }
 
+    /// The game was restarted (CR 728): what was still on the stack left it, and the next is told from its beginning. The seats
+    /// that had left are not told of again.
+    fn restarted(&mut self, game: &Game, player: PlayerId, next: u64, out: &mut Vec<Proto>) {
+        let mut stack: Vec<(u32, Seen)> = std::mem::take(&mut self.stack).into_iter().collect();
+        stack.sort_by_key(|&(serial, _)| serial);
+        for (serial, seen) in stack {
+            let first = next + out.len() as u64;
+            out.push(Proto::AbilityResolved { serial, source: seen.source, controller: seen.controller, targets: seen.targets, first });
+        }
+        out.push(Proto::Restarted { player });
+        *self = Tracker {
+            active: player,
+            life: game.state.players.iter().map(|p| p.starting_life).collect(),
+            lost: std::mem::take(&mut self.lost),
+            arranged_moves: self.arranged_moves,
+            ..Default::default()
+        };
+    }
+
     /// Everything the game did since the last collection: the log entries in `records`, then what the position says
     /// that they do not. `next` is the sequence the first entry returned will be given.
     pub fn collect(&mut self, game: &Game, records: &[Record], next: u64) -> Vec<Proto> {
@@ -357,6 +379,10 @@ impl Tracker {
                     };
                     out.push(Proto::AbilityResolved { serial, source: seen.source, controller: seen.controller, targets: seen.targets, first });
                 }
+                continue;
+            }
+            if let Event::GameRestarted { player } = record.event {
+                self.restarted(game, player, next, &mut out);
                 continue;
             }
             self.proto_of(game, record, &mut out);
@@ -769,6 +795,7 @@ impl Teller<'_> {
             })),
             Proto::Kept { player, cards } => Some(GameEventView::HandKeptEvent(HandKeptEvent { player: seat(*player), cards: *cards })),
             Proto::TurnEnded { player } => Some(GameEventView::TurnEndedEvent(TurnEndedEvent { player: seat(*player) })),
+            Proto::Restarted { player } => Some(GameEventView::GameRestartedEvent(GameRestartedEvent { player: seat(*player) })),
             Proto::Scried { player, count } => Some(GameEventView::ScriedEvent(ScriedEvent { player: seat(*player), count: *count })),
             Proto::Surveilled { player, count } => {
                 Some(GameEventView::SurveilledEvent(SurveilledEvent { player: seat(*player), count: *count }))

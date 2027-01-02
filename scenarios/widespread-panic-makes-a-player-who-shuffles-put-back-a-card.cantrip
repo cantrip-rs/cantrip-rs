@@ -1,0 +1,58 @@
+# Widespread Panic: Bot1's Demonic Tutor has it shuffle its library (CR 701.24): the trigger goes on the stack once the Tutor has resolved, and Bot1 puts a card from its hand on top. On turn 2 Bot2's own Demonic Tutor does the same to Bot2. It has to put a card back.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Widespread Panic
+Demonic Tutor
+Memnite
+Ornithopter
+Sol Ring
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Demonic Tutor
+Memnite
+Island x4
+Island
+Sol Ring
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Widespread Panic.Cast(Ability: Without paying)
+Bot1.Hand.Demonic Tutor.Cast(Ability: Without paying)
+Bot1.Search(Sol Ring)
+? Bot1.Hand = Memnite; Ornithopter; Sol Ring
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Hand = Ornithopter; Sol Ring
+? Bot1.Library.Count = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Demonic Tutor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Sol Ring)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose()
+Bot2.Choose(Sol Ring)
+? Bot2.Hand.Sol Ring = (absent)
+[T3 Bot1.Main1]
+? Bot1.Hand.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Hand.Sol Ring.Colors =

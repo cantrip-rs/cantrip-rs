@@ -1,0 +1,43 @@
+# Nadir Kraken: Bot2 answers the turn-3 trigger with Lightning Bolt, so the Kraken is in the graveyard as the trigger resolves. Bot1 may still
+# pay {1} (the ruling) and gets the Tentacle, though no counter is put on anything.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Nadir Kraken
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nadir Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Draw]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Nadir Kraken)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Nadir Kraken
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Island; Tentacle Token
+Bot1.Battlefield.Tentacle Token.Power = 1

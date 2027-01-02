@@ -1,0 +1,44 @@
+# "Tap another untapped artifact you control" (CR 118.3): on turn 3 the Forest could pay {1}, but Bot1's only artifact is Network Terminal itself, and Bot2's
+# untapped Mox Pearl is not Bot1's, so the ability is refused. Once Bot1 has an Ornithopter, which came this turn, it can be tapped for the
+# cost (CR 302.6 speaks only of {T}).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Network Terminal
+Ornithopter
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Network Terminal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Network Terminal.Activate(Ability: {1}; Cost: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Network Terminal.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Turn = 3
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Network Terminal.Tapped = true
+? Bot2.Battlefield.Mox Pearl.Tapped = false
+? Bot1.Graveyard = Island; Black Lotus
+? Bot1.Hand.Count = 4
+
+[Expect]
+Turn = 3

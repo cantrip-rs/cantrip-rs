@@ -1,0 +1,45 @@
+# Assassin Initiate's "{1}: This creature gains your choice of flying, deathtouch, or lifelink until end of turn": the
+# choice is made as the ability resolves, and each activation adds to the last. With no mana it is refused, and on the
+# next turn both keywords are gone.
+
+[Variant]
+Bot1: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Assassin Initiate
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Assassin Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Assassin Initiate.Keywords = (absent)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Assassin Initiate.Activate
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Flying)
+? Bot1.Battlefield.Assassin Initiate.Keywords = Flying
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Assassin Initiate.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Deathtouch)
+? Bot1.Battlefield.Assassin Initiate.Keywords = Deathtouch; Flying
+! Bot1.Battlefield.Assassin Initiate.Activate(Mana: short)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Assassin Initiate.Keywords = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Assassin Initiate.Power = 1

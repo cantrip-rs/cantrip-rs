@@ -1,0 +1,44 @@
+# Hercules, Olympian Hero: "whenever Hercules is dealt damage for the first time each turn, put that many +1/+1 counters on him".
+# He attacks with the counter from his attack trigger, and two Memnites block and deal 1 each at the same time: that is one first
+# time with 2 damage in all (CR 603.2c), so he gets two counters more, three in all.
+
+[Bot1 Deck]
+Gleemox x5
+Hercules, Olympian Hero
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Hercules, Olympian Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hercules, Olympian Hero > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hercules, Olympian Hero.Counters.PlusOnePlusOne = 1
+Bot2.Block(Memnite#1 > Hercules, Olympian Hero; Memnite#2 > Hercules, Olympian Hero)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hercules, Olympian Hero.Damage = 2
+Bot1.Battlefield.Hercules, Olympian Hero.Counters.PlusOnePlusOne = 3
+Bot2.Life = 20

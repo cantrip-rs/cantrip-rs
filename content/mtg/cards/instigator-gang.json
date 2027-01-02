@@ -1,0 +1,21 @@
+{
+  "name": "Instigator Gang",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Werewolf",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Attacking creatures you control get +1/+0.\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "backFace": {
+    "name": "Wildblood Pack",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 5,
+    "toughness": 5,
+    "oracleText": "Trample\nAttacking creatures you control get +3/+0.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "keywords": [
+      "Trample"
+    ]
+  }
+}

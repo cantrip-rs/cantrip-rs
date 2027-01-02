@@ -1,0 +1,6 @@
+{
+  "name": "Cosmic Hunger",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature you control deals damage equal to its power to another target creature, planeswalker, or battle."
+}

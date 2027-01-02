@@ -1,0 +1,62 @@
+# Dragonkin Berserker makes every boast you activate cheaper, not only its own (CR 602.2b), and "Dragon" is a word of its text (CR
+# 612.2). Artificial Evolution changes it to Goblin: with a Dragon Hatchling and one Goblin on Bot1's side, Axgard Braggart's boast
+# ({1}{W}) costs {W}, paid by one Mox Pearl.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Dragonkin Berserker
+Axgard Braggart
+Dragon Hatchling
+Mons's Goblin Raiders
+Artificial Evolution
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Axgard Braggart.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Hand.Dragonkin Berserker.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Dragonkin Berserker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Attack(Axgard Braggart > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Axgard Braggart.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Axgard Braggart.Power = 4
+Bot1.Battlefield.Axgard Braggart.Tapped = false

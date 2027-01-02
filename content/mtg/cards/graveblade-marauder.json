@@ -1,0 +1,11 @@
+{
+  "name": "Graveblade Marauder",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Warrior",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever this creature deals combat damage to a player, that player loses life equal to the number of creature cards in your graveyard.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

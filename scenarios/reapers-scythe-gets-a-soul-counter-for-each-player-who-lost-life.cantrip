@@ -1,0 +1,75 @@
+# Reaper's Scythe ({2}{B}), three players: job select creates a 1/1 Hero and attaches the Scythe, which makes it an Assassin too. On turn 1 only Bot2 lost life: one counter. On turn 4 Bot1 and Bot2 lost life,
+# Bot1 gained it back, and Bot3 only gained: two more counters. The Hero is 4/4.
+
+[Bot1 Deck]
+Gleemox x4
+Reaper's Scythe
+Shock
+Lightning Bolt
+Lightning Helix
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Reaper's Scythe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Hero Token.Power = 1
+? Bot1.Battlefield.Hero Token.Subtypes = Assassin; Hero
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Reaper's Scythe.Counters.Soul = 1
+? Bot1.Battlefield.Hero Token.Power = 2
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 20
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Reaper's Scythe.Counters.Soul = 3
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Reaper's Scythe.Counters.Soul = 3
+Bot1.Battlefield.Hero Token.Power = 4
+Bot1.Battlefield.Hero Token.Toughness = 4

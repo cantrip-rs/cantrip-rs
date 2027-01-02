@@ -1,0 +1,66 @@
+# Kothophed, Soul Hoarder: the trigger is about permanents owned by another player (CR 108.3). Turn 1 Bot1 casts Kothophed with four Moxen
+# and its first Black Lotus. Turn 3 Bot1 casts its second Black Lotus and sacrifices it: Bot1 owns it, so nothing triggers, Bot1 keeps
+# its 20 life, and no card is drawn (the draw is the Island at turn 3's draw step, which stays in hand with the other card).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Black Lotus
+Kothophed, Soul Hoarder
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kothophed, Soul Hoarder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Kothophed, Soul Hoarder.Power = 6
+
+[Expect]
+Bot1.Battlefield.Kothophed, Soul Hoarder.Keywords = Flying
+Bot1.Life = 20
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Kothophed, Soul Hoarder.Power = 6

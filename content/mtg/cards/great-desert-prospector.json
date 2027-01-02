@@ -1,0 +1,8 @@
+{
+  "name": "Great Desert Prospector",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Artificer",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a tapped Powerstone token for each other creature you control. (They're artifacts with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Surtr, Fiery Jötun",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Giant God Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player it's attacking.)\nWhenever you cast a historic spell, Surtr deals 3 damage to any target. (Artifacts, legendaries, and Sagas are historic.)",
+  "keywords": [
+    "Trample"
+  ]
+}

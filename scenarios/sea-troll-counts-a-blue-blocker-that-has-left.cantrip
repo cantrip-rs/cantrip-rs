@@ -1,0 +1,54 @@
+# Sea Troll "was blocked by a blue creature this turn" whatever has become of that creature since (CR 608.2i): blue Zephyr Falcon blocks it and
+# dies in combat with it, the Troll saved by its shield. With the Falcon gone the ability may still be activated after combat, and that shield
+# saves the Troll from Shock.
+
+[Bot1 Deck]
+Black Lotus
+Sea Troll
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Zephyr Falcon
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea Troll.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Zephyr Falcon.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sea Troll > Bot2)
+Bot2.Block(Zephyr Falcon > Sea Troll)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sea Troll.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Zephyr Falcon = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Sea Troll)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sea Troll.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sea Troll.Tapped = true
+Bot1.Battlefield.Sea Troll.Damage = 0
+Bot2.Graveyard = Shock; Zephyr Falcon; Black Lotus

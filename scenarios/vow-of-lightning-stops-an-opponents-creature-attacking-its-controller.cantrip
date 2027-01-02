@@ -1,0 +1,48 @@
+# Vow of Lightning: "can't attack you or planeswalkers you control" (CR 508.1d), where "you" is the Aura's controller, Bot1. On turn 3
+# Bot1 enchants Bot2's Savannah Lions (2/1 becomes 4/3 first strike). On turn 4 the Lions' attack on Bot1 is refused; the
+# Ornithopter, which is not enchanted, may still attack.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Vow of Lightning
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Plains
+Savannah Lions
+Ornithopter
+Plains x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vow of Lightning.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 4
+? Bot2.Battlefield.Savannah Lions.Keywords = FirstStrike
+[T3 Bot1.Main2]
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Vow of Lightning.AttachedTo = Savannah Lions

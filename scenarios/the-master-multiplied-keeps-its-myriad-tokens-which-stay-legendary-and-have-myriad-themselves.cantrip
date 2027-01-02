@@ -1,0 +1,59 @@
+# Attacking Bot2, myriad makes a token attacking Bot3 (CR 702.116a). The token and the card share a name but neither
+# goes to the graveyard, since the legend rule doesn't apply to Bot1's creature tokens. At end of combat the ability
+# that would exile the token triggers and does nothing. On turn 7 the token attacks Bot2 and its own myriad makes
+# another.
+
+[Variant]
+Bot1: hand 7; maximum 7
+
+[Bot1 Deck]
+The Master, Multiplied
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.The Master, Multiplied.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(The Master, Multiplied > Bot2)
+Bot1.Target(Bot3)
+[T4 Bot1.EndCombat]
+? Stack.Count = 1
+[T4 Bot1.Main2]
+? Bot2.Life = 16
+? Bot3.Life = 16
+? Bot1.Battlefield.The Master, Multiplied#1.Token = (absent)
+? Bot1.Battlefield.The Master, Multiplied#2.Token = true
+? Bot1.Battlefield.The Master, Multiplied#2.Supertypes = Legendary
+? Exile.Count = 0
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(The Master, Multiplied#2 > Bot2)
+Bot1.Target(Bot3)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 12
+Bot3.Life = 12
+Bot1.Battlefield.The Master, Multiplied#3.Token = true
+Bot1.Battlefield.The Master, Multiplied#4 = (absent)

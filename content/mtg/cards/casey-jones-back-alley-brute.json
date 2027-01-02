@@ -1,0 +1,11 @@
+{
+  "name": "Casey Jones, Back Alley Brute",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Human Berserker",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Menace\nWhenever Casey Jones attacks, put a +1/+1 counter on target attacking creature.\nWhenever you put one or more +1/+1 counters on a creature you control, Casey Jones deals that much damage to target opponent.",
+  "keywords": [
+    "Menace"
+  ]
+}

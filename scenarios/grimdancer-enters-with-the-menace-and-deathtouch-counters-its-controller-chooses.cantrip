@@ -1,0 +1,50 @@
+# Grimdancer (3/3 Nightmare, {1}{B}{B}) enters on turn 5 with two different counters its controller chooses from menace, deathtouch and
+# lifelink (CR 614.1c, 614.12a, 122.1b): here menace, then deathtouch. The second choice cannot be menace again (refused), and the lifelink
+# counter is not put on it. Counters change neither power nor toughness.
+
+[Bot1 Deck]
+Swamp x3
+Grimdancer
+Swamp x3
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Grimdancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(menace counter)
+! Bot1.Modes(menace counter)
+Bot1.Modes(deathtouch counter)
+? Stack.Count = 0
+? Bot1.Battlefield.Grimdancer.Power = 3
+? Bot1.Battlefield.Grimdancer.Toughness = 3
+? Bot1.Battlefield.Grimdancer.Keywords = Deathtouch; Menace
+? Bot1.Battlefield.Grimdancer.Counters.Menace = 1
+? Bot1.Battlefield.Grimdancer.Counters.Deathtouch = 1
+? Bot1.Battlefield.Grimdancer.Counters.Lifelink = (absent)
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Swamp; Grimdancer
+Bot2.Battlefield = Island

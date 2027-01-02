@@ -1,0 +1,43 @@
+# Plague Boiler: Bot1's own Teferi's Protection phases it out with its ability on the stack. A phased-out permanent is treated as though
+# it does not exist (CR 702.26b), so the ability asks nothing and the counter stays; on turn 5 it phases in and the upkeep adds another.
+
+[Bot1 Deck]
+Black Lotus
+Plague Boiler
+Mox Jet
+Mox Emerald
+Mox Ruby
+Black Lotus
+Teferi's Protection
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plague Boiler.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plague Boiler.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teferi's Protection.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Plague Boiler.Counters.Plague = 2

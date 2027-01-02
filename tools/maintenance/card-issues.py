@@ -535,6 +535,9 @@ def find_or_open(repo, issues, name):
     card = scryfall_cards([name]).get(name)
     if card is None:
         sys.exit(f"Scryfall does not know {name!r}; spell it as the card is printed")
+    never = load("card-list").never_built(card)
+    if never:
+        sys.exit(never)
     made = gh("api", "-X", "POST", f"repos/{repo}/issues", "--input", "-",
               body={"title": title(name), "body": card_issue_body(name, card, entries), "labels": sorted(labels)})
     print(f"opened #{made['number']} for {name}")

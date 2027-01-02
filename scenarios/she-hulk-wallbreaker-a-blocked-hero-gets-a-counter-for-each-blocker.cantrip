@@ -1,0 +1,82 @@
+# She-Hulk ({5}{R}, 5/5 trample), itself a Hero, is blocked by two creatures: two +1/+1 counters, so it assigns 1 to each Memnite and 5 to Bot2. Universal Automaton, a Hero by changeling, has trample from She-Hulk
+# and gets one counter: it is 2/2, and 1 more damage tramples over. Hill Giant, no Hero, gets nothing.
+
+[Bot1 Deck]
+Gleemox x6
+She-Hulk, Wallbreaker
+Universal Automaton
+Hill Giant
+Plains x15
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Memnite
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.She-Hulk, Wallbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Universal Automaton.Keywords = Changeling; Trample
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Keywords = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(She-Hulk, Wallbreaker > Bot2; Universal Automaton > Bot2; Hill Giant > Bot2)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Memnite#1 > She-Hulk, Wallbreaker; Memnite#2 > She-Hulk, Wallbreaker; Memnite#3 > Universal Automaton; Ornithopter > Hill Giant)
+Bot1.Triggers(She-Hulk, Wallbreaker; She-Hulk, Wallbreaker)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.She-Hulk, Wallbreaker.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Universal Automaton.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = (absent)
+[T7 Bot1.CombatDamage]
+Bot1.AssignDamage(She-Hulk, Wallbreaker > Memnite#1: 1; She-Hulk, Wallbreaker > Memnite#2: 1; She-Hulk, Wallbreaker > Bot2: 5; Universal Automaton > Memnite#3: 1; Universal Automaton > Bot2: 1)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14

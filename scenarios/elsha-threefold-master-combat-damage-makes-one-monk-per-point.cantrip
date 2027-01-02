@@ -1,0 +1,46 @@
+# Elsha, Threefold Master (CR 510.2): unpumped, Elsha (1/1 trample) hits Bot2 for 1 on turn 3 and makes exactly one 1/1 white
+# Monk token with prowess. Bot2 goes 20 -> 19. Bot2 has no creatures; Elsha is not blocked.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Elsha, Threefold Master
+Mox Jet
+Island
+Island
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elsha, Threefold Master.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elsha, Threefold Master > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Monk Token.Power = 1
+? Bot1.Battlefield.Monk Token.Toughness = 1
+? Bot1.Battlefield.Monk Token.Colors = White
+? Bot1.Battlefield.Monk Token.Token = true
+? Bot1.Battlefield.Monk Token#2 = (absent)
+? Bot1.Battlefield.Elsha, Threefold Master.Keywords = Trample

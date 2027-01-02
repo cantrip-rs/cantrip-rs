@@ -1,0 +1,74 @@
+# Gouged Zealot with four card types: when it attacks, its trigger deals 1 damage to each creature Bot2 controls. That kills
+# Bot2's Memnite (1/1) but not Bot2's Ornithopter (0/2), which Bot2 casts on T4 and then blocks the 4/3 Zealot with. The
+# Ornithopter dies in the block and Bot2 takes no damage (stays at 20). A "deals two" mutant kills the Ornithopter first,
+# so the block line becomes impossible.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Mountain
+Mountain
+Gouged Zealot
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite x7
+Ornithopter
+Memnite x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gouged Zealot.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Gouged Zealot > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter > Gouged Zealot)
+Bot1.Pass
+Bot2.Pass
+
+[T9 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Count = 0
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Gouged Zealot.Keywords = Reach

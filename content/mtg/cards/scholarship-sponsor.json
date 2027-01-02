@@ -1,0 +1,8 @@
+{
+  "name": "Scholarship Sponsor",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Advisor",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, each player who controls fewer lands than the player who controls the most lands searches their library for a number of basic land cards less than or equal to the difference, puts those cards onto the battlefield tapped, then shuffles."
+}

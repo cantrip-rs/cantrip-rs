@@ -1,0 +1,34 @@
+# Avalanche of Sector 7 under Dress Down ("Creatures lose all abilities"): the ability that defines its power is gone, so its power is 0
+# although Bot2 controls an artifact (CR 208.2a), and its toughness is still 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Avalanche of Sector 7
+Dress Down
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avalanche of Sector 7.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Avalanche of Sector 7.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dress Down.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Avalanche of Sector 7.Power = 0
+Bot1.Battlefield.Avalanche of Sector 7.Toughness = 3
+Bot2.Battlefield.Mox Emerald.Tapped = false

@@ -1,0 +1,68 @@
+# At Bot1's upkeep a feather counter goes on Bot2's Hill Giant, which is a 3/1 with flying while it has it, even after
+# Aven Mimeomancer has died and on later turns (the ruling). Bot2's Memnite is there to be chosen too.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Aven Mimeomancer
+Island
+Black Lotus
+Murder
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aven Mimeomancer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+? Bot1.Battlefield.Aven Mimeomancer.Keywords = Flying
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Hill Giant.Counters.Feather = 1
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Aven Mimeomancer)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Aven Mimeomancer = (absent)
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Hill Giant.Toughness = 1
+Bot2.Battlefield.Hill Giant.Keywords = Flying
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Keywords = (absent)

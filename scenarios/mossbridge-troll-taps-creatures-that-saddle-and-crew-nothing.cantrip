@@ -1,0 +1,58 @@
+# Tapping creatures for Mossbridge Troll's cost neither saddles nor crews anything (CR 702.122c, 702.171c). Cloudspire Captain "saddles Mounts and
+# crews Vehicles as though its power were 2 greater", but counts as its power 2 here: with Juggernaut (5)
+# alone it makes 7, and only with Reckless Velocitaur (3) too exactly 10. The Velocitaur's "whenever this creature saddles a Mount or crews
+# a Vehicle" doesn't trigger, so the Troll is 25/25.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mossbridge Troll
+Black Lotus
+Mox Ruby
+Reckless Velocitaur
+Black Lotus
+Cloudspire Captain
+Black Lotus
+Juggernaut
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mossbridge Troll.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless Velocitaur.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cloudspire Captain.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mossbridge Troll.Activate(Ability: +20/+20)
+! Bot1.Choose(Juggernaut; Cloudspire Captain)
+Bot1.Choose(Juggernaut; Reckless Velocitaur; Cloudspire Captain)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Mossbridge Troll.Power = 25
+Bot1.Battlefield.Mossbridge Troll.Toughness = 25

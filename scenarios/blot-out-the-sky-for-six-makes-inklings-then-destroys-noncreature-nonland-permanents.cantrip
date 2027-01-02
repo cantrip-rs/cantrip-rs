@@ -1,0 +1,54 @@
+# Blot Out the Sky with X = 6: six tapped 2/1 white and black Inklings with flying, then every noncreature, nonland permanent
+# is destroyed, either player's. The creatures and the lands stay.
+
+[Bot1 Deck]
+Blot Out the Sky
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Sol Ring
+Island x21
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Blot Out the Sky.Cast(X: 6)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Inkling Token; Inkling Token; Inkling Token; Inkling Token; Inkling Token; Inkling Token; Island
+Bot1.Battlefield.Inkling Token#1.Tapped = true
+Bot1.Battlefield.Inkling Token#1.Power = 2
+Bot1.Battlefield.Inkling Token#1.Toughness = 1
+Bot1.Battlefield.Inkling Token#1.Colors = Black; White
+Bot1.Battlefield.Inkling Token#1.Keywords = Flying
+Bot2.Battlefield = Island; Memnite

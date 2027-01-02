@@ -1,0 +1,12 @@
+{
+  "name": "Goldhound",
+  "manaCost": "{R}",
+  "type": "Artifact Creature — Treasure Dog",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "First strike\nMenace (This creature can't be blocked except by two or more creatures.)\n{T}, Sacrifice this creature: Add one mana of any color.",
+  "keywords": [
+    "FirstStrike",
+    "Menace"
+  ]
+}

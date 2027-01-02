@@ -1,0 +1,36 @@
+# Saheeli's Directive with X = 1: the one revealed card is Arcane Signet (artifact, mana value 2, more than X), so it is not eligible
+# and goes to the graveyard. Sol Ring, second in the library, is not revealed and stays on top (library 11). Paid with Black Lotus
+# (RRR) and Mox Jet (the one generic). CR 701.20, 205.2a, 202.3e.
+
+[Bot1 Deck]
+Saheeli's Directive
+Black Lotus
+Mox Jet
+Island
+Island
+Island
+Island
+Arcane Signet
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Saheeli's Directive.Cast(X: 1)
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet
+Bot1.Graveyard = Saheeli's Directive; Arcane Signet; Black Lotus
+Bot1.Revealed.Count = 1
+Bot1.Library.Count = 11
+Bot1.Hand.Count = 4

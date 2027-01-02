@@ -1,0 +1,48 @@
+# Thallid Germinator gets a spore counter in each of Bot1's upkeeps (turns 3, 5, 7); three come off for a 1/1 green Saproling (CR
+# 111.4), which is sacrificed to give Bot2's Memnite +1/+1. Before the Saproling exists the sacrifice is refused though a Memnite of
+# Bot1's own is there. The pump ends with the turn.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+Thallid Germinator
+Memnite x2
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Thallid Germinator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Thallid Germinator.Activate(Ability: Sacrifice; Cost: short)
+? Bot1.Battlefield.Thallid Germinator.Counters.Spore = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Thallid Germinator.Counters.Spore = 3
+Bot1.Battlefield.Thallid Germinator.Activate(Ability: Remove)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token.Power = 1
+? Bot1.Battlefield.Saproling Token.Colors = Green
+Bot1.Battlefield.Thallid Germinator.Activate(Bot2.Battlefield.Memnite; Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 2
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Thallid Germinator.Counters.Spore = (absent)

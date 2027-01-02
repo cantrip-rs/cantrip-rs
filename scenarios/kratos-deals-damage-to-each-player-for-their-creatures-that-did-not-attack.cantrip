@@ -1,0 +1,38 @@
+# Kratos attacks the turn he is cast (haste) with double strike; Bot1's Memnite didn't attack, so Bot1 is dealt 1. On
+# turn 2 Bot2's two new Memnites have haste too; one attacks, and Bot2 is dealt 1 for the other. On turn 3 nothing of
+# Bot1's attacks: 2 for Kratos and the Memnite. The Mox is no creature.
+
+[Bot1 Deck]
+Black Lotus
+Kratos, God of War
+Memnite
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kratos, God of War.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Attack(Kratos, God of War > Bot2)
+[T2 Bot2.Main1]
+? Bot1.Life = 19
+? Bot2.Life = 16
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Attack(Memnite#1 > Bot1)
+[T3 Bot1.Main1]
+? Bot2.Life = 15
+? Bot1.Life = 18
+[T4 Bot2.Draw]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 15

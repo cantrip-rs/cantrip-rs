@@ -12,7 +12,6 @@ pub static CARD: CardDef = CardDef {
             effects::gain_matched_damage_life,
             "Whenever this creature deals combat damage, you gain that much life.",
         )
-        .sums_per_subject()
         .damage_amount(),
         ability(cost("{1}{R}"), effects::this_gets::<1, 0>, "{1}{R}: This creature gets +1/+0 until end of turn."),
     ],

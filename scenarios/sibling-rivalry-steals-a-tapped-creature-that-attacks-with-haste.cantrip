@@ -1,0 +1,61 @@
+# Sibling Rivalry on Bot2's Memnite, which Bot2 attacked with on turn 6 and so is tapped on turn 7. The spell untaps it and gives it
+# control until end of turn (CR 611.2a) and haste (CR 702.10). Bot1 gained control this turn, so only the haste lets it attack
+# (CR 302.6). The Powerstone is made tapped (CR 111.10h). At cleanup of turn 7 control goes back to Bot2 (CR 514.2).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Sibling Rivalry
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sibling Rivalry.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot1.Battlefield.Powerstone Token.Tapped = true
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Sibling Rivalry
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Powerstone Token
+Bot2.Battlefield = Island; Mox Jet; Memnite
+Bot1.Hand.Count = 5

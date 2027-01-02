@@ -28,6 +28,22 @@ pub enum AttackAim {
     At(Target),
     /// That it attack a player other than this one: a goad's second requirement, the goader's (CR 701.15b).
     PlayerOtherThan(PlayerId),
+    /// That it attack one of these players, a bit for each seat (`MAX_SEATS`), whichever its controller chooses: "attacks an
+    /// opponent with the most life among your opponents each combat if able" where several are tied (Galactus, Devourer of
+    /// Worlds). One requirement, obeyed once. One player alone is `At` (`AttackAim::one_of`).
+    AnyPlayerOf(u8),
+}
+
+impl AttackAim {
+    /// That it attack one of `players`, whichever: `At` the only one, and `None` where there is none, which asks nothing.
+    pub fn one_of(players: impl Iterator<Item = PlayerId>) -> Option<AttackAim> {
+        let seats = players.fold(0u8, |seats, p| seats | 1 << p.0);
+        match seats.count_ones() {
+            0 => None,
+            1 => Some(AttackAim::At(Target::Player(PlayerId(seats.trailing_zeros() as u8)))),
+            _ => Some(AttackAim::AnyPlayerOf(seats)),
+        }
+    }
 }
 
 /// One requirement on a declaration of attackers (CR 508.1d), one for each effect, ability or player it comes from.
@@ -181,6 +197,7 @@ impl AttackRules {
                 AttackAim::Anything => true,
                 AttackAim::At(t) => t == at,
                 AttackAim::PlayerOtherThan(p) => matches!(at, Target::Player(q) if q != p),
+                AttackAim::AnyPlayerOf(seats) => matches!(at, Target::Player(q) if seats & (1 << q.0) != 0),
             }
     }
 
@@ -719,6 +736,8 @@ impl AttackRules {
                             AttackAim::Anything => issue(a, "must attack", None, "508.1d"),
                             AttackAim::At(t) => issue(a, "must attack", Some(t), "508.1d"),
                             AttackAim::PlayerOtherThan(p) => issue(a, "must attack a player other than", Some(Target::Player(p)), "508.1d"),
+                            // The one its best attack is on stands for the others.
+                            AttackAim::AnyPlayerOf(_) => issue(a, "must attack one of several players, such as", Some(at), "508.1d"),
                         }
                     })?
                 })
@@ -1590,6 +1609,54 @@ mod tests {
         partial.extend(creatures.iter().flat_map(|&a| targets.iter().map(move |&t| vec![(a, t)])));
         let bars: [&[(ObjectId, Target)]; 2] = [&[], &[(U, Target::Player(P2)), (V, W)]];
         check_every_declaration(&creatures, &targets, &menu, &caps, &bars, &[&[], &[U], &[U, V]], &[&[], &cost], &partial);
+    }
+
+    /// Three creatures under every mix of requirements that name several players ("attacks an opponent with the most life among
+    /// your opponents each combat if able", tied: Galactus) with a goad's, "attacks that player" and "attacks that
+    /// planeswalker", under caps, a cost, forbidden attacks and a creature that can't attack alone: all as above.
+    #[test]
+    fn requirements_naming_several_players_match_every_declaration() {
+        const P4: PlayerId = PlayerId(3);
+        let creatures = [U, V];
+        let targets = [Target::Player(P2), Target::Player(P3), Target::Player(P4), W];
+        let tied = AttackAim::one_of([P2, P3].into_iter()).unwrap();
+        assert_eq!(tied, AttackAim::AnyPlayerOf(0b110));
+        let menu: [&[AttackAim]; 7] = [
+            &[],
+            &[tied],
+            &[tied, tied],
+            &[tied, AttackAim::Anything, AttackAim::PlayerOtherThan(P2)],
+            &[tied, AttackAim::Anything, AttackAim::PlayerOtherThan(P2), AttackAim::Anything, AttackAim::PlayerOtherThan(P3)],
+            &[tied, AttackAim::At(Target::Player(P4))],
+            &[tied, AttackAim::At(W), AttackAim::At(W)],
+        ];
+        let caps: [&[(Target, u32)]; 3] = [&[], &[(Target::Player(P2), 1)], &[(Target::Player(P2), 1), (Target::Player(P3), 0)]];
+        let tax = |target| AttackCost { attacker: U, target, cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(20), contains_x: false };
+        let (one, both) = ([tax(Target::Player(P2))], [tax(Target::Player(P2)), tax(Target::Player(P3))]);
+        let mut partial = vec![Vec::new()];
+        partial.extend(creatures.iter().flat_map(|&a| targets.iter().map(move |&t| vec![(a, t)])));
+        let bars: [&[(ObjectId, Target)]; 3] = [&[], &[(U, Target::Player(P2))], &[(U, Target::Player(P2)), (U, Target::Player(P3))]];
+        check_every_declaration(&creatures, &targets, &menu, &caps, &bars, &[&[], &[U]], &[&[], &one, &both], &partial);
+    }
+
+    /// Tied for the most life, either player alone is enough: one requirement, whichever is attacked, and neither a third
+    /// player nor staying home obeys it. Nobody to name asks nothing, and one player alone is `At`.
+    #[test]
+    fn a_requirement_naming_several_players_is_obeyed_once_by_an_attack_on_any_of_them() {
+        const P4: PlayerId = PlayerId(3);
+        assert_eq!(AttackAim::one_of(std::iter::empty()), None);
+        assert_eq!(AttackAim::one_of(std::iter::once(P3)), Some(AttackAim::At(Target::Player(P3))));
+        let targets = [Target::Player(P2), Target::Player(P3), Target::Player(P4), W];
+        let mut r = AttackRules { required: vec![RequiredAttack { attacker: U, aim: AttackAim::one_of([P2, P4].into_iter()).unwrap() }], ..Default::default() };
+        (r.most, r.suggested) = r.solve(&[U], &targets, &[]);
+        assert_eq!(r.most, 1);
+        let judged = |attacks: &[(ObjectId, Target)]| r.judge(&[U], &targets, &[], attacks, true);
+        assert!(judged(&[(U, Target::Player(P2))]).complete && judged(&[(U, Target::Player(P4))]).complete);
+        assert!(!judged(&[(U, Target::Player(P3))]).complete && !judged(&[(U, W)]).complete);
+        let home = judged(&[]);
+        assert_eq!(home.addable, vec![(U, Target::Player(P2)), (U, Target::Player(P4))]);
+        let issue = home.issue.unwrap();
+        assert_eq!((issue.creature, issue.words.as_str(), issue.other, issue.rule), (U, "must attack one of several players, such as", Some(Target::Player(P2)), "508.1d"));
     }
 
     /// Three creatures under demands on the attacking player (Trove of Temptation: "must attack you or a planeswalker you control

@@ -1,0 +1,23 @@
+# Minions' Murmurs costs {2}{B}{B}: one black and three green mana are enough mana, but only one is black.
+
+[Bot1 Deck]
+Gleemox x4
+Minions' Murmurs
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+! Bot1.Hand.Minions' Murmurs.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 3

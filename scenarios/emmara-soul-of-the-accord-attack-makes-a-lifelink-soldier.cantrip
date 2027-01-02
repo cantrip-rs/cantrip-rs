@@ -1,0 +1,38 @@
+# Emmara becomes tapped when it attacks, so its trigger makes a 1/1 white Soldier with lifelink. Entering makes no token: the Forest,
+# Mox Pearl and Emmara are three permanents on turn 1. After the attack the token is a Soldier with lifelink, not attacking, and Bot2
+# takes Emmara's two. The Forest, Mox Pearl, Emmara and the token make four permanents.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Emmara, Soul of the Accord
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Emmara, Soul of the Accord.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Emmara, Soul of the Accord > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Count = 4
+? Bot1.Battlefield.Soldier Token.Subtypes = Soldier
+? Bot1.Battlefield.Soldier Token.Keywords = Lifelink
+? Bot1.Life = 20
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Life = 20
+Bot2.Life = 18

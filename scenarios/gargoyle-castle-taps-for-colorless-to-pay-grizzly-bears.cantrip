@@ -1,0 +1,30 @@
+# Gargoyle Castle's "{T}: Add {C}." pays the generic part of Grizzly Bears ({1}{G}) together with a Forest's {G}. The pool holds {C}
+# after the Castle taps, then {C}{G} after the Forest; the Bears cast leaves the pool empty.
+
+[Bot1 Deck]
+Gargoyle Castle
+Forest
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gargoyle Castle.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gargoyle Castle.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{C}
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Gargoyle Castle.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Mana =

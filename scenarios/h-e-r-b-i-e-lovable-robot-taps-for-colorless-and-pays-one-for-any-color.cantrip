@@ -1,0 +1,42 @@
+# H.E.R.B.I.E., Lovable Robot: "{T}: Add {C}." and "{1}, {T}: Add one mana of any color."
+# Turn 5: Mox Pearl's {W} goes into the pool and pays the {1}; H.E.R.B.I.E. taps and adds one red mana, so the pool holds exactly {R}.
+# Turn 7: H.E.R.B.I.E. untaps and its "{T}: Add {C}." ability adds {C} alone.
+
+[Bot1 Deck]
+Mox Pearl
+H.E.R.B.I.E., Lovable Robot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.H.E.R.B.I.E., Lovable Robot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.H.E.R.B.I.E., Lovable Robot.Activate(Ability: #3; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.H.E.R.B.I.E., Lovable Robot.Activate(Ability: #2)
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.H.E.R.B.I.E., Lovable Robot.Tapped = true

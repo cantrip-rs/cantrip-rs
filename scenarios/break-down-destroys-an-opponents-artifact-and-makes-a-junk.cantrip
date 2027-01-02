@@ -1,0 +1,46 @@
+# Break Down ({2}{G}, instant): "Destroy target artifact or enchantment. Create a Junk token." Bot1 casts it on Bot2's Mox Ruby on turn 5
+# with a Forest and two Plains. The Mox is destroyed and Bot1 gets a Junk token (CR 111.10t). The Island in Bot2's graveyard is its cleanup discard to hand size (CR 514.1).
+
+[Bot1 Deck]
+Forest
+Plains
+Plains
+Break Down
+Plains x30
+
+[Bot2 Deck]
+Mox Ruby
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Break Down.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Mox Ruby; Island
+Bot1.Graveyard = Break Down
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Junk Token.Tapped = false

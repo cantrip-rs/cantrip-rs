@@ -9,7 +9,6 @@ pub static CARD: CardDef = CardDef {
         triggers::THIS_DEALS_COMBAT_DAMAGE,
         effects::return_this_to_hand,
         "When this creature deals combat damage, return it to its owner's hand. (Return it only if it survived combat.)",
-    )
-    .once_per_batch()],
+    )],
     ..oracle::LEYLINE_PHANTOM
 };

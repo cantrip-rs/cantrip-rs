@@ -1,0 +1,41 @@
+# "You may": Bot1 declines, and Bot2's Walker stays back. Memnite's double strike deals 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Grappling Hook
+Memnite
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Grappling Hook.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Grappling Hook.Activate(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Target(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

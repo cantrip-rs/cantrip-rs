@@ -1,0 +1,56 @@
+# Challenger Troll ({4}{G} 6/5): "Each creature you control with power 4 or greater can't be blocked by more than one creature." Bot1 casts
+# the Troll on turn 1 (Black Lotus for three green, Mox Emerald and Mox Pearl). On turn 3 the Troll (power 6) attacks, Bot2's two
+# Ornithopters may not both block it (the refusal), and one may: that Ornithopter dies and the Troll takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Challenger Troll
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Challenger Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Challenger Troll.Power = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Challenger Troll > Bot2)
+! Bot2.Block(Ornithopter#1 > Challenger Troll; Ornithopter#2 > Challenger Troll)
+Bot2.Block(Ornithopter#1 > Challenger Troll)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Challenger Troll.Damage = 0

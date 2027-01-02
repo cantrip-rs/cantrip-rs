@@ -1,0 +1,42 @@
+# Artificial Evolution makes Ultron's "Constructs" read "Goblins" (CR 612): Raging Goblin gets +2/+2 and Memnite no longer does.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Memnite
+Raging Goblin
+Ultron, Machine Overlord
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ultron, Machine Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ultron, Machine Overlord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+Bot1.Modes(Goblin)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Raging Goblin.Power = 3
+Bot1.Battlefield.Raging Goblin.Toughness = 3

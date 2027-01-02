@@ -1022,7 +1022,8 @@ fn searched_answers_are_accepted() {
                     loop {
                         let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                         let Some(path) = sample.get(i) else { break };
-                        corpus_play(path, evaluator, tally);
+                        let played = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| corpus_play(path, evaluator, tally)));
+                        assert!(played.is_ok(), "the panic above is of {}", path.display());
                     }
                 })
                 .unwrap();
@@ -1115,6 +1116,28 @@ fn every_world_dealt_shows_the_seat_the_game_it_is_in() {
     println!("{searched} searches, {checked} worlds dealt, {mismatched} unlike the game");
     assert!(searched > 20 && checked > 100, "too few worlds dealt to check: {searched} searches, {checked} worlds");
     assert_eq!(mismatched, 0, "worlds the seat could tell from its game, of {checked} over {searched} searches");
+}
+
+/// Bot2 is asked for its first mulligan once Bot1, asked first whether to use its Serum Powder (CR 103.5b), has declined and kept.
+/// A world deals Bot1 another hand, which was not asked that: Bot1's answers would answer other questions as the opening is run
+/// again, so the network answers alone. Of a Bot1 that only kept, every world shows the seat the game it is in.
+#[test]
+fn a_mulligan_after_an_opponents_question_of_its_hand_is_answered_without_worlds() {
+    let evaluator = TractEvaluator::load(&tiny(), table()).unwrap();
+    for (first, decline, searches) in [("Serum Powder", "Bot1.Decline\n", false), ("Mountain", "", true)] {
+        let script = format!(
+            "[Opening]\nChooser: Bot1\n\n[Bot1 Deck]\n{first}\nIsland x6\nSwamp x40\n\n[Bot2 Deck]\nPlains x20\nForest x20\n\n\
+             [Actions]\nBot1.PlayFirst\n{decline}Bot1.Keep\n[Handover Bot2.Mulligan]\n\n[Expect]\nBot2.Hand.Count = 7\n"
+        );
+        let (game, request) = handed(&script, first);
+        assert!(matches!(request.kind, RequestKind::Mulligan { .. }));
+        let mut k = Knowledge::new(request.player);
+        k.update(&game);
+        let config = Config { worlds: 4, seed: 3, reuse: search::Reuse::None, reuse_check: true, ..Config::simulations(16) };
+        let d = search::search(&game, &request, &k, InfoMode::Decklist, table(), &evaluator, &config, prior(), &CancelGuard::default(), &WallClock).unwrap();
+        let checked = d.search.as_ref().map(|s| (s.fresh_checked > 0, s.fresh_mismatched));
+        assert_eq!(checked, searches.then_some((true, 0)), "{first}");
+    }
 }
 
 /// Tree reuse is checked, not assumed (`search::ReuseCheck`): over whole games of both seats searching with their trees

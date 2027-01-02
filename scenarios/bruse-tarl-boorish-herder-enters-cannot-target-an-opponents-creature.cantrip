@@ -1,0 +1,50 @@
+# Bruse Tarl, Boorish Herder ({2}{R}{W} 3/3): "target creature you control gains double strike and lifelink until end of turn." Bot2's
+# Memnite is an illegal target for the enters trigger. Bot1, which could also choose Bruse Tarl, chooses its Ornithopter
+# instead, and that has both keywords while the Memnite and Bruse Tarl have none.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Sol Ring
+Bruse Tarl, Boorish Herder
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bruse Tarl, Boorish Herder.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Keywords = DoubleStrike; Flying; Lifelink
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Bruse Tarl, Boorish Herder.Keywords = (absent)

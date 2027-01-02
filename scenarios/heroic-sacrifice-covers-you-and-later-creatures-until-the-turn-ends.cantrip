@@ -1,0 +1,66 @@
+# The chosen Darksteel Myr takes the 2 damage Shock would deal to Bot1, and the 2 of a Shock aimed at a Memnite that came after the spell
+# resolved: "you and creatures you control" is read as the damage would be dealt. On the next turn the effect has ended and Shock hits
+# Bot1.
+
+[Variant]
+Bot1: hand 9
+Bot2: hand 8
+
+[Bot1 Deck]
+Gleemox x5
+Darksteel Myr
+Heroic Sacrifice
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Shock x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Darksteel Myr.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Heroic Sacrifice.Cast(Bot1)
+Bot1.Hand.Heroic Sacrifice.Cast(Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Darksteel Myr.Damage = 2
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Darksteel Myr.Damage = 4
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot1.Battlefield.Memnite.Damage = 0

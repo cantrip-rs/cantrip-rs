@@ -1,0 +1,47 @@
+# Nerd Rage on Llanowar Elves, as in the ten-card scenario, but Bot1 casts only one Ancestral Recall, on turn 3, and none on turn 5, so
+# it holds seven cards when the Elves attack. The intervening "if" (CR 603.4) is false: no +10/+10, the Elves stay 1/1. (Seven cards is
+# within the usual limit, so the granted "no maximum hand size" is not shown here.)
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Nerd Rage
+Ancestral Recall
+Ancestral Recall
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nerd Rage.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot1.Battlefield.Llanowar Elves.Power = 1

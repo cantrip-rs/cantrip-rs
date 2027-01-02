@@ -1,0 +1,50 @@
+# Loyal Retainers ({2}{W}): on turn 1 Bot1 plays a Swamp, casts Mox Pearl and Mox Jet, and entombs Isamaru, Hound of Konda
+# (legendary) and Ornithopter (a creature, not legendary) with the two Entombs. On turn 3 it plays a Plains, casts Loyal
+# Retainers with Mox Pearl, Plains and Swamp, and then, before its attackers are declared, the activation returning
+# Ornithopter is refused (not legendary), and the one returning Isamaru from the graveyard to the battlefield goes through.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Entomb
+Entomb
+Plains
+Loyal Retainers
+Isamaru, Hound of Konda
+Ornithopter
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Isamaru, Hound of Konda)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Loyal Retainers.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Loyal Retainers.Activate(Bot1.Graveyard.Ornithopter)
+Bot1.Battlefield.Loyal Retainers.Activate(Bot1.Graveyard.Isamaru, Hound of Konda)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Swamp; Mox Jet; Mox Pearl; Plains; Isamaru, Hound of Konda
+Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = false
+Bot1.Graveyard.Count = 4
+Bot1.Hand.Count = 1

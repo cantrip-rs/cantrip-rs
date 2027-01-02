@@ -1,0 +1,33 @@
+# Lightning Rift: "Whenever a player cycles a card". Bot2 cycles Lonely Sandbar, and Bot1, who controls the Rift, chooses the target and pays {1}:
+# 2 damage to Bot2 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Lightning Rift
+Mountain x20
+
+[Bot2 Deck]
+Island
+Lonely Sandbar
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Rift.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Lonely Sandbar.Activate
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Graveyard = Lonely Sandbar

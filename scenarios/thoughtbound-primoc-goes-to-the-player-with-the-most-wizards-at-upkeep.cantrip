@@ -1,0 +1,53 @@
+# Thoughtbound Primoc: at the beginning of its controller's upkeep, if one player controls more Wizards than each other player, that
+# player gains control of it (CR 603.4, CR 611.2a). Bot2 casts Lumengrid Warden (a Human Wizard) on turn 4. Bot1 casts Agent of
+# Stromgald on turn 3: a Human Knight, not a Wizard, so Humans are tied one each and only Wizards decide. On Bot1's turn 7 upkeep Bot2
+# controls the only Wizard, so the trigger goes on the stack and Bot2 gains control of the Primoc (a Bird Beast, not a Wizard).
+
+[Bot1 Deck]
+Thoughtbound Primoc
+Agent of Stromgald
+Mountain x20
+
+[Bot2 Deck]
+Lumengrid Warden
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Agent of Stromgald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Lumengrid Warden.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Thoughtbound Primoc.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Thoughtbound Primoc.Keywords = Flying
+Bot2.Battlefield.Thoughtbound Primoc.Power = 2
+Bot2.Battlefield.Lumengrid Warden.Power = 1

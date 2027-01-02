@@ -1,0 +1,8 @@
+{
+  "name": "Shinen of Life's Roar",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "All creatures able to block this creature do so.\nChannel — {2}{G}{G}, Discard this card: All creatures able to block target creature this turn do so."
+}

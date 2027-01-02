@@ -1,0 +1,88 @@
+# The First Tyrannic War under Worms of the Earth ("Lands can't enter the battlefield"). A Dryad Arbor, a creature card that
+# can't enter, can't be chosen (CR 608.2d). A Clone can, and entering as a copy of Dryad Arbor it stays in the hand (CR
+# 614.17d). Disenchant destroys the Worms, and Show and Tell puts the same Clone onto the battlefield that turn as a copy of
+# Walking Ballista, whose cost has {X}: the War put nothing onto the battlefield, so its counters are not for this entering,
+# and the 0/0 is put into the graveyard.
+
+[Bot1 Deck]
+Dryad Arbor
+The First Tyrannic War
+Clone
+Disenchant
+Show and Tell
+Black Lotus
+Black Lotus
+Mox Sapphire
+Black Lotus
+Dryad Arbor
+Island x20
+
+[Bot2 Deck]
+Walking Ballista
+Worms of the Earth
+Black Lotus
+Black Lotus
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Worms of the Earth.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Neither)
+Bot2.Modes(Neither)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Battlefield.Dryad Arbor.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The First Tyrannic War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Dryad Arbor)
+Bot1.Choose(Clone)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Dryad Arbor)
+? Bot1.Hand.Clone.Power = 0
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Worms of the Earth)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Worms of the Earth = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Clone)
+Bot2.Choose()
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Walking Ballista)
+
+[Expect]
+Bot1.Battlefield = Dryad Arbor; Mox Sapphire; The First Tyrannic War
+Bot1.Graveyard.Clone.Power = 0
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1

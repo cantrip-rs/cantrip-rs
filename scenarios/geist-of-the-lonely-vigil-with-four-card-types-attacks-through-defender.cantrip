@@ -1,0 +1,60 @@
+# Geist of the Lonely Vigil with four card types attacks on T11 though it has defender, and deals 2 to Bot2.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Swamp
+Swamp
+Geist of the Lonely Vigil
+Swamp
+Swamp
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Geist of the Lonely Vigil.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Geist of the Lonely Vigil > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Geist of the Lonely Vigil.Power = 2
+Bot1.Battlefield.Geist of the Lonely Vigil.Toughness = 3
+Bot1.Battlefield.Geist of the Lonely Vigil.Keywords = Defender; Flying
+Bot2.Life = 18

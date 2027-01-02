@@ -1,0 +1,35 @@
+# IV: Bot1 may choose no creature; then nothing triggers and the Warriors stay, while the Saga is sacrificed after its
+# last chapter (CR 715.4). The Warrior tokens couldn't be the creature exiled, nor could two creatures be.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+The War Games
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The War Games.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Warrior Token#1)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.The War Games = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Warrior Token#3.Power = 3

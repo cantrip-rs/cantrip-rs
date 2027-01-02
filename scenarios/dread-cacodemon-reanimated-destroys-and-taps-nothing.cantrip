@@ -1,0 +1,35 @@
+# Dread Cacodemon put onto the battlefield with Reanimate was not cast from Bot1's hand, so its ability does not trigger: Bot2's Ornithopter
+# lives and Bot1's Memnite stays untapped. Bot1 paid 2 life for Thoughtseize and 10 for Reanimate.
+
+[Bot1 Deck]
+Mox Jet x2
+Thoughtseize
+Reanimate
+Memnite
+Dread Cacodemon
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Choose(Dread Cacodemon)
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Dread Cacodemon)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 8
+Bot1.Battlefield.Dread Cacodemon.Power = 8
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Ornithopter.Toughness = 2

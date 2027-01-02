@@ -1,0 +1,51 @@
+# Pulverize (CR 701.8a): "Destroy all artifacts." Bot1 pays {4}{R}{R} on turn 3 with Black Lotus (RRR) and three Moxen (six mana). Every artifact goes,
+# Bot1's Lotus and Moxen too and Bot2's Mox Sapphire and Mox Emerald; Bot2's Llanowar Elves, a creature and not an artifact, stays.
+
+[Bot1 Deck]
+Pulverize
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pulverize.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot1.Graveyard.Count = 5
+Bot2.Battlefield = Llanowar Elves
+Bot2.Graveyard.Count = 2
+Stack.Count = 0

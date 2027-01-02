@@ -13,8 +13,7 @@ pub static CARD: CardDef = CardDef {
         triggers::THIS_DEALS_COMBAT_DAMAGE,
         |g, item| tokens::create_blood(g, item.controller),
         "Whenever this creature deals combat damage, create a Blood token.",
-    )
-    .once_per_batch()],
+    )],
     statics: &[
         static_ability(Layer::Ability, attached_object, grant_delayed_ability, "Equipped creature gets +1/+0 and has \"Whenever this creature deals combat damage, create a Blood token.\""),
         static_ability(Layer::PtModify, attached_object, plus_pt::<1, 0>, "Equipped creature gets +1/+0 and has \"Whenever this creature deals combat damage, create a Blood token.\"").continues(),

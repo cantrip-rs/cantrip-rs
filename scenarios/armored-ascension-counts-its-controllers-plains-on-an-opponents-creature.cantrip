@@ -1,0 +1,52 @@
+# Armored Ascension (CR 613.4c): the enchanted creature, Bot2's Memnite, gets +1/+1 for each Plains Bot1 (the Aura's controller)
+# controls - Savannah has the land type though not the name, Bot2's Plains counts for nothing - and has flying. A third Plains
+# raises it at once (the rulings).
+
+[Bot1 Deck]
+Plains
+Savannah
+Mox Pearl
+Mox Jet
+Armored Ascension
+Plains
+Island x2
+Island x10
+
+[Bot2 Deck]
+Plains
+Memnite
+Plains
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Savannah.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Savannah.Activate(Ability: {W})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Armored Ascension.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Keywords = Flying
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+? Bot2.Battlefield.Memnite.Power = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 4
+Bot2.Battlefield.Memnite.Toughness = 4
+Bot2.Battlefield.Memnite.Keywords = Flying

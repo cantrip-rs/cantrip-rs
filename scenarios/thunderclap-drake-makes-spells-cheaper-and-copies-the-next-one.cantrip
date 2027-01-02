@@ -1,0 +1,88 @@
+# Thunderclap Drake: Divination ({2}{U}) can't be cast for one mana on turn 1, but can for two on turn 3. On turn 5 the Drake is sacrificed; the
+# next instant, Lightning Bolt at Bot2, is copied once for the one cast of Bot1's commander Memnite, and the copy is aimed at Bot2's Hill
+# Giant. The second Bolt is not copied: Bot2 goes from 40 to 34.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Memnite
+
+[Bot1 Deck]
+Gleemox x3
+Thunderclap Drake
+Divination
+Lightning Bolt
+Lightning Bolt
+Gleemox x3
+Island x10
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Command.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Thunderclap Drake.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Divination.Cast(Mana: short)
+? Bot1.Battlefield.Thunderclap Drake.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+? Bot1.Battlefield.Gleemox#3.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Thunderclap Drake.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Hill Giant
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 37
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 34
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Thunderclap Drake; Divination

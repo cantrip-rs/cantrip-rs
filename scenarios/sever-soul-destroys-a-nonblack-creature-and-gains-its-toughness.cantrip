@@ -1,0 +1,43 @@
+# Sever Soul is refused on Bot2's Black Knight and destroys Bot2's Phyrexian Walker (0/3): Bot1 gains 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Sever Soul
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Knight
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Sever Soul.Cast(Bot2.Battlefield.Black Knight)
+Bot1.Hand.Sever Soul.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Battlefield = Black Knight
+Bot2.Graveyard = Phyrexian Walker; Black Lotus

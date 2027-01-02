@@ -1,0 +1,53 @@
+# Bot1's graveyard holds three card types after its turn 1 Wheel of Fortune (artifact, land, sorcery). Convert to Slime
+# destroys Bot1's own Memnite and Bot2's Cathodion. Delirium is asked after the destruction ("Then", CR 608.2c), with Memnite
+# in the graveyard as the fourth type, a creature: the Ooze is 3/3, for Cathodion's mana value 3 and Memnite's 0.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Island x5
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp
+Convert to Slime
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x7
+Black Lotus
+Cathodion
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Cathodion.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Convert to Slime.Cast
+Bot1.Target(Bot2.Battlefield.Cathodion)
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Ooze Token.Power = 3

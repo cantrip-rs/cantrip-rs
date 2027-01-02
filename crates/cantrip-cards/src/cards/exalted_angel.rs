@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 /// "Whenever this creature deals damage, you gain that much life" (CR 119.3): the shared gain of the amount the trigger captured.
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when(EventMask::DAMAGE, triggers::this_deals_damage),
+        triggers::THIS_DEALS_DAMAGE,
         effects::gain_matched_damage_life,
         "Whenever this creature deals damage, you gain that much life.",
     )

@@ -1,0 +1,6 @@
+{
+  "name": "Moonsnare Prototype",
+  "manaCost": "{U}",
+  "type": "Artifact",
+  "oracleText": "{T}, Tap an untapped artifact or creature you control: Add {C}.\nChannel — {4}{U}, Discard this card: The owner of target nonland permanent puts it on their choice of the top or bottom of their library."
+}

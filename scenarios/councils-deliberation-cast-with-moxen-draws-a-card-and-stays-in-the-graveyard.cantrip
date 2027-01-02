@@ -1,0 +1,38 @@
+# Council's Deliberation {1}{U}: Mox Sapphire ({U}) and Mox Jet ({B}, paying the generic) pay the cost exactly, leaving the pool
+# empty. It draws the Mountain from the top of the library (hand 4 + 1 = 5) and then sits in Bot1's graveyard, where its
+# scry trigger can work later.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Council's Deliberation
+Opt
+Island
+Island
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Council's Deliberation.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Council's Deliberation
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Graveyard = Council's Deliberation
+Bot1.Hand.Count = 5

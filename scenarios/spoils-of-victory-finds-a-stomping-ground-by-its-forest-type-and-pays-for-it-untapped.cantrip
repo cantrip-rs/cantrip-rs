@@ -1,0 +1,34 @@
+# Spoils of Victory finds a Stomping Ground: a nonbasic land card with the basic land type Forest (a Forest card, CR 205.3i, 305.6),
+# so it is offered. Bot1 pays the 2 life (the Stomping Ground's enters-untapped choice, `Bot1.PayCost`), so it enters untapped and Bot1
+# is at 18. The Stomping Ground leaves the library and the eleven Islands remain. CR 701.23, 205.3i.
+
+[Bot1 Deck]
+Spoils of Victory
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Stomping Ground
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spoils of Victory.Cast
+Bot1.Pass
+Bot1.Search(Stomping Ground)
+Bot1.PayCost
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Stomping Ground
+Bot1.Battlefield.Stomping Ground.Tapped = false
+Bot1.Life = 18
+Bot1.Graveyard = Spoils of Victory; Black Lotus
+Bot1.Library.Count = 11

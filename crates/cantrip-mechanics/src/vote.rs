@@ -1,9 +1,9 @@
 //! Vote (CR 701.38a): "Starting with a specified player and proceeding in turn order, each player votes for one of the
-//! given options." Only players still in the game vote (CR 800.4a), and none may abstain. The votes are for permanents or
-//! cards (`for_permanents`: Council's Judgment, Custodi Squire) or for words the card names, which have no other rules meaning
+//! given options." Only players still in the game vote (CR 800.4a), and only a text that says "up to one" lets one vote for none
+//! of them. The votes are for permanents or cards (`for_permanents`: Council's Judgment, Custodi Squire) or for words the card names, which have no other rules meaning
 //! (CR 701.38b; `for_options`), each told to the later voters as it is cast. "Each player secretly votes for ..., then those
-//! votes are revealed" is `secretly_for_options`, `secretly_for_players` and `secretly_for_permanents`: nobody learns a vote
-//! before all are cast.
+//! votes are revealed" is `secretly_for_options`, `secretly_for_players`, `secretly_for_permanents` and
+//! `secretly_for_up_to_one_permanent`: nobody learns a vote before all are cast.
 //!
 //! "Will of the council" over two words is `first_option_wins`; "council's dilemma" reads both lists of `for_options`.
 //!
@@ -20,8 +20,12 @@ use cantrip_api::*;
 
 static VOTE_AGAIN: Question = Question::new("Vote", "vote an additional time?", "", "Vote again", "Stop voting");
 
-/// The votes cast, in order: who cast each, and which choice it was for.
-type Ballots = Vec<(PlayerId, usize)>;
+/// The votes cast, in order: who cast each, and which choice it was for; None is a vote of "up to one" that was for none, whose
+/// voter finishes voting all the same.
+type Ballots = Vec<(PlayerId, Option<usize>)>;
+
+/// What a voter answers for one vote: the choice it is for, as `Ballots` keeps it, or None when there is nothing to vote for.
+type Vote = Option<Option<usize>>;
 
 /// Who chooses how `voter` votes: `voter`, or the controller of the latest "you choose how each player votes" rule there is, who
 /// chooses their own votes too (`LastingRuleKind::YouChooseEachVote`; the rulings of Illusion of Choice). The rule outlasts its
@@ -48,7 +52,7 @@ fn cast_votes(
     source: ObjectId,
     voter: PlayerId,
     ballots: &mut Ballots,
-    vote: &mut dyn FnMut(&mut dyn Game, PlayerId) -> Result<Option<usize>, Suspend>,
+    vote: &mut dyn FnMut(&mut dyn Game, PlayerId) -> Result<Vote, Suspend>,
 ) -> Result<(), Suspend> {
     let chooser = chooser(g, voter);
     let beyond_first = g.additional_votes(voter);
@@ -67,7 +71,7 @@ fn cast_votes(
 
 /// Every vote is cast: each voter has finished voting, with whoever else voted for a choice of theirs and whoever voted for
 /// another choice.
-fn finish(g: &mut dyn Game, ballots: &[(PlayerId, usize)]) {
+fn finish(g: &mut dyn Game, ballots: &[(PlayerId, Option<usize>)]) {
     let mut voters: Vec<PlayerId> = Vec::new();
     for &(voter, _) in ballots {
         if !voters.contains(&voter) {
@@ -76,7 +80,7 @@ fn finish(g: &mut dyn Game, ballots: &[(PlayerId, usize)]) {
     }
     for voter in voters {
         let (mut with, mut against) = (0, 0);
-        for &(other, choice) in ballots.iter().filter(|&&(other, _)| other != voter) {
+        for &(other, choice) in ballots.iter().filter(|&&(other, choice)| other != voter && choice.is_some()) {
             let set = if ballots.contains(&(voter, choice)) { &mut with } else { &mut against };
             *set |= bit(other);
         }
@@ -111,22 +115,28 @@ pub fn opponents_with_another_vote(item: &StackItem) -> u32 {
     item.data[1].count_ones()
 }
 
+/// "Each opponent who voted for a choice you didn't vote for", of the vote that triggered `item` (`PLAYERS_FINISH_VOTING`), in
+/// turn order: those still in the game. Grudge Keeper prints it.
+pub fn opponents_voting_otherwise(g: &dyn Game, item: &StackItem) -> Vec<PlayerId> {
+    g.state().apnap().filter(|&player| item.data[1] & bit(player) != 0).collect()
+}
+
 /// How many votes each of `n` choices got.
-fn tally(ballots: &[(PlayerId, usize)], n: usize) -> Vec<u32> {
+fn tally(ballots: &[(PlayerId, Option<usize>)], n: usize) -> Vec<u32> {
     let mut votes = vec![0; n];
-    for &(_, choice) in ballots {
+    for choice in ballots.iter().filter_map(|&(_, choice)| choice) {
         votes[choice] += 1;
     }
     votes
 }
 
 /// A vote for one of `candidates`, chosen by `chooser`, by index: a single candidate takes it unasked, and none takes none.
-fn ask_for_card(g: &mut dyn Game, source: ObjectId, chooser: PlayerId, candidates: &[ObjectId]) -> Result<Option<usize>, Suspend> {
+fn ask_for_card(g: &mut dyn Game, source: ObjectId, chooser: PlayerId, candidates: &[ObjectId]) -> Result<Vote, Suspend> {
     let card = match candidates {
         &[only] => Some(only),
         _ => crate::choose::card(g, chooser, source, Purpose::Vote, candidates.to_vec())?,
     };
-    Ok(candidates.iter().position(|&c| Some(c) == card))
+    Ok(candidates.iter().position(|&c| Some(c) == card).map(Some))
 }
 
 /// Each player still in the game, starting with `first` and proceeding in turn order, votes for one of `candidates`:
@@ -160,15 +170,15 @@ pub fn for_options<const N: usize>(g: &mut dyn Game, item: &StackItem, card: &'s
     let voters: Vec<PlayerId> = g.state().turn_order_from(item.controller).collect();
     let mut ballots = Ballots::new();
     crate::players::each_in_turn(g, &voters, |g, voter| {
-        cast_votes(g, item.object, voter, &mut ballots, &mut |g, chooser| ask_for_option::<N>(g, item, card, chooser).map(Some))
+        cast_votes(g, item.object, voter, &mut ballots, &mut |g, chooser| ask_for_option::<N>(g, item, card, chooser).map(|option| Some(Some(option))))
     })?;
     finish(g, &ballots);
     Ok(voters_by_option(&ballots))
 }
 
 /// Who voted for each of `N` options, one entry a vote, in the order the votes were cast.
-fn voters_by_option<const N: usize>(ballots: &[(PlayerId, usize)]) -> [Vec<PlayerId>; N] {
-    core::array::from_fn(|option| ballots.iter().filter(|&&(_, choice)| choice == option).map(|&(voter, _)| voter).collect())
+fn voters_by_option<const N: usize>(ballots: &[(PlayerId, Option<usize>)]) -> [Vec<PlayerId>; N] {
+    core::array::from_fn(|option| ballots.iter().filter(|&&(_, choice)| choice == Some(option)).map(|&(voter, _)| voter).collect())
 }
 
 /// "Will of the council — Starting with you, each player votes for [A] or [B]. If [A] gets more votes, ... If [B] gets more
@@ -193,7 +203,7 @@ pub fn planeswalk_or_chaos(g: &mut dyn Game, item: &StackItem, card: &'static Ca
 /// asked in turn order from the active player and told to nobody until every vote is in. Elrond of the White Council and
 /// Truth or Consequences print it.
 pub fn secretly_for_options<const N: usize>(g: &mut dyn Game, item: &StackItem, card: &'static CardDef) -> Result<[Vec<PlayerId>; N], Suspend> {
-    let ballots = each_votes_in_secret(g, item.object, |g, _, chooser| ask_for_option::<N>(g, item, card, chooser).map(Some))?;
+    let ballots = each_votes_in_secret(g, item.object, |g, _, chooser| ask_for_option::<N>(g, item, card, chooser).map(|option| Some(Some(option))))?;
     Ok(voters_by_option(&ballots))
 }
 
@@ -203,9 +213,9 @@ pub fn secretly_for_options<const N: usize>(g: &mut dyn Game, item: &StackItem, 
 pub fn secretly_for_players(g: &mut dyn Game, item: &StackItem, another: bool) -> Result<Vec<PlayerId>, Suspend> {
     let ballots = each_votes_in_secret(g, item.object, |g, voter, chooser| {
         let candidates: Vec<PlayerId> = g.state().turn_order_from(voter).filter(|&p| !(another && p == voter)).collect();
-        Ok(crate::choose::player(g, chooser, item.object, candidates, "gets your vote", 0)?.map(PlayerId::index))
+        Ok(crate::choose::player(g, chooser, item.object, candidates, "gets your vote", 0)?.map(|player| Some(player.index())))
     })?;
-    Ok(ballots.into_iter().map(|(_, player)| PlayerId(player as u8)).collect())
+    Ok(ballots.into_iter().filter_map(|(_, player)| player).map(|player| PlayerId(player as u8)).collect())
 }
 
 /// "Each player secretly votes for [a permanent], then those votes are revealed": the votes each of `candidates` got, in the
@@ -213,6 +223,18 @@ pub fn secretly_for_players(g: &mut dyn Game, item: &StackItem, another: bool) -
 /// prints it.
 pub fn secretly_for_permanents(g: &mut dyn Game, item: &StackItem, candidates: &[ObjectId]) -> Result<Vec<u32>, Suspend> {
     let ballots = each_votes_in_secret(g, item.object, |g, _, chooser| ask_for_card(g, item.object, chooser, candidates))?;
+    Ok(tally(&ballots, candidates.len()))
+}
+
+/// "Each player secretly votes for up to one [permanent], then those votes are revealed": as `secretly_for_permanents`, but each
+/// voter may vote for none of them, and so is asked over a single candidate too; one who does has finished voting like the others.
+/// `noun` is what one of them is called. Vault 11: Voter's Dilemma prints it.
+pub fn secretly_for_up_to_one_permanent(g: &mut dyn Game, item: &StackItem, candidates: &[ObjectId], noun: &'static str) -> Result<Vec<u32>, Suspend> {
+    let ballots = each_votes_in_secret(g, item.object, |g, _, chooser| {
+        let rule = crate::select::cards(crate::select::up_to(1)).called(noun);
+        let voted = crate::choose::select(g, chooser, item.object, Purpose::Vote, candidates.to_vec(), rule)?;
+        Ok(Some(voted.first().and_then(|&voted| candidates.iter().position(|&c| c == voted))))
+    })?;
     Ok(tally(&ballots, candidates.len()))
 }
 
@@ -228,7 +250,7 @@ fn ask_for_option<const N: usize>(g: &mut dyn Game, item: &StackItem, card: &'st
 fn each_votes_in_secret(
     g: &mut dyn Game,
     source: ObjectId,
-    mut vote: impl FnMut(&mut dyn Game, PlayerId, PlayerId) -> Result<Option<usize>, Suspend>,
+    mut vote: impl FnMut(&mut dyn Game, PlayerId, PlayerId) -> Result<Vote, Suspend>,
 ) -> Result<Ballots, Suspend> {
     let voters: Vec<PlayerId> = g.state().apnap().collect();
     let mut ballots = Ballots::new();

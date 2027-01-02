@@ -1,0 +1,36 @@
+# Rite of the Serpent ({4}{B}{B}) destroys Bot2's Ornithopter, which had a +1/+1 counter from Battlegrowth, so its caster Bot1 creates exactly one
+# 1/1 green Snake creature token (CR 111.2, 608.2h).
+[Bot1 Deck]
+Rite of the Serpent
+Black Lotus
+Black Lotus
+Swamp x17
+[Bot2 Deck]
+Ornithopter
+Battlegrowth
+Forest x18
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Battlegrowth.Cast(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rite of the Serpent.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Graveyard = Ornithopter; Battlegrowth
+Bot1.Battlefield = Snake Token
+Bot1.Battlefield.Snake Token.Power = 1
+Bot1.Battlefield.Snake Token.Toughness = 1
+Bot1.Battlefield.Snake Token.Colors = Green
+Bot1.Battlefield.Snake Token.Types = Creature
+Bot1.Battlefield.Snake Token.Subtypes = Snake
+Bot2.Battlefield.Count = 1

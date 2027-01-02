@@ -1,0 +1,84 @@
+# Titan of Littjara, choosing Bear: entering, it may draw a card for each other creature Bot1 controls that shares a creature type
+# with it - two Grizzly Bears (Bear) and a Phantom Monster (Illusion, its own type), not a Memnite, and not Bot2's Grizzly Bears -
+# three cards, then discards one. Attacking, Bot1 declines.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Phantom Monster
+Memnite
+Titan of Littjara
+Island x14
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Phantom Monster.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Titan of Littjara.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+? Bot1.Battlefield.Titan of Littjara.Subtypes = Bear; Illusion
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+? Bot1.Hand.Count = 2
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Titan of Littjara > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand.Count = 3

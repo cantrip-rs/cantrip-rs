@@ -855,7 +855,8 @@ fn left_behind(cx: &mut Cx, records: &[Record]) {
         let attached: Vec<ObjectId> = cx.s().battlefield().iter().copied().filter(attached).collect();
         for attachment in attached {
             let equipped_left = cx.chars(attachment).has_subtype(Subtype::Equipment);
-            cx.emit(Event::Unattached { attachment, from: host, equipped_left });
+            let enchanted_left = cx.chars(attachment).has_subtype(Subtype::Aura);
+            cx.emit(Event::Unattached { attachment, from: host, equipped_left, enchanted_left });
         }
     }
 }

@@ -1,0 +1,32 @@
+# Cloudshift takes it through exile and back at once: another object, with the counter the old one had.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Skullbriar, the Walking Grave
+Mox Pearl
+Cloudshift
+Island x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skullbriar, the Walking Grave.Cast
+Bot1.Attack(Skullbriar, the Walking Grave > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Battlefield.Skullbriar, the Walking Grave.Tapped = true
+Bot1.Hand.Cloudshift.Cast(Skullbriar, the Walking Grave)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skullbriar, the Walking Grave.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Skullbriar, the Walking Grave.Tapped = false

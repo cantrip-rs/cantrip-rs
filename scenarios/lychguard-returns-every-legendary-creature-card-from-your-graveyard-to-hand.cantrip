@@ -1,0 +1,56 @@
+# Lychguard ({2}{B}), Guardian Protocols ({3}{B}, sacrifice it): on turn 1 Bot1 entombs Isamaru, Hound of Konda and Headliner Scarlett (both
+# legendary creatures) and Ornithopter (a creature, not legendary) with three Entombs paid by Mox Jet and Black Lotus. On
+# turn 3 it casts Lychguard, and on turn 5 it sacrifices Lychguard to return only the two legendary creature cards to hand.
+# Ornithopter stays in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Entomb
+Entomb
+Entomb
+Lychguard
+Isamaru, Hound of Konda
+Headliner Scarlett
+Ornithopter
+Swamp
+Swamp
+Island
+Island
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Isamaru, Hound of Konda)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Headliner Scarlett)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lychguard.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lychguard.Activate
+
+[Expect]
+Turn = 5
+Bot1.Hand = Headliner Scarlett; Isamaru, Hound of Konda
+Bot1.Battlefield = Swamp; Swamp; Swamp; Mox Jet
+Bot1.Graveyard.Count = 6
+Bot1.Library = Island; Island

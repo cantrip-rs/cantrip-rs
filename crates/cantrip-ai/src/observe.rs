@@ -334,14 +334,14 @@ impl View<'_> {
         }
     }
 
-    /// A player's cards as dealt: those that began in their library, which no other object became.
+    /// A player's cards as dealt: those that began the present game in their library (`worlds::began_in_library`), which no other
+    /// object became.
     fn roots(&self, p: PlayerId) -> impl Iterator<Item = ObjectId> + '_ {
         let s = &self.game.state;
         let became: HashSet<ObjectId> = s.objects.iter().filter_map(|o| o.became).collect();
-        let library = Zone::library(p);
-        (0..s.objects.len() as u32).map(ObjectId).filter(move |&id| {
+        (s.began.objects..s.objects.len() as u32).map(ObjectId).filter(move |&id| {
             let o = s.obj(id);
-            o.zone == library && !o.token && !o.card_copy && !became.contains(&id)
+            o.owner == p && crate::worlds::began_in_library(s, id) && !o.token && !o.card_copy && !became.contains(&id)
         })
     }
 
@@ -405,8 +405,10 @@ impl View<'_> {
             // or a mana ability other than a tap for mana resolving (`ManaAbilityResolved`), whose activation and mana are told, as a tap's are,
             // or an ability having had a player add mana (`ManaAdded`),
             // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own,
-            // or a player investigating (`Investigated`), whose Clue is told as it enters.
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::PlayerCountersRemoved { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::ManaAdded { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. }))
+            // or a player investigating (`Investigated`), whose Clue is told as it enters,
+            // or a permanent regenerating (`Regenerated`), whose tapping is told and whose row carries the rest,
+            // or a player choosing targets (`TargetsChosen`), which are told as they become targets.
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::PlayerCountersRemoved { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::ManaAdded { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. } | Event::Regenerated { .. } | Event::TargetsChosen { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;
@@ -434,7 +436,7 @@ impl View<'_> {
                     Event::Drew { card, .. } | Event::Discarded { card, .. } | Event::Revealed { card, .. } | Event::Cycled { card, .. } => obs.objects = vec![o(card)],
                     Event::SpellCast { spell, .. } | Event::Countered { spell } => obs.objects = vec![o(spell)],
                     Event::Attacks { attacker, defender, .. } => obs.objects = vec![o(attacker), target_ref(defender, refs)],
-                    Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => obs.objects = vec![o(blocker), o(attacker)],
+                    Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker, .. } => obs.objects = vec![o(blocker), o(attacker)],
                     Event::Flipped { object } => obs.objects = vec![o(object)],
                     Event::BecameBlocked { attacker } => obs.objects = vec![o(attacker)],
                     Event::Tapped { permanent, .. } | Event::Untapped { permanent } | Event::TurnedFaceUp { permanent, .. } | Event::Transformed { object: permanent } | Event::Converted { object: permanent } => obs.objects = vec![o(permanent)],
@@ -545,6 +547,8 @@ mod tests {
         }
         // Nor does a mana ability that is no tap for mana, which the engine did not record before.
         push(&mut game, Event::ManaAbilityResolved { source: ObjectId::NONE, player: PlayerId(0), produced: ManaTally([0, 0, 0, 1, 0, 0]) });
+        // Nor does a regeneration.
+        push(&mut game, Event::Regenerated { permanent: ObjectId::NONE });
         assert_eq!(window(&game), before, "the oldest event is still in the window, and nothing new is");
     }
 }

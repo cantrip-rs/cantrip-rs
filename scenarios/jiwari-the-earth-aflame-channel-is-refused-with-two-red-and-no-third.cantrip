@@ -1,0 +1,40 @@
+# Jiwari, the Earth Aflame, channel {X}{R}{R}{R} with X = 0 is refused with two Mountains (R R) and Mox Emerald (G) in the pool
+# and Mox Pearl (W) untapped: three mana and more, but no third red (CR 601.2f, 602.2). Memnite and Ornithopter both survive.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mountain
+Jiwari, the Earth Aflame
+Mountain x20
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Jiwari, the Earth Aflame.Activate(X: 0; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Ornithopter; Memnite
+Bot1.Graveyard.Count = 0
+Stack.Count = 0

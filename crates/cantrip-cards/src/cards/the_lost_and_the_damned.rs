@@ -2,15 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// The 3/3 red Spawn creature token (CR 111.4). The Lost and the Damned makes it.
-pub static SPAWN: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Red)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(3),
-    toughness: Some(3),
-    ..token!(Spawn)
-};
-
 /// "A land you control enters from anywhere other than your hand" (CR 603.2, 400.3): a land this permanent's controller controls
 /// enters the battlefield from any zone but its owner's hand. A land from another player's hand is from outside the owner's hand,
 /// so it counts.
@@ -37,7 +28,7 @@ fn a_land_or_a_spell_from_outside_your_hand(q: &dyn Query, me: &Asker, event: &E
 
 /// "Create a 3/3 red Spawn creature token." (CR 111.1)
 fn create_a_spawn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &SPAWN, 1)?;
+    tokens::create(g, item.controller, &tokens::SPAWN_3_3_RED, 1)?;
     Ok(())
 }
 
@@ -50,4 +41,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::THE_LOST_AND_THE_DAMNED
 };
 
-pub static EXTRA: &[&CardDef] = &[&SPAWN];
+pub static EXTRA: &[&CardDef] = &[&tokens::SPAWN_3_3_RED];

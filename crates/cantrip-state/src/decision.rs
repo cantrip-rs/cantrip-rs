@@ -609,6 +609,17 @@ pub struct Retargeting {
     pub copy: Option<StackKind>,
 }
 
+/// An effect says what must be among the targets a player chooses ("while an opponent is choosing targets ... that player must choose
+/// at least one Flagbearer on the battlefield if able", CR 601.2c), and the question's targets can matter to it: which sets of
+/// them are answers is the core's to judge (`cantrip_rules::target_verdict`), over the whole announcement.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct Obliged {
+    /// What is demanded, as a caption puts it after the noun: "with at least one Flagbearer".
+    pub words: &'static str,
+    /// The targets each slot before this one chose, an "up to" that chose nothing none.
+    pub chosen: Vec<Vec<Target>>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum RequestKind {
     /// Choose which currently payable operation of a cost to pay next (CR 601.2h).
@@ -745,6 +756,9 @@ pub enum RequestKind {
         /// question not about something on the stack - nor for a copy whose targets are chosen as it is made (CR 707.10c),
         /// which is on no stack yet: `replacing`'s `copy` and the question's `label` say the targets are the copy's.
         ability: Option<u32>,
+        /// What else the targets chosen here must be, for the spell or activated ability being announced (`Obliged`). None for nearly
+        /// every question. A question for one target is under none: its candidates are those it may be.
+        obliged: Option<Box<Obliged>>,
     },
     /// One or more of these labelled options (a pile, a mode), by index.
     /// `count` to `at_most` of them when `at_most` is more than `count` (zero `count` is "up to"). `affordable` is
@@ -800,8 +814,9 @@ pub enum RequestKind {
     ///
     /// `trigger` is the triggered ability that divides, with the words its text has as it is put on the stack (CR 603.3,
     /// 113.7a), for a request that asks before the ability is on the stack (CR 603.3d): what a client reads to say what is
-    /// divided. None for a spell or an activated ability, which is on the stack as it is announced (CR 601.2a, 602.2a).
-    ChooseDividedTargets { source: ObjectId, candidates: Vec<Target>, total: u32, up_to: bool, max_targets: u32, optional: bool, trigger: Option<(AbilityRef, Words)> },
+    /// divided. None for a spell or an activated ability, which is on the stack as it is announced (CR 601.2a, 602.2a). `obliged` is as
+    /// for `ChooseTarget`.
+    ChooseDividedTargets { source: ObjectId, candidates: Vec<Target>, total: u32, up_to: bool, max_targets: u32, optional: bool, trigger: Option<(AbilityRef, Words)>, obliged: Option<Box<Obliged>> },
     /// Declare attackers (CR 508.1): any of `eligible`, each at one of `players`; `requirements` are the requirements on
     /// the declaration (CR 508.1d), counted and judged by `AttackRules::judge`.
     /// Who attacks what (CR 508.1): each attacker names a player, a planeswalker a defending player controls, or a battle a defending player protects (`battles`,
@@ -831,7 +846,8 @@ pub enum RequestKind {
     DeclareBlockers { eligible: Vec<ObjectId>, attackers: Vec<ObjectId>, allowed: Vec<(ObjectId, ObjectId)>, requirements: BlockRequirements },
     /// Discard down to maximum hand size (CR 514.1).
     DiscardToHandSize { count: u32, hand: Vec<ObjectId> },
-    /// Keep the opening hand or take a mulligan (CR 103.5).
+    /// Keep the opening hand or take a mulligan (CR 103.5), `mulligans` taken so far: what they put on the bottom has left the
+    /// hand already.
     Mulligan { mulligans: u8 },
     /// Who takes the first turn (CR 103.1).
     ChooseStartingPlayer { candidates: Vec<PlayerId> },
@@ -2284,15 +2300,29 @@ pub enum Label {
     /// by an ability that has the roller pay `cost` for it, in its own words ("Pay 1 life"). Also one of the results of several
     /// dice, with no `cost`, where a card has the roller "choose one result" (Valiant Endeavor).
     DieResult { result: i32, cost: Option<&'static str> },
+    /// One of several dice just rolled together, which shows `natural`, as the roll to ignore (CR 706.6): "you choose one of those
+    /// rolls to ignore" (Bamboozling Beeble).
+    IgnoredRoll { natural: u32 },
     /// A card label in the captured words of the text offering it (CR 612).
     /// The card and printed index remain the option's identity.
     WordedCard(CardId, u8, Words),
     /// An `Option` in its captured words, including the prospective copy's
     /// words for a choice made before a permanent enters (CR 614.12).
     WordedOption(CardId, u8, Words),
+    /// The option inside as that permanent gives it, where another permanent gives the same one and it matters which is used: an
+    /// alternative cost of two As Foretolds, each once each turn (CR 113.2c, 601.2b).
+    GivenBy(ObjectId, Box<Label>),
 }
 
 impl Label {
+    /// What is offered, whichever permanent gives it (`GivenBy`).
+    pub fn offered(&self) -> &Label {
+        match self {
+            Label::GivenBy(_, offered) => offered,
+            other => other,
+        }
+    }
+
     /// Capture the text offering a printed label. An already captured label
     /// keeps its own context; names, modes and other typed choices are unchanged.
     pub fn with_words(self, words: Words) -> Self {
@@ -2423,7 +2453,7 @@ mod size_tests {
         let search = |rule: Selection| RequestKind::SearchLibrary { source, library: Vec::new(), rule: Box::new(rule), destination: SearchDestination::Hand, zones: ZoneKinds::NONE };
         let target = |label: &'static str, replacing: Option<Retargeting>| RequestKind::ChooseTarget {
             source, purpose: Purpose::Targets, candidates: Vec::new(), optional: false, least: 1, count: 1, any_number: false,
-            label, slot_player: None, together: None, replacing, ability: None,
+            label, slot_player: None, together: None, replacing, ability: None, obliged: None,
         };
         let any = Selection::new(Count::UpTo(1));
         assert_eq!(choose(any.clone().called("Elf"), Purpose::Choose).worded_by(), Some(source));

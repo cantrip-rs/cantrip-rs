@@ -1,0 +1,61 @@
+# Ironclad Slayer: "from your graveyard" refuses an Aura in the other player's graveyard. Bot2 Thought Scours itself on turn 2 and mills its
+# own Pacifism (library positions 9 and 10 after its opening hand and turn-2 draw). Bot1 has no Aura or Equipment in its own graveyard, so
+# the enter trigger has no legal target: no question is asked and Bot2's Pacifism stays in Bot2's graveyard.
+
+[Bot1 Deck]
+Ironclad Slayer
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Pacifism
+Plains
+Island x13
+
+[Bot2 Deck]
+Island
+Thought Scour
+Island
+Island
+Island
+Island
+Island
+Island
+Pacifism
+Island
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ironclad Slayer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Ironclad Slayer.Power = 3

@@ -1,0 +1,12 @@
+{
+  "name": "Spider-Man, Miles Morales",
+  "manaCost": "{4}{G}{G}",
+  "type": "Legendary Creature — Spider Human Hero",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Vigilance, trample (Attacking doesn't cause this creature to tap. He can deal excess combat damage to the player he's attacking.)\nWhenever Spider-Man enters or attacks, put a +1/+1 counter on each other creature you control. Those creatures gain trample until end of turn.",
+  "keywords": [
+    "Vigilance",
+    "Trample"
+  ]
+}

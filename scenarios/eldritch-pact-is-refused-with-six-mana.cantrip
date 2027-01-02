@@ -1,0 +1,19 @@
+# Eldritch Pact costs {6}{B}: two Black Lotuses give six black mana, one too few.
+
+[Bot1 Deck]
+Black Lotus x2
+Eldritch Pact
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Eldritch Pact.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 5

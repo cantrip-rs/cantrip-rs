@@ -1,0 +1,63 @@
+# "{3}{B}, Exile this card from your graveyard" (CR 106.1, 602.2b): on turn 3 Mox Jet's black is spent on Muck Rats ({B}) in the
+# same main phase, and the four other Moxen float R, W, U and G: four mana, none of it black. Ruby would pay a red {3}{R}, so the
+# refusal is about the colour alone (Mana: short). The Accomplice was killed by Shock on turn 2, the card stays in the graveyard.
+
+[Bot1 Deck]
+Ghoulcaller's Accomplice
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Muck Rats
+Mountain x20
+[Bot2 Deck]
+Shock
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ghoulcaller's Accomplice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ghoulcaller's Accomplice)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Muck Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Ghoulcaller's Accomplice.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ghoulcaller's Accomplice
+Exile =
+Bot1.Battlefield.Muck Rats.Power = 1
+Stack.Count = 0

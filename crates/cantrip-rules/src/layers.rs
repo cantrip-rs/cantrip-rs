@@ -53,6 +53,8 @@ thread_local! {
     static WATCHED: std::cell::Cell<ObjectId> = const { std::cell::Cell::new(ObjectId::NONE) };
     /// For each of the watched object's ability slots, the object whose effect put the ability there.
     static GIVERS: std::cell::Cell<[Giver; cantrip_state::MAX_ABILITIES]> = const { std::cell::Cell::new([Giver::NONE; cantrip_state::MAX_ABILITIES]) };
+    /// Whether the counters on the card judged as a spell (`chars_as_face`) would remain on that spell (`counters_remain`).
+    static COUNTERS_REMAIN: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
 /// What gave an object one of its abilities (`ability_givers`): the other object whose effect did, and the effect, by how
@@ -544,11 +546,14 @@ fn watching_givers(view: &View, id: ObjectId, giver: Giver, chars: &mut Chars, f
 /// An object's characteristics as if it were the face `face` of its card (CR 716.4, 709.3, 712.6a, 721.3): a card in hand
 /// judged as the Adventure, Omen, half or back face it would be cast as - a spell with that face's values, worked out through
 /// the layers with every effect that applies to the card where it is (Painter's Servant's color among them) and none that
-/// applies only to the card (CR 400.7). Where the stack itself must be read, `ops::as_cast` puts it there.
+/// applies only to the card (CR 400.7), its counters among those unless they would remain on the
+/// spell. Where the stack itself must be read, `ops::as_cast` puts it there.
 pub fn chars_as_face(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, face: CardId) -> Chars {
+    let remain = COUNTERS_REMAIN.with(|c| c.replace(counters_remain(cards, state, log, id)));
     let was = state.judged_as.replace(Some((id, face)));
     let chars = chars(cards, state, log, id);
     state.judged_as.set(was);
+    COUNTERS_REMAIN.with(|c| c.set(remain));
     chars
 }
 
@@ -1052,16 +1057,14 @@ fn aura_judged(cards: &CardTable, obj: &Obj, judged_as: Option<CardId>) -> Optio
 /// and every ability of each of its other components, `sources` - each instance its own (CR 113.2c), as many as an object
 /// holds (`MAX_ABILITIES`): the abilities its text lists, its keywords (toxic adding up, CR 702.164c), its protections and
 /// hexproofs from qualities. A characteristic-defining ability among them defines what it defines (CR 604.3, 613.3: the
-/// release notes' Boneyard Mycodrax), as a static ability of the permanent's (`texts`); changeling is applied again. A flip card
+/// release notes' Boneyard Mycodrax), as a static ability of the permanent's (`texts`); changeling and devoid are applied again. A flip card
 /// among them gives its flipped half's while the permanent is flipped (CR 731.2h). A copy of one that "loses soulbond"
 /// (`no_soulbond`) loses it of every component.
 fn merged_abilities(cards: &CardTable, sources: &[Copiable], flipped: bool, excluded: CdaExclusions, no_soulbond: bool, chars: &mut Chars) {
     let mut n = chars.abilities.iter().take_while(|a| a.is_some()).count();
     for values in sources {
         let mut other = initial(cards, cards.half_up(values.card, flipped), Some(values));
-        if excluded.contains(CdaExclusions::TYPES) {
-            other.keywords.0 &= !Keywords::of(&[Keyword::Changeling]).0;
-        }
+        other.keywords.0 &= !excluded.keywords().0;
         chars.keywords = Keywords(chars.keywords.0 | other.keywords.0);
         chars.toxic += other.toxic;
         chars.riot += other.riot;
@@ -1078,6 +1081,7 @@ fn merged_abilities(cards: &CardTable, sources: &[Copiable], flipped: bool, excl
         }
     }
     changeling(chars);
+    devoid(chars);
 }
 
 fn object<'a>(cards: &CardTable, state: &'a GameState, id: ObjectId) -> Object<'a> {
@@ -1139,9 +1143,10 @@ fn object<'a>(cards: &CardTable, state: &'a GameState, id: ObjectId) -> Object<'
     // A spell's text can be changed too (CR 612.1: "target spell or permanent").
     // The effects on a card do not follow it to the stack (CR 400.7): a card judged as a spell has none.
     let has_effects = (on_battlefield || spell || granted_off_the_battlefield) && judged_as.is_none() && state.effects.iter().any(|e| e.affected == id);
-    // P/T counters also modify creature cards in other zones (CR 122.1a). A hypothetical spell is a new object, not
-    // the card whose counters these are; departed objects use their last-known characteristics above.
-    let has_counters = judged_as.is_none() && obj.became.is_none() && obj.has_counters();
+    // P/T and keyword counters also modify cards in other zones (CR 122.1a-b). A hypothetical spell is a new object, not
+    // the card whose counters these are, unless they would remain on it (`COUNTERS_REMAIN`); departed objects use
+    // their last-known characteristics above.
+    let has_counters = obj.became.is_none() && obj.has_counters() && (judged_as.is_none() || COUNTERS_REMAIN.with(|c| c.get()));
     let has_own = !def.statics.is_empty() || sources.iter().any(|v| !cards.get(cards.half_up(v.card, obj.flipped)).statics.is_empty());
     // `statics_seen` is set by hone counters as well (CR 122.1j), which need no card with a static ability.
     let (any_sources, has_hone) = if state.statics_seen {
@@ -1170,6 +1175,17 @@ pub(crate) fn cant_have(state: &GameState, id: ObjectId) -> Keywords {
         EffectKind::CantHaveKeywords(k) => Keywords(all.0 | k.for_effect().0),
         _ => all,
     })
+}
+
+/// Every keyword something says `id` can't have (CR 113.11): the effects on it (`cant_have`), and the static abilities that affect
+/// it (`StaticDef::cant_have`), as its characteristics are now. The characteristics are worked out only while a source of such an
+/// ability is there.
+pub(crate) fn banned_keywords(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId) -> Keywords {
+    let by_effects = cant_have(state, id);
+    if !(state.statics_seen && static_sources(cards, state).banning) {
+        return by_effects;
+    }
+    Keywords(by_effects.0 | chars(cards, state, log, id).cant_have.0)
 }
 
 /// Takes `lost` from an object (CR 113.10, 613.1f): losing hexproof loses every "hexproof from [quality]" too (CR 702.11e), and
@@ -1531,6 +1547,11 @@ fn starting(cx: &Ctx, o: &ObjCtx, li: usize, snap: &mut Snap) {
             change_text(&words, chars);
         }
     }
+    // CR 305.7, 613.3: devoid defines colors in layer 5, so a land another's effect took its rules text from in layer 4 has none
+    // there, and the colors it would have without it (Blood Moon on a creature Ashaya makes a land). A loss in layer 6 comes too late.
+    if layer == Layer::Color && chars.text_lost {
+        chars.colors = colors_without_devoid(cx.cards, o);
+    }
     // CR 305.6: the abilities a basic land type carries follow from the types layer 4 settled, as the object's
     // own from the start of layer 6.
     if layer == Layer::Ability && chars.is(CardType::Land) {
@@ -1587,12 +1608,10 @@ fn exchange_text(cards: &CardTable, o: &ObjCtx, values: &Copiable, others: &[Cop
     if chars.keywords.has(Keyword::Changeling) {
         chars.subtypes = cantrip_api::copiable_subtypes(o.def, o.copy);
     }
-    // Devoid, a card's `colors` over those of its mana cost (`cantrip_mechanics::devoid`).
-    let devoid = |def: &CardDef| def.oracle && def.colors == Some(ColorSet::NONE) && def.cost.colors() != ColorSet::NONE;
-    if devoid(o.def) && o.copy.is_none_or(|c| c.colors.is_none()) && o.kept_colors.is_none() {
-        chars.colors = o.def.cost.colors();
+    if chars.keywords.has(Keyword::Devoid) {
+        chars.colors = colors_without_devoid(cards, o);
     }
-    if devoid(cards.get(values.card)) && !excludes(Some(values), CdaExclusions::COLOR) {
+    if text.keywords.has(Keyword::Devoid) {
         chars.colors = ColorSet::NONE;
     }
     if !excludes(o.copy, CdaExclusions::PT)
@@ -1697,35 +1716,53 @@ fn own_statics(cx: &Ctx, o: &ObjCtx, layer: Layer, chars: &mut Chars) {
 }
 
 
-/// Each kind of keyword counter on the object (CR 122.1b) as the layer-6 effect it is, "gains [keyword]", at the timestamp
-/// of its counters (CR 613.7c), put among the effects in timestamp order. Exalted is a triggered ability (CR 702.83a), which each
-/// exalted counter gives: a permanent with two of them has two, and each triggers (CR 113.2c).
-fn keyword_counters(cards: &CardTable, state: &GameState, id: ObjectId, obj: &Obj, fx: &mut Vec<ContinuousEffect>) {
-    for kind in CounterKind::KEYWORDS {
-        let (times, given) = match kind.keyword() {
-            Some(k) => (obj.counters(kind).min(1), EffectKind::AddKeywords(Keywords::of(&[k]))),
-            None => {
-                let exalted = AbilityRef { card: cards.intrinsic, index: cantrip_api::intrinsic::EXALTED };
-                (obj.counters(kind).min(cantrip_state::MAX_ABILITIES as i32), EffectKind::AddAbility(exalted))
-            }
-        };
-        for _ in 0..times {
-            let timestamp = state.counter_stamp(id, kind);
-            let at = fx.partition_point(|e| e.timestamp <= timestamp);
-            fx.insert(
-                at,
-                ContinuousEffect {
-                    source: id,
-                    controller: obj.controller,
-                    timestamp,
-                    affected: id,
-                    kind: given,
-                    duration: Duration::Indefinite,
-                    words: Words::NONE,
-                },
-            );
+/// The keyword counters of `kind` on the object (CR 122.1b) as the layer-6 effect they are, "gains [keyword]" or "gains hexproof
+/// from [quality]", at their timestamp (CR 613.7c), if it has any. Exalted is a triggered ability (CR 702.83a), which each exalted
+/// counter gives: a permanent with two of them has two, and each triggers (CR 113.2c).
+fn keyword_counter(cards: &CardTable, state: &GameState, id: ObjectId, kind: CounterKind) -> impl Iterator<Item = ContinuousEffect> + use<> {
+    let obj = state.obj(id);
+    let (times, given) = match (kind.keyword(), kind.hexproof_from()) {
+        (Some(k), _) => (obj.counters(kind).min(1), EffectKind::AddKeywords(Keywords::of(&[k]))),
+        (None, Some(quality)) => (obj.counters(kind).min(1), EffectKind::HexproofFrom(quality)),
+        (None, None) => {
+            let exalted = AbilityRef { card: cards.intrinsic, index: cantrip_api::intrinsic::EXALTED };
+            (obj.counters(kind).min(cantrip_state::MAX_ABILITIES as i32), EffectKind::AddAbility(exalted))
         }
+    };
+    let effect = ContinuousEffect {
+        source: id,
+        controller: obj.controller,
+        timestamp: state.counter_stamp(id, kind),
+        affected: id,
+        kind: given,
+        duration: Duration::Indefinite,
+        words: Words::NONE,
+    };
+    (0..times).map(move |_| effect)
+}
+
+/// The keyword counters on cards and spells (CR 122.1b: "or on a card in a zone other than the battlefield"). Each has a
+/// timestamp of its own there: those that remained on a card as it moved keep theirs (`GameState::keep_counter_stamps`), and
+/// one put on a card where it is gets one.
+fn counters_off_the_battlefield(state: &GameState) -> impl Iterator<Item = &cantrip_state::CounterStamp> {
+    state.counter_stamps.iter().filter(|s| {
+        let obj = state.obj(s.object);
+        obj.became.is_none() && !matches!(obj.zone.kind(), ZoneKind::Battlefield | ZoneKind::PhasedOut | ZoneKind::Gone)
+    })
+}
+
+/// Whether `id` has counters and the ability by which they remain on it as it moves (`CardDef::counters_remain`), as it is where it
+/// is: `counters::remain` of a move, and of the spell a card would be cast as, turned face up first if it is face down in exile
+/// (CR 406.3a).
+pub(crate) fn counters_remain(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId) -> bool {
+    let obj = state.obj(id);
+    if !obj.has_counters() || !cards.texts(state, obj).any(|text| cards.get(text).counters_remain) {
+        return false;
     }
+    let was = state.judged_as.replace(None);
+    let lost = lost_all_abilities(cards, state, log, id);
+    state.judged_as.set(was);
+    !lost
 }
 
 /// The abilities the rules give an object for a keyword it has once layer 6 is done, whether the keyword is printed, granted
@@ -1942,6 +1979,7 @@ fn static_sources<'a>(cards: &CardTable, state: &'a GameState) -> std::cell::Ref
             }
         }
         made.lingering = made.list.iter().any(|&(source, _, _)| statics_of(cards, state, source).any(|st| st.lingers_until_end_of_turn));
+        made.banning = made.list.iter().any(|&(source, _, _)| statics_of(cards, state, source).any(|st| st.cant_have.0 != 0));
         made.retained_layers = 0;
         made.retained_loses_all = false;
         for e in &state.effects {
@@ -1996,36 +2034,22 @@ fn is_soulbond(ability: &AbilityDef) -> bool {
 /// (`copy`), with the abilities the card prints.
 fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
     let def = cards.get(card);
-    let (extra_keywords, colors, pt, no_cost, copy_name, words) = match copy {
-        Some(c) => (c.extra_keywords, c.colors, c.pt(), c.has_no_cost(), c.name, c.words),
-        None => (Keywords::NONE, None, None, false, None, Words::NONE),
+    let (extra_keywords, pt, no_cost, copy_name, words) = match copy {
+        Some(c) => (c.extra_keywords, c.pt(), c.has_no_cost(), c.name, c.words),
+        None => (Keywords::NONE, None, false, None, Words::NONE),
     };
     // "Except it's legendary" or "except it isn't legendary" (CR 707.9b).
     let legendary = copy.and_then(|c| c.legendary_stated()).unwrap_or(def.supertypes.legendary);
     // "Except it's ... snow in addition to its other types" (CR 707.9b).
     let snow = def.supertypes.snow || copy.is_some_and(Copiable::snow_stated);
-    // "Except it's red in addition to its other colors" (CR 707.9d, `Copiable::with_color`): a card's other colors are its mana
-    // cost's, its color indicator and color-defining abilities left behind; a token's are what the text that made it gave it
-    // (CR 111.4, 707.2), no indicator.
-    let colors = match copy {
-        Some(c) if c.colors_added() => {
-            let others = if !def.oracle { words.colors(def.colors()) } else if no_cost { ColorSet::NONE } else { def.cost.colors() };
-            c.colors.map(|added| ColorSet(others.0 | added.0))
-        }
-        _ => colors,
-    };
     // "Except it's a 6/6 green Dinosaur creature" (CR 707.9b, 205.1a): the types and subtypes the exception states, instead of
     // the card's; an instant or sorcery stays one, with its spell types. "Except it's a 4/4 black Zombie": the creature types
-    // alone. Changeling, which defines the subtypes it replaced, is not copied (CR 707.9d), though an exception may give it again.
+    // alone. Changeling, which defines the subtypes it replaced, is not copied (CR 707.9d), nor is devoid where an exception says the
+    // colors, though an exception may give it again.
     let types = cantrip_api::copiable_types(def, copy);
     // The type line its copiable values give it, the one its text changes are judged on (`cantrip_api::text_changes`).
     let subtypes = cantrip_api::copiable_subtypes(def, copy);
-    let printed_keywords = def.printed_keywords();
-    let printed_keywords = if copy.is_some_and(|c| c.excluded_cdas().contains(CdaExclusions::TYPES)) {
-        Keywords(printed_keywords.0 & !Keywords::of(&[Keyword::Changeling]).0)
-    } else {
-        printed_keywords
-    };
+    let printed_keywords = Keywords(def.printed_keywords().0 & !copy.map_or(Keywords::NONE, |c| c.excluded_cdas().keywords()).0);
     let mut abilities = [None; MAX_ABILITIES];
     let mut n = 0;
     // "Except it ... loses soulbond" (CR 707.9b): the copy's text is without its two abilities.
@@ -2055,9 +2079,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         supertypes: Supertypes { legendary, snow, ..def.supertypes },
         // CR 612.4: a token's subtypes are what the text that made it named.
         subtypes,
-        // CR 707.9b: a copy that says what it is gets that, not what the card it copies is (707.9d). A token's color
-        // words are its text's (CR 612.4).
-        colors: colors.unwrap_or_else(|| words.colors(def.colors())),
+        colors: stated_colors(def, copy),
         power: pt.map(|(p, _)| p).or(def.power),
         toughness: pt.map(|(_, t)| t).or(def.toughness),
         // Until layer 7c notes what 7a and 7b made it (`starting`), and for good on an object nothing acts on (`bare`).
@@ -2068,17 +2090,14 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         // CR 612.4: a color word of a token's text is the text's that made it.
         protection: words.colors(def.protection),
         protection_spared: SparedProtection::NONE,
-        protection_colorless: false,
+        protection_color_counts: ColorCounts::NONE,
         protection_players: 0,
         protection_types: TypeSet::NONE,
-        protection_subtypes: SubtypeSet::NONE,
-        protection_creatures_without: SubtypeSet::NONE,
-        protection_mana_values: ManaValueSet::NONE,
+        protection_rare: RareKey::NONE,
         protection_name: None,
         spell: false,
         protection_colored_spells: false,
         protection_spell_types: TypeSet::NONE,
-        protection_multicolored: false,
         protection_snow: false,
         corrupted: false,
         protection_corrupted: false,
@@ -2098,9 +2117,41 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         name_and_cost: NameAndCost::PRINTED.with_no_cost(no_cost),
         lost_all: false,
         text_lost: false,
+        cant_have: Keywords::NONE,
     };
     changeling(&mut chars);
+    devoid(&mut chars);
     chars
+}
+
+/// The colors the object's copiable values give it, devoid's effect apart (`devoid`): what it has as layer 5 begins once the text box
+/// with devoid was exchanged (CR 612.5) or lost (CR 305.7).
+fn colors_without_devoid(cards: &CardTable, o: &ObjCtx) -> ColorSet {
+    if let Some(colors) = o.kept_colors {
+        return colors;
+    }
+    if o.room {
+        let mut chars = initial(cards, o.card, o.copy);
+        doors(cards, o.card, o.obj.marks.doors, o.copy, &mut chars);
+        return chars.colors;
+    }
+    stated_colors(o.def, o.copy)
+}
+
+/// The colors `def` gives as `copy` has it, devoid apart (`devoid`): those a copy effect's exception says, not what the card it copies is
+/// (CR 707.9b, 707.9d); else the card's own, a token's color words its text's (CR 612.4).
+fn stated_colors(def: &CardDef, copy: Option<&Copiable>) -> ColorSet {
+    let no_cost = copy.is_some_and(Copiable::has_no_cost);
+    let of_cost = || if no_cost { ColorSet::NONE } else { def.cost.colors() };
+    let own = || if def.devoid { of_cost() } else { copy.map_or(Words::NONE, |c| c.words).colors(def.colors()) };
+    match copy {
+        // "Except it's red in addition to its other colors" (CR 707.9d, `Copiable::with_color`): a card's other colors are its mana
+        // cost's, its color indicator and color-defining abilities left behind; a token's are what the text that made it gave it
+        // (CR 111.4, 707.2), no indicator.
+        Some(c) if c.colors_added() => ColorSet(if def.oracle { of_cost() } else { own() }.0 | c.colors.unwrap_or(ColorSet::NONE).0),
+        Some(Copiable { colors: Some(colors), .. }) => *colors,
+        _ => own(),
+    }
 }
 
 /// Printed "hexproof from [quality]" with the color words of its text as `words` has them (CR 612.2).
@@ -2119,6 +2170,15 @@ fn worded_hexproof(printed: HexproofFrom, words: Words) -> HexproofFrom {
 fn changeling(chars: &mut Chars) {
     if chars.keywords.has(Keyword::Changeling) && (chars.is(CardType::Creature) || chars.is(CardType::Kindred)) {
         chars.subtypes = chars.subtypes.union(SubtypeSet::CREATURE_TYPES);
+    }
+}
+
+/// Devoid (CR 702.114a): "This object is colorless", a characteristic-defining ability that works in every zone (CR 604.3) and applies
+/// first in layer 5 (CR 613.3), over the colors its other copiable values give it. No effect gives an object devoid but a copy effect,
+/// or merging with a card that has it (CR 702.140e), and both make it characteristic-defining (CR 604.3a).
+fn devoid(chars: &mut Chars) {
+    if chars.keywords.has(Keyword::Devoid) {
+        chars.colors = ColorSet::NONE;
     }
 }
 
@@ -2221,6 +2281,10 @@ fn apply_static(st: &StaticDef, view: &View, source: ObjectId, id: ObjectId, cha
     // The World intervals are kept only where something can make a World (`world::sync`): one that does is marked so
     // (`StaticDef::makes_world`).
     debug_assert!(st.makes_world || !chars.supertypes.world || world, "{}: a static ability that makes a World is marked makes_world()", st.text);
+    // What it can't have (CR 113.11) `apply_raw` takes, now and after whatever applies later.
+    if st.cant_have.0 != 0 {
+        chars.cant_have = Keywords(chars.cant_have.0 | st.cant_have.for_effect().0);
+    }
 }
 
 /// Every static ability `source`'s card lists (`CardDef::statics`): those of the definition it has, then, for a merged
@@ -2352,10 +2416,12 @@ struct Parts {
     n: u32,
     guarded: bool,
     off: bool,
+    /// Whether it is a keyword counter's (`keyword_counter`), which applies to what the counter is on wherever that is.
+    counter: bool,
 }
 
 impl Parts {
-    const ONE: Parts = Parts { at: 0, n: 1, guarded: false, off: false };
+    const COUNTER: Parts = Parts { at: 0, n: 1, guarded: false, off: false, counter: true };
 }
 
 /// Whether `b` is a part of the effect `a` is a part of: made with its timestamp (CR 613.7b), by the same source, on the
@@ -2609,7 +2675,7 @@ fn layers_with_entries(cx: &Ctx) -> u16 {
     if let Some((id, _)) = state.judged_as.get().filter(|&(id, _)| !state.obj(id).zone.is(ZoneKind::Stack)) {
         note(id);
     }
-    if counters {
+    if counters || counters_off_the_battlefield(state).next().is_some() {
         mask |= bit(Layer::Ability);
     }
     if !bestowed.is_empty() {
@@ -2688,7 +2754,7 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
             }
             None => {
                 let at = u32::try_from(i).unwrap_or(u32::MAX);
-                let parts = Parts { at, n: 1, guarded: guarded(&e.kind), off: given_off_the_battlefield(&e.kind) };
+                let parts = Parts { at, n: 1, guarded: guarded(&e.kind), off: given_off_the_battlefield(&e.kind), counter: false };
                 entries.push(GEntry { kind: GKind::Effect(*e, parts), timestamp: e.timestamp, seq: 2 });
             }
         }
@@ -2713,18 +2779,20 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
     // timestamp order with the effects there, so "loses all abilities" takes it from counters put on before it and not from
     // those put on after.
     if layer == Layer::Ability {
+        let mut counter = |id: ObjectId, kind: CounterKind| {
+            for e in keyword_counter(cards, state, id, kind) {
+                entries.push(GEntry { kind: GKind::Effect(e, Parts::COUNTER), timestamp: e.timestamp, seq: 2 });
+            }
+        };
         for zone in [Zone::BATTLEFIELD, Zone::PHASED_OUT] {
             for &id in state.zone(zone) {
                 let obj = state.obj(id);
                 if obj.became.is_none() && obj.has_counters() {
-                    let mut fx = Vec::new();
-                    keyword_counters(cards, state, id, obj, &mut fx);
-                    for e in fx {
-                        entries.push(GEntry { kind: GKind::Effect(e, Parts::ONE), timestamp: e.timestamp, seq: 2 });
-                    }
+                    CounterKind::KEYWORDS.into_iter().filter(|&kind| obj.counters(kind) > 0).for_each(|kind| counter(id, kind));
                 }
             }
         }
+        counters_off_the_battlefield(state).for_each(|s| counter(s.object, s.kind));
     }
     // The static abilities effects have granted objects that they still have once layer 6 is done, each with its timestamp
     // (CR 613.7a), applying to the object alone.
@@ -2829,6 +2897,7 @@ fn applies(view: &View, o: &ObjCtx, entry: &GEntry, snap: &Snap) -> bool {
                 && ability.is_none_or(|a| view.chars(holder).abilities.contains(&Some(a)))
                 && (st.affects)(&view.as_given(by, ability, words), holder, id, &snap.chars)
         }
+        GKind::Effect(e, parts) if parts.counter => e.affected == id && o.has_counters,
         // One part alone: where its zone and the object admit it (`part_applies`).
         GKind::Effect(e, parts) if parts.n <= 1 => {
             e.affected == id
@@ -2917,9 +2986,10 @@ fn strippers_present(cards: &CardTable, state: &GameState) -> bool {
 fn apply_raw(view: &View, layer: Layer, o: &ObjCtx, entry: &GEntry, chars: &mut Chars) {
     if layer != Layer::Type {
         apply_written(view, layer, o, entry, chars);
-        // Nothing gives it what an effect says it can't have (CR 113.11).
-        if layer == Layer::Ability && o.cant_have.0 != 0 {
-            lose_keywords(view.cards, o.cant_have, chars);
+        // Nothing gives it what an effect says it can't have (CR 113.11), a resolved one or a static ability's.
+        let banned = Keywords(o.cant_have.0 | chars.cant_have.0);
+        if layer == Layer::Ability && banned.0 != 0 {
+            lose_keywords(view.cards, banned, chars);
         }
         return;
     }
@@ -3503,7 +3573,7 @@ enum Field {
     Plain(u64),
 }
 
-fn fields(c: &Chars) -> [(&'static str, Field); 25] {
+fn fields(c: &Chars) -> [(&'static str, Field); 26] {
     use std::hash::{Hash, Hasher};
     let plain = |v: &dyn Fn(&mut std::collections::hash_map::DefaultHasher)| {
         let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -3523,15 +3593,16 @@ fn fields(c: &Chars) -> [(&'static str, Field); 25] {
         ("colors", bits(c.colors.0.into())),
         ("power", Field::Number(c.power)),
         ("toughness", Field::Number(c.toughness)),
-        ("keywords", Field::Bits(vec![c.keywords.0 as u64, (c.keywords.0 >> 64) as u64])),
+        ("keywords", Field::Bits([c.keywords, c.cant_have].iter().flat_map(|k| [k.0 as u64, (k.0 >> 64) as u64]).collect())),
         ("protection", bits(c.protection.0.into())),
         // Each instance adds bits, and a moment that stands if it is the first (`SparedProtection`).
         ("protection sparing Auras", Field::Bits(c.protection_spared.bits())),
         ("protection sparing what is attached", Field::Greatest(c.protection_spared.moments())),
         ("protection from types", bits(c.protection_types.0.into())),
-        ("protection from subtypes", Field::Bits(c.protection_subtypes.0.to_vec())),
-        ("protection from creatures without", Field::Bits(c.protection_creatures_without.0.to_vec())),
-        ("protection from mana values", bits(c.protection_mana_values.bits())),
+        ("protection from subtypes", Field::Bits(c.rare_protections().subtypes.0.to_vec())),
+        ("protection from creatures without", Field::Bits(c.rare_protections().creatures_without.0.to_vec())),
+        ("protection from creatures of", Field::Bits(c.rare_protections().creatures_of.0.to_vec())),
+        ("protection from mana values", bits(c.rare_protections().mana_values.bits())),
         // The card name (CR 702.16a) as a hash.
         ("protection from players, snow, corruption, Ring-bearers and a name", Field::Bits(vec![u64::from(c.protection_players) | u64::from(c.protection_snow) << 8 | u64::from(c.protection_corrupted) << 9 | u64::from(c.protection_ring_bearers) << 10, name_bits(c.protection_name)])),
         ("hexproof from", bits(c.hexproof_from.0.into())),
@@ -3540,10 +3611,9 @@ fn fields(c: &Chars) -> [(&'static str, Field); 25] {
         (
             "protections",
             bits(
-                u64::from(c.protection_colorless)
-                    | u64::from(c.protection_colored_spells) << 1
+                u64::from(c.protection_colored_spells) << 1
                     | u64::from(c.protection_everything) << 2
-                    | u64::from(c.protection_multicolored) << 3
+                    | u64::from(c.protection_color_counts.0) << 8
                     | u64::from(c.protection_spells) << 4
                     | u64::from(c.protection_cast_this_turn) << 5
                     | u64::from(c.protection_spell_types.0) << 16,
@@ -3687,9 +3757,10 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protect_sparing(ColorSet::NONE, TypeSet::of(&[CardType::Enchantment]), Spares::Auras));
     vary(&|c| c.protect_sparing(ColorSet::of(Color::Green), TypeSet::NONE, Spares::Already { since: 7, controller: PlayerId(1) }));
     vary(&|c| c.protection_types = TypeSet::of(&[CardType::Creature]));
-    vary(&|c| c.protection_subtypes = SubtypeSet::of(&[Subtype::Demon]));
-    vary(&|c| c.protection_creatures_without = SubtypeSet::of(&[Subtype::Demon]));
-    vary(&|c| c.protection_mana_values = ManaValueSet::at_least(3));
+    vary(&|c| c.protect_rarely(|rare| rare.subtypes = SubtypeSet::of(&[Subtype::Demon])));
+    vary(&|c| c.protect_rarely(|rare| rare.creatures_without = SubtypeSet::of(&[Subtype::Demon])));
+    vary(&|c| c.protect_rarely(|rare| rare.creatures_of = SubtypeSet::of(&[Subtype::Demon])));
+    vary(&|c| c.protect_rarely(|rare| rare.mana_values = ManaValueSet::at_least(3)));
     vary(&|c| c.protection_name = Some("Another Name"));
     vary(&|c| c.protection_players = 0b10);
     vary(&|c| c.hexproof_from = HexproofFrom(1));
@@ -3703,10 +3774,11 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     // name
     vary(&|c| c.name = "Another Name");
     // the other protections and attack requirement
-    vary(&|c| c.protection_colorless = !c.protection_colorless);
+    vary(&|c| c.protection_color_counts.0 ^= ColorCounts::COLORLESS.0);
+    vary(&|c| c.protection_color_counts.0 ^= ColorCounts::MONOCOLORED.0);
     vary(&|c| c.protection_colored_spells = !c.protection_colored_spells);
     vary(&|c| c.protection_spell_types = TypeSet::of(&[CardType::Instant]));
-    vary(&|c| c.protection_multicolored = !c.protection_multicolored);
+    vary(&|c| c.protection_color_counts.0 ^= ColorCounts::MULTICOLORED.0);
     vary(&|c| c.protection_snow = true);
     vary(&|c| c.protection_corrupted = true);
     vary(&|c| c.protection_ring_bearers = true);
@@ -3719,6 +3791,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     // losses
     vary(&|c| c.lost_all = !c.lost_all);
     vary(&|c| c.text_lost = !c.text_lost);
+    vary(&|c| c.cant_have = Keywords::of(&[Keyword::Flying]));
     // the rest
     vary(&|c| c.spell = !c.spell);
     vary(&|c| c.corrupted = !c.corrupted);
@@ -4351,14 +4424,14 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         EffectKind::SetColors(_) | EffectKind::AddColors(_) => Layer::Color,
         EffectKind::LoseAllAbilities
         | EffectKind::Protection(_)
-        | EffectKind::ProtectionFromColorless
+        | EffectKind::ProtectionFromColorCounts(_)
         | EffectKind::ProtectionFromTypes(_)
         | EffectKind::ProtectionFromSubtype(_)
         | EffectKind::ProtectionFromCreaturesWithout(_)
+        | EffectKind::ProtectionFromCreaturesOf(_)
         | EffectKind::ProtectionFromManaValues(_)
         | EffectKind::ProtectionFromColoredSpells
         | EffectKind::ProtectionFromSpellTypes(_)
-        | EffectKind::ProtectionFromMulticolored
         | EffectKind::ProtectionFromSnow
         | EffectKind::ProtectionFromCorrupted
         | EffectKind::ProtectionFromRingBearers
@@ -4558,14 +4631,14 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             // CR 613.1f: every kind of ability goes, at this effect's timestamp: what is granted after it is kept.
             (Layer::Ability, EffectKind::LoseAllAbilities) => chars.lose_all_abilities(),
             (Layer::Ability, EffectKind::Protection(colors)) => chars.protection = ColorSet(chars.protection.0 | colors.0),
-            (Layer::Ability, EffectKind::ProtectionFromColorless) => chars.protection_colorless = true,
+            (Layer::Ability, EffectKind::ProtectionFromColorCounts(counts)) => chars.protection_color_counts = chars.protection_color_counts.union(counts),
             (Layer::Ability, EffectKind::ProtectionFromTypes(types)) => chars.protection_types = TypeSet(chars.protection_types.0 | types.0),
-            (Layer::Ability, EffectKind::ProtectionFromSubtype(t)) => chars.protection_subtypes = chars.protection_subtypes.with(t),
-            (Layer::Ability, EffectKind::ProtectionFromCreaturesWithout(t)) => chars.protection_creatures_without = chars.protection_creatures_without.with(t),
+            (Layer::Ability, EffectKind::ProtectionFromSubtype(t)) => chars.protect_rarely(|rare| rare.subtypes = rare.subtypes.with(t)),
+            (Layer::Ability, EffectKind::ProtectionFromCreaturesWithout(t)) => chars.protect_rarely(|rare| rare.creatures_without = rare.creatures_without.with(t)),
+            (Layer::Ability, EffectKind::ProtectionFromCreaturesOf(t)) => chars.protect_rarely(|rare| rare.creatures_of = rare.creatures_of.with(t)),
             (Layer::Ability, EffectKind::ProtectionFromManaValues(values)) => chars.protect_from_mana_values(values),
             (Layer::Ability, EffectKind::ProtectionFromColoredSpells) => chars.protection_colored_spells = true,
             (Layer::Ability, EffectKind::ProtectionFromSpellTypes(types)) => chars.protection_spell_types = TypeSet(chars.protection_spell_types.0 | types.0),
-            (Layer::Ability, EffectKind::ProtectionFromMulticolored) => chars.protection_multicolored = true,
             (Layer::Ability, EffectKind::ProtectionFromSnow) => chars.protection_snow = true,
             (Layer::Ability, EffectKind::ProtectionFromCorrupted) => chars.protection_corrupted = true,
             (Layer::Ability, EffectKind::ProtectionFromRingBearers) => chars.protection_ring_bearers = true,
@@ -4896,7 +4969,7 @@ pub fn targeting_readers(cards: &'static CardTable, state: &GameState, log: &[Re
 /// protection from mana values (CR 702.16a) is on the battlefield. The X announced for a spell with {X} in its mana cost is then
 /// part of what makes a target legal (CR 202.3e, 601.2b-c). No `TargetingRuleKind::Forbid` reads a mana value.
 pub fn targeting_reads_mana_value(cards: &CardTable, state: &GameState, log: &[Record]) -> bool {
-    let reads = |c: &Chars| !c.protection_mana_values.is_empty();
+    let reads = |c: &Chars| !c.rare_protections().mana_values.is_empty();
     state.battlefield().iter().any(|&id| reads(&chars(cards, state, log, id)))
         || state.battlefield().iter().any(|&id| gives_players_abilities(cards, state, id))
             && state.seats().any(|p| player_static_protection(cards, state, log, p).is_some_and(|given| reads(&given)))
@@ -5369,17 +5442,14 @@ mod tests {
             keywords: Keywords::NONE,
             protection: ColorSet::NONE,
             protection_spared: SparedProtection::NONE,
-            protection_colorless: false,
+            protection_color_counts: ColorCounts::NONE,
             protection_players: 0,
             protection_types: TypeSet::NONE,
-            protection_subtypes: SubtypeSet::NONE,
-            protection_creatures_without: SubtypeSet::NONE,
-            protection_mana_values: ManaValueSet::NONE,
+            protection_rare: RareKey::NONE,
             protection_name: None,
             spell: false,
             protection_colored_spells: false,
             protection_spell_types: TypeSet::NONE,
-            protection_multicolored: false,
             protection_snow: false,
             corrupted: false,
             protection_corrupted: false,
@@ -5396,6 +5466,7 @@ mod tests {
             name_and_cost: NameAndCost::PRINTED,
             lost_all: false,
             text_lost: false,
+            cant_have: Keywords::NONE,
         };
         let grant = |t| effect(t, EffectKind::AddAbility(ability));
         let strip = |t| effect(t, EffectKind::LoseAllAbilities);
@@ -6480,6 +6551,44 @@ mod tests {
         // An in-addition exception keeps the original changeling instead of excluding it.
         state.update_obj(ids[2], |o| o.copy = Some(Copiable::of(cards.id_of(&IDOL)).with_subtype(Subtype::Rogue)));
         assert!(chars(&cards, &state, &[], ids[2]).has(Keyword::Changeling));
+    }
+
+    /// CR 702.114a, 604.3, 707.9d: devoid makes its card colorless, and is an ability of it: a loss of all abilities takes it and leaves
+    /// the object colorless (layer 5 before 6), a copy whose colors an exception says doesn't have it, and a merged permanent has a lower
+    /// component's (CR 702.140e). A card its own text makes colorless has no devoid.
+    #[test]
+    fn devoid_is_an_ability_and_not_a_lack_of_colors() {
+        static DRONE: CardDef = CardDef { name: "Devoid Test Drone", oracle: true, cost: mana("{1}{G}"), types: TypeSet::of(&[CardType::Creature]), devoid: true, ..CardDef::BLANK };
+        static COLORLESS: CardDef = CardDef { name: "Devoid Test Colorless", colors: Some(ColorSet::NONE), devoid: false, ..DRONE };
+        static BLUE: CardDef = CardDef { name: "Devoid Test Blue", cost: mana("{U}"), devoid: false, ..DRONE };
+        let cards = CardTable::new([&DRONE, &COLORLESS, &BLUE]);
+        let (mut state, ids) = battlefield(&cards, &[DRONE.name, COLORLESS.name, DRONE.name, BLUE.name]);
+        let seen = |state: &GameState, id| {
+            let c = chars(&cards, state, &[], id);
+            (c.colors, c.has(Keyword::Devoid))
+        };
+        assert_eq!(seen(&state, ids[0]), (ColorSet::NONE, true));
+        assert_eq!(seen(&state, ids[1]), (ColorSet::NONE, false));
+        state.effect_push(ContinuousEffect { source: ids[2], controller: PlayerId(0), affected: ids[2], timestamp: 100, kind: EffectKind::LoseAllAbilities, duration: Duration::Indefinite, words: Words::NONE });
+        assert_eq!(seen(&state, ids[2]), (ColorSet::NONE, false));
+        let drone = Copiable::of(cards.id_of(&DRONE));
+        let (red, green) = (ColorSet::of(Color::Red), ColorSet::of(Color::Green));
+        for (values, expected) in [
+            (drone, (ColorSet::NONE, true)),
+            (drone.colored(red), (red, false)),
+            (drone.with_color(Color::Red), (green.with(Color::Red), false)),
+            (drone.uncopied_color(), (ColorSet::of(Color::Blue), false)),
+            (drone.costless(), (ColorSet::NONE, true)),
+        ] {
+            state.update_obj(ids[3], |o| o.copy = Some(values));
+            assert_eq!(seen(&state, ids[3]), expected, "{values:?}");
+        }
+        let merged = state.merged_sources_push(&[drone]);
+        let pile = Copiable { merged, ..Copiable::of(cards.id_of(&BLUE)) };
+        for (values, expected) in [(pile, (ColorSet::NONE, true)), (pile.colored(red), (red, false))] {
+            state.update_obj(ids[3], |o| o.copy = Some(values));
+            assert_eq!(seen(&state, ids[3]), expected, "{values:?}");
+        }
     }
 
     /// CR 205.1a: "an object with either the instant or sorcery card type retains that type", and its spell type with it.

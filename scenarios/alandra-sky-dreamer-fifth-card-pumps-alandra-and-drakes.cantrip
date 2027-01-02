@@ -1,0 +1,52 @@
+# The same turn 3 continued: a second Divination draws the fourth and fifth cards of the turn. The fifth card triggers "Alandra and Drakes you control
+# each get +X/+X until end of turn", X being the four cards in hand as the trigger resolves (CR 121.2, 608.2h). Alandra goes from 2/4 to 6/8, and the
+# Drake from the second-card trigger from 2/2 to 6/6 (CR 611.2a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Alandra, Sky Dreamer
+Island
+Divination
+Black Lotus
+Divination
+Plains x40
+
+[Bot2 Deck]
+Island x47
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alandra, Sky Dreamer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Alandra, Sky Dreamer.Power = 6
+Bot1.Battlefield.Alandra, Sky Dreamer.Toughness = 8
+Bot1.Battlefield.Drake Token.Power = 6
+Bot1.Battlefield.Drake Token.Toughness = 6
+Bot1.Hand.Count = 4

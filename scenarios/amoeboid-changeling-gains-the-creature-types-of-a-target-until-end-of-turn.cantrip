@@ -1,0 +1,42 @@
+# Amoeboid Changeling's other {T} ability, the one that gives a target every creature type until end of turn (CR 613.1d): on turn 5 it is
+# activated on Bot2's Llanowar Elves, whose creature types are then not just Druid and Elf. The Elves are back to Elf Druid on Bot2's
+# turn 6 because the effect ended in the cleanup step (CR 514.2).
+
+[Bot1 Deck]
+Island
+Memnite
+Amoeboid Changeling
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Amoeboid Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Amoeboid Changeling.Activate(Bot2.Battlefield.Llanowar Elves; Ability: gains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Amoeboid Changeling.Tapped = true
+? Bot2.Battlefield.Llanowar Elves.Subtypes != Druid; Elf
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Subtypes = Druid; Elf
+? Bot1.Battlefield.Amoeboid Changeling.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Subtypes = Druid; Elf
+Bot2.Battlefield.Llanowar Elves.Power = 1

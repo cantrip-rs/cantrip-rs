@@ -1,0 +1,63 @@
+# Diplomatic Immunity: shroud applies only on the battlefield, so it can be countered on the stack (the ruling); once it resolves neither the creature nor
+# the Aura can be targeted, by its controller either (CR 702.18a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Diplomatic Immunity
+Diplomatic Immunity
+Memnite
+Island
+Unsummon
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Diplomatic Immunity.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Diplomatic Immunity)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Diplomatic Immunity
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Diplomatic Immunity.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Diplomatic Immunity)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Shroud
+Bot1.Battlefield.Diplomatic Immunity.Keywords = Shroud
+Bot1.Battlefield.Mox Ruby = (absent)
+Bot2.Battlefield.Memnite = (absent)

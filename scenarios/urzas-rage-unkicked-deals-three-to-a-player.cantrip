@@ -1,0 +1,26 @@
+# Urza's Rage (instant, {2}{R}; kicker {8}{R}): "deals 3 damage to any target." Bot1 taps Black Lotus for three red mana and
+# targets Bot2 with the unkicked spell: Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Black Lotus
+Urza's Rage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Urza's Rage.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Life = 17
+? Bot1.Graveyard = Urza's Rage; Black Lotus
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Urza's Rage; Black Lotus

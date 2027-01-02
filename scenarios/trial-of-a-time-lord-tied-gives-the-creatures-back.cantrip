@@ -1,0 +1,60 @@
+# One vote for guilty and one for innocent: guilty didn't get more, so as the Saga is sacrificed Bot2's creatures come back (CR 610.3; its ruling). Chapter III can't exile a token.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Trial of a Time Lord
+Island x25
+
+[Bot2 Deck]
+Grizzly Bears
+Memnite
+Ornithopter
+Mox Jet
+Mox Ruby
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Trial of a Time Lord.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Target(Bot2.Battlefield.Goblin Token#1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears; Memnite
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears; Memnite; Ornithopter
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Guilty)
+Bot2.Modes(Innocent)
+
+[Expect]
+Exile =
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false

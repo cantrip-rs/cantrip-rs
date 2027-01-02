@@ -1,0 +1,8 @@
+{
+  "name": "Savage Gorilla",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Ape",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{U}{B}, {T}, Sacrifice this creature: Target creature gets -3/-3 until end of turn. Draw a card."
+}

@@ -1,0 +1,56 @@
+# Mobilized District is a Citizen when Artificial Evolution changes "Citizen" in its text to "Goblin". Activated again, it is a Goblin as well as
+# a Citizen: "it's still a land" keeps the subtypes it had (CR 205.1b).
+
+[Variant]
+Bot1: hand 11; maximum 20
+
+[Bot1 Deck]
+Mobilized District
+Gleemox x9
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mobilized District.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mobilized District.Activate(Ability: 3/3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mobilized District.Subtypes = Citizen
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Mobilized District)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Citizen)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Mobilized District.Subtypes = Citizen
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mobilized District.Activate(Ability: 3/3)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Battlefield.Mobilized District.Types = Land; Creature
+? Bot1.Battlefield.Mobilized District.Subtypes = Citizen; Goblin
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Mobilized District.Types = Land; Creature
+Bot1.Battlefield.Mobilized District.Subtypes = Citizen; Goblin

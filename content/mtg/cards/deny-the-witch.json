@@ -1,0 +1,6 @@
+{
+  "name": "Deny the Witch",
+  "manaCost": "{1}{W}{U}{B}",
+  "type": "Instant",
+  "oracleText": "Counter target spell, activated ability, or triggered ability. Its controller loses life equal to the number of creatures you control."
+}

@@ -1,0 +1,36 @@
+# Bot1 can't cast Memnite, an artifact creature spell, though a Mox, no creature spell, is cast; Bot2 casts its Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Grid Monitor
+Black Lotus
+Memnite
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Grid Monitor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Grid Monitor.Power = 4
+Bot1.Battlefield.Grid Monitor.Toughness = 6
+Bot1.Battlefield.Grid Monitor.Types = Artifact; Creature
+Bot1.Battlefield.Mox Ruby.Types = Artifact
+Bot1.Hand = Island; Island; Memnite
+Bot2.Battlefield.Memnite.Power = 1

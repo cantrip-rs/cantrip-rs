@@ -1,0 +1,67 @@
+# Waker of the Wilds with X 1 puts one +1/+1 counter on the Forest Bot1 played this turn and makes it a 1/1 Elemental with haste,
+# so that Forest attacks on turn five for 1 (Bot2 goes from 20 to 19). Before that, a land Bot2 controls and Waker itself are refused
+# as targets. The cost {1}{G}{G} is paid with Mox Emerald, one Forest and a second Forest, and the pool is empty afterwards.
+
+[Bot1 Deck]
+Waker of the Wilds
+Black Lotus
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Waker of the Wilds.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Waker of the Wilds.Activate(X: 1; Bot2.Battlefield.Island)
+! Bot1.Battlefield.Waker of the Wilds.Activate(X: 1; Bot1.Battlefield.Waker of the Wilds)
+Bot1.Battlefield.Waker of the Wilds.Activate(X: 1; Bot1.Battlefield.Forest#3)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest#3.Power = 1
+? Bot1.Battlefield.Forest#3.Toughness = 1
+? Bot1.Battlefield.Forest#3.Keywords = Haste
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Forest#3 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Forest#3.Power = 1
+Bot1.Battlefield.Forest#3.Toughness = 1
+Bot1.Battlefield.Forest#3.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Forest#3.Types = Land; Creature
+Bot1.Battlefield.Forest#3.Subtypes = Elemental; Forest
+Bot1.Battlefield.Forest#1.Types = Land

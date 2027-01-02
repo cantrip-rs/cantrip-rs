@@ -1,0 +1,43 @@
+# Leadership Vacuum on its caster, whose commander is in the command zone: a legendary creature that is no commander stays, and Bot1 draws a
+# card.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 6; maximum 20
+
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Gleemox x4
+Isamaru, Hound of Konda
+Leadership Vacuum
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Leadership Vacuum.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Isamaru, Hound of Konda
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Leadership Vacuum
+Bot1.Command = Raging Goblin

@@ -1,0 +1,6 @@
+{
+  "name": "Fight as One",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Choose one or both —\n• Target Human creature you control gets +1/+1 and gains indestructible until end of turn.\n• Target non-Human creature you control gets +1/+1 and gains indestructible until end of turn."
+}

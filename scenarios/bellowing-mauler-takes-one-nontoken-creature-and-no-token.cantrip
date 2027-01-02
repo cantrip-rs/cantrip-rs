@@ -1,0 +1,45 @@
+# Bellowing Mauler: Bot1 chooses to sacrifice "a nontoken creature of their choice". A Goblin token cannot be chosen; Ornithopter can, and it is
+# the only creature Bot1 gives up. Bot2 has no creature and loses 4.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Mox Pearl
+Ornithopter
+Memnite
+Dragon Fodder
+Bellowing Mauler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bellowing Mauler.Cast
+[T1 Bot1.End]
+Bot1.Accept
+! Bot1.Choose(Goblin Token#1)
+Bot1.Choose(Ornithopter)
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 16
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Bellowing Mauler.Power = 4

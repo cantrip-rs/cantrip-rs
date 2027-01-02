@@ -1,0 +1,11 @@
+{
+  "name": "Bounty Agent",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\n{T}, Sacrifice this creature: Destroy target legendary permanent that's an artifact, creature, or enchantment.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

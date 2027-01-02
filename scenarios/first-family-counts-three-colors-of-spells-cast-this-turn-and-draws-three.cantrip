@@ -1,0 +1,40 @@
+# First Family: X is the number of colors among permanents you control and spells you've cast this turn. Bot1 controls only
+# colorless permanents (Moxen, Forest, Black Lotus is sacrificed), and casts Lightning Bolt (red) then First Family (green
+# and blue): X = 3. Bot1 draws 3 and gains 3 (20 -> 23); Bolt deals 3 to Bot2 (20 -> 17). Hand 3, library 13 -> 10.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Forest
+Black Lotus
+Lightning Bolt
+First Family
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.First Family.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 10

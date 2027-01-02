@@ -18,7 +18,7 @@ use crate::cast::cost::granted_way_cost;
 use crate::cast::payable::offer_begun;
 use crate::layers::{self, live};
 use crate::permissions::{
-    Allows, alternatives_for, cast_barred, cast_only_if_met, each_play_rule_named, exile_casts_of, Given, grant_acquired,
+    Allows, alternatives_for, Asks, cast_barred, cast_only_if_met, each_play_rule_named, exile_casts_of, Given, grant_acquired,
     granted_ways_of, graveyard_play, hand_play, judging_cast, library_top_play, named_alternative, named_exile_cast, named_way, own_zone_casts,
     pays_for_flash, permissions_for, play_rule_asker, play_rule_at, Speed, spell_alternatives_of,
 };
@@ -64,9 +64,10 @@ impl Route {
     pub(super) const RULES: Route = Route { by: None, kind: RouteKind::Permission, terms: PlayGrant::CAST, additional: &Cost::NONE, allows: Allows::Any };
 
     const fn permission(by: Option<Grant>, terms: PlayGrant) -> Route {
-        let allows = match terms.spells {
-            SpellsAllowed::Any => Allows::Any,
-            some => Allows::Spells(some),
+        let allows = match (terms.spells, by) {
+            (SpellsAllowed::Any, _) => Allows::Any,
+            (SpellsAllowed::OneOfEachCardType, Some(by)) => Allows::OnePerCardType(by),
+            (some, _) => Allows::Spells(some),
         };
         Route { by, terms, allows, ..Route::RULES }
     }
@@ -78,7 +79,7 @@ impl Route {
     fn exile_cast(c: &Given<ExileCast>) -> Route {
         Route {
             by: Some(c.grant),
-            terms: PlayGrant { any_type: c.what.any_type, any_color: c.what.any_color, life_for_mana_value: c.what.life_for_mana_value, instead: c.what.instead, ..PlayGrant::CAST },
+            terms: PlayGrant { any_type: c.what.any_type, any_color: c.what.any_color, snow_as_any_color: c.what.snow_as_any_color, life_for_mana_value: c.what.life_for_mana_value, instead: c.what.instead, ..PlayGrant::CAST },
             additional: &c.what.additional,
             allows: Allows::Exile(c.asker(), c.what),
             ..Route::RULES
@@ -98,9 +99,11 @@ impl Route {
     }
 
     /// A way a permanent gives that is a permission to cast cards from a graveyard (Lurrus of the Dream-Den) or from outside
-    /// the game (The Holodeck, CR 400.11b), for the face's mana cost and what the way adds (CR 118.8).
+    /// the game (The Holodeck, CR 400.11b), for the face's mana cost and what the way adds (CR 118.8), with mana as though of any
+    /// color where it says so (CR 609.4b).
     fn granted(way: &Given<GrantedWay>) -> Route {
-        Route { by: Some(way.grant), additional: &way.what.additional, allows: Allows::Way(*way, way.what), ..Route::RULES }
+        let terms = PlayGrant { any_color: way.what.any_color, ..PlayGrant::CAST };
+        Route { by: Some(way.grant), terms, additional: &way.what.additional, allows: Allows::Way(*way, way.what), ..Route::RULES }
     }
 
     /// A rule that lets `player` cast spells from the top of their library (CR 601.3), named by `g`: for life rather than its mana
@@ -122,7 +125,7 @@ impl Route {
     pub(super) fn choice(&self) -> &'static [ExtraCost] {
         match self.allows {
             Allows::Way(_, way) => way.additional_choice,
-            Allows::Any | Allows::Spells(_) | Allows::Exile(..) | Allows::Top(..) => &[],
+            Allows::Any | Allows::Spells(_) | Allows::OnePerCardType(_) | Allows::Exile(..) | Allows::Top(..) => &[],
         }
     }
 
@@ -241,8 +244,14 @@ impl<'a> Ways<'a> {
         self.exile_casts.get_or_init(|| exile_casts_of(self.cx.cards(), self.cx.s(), &self.cx.g.log))
     }
 
+    /// The alternative costs other objects give (CR 118.9), but those that may be paid once each turn and have been this turn
+    /// (`SpellAlternative::once_each_turn`): asked of the history once, whatever the spell, and only where there is such a cost.
     fn all_alternatives(&self) -> &[Given<SpellAlternative>] {
-        self.alternatives.get_or_init(|| spell_alternatives_of(self.cx.cards(), self.cx.s(), &self.cx.g.log))
+        self.alternatives.get_or_init(|| {
+            let mut all = spell_alternatives_of(self.cx.cards(), self.cx.s(), &self.cx.g.log);
+            all.retain(|a| !a.what.once_each_turn || !permission_used_this_turn(self.cx, &a.asker()));
+            all
+        })
     }
 
     /// The alternative costs other objects give (CR 118.9) that apply to `card` cast as `face`, its way `way` (`whole`: the
@@ -256,9 +265,9 @@ impl<'a> Ways<'a> {
             When::Priority { .. } => spell_chars(self.cx, card, (!whole).then(|| self.cx.card_id(face))),
             When::Resolution { .. } => self.spells.iter().find(|&&(w, _)| w == way).and_then(|&(_, chars)| chars),
         };
-        let mut applying = alternatives_for(self.cx, self.cx.cards(), all, self.player, card, face, whole, spell);
+        let mut applying = alternatives_for(self.cx, self.cx.cards(), all, self.player, card, face, whole, spell, Asks::Cost);
         // A cost that is the mana cost of a card that has none can't be paid (CR 118.6).
-        applying.retain(|a| (face.has_cost || !matches!(a.what.cost, InsteadOfManaCost::ItsManaCost)) && self.keeps_x(face, a.what.cost.cost_for(face.cost).mana.x));
+        applying.retain(|a| (face.has_cost || !matches!(a.what.cost, InsteadOfManaCost::ItsManaCost(_))) && self.keeps_x(face, a.what.cost.cost_for(face.cost).mana.x));
         applying
     }
 
@@ -1009,14 +1018,18 @@ impl Way {
         } else {
             0
         };
+        // The undaunted it gives the spell (CR 702.125a-b).
+        let undaunted = if route.terms.undaunted { q.state().opponents(player).count() as u32 } else { 0 };
         let terms = CastTerms {
             instead,
             less: less.unwrap_or(0),
             any_type: route.terms.any_type,
             any_color: route.terms.any_color,
             colorless_as_any_color: route.terms.colorless_as_any_color,
+            snow_as_any_color: route.terms.snow_as_any_color,
             more: u32::from(route.terms.more),
-            reduced: u32::from(route.terms.less) + affinity,
+            reduced: u32::from(route.terms.less) + affinity + undaunted,
+            cost_change: route.terms.cost_change,
             // A flashback a permission gives (Snapcaster Mage, CR 702.34a).
             flashback: route.terms.flashback,
             // A harmonize a permission gives (Songcrafter Mage, CR 702.180a).
@@ -1337,18 +1350,37 @@ fn way_open_during_resolution(w: &WayDef, zone: Zone, player: PlayerId) -> bool 
 }
 
 /// What a choice among the costs of `card` cast `way` as an effect resolves names it by (`Way::cost_label`).
-pub(super) fn cost_label(cx: &Cx, card: ObjectId, player: PlayerId, way: &Way) -> Label {
+fn cost_label(cx: &Cx, card: ObjectId, player: PlayerId, way: &Way) -> Label {
     let printed = cx.cards().current(cx.s().obj(card));
     let face = cx.card_id(way.face);
     way.cost_label(printed, cx.card(cx.s().obj(card).card), |given| granted_way_cost(cx, given, card, face, way.face_index, player))
 }
 
+/// What a choice among the costs `ways` pays names each by: where two permanents give the same one (`SpellAlternative::each_giver_apart`,
+/// a way two permanents give), each with the permanent that gives it, so the caster knows whose they use.
+pub(super) fn cost_labels(cx: &Cx, card: ObjectId, player: PlayerId, ways: &[&Way]) -> Vec<Label> {
+    let labels: Vec<Label> = ways.iter().map(|way| cost_label(cx, card, player, way)).collect();
+    let alike = |label: &Label| labels.iter().filter(|other| *other == label).count() > 1;
+    let giver = |way: &Way| way.paid_by.as_ref().map(|a| a.source).or(match &way.by {
+        By::Way(given) => Some(given.source),
+        By::Route(_) => None,
+    });
+    labels
+        .iter()
+        .zip(ways)
+        .map(|(label, way)| match giver(way) {
+            Some(by) if alike(label) => Label::GivenBy(by, Box::new(label.clone())),
+            _ => label.clone(),
+        })
+        .collect()
+}
+
 /// The labels of the costs the caster of `card` cast as the face `face_index` names as an effect resolves for its own costs is
 /// offered to pay.
 #[cfg(test)]
-pub(crate) fn cost_labels(cx: &mut Cx, card: ObjectId, player: PlayerId, face_index: u8) -> Vec<Label> {
+pub(crate) fn face_cost_labels(cx: &mut Cx, card: ObjectId, player: PlayerId, face_index: u8) -> Vec<Label> {
     let (_, ways) = resolution_ways(cx, card, player, &CastTerms::default());
-    ways.iter().filter(|way| way.face_index == face_index).map(|way| cost_label(cx, card, player, way)).collect()
+    cost_labels(cx, card, player, &ways.iter().filter(|way| way.face_index == face_index).collect::<Vec<_>>())
 }
 
 /// Whether a cast by `terms` is made for the card's own costs (CR 601.2b, 118.9a): neither without paying its mana cost nor for
@@ -1472,7 +1504,7 @@ pub(crate) mod tests {
     pub(crate) static EXILER: CardDef = CardDef {
         name: "Alternative Test Exiler",
         types: TypeSet::of(&[CardType::Enchantment]),
-        exile_casts: &[ExileCast { text: "Cast from exile", from: ZoneKind::Exile, allows: any_card, additional: Cost::NONE, any_type: false, any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],
+        exile_casts: &[ExileCast { text: "Cast from exile", from: ZoneKind::Exile, allows: any_card, additional: Cost::NONE, any_type: false, any_color: false, snow_as_any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],
         ..CardDef::BLANK
     };
     /// "You may cast spells from the top of your library" (CR 601.3).
@@ -1717,6 +1749,20 @@ pub(crate) mod tests {
             let option = ActionOption { granted_by: grant, ..ActionOption::on(ActionKind::CastSpell, ids[0], 0) };
             let said = crate::advice::cast_total(&crate::advice::Advice::new(&game), ME, &option).map(|(_, total, _)| total);
             assert_eq!(said, total.map(mana), "{artifacts} artifacts, {{{less}}} less");
+        }
+    }
+
+    /// CR 702.125a, 601.2f: a permission that gives the spell cast by it undaunted takes {1} off for the one opponent, beside the generic
+    /// mana it takes off itself.
+    #[test]
+    fn the_undaunted_a_permission_gives_counts_its_players_opponents() {
+        for (undaunted, less, total) in [(false, 1, "{5}{R}{R}"), (true, 0, "{5}{R}{R}"), (true, 2, "{3}{R}{R}")] {
+            let (mut game, ids) = table(&[(&DRAGON, Zone::exile(ME), ME)]);
+            game.state.permission_push(permission(ids[0], PlayGrant { less, undaunted, ..PlayGrant::CAST }));
+            let grant = Some(Grant::new(ids[0], AbilityRef::default()));
+            let option = ActionOption { granted_by: grant, ..ActionOption::on(ActionKind::CastSpell, ids[0], 0) };
+            let said = crate::advice::cast_total(&crate::advice::Advice::new(&game), ME, &option).map(|(_, total, _)| total);
+            assert_eq!(said, Some(mana(total)), "undaunted: {undaunted}, {{{less}}} less");
         }
     }
 

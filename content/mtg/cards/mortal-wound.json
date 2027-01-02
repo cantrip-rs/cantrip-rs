@@ -1,0 +1,6 @@
+{
+  "name": "Mortal Wound",
+  "manaCost": "{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen enchanted creature is dealt damage, destroy it."
+}

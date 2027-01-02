@@ -1,0 +1,47 @@
+# Thran Quarry's end-step trigger (CR 603.4): "if you control no creatures" is checked as each end step begins, for any player's end
+# step. Memnite keeps the Quarry through Bot1's own end step; once Bot2's Shock kills Memnite, the trigger goes on the stack at Bot2's
+# end step, and the Quarry is sacrificed when it resolves.
+
+[Bot1 Deck]
+Thran Quarry
+Memnite
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Shock
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Thran Quarry.Play
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Thran Quarry.Types = Land
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Thran Quarry = (absent)
+Bot1.Graveyard = Thran Quarry; Memnite
+Bot2.Graveyard = Shock

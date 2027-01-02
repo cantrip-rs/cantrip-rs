@@ -1,0 +1,31 @@
+# Obsidian Obelisk: "This artifact enters tapped." (CR 614.1d) and "{T}: Add {C}." (CR 605.1a). Cast for {2} off two Moxen on turn 1,
+# it arrives tapped, so it can't be activated on turn 1 (CR 118.3); on turn 3 it has untapped and adds exactly one colourless mana.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Obsidian Obelisk
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Obsidian Obelisk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Obsidian Obelisk.Tapped = True
+! Bot1.Battlefield.Obsidian Obelisk.Activate(Ability: Add {C})
+[T3 Bot1.Main1]
+Bot1.Battlefield.Obsidian Obelisk.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Obsidian Obelisk.Tapped = True

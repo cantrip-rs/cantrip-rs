@@ -1,0 +1,43 @@
+# Faith's Fetters: "its activated abilities can't be activated unless they're mana abilities" (CR 605.1a). The Aura goes on Bot2's
+# Mox Ruby, and on turn 4 Bot2 still taps it for mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Faith's Fetters
+Memnite
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faith's Fetters.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Faith's Fetters.AttachedTo = Mox Ruby

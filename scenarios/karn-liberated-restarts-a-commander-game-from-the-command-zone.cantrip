@@ -1,0 +1,91 @@
+# Karn Liberated's rulings on Commander (CR 728, 903.6, 103.2c): Bot2's commander, exiled with Karn and left there by its owner (CR
+# 903.9a), stays in exile and enters under Bot1's control. Bot1's own is back in the command zone though it was on the battlefield, and
+# the times it was cast and the damage it dealt are none of the new game's: it costs {W} again. Life totals start at 40.
+[Format]
+Commander
+[Shuffles]
+Keep
+Keep
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot2 Commander]
+Memnite
+[Bot1 Deck]
+Karn Liberated
+Black Lotus
+Gleemox x4
+Plains
+Plains x40
+[Bot2 Deck]
+Swamp x47
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Battlefield.Gleemox.Activate(Color: W)
+Bot1.Hand.Karn Liberated.Cast
+Bot1.Pass
+Bot1.Battlefield.Karn Liberated.Activate(Bot2; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Command.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Bot2.Battlefield.Memnite; Ability: Exile target permanent)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Exile = Memnite; Swamp
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+[T5 Bot1.Main1]
+? Bot2.Life = 38
+? Bot1.Commander.Isamaru, Hound of Konda.DamageTo.Bot2 = 2
+? Bot1.Commander.Isamaru, Hound of Konda.CastCount = 1
+Bot1.Battlefield.Karn Liberated.Activate(Bot1; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Bot1; Ability: +4)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Karn Liberated.Activate(Ability: Restart)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 40
+? Bot2.Life = 40
+? Bot1.Command = Isamaru, Hound of Konda
+? Bot2.Command =
+Bot1.Keep
+Bot2.Keep
+[T1 Bot1.Main1]
+? Bot1.Commander.Isamaru, Hound of Konda.DamageTo.Bot2 = 0
+? Bot1.Commander.Isamaru, Hound of Konda.CastCount = 0
+? Bot1.Battlefield = Memnite; Plains; Plains; Swamp
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+[T1 Bot1.Main2]
+[Expect]
+Turn = 1
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Commander.Isamaru, Hound of Konda.CastCount = 1
+Bot2.Commanders = Memnite
+Bot1.Commanders = Isamaru, Hound of Konda

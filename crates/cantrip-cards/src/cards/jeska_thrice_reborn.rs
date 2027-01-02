@@ -1,19 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, replacements, targets};
+use cantrip_mechanics::{commander, effects, replacements, targets};
 use cantrip_oracle as oracle;
 
 /// "Jeska enters with a loyalty counter on her for each time you've cast a commander from the command zone this game" (CR 614.1c,
 /// 903.8): every cast of any commander of yours, this one's own included, whether or not the spell resolved.
 fn enters_with_loyalty_for_commanders_cast(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    let casts = g
-        .history()
-        .all()
-        .iter()
-        .filter(|r| {
-            matches!(r.event, Event::Cast(c)
-                if c.player == entering.controller && c.from == ZoneKind::Command && g.obj(c.spell).commander_id.is_some())
-        })
-        .count();
+    let casts = commander::times_cast_a_commander_from_the_command_zone(g, entering.controller);
     entering.counters[CounterKind::Loyalty as usize] += casts as i32;
     Ok(())
 }

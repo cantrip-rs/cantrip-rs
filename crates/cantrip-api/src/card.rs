@@ -32,6 +32,14 @@ pub type AskedMatch = fn(&dyn Query, &Asker, &Event) -> Option<Fired>;
 /// at once.
 pub type DealtDamageFilter = fn(&dyn Query, &Asker, &crate::history::DamageDealt) -> bool;
 
+/// An "is dealt damage" trigger condition (`when_dealt_damage`), or an "is dealt excess damage" one (`when_dealt_excess_damage`).
+#[derive(Clone, Copy)]
+pub struct DealtDamage {
+    pub filter: DealtDamageFilter,
+    /// It triggers only on excess damage, and carries the recipient's excess in place of the amount (CR 120.10).
+    pub excess: bool,
+}
+
 /// The objects a trigger carries to its resolution (`Query::event_objects`), found as it triggers from the trigger event's
 /// subject (`Fired::subject`): "those creatures" of a cast trigger, fixed at the cast (CR 603.2, 608.2h).
 pub type TriggerMembers = fn(&dyn Query, Target) -> Vec<ObjectId>;
@@ -75,6 +83,18 @@ pub type Enters = fn(&mut dyn Game, &mut Entering) -> Result<(), Suspend>;
 /// Olag, Ludevic's Hubris's "it becomes a copy of a creature card exiled with it" print it.
 pub type AsTransforms = fn(&mut dyn Game, &Asker) -> Result<(), Suspend>;
 
+/// "As this [attachment] becomes attached to a [permanent], ..." (CR 701.3a, 607.2d): a static ability of an Aura, Equipment or
+/// Fortification, applied by the core as part of it becoming attached to the permanent named, whatever attaches it - its equip
+/// ability, an effect (`Game::attach`, `attach_all`), or its entering the battlefield attached to something (CR 301.5e, 303.4f) -
+/// and before the `Event::Attached` it is part of, so whatever sees it attached sees what was chosen. Not applied where it
+/// stays attached to what it already was (CR 701.3b), nor where it phases in still attached (CR 702.26g), nor where it has lost
+/// all its abilities (CR 613.1f).
+///
+/// `asker` is the attachment and its controller, the ability's "you" (CR 109.5), who need not control what it is attached to. The ability
+/// may ask (`Game::ask`): what attached it runs again from its start once answered, so nothing is seen half done. Psychic
+/// Paper's "choose a creature card name and a creature type" prints it.
+pub type AsAttached = fn(&mut dyn Game, &Asker, ObjectId) -> Result<(), Suspend>;
+
 /// "As this [permanent] is turned face up, ..." (CR 708.11): "If a face-down permanent would have an 'As [this permanent] is turned
 /// face up . . .' ability after it's turned face up, that ability is applied while that permanent is being turned face up, not
 /// afterward." A static ability of the card it is once face up (`CardDef::as_turned_face_up`), read as the permanent would have it
@@ -97,6 +117,10 @@ pub struct Entering {
     /// Those of `counters` that a player other than its controller puts on it (CR 122.6a), as its own "as this enters" says
     /// (`CardDef::enters`: tribute's chosen opponent). `None`: its controller puts them all.
     pub counters_by_another: Option<CountersByAnother>,
+    /// The counters on the object it is now remain on it (`CardDef::counters_remain`). They are not put on it, so they are none of
+    /// `counters`, and no replacement effect about counters being put sees them. Set by the engine as it decides the move, before
+    /// anything moves; a card never reads or sets it.
+    pub counters_remain: bool,
     pub copy: Option<Copiable>,
     /// Those of `counters` that its copy replacement gives it (`CardDef::enters_as_copy`: Spark Double's "except it enters with an
     /// additional loyalty counter on it"), noted by the engine as it applies that. They are in addition to the loyalty, defense
@@ -120,6 +144,9 @@ pub struct Entering {
     /// The different colors of "as this enters, choose two colors" (CR 614.12a, 607.2d), read with `GameState::chosen_colors`
     /// (`cantrip_mechanics::effects::enters_choosing_two_colors`).
     pub chosen_colors: Option<ColorSet>,
+    /// The word each player chose as it enters, of the two its text offers them (CR 614.12a, 607.2f): Archangel of Strife's war or
+    /// peace.
+    pub chosen_players_options: Option<PlayersOptions>,
     /// The player chosen as it enters (CR 614.12a): True-Name Nemesis.
     pub chosen_player: Option<PlayerId>,
     /// The player chosen in secret as it enters (CR 614.12a), by the player it enters under: Guardian Archon
@@ -190,6 +217,10 @@ pub struct Entering {
     pub instead: Option<Zone>,
     /// What the effect putting it onto the battlefield says it is as it enters (CR 614.12, 613.1): `Game::put_onto_battlefield_as`.
     pub becomes: Option<Becomes>,
+    /// What replacement effects say it becomes as it enters (CR 614.1c, 614.12, `ReplacementDef::enters_as`), over what
+    /// `becomes` says it is: Displaced Dinosaurs' "it becomes a 7/7 Dinosaur creature". Set by the engine as it applies them; a card
+    /// never reads or sets it.
+    pub also_becomes: AlsoBecomes,
     /// Its own "enters tapped / enters with / as it enters" replacements still to apply (`CardDef::enters` of the text it
     /// enters with: its face's, or that of what it enters as a copy of, CR 707.9a - one text, never both - with those of the texts
     /// that copy's exceptions add, `Copiable::with_text`: Flesh Duplicate's vanishing 3), set by the engine
@@ -203,8 +234,8 @@ pub struct Entering {
     /// The "it enters with ... counters on it if it's a ..." of the effect putting it onto the battlefield
     /// (`Game::put_onto_battlefield_with_counters_if`), a replacement effect (CR 614.1c) the engine applies among the others
     /// that modify how it enters, in the order its controller chooses (CR 616.1), judged on it as it would exist then
-    /// (CR 614.12). Emptied as it applies; a card never reads or sets it.
-    pub counters_if: Option<CountersIf>,
+    /// (CR 614.12), with the words the effect's text has now (CR 612.1). Emptied as it applies; a card never reads or sets it.
+    pub counters_if: Option<(CountersIf, Words)>,
     /// The text box it got as it enters, exchanged for its own (CR 612.5, 701.12h; `Game::exchange_text_as_enters`), as `Obj::text`
     /// names one: what its text says from here on, the "enters" replacements still to apply to it among it (CR 616.1f). Zero for
     /// its own. A card never reads or sets it.
@@ -224,6 +255,7 @@ impl Entering {
             tapped: false,
             counters: [0; CounterKind::COUNT],
             counters_by_another: None,
+            counters_remain: false,
             copy: None,
             copy_counters: [0; CounterKind::COUNT],
             copied: None,
@@ -233,6 +265,7 @@ impl Entering {
             chosen_subtype_pair: None,
             chosen_player_pair: None,
             chosen_colors: None,
+            chosen_players_options: None,
             chosen_player: None,
             secret_player: None,
             chosen_card: None,
@@ -255,6 +288,7 @@ impl Entering {
             haste_this_turn: false,
             instead: None,
             becomes: None,
+            also_becomes: AlsoBecomes::NONE,
             own: None,
             melded: None,
             counters_if: None,
@@ -334,16 +368,17 @@ pub enum EnteringIs {
     /// Operative).
     Anything,
     Type(CardType),
+    /// The subtype the text prints, read through the words the text has now (CR 612.2).
     Subtype(Subtype),
 }
 
 impl EnteringIs {
-    /// Whether a permanent with these characteristics is it.
-    pub fn of(self, chars: &Chars) -> bool {
+    /// Whether a permanent with these characteristics is it, `words` those of the text that asks.
+    pub fn of(self, chars: &Chars, words: Words) -> bool {
         match self {
             EnteringIs::Anything => true,
             EnteringIs::Type(t) => chars.is(t),
-            EnteringIs::Subtype(s) => chars.has_subtype(s),
+            EnteringIs::Subtype(s) => chars.has_subtype(words.subtype(s)),
         }
     }
 }
@@ -362,12 +397,13 @@ pub struct CountersIf {
 }
 
 impl CountersIf {
-    /// The counters it gives a permanent with these characteristics (CR 122.6): none where `amount` is not positive.
-    pub fn counters(&self, chars: &Chars) -> [i32; CounterKind::COUNT] {
+    /// The counters it gives a permanent with these characteristics (CR 122.6), `words` those of the text it is printed in: none
+    /// where `amount` is not positive.
+    pub fn counters(&self, chars: &Chars, words: Words) -> [i32; CounterKind::COUNT] {
         let mut counters = [0; CounterKind::COUNT];
         if self.amount > 0 {
             for &(kind, is) in self.parts {
-                if is.of(chars) {
+                if is.of(chars, words) {
                     counters[kind as usize] += self.amount;
                 }
             }
@@ -452,6 +488,34 @@ pub struct Becomes {
     /// The text of the ability putting it onto the battlefield, as it has it now (CR 612.1): a subtype or color it gives is read through it,
     /// so "a 1/1 Spirit" is an Elf once Spirit was changed to Elf.
     pub words: Words,
+}
+
+/// "It becomes a [power]/[toughness] [subtype] [type] in addition to its other types" (CR 205.1b, 614.1c): what a replacement effect says
+/// a permanent becomes as it enters (`ReplacementDef::enters_as`), and, of a permanent entering, what all those applied so far say
+/// together (`and`). Nothing it was is lost.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct AlsoBecomes {
+    /// The card types it gains (CR 613.1d, `EffectKind::AddTypes`).
+    pub types: TypeSet,
+    /// The subtypes it gains (CR 613.1d, `EffectKind::AddSubtype`).
+    pub subtypes: SubtypeSet,
+    /// Its base power and toughness (CR 613.4b, `EffectKind::SetPt`).
+    pub power_toughness: Option<(i32, i32)>,
+}
+
+impl AlsoBecomes {
+    /// Nothing says it becomes anything.
+    pub const NONE: AlsoBecomes = AlsoBecomes { types: TypeSet::NONE, subtypes: SubtypeSet::NONE, power_toughness: None };
+
+    /// This, then what an effect applied after it says: the types of both are gained, and the later power and toughness is
+    /// the one it has (CR 613.7).
+    pub fn and(self, later: AlsoBecomes) -> AlsoBecomes {
+        AlsoBecomes {
+            types: TypeSet(self.types.0 | later.types.0),
+            subtypes: self.subtypes.union(later.subtypes),
+            power_toughness: later.power_toughness.or(self.power_toughness),
+        }
+    }
 }
 
 /// Where a spell countered by `Game::counter_to` goes instead of its owner's graveyard.
@@ -650,6 +714,12 @@ pub struct StaticDef {
     /// 704.5k); the layers refuse, in debug builds, a static ability that makes something a World without saying so, and
     /// the card table one that functions elsewhere than on the battlefield.
     pub makes_world: bool,
+    /// Its effect says that what it affects can't have these keyword abilities (CR 113.11, layer 6: "lose flying and can't have or
+    /// gain flying"): `cant_have`. The layers take them as it applies and after everything that applies later, whatever the
+    /// timestamps, and an effect of a spell or ability that would begin to give one meanwhile never does
+    /// (`Chars::cant_have`). A resolved effect says it with `EffectKind::CantHaveKeywords`. Only a card's own `statics` can say it:
+    /// `CardTable::new` refuses one that is granted.
+    pub cant_have: Keywords,
 }
 
 fn affects_nothing(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, _: &Chars) -> bool {
@@ -676,6 +746,7 @@ impl StaticDef {
             lingers_until_end_of_turn: false,
             sets_land_subtypes: false,
             makes_world: false,
+            cant_have: Keywords::of(&[]),
         };
 }
 
@@ -846,7 +917,8 @@ pub type CostAddition = fn(&dyn Query, ObjectId, PlayerId, Costed) -> Option<Cos
 /// less to cast if you paid life this way" (Defiler of Vigor and its cycle). Its caster announces whether they pay it with the
 /// spell's other optional costs, once for each such ability (CR 601.2b), however the spell is cast and whatever it is cast for
 /// (CR 118.9d); it is not asked about a cost they couldn't pay with what they owe already (CR 118.3). It is worded by the first
-/// two `CardDef::labels` of its card: without it, and paying it.
+/// two `CardDef::labels` of its card: without it, and paying it. One that may be paid any number of times (`any_number`) is
+/// announced as a number instead.
 #[derive(Clone, Copy)]
 pub struct CostOption {
     /// Whether it is offered to `player` casting `spell`, by the permanent `source` that has it: `(q, source, player, spell)`,
@@ -856,6 +928,12 @@ pub struct CostOption {
     pub cost: Cost,
     /// What the spell's cost is changed by if it was (CR 601.2f): one effect of its own beside the others.
     pub change: CostDelta,
+    /// "You may pay any amount of mana. If you do, that creature enters with that many ..." (Chorus of the Conclave): the cost, mana
+    /// alone, may be paid any number of times, and a spell it was paid for has the replacement effect at this index of its card's
+    /// `granted_replacements` (CR 614.1c) for as long as it is that object, with the number of times as its value
+    /// (`Query::replacement_value`), whatever becomes of the source meanwhile, and so has a copy of that spell (CR 707.10). `None` is a
+    /// cost paid once or not at all.
+    pub any_number: Option<u8>,
 }
 
 /// A cost change a resolving spell or ability makes for a duration (CR 611.2a/c, 601.2f): "artifact spells you cast this
@@ -1005,7 +1083,7 @@ pub struct TargetSpec {
     pub max: u32,
     pub filter: TargetFilter,
     /// What the slot is for, said to the player choosing it: "Spell or permanent to return to its owner's hand". Empty when the card's one slot says
-    /// it all. "{player}" stands for the opponent whose slot it is (`EACH_OPPONENT`).
+    /// it all. "{player}" stands for the player whose slot it is (`EACH_OPPONENT`, `EACH_PLAYER`).
     pub label: &'static str,
     /// "If this spell was kicked, instead choose ..." (CR 702.33a, 601.2b-c) or "If this spell was bargained, ..." (CR
     /// 702.166a): the slot's smallest and largest number of targets when the spell was kicked or bargained (its optional
@@ -1090,8 +1168,22 @@ impl TargetSpec {
     /// stands for one slot of its own for each opponent of the controller (CR 601.2c, 115.1), at most one target each, in seat order. It is not valid inside a mode (a modal slot reads a `max` above 1 as a range). The slot for an opponent
     /// is asked about `Query::slot_opponent` (as is the opponent who chooses a slot of an opponent's choice,
     /// `TargetSpec::opponent_chooses`), and an opponent who has left the game keeps their slot, with nothing to
-    /// choose, so the others keep their places (CR 800.4a).
+    /// choose, so the others keep their places (CR 800.4a). Which opponent each target is for is kept with the item
+    /// (`StackItem::slot_players`). "Opponent" is its controller's now (CR 109.5; Commandeer's and Hive Mind's rulings): on a copy another
+    /// player controls, or a spell taken over, a target that was for that player is illegal, and it may be changed to one for an opponent
+    /// who has none (CR 115.7d-e).
     pub const EACH_OPPONENT: u32 = u32::MAX - 2;
+
+    /// A `max` of this is "for each player, up to one target ..." or "for each player, target ...", as `EACH_OPPONENT` is for each
+    /// opponent: a slot for its controller first, then one for each other player in seat order. Its filter asks `Query::slot_opponent` for
+    /// the player too. Never written as a slot of "you" and one of each opponent, which a copy another player controls would read as
+    /// its own controller's (CR 707.10, 109.5). Unexplained Absence, Vaevictis Asmadi, the Dire and Turf War print it.
+    pub const EACH_PLAYER: u32 = u32::MAX - 4;
+
+    /// Whether the slot stands for one of its own for each opponent or each player (`EACH_OPPONENT`, `EACH_PLAYER`).
+    pub const fn is_for_each(&self) -> bool {
+        self.max == TargetSpec::EACH_OPPONENT || self.max == TargetSpec::EACH_PLAYER
+    }
 
     /// A bound of `if_paid` that is this is the slot's own `min` or `max` and one more for each time the spell was kicked:
     /// "choose another target for each time this spell was kicked" (CR 702.33d, 601.2c, `another_for_each_kick`).
@@ -1274,7 +1366,7 @@ impl Cost {
         self.parts.iter().find(|p| [&BEHOLD, &BEHOLD_AND_EXILE, &BEHOLD_OF_A_TYPE].into_iter().any(|r| std::ptr::eq(p.rule, r)))
     }
 
-    /// The part of it that is craft's exile of its source and its materials (CR 702.167a, `PayPart::crafts`), where one is.
+    /// The part of it that is craft's exile of its materials (CR 702.167a, `PayPart::crafts`), where one is.
     pub fn crafts(&self) -> Option<crate::pay::PayPart> {
         self.parts.iter().find(crate::pay::PayPart::crafts)
     }
@@ -1442,6 +1534,22 @@ impl Cost {
             Some(both) => both,
             None => Cost { parts: self.parts.overflowing(), ..self },
         }
+    }
+
+    /// "Sacrifice this creature and another green creature", "Exile this card and two other cards ...": this cost, what is done to
+    /// its source, and `others`, the same done to objects chosen, as the one instruction the text writes: all of them leave at
+    /// once, one event, each seeing the others go (CR 603.2c, 603.10a). `others` names no object the source could be ("another",
+    /// "other"): the source is paid once (CR 118.3). Two instructions, "Sacrifice this, sacrifice a creature", are `and`'s, paid
+    /// one after the other in the order their payer chooses (CR 601.2h). Several objects named one by one
+    /// ("Sacrifice a Swamp and a Forest") are one part with a rule of the group (`sacrifice_together`).
+    pub const fn along_with(self, others: Cost) -> Cost {
+        let Some(mut part) = others.parts.only() else { panic!("one part is paid along with the source") };
+        let does = &part.rule.does;
+        assert!(matches!(does.act, crate::pay::Act::Remove) && matches!(does.what, crate::pay::What::Chosen), "objects chosen leave along with the source");
+        assert!(self.parts.any(crate::pay::What::Source, does.act, does.to), "the source leaves for where they do");
+        assert!(!does.discards(), "a discard says which of its cards a characteristic is asked of (`Game::discard_paying`)");
+        part.with_source = true;
+        self.and(Cost { parts: crate::pay::PayParts::of(part), ..others })
     }
 
     /// Whether it was joined with more than a cost holds (`and`, `PayParts::overflowed`): it can't be paid, and the payment
@@ -1901,13 +2009,15 @@ impl TriggeredDef {
 
     /// Its trigger condition asked of `event`, without "this ability triggers only if" (`only_if`, which `fires` asks
     /// first). An "is dealt damage" condition (`dealt`) is the engine's own over a damage event: the recipient its filter
-    /// accepts is the subject and the amount `data[0]`; damage of 0 is not dealt (CR 120.8).
+    /// accepts is the subject and the amount `data[0]`; damage of 0 is not dealt (CR 120.8). One about excess damage matches only
+    /// where there is some, and its amount is the recipient's excess (CR 120.10).
     #[inline]
     pub fn condition_matches(&self, q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-        if let Some(filter) = self.dealt
+        if let Some(DealtDamage { filter, excess }) = self.dealt
             && let Some(dealt) = crate::history::DamageDealt::of(event)
         {
-            return (dealt.amount > 0 && filter(q, asker, &dealt)).then_some(Fired { subject: dealt.target, data: [dealt.amount, 0] });
+            let carried = if excess { dealt.recipient_excess } else { dealt.amount };
+            return (dealt.amount > 0 && carried > 0 && filter(q, asker, &dealt)).then_some(Fired { subject: dealt.target, data: [carried, 0] });
         }
         match self.asked {
             Some(asked) => asked(q, asker, event),
@@ -1921,6 +2031,12 @@ impl TriggeredDef {
     /// it (the enrage ruling of Ripjaw Raptor), where "whenever a source deals damage to ..." is one for each source.
     pub fn sums(&self, kind: Option<u8>) -> bool {
         self.sums_per_subject || (self.dealt.is_some() && kind == Some(EventMask::DAMAGE.bit()))
+    }
+
+    /// Whether what it carries of damage is the recipient's excess (`when_dealt_excess_damage`, CR 120.10), which the record of each
+    /// source that dealt it damage at once repeats whole (`Event::Damage::recipient_excess`): taken once, never added up.
+    pub fn carries_excess(&self) -> bool {
+        self.dealt.is_some_and(|dealt| dealt.excess)
     }
 
     /// How many times `event`, which this ability's trigger condition matched, triggers it (CR 603.2c): once, unless its
@@ -2130,10 +2246,10 @@ pub struct TriggeredDef {
     pub matches: TriggerMatch,
     /// The trigger event asked with the ability's controller (`AskedMatch`), in place of `matches` when set.
     pub asked: Option<AskedMatch>,
-    /// An "is dealt damage" trigger condition (`when_dealt_damage`): asked of a damage event in place of `matches` and
+    /// An "is dealt damage" trigger condition (`when_dealt_damage`, `when_dealt_excess_damage`): asked of a damage event in place of `matches` and
     /// `asked`, which then answer only the other events it listens for (`Trigger::or_when`). Its triggerings on damage are
     /// added up per recipient (`TriggeredDef::sums`).
-    pub dealt: Option<DealtDamageFilter>,
+    pub dealt: Option<DealtDamage>,
     pub targets: &'static [TargetSpec],
     pub effect: Effect,
     /// The zones it functions in (CR 113.6): the battlefield, unless its trigger condition can't trigger from there and
@@ -2276,7 +2392,9 @@ pub struct TriggeredDef {
     /// paid" ability are kept as one, so each instance of the pair offers its own cost and triggers only on its own payment
     /// (CR 702.153b, 702.78b): the cost is announced as the spell is cast, after the printed one, and paid with its other
     /// costs; the ability triggers on the `SpellCast` whose `options` has the bit of its place among the spell's abilities
-    /// that have such a cost. The core owns the trigger: `listens` and `matches` are not used.
+    /// that have such a cost. The core owns that trigger: `matches` is not used. One that doesn't listen for the cast is linked to
+    /// an ability of the permanent the spell becomes ("if you do, when this creature enters", offspring, CR 702.175a): it triggers
+    /// on what it listens for and matches, if this instance's cost was paid for the spell that became its source.
     pub cast_option: Option<OptionalCost>,
 }
 
@@ -2674,7 +2792,8 @@ pub struct ExtraCost {
 /// asked for together with each target's share, in one question. The slot's `max` is how many targets it may have.
 #[derive(Clone, Copy)]
 pub struct Divide {
-    /// The total to divide, or `TargetSpec::COUNTED` for the X announced.
+    /// The total to divide, or `TargetSpec::COUNTED` for the X announced, or for what its activation cost takes where that sets it
+    /// (`pay::PayRule::divides`).
     pub total: u32,
     /// The total where it is neither of those, worked out as the division is announced (CR 601.2d), from the X announced
     /// ("if X is 6 or more, twice X damage divided instead": Shatterskull Smashing) or from the game ("damage equal to its
@@ -2685,7 +2804,7 @@ pub struct Divide {
 }
 
 impl Divide {
-    /// The total to divide with `x` announced, for what `asker` names.
+    /// The total to divide with `x` announced, or set by its cost, for what `asker` names.
     pub fn total_for(&self, q: &dyn crate::Query, asker: &Asker, x: u32) -> u32 {
         match self.reads {
             Some(reads) => reads(q, asker, x),
@@ -2953,8 +3072,9 @@ pub struct GrantedWay {
     pub from: ZoneKind,
     /// The way casts cards from every player's graveyard, not the caster's own alone (CR 601.3, 404.1): "you may cast instant
     /// and sorcery spells from any graveyard" (The Great Work). Read only of a way `from` a graveyard that is a `permission`:
-    /// an ability a card in a graveyard is given (flashback, escape) lets its owner cast it, and `lands` are played from the
-    /// caster's own. `cost` is asked of each card whoever owns it, so it must say so itself if it leaves some out.
+    /// an ability a card in a graveyard is given (flashback, escape) lets its owner cast it. With `lands` it lets a land card in any
+    /// graveyard be played (Coram, the Undertaker).
+    /// `cost` is asked of each card whoever owns it, so it must say so itself if it leaves some out.
     pub any_graveyard: bool,
     /// The way also lets a land card in the graveyard be played (CR 305.1) rather than cast: `cost` is asked of the land
     /// card too, and any `Some` allows the play (the land has no cost). It uses the land drop, and the history marks the
@@ -2976,6 +3096,9 @@ pub struct GrantedWay {
     /// by it as it would be by any permission - for its mana cost or an alternative cost another object gives or the card
     /// has (CR 118.9: Primal Prayers' energy, evoke), every additional cost owed - rather than only for `cost`.
     pub permission: bool,
+    /// "You may spend mana as though it were mana of any color to cast that spell" (CR 609.4b), of a `permission`: any mana pays a
+    /// colored symbol of what a spell cast by the way costs, as `PlayGrant::any_color` has it. Whispersteel Dagger.
+    pub any_color: bool,
     /// The way lets the card be cast by a keyword's cost it has itself: "you may cast creature spells from your graveyard using their
     /// sneak abilities" (Ninja Teen). The spell's own ability, which functions on the stack (CR 702.190a), and none the way gives the card.
     pub by_own_ability: bool,
@@ -3041,6 +3164,7 @@ impl GrantedWay {
         gains: None,
         flashback: false,
         permission: false,
+        any_color: false,
         by_own_ability: false,
         kind: WayKind::Other,
         spell_replacement: None,
@@ -3119,8 +3243,9 @@ pub enum InsteadOfManaCost {
     LifeForManaValue,
     /// "The blitz cost is equal to its mana cost" (Henzie "Toolbox" Torre): the mana cost of the face cast, as an alternative cost
     /// (CR 118.9), its {X} announced as the mana cost's would be (CR 107.3a). No spell with no mana cost is cast for it (CR 118.6).
-    /// `cost_for` gives it; `mana` and `cost`, which know no spell, give none of it.
-    ItsManaCost,
+    /// With it goes what else the keyword has paid: nothing for blitz, the creature sacrificed for emerge (Herigast, Erupting Nullkite;
+    /// CR 702.119a). `cost_for` gives the whole; `mana` and `cost`, which know no spell, give only what goes with the mana cost.
+    ItsManaCost(Cost),
 }
 
 impl InsteadOfManaCost {
@@ -3130,10 +3255,9 @@ impl InsteadOfManaCost {
             InsteadOfManaCost::WithoutPaying
             | InsteadOfManaCost::Energy(_)
             | InsteadOfManaCost::LifeForManaValue
-            | InsteadOfManaCost::XIsManaValue
-            | InsteadOfManaCost::ItsManaCost => ManaCost::ZERO,
+            | InsteadOfManaCost::XIsManaValue => ManaCost::ZERO,
             InsteadOfManaCost::Mana(mana) => mana,
-            InsteadOfManaCost::Cost(cost) => cost.mana,
+            InsteadOfManaCost::Cost(cost) | InsteadOfManaCost::ItsManaCost(cost) => cost.mana,
         }
     }
 
@@ -3142,7 +3266,7 @@ impl InsteadOfManaCost {
     pub const fn cost(self) -> Cost {
         match self {
             InsteadOfManaCost::Energy(n) => Cost::pay_energy(n as u32),
-            InsteadOfManaCost::Cost(cost) => cost,
+            InsteadOfManaCost::Cost(cost) | InsteadOfManaCost::ItsManaCost(cost) => cost,
             other => Cost::mana(other.mana()),
         }
     }
@@ -3153,11 +3277,11 @@ impl InsteadOfManaCost {
     }
 
     /// The whole of what is paid rather than `mana_cost`, the mana cost of the face cast (CR 601.2f): its {X} defined as that
-    /// cost's mana value (`XIsManaValue`), or that cost itself (`ItsManaCost`).
+    /// cost's mana value (`XIsManaValue`), or that cost itself and what goes with it (`ItsManaCost`).
     pub fn cost_for(self, mana_cost: ManaCost) -> Cost {
         match self {
             InsteadOfManaCost::XIsManaValue => Cost::mana(ManaCost::defined_x(mana_cost.mana_value())),
-            InsteadOfManaCost::ItsManaCost => Cost::mana(mana_cost),
+            InsteadOfManaCost::ItsManaCost(and) => Cost { mana: mana_cost.plus(&and.mana), ..and },
             other => other.cost(),
         }
     }
@@ -3190,6 +3314,11 @@ pub struct SpellAlternative {
     /// `end_step_rider`, says which spells have a keyword, and is asked of the spell on the stack too: once its X is announced,
     /// where it has one (CR 601.4, 202.3e), and as it resolves. So it names no zone.
     pub applies: fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool,
+    /// When the cost may be paid, where the keyword it is of says so ("if a player was dealt combat damage this turn by ...",
+    /// freerunning and prowl, CR 702.173a, 702.76a), as `WayDef::condition` and `GrantedWay::condition` are: asked as `applies` is, and
+    /// of the cost alone. Which spells have the ability is `applies`'s to say, so a spell has it whether or not this holds
+    /// (`cantrip-rules`' `spell_has_given_alternative`).
+    pub condition: Option<GrantedCondition>,
     /// What is paid rather than the mana cost.
     pub cost: InsteadOfManaCost,
     /// "If you cast a spell this way, you may cast it as though it had flash" (Primal Prayers, CR 307.5, 702.8a): a cast for
@@ -3209,6 +3338,12 @@ pub struct SpellAlternative {
     /// on the stack (CR 702.152a, 608.3g), so it makes one only where the spell still has that keyword from the same ability as it
     /// resolves (CR 611.3a-b): what gave it is still there, and `applies` still holds.
     pub end_step_rider: Option<u8>,
+    /// "Once each turn, you may ..." (As Foretold), and with `applies` asking whose turn it is "once during each of your turns,
+    /// you may ..." (Zaffai and the Tempests): one spell a turn is cast for the cost by each instance of the ability (CR 113.2c),
+    /// countered or not. The core asks it (`history::permission_used_this_turn`), so `applies` does not; and since each
+    /// permanent's use is its own, two that give the same cost are two choices, and the player says whose use is spent
+    /// (`each_giver_apart`).
+    pub once_each_turn: bool,
 }
 
 impl SpellAlternative {
@@ -3216,12 +3351,21 @@ impl SpellAlternative {
     pub const PLAIN: SpellAlternative = SpellAlternative {
         text: "",
         applies: |_, _, _, _| false,
+        condition: None,
         cost: InsteadOfManaCost::WithoutPaying,
         flash: false,
         kind: WayKind::Other,
         gains: None,
         end_step_rider: None,
+        once_each_turn: false,
     };
+
+    /// Whether it matters which of several permanents that give this cost it is paid by, so each one's is a choice of its own (CR
+    /// 601.2b): its use is spent (`once_each_turn`; One with the Multiverse's ruling, 2022-10-14: "you will need to track which
+    /// enchantment's permission you are using"), or what it leaves depends on that permanent (`end_step_rider`, CR 702.152b).
+    pub const fn each_giver_apart(&self) -> bool {
+        self.once_each_turn || self.end_step_rider.is_some()
+    }
 }
 
 /// A static ability of a permanent that lets a player cast cards in exile (CR 601.3, 604.1): "you may cast spells from among
@@ -3259,6 +3403,10 @@ pub struct ExileCast {
     /// symbol of what a cast by it costs, and a {C} symbol still takes colorless mana (`ManaCost::paid_with_any_color`), as a
     /// play permission's `PlayGrant::any_color` pays. Tibalt, Cosmic Impostor's emblem.
     pub any_color: bool,
+    /// "And you may spend mana from snow sources as though it were mana of any color to cast those spells" (CR 609.4b): mana whose
+    /// source was snow as it was made (CR 107.4h), of any type, pays a colored symbol of what a cast by it costs; other mana is spent as
+    /// itself. Draugr Necromancer.
+    pub snow_as_any_color: bool,
     /// "You may play" rather than "cast" (CR 305.1): a land card it allows may be played from exile (or, for a card's own permission with `from` the graveyard, from
     /// there), as one of the player's land plays, at the time the rules let them play a land. The Temporal Anchor, Nightveil
     /// Specter, Valgavoth, Terror Eater; Oscorp Industries' mayhem from the graveyard.
@@ -3346,6 +3494,53 @@ impl Miracle {
             None => MiracleOf { card, granter: card, index: MiracleOf::OWN },
             Some((granter, index)) => MiracleOf { card, granter, index },
         }
+    }
+}
+
+/// A static ability of a permanent that gives cards madness (CR 702.35a): "each Vampire creature card you own that isn't on the
+/// battlefield has madness. The madness cost is equal to its mana cost" (Falkenrath Gorger). It functions while the permanent is
+/// on the battlefield and has its abilities (CR 113.6, 613.1f); the triggered ability of a card discarded with it is independent
+/// of the permanent (CR 113.7a, 607.5) and still offers the cast once that has left.
+#[derive(Clone, Copy)]
+pub struct GrantedMadness {
+    /// What the choice between several madness abilities calls this one (CR 616.1), worded with the permanent's name.
+    pub text: &'static str,
+    /// Whether the object has this madness ability where it is: asked of the granting permanent (`Asker`, its controller "you").
+    pub has: fn(&dyn Query, &Asker, ObjectId) -> bool,
+    /// Its madness cost. None is a cost based on the mana cost of a card that has none, which can't be paid (CR 118.6).
+    pub cost: fn(&dyn Query, CardId) -> Option<ManaCost>,
+}
+
+/// One madness ability a card has (CR 702.35a): its own (`granter` none) or one a permanent gives it, named by the granting
+/// card and the grant's index in its `granted_madness`, which is what the linked triggered ability carries (`StackItem::data`),
+/// since it is linked to that ability alone (CR 607.5).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Madness {
+    pub granter: Option<(CardId, u8)>,
+}
+
+impl Madness {
+    /// The linked triggered ability's data: 0 for the card's own madness, else the granting card's id plus one and the index.
+    pub fn data(&self) -> [u32; 2] {
+        self.granter.map_or([0; 2], |(card, i)| [card.0 as u32 + 1, i as u32])
+    }
+
+    /// The madness ability a linked triggered ability's data names.
+    pub fn of_data(data: [u32; 2]) -> Madness {
+        Madness { granter: data[0].checked_sub(1).map(|card| (CardId(card as u16), data[1] as u8)) }
+    }
+
+    /// Its cost for `card`; none for one that can't be paid (CR 118.6).
+    pub fn cost(&self, q: &dyn Query, card: CardId) -> Option<ManaCost> {
+        match self.granter {
+            None => q.card(card).madness,
+            Some((granter, i)) => q.card(granter).granted_madness.get(i as usize).and_then(|grant| (grant.cost)(q, card)),
+        }
+    }
+
+    /// The life `card` has beside the mana of this cost (CR 119.4): its own madness's (`CardDef::madness_life`), never one it was given.
+    pub fn life(&self, q: &dyn Query, card: CardId) -> u8 {
+        if self.granter.is_none() { q.card(card).madness_life } else { 0 }
     }
 }
 
@@ -3496,8 +3691,8 @@ pub type OpenSet = fn(&dyn Query, &Asker, Target, ObjectId) -> bool;
 /// What a `LastingRule` says of each permanent it applies to: the rules read of one object (`EffectKind`'s `CantBlock` and
 /// `DoesntUntap`, and "attacks each combat if able" as a requirement, not an ability), here of a set. "Blocks if able" (whichever attacker) joins it
 /// with the first printed card that says one of a set. Two are about cards outside the battlefield
-/// rather than permanents: "can't be played" and "revealed in a hand". Three are about players (`about_plays`):
-/// "can't cast spells" of a kind, "can't play lands" and "you choose how each player votes".
+/// rather than permanents: "can't be played" and "revealed in a hand". Four are about players (`about_plays`):
+/// "can't cast spells" of a kind, "can't play lands", "you choose how each player votes" and "can't search libraries".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LastingRuleKind {
     /// "Can't attack" (CR 508.1c): a resolved rule about an open set that takes the creature in, as Peace in Our Time's
@@ -3660,6 +3855,11 @@ pub enum LastingRuleKind {
     /// has left the game (CR 800.4a, 800.4g). It is about players alone (`about_plays`), so its set is asked of nothing;
     /// `cantrip_mechanics::vote` reads it as each vote is cast.
     YouChooseEachVote,
+    /// "[That player] can't search libraries" (CR 101.2, 701.23, 611.2c): the player the rule's words named (its `about`; every player,
+    /// the effect's controller too, for `Target::None`) may search no library, their own or another's, whatever has them search. It
+    /// is about the player, not about what a spell or ability may cause as `CardDef::cause_rules` is, so `Game::may_search` reads it whether
+    /// or not anything causes the search. It is about players alone (`about_plays`), so its set is asked of nothing. Shadow of Doubt.
+    CantSearch,
     /// "[You] may tap [these lands] for mana. Spend this mana only to cast spells" (CR 106.6, 106.12, 602.2, 605.1a): the player the
     /// rule's words named (its `about`) may activate the mana abilities with {T} in their cost of each land the set takes in,
     /// though another player controls it. They are the abilities' activator: they pay the costs, the mana is theirs, and it may be
@@ -3738,9 +3938,9 @@ impl LastingRuleKind {
     }
 
     /// Whether the rule is about what a player may do (CR 101.2), its set asked only of the spell or land a player would cast
-    /// or play, or of nothing (`YouChooseEachVote`): it says nothing of any object, so it is shown beside its player alone.
+    /// or play, or of nothing (`YouChooseEachVote`, `CantSearch`): it says nothing of any object, so it is shown beside its player alone.
     pub const fn about_plays(self) -> bool {
-        matches!(self, LastingRuleKind::CantBeCast | LastingRuleKind::CantBePlayedAsLand | LastingRuleKind::YouChooseEachVote)
+        matches!(self, LastingRuleKind::CantBeCast | LastingRuleKind::CantBePlayedAsLand | LastingRuleKind::YouChooseEachVote | LastingRuleKind::CantSearch)
     }
 }
 
@@ -3769,6 +3969,12 @@ pub struct LastingRule {
 /// `Keyword::CantBeBlockedByMoreThanOne`. Familiar Ground and Challenger Troll say the same of creatures their controller
 /// controls.
 pub type BlockerLimit = fn(&dyn Query, ObjectId, ObjectId) -> Option<usize>;
+
+/// A static ability that sets how few creatures may block an attacker (CR 509.1b), the counterpart of `BlockerLimit`: asked in the same
+/// way of each attacker, `Some(n)` saying it can't be blocked by fewer than `n` creatures. An attacker fewer than `n` creatures could
+/// block can't be blocked at all. "Can't be blocked unless all creatures defending player controls block it" (Tromokratis) names as many
+/// creatures as that player controls, those that can't block among them; a fixed number is a keyword (`Chars::minimum_blockers`).
+pub type BlockerMinimum = fn(&dyn Query, ObjectId, ObjectId) -> Option<usize>;
 
 /// A static ability that lets a creature block more than one attacker (CR 509.1a): asked, while the object that has it is on
 /// the battlefield with its abilities, of each creature that could block - the object as `source`, then the creature - and
@@ -4306,6 +4512,23 @@ pub type UnredirectableRule = fn(&dyn Query, &Asker, ObjectId, Target, bool) -> 
 /// is a layer 6 static granting `Keyword::CantBeCountered`, as a spell's own "can't be countered" is).
 pub type UncounterableAbilityRule = fn(&dyn Query, &Asker, &StackItem) -> bool;
 
+/// An action a permanent lets any player take any time they have priority (CR 116.2d), whoever controls the permanent: "any
+/// player may pay {2} for that player to ignore this effect until end of turn" (Leonin Arbiter). A special action, paid for by
+/// the player who takes it and done at once with no stack (CR 116.1).
+#[derive(Clone, Copy)]
+pub struct AnyPlayerAction {
+    /// What is paid and done: the index of a `special_action` ability of the card's `delayed` list, whose controller, as its
+    /// effect is done, is the player taking it.
+    pub ability: u8,
+    /// Whether this player may take it now.
+    pub offered: fn(&dyn Query, &Asker, PlayerId) -> bool,
+}
+
+/// A static ability that says a spell on the stack can't be countered (CR 101.2, 613.11, 701.6a): true for the spell, asked as an
+/// effect would counter it, its characteristics finished - its power among them, which a characteristic-defining ability gives it
+/// after layer 6 (CR 613.4a). Spellbreaker Behemoth's "Creature spells you control with power 5 or greater".
+pub type UncounterableSpellRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
+
 /// A static ability that says some unspent mana is not lost as steps and phases end (CR 106.4, 500.5): true for the mana
 /// of one type in a player's pool. "You don't lose unspent red mana as steps and phases end" (Electro, Assaulting Battery),
 /// "... green mana ..." (Omnath, Locus of Mana), "Players don't lose unspent mana ..." (Upwelling).
@@ -4418,6 +4641,10 @@ pub struct RollModifier {
 /// it would have them - `controller` its controller then, which for a permanent entering with counters is the player it
 /// enters under - and `kind`. Melira, Sylvok Outcast; Solemnity.
 pub type CounterBan = fn(&dyn Query, &Asker, ObjectId, PlayerId, CounterKind) -> bool;
+
+/// A static ability that says a permanent can't have counters of a kind removed from it (CR 122.1, 101.2): true for `object`,
+/// under `controller`, and `kind`. Fear of Sleep Paralysis.
+pub type CounterRemovalBan = fn(&dyn Query, &Asker, ObjectId, PlayerId, CounterKind) -> bool;
 
 /// A static ability that says cards in some zones can't enter the battlefield (CR 101.2): whether `card` may be put onto
 /// the battlefield from where it is now, false forbidding it. The card is judged as it exists in that zone, not as it would
@@ -4555,6 +4782,12 @@ pub struct LifeForSymbol {
 /// granted, is `Keyword::CantBeSacrificed`; the core reads both (`Game::can_sacrifice`).
 pub type SacrificeBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that says triggered abilities can't cause a player to sacrifice or exile some permanents (CR 101.2, 603.1):
+/// asked of the player who controls the resolving triggered ability and of a permanent that ability would have that same
+/// player sacrifice or exile, true if it can't. The Master, Multiplied's "Triggered abilities you control can't cause you to
+/// sacrifice or exile creature tokens you control". Only the sacrifice or the exile fails: the rest of the ability is done.
+pub type TriggeredCauseBan = fn(&dyn Query, &Asker, PlayerId, ObjectId) -> bool;
+
 /// A static ability saying a permanent can't be regenerated (CR 101.2, 701.19b-c).
 /// The source's abilities must function, but losing the affected permanent's
 /// abilities does not end the prohibition. Bone Shaman grants such an ability;
@@ -4578,6 +4811,19 @@ pub type FaceUpBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// permanent that is already suspected stays so (`Game::unsuspect` ends that). The core reads it wherever a permanent
 /// would be suspected.
 pub type SuspectBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
+
+/// A static ability that says what an opponent of its controller must choose as they choose targets as part of casting a spell or
+/// activating an ability they control (CR 601.2c, 602.2b): at least one permanent of those it is true for, "if able" ("that player
+/// must choose at least one Flagbearer on the battlefield if able", `cantrip_mechanics::targets::FLAGBEARERS_FIRST`). The core
+/// asks it of the whole announcement, over all its slots, and has as many such effects obeyed as can be
+/// (`cantrip_rules`' `target_demands`).
+#[derive(Clone, Copy)]
+pub struct TargetDemand {
+    /// Whether the permanent is one of them, judged as it is now.
+    pub among: fn(&dyn Query, &Asker, ObjectId) -> bool,
+    /// What it asks of the targets, as a caption puts it after the noun: "with at least one Flagbearer".
+    pub words: &'static str,
+}
 
 /// A static ability that says permanents can't transform (CR 101.2, 701.27): true for a permanent that can't, judged as it is
 /// now. "Can't" beats the instruction to transform it, day and night turning it over (CR 702.145c), and converting it (CR
@@ -4984,6 +5230,10 @@ pub enum PlayRule {
     /// creature turned face down after the rule began is seen too. Face-down spells on the stack stay hidden (the rulings
     /// of Found Footage and Lumbering Laundry). Found Footage; Lumbering Laundry's activated ability grants it.
     LookAtFaceDown(fn(&dyn Query, &Asker, ObjectId) -> bool),
+    /// "If an opponent would face a villainous choice, they face that choice an additional time" (CR 701.55c): each
+    /// opponent of the permanent's controller faces one this many more times, whoever says to face it (The Valeyard).
+    /// `Game::additional_villainous_choices`.
+    OpponentsAdditionalVillainousChoices(u8),
     /// "As long as [condition], [rules]": the rules apply only while the condition holds, asked with the permanent as source
     /// and its controller. A Case's "Solved - [static ability]" means "As long as this Case is solved, [static ability]"
     /// (CR 702.169b): `cantrip_mechanics::solved::play_rules`.
@@ -5058,6 +5308,18 @@ pub struct OpeningHandAction {
 /// source is the revealed card and its controller the player who revealed it (CR 603.7g), wherever the card is by then.
 pub type OpeningHandReveal = fn(&mut dyn Game, ObjectId, PlayerId);
 
+/// "Any time you could mulligan and this card is in your hand, you may [action]" (CR 103.5b): an action a player may take as they
+/// would declare whether they will take a mulligan, after which they still declare. The core asks before each declaration,
+/// again for the hand the action leaves; it is no mulligan, and changes neither how many the player has taken nor what they
+/// put on the bottom.
+#[derive(Clone, Copy)]
+pub struct MulliganTimeAction {
+    /// The question, in the card's words.
+    pub ask: &'static Question,
+    /// What it does, given the card and the player whose hand it is in.
+    pub act: fn(&mut dyn Game, ObjectId, PlayerId),
+}
+
 /// A player's starting deck, as a companion's condition reads it (CR 702.139b): their deck once any sideboard cards are set
 /// aside (CR 103.2a), before it is shuffled into their library.
 pub struct StartingDeck<'a> {
@@ -5083,6 +5345,15 @@ pub type GoadRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// ability the creature itself has, printed or gained ("this creature attacks each combat if able"), is `Chars::must_attack`
 /// instead; a resolved spell or ability's requirement is `LastingRuleKind::MustAttack`.
 pub type AttackRequirement = fn(&dyn Query, &Asker, ObjectId) -> bool;
+
+/// A static ability that requires creatures to attack certain players if able (CR 508.1d): asked, while the object that has it is
+/// on the battlefield with its abilities, of each creature that could be declared an attacker and each player it could attack, as
+/// attackers are declared. The players it is true of make one requirement on that creature, obeyed by an attack on any one of
+/// them - never on a planeswalker they control or a battle they protect - and none where it is true of none. "[This creature] attacks an
+/// opponent with the most life among your opponents each combat if able" (Galactus, Devourer of Worlds) is true of the creature
+/// that is the source, and of each opponent tied for the most. One that names no player is an `AttackRequirement`; a resolved
+/// effect's "attacks that player this combat if able" is `EffectKind::MustAttackAt`.
+pub type AttackRequirementOnPlayers = fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool;
 
 /// A static ability that requires a player to attack something with at least one creature if able (CR 508.1d): asked, while the
 /// object that has it is on the battlefield with its abilities, of the attacking player and each player, planeswalker and battle
@@ -5137,6 +5408,9 @@ pub struct CardDef {
     /// It prints riot (CR 702.136a): a keyword ability, part of its copiable values and lost as keywords are. What the layers
     /// grant is an instance more each (`Chars::riot`, CR 702.136b).
     pub riot: bool,
+    /// It prints devoid (CR 702.114a), which the oracle build reads from its text: whether an object of the card has devoid is a
+    /// keyword of its characteristics (`Keyword::Devoid`, from `printed_keywords`), which an effect can take from it.
+    pub devoid: bool,
     /// Its printed "hexproof from [quality]" abilities (CR 702.11d): a keyword ability, so it is part of its copiable values
     /// and is lost as keywords are (CR 702.11e). A color word in it is a word of its text (CR 612.2): a text-changing effect
     /// changes the color.
@@ -5188,6 +5462,12 @@ pub struct CardDef {
     /// Life, Consume Spirit: `XMana::only(Mana::B)`; Emblazoned Golem: `XMana::COLORED_ONE_EACH`), `XMana::ANY` for most.
     /// Held to the Oracle text by `cantrip-cards/tests/x_mana_matches_oracle.rs`.
     pub x_mana: XMana,
+    /// "Spend only mana produced by [kind]s to cast this spell" (CR 106.3, 601.2h, 113.6e): every mana spent on the spell's total cost,
+    /// its additional costs and cost increases included, was produced by a source that was one of these kinds as it produced it
+    /// (`ManaFrom::kinds`), a creature on the battlefield (Myr Superion: `SourceKind::Creature`). What is paid other than with mana is
+    /// no matter, nor is a cost of no mana. `SourceKinds::NONE` for most, whose mana may come from anything. Held to the Oracle text
+    /// by `cantrip-cards/tests/x_mana_matches_oracle.rs`.
+    pub mana_only_from: SourceKinds,
     /// What its text says of the X of its mana cost (CR 107.3, 601.2b, `XRule`): a bound on the X announced, or the player
     /// X is read of. None for an X its caster announces freely.
     pub x_rule: Option<XRule>,
@@ -5227,6 +5507,8 @@ pub struct CardDef {
     /// Its "as this transforms into [this face]" ability (CR 701.27i), on the face it is printed on: applied as the permanent
     /// turns over to this face. See `AsTransforms`.
     pub as_transforms: Option<AsTransforms>,
+    /// Its "as this becomes attached to a [permanent]" ability (CR 701.3a), applied as it becomes attached. See `AsAttached`.
+    pub as_attached: Option<AsAttached>,
     /// Its "as this permanent is turned face up" ability (CR 708.11), applied as it is turned face up. See `AsTurnedFaceUp`.
     pub as_turned_face_up: Option<AsTurnedFaceUp>,
     /// Abilities its effects create to trigger later (CR 603.7), as `AbilityRef::delayed(card, n)`.
@@ -5236,6 +5518,9 @@ pub struct CardDef {
     /// Madness (CR 702.35): the cost it may be cast for when discarded. A discard puts it into exile instead of the
     /// graveyard, and a triggered ability then lets its owner cast it for this or puts it into the graveyard.
     pub madness: Option<ManaCost>,
+    /// The life its madness cost has beside that mana (CR 702.35b, 119.4): "Madness—{2}{B}, Pay 8 life", 0 for none. A cast
+    /// its owner has too little life for is not made. Shadowgrange Archfiend prints it.
+    pub madness_life: u8,
     /// Miracle (CR 702.94): the cost it may be cast for when revealed as the first card drawn in a turn.
     pub miracle: Option<ManaCost>,
     /// "You may cast this card from your graveyard using its bestow ability" (CR 702.103): the bestowed Aura is cast from
@@ -5346,7 +5631,9 @@ pub struct CardDef {
     /// `ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])`. A card in the command zone is controlled by no one, so
     /// the "you" its change reads (`Query::controller` of its source) is its owner (CR 108.4a, 109.5). Never asked for the
     /// spell it is on as that spell is cast: the card is on the stack by the time its total cost is determined (CR 601.2a,
-    /// 601.2f). Only the battlefield and the command zone (an emblem's are the command zone's whatever this says, CR 113.6p).
+    /// 601.2f). "As long as [this] is on the stack, spells that target it cost {2} more to cast" (Kaervek's Torch) is the stack
+    /// alone, where a spell and each copy of it has it. Only the battlefield, the command zone and the stack (an emblem's are
+    /// the command zone's whatever this says, CR 113.6p).
     /// The words are held to the declaration (`cantrip-cards/tests/functioning_zones_match_text.rs`).
     pub cost_changes_function_in: ZoneKinds,
     /// A spell's own cost changes (CR 601.2f): "this spell costs {1} less to cast for each ..." (affinity, Embercleave).
@@ -5406,10 +5693,15 @@ pub struct CardDef {
     /// Miracle it gives cards in its controller's hand, while it is on the battlefield (CR 702.94a, 113.6): Lorehold, the
     /// Historian's "each instant and sorcery card in your hand has miracle {2}".
     pub granted_miracles: &'static [GrantedMiracle],
+    /// Madness it gives cards, while it is on the battlefield (CR 702.35a, 113.6): Falkenrath Gorger's "each Vampire creature
+    /// card you own that isn't on the battlefield has madness".
+    pub granted_madness: &'static [GrantedMadness],
     /// What it may do from an opening hand (CR 103.6a): begin the game on the battlefield.
     pub opening_hand: Option<OpeningHandAction>,
     /// What revealing it from an opening hand does (CR 103.6b): the Chancellors, Sphinx of Foresight.
     pub opening_reveal: Option<OpeningHandReveal>,
+    /// What it may do from a hand any time its player could mulligan (CR 103.5b): Serum Powder.
+    pub mulligan_time: Option<MulliganTimeAction>,
     /// Its companion ability's condition (CR 702.139a), which functions outside the game: the core asks it before the game
     /// begins of the card in its owner's sideboard (CR 103.2b). None for a card without companion.
     pub companion: Option<CompanionCondition>,
@@ -5492,6 +5784,11 @@ pub struct CardDef {
     /// order can ever be told apart, and nobody is asked. A card that creates an object whose text reads it declares it too.
     /// `cantrip-cards/tests/graveyard_order_matches_oracle.rs` holds it to the Oracle text.
     pub reads_graveyard_order: bool,
+    /// "Counters remain on this card as it moves to any zone other than a player's hand or library" (Skullbriar, the Walking
+    /// Grave; Me, the Immortal): the exception this makes to CR 122.2, by which the counters on an object that changes zones cease
+    /// to exist. It functions in every zone, on the object as it is just before it moves (`counters::remain`), a permanent that is
+    /// a copy of such a card included.
+    pub counters_remain: bool,
     /// Splice (CR 702.47): the cost paid to add this card's text to a spell as it is cast, its targets chosen with the spell's.
     pub splice: Option<Splice>,
     /// A dungeon card (CR 309): for each room, the rooms the arrows from it lead to (CR 309.5a); a room with none is
@@ -5513,6 +5810,8 @@ pub struct CardDef {
     pub additional_blocks: &'static [AdditionalBlocks],
     /// Its static abilities that limit how many creatures may block an attacker (CR 509.1b), while it is on the battlefield.
     pub blocker_limits: &'static [BlockerLimit],
+    /// Its static abilities that set how few creatures may block an attacker (CR 509.1b), while it is on the battlefield.
+    pub blocker_minimums: &'static [BlockerMinimum],
     /// Its static abilities that let a creature block more than one attacker (CR 509.1a), while it is on the battlefield.
     pub block_capacities: &'static [BlockCapacityRule],
     /// Its static abilities that require creatures to block (CR 509.1c), while it is on the battlefield.
@@ -5550,6 +5849,9 @@ pub struct CardDef {
     /// battlefield with its abilities: "if a creature an opponent controls attacks, all creatures that opponent controls attack
     /// if able" (War's Toll). One requirement on each creature it is true of, binding only a declaration with an attacker in it.
     pub attack_requirements_if_any: &'static [AttackRequirement],
+    /// Its static abilities that require creatures to attack one of certain players (CR 508.1d), while it is on the battlefield
+    /// with its abilities (`AttackRequirementOnPlayers`).
+    pub attack_requirements_on_players: &'static [AttackRequirementOnPlayers],
     /// Count restrictions on complete attack/block declarations.
     pub combat_groups: &'static [CombatGroupRule],
     /// Its static abilities that make attacking cost something (CR 508.1d, 508.1h), while it is on the battlefield. An {X}
@@ -5589,6 +5891,9 @@ pub struct CardDef {
     /// Its static abilities that keep activated and triggered abilities on the stack from being countered (CR 101.2,
     /// 701.6a), while it is on the battlefield with its abilities.
     pub uncounterable_abilities: &'static [UncounterableAbilityRule],
+    /// Its static abilities that keep spells on the stack from being countered by what the finished characteristics say of them (CR
+    /// 101.2, 613.11, 701.6a), while it is on the battlefield with its abilities.
+    pub uncounterable_spells: &'static [UncounterableSpellRule],
     /// Its own "this spell can't be countered" under a condition (CR 101.2, 701.6a), while it is a spell on the stack with its
     /// abilities (CR 113.6): it can't be countered while one of these is true, asked as an effect would counter it, not as it was
     /// cast. Demonfire's "If you have no cards in hand, this spell can't be countered". One with no condition is
@@ -5600,6 +5905,10 @@ pub struct CardDef {
     /// Its static abilities that turn the unspent mana a player would lose, as steps and phases end or to an effect, into mana
     /// of one type that stays (CR 106.4, 614.1a), while it is on the battlefield with its abilities.
     pub mana_lost_becomes: &'static [ManaLostBecomesRule],
+    /// "A player losing unspent mana causes that player to lose that much life" (CR 106.4, 119.3), while it is on the battlefield
+    /// with its abilities: any player, as a step or phase ends or to an effect, the life lost as the mana is. Several such
+    /// permanents say the same of one loss, and add nothing (Yurlok of Scorch Thrash's rulings).
+    pub lost_mana_costs_life: bool,
     /// Its static abilities that stop players from gaining life (CR 119.7), while it is on the battlefield: the gain, the
     /// part of an exchange or a new life total that would raise the total, does not happen (CR 119.5).
     pub cant_gain_life: &'static [LifeGainRule],
@@ -5650,6 +5959,10 @@ pub struct CardDef {
     /// "artifacts, creatures, enchantments, and lands can't have counters put on them". It entering with counters is
     /// counters being put on it too (CR 122.6).
     pub counter_bans: &'static [CounterBan],
+    /// Its static abilities that keep counters from being removed from permanents (CR 122.1, 101.2), while it is on the
+    /// battlefield with its abilities: Fear of Sleep Paralysis's "stun counters can't be removed from permanents your opponents
+    /// control". Nothing takes them off, moves them (CR 122.5) or pays a cost with them (CR 118.3).
+    pub counter_removal_bans: &'static [CounterRemovalBan],
     /// Its static abilities that say this permanent can't have more than N counters of a kind on it (CR 122.4), each that
     /// kind and its N: while it has more than N of that kind on it, all but N are removed from it as a state-based action
     /// (CR 704.5r). Nothing stops them being put on it first. Read off every rules text the permanent has while it has its
@@ -5681,6 +5994,9 @@ pub struct CardDef {
     /// Its static abilities that say permanents can't be sacrificed (CR 101.2, 701.21a), while it is on the battlefield with
     /// its abilities: Assault Suit's "equipped creature ... can't be sacrificed". See `SacrificeBan`.
     pub sacrifice_bans: &'static [SacrificeBan],
+    /// Its static abilities that say triggered abilities can't cause a player to sacrifice or exile permanents (CR 101.2),
+    /// while it is on the battlefield with its abilities: The Master, Multiplied. See `TriggeredCauseBan`.
+    pub triggered_cause_bans: &'static [TriggeredCauseBan],
     /// Static rules that forbid regenerating a permanent (CR 701.19b-c).
     /// They do not prevent creating regeneration shields. See `RegenerationBan`.
     pub regeneration_bans: &'static [RegenerationBan],
@@ -5691,6 +6007,8 @@ pub struct CardDef {
     /// Its static abilities that say permanents can't become suspected (CR 701.60, 101.2), while it is on the battlefield
     /// with its abilities: Airtight Alibi's "enchanted creature ... can't become suspected". See `SuspectBan`.
     pub suspect_bans: &'static [SuspectBan],
+    /// What an opponent must choose among their targets if able (`TargetDemand`): Standard Bearer.
+    pub target_demands: &'static [TargetDemand],
     /// Its static abilities that say permanents can't transform (CR 101.2, 701.27), while it is on the battlefield with its
     /// abilities: Immerwolf's "non-Human Werewolves you control can't transform". See `TransformBan`.
     pub transform_bans: &'static [TransformBan],
@@ -5800,6 +6118,9 @@ pub struct CardDef {
     pub turn_begin: &'static [TurnBeginRule],
     /// Its replacements of its controller's draw step beginning (CR 614.10).
     pub step_begin: &'static [StepBeginRule],
+    /// Its actions any player may take any time they have priority (CR 116.2d), while it is on the battlefield with its
+    /// abilities.
+    pub any_player_actions: &'static [AnyPlayerAction],
     /// The conditions of the "for as long as" durations its spells and abilities give their effects (CR 611.2b), which a
     /// `Duration::AsLongAs` names by index.
     pub lasting: &'static [Lasting],
@@ -5866,6 +6187,7 @@ impl CardDef {
         keywords: Keywords::NONE,
         toxic: 0,
         riot: false,
+        devoid: false,
         hexproof_from: HexproofFrom::NONE,
         protection: ColorSet::NONE,
         pay_with: PayWith::NONE,
@@ -5883,6 +6205,7 @@ impl CardDef {
         late_targets: false,
         x_cant_be_zero: false,
         x_mana: XMana::ANY,
+        mana_only_from: SourceKinds::NONE,
         x_rule: None,
         additional_cost: None,
         additional_choice: &[],
@@ -5892,10 +6215,12 @@ impl CardDef {
         enters_as_copy: None,
         enter_as_copy_rules: &[],
         as_transforms: None,
+        as_attached: None,
         as_turned_face_up: None,
         delayed: &[],
         prepare: None,
         madness: None,
+        madness_life: 0,
         miracle: None,
         bestow_from_graveyard: false,
         cast_only_if: None,
@@ -5944,8 +6269,10 @@ impl CardDef {
         lasting_ways: &[],
         exile_casts: &[],
         granted_miracles: &[],
+        granted_madness: &[],
         opening_hand: None,
         opening_reveal: None,
+        mulligan_time: None,
         companion: None,
         chooses_commander_color: false,
         back: None,
@@ -5966,6 +6293,7 @@ impl CardDef {
         untimely_cleanup_rider: false,
         notes_exiled_mana_values: false,
         reads_graveyard_order: false,
+        counters_remain: false,
         splice: None,
         dungeon: &[],
         cast_rules: &[],
@@ -5975,6 +6303,7 @@ impl CardDef {
         blocks_as_though_reach: &[],
         additional_blocks: &[],
         blocker_limits: &[],
+        blocker_minimums: &[],
         block_capacities: &[],
         block_requirements: &[],
         blocks_each_combat: &[],
@@ -5986,6 +6315,7 @@ impl CardDef {
         attack_requirements: &[],
         attack_demands: &[],
         attack_requirements_if_any: &[],
+        attack_requirements_on_players: &[],
         combat_groups: &[],
         attack_costs: &[],
         attack_cost_rules: &[],
@@ -5999,9 +6329,11 @@ impl CardDef {
         unpreventable_damage: &[],
         unredirectable_damage: &[],
         uncounterable_abilities: &[],
+        uncounterable_spells: &[],
         uncounterable_if: &[],
         mana_kept: &[],
         mana_lost_becomes: &[],
+        lost_mana_costs_life: false,
         cant_gain_life: &[],
         control_bans: &[],
         cant_lose_life: &[],
@@ -6018,6 +6350,7 @@ impl CardDef {
         dice_rules: &[],
         roll_modifiers: &[],
         counter_bans: &[],
+        counter_removal_bans: &[],
         counter_ceilings: &[],
         enter_rules: &[],
         permanent_enter_rules: &[],
@@ -6026,9 +6359,11 @@ impl CardDef {
         cost_bans: &[],
         life_for_symbols: &[],
         sacrifice_bans: &[],
+        triggered_cause_bans: &[],
         regeneration_bans: &[],
         face_up_bans: &[],
         suspect_bans: &[],
+        target_demands: &[],
         transform_bans: &[],
         untap_bans: &[],
         untap_limits: &[],
@@ -6059,6 +6394,7 @@ impl CardDef {
         exiles_found: &[],
         turn_begin: &[],
         step_begin: &[],
+        any_player_actions: &[],
         lasting: &[],
         may_not_untap: false,
         untap_in_others_untap_steps: &[],
@@ -6071,7 +6407,12 @@ impl CardDef {
         gift: None,
     };
 
+    /// Its colors (CR 105.2, 202.2): none with devoid (CR 702.114a), else those its color indicator or its text defines, else its
+    /// mana cost's.
     pub fn colors(&self) -> ColorSet {
+        if self.devoid {
+            return ColorSet::NONE;
+        }
         self.colors.unwrap_or_else(|| self.cost.colors())
     }
 
@@ -6130,7 +6471,7 @@ impl CardDef {
             (self.replacements.iter().any(|r| r.kind != ReplacementKind::Damage), "replacement effects other than of damage"),
             (!self.preventions.is_empty(), "prevention effects"),
             (self.enters.is_some() || self.enters_as_copy.is_some() || self.enters_under.is_some(), "an enters rule"),
-            (self.keywords != Keywords::NONE, "keywords"),
+            (self.keywords != Keywords::NONE || self.devoid, "keywords"),
             (self.abilities.iter().any(|a| matches!(a, AbilityDef::Triggered(t) if t.functions != crate::ability::ON_THE_BATTLEFIELD)), "a triggered ability that functions outside the battlefield"),
             (self.abilities.iter().any(|a| matches!(a, AbilityDef::Static(_))), "a static ability in its abilities"),
             (self.cast_limit > 0, "a cast limit"),
@@ -6259,7 +6600,7 @@ impl CardDef {
     /// The keywords the card prints: those it lists, morph or disguise where it prints a way of that keyword (CR 702.37a,
     /// 702.168a; `WayKind::Morph`, `Megamorph`, `Disguise`), which the way holds the cost of, and suspend where it prints one
     /// (CR 702.62a; `suspend`, which holds its number and cost),
-    /// and rebound where it prints that (CR 702.88a; `rebound`). What the layers start an object of this card from (CR 613.1f
+    /// rebound where it prints that (CR 702.88a; `rebound`), and devoid (CR 702.114a; `devoid`). What the layers start an object of this card from (CR 613.1f
     /// takes them as it takes any ability).
     pub fn printed_keywords(&self) -> Keywords {
         let mut keywords = self.keywords;
@@ -6268,6 +6609,9 @@ impl CardDef {
         }
         if self.rebound {
             keywords = keywords.with(Keyword::Rebound);
+        }
+        if self.devoid {
+            keywords = keywords.with(Keyword::Devoid);
         }
         for way in self.ways {
             if way.kind.morph() {
@@ -6448,6 +6792,7 @@ rule_lists! {
     sourced {
         ManaKept => |d| d.mana_kept.len(),
         ManaLostBecomes => |d| d.mana_lost_becomes.len(),
+        LostManaCostsLife => |d| usize::from(d.lost_mana_costs_life),
         CastRules => |d| d.cast_rules.len(),
         SpellRules => |d| d.spell_rules.len(),
         EnterRules => |d| d.enter_rules.len(),
@@ -6456,6 +6801,7 @@ rule_lists! {
         UnpreventableDamage => |d| d.unpreventable_damage.len(),
         UnredirectableDamage => |d| d.unredirectable_damage.len(),
         UncounterableAbilities => |d| d.uncounterable_abilities.len(),
+        UncounterableSpells => |d| d.uncounterable_spells.len(),
         DamageStays => |d| d.damage_stays.len(),
         ZeroLoyaltyStays => |d| d.zero_loyalty_stays.len(),
         AttackLimits => |d| d.attack_limits.len(),
@@ -6474,11 +6820,14 @@ rule_lists! {
         DamageAsThoughUnblocked => |d| d.damage_as_though_unblocked.len(),
         FlashRules => |d| d.flash_rules.len(),
         SpellGains => |d| d.spell_gains.len(),
+        GrantedMadness => |d| d.granted_madness.len(),
         AbilityAlternatives => |d| d.ability_alternatives.len(),
         InstantActivation => |d| d.instant_activation.len(),
         BlockRequirements => |d| d.block_requirements.len() + d.blocks_each_combat.len(),
-        // The demands counted after the requirements, then those that bind only a declaration with an attacker.
-        AttackRequirements => |d| d.attack_requirements.len() + d.attack_demands.len() + d.attack_requirements_if_any.len(),
+        // The demands counted after the requirements, then those that bind only a declaration with an attacker, then those that name players.
+        AttackRequirements => |d| {
+            d.attack_requirements.len() + d.attack_demands.len() + d.attack_requirements_if_any.len() + d.attack_requirements_on_players.len()
+        },
         MustBeBlocked => |d| d.must_be_blocked.len(),
         MustBeBlockedByExactlyOne => |d| d.must_be_blocked_by_exactly_one.len(),
         SkipSteps => |d| d.skip_steps.len(),
@@ -6499,6 +6848,8 @@ rule_lists! {
         DiceRules => |d| d.dice_rules.len(),
         RollModifiers => |d| d.roll_modifiers.len(),
         CounterBans => |d| d.counter_bans.len(),
+        CounterRemovalBans => |d| d.counter_removal_bans.len(),
+        AnyPlayerActions => |d| d.any_player_actions.len(),
         PlayerCounterBans => |d| d.player_counter_bans.len(),
         CostBans => |d| d.cost_bans.len(),
         UntapBans => |d| d.untap_bans.len(),
@@ -6506,8 +6857,10 @@ rule_lists! {
         CantBecomeUntapped => |d| d.cant_become_untapped.len(),
         FaceUpBans => |d| d.face_up_bans.len(),
         SuspectBans => |d| d.suspect_bans.len(),
+        TargetDemands => |d| d.target_demands.len(),
         TransformBans => |d| d.transform_bans.len(),
         SacrificeBans => |d| d.sacrifice_bans.len(),
+        TriggeredCauseBans => |d| d.triggered_cause_bans.len(),
         RegenerationBans => |d| d.regeneration_bans.len(),
         GrantedWays => |d| d.granted_ways.len(),
         ExileCasts => |d| d.exile_casts.len(),
@@ -6544,6 +6897,7 @@ rule_lists! {
         GrantedPreventions => |d| d.granted_preventions.len(),
         AsTurnedFaceUp => |d| usize::from(d.as_turned_face_up.is_some()),
         AsTransforms => |d| usize::from(d.as_transforms.is_some()),
+        AsAttached => |d| usize::from(d.as_attached.is_some()),
         OpeningHand => |d| usize::from(d.opening_hand.is_some()),
         StepBegin => |d| d.step_begin.len(),
         TurnBegin => |d| d.turn_begin.len(),
@@ -6595,7 +6949,8 @@ pub struct CardTable {
     pub functions_elsewhere: Vec<ZoneKinds>,
     /// Which cards have static abilities: the layers look for sources only among them.
     pub statics: Vec<bool>,
-    /// Per card: what it, or any face or part it brings, asks about where the mana spent came from (`CardDef::mana_told_apart`).
+    /// Per card: what it, or any face or part it brings, asks about where the mana spent came from (`CardDef::mana_told_apart`,
+    /// `CardDef::mana_only_from`).
     pub mana_told_apart: Vec<ManaAsked>,
     /// Which cards have a control-changing static ability (CR 613.1b, `Layer::Control`): what tells whether control could
     /// change without working out the static sources.
@@ -6667,6 +7022,8 @@ pub struct CardTable {
     pub any_granted_replacements: u32,
     /// The cards that could listen for a triggered ability being put on the stack (`Event::TriggerOnStack`, CR 603.3b).
     pub trigger_on_stack: Listeners,
+    /// The cards that could listen for a player choosing targets (`Event::TargetsChosen`, CR 601.2c, 115.7).
+    pub targets_chosen: Listeners,
     /// The cards that could listen for a spell or ability resolving (`Event::Resolved`, CR 608.2n, 608.3).
     pub resolved: Listeners,
     /// The cards that could listen for damage being prevented (`Event::DamagePrevented`, CR 615.13): only then does it matter
@@ -6705,8 +7062,9 @@ pub struct CardTable {
     pub statics_read: Vec<StaticReads>,
     /// What the mana abilities of a card do beside adding mana that a cost paid after them could hang on (`ManaChanges`).
     pub mana_changes: Vec<ManaChanges>,
-    /// Which cards have a mana ability that is activated from the hand (Elvish Spirit Guide's, CR 113.6, 605.1a).
-    pub hand_mana: Vec<bool>,
+    /// Which cards have a mana ability that is activated from the hand (Elvish Spirit Guide's, CR 113.6, 605.1a) or from a graveyard
+    /// (Jack-o'-Lantern's).
+    pub card_mana: Vec<bool>,
     /// Whether any card limits the spells cast each turn.
     pub any_cast_limit: bool,
     /// Which cards have block rules, blocker limits (CR 509.1b) or block capacities (CR 509.1a): the permanents whose static
@@ -6771,6 +7129,9 @@ pub struct CardTable {
     /// Which cards have cost changes or cost additions that function in the command zone (`CardDef::cost_changes_function_in`,
     /// CR 113.6b: eminence): the command zone is looked at for their sources, as the board is for `cost_changes`'.
     pub command_cost_changes: Vec<bool>,
+    /// Which cards have cost changes that function while they are spells on the stack (`CardDef::cost_changes_function_in`,
+    /// CR 113.6b: Kaervek's Torch): the spells there are looked at for their sources too.
+    pub stack_cost_changes: Vec<bool>,
     /// Which cards give spells convoke, delve, improvise or assist (`CardDef::grants_pay_with`): their sources are found on the board.
     pub pay_with_grants: Vec<bool>,
     /// Which cards forbid activating abilities (CR 602.5): their sources are found on the board, as cost changes' are.
@@ -7289,9 +7650,9 @@ impl ManaChanges {
 /// Whether a static ability of `card` could keep mana from being made while its permanent is on the battlefield, by what kind
 /// of rule it is: one that forbids activating abilities (Collector Ouphe, CR 602.5), paying a cost or sacrificing (CR
 /// 101.2), gaining life, which could pay for a mana ability (Rampaging Ferocidon beside The Great Henge and Mana Confluence, CR
-/// 119.7), putting a counter on something, or triggering (CR 603.2); one that changes who controls a permanent (Control Magic on
-/// the creature of a player its controller assists, CR 613.1b); one that changes the mana a permanent produces (Damping
-/// Sphere, CR 106.12b); or one that changes what objects are (Magus of the Moon, CR 305.7, 613.1c-e) or takes abilities away
+/// 119.7), putting a counter on something or removing one, or triggering (CR 603.2); one that changes who controls a permanent
+/// (Control Magic on the creature of a player its controller assists, CR 613.1b); one that changes the mana a permanent produces
+/// (Damping Sphere, CR 106.12b); or one that changes what objects are (Magus of the Moon, CR 305.7, 613.1c-e) or takes abilities away
 /// (613.1f). Not one that only gives something - an ability, power - which its permanent's leaving takes away: that could
 /// be used before. One that changes what things cost is asked what it changes (`cost_changes`), so it is not counted here.
 fn could_hold_mana_back(card: &CardDef) -> bool {
@@ -7300,6 +7661,7 @@ fn could_hold_mana_back(card: &CardDef) -> bool {
         || !card.sacrifice_bans.is_empty()
         || !card.cant_gain_life.is_empty()
         || !card.counter_bans.is_empty()
+        || !card.counter_removal_bans.is_empty()
         || !card.player_counter_bans.is_empty()
         || !card.trigger_rules.is_empty()
         || replacements_of(card).any(|r| r.kind == ReplacementKind::ManaProduction)
@@ -7382,6 +7744,8 @@ impl CardTable {
             for ability in card.abilities.iter().chain(card.delayed) {
                 if let AbilityDef::Static(s) = ability {
                     assert!(s.layer >= Layer::Ability, "{}: a granted static ability applies in layer 6 or later (CR 613.1f)", card.name);
+                    // `layers::banned_keywords` looks for one among what cards print.
+                    assert!(s.cant_have.0 == 0, "{}: a static ability that says what can't be had is printed, never granted", card.name);
                 }
             }
             // `world::sync` looks for what can make a World on the battlefield and in the command zone.
@@ -7522,7 +7886,7 @@ impl CardTable {
                 let mut all = Vec::new();
                 faces(c, &mut all);
                 all.extend(c.meld.map(|m| m.into));
-                all.iter().fold(ManaAsked::NOTHING, |asked, f| asked.and(f.mana_told_apart))
+                all.iter().fold(ManaAsked::NOTHING, |asked, f| asked.and(f.mana_told_apart).and(ManaAsked { own: false, kinds: f.mana_only_from }))
             })
             .collect();
         let control_statics: Vec<bool> = cards.iter().map(|c| c.statics.iter().any(|s| s.layer == Layer::Control)).collect();
@@ -7596,6 +7960,7 @@ impl CardTable {
         let grants_ways: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::GrantedWay(_)))).collect();
         let any_granted_ways = grants_ways.iter().any(|&g| g);
         let trigger_on_stack = Listeners::among(&cards, EventMask::TRIGGER_ON_STACK);
+        let targets_chosen = Listeners::among(&cards, EventMask::TARGETS_CHOSEN);
         let resolved = Listeners::among(&cards, EventMask::RESOLVED);
         let damage_prevented = Listeners::among(&cards, EventMask::DAMAGE_PREVENTED);
         let mana_added = Listeners::among(&cards, EventMask::MANA_ADDED);
@@ -7646,17 +8011,19 @@ impl CardTable {
             .collect();
         let statics_read: Vec<StaticReads> = cards.iter().map(|c| StaticReads::of(c)).collect();
         let mana_changes: Vec<ManaChanges> = cards.iter().map(|c| ManaChanges::of(c)).collect();
-        let hand_mana: Vec<bool> =
-            cards.iter().map(|c| c.abilities.iter().any(|a| matches!(a, AbilityDef::Activated(d) if d.from == ZoneKind::Hand && d.is_mana_ability()))).collect();
+        let card_mana: Vec<bool> = cards
+            .iter()
+            .map(|c| c.abilities.iter().any(|a| matches!(a, AbilityDef::Activated(d) if matches!(d.from, ZoneKind::Hand | ZoneKind::Graveyard) && d.is_mana_ability())))
+            .collect();
         let any_cast_limit = cards.iter().any(|c| c.cast_limit > 0);
         // Where a card's cost changes function (`CardDef::cost_changes_function_in`): the zones the engine looks for their
-        // sources in, the battlefield and the command zone (CR 113.6b: eminence); one said to function anywhere else would
-        // never be asked, so none is made.
+        // sources in, the battlefield, the command zone (CR 113.6b: eminence) and the stack (Kaervek's Torch); one said to
+        // function anywhere else would never be asked, so none is made.
         let changes_costs = |c: &CardDef| !c.cost_changes.is_empty() || !c.cost_additions.is_empty() || !c.cost_options.is_empty();
-        let cost_zones = ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Command]);
+        let cost_zones = ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Command, ZoneKind::Stack]);
         for c in cards.iter() {
             let zones = c.cost_changes_function_in;
-            assert!(zones.0 != 0 && zones.0 & !cost_zones.0 == 0, "{}: cost changes function on the battlefield or in the command zone", c.name);
+            assert!(zones.0 != 0 && zones.0 & !cost_zones.0 == 0, "{}: cost changes function on the battlefield, in the command zone or on the stack", c.name);
             assert!(
                 zones == crate::ability::ON_THE_BATTLEFIELD || changes_costs(c),
                 "{}: it says where cost changes function, and has none",
@@ -7667,13 +8034,15 @@ impl CardTable {
             cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Battlefield)).collect();
         let command_cost_changes: Vec<bool> =
             cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Command)).collect();
+        let stack_cost_changes: Vec<bool> =
+            cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Stack)).collect();
         let pay_with_grants: Vec<bool> = cards.iter().map(|c| !c.grants_pay_with.is_empty()).collect();
         let activation_rules: Vec<bool> = cards.iter().map(|c| !c.activation_rules.is_empty()).collect();
         let trigger_rules: Vec<bool> = cards.iter().map(|c| !c.trigger_rules.is_empty() || !c.additional_triggers.is_empty()).collect();
         let designators: Vec<bool> = cards.iter().map(|c| c.ascend || c.storied).collect();
         let engines: Vec<bool> = cards.iter().map(|c| c.start_your_engines).collect();
         let block_rules: Vec<bool> =
-            cards.iter().map(|c| !c.block_rules.is_empty() || !c.landwalk_exceptions.is_empty() || !c.blocks_as_though_reach.is_empty() || !c.blocker_limits.is_empty() || !c.block_capacities.is_empty() || !c.additional_blocks.is_empty()).collect();
+            cards.iter().map(|c| !c.block_rules.is_empty() || !c.landwalk_exceptions.is_empty() || !c.blocks_as_though_reach.is_empty() || !c.blocker_limits.is_empty() || !c.blocker_minimums.is_empty() || !c.block_capacities.is_empty() || !c.additional_blocks.is_empty()).collect();
         let attack_rules: Vec<bool> = cards.iter().map(|c| !c.attack_rules.is_empty()).collect();
         let goads: Vec<bool> = cards.iter().map(|c| !c.goads.is_empty()).collect();
         let wither_damage: Vec<bool> = cards.iter().map(|c| !c.wither_damage.is_empty()).collect();
@@ -7820,6 +8189,7 @@ impl CardTable {
             grants_replacements,
             any_granted_replacements,
             trigger_on_stack,
+            targets_chosen,
             resolved,
             damage_prevented,
             mana_added,
@@ -7834,7 +8204,7 @@ impl CardTable {
             mana_effect_sacrifices,
             statics_read,
             mana_changes,
-            hand_mana,
+            card_mana,
             any_cast_limit,
             block_rules,
             attack_rules,
@@ -7857,6 +8227,7 @@ impl CardTable {
             ability_grants,
             cost_changes,
             command_cost_changes,
+            stack_cost_changes,
             pay_with_grants,
             activation_rules,
             trigger_rules,
@@ -8551,7 +8922,8 @@ pub static ENCHANT_ABILITY: AbilityDef = AbilityDef::Static(StaticDef { text: "E
 
 /// Madness's linked triggered ability (CR 702.35a), the core's own: "when this card is exiled this way, its owner may
 /// cast it by paying [its madness cost] rather than its mana cost; if they don't, they put it into their graveyard."
-/// The card is the ability's source, in exile where the discard put it, and its cost is the card's `madness`.
+/// The card is the ability's source, in exile where the discard put it, and its cost is that of the madness ability that
+/// exiled it (`Madness::of_data`, CR 607.5): the card's own, or one a permanent gave it, though that has left since (CR 113.7a).
 pub static MADNESS_ABILITY: AbilityDef = AbilityDef::Triggered(TriggeredDef {
     text: "Madness: cast it for its madness cost or put it into your graveyard.",
     effect: madness_resolves,
@@ -8565,13 +8937,15 @@ fn madness_resolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !in_exile(g) {
         return Ok(());
     }
-    let cost = g.card(g.obj(card).card).madness;
+    let madness = Madness::of_data(item.data);
+    let cost = madness.cost(g, g.obj(card).card);
     // Nobody is asked about a card that could not be cast at all (a land, no legal target): it is simply not cast.
     if let Some(cost) = cost
         && g.could_cast_during_resolution(card)
         && matches!(g.ask(item.controller, RequestKind::May { source: card, purpose: Purpose::CastForMadness })?, Answer::Yes)
     {
-        g.cast_during_resolution(card, Some(cost))?;
+        let life = madness.life(g, g.obj(card).card);
+        g.cast_during_resolution_as(card, CastTerms { instead: Some(cost), life, ..CastTerms::default() })?;
     }
     // "If that player doesn't, they put this card into their graveyard": still in exile means it was not cast.
     if in_exile(g) {

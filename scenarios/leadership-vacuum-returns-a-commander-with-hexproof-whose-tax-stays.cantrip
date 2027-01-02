@@ -1,0 +1,67 @@
+# The 2019-08-23 rulings on Leadership Vacuum: it targets the player, so Bot2's commander Geist of Saint Traft goes back though its hexproof
+# keeps Unsummon away; and that return is no cast, so the Geist, cast once, costs {2} more than its {1}{W}{U}: all of five mana.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 6; maximum 20
+Bot2: hand 5; maximum 20
+
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Gleemox x4
+Unsummon
+Leadership Vacuum
+Island x30
+
+[Bot2 Commander]
+Geist of Saint Traft
+
+[Bot2 Deck]
+Gleemox x5
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Command.Geist of Saint Traft.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Unsummon.Cast(Geist of Saint Traft)
+Bot1.Hand.Leadership Vacuum.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Command = Geist of Saint Traft
+? Bot2.Commander.Geist of Saint Traft.CastCount = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Command.Geist of Saint Traft.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Mana =
+Bot2.Battlefield.Geist of Saint Traft.Keywords = Hexproof

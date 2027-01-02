@@ -1,0 +1,11 @@
+{
+  "name": "Vision, Spectral Synthezoid",
+  "manaCost": "{6}{U}{U}",
+  "type": "Legendary Artifact Creature — Robot Hero",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Flying\nOnce during each of your turns, you may cast a noncreature or Robot spell from your hand without paying its mana cost.",
+  "keywords": [
+    "Flying"
+  ]
+}

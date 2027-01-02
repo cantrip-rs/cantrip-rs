@@ -1,0 +1,64 @@
+# Tooth and Claw: "Sacrifice two creatures" needs two creatures. On turn 3 Bot1 has only Grizzly Bears (cast turn 1), so the
+# activation is refused and no Carnivore token is made (CR 118.3). The Bears stay on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Tooth and Claw
+Grizzly Bears
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tooth and Claw.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tooth and Claw.Activate(Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Carnivore = (absent)

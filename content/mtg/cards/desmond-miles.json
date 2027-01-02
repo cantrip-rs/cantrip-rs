@@ -1,0 +1,11 @@
+{
+  "name": "Desmond Miles",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Menace\nDesmond Miles gets +1/+0 for each other Assassin you control and each Assassin card in your graveyard.\nWhenever Desmond Miles deals combat damage to a player, surveil X, where X is the amount of damage it dealt to that player.",
+  "keywords": [
+    "Menace"
+  ]
+}

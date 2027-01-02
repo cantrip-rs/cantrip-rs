@@ -1,0 +1,8 @@
+{
+  "name": "Sachi, Daughter of Seshiro",
+  "manaCost": "{2}{G}{G}",
+  "type": "Legendary Creature — Snake Shaman",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Other Snake creatures you control get +0/+1.\nShamans you control have \"{T}: Add {G}{G}.\""
+}

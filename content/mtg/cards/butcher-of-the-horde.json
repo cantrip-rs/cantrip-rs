@@ -1,0 +1,11 @@
+{
+  "name": "Butcher of the Horde",
+  "manaCost": "{1}{R}{W}{B}",
+  "type": "Creature — Demon",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nSacrifice another creature: This creature gains your choice of vigilance, lifelink, or haste until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,44 @@
+# Gluttonous Guest: "Whenever you sacrifice a Blood token, you gain 1 life." (CR 603.2). Bot1 sacrifices a Treasure token from Strike It
+# Rich for mana: nothing triggers and its life stays 20. That mana then pays for the Guest's Blood token, and sacrificing the Blood gains 1.
+
+[Bot1 Deck]
+Gluttonous Guest
+Black Lotus
+Mox Ruby
+Strike It Rich
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gluttonous Guest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+? Stack.Count = 0
+? Bot1.Life = 20
+Bot1.Battlefield.Blood Token.Activate
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot1.Battlefield = Mox Ruby; Gluttonous Guest

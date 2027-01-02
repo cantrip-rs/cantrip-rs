@@ -1,0 +1,49 @@
+# "The next spell you cast this turn has convoke" (CR 702.51a): Bot2's Shock, cast after the Wand's ability resolved, is not a spell Bot1 casts and does not
+# use the grant up. Bot1's Raise the Alarm, an instant, then has convoke: Memnite is tapped for {1} and Mox Pearl pays {W}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Wand of the Worldsoul
+Memnite
+Raise the Alarm
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wand of the Worldsoul.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wand of the Worldsoul.Activate(Ability: next spell)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Raise the Alarm.Cast(Convoke: Memnite)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Mana =

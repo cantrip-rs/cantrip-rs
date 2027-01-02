@@ -1,0 +1,51 @@
+# Accomplished Alchemist: on turn 3 Bot1 gains 3 from Healing Salve and loses 3 to its own Lightning Bolt; {T} then adds three
+# mana of one color (the 2021-04-16 ruling). On turn 5, with no life gained, the same ability adds nothing; on turn 7 the first
+# ability adds one.
+
+[Bot1 Deck]
+Accomplished Alchemist
+Black Lotus
+Mox Emerald
+Healing Salve
+Lightning Bolt
+Mox Pearl
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Accomplished Alchemist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Accomplished Alchemist.Subtypes = Druid; Elf
+? Bot1.Battlefield.Accomplished Alchemist.Power = 2
+? Bot1.Battlefield.Accomplished Alchemist.Toughness = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Battlefield.Accomplished Alchemist.Activate(Ability: X mana; Color: Black)
+? Bot1.Mana = {B}{B}{B}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Accomplished Alchemist.Activate(Ability: X mana; Color: Black)
+? Bot1.Mana =
+? Bot1.Battlefield.Accomplished Alchemist.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Battlefield.Accomplished Alchemist.Activate(Ability: one mana; Color: White)
+? Bot1.Mana = {W}

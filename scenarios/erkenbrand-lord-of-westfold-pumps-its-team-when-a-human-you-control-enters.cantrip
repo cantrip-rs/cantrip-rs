@@ -1,0 +1,42 @@
+# Erkenbrand, Lord of Westfold: "Whenever Erkenbrand or another Human you control enters, creatures you control get +1/+0 until end of turn."
+# Erkenbrand enters on turn 1 and pumps itself until the end of that turn only. On turn 3 Bot1's Templar Knight (a Human) enters, so
+# Erkenbrand and the Templar each get +1/+0 for that turn: Erkenbrand is 3/3 plus one, so 4/3, and the turn 1 bonus is gone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Erkenbrand, Lord of Westfold
+Templar Knight
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Erkenbrand, Lord of Westfold.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Erkenbrand, Lord of Westfold.Power = 4
+? Bot1.Battlefield.Erkenbrand, Lord of Westfold.Toughness = 3
+? Bot1.Battlefield.Templar Knight.Power = 4

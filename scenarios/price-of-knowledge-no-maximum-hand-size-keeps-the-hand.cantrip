@@ -1,0 +1,58 @@
+# Price of Knowledge: "Players have no maximum hand size." Turn 1 Bot1 casts it as in the first scenario. Bot2 takes 7 at its turn 2 upkeep
+# (20 to 13), then draws to eight and plays nothing: at its cleanup step it keeps all eight cards, since there is no maximum (CR 402.2).
+# At its turn 4 upkeep it has eight cards in hand and takes 8 more (13 to 5).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Price of Knowledge
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Price of Knowledge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 13
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 5
+
+[Expect]
+Bot2.Life = 5
+Bot2.Hand.Count = 8
+Bot1.Life = 20

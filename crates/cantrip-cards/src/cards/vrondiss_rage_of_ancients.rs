@@ -12,22 +12,13 @@ const CREATE: Question = Question::new(
 );
 const PING: Question = Question::new("DamageItself", "have Vrondiss deal 1 damage to itself?", "", "Deal 1 damage", "Don't");
 
-/// "When this token deals damage" (CR 603.2, 120.8): combat damage or not, to anything. Written `.once_per_batch()`: a token that
-/// damages two creatures at once has dealt damage once (CR 603.2c).
-fn this_deals_damage(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { source: dealer, amount, .. } if *dealer == source && *amount > 0 => Fired::PLAIN,
-        _ => None,
-    }
-}
-
 /// The 5/4 red and green Dragon Spirit creature token Vrondiss makes (CR 111.1, 111.4).
 static DRAGON_SPIRIT: CardDef = CardDef {
     colors: Some(ColorSet(ColorSet::of(Color::Red).0 | ColorSet::of(Color::Green).0)),
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(5),
     toughness: Some(4),
-    abilities: &[triggered(when(EventMask::DAMAGE, this_deals_damage), sacrifice_self, "When this token deals damage, sacrifice it.").once_per_batch()],
+    abilities: &[triggered(triggers::THIS_DEALS_DAMAGE, sacrifice_self, "When this token deals damage, sacrifice it.")],
     text: "When this token deals damage, sacrifice it.",
     ..token!(Dragon Spirit)
 };

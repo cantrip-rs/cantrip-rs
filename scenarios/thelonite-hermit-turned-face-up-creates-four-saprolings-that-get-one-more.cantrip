@@ -1,0 +1,51 @@
+# Thelonite Hermit, Morph {3}{G}{G}: cast face down for {3} on turn 1, it is a 2/2 and makes nothing. On turn 3 the morph cost is refused with only one green mana;
+# on turn 5 {3}{G}{G} turns it face up, and it creates four 1/1 green Saprolings, 2/2 as "All Saprolings get +1/+1" (CR 702.37e, 613.4c).
+
+[Bot1 Deck]
+Gleemox x5
+Thelonite Hermit
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Thelonite Hermit.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Power = 2
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Battlefield.#1.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.#1.Activate
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Thelonite Hermit.Power = 1
+Bot1.Battlefield.Saproling Token#1.Power = 2
+Bot1.Battlefield.Saproling Token#4.Toughness = 2
+Bot1.Battlefield.Saproling Token#4.Colors = Green
+Bot1.Battlefield.Saproling Token#5 = (absent)

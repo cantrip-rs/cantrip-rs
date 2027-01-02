@@ -1,0 +1,80 @@
+# Sea Troll's ability (CR 509.1h): a colourless Ornithopter blocks the Troll, which is not a blue creature, so the {U} activation is refused.
+# The positive control on turn 7: a blue Merfolk Looter blocks the Troll and the same activation is accepted.
+[Bot1 Deck]
+Mox Sapphire
+Sea Troll
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Merfolk Looter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sea Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Merfolk Looter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sea Troll)
+Bot2.Block(Ornithopter > Sea Troll)
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Sea Troll.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Sea Troll)
+Bot2.Block(Merfolk Looter > Sea Troll)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sea Troll.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+[Expect]
+Turn = 7
+Bot2.Graveyard = Merfolk Looter; Ornithopter
+Bot1.Battlefield.Sea Troll.Tapped = true
+Bot1.Battlefield.Sea Troll.Damage = 0

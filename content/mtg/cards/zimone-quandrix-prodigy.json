@@ -1,0 +1,8 @@
+{
+  "name": "Zimone, Quandrix Prodigy",
+  "manaCost": "{G}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{1}, {T}: You may put a land card from your hand onto the battlefield tapped.\n{4}, {T}: Draw a card. If you control eight or more lands, draw two cards instead."
+}

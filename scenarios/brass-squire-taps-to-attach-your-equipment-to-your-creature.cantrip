@@ -1,0 +1,73 @@
+# Brass Squire: Forest turn 1 casts Bonesplitter; Grizzly Bears is cast turn 3; Brass Squire is cast turn 5 with three lands.
+# On turn 7 the Squire taps to attach Bonesplitter (an Equipment you control) to Grizzly Bears (a creature you control).
+# Bot2's Leonin Scimitar and Ornithopter can't be the targets, and the Squire is tapped for the cost.
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Brass Squire
+Bonesplitter
+Grizzly Bears
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Leonin Scimitar
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Leonin Scimitar.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brass Squire.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Brass Squire.Activate
+! Bot1.Target(Bot2.Battlefield.Leonin Scimitar)
+Bot1.Target(Bonesplitter)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Brass Squire.Tapped = true
+Bot1.Battlefield.Bonesplitter.AttachedTo = Grizzly Bears

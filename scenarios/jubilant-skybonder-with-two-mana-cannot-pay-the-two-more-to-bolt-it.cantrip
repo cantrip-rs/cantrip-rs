@@ -1,0 +1,39 @@
+# Jubilant Skybonder: Lightning Bolt costs Bot2 {2}{R} against the Skybonder (CR 601.2f). With two mana (Mox Ruby and a Mountain) the cast is
+# refused, and the Skybonder stays a 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Jubilant Skybonder
+Island x16
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Mountain
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jubilant Skybonder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jubilant Skybonder)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Jubilant Skybonder.Power = 2

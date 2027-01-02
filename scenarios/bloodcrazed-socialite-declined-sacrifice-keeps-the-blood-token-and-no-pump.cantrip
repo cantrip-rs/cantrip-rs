@@ -1,0 +1,55 @@
+# Bloodcrazed Socialite on the same board as the attacking scenario, but Bot1 declines the optional sacrifice on attack. The Blood
+# token stays, the Socialite stays 3/3 (power 3 in the second main phase), and Bot2 takes 3: 20 to 17.
+[Bot1 Deck]
+Bloodcrazed Socialite
+Black Lotus
+Swamp x2
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Bloodcrazed Socialite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodcrazed Socialite > Bot2)
+Bot1.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Swamp; Swamp; Bloodcrazed Socialite; Blood Token
+Bot1.Battlefield.Bloodcrazed Socialite.Power = 3
+? Stack.Count = 0

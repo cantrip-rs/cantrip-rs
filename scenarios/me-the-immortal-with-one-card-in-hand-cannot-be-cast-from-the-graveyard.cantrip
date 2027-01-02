@@ -1,0 +1,34 @@
+# Entombed on turn 1. Two cards must be discarded and Bot1 has only one in hand once the mana is made.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Entomb
+Mox Emerald
+Me, the Immortal
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Me, the Immortal)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Graveyard.Me, the Immortal.Cast(Cost: short)
+
+[Expect]
+Bot1.Hand = Black Lotus
+Bot1.Graveyard.Me, the Immortal.Power = 3

@@ -1,0 +1,46 @@
+# Chaos Wand's ability (turn 1, paid with Black Lotus mana and an Island) targets the opponent. Bot2's library is Grizzly Bears,
+# Island, Lightning Bolt, Island, Island: the Bears and the Island are exiled and are not instants or sorceries, and the Bolt
+# stops the exiling. Bot1 casts it for free (the "may"), aiming it at Bot2, so Bot2 goes to 17. The Bears and the Island go to
+# the bottom of Bot2's library in a random order (a count is checked, not the order); the Bolt is not exiled any more.
+# The Bolt is Bot2's card, so it goes to Bot2's graveyard (its owner's), not Bot1's.
+# Turn 1 has no draw, so Bot2's library is still in its deck order. The game ends
+# on turn 1, before any draw from Bot1's two remaining Islands.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Chaos Wand
+Island x6
+
+[Bot2 Deck]
+Swamp x7
+Grizzly Bears
+Island
+Lightning Bolt
+Island
+Island
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chaos Wand.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Chaos Wand.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Chaos Wand; Island
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot2.Life = 17
+Bot2.Library.Count = 4
+Bot2.Graveyard = Lightning Bolt
+Exile =

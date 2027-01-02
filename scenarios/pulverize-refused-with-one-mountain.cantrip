@@ -1,0 +1,36 @@
+# Pulverize (CR 118.9): the alternative cost is sacrificing two Mountains, and with one Mountain on the battlefield it cannot be paid. The hard cost
+# {4}{R}{R} is not payable either: Bot1 has two Moxen and an Island. The cast is refused and nothing is destroyed.
+
+[Bot1 Deck]
+Pulverize
+Mox Pearl
+Mox Jet
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Pulverize.Cast(Ability: Sacrifice; Cost: short)
+! Bot1.Hand.Pulverize.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot2.Battlefield = Mox Sapphire
+Stack.Count = 0

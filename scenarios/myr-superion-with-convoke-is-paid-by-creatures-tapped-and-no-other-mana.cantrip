@@ -1,0 +1,46 @@
+# Eirdu, Carrier of Dawn gives Myr Superion convoke, which is no mana (CR 702.51a): Eirdu tapped pays {1}, and Gleemox's {U}{U} can't pay the
+# other. With Memnite to tap as well nothing more is owed, and the {U}{U} stay in the pool.
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Deck]
+Gleemox x7
+Eirdu, Carrier of Dawn
+Memnite
+Myr Superion
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Eirdu, Carrier of Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Myr Superion.Cast(Mana: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Myr Superion.Cast(Convoke: Eirdu, Carrier of Dawn, Memnite)
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Myr Superion.Power = 5
+Bot1.Battlefield.Memnite.Tapped = true

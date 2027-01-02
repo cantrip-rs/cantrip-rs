@@ -468,12 +468,28 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives the activated abilities, mana abilities apart, of lands an opponent of its controller controls, and the synthetic boards hold no such land; its scenario shows Castle Ardenvale's ability on it, and neither that land's mana ability nor its controller's own land's; it reads them through the view and writes abilities only",
     ),
     (
+        "Manascape Refractor",
+        "its effect gives the activated abilities of every land on the battlefield, and the synthetic boards hold no land there beside the object asked about; its scenarios show the abilities of a Forest, a Strip Mine and a Shivan Gorge, those of both players' lands, and none with no land left; it reads them through the view and writes abilities only",
+    ),
+    (
         "Territory Forge",
         "its effect gives the activated abilities of the artifact or land card exiled with it, and the mana ability a basic land's subtype implies (CR 305.6), a link no synthetic state makes; it reads them through the view and writes abilities only",
     ),
     (
+        "Drach'Nyen",
+        "its bonus is the power of the card exiled with it, a link no synthetic state makes; its scenarios show an exiled card's power, a power defined in exile, and only menace with nothing exiled",
+    ),
+    (
+        "Psychic Paper",
+        "its effect gives the name and creature type chosen as it became attached, choices no synthetic state holds; its scenarios show both on the creature, and chosen again for another",
+    ),
+    (
         "Vile Manifestation",
         "its effect counts the cards with cycling in its controller's graveyard, and the synthetic graveyards hold only Llanowar Elves and Lightning Bolt; its scenarios show +1/+0 for each cycling and typecycling card, and nothing for other cards or an opponent's",
+    ),
+    (
+        "Commander's Insignia",
+        "its effect counts the times its controller has cast their commander from the command zone, and no commander was cast in the synthetic games; its scenarios show +1/+1 for each cast, both partners' among them, and nothing for a cast from hand",
     ),
     (
         "Graceblade Artisan",
@@ -516,12 +532,20 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the lands with the name of the card exiled with it, a link no synthetic state makes; its scenarios show +1/+1 for each such land of every player",
     ),
     (
+        "Dark Impostor",
+        "its effect gives the activated abilities of the creature cards exiled with it, a link no synthetic state makes; its scenarios show the mana ability of an exiled Elf being activated by the Impostor",
+    ),
+    (
         "Knight of the Reliquary",
         "its effect counts the land cards in its controller's graveyard, and the synthetic graveyards hold only creature cards; a scenario of the card shows the +1/+1 for each",
     ),
     (
         "Soulflayer",
         "its effect gives the listed keywords of the creature cards its delve exiled, a link no synthetic state makes; its scenarios show the keywords of one and of several exiled cards, a card that leaves exile, and none for a noncreature card or a permanent that was not cast",
+    ),
+    (
+        "Rayami, First of the Fallen",
+        "its effect gives the listed keywords of the exiled creature cards with a blood counter, and no synthetic card has one; its scenarios show the keywords of several exiled cards, and none from a card without a counter or a Vehicle card",
     ),
     (
         "Takeno, Samurai General",
@@ -548,12 +572,20 @@ const INERT: &[(&str, &str)] = &[
         "its effect grants the activated abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show the abilities of one and of several exiled artifacts",
     ),
     (
+        "Mairsil, the Pretender",
+        "its effect grants the activated abilities of the exiled cards its controller owns with cage counters on them, and no synthetic board puts a cage counter on a card; its scenarios show the abilities of caged cards, none for a card without a cage counter or while another player controls it, and the limit of one activation each turn",
+    ),
+    (
         "Steward of the Harvest",
         "its effect grants the activated abilities of the land cards exiled with it, a link no synthetic state makes; its scenarios show a Forest's, a Strip Mine's and a Mountain's",
     ),
     (
         "Rex, Cyber-Hound",
         "its effect grants the activated abilities of the cards in exile with a brain counter, and the synthetic boards hold no such card; a scenario shows Rex use the activated ability of a creature card it exiled from a graveyard",
+    ),
+    (
+        "Kelsien, the Plague",
+        "its effect counts the experience counters its controller has, and the synthetic players have none; its scenarios show +1/+1 for each experience counter from a ping that kills, and none from a ping that does not kill",
     ),
     (
         "Idris, Soul of the TARDIS",
@@ -568,12 +600,24 @@ const INERT: &[(&str, &str)] = &[
         "the jump-start it gives a card changes no characteristic: the cast it allows looks for it on the card; its scenarios show the cast, the discard, the exile after, and none once the turn has ended",
     ),
     (
+        "Vanguard of the Restless",
+        "its effect counts the times its controller has cast their commander from the command zone, and the synthetic boards have no commander; its scenarios show +1/+1 for each of two casts, for Spirits its controller controls only",
+    ),
+    (
         "Outcaster Greenblade",
         "its effect counts the Deserts its controller controls, and the synthetic boards hold none; its scenarios show +1/+1 for a Desert it controls, and none for an opponent's Desert or a land that is no Desert",
     ),
     (
+        "Mycosynth Fiend",
+        "its effect adds the poison counters its controller's opponents have, and no synthetic player has any; its scenario shows +1/+1 for each counter of two opponents together and none for its controller's own",
+    ),
+    (
         "Tempest Djinn",
         "its effect counts the basic Islands its controller controls, and the synthetic boards hold none; its scenario shows +1/+0 for each basic Island, and none for an opponent's Island or a nonbasic one",
+    ),
+    (
+        "Confession Dial (Escape)",
+        "the escape it gives a card changes no characteristic: the cast it allows looks for it on the card; its scenarios show that cast and its cost of three exiled cards",
     ),
     (
         "Ellywick Tumblestrum emblem",
@@ -582,6 +626,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Skill Borrower",
         "its effect copies the activated abilities of the artifact or creature card on top of its controller's library, and the synthetic libraries hold no such card with an activated ability; its scenarios show the mana ability of a creature and of an artifact on top, the ability of the top card of its controller's library when its owner is another player, and none for a land on top",
+    ),
+    (
+        "Elturel Survivors",
+        "its effect counts the lands of the player it is attacking, and no synthetic object is attacking; its scenario shows +2/+0 against a player with two lands, +1/+0 for the myriad token against one with one, and nothing once combat is over",
     ),
     (
         "Conspicuous Snoop",
@@ -636,6 +684,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the Auras attached to it, and the synthetic boards hold no attachments; its scenario shows +2/+2 for the one Aura attached to it and nothing for an Aura on another creature",
     ),
     (
+        "Aura Gnarlid",
+        "its effect counts the Auras on the battlefield, and the synthetic boards hold none; its scenarios show +1/+1 for a Pacifism on the battlefield, and that a blocker of smaller power cannot block it",
+    ),
+    (
         "Knowledge Is Power",
         "its effect counts the cards its controller has drawn this turn, and the synthetic histories hold no draw; its scenarios show +X/+X for its controller's draws, none of the opponent's, and nothing again on the next turn",
     ),
@@ -656,8 +708,16 @@ const INERT: &[(&str, &str)] = &[
         "its power effect counts the party of its controller, and the synthetic boards hold no Cleric, Rogue, Warrior or Wizard; its scenarios show +1/+0 for each creature in the party",
     ),
     (
+        "Jubilant Skybonder (Spells your opponents cast",
+        "the ability it gives is only a mark that its cost change looks for, so its own effect writes nothing on any object; its scenarios show the {2} more for each creature with it that an opponent's spell targets, and none for a creature without flying",
+    ),
+    (
         "Crown of Skemfar",
         "its effect counts the Elves its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Elf it controls, as one more arrives, and none for an opponent's Elf",
+    ),
+    (
+        "Armored Ascension (Enchanted creature gets +1/+1 for each Plains you control",
+        "its power and toughness effect counts the Plains its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Plains of the Aura's controller on an opponent's creature, and none for that opponent's Plains",
     ),
     (
         "Marauding Knight",
@@ -680,16 +740,32 @@ const INERT: &[(&str, &str)] = &[
         "its effect reads the mana values of its controller's commanders, and no synthetic object is a commander; its scenarios show the greatest among them in any zone, none of an opponent's, not a phased-out one, and +0/+0 with none",
     ),
     (
+        "Kalemne, Disciple of Iroas",
+        "its effect counts the experience counters its controller has, and the synthetic boards give no player any; its scenarios show a counter for a five-drop, none for a four-drop, and none for an opponent's five-drop",
+    ),
+    (
         "Rolling Hamsphere",
         "its effect counts the Hamsters its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each of six Hamsters",
+    ),
+    (
+        "Crash of Rhino Beetles",
+        "its effect gives +10/+10 while its controller controls ten or more lands, and the synthetic boards hold fewer; its scenarios show 5/5 with nine lands, 15/15 with ten, and trample over a blocking Ornithopter",
     ),
     (
         "Vishgraz, the Doomhive",
         "its effect adds the poison counters its controller's opponents have, and no synthetic player has any; its scenarios show +1/+1 for each counter of two opponents together and none for its controller's own",
     ),
     (
+        "Cairn Wanderer",
+        "its effect gives the listed keywords of the creature cards in every graveyard, and no creature card in the synthetic graveyards has one of them; its scenarios show the keywords of cards in an opponent's graveyard, haste lost with the card that had it, and nothing from a Vehicle card",
+    ),
+    (
         "Umbris, Fear Manifest",
         "its effect counts the cards its controller's opponents own in exile, and the synthetic boards hold none; its scenarios show +1/+1 for each card there",
+    ),
+    (
+        "Yavimaya Enchantress",
+        "its effect counts the enchantments on the battlefield, and the synthetic boards hold none; its scenarios show +1/+1 for a Pacifism on the battlefield, and 2/2 with no enchantment on the battlefield",
     ),
     (
         "Rampant Frogantua",
@@ -698,6 +774,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Heroes' Podium",
         "its effect counts the other legendary creatures its controller controls, and the synthetic boards hold none; its scenario shows nothing for one legendary creature alone and +1/+1 each for two",
+    ),
+    (
+        "Greven, Predator Captain",
+        "its effect counts the life its controller has lost this turn, and no synthetic player has lost any; a scenario of the card shows +3/+0 for 3 life lost, 1 life gained not taken off, and the bonus gone the next turn",
     ),
     (
         "Dollhouse of Horrors (copy exception)",
@@ -712,8 +792,24 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the unspent mana of its controller, and no synthetic player has any; its scenario shows +1/+1 for each, restricted mana included, as it is added and kept",
     ),
     (
+        "Omnath, Locus of Mana",
+        "its effect counts its controller's unspent green mana, and no synthetic player has any; its scenarios show +1/+1 for each, restricted mana included",
+    ),
+    (
+        "Minthara, Merciless Soul",
+        "its effect counts its controller's experience counters, and no synthetic player has any; its scenario shows +1/+0 for each",
+    ),
+    (
         "Bruenor Battlehammer",
         "its power effect counts the Equipment attached to each creature, and the synthetic boards hold no attachments; its scenario shows +2/+0 for each Equipment on two creatures and nothing for a creature without one",
+    ),
+    (
+        "Gornog, the Red Reaper",
+        "its power effect counts the Cowards its controller's opponents control, and the synthetic boards hold none; its scenarios show +1/+0 for one Coward, +2/+0 for two once its text names Elf, and nothing on a creature that is no Warrior",
+    ),
+    (
+        "Greymond, Avacyn's Stalwart (Humans you control have each",
+        "its effect gives the pair its controller chose as it entered, and no synthetic object holds a chosen option; its scenarios show each of the three pairs",
     ),
 ];
 

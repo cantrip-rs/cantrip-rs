@@ -1,0 +1,55 @@
+# Trickster's Elk (its rulings of 2024-06-07): bestowed on Ornithopter, which loses the artifact type, its flying and its 0/2, and
+# then gains flying and hexproof from Brilliant Wings, which it keeps. Cast for its mana cost, a second Elk is a 3/3 creature.
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Ornithopter
+Trickster's Elk
+Brilliant Wings
+Mox Emerald
+Mox Emerald
+Trickster's Elk
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Trickster's Elk.Cast(Bot1.Battlefield.Ornithopter; Ability: Bestow)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Types = Creature
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Bot1.Battlefield.Ornithopter.Keywords = (absent)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Brilliant Wings.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Trickster's Elk.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Trickster's Elk#2.Types = Enchantment; Creature
+Bot1.Battlefield.Trickster's Elk#2.Power = 3
+Bot1.Battlefield.Ornithopter.Toughness = 3

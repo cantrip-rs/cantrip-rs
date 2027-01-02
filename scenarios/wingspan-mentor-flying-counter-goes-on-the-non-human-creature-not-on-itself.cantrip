@@ -1,0 +1,35 @@
+# Wingspan Mentor: "When this creature enters, put a flying counter on target non-Human creature you control." Mentor is a Human, so
+# its own enters trigger must pick Bot1's Memnite (a non-Human Construct with no flying). The Memnite gains flying; Mentor does not.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Wingspan Mentor
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wingspan Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Count = 2
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Wingspan Mentor.Keywords = (absent)
+? Bot1.Battlefield.Wingspan Mentor.Power = 1
+? Bot1.Battlefield.Wingspan Mentor.Toughness = 3

@@ -1,0 +1,8 @@
+{
+  "name": "Kenessos, Priest of Thassa",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Creature — Merfolk Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "If you would scry a number of cards, scry that many cards plus one instead.\n{3}{G/U}: Look at the top card of your library. If it's a Kraken, Leviathan, Octopus, or Serpent creature card, you may put it onto the battlefield. If you don't put the card onto the battlefield, you may put it on the bottom of your library."
+}

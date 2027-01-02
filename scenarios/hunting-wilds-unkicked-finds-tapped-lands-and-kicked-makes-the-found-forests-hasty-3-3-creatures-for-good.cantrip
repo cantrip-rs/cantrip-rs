@@ -1,0 +1,85 @@
+# With eight Gleemoxes made red and one Forest the {3}{G} kicker can't be paid, so the first Hunting Wilds only puts two
+# Forest cards onto the battlefield tapped. Taiga is a Forest card, Island isn't. The kicked one untaps the two lands it
+# found and makes them green 3/3 creatures with haste that are still lands: they attack at once and are still creatures
+# on turn 5 (CR 611.2c). The Forest Bot1 played and the lands of the first Hunting Wilds are not animated.
+
+[Variant]
+Bot1: hand 11; maximum 11
+
+[Bot1 Deck]
+Hunting Wilds
+Hunting Wilds
+Gleemox x8
+Forest
+Island x6
+Taiga
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Hunting Wilds.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Hunting Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Forest#1; Forest#2; Forest#3)
+Bot1.Search(Forest#1; Forest#2)
+? Bot1.Battlefield.Forest#2.Tapped = true
+? Bot1.Battlefield.Forest#3.Tapped = true
+? Bot1.Battlefield.Forest#3.Types = Land
+? Bot1.Shuffles = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Hand.Hunting Wilds.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest; Taiga)
+? Bot1.Battlefield.Taiga.Tapped = false
+? Bot1.Battlefield.Taiga.Types = Land; Creature
+? Bot1.Battlefield.Taiga.Colors = Green
+? Bot1.Battlefield.Taiga.Power = 3
+? Bot1.Battlefield.Taiga.Toughness = 3
+? Bot1.Battlefield.Taiga.Keywords = Haste
+? Bot1.Battlefield.Forest#1.Types = Land
+? Bot1.Battlefield.Forest#2.Types = Land
+? Bot1.Battlefield.Forest#3.Types = Land
+? Bot1.Battlefield.Forest#4.Types = Land; Creature
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Taiga > Bot2; Forest#4 > Bot2)
+[T5 Bot1.Main1]
+? Bot2.Life = 14
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Taiga.Power = 3
+Bot1.Battlefield.Forest#4.Power = 3
+Bot1.Battlefield.Forest#4.Keywords = Haste

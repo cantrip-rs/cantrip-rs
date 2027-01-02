@@ -1,0 +1,35 @@
+# Dawn Charm's third mode ("Counter target spell that targets you", CR 701.6a): Bot2's Shock aimed at Bot1 is countered by the Charm, paid by
+# two Plains. Bot1 keeps its life, the Shock goes to Bot2's graveyard and the Charm to Bot1's.
+[Bot1 Deck]
+Plains
+Plains
+Dawn Charm
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Dawn Charm.Cast
+Bot1.Modes(Counter target spell that targets you)
+Bot1.Target(Stack.Shock)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Graveyard = Shock
+Bot1.Graveyard = Dawn Charm

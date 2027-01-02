@@ -1,0 +1,38 @@
+# Manifold Insights, three players, cast by Bot2: the next opponent in turn order is Bot3, not Bot1, so Bot3 chooses first and takes Serra
+# Angel, and Bot1 has only Grizzly Bears left. Both cards go to Bot2's hand.
+
+[Bot1 Deck]
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Manifold Insights
+Forest x4
+Serra Angel
+Grizzly Bears
+Island x10
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Manifold Insights.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot3.Choose(Serra Angel)
+! Bot1.Choose(Serra Angel)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot2.Hand = Forest; Forest; Forest; Forest; Grizzly Bears; Serra Angel
+Bot2.Library.Count = 10

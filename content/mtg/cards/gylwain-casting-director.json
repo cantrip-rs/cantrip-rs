@@ -1,0 +1,8 @@
+{
+  "name": "Gylwain, Casting Director",
+  "manaCost": "{1}{G}{W}",
+  "type": "Legendary Creature — Human Bard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever Gylwain or another nontoken creature you control enters, choose one —\n• Create a Royal Role token attached to that creature.\n• Create a Sorcerer Role token attached to that creature.\n• Create a Monster Role token attached to that creature."
+}

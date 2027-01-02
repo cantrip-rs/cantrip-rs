@@ -1,0 +1,64 @@
+# Miles "Tails" Prower: Bot1's Sky Skiff, which flies, draws it a card and gets no counter; its Consulate Dreadnought, which doesn't, gets
+# a flying counter and draws nothing. Bot2's Vehicle does neither. Flash and flying: Tails is cast in Bot2's turn.
+
+[Variant]
+Bot1: hand 9; maximum 20
+Bot2: hand 9; maximum 20
+
+[Bot1 Deck]
+Gleemox x6
+Miles "Tails" Prower
+Sky Skiff
+Consulate Dreadnought
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Sky Skiff
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Miles "Tails" Prower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Sky Skiff.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sky Skiff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Consulate Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Miles "Tails" Prower.Keywords = Flash; Flying
+Bot1.Battlefield.Consulate Dreadnought.Counters.Flying = 1
+Bot1.Battlefield.Consulate Dreadnought.Keywords = Flying
+Bot1.Battlefield.Sky Skiff.Counters.Flying = (absent)
+Bot1.Hand.Count = 2
+Bot2.Battlefield.Sky Skiff.Counters.Flying = (absent)

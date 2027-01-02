@@ -1,0 +1,49 @@
+# In response to Netherborn Altar's ability on turn 3 Bot2 destroys the Altar with Shatter. The ability resolves on its own (CR 113.7a) and uses
+# the one soul counter the Altar last had (CR 608.2h): Liesa goes to hand and Bot1 loses 3 life (40 to 37).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Swamp
+Netherborn Altar
+Black Lotus
+Island x4
+Island x12
+
+[Bot2 Deck]
+Shatter
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Netherborn Altar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Netherborn Altar.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Netherborn Altar)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Swamp
+? Bot1.Life = 40
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 37
+Bot1.Hand.Count = 6

@@ -202,16 +202,17 @@ pub fn shown_by_question(game: &Game, seat: PlayerId) -> HashSet<ObjectId> {
 /// Any other frame's up to its start, told once it is done: an action being announced and paid for (CR 601.2), which may
 /// be given up whole, and the turn's own procedures (the opening's mulligans, a step's turn-based actions, putting triggers
 /// on the stack), whose clients are told each as one. All of it once the game is over, whatever frame was left waiting:
-/// nothing is answered again, and what ended it (the reveals of CR 708.9 among it) reaches every seat.
+/// nothing is answered again, and what ended it (the reveals of CR 708.9 among it) reaches every seat. A place in all that was
+/// recorded (`Game::recorded`): the games before a restart (CR 728) come first, whole.
 pub fn publishable(game: &Game) -> usize {
-    let len = game.log.len();
+    let len = game.recorded();
     if game.is_over() {
         return len;
     }
     match game.state.agenda.last() {
         Some(frame) if frame.pending.is_some() => match frame.kind {
-            FrameKind::Resolve { .. } => (frame.log_kept as usize).min(len),
-            _ => (frame.log_mark as usize).min(len),
+            FrameKind::Resolve { .. } => (game.past.len() + frame.log_kept as usize).min(len),
+            _ => (game.past.len() + frame.log_mark as usize).min(len),
         },
         _ => len,
     }
@@ -221,7 +222,7 @@ pub fn publishable(game: &Game) -> usize {
 /// still be cut back, so that seat keeps what it was last shown. The run is seen by the player asked and by the player
 /// answering for them (CR 724.5).
 pub fn deferred(game: &Game, seat: PlayerId) -> bool {
-    publishable(game) < game.log.len() && !game.is_over() && game.pending().is_some_and(|r| !game.state.sees_as(seat, r.player))
+    publishable(game) < game.recorded() && !game.is_over() && game.pending().is_some_and(|r| !game.state.sees_as(seat, r.player))
 }
 
 /// The seat that answers `request`: the player it is asked of, or the player controlling them (CR 724.5).

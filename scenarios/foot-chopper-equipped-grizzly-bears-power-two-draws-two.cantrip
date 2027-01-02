@@ -1,0 +1,66 @@
+# Foot Chopper moved to Grizzly Bears (2/2) with Equip {2}; the equipped creature has flying (CR 301.5c, 613.1f). Turn 3: Forest and
+# Mox Sapphire pay {1}{G} for Bears. Turn 5: Mox Jet and Mox Sapphire pay the equip cost. The Bears and the
+# Ninja hit Bot2 for 3 (20 -> 17), and only the equipped Bears set off the ability. Bot1 accepts, the Bears (power 2) are sacrificed and Bot1 draws two (CR 121.1). Hand: 7 - 3 casts = 4, +1 turn-3 draw = 5, -1 Forest,
+# -1 Bears = 3, +1 turn-5 draw = 4, -1 Island = 3, +2 = 5. Library 10 -> 9 -> 8 -> 6. Battlefield: Mox Jet, Mox Sapphire, Forest, Island,
+# Foot Chopper, Ninja Token = 6 (the Ninja is no longer attached).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Foot Chopper
+Forest
+Grizzly Bears
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Foot Chopper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Foot Chopper.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Foot Chopper.AttachedTo = Grizzly Bears
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2; Ninja Token > Bot2)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 6
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Ninja Token.Power = 1

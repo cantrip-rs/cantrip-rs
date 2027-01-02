@@ -1,0 +1,48 @@
+# Shield of Duty and Reason (CR 702.16): the enchanted Memnite has protection from green and from blue, so Bot2's Giant
+# Growth and Unsummon can't target it, while its red Lightning Bolt can.
+
+[Bot1 Deck]
+Mox Pearl
+Memnite
+Shield of Duty and Reason
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Giant Growth
+Unsummon
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shield of Duty and Reason.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.ProtectionFrom = Blue; Green
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Shield of Duty and Reason; Memnite

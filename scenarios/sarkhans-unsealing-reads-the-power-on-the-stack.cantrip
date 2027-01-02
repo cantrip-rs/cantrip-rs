@@ -1,0 +1,61 @@
+# The rulings: Maro's power is defined on the stack too, by the six cards left in Bot1's hand, so the first ability triggers;
+# Triskelion is a 1/1 there, whatever counters it will enter with, and triggers nothing.
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Sarkhan's Unsealing
+Maro
+Triskelion
+Mox Ruby
+Mox Emerald
+Black Lotus x4
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sarkhan's Unsealing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Maro.Cast
+Bot1.Target(Bot2)
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Hand.Triskelion.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Triskelion.Power = 4
+Bot2.Life = 16

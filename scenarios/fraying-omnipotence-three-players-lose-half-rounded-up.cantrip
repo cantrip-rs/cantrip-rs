@@ -1,0 +1,92 @@
+# Fraying Omnipotence with three players, cast by Bot2 on turn 5: each player loses half their life rounded up (Bot3, Bolted to
+# 17, loses 9), then discards half their hand rounded up, then sacrifices half their creatures rounded up (Bot2 one of one, Bot3
+# one of two, Bot1 two of three). Bot2 chooses first, then Bot3, then Bot1: turn order from the active player, not seat order.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island
+Plains
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Mox Sapphire
+Black Lotus
+Fraying Omnipotence
+Island
+Island
+Plains
+Forest
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Plains
+Swamp
+Forest
+Mountain
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Fraying Omnipotence.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 10
+Bot2.Choose(Forest)
+Bot3.Choose(Swamp; Forest; Mountain)
+Bot1.Choose(Swamp)
+Bot3.Choose(Memnite)
+Bot1.Choose(Memnite#1; Ornithopter)
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 10
+Bot3.Life = 8
+Bot1.Battlefield.Memnite.Power = 1
+Bot3.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard.Count = 4
+Bot3.Graveyard.Count = 4
+Bot1.Graveyard.Count = 4
+Bot2.Hand.Count = 1
+Bot3.Hand.Count = 2
+Bot1.Hand.Count = 1

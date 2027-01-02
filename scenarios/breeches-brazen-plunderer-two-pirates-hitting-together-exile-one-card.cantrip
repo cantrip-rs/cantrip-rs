@@ -1,0 +1,72 @@
+# Breeches, Brazen Plunderer: "Whenever one or more Pirates you control deal damage to your opponents" is one trigger for the opponent, however
+# many Pirates hit at once. Bot1 casts Cloud Pirates (a 1/1 Pirate) on turn one, and Breeches on turn three. On turn five both attack Bot2
+# with no blocker: Breeches deals 3 and Cloud Pirates deals 1, all in one combat damage step, so Bot2 goes from 20 to 16 and exactly one card
+# (the Plains on top of its library) is exiled, not two.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mountain
+Forest
+Cloud Pirates
+Breeches, Brazen Plunderer
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Island
+Island
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Pirates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Breeches, Brazen Plunderer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Breeches, Brazen Plunderer > Bot2; Cloud Pirates > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Life = 16
+Exile.Count = 1
+Exile = Plains

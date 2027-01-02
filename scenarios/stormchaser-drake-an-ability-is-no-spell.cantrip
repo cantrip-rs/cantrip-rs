@@ -1,0 +1,33 @@
+# Lightning Greaves' equip ability targets Stormchaser Drake, but an ability is no spell: Bot1 draws nothing. Hand: 5 with the turn 3
+# draw, minus Lightning Greaves = 4.
+
+[Bot1 Deck]
+Gleemox x2
+Stormchaser Drake
+Lightning Greaves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Stormchaser Drake.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lightning Greaves.Activate(Ability: Equip; Stormchaser Drake)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Lightning Greaves.AttachedTo = Stormchaser Drake
+Bot1.Hand.Count = 4

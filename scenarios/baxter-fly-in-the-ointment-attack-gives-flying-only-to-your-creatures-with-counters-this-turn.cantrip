@@ -1,0 +1,67 @@
+# Baxter, Fly in the Ointment: "Whenever Baxter enters or attacks, each creature you control with a counter on it gains
+# flying until end of turn." On turn 3 Baxter (one counter from the draw) and Arcbound Worker (one counter) gain it,
+# also the Worker that is not attacking; Memnite without a counter does not, nor does Bot2's Arcbound Worker. On turn 4
+# it is gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Memnite
+Baxter, Fly in the Ointment
+Arcbound Worker
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Arcbound Worker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Baxter, Fly in the Ointment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arcbound Worker.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Baxter, Fly in the Ointment > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Baxter, Fly in the Ointment.Keywords = Flying
+? Bot1.Battlefield.Arcbound Worker.Keywords = Flying
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Arcbound Worker.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Battlefield.Baxter, Fly in the Ointment.Keywords = (absent)
+Bot1.Battlefield.Arcbound Worker.Keywords = (absent)

@@ -1,0 +1,57 @@
+# Artificial Evolution changes Giant to Construct in the text of Cast Off on the stack (CR 612.2): "Destroy all non-Construct creatures." Memnite, a Construct,
+# stays, and Bot2's Hill Giant is destroyed.
+
+[Bot1 Deck]
+Gleemox x6
+Realm-Cloaked Giant
+Artificial Evolution
+Plains x15
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Realm-Cloaked Giant.Cast(Ability: Adventure)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Cast Off)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Giant)
+Bot1.Modes(Construct)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant
+Bot2.Battlefield.Memnite.Damage = 0
+Exile = Realm-Cloaked Giant

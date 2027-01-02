@@ -1,0 +1,119 @@
+# Toralf's Hammer gives a legendary creature +3/+0 (not a Memnite). The equipped creature's ability unattaches the Hammer as
+# a cost, deals 3 damage and returns it. Its target bounced in response, the Hammer stays unattached on the battlefield (the
+# ruling). The Hammer is the damage's source: Silver Knight, with protection from red, can be targeted and takes none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Toralf, God of Fury
+Isamaru, Hound of Konda
+Memnite
+Mox Jet
+Black Lotus
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Mox Pearl
+Silver Knight
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Toralf, God of Fury.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Toralf's Hammer.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Toralf's Hammer.AttachedTo = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl#1.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Silver Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Toralf's Hammer.Activate(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Isamaru, Hound of Konda.Activate(Bot2)
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Toralf's Hammer = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Toralf, God of Fury.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Toralf's Hammer.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Memnite.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Toralf's Hammer.Tapped = false
+? Bot1.Battlefield.Toralf's Hammer.AttachedTo = (absent)
+? Bot1.Battlefield.Memnite.Tapped = true
+! Bot1.Battlefield.Memnite.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Toralf's Hammer.Activate(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Isamaru, Hound of Konda.Activate(Bot2.Battlefield.Silver Knight)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Silver Knight.Damage = 0
+Bot1.Battlefield.Toralf's Hammer = (absent)
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2

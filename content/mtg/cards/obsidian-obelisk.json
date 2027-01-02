@@ -1,0 +1,6 @@
+{
+  "name": "Obsidian Obelisk",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters tapped.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a multicolored spell."
+}

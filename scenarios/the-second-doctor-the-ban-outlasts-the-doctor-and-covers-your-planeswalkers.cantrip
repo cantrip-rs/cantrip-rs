@@ -1,0 +1,77 @@
+# Bot2 draws at Bot1's end step. The Second Doctor is destroyed in Bot2's turn, but the ban "during their next turn" goes on (CR 611.2a):
+# neither Bot1 nor its Gideon can be attacked, but Bot3 can. On turn 5 Bot2 attacks: the ban was for one turn.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Gleemox x7
+The Second Doctor
+Gideon of the Trials
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Doom Blade
+Concordant Crossroads
+Gleemox
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.The Second Doctor.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Gideon of the Trials.Cast
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+Bot2.Accept
+Bot3.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(The Second Doctor)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Graveyard = The Second Doctor
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+! Bot2.Attack(Memnite > Bot1.Battlefield.Gideon of the Trials)
+Bot2.Attack(Memnite > Bot3)
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1.Battlefield.Gideon of the Trials)
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot3.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield.Gideon of the Trials.Counters.Loyalty = 2

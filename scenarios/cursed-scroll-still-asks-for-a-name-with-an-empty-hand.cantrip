@@ -1,0 +1,38 @@
+# Cursed Scroll with no cards in hand: a name is still chosen, nothing is revealed and no damage is dealt (the 2008-08-01
+# ruling). Bot1 goes first with seven cards, all of which it has cast.
+
+[Bot1 Deck]
+Mox Ruby
+Sol Ring
+Black Lotus
+Mox Jet
+Mox Pearl
+Cursed Scroll
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cursed Scroll.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cursed Scroll.Activate(Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Island)
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot2.Life = 20

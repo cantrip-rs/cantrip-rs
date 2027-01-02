@@ -1,0 +1,12 @@
+{
+  "name": "Herald of Anguish",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nFlying\nAt the beginning of your end step, each opponent discards a card.\n{1}{B}, Sacrifice an artifact: Target creature gets -2/-2 until end of turn.",
+  "keywords": [
+    "Flying"
+  ],
+  "improvise": true
+}

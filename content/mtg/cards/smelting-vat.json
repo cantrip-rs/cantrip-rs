@@ -1,0 +1,6 @@
+{
+  "name": "Smelting Vat",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}, Sacrifice another artifact: Reveal the top eight cards of your library. Put up to two noncreature artifact cards with total mana value less than or equal to the sacrificed artifact's mana value from among them onto the battlefield and the rest on the bottom of your library in a random order."
+}

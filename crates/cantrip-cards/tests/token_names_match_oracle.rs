@@ -108,6 +108,15 @@ fn makes_one_of_a_chosen_type(text: &str) -> bool {
     text.contains("creature token of the chosen color and type")
 }
 
+/// Whether `text` lists the token's characteristics apart from the "create ... token" ("Create a red and white creature token with
+/// those characteristics. • 3/1 Human Warrior with trample and haste.", Outlaws' Merriment): the token is named for the types
+/// its line gives (CR 111.4), all of them, after the power and toughness the line gives `def`.
+fn lists_the_characteristics_of(text: &str, def: &CardDef, words: &str) -> bool {
+    let (Some(power), Some(toughness)) = (def.power, def.toughness) else { return false };
+    let line = format!("\u{2022} {power}/{toughness} {words} with ");
+    text.contains("creature token with those characteristics") && text.lines().any(|l| l.starts_with(&line))
+}
+
 /// Whether `text` names a token `name`: "a ... token named [name]", or "create [name], a ... token"; or
 /// "create a [name] token" where the token is the Oracle card of that name (CR 111.11), which the reminder text then gives a mana cost
 /// ("It's a {6} artifact ...").
@@ -135,7 +144,7 @@ fn token_names_are_what_the_creating_text_says() {
                 let words = words.join(" ");
                 if def.name != format!("{words} Token") {
                     wrong.push(format!("{}: its token {} is not named for its subtypes, {words}", card.name, def.name));
-                } else if !makes_unnamed(&text, &words) && !makes_one_of_a_chosen_type(&text) {
+                } else if !makes_unnamed(&text, &words) && !makes_one_of_a_chosen_type(&text) && !lists_the_characteristics_of(&text, def, &words) {
                     wrong.push(format!("{}: no \"{words} ... token\" in its text names {} (written with `token!`)", card.name, def.name));
                 }
             } else if let Some(&(_, said)) = PREDEFINED_NAMED.iter().find(|(name, _)| *name == def.name) {
@@ -165,6 +174,19 @@ fn a_list_of_kinds_before_one_token_names_each_of_them() {
     // A kind in a list that never reaches "token" names nothing, and neither does one whose token is then named.
     assert!(!makes_unnamed("Sacrifice a Clue, Food, or Treasure.", "Clue"));
     assert!(!makes_unnamed("Create a Clue or Food token named Lunch.", "Clue"));
+}
+
+#[test]
+fn a_token_listed_by_its_characteristics_is_held_to_its_whole_line() {
+    static WARRIOR: CardDef = CardDef { types: TypeSet::of(&[CardType::Creature]), power: Some(3), toughness: Some(1), ..token!(Human Warrior) };
+    static SMALL: CardDef = CardDef { power: Some(2), ..WARRIOR };
+    let text = "Create a red and white creature token with those characteristics.\n\u{2022} 3/1 Human Warrior with trample and haste.";
+    assert!(lists_the_characteristics_of(text, &WARRIOR, "Human Warrior"));
+    // A name with a type left out or another type, other numbers, and a text that creates no token from its list.
+    assert!(!lists_the_characteristics_of(text, &WARRIOR, "Warrior"));
+    assert!(!lists_the_characteristics_of(text, &WARRIOR, "Human Cleric"));
+    assert!(!lists_the_characteristics_of(text, &SMALL, "Human Warrior"));
+    assert!(!lists_the_characteristics_of("\u{2022} 3/1 Human Warrior with trample and haste.", &WARRIOR, "Human Warrior"));
 }
 
 #[test]

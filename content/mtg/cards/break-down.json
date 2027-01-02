@@ -1,0 +1,6 @@
+{
+  "name": "Break Down",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment. Create a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")"
+}

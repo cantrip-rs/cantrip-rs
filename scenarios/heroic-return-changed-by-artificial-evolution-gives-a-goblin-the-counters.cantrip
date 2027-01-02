@@ -1,0 +1,42 @@
+# "Hero" is a creature type word of Heroic Return's text (CR 612.2). Artificial Evolution changes it to Goblin while the spell is on the stack,
+# so Goblin Piker (2/1), no Hero, enters with two additional +1/+1 counters.
+[Bot1 Deck]
+Gleemox x2
+Black Lotus x2
+Entomb
+Heroic Return
+Artificial Evolution
+Goblin Piker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Goblin Piker)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Heroic Return.Cast(Goblin Piker)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Heroic Return)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Hero)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Goblin Piker.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Goblin Piker.Power = 4
+Bot1.Battlefield.Goblin Piker.Toughness = 3

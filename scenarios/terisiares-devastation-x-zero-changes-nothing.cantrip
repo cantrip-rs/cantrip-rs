@@ -1,0 +1,49 @@
+# Terisiare's Devastation with X = 0 (cost {2}{B}{B}): "You lose 0 life and create 0 tapped Powerstone tokens. Then all creatures
+# get -0/-0" - nothing changes. Bot1 stays at 20, no Powerstone appears, and Bot2's Ornithopter (0/2) is still 0/2 and alive.
+# Bot1 has four Swamps on turn 7 and pays exactly four mana.
+
+[Bot1 Deck]
+Swamp x4
+Terisiare's Devastation
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Terisiare's Devastation.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard = Terisiare's Devastation
+Bot2.Battlefield = Ornithopter; Island; Island; Island
+Bot2.Battlefield.Ornithopter.Toughness = 2

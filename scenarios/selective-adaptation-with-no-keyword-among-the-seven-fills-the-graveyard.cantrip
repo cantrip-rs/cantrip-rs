@@ -1,0 +1,40 @@
+# None of the revealed cards has one of the twelve keywords, so nothing is chosen and all go to the graveyard. A library of four cards is
+# revealed whole.
+
+[Variant]
+Bot1: hand 7
+
+[Bot1 Deck]
+Gleemox x6
+Selective Adaptation
+Grizzly Bears
+Forest
+Hill Giant
+Lightning Bolt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Selective Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Library.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 5

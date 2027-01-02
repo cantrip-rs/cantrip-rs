@@ -1,0 +1,70 @@
+# Root Greevil's ability cannot be paid with Plains, Mox Pearl and Mox Jet; a Forest makes it payable. Bot1 chooses white. Bot1's Holy
+# Strength and Bot2's Pacifism, both white, are destroyed. Bot2's black Unholy Strength and its white creature Savannah Lions stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Holy Strength
+Plains
+Forest
+Root Greevil
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Pacifism
+Unholy Strength
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Root Greevil.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Unholy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Root Greevil.Activate(Cost: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Root Greevil.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+
+[Expect]
+Bot1.Graveyard = Holy Strength; Root Greevil; Black Lotus
+Bot2.Graveyard = Pacifism; Black Lotus
+Bot2.Battlefield = Unholy Strength; Savannah Lions; Mox Jet

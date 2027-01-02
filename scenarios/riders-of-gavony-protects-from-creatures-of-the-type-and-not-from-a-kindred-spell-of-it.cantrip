@@ -1,0 +1,52 @@
+# Riders of Gavony, Goblin chosen: Humans have protection from Goblin creatures, not from Goblins. Bot2's Tarfire, a Kindred Instant of
+# type Goblin, is no creature, so it can target Elite Vanguard and its damage isn't prevented (CR 702.16b, 702.16e). Mogg Fanatic's
+# ability, of a Goblin creature, can't target the Vanguard, but can target Memnite, no Human.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Riders of Gavony
+Elite Vanguard
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Tarfire
+Mogg Fanatic
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Riders of Gavony.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Elite Vanguard.ProtectionFromCreaturesOf = Goblin
+? Bot1.Battlefield.Riders of Gavony.ProtectionFromCreaturesOf = Goblin
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mogg Fanatic.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Mogg Fanatic.Activate(Bot1.Battlefield.Elite Vanguard)
+Bot2.Battlefield.Mogg Fanatic.Activate(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Tarfire.Cast(Bot1.Battlefield.Elite Vanguard)
+[Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Elite Vanguard; Memnite; Black Lotus; Black Lotus
+Bot1.Battlefield = Plains; Riders of Gavony

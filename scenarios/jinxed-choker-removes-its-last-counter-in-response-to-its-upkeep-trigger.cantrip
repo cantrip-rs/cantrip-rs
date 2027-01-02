@@ -1,0 +1,72 @@
+# Jinxed Choker's upkeep damage is its charge-counter count as the trigger resolves (CR 120.3, 608.2h). Bot1 starts its upkeep with one counter
+# and, while the trigger is on the stack, removes that counter with the Choker's own ability: the count is then zero, so no damage is
+# dealt and Bot1 stays at 20.
+[Bot1 Deck]
+Jinxed Choker
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Jinxed Choker.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Jinxed Choker.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Jinxed Choker.Counters.Charge = (absent)
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Jinxed Choker.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jinxed Choker.Counters.Charge = (absent)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+[Expect]
+Bot1.Life = 20

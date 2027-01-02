@@ -1,0 +1,48 @@
+# Once Memnite attacks it is tapped, and the mana ability granted by Karametra's Favor is refused until it untaps. Turn 3: Favor enters on
+# Memnite (two Forests), then Memnite attacks Bot2 for one; in the second main phase the granted ability is refused.
+
+[Bot1 Deck]
+Forest
+Memnite
+Karametra's Favor
+Forest
+Shock
+Forest
+Mountain
+Island
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Karametra's Favor.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Memnite.Activate(Color: Red; Ability: any color)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Karametra's Favor.AttachedTo = Memnite
+Bot1.Mana =

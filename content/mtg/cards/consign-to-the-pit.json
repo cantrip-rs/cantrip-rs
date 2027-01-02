@@ -1,0 +1,6 @@
+{
+  "name": "Consign to the Pit",
+  "manaCost": "{5}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. Consign to the Pit deals 2 damage to that creature's controller."
+}

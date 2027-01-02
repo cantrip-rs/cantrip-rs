@@ -1,0 +1,11 @@
+{
+  "name": "Shimmer Dragon",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flying\nAs long as you control four or more artifacts, this creature has hexproof. (It can't be the target of spells or abilities your opponents control.)\nTap two untapped artifacts you control: Draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

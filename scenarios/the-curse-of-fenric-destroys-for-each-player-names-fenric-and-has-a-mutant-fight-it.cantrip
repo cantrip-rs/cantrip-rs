@@ -1,0 +1,77 @@
+# The Curse of Fenric, chapter by chapter with three players. I: Bot1's Memnite and Bot2's Grizzly Bears are destroyed and each player gets a Mutant; Bot3's Darksteel Myr, indestructible,
+# is not destroyed, so Bot3 gets none (CR 608.2h). II, on turn 4: the Myr becomes a 6/6 legendary Horror creature named Fenric without abilities, no artifact any more; a Mutant token can't be
+# chosen. III, on turn 7: Bot2's Mutant fights Fenric; deathtouch destroys it now, and its 6 damage the Mutant.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+The Curse of Fenric
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot3.Choose(Darksteel Myr)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Hand.The Curse of Fenric.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot3.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Omniscience; The Curse of Fenric; Mutant Token
+? Bot2.Battlefield = Mutant Token
+? Bot3.Battlefield = Darksteel Myr
+? Bot2.Battlefield.Mutant Token.Tapped = false
+? Bot2.Battlefield.Mutant Token.Power = 3
+? Bot2.Battlefield.Mutant Token.Toughness = 3
+? Bot2.Battlefield.Mutant Token.Colors = Green
+? Bot2.Battlefield.Mutant Token.Subtypes = Mutant
+? Bot2.Battlefield.Mutant Token.Keywords = Deathtouch
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+[T4 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Mutant Token)
+Bot1.Target(Bot3.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Battlefield.Fenric.Power = 6
+? Bot3.Battlefield.Fenric.Toughness = 6
+? Bot3.Battlefield.Fenric.Types = Creature
+? Bot3.Battlefield.Fenric.Supertypes = Legendary
+? Bot3.Battlefield.Fenric.Subtypes = Horror
+? Bot3.Battlefield.Fenric.Keywords = (absent)
+[T7 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Mutant Token)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield =
+Bot3.Battlefield =
+Bot3.Graveyard = Darksteel Myr; Island
+Bot1.Battlefield = Omniscience; Mutant Token; Ornithopter
+Bot1.Graveyard = The Curse of Fenric; Memnite; Show and Tell; Black Lotus

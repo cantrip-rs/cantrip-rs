@@ -12,6 +12,8 @@
 //!   has its payer pay while that can't cause them to discard.
 //! - A part that puts counters on what it takes can't take what counters of its kind can't be put on (CR 101.2, 118.3; Solemnity's
 //!   ruling: a loyalty ability's plus, "put a page counter on this artifact"), but where it puts none.
+//! - A part that removes counters can't take those that can't be removed (CR 101.2, 118.3; Fear of Sleep Paralysis), so what it
+//!   takes counters of any kind from is worth only the others to it.
 //! - A part that taps its source is the {T} symbol, and one that untaps it the {Q} symbol (`Does::is_source_symbol`, CR 107.5,
 //!   107.6): a creature that hasn't been under its controller's control continuously since their most recent turn began can't pay
 //!   either, unless it has haste or a static ability lets its abilities be activated as though it had (CR 302.6).
@@ -24,7 +26,7 @@
 //! as something resolves, a special action's (CR 116.2) or a cost to attack or block, which the bans on costs leave alone.
 
 use cantrip_api::*;
-use cantrip_api::pay::{Act, Draws, PayRule, Payment, Take, Zones};
+use cantrip_api::pay::{Act, Does, Draws, PayRule, Payment, Take, Zones};
 
 use crate::{static_rules, Cx};
 
@@ -34,6 +36,11 @@ pub(crate) fn takes(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &Pay
     let mut take = (rule.takes)(cx, paying);
     if !judged(rule) {
         return take;
+    }
+    if rule.does.act == Act::RemoveCounters && paying.kind().is_none() && let Some(goal) = &mut take.rule.goal {
+        for (worth, &id) in goal.worth.iter_mut().zip(&take.from) {
+            *worth -= stuck_counters(cx, id);
+        }
     }
     // Most often every one may be taken, and nothing is kept aside to say so.
     let Some(first) = take.from.iter().position(|&id| !may_take(cx, paid, paying, rule, id)) else {
@@ -75,14 +82,25 @@ pub(crate) fn payable(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &P
     }
 }
 
-/// Whether a part could be forbidden something it takes: it takes from the battlefield or a hand to a graveyard, puts counters, is
-/// {T} or {Q}, or a ban on costs reads it as a keyword's act (`PayRule::banned_as`).
+/// How many counters on `id` can't be removed (CR 101.2, `CardDef::counter_removal_bans`).
+fn stuck_counters(cx: &Cx, id: ObjectId) -> i32 {
+    cx.s().obj(id).counter_kinds().filter(|&(kind, _)| !crate::counters::removable(cx, id, kind)).map(|(_, n)| n).sum()
+}
+
+/// Whether a part could be forbidden something it takes: it takes from the battlefield or a hand to a graveyard, exiles
+/// permanents, puts or removes counters, is {T} or {Q}, or a ban on costs reads it as a keyword's act (`PayRule::banned_as`).
 fn judged(rule: &PayRule) -> bool {
     let does = &rule.does;
     does.act == Act::Remove && does.to == Zones::GRAVEYARD && does.from.meets(Zones::BATTLEFIELD.and(Zones::HAND))
-        || does.act == Act::PutCounters
+        || exiles_permanents(does)
+        || matches!(does.act, Act::PutCounters | Act::RemoveCounters)
         || does.is_source_symbol()
         || rule.banned_as.is_some()
+}
+
+/// Whether a part exiles permanents (CR 701.13a).
+fn exiles_permanents(does: &Does) -> bool {
+    does.act == Act::Remove && does.to == Zones::EXILE && does.from.meets(Zones::BATTLEFIELD)
 }
 
 /// Whether the payer of `paying` may take `id` for `rule`'s part, of a cost paid for `paid`, as `takes` judges each one it lists.
@@ -90,8 +108,8 @@ pub(crate) fn may_take_for(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rul
     may_take(cx, paid, paying, rule, id)
 }
 
-/// Whether the payer of `paying` may take `id` for `rule`'s part, of a cost paid for `paid`: a sacrifice, a discard, counters put,
-/// a {T}, a {Q} or a keyword's act that the rules allow (the module's words). Anything else a part does no ban reaches.
+/// Whether the payer of `paying` may take `id` for `rule`'s part, of a cost paid for `paid`: a sacrifice, a discard, counters put
+/// or removed, a {T}, a {Q} or a keyword's act that the rules allow (the module's words). Anything else a part does no ban reaches.
 fn may_take(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &PayRule, id: ObjectId) -> bool {
     if !judged(rule) {
         return true;
@@ -103,8 +121,12 @@ fn may_take(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &PayRule, id
         return false;
     }
     let does = &rule.does;
+    // "You may exile ... If you do" as a triggered ability resolves (CR 118.12), which it may be unable to cause.
+    if exiles_permanents(does) {
+        return paid.is_some() || crate::ops::exilable(cx, id);
+    }
     if !(does.act == Act::Remove && does.to == Zones::GRAVEYARD && does.from.meets(Zones::BATTLEFIELD.and(Zones::HAND))
-        || does.act == Act::PutCounters
+        || matches!(does.act, Act::PutCounters | Act::RemoveCounters)
         || does.is_source_symbol())
     {
         return true;
@@ -112,6 +134,17 @@ fn may_take(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &PayRule, id
     if does.act == Act::PutCounters {
         return paying.n == 0
             || paying.kind().is_none_or(|kind| !static_rules::counters_banned(cx, cx.cards(), id, cx.s().obj(id).controller, kind));
+    }
+    if does.act == Act::RemoveCounters {
+        return paying.n == 0
+            || match paying.kind() {
+                Some(kind) => crate::counters::removable(cx, id, kind),
+                // With none that can't be removed the ban reaches nothing: "remove all" of no counters is paid.
+                None => {
+                    let stuck = stuck_counters(cx, id);
+                    stuck == 0 || cx.s().obj(id).counters_in_all() > stuck
+                }
+            };
     }
     let payer = paying.payer();
     if does.is_source_symbol() {
@@ -130,14 +163,14 @@ fn may_take(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &PayRule, id
 /// while a static ability says it can't be sacrificed for that (`CardDef::cost_bans`: Yasharn, Implacable Earth's nonland
 /// permanents, Angel of Jubilation's creatures), which leave a cost paid for anything else (`None`) alone; and, for a cost a
 /// resolving spell or ability has the player pay ("unless [they] sacrifice", "you may sacrifice ... If you do", CR 118.12),
-/// not when that spell or ability can't cause them to sacrifice (CR 101.2, Tamiyo, Collector of Tales's ruling: "something
-/// happens unless you sacrifice" can't be paid).
+/// not when that spell or ability can't cause them to sacrifice, or not that permanent (The Master, Multiplied) (CR 101.2,
+/// Tamiyo, Collector of Tales's ruling: "something happens unless you sacrifice" can't be paid).
 pub(crate) fn may_sacrifice_for(cx: &Cx, player: PlayerId, id: ObjectId, paid: Option<CostFor>) -> bool {
     cx.s().obj(id).controller == player
         && !static_rules::cant_be_sacrificed(cx, cx.cards(), id)
         && match paid {
             Some(f) => !banned(cx, player, f, CostPayment::Sacrifice(id)),
-            None => resolution_may_cause(cx, player, CauseKind::Sacrifice),
+            None => resolution_may_cause(cx, player, CauseKind::Sacrifice) && !crate::ops::own_triggered_ability_cant_take(cx, player, id),
         }
 }
 

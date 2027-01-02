@@ -1,0 +1,44 @@
+# Falkenrath Celebrants has menace (CR 702.111b): two or more creatures may block it. Bot2 has two Memnites; on turn 5 they block
+# the Celebrants together. The block is legal, so the Celebrants deals no damage to Bot2 (Bot2 stays at 20) and the two
+# Memnites share the Celebrants' damage. Under flying, neither Memnite could block it at all and Bot2 would take 4.
+
+[Bot1 Deck]
+Falkenrath Celebrants
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Falkenrath Celebrants.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Falkenrath Celebrants > Bot2)
+Bot2.Block(Memnite > Falkenrath Celebrants; Memnite#2 > Falkenrath Celebrants)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Falkenrath Celebrants.Power = 4

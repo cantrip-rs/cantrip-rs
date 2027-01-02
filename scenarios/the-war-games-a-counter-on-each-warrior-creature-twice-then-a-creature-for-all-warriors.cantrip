@@ -1,0 +1,63 @@
+# II and III each put a +1/+1 counter on every Warrior creature: the tokens and Bot2's Goblin Piker, but not Memnite.
+# IV: Bot1 exiles its Memnite and, by the ability that makes (CR 603.12), all Warriors, Bot2's too; Bot2's Grizzly Bears
+# stay.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+The War Games
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Goblin Piker
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The War Games.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.The War Games.Counters.Lore = 2
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Warrior Token#1.Power = 2
+? Bot2.Battlefield.Goblin Piker.Power = 3
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Warrior Token#1.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Warrior Token#1.Power = 3
+[T7 Bot1.Main1]
+? Bot1.Battlefield.The War Games.Counters.Lore = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Warrior Token#1.Power = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Battlefield = Grizzly Bears; Mox Emerald; Mox Ruby
+Bot1.Battlefield = Mox Pearl
+Exile = Goblin Piker; Memnite

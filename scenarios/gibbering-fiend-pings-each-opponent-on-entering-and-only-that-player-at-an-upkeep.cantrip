@@ -1,0 +1,47 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune (artifact, creature, land, sorcery). In a game of
+# three Gibbering Fiend deals 1 damage to each opponent as it enters. At Bot2's upkeep it deals 1 to Bot2 alone, and at
+# Bot3's to Bot3 alone; at Bot1's own upkeep it does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island x5
+Mox Ruby
+Mox Emerald
+Gibbering Fiend
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Bot3 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gibbering Fiend.Cast
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+? Bot3.Life = 19
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+? Bot3.Life = 19
+[T3 Bot3.Main1]
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18

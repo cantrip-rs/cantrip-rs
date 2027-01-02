@@ -1,0 +1,58 @@
+# Soul Partition exiles Bot2's Grizzly Bears: its owner may play it while it stays exiled, at its own timing (the ruling), and as Bot1's
+# opponent pays {2} more: refused with {G}{G}, cast with four mana.
+
+[Variant]
+Bot1: hand 8; maximum 20
+Bot2: hand 10; maximum 20
+
+[Bot1 Deck]
+Gleemox x4
+Soul Partition
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Soul Partition.Cast(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+! Bot2.Exile.Grizzly Bears.Cast
+[T4 Bot2.Upkeep]
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+[T4 Bot2.Main1]
+! Bot2.Exile.Grizzly Bears.Cast(Mana: short)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Exile.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Exile =
+Bot2.Battlefield.Grizzly Bears.Power = 2

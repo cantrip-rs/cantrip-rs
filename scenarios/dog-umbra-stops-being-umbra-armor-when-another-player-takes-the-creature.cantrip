@@ -1,0 +1,45 @@
+# Bot1's Umbra is on its own Memnite, which attacked on turn 1. Bot2 takes the creature: it can't attack for Bot2, and Shock kills it.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Dog Umbra
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Mox Ruby
+Shock
+Raging Goblin
+Mox Ruby
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dog Umbra.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Raging Goblin)
+[T2 Bot2.Main2]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 19
+Bot1.Graveyard = Dog Umbra; Memnite; Black Lotus

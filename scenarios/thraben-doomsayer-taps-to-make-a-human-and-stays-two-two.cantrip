@@ -1,0 +1,54 @@
+# Thraben Doomsayer ({1}{W}{W}): "{T}: Create a 1/1 white Human creature token." Bot1 pays with two Mox Pearls and a Mox Ruby on turn 1,
+# and taps the Doomsayer on turn 3 and again on turn 5 (summoning sickness ends on turn 3). Two Humans are made; the Doomsayer is
+# tapped at the end and, at 20 life, is still a 2/2 with no other pump.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Thraben Doomsayer
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thraben Doomsayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Thraben Doomsayer.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Thraben Doomsayer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Thraben Doomsayer.Toughness = 2
+Bot1.Battlefield.Thraben Doomsayer.Power = 2
+Bot1.Battlefield.Thraben Doomsayer.Tapped = true
+Bot1.Life = 20

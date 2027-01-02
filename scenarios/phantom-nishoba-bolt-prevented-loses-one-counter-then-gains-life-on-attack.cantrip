@@ -1,0 +1,96 @@
+# Phantom Nishoba (7 counters): Bot2's Lightning Bolt is prevented (CR 615.1) and removes one counter, leaving a 6/6, and Bot1 takes
+# nothing. On turn 9 the 6/6 trample attacks with no blocker: Bot2 takes 6, and Bot1 gains 6 because the Nishoba dealt 6 damage (CR 120.1).
+
+[Bot1 Deck]
+Black Lotus
+Phantom Nishoba
+Forest
+Forest
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Grizzly Bears
+Forest
+Forest
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Phantom Nishoba.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phantom Nishoba)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Phantom Nishoba.Counters.PlusOnePlusOne = 6
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Phantom Nishoba > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phantom Nishoba.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Phantom Nishoba.Power = 6
+Bot1.Life = 26
+Bot2.Life = 14

@@ -1,0 +1,59 @@
+# Vampire Interloper is cast with the madness Falkenrath Gorger gave it while Anje Falkenrath's trigger waits under the madness ability. Shock then kills the Gorger. The
+# card had madness as it last was in exile (CR 603.4, 608.2h), so Anje untaps.
+
+[Bot1 Deck]
+Gleemox x6
+Falkenrath Gorger
+Anje Falkenrath
+Vampire Interloper
+Plains x15
+
+[Bot2 Deck]
+Gleemox
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Falkenrath Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Anje Falkenrath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Anje Falkenrath.Activate
+Bot1.Choose(Vampire Interloper)
+Bot1.Triggers(Anje Falkenrath; Vampire Interloper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Falkenrath Gorger)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Falkenrath Gorger
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Anje Falkenrath.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Anje Falkenrath.Tapped = false

@@ -1,0 +1,35 @@
+# Nomads' Assembly counts Bot1's creatures as it resolves: Memnite makes one Kor Soldier. It rebounds, and in Bot1's next upkeep it is
+# cast from exile for nothing: now there are two creatures, so two more tokens. Bot2's Ornithopter never counts.
+
+[Bot1 Deck]
+Black Lotus x2
+Memnite
+Nomads' Assembly
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nomads' Assembly.Cast
+[Bot1.Main2]
+? Exile = Nomads' Assembly
+? Bot1.Battlefield.Kor Soldier Token.Power = 1
+? Bot1.Battlefield.Kor Soldier Token#2 = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield.Kor Soldier Token#3.Subtypes = Kor; Soldier
+Bot1.Battlefield.Kor Soldier Token#4 = (absent)

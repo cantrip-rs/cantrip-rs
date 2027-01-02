@@ -1,0 +1,6 @@
+{
+  "name": "Biomantic Mastery",
+  "manaCost": "{4}{G/U}{G/U}{G/U}",
+  "type": "Sorcery",
+  "oracleText": "Draw a card for each creature target player controls, then draw a card for each creature another target player controls."
+}

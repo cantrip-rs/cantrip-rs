@@ -1,0 +1,33 @@
+# Leonin Relic-Warder targets an enchantment, Glorious Anthem, as it enters. With that trigger on the stack Bot1 bolts the Warder (3/3 under the
+# Anthem). Its leaves trigger resolves first and returns nothing; then the first trigger exiles the Anthem, which stays exiled for good.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Glorious Anthem
+Leonin Relic-Warder
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Leonin Relic-Warder.Cast
+Bot1.Target(Bot1.Battlefield.Glorious Anthem)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Leonin Relic-Warder)
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Exile = Glorious Anthem
+Bot1.Graveyard = Leonin Relic-Warder; Lightning Bolt; Black Lotus; Black Lotus
+Bot1.Battlefield.Glorious Anthem = (absent)

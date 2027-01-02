@@ -1,0 +1,74 @@
+# Francisco ({1}{B}, 0/1 flying), three players: one Siren Stormtamer hits Bot2 and two hit Bot3, Memnite, no Pirate, hits Bot2 too. Two triggers, one for each player dealt damage
+# by Pirates: the first explore reveals Island, which goes to Bot1's hand; the second reveals Shock: a +1/+1 counter, and Bot1 puts Shock into its graveyard.
+
+[Bot1 Deck]
+Gleemox x4
+Francisco, Fowl Marauder
+Siren Stormtamer
+Siren Stormtamer
+Siren Stormtamer
+Memnite
+Plains
+Island
+Shock
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Francisco, Fowl Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Siren Stormtamer#1 > Bot2; Siren Stormtamer#2 > Bot3; Siren Stormtamer#3 > Bot3; Memnite > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Triggers(Francisco, Fowl Marauder; Francisco, Fowl Marauder)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Island.Colors =
+? Bot1.Battlefield.Francisco, Fowl Marauder.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Graveyard = Shock
+Bot1.Battlefield.Francisco, Fowl Marauder.Counters.PlusOnePlusOne = 1

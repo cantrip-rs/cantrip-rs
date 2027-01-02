@@ -1,0 +1,6 @@
+{
+  "name": "Blindblast",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Blindblast deals 1 damage to target creature. That creature can't block this turn.\nDraw a card."
+}

@@ -1,0 +1,44 @@
+# Loyal Guardian: Bot1's commander stays in the command zone, so "if you control your commander" is false as combat begins
+# (CR 903.3d): the ability does nothing and the Guardian gets no counter. Turn 1 Bot1 plays a Forest, Mox Emerald and Black
+# Lotus, then casts Loyal Guardian for five with the Lotus in green, the Mox and the Forest.
+
+[Format]
+Commander
+[Bot1 Commander]
+Llanowar Elves
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Forest
+Loyal Guardian
+Forest
+Forest
+Forest
+Island x36
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Loyal Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Attackers]
+
+[Expect]
+Turn = 1
+Bot1.Command = Llanowar Elves
+Bot1.Battlefield = Forest; Mox Emerald; Loyal Guardian
+Bot1.Battlefield.Loyal Guardian.Counters.PlusOnePlusOne = (absent)

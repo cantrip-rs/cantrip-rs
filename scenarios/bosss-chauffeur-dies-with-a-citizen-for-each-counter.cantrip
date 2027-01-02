@@ -1,0 +1,66 @@
+# When Boss's Chauffeur dies it creates a 1/1 green and white Citizen for each +1/+1 counter it had as it last was on the battlefield
+# (CR 603.10a). It enters on turn 3 with two counters (one Memnite of Bot1's counted), and Lightning Bolt on turn 5 kills it: two
+# Citizens. Bot2 only plays Islands, so no Bot2 creature is counted.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Memnite
+Plains
+Boss's Chauffeur
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boss's Chauffeur.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boss's Chauffeur.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Boss's Chauffeur)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Citizen Token#1.Power = 1
+? Bot1.Battlefield.Citizen Token#2.Power = 1
+? Bot1.Battlefield.Citizen Token#2.Toughness = 1
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Boss's Chauffeur; Lightning Bolt
+Bot1.Battlefield.Count = 8

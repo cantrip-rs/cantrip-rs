@@ -1,0 +1,59 @@
+# Bloodtracker {3}{B} 2/2 flying: "{B}, Pay 2 life: Put a +1/+1 counter on this creature." Turn 1 Bot1 casts it with the Swamp and
+# the Black Lotus (BBB). On turn 3 the first Swamp's black pays for the first counter (20 to 18 life). With that Swamp tapped and no
+# land left to play, the Mox Ruby's red cannot pay {B} (refused). The second Swamp, played that turn, pays for a second counter
+# (18 to 16). Bloodtracker attacks as a 4/4 flier: Bot2's Grizzly Bears cannot block it (refused), so Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Mox Ruby
+Bloodtracker
+Lightning Bolt
+Island
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodtracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bloodtracker.Activate(Ability: Pay 2 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Bloodtracker.Activate(Ability: Pay 2 life; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bloodtracker.Activate(Ability: Pay 2 life)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodtracker > Bot2)
+! Bot2.Block(Grizzly Bears > Bloodtracker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16
+Bot1.Battlefield.Bloodtracker.Power = 4
+Bot1.Battlefield.Bloodtracker.Toughness = 4
+Bot1.Battlefield.Bloodtracker.Counters.PlusOnePlusOne = 2

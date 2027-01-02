@@ -1,0 +1,45 @@
+# Sanctuary Lockdown's ability taps two untapped Humans Bot1 controls. With one Elite Vanguard it can't be activated, though Memnite is
+# untapped too; with a second Human it can, even one that came this turn, since the cost has no {T}. Bot2's Memnite is tapped.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Sanctuary Lockdown
+Elite Vanguard x2
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanctuary Lockdown.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sanctuary Lockdown.Activate(Bot2.Battlefield.Memnite; Cost: short)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sanctuary Lockdown.Activate(Bot2.Battlefield.Memnite)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Elite Vanguard#1.Tapped = true
+Bot1.Battlefield.Elite Vanguard#2.Tapped = true

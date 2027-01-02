@@ -1,0 +1,46 @@
+# Moldgraf Scavenger's delirium counts only "cards in YOUR graveyard" (CR 207.2c). Turn 1: Black Lotus pays for a Wheel of Fortune, which puts
+# Black Lotus (artifact), Wheel of Fortune (sorcery) and four Islands (land) into Bot1's graveyard: three card types, not four. The same Wheel
+# makes Bot2 discard Ornithopter (artifact creature), Lightning Bolt (instant) and Islands (land): four types in Bot2's graveyard, which must
+# not count. On turn 3 the Scavenger is cast for {1}{G} and stays printed 0/4.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Island
+Island
+Island
+Island
+Forest
+Moldgraf Scavenger
+Island x5
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Moldgraf Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moldgraf Scavenger.Power = 0
+
+[Expect]
+Bot1.Battlefield.Moldgraf Scavenger.Power = 0
+Bot1.Battlefield.Moldgraf Scavenger.Toughness = 4
+Bot1.Graveyard.Count = 6

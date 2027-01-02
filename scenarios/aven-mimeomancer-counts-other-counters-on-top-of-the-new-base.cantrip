@@ -1,0 +1,39 @@
+# Arcbound Worker has a +1/+1 counter when it gets the feather counter: its base is 3/1 and the counter adds to that (CR 613.4b,
+# 613.4c), so it is a 4/2 with flying.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Aven Mimeomancer
+Arcbound Worker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aven Mimeomancer.Cast
+[T3 Bot1.Upkeep]
+? Bot1.Battlefield.Arcbound Worker.Power = 1
+Bot1.Target(Bot1.Battlefield.Arcbound Worker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Arcbound Worker.Power = 4
+Bot1.Battlefield.Arcbound Worker.Toughness = 2
+Bot1.Battlefield.Arcbound Worker.Keywords = Flying

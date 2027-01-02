@@ -1,0 +1,11 @@
+{
+  "name": "Lockjaw, Slobbering Teleporter",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Creature — Inhuman Dog Hero",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Vigilance\nAt the beginning of combat on your turn, if you've cast a noncreature spell this turn, put a +1/+1 counter on Lockjaw. When you do, Lockjaw and up to one other target creature you control can't be blocked this turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -147,7 +147,8 @@ def dealt_damage_by_hand(text, lines):
         if re.search(IS_DEALT, condition, re.I):
             number = text.count("\n", 0, m.start()) + 1
             found.append((NEVER, number, lines[number - 1].strip(),
-                          "an \"is dealt damage\" condition written by hand: `when_dealt_damage(filter)` (or"
+                          "an \"is dealt damage\" condition written by hand: `when_dealt_damage(filter)`,"
+                          " `when_dealt_excess_damage(filter)` for excess damage (or"
                           " `triggers::THIS_DEALT_DAMAGE`, `YOU_ARE_DEALT_DAMAGE`, `ENCHANTED_CREATURE_DEALT_DAMAGE`), which"
                           " makes the recipient the subject and adds up what it is dealt at once (CR 603.2c)"))
     return found

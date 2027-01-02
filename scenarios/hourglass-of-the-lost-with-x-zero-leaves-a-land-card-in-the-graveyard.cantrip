@@ -1,0 +1,36 @@
+# Hourglass of the Lost: "each NONLAND permanent card with mana value X". With no time counter removed X is 0: Black Lotus (mana value 0) comes back,
+# and Evolving Wilds, a land card whose mana value is 0 too (CR 202.3a), stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Hourglass of the Lost
+Evolving Wilds
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hourglass of the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hourglass of the Lost.Activate(Ability: #2; X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Island; Black Lotus
+Bot1.Graveyard = Evolving Wilds
+Exile = Hourglass of the Lost

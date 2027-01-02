@@ -1,0 +1,52 @@
+# Akiri, Line-Slinger: "Akiri gets +1/+0 for each artifact you control." Bot1 has two Moxes in play, and Bot2 has one Mox Sapphire: Akiri
+# is a 2/3 (its 0/3 base plus the two artifacts Bot1 controls; the opponent's Mox is not counted). It has first strike and vigilance
+# (CR 702.7, 702.20). Akiri is cast on turn 3 with its Mountain and Plains (CR 613.4c, 613.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mountain
+Plains
+Akiri, Line-Slinger
+Mountain
+Plains
+Mountain x8
+
+[Bot2 Deck]
+Mox Sapphire
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Akiri, Line-Slinger.Cast
+? Stack.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Akiri, Line-Slinger.Power = 2
+Bot1.Battlefield.Akiri, Line-Slinger.Toughness = 3
+Bot1.Battlefield.Akiri, Line-Slinger.Keywords = FirstStrike; Vigilance

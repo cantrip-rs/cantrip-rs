@@ -1,0 +1,40 @@
+# Drooling Ogre: "Whenever a player casts an artifact spell, that player gains control of this creature." Bot3, not the next player in
+# turn order, casts Memnite on turn 3 and gets the Ogre. On turn 4 Bot1 casts one, and gets it back from Bot3: "a player" is any player.
+
+[Bot1 Deck]
+Black Lotus
+Drooling Ogre
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Drooling Ogre.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield = Drooling Ogre
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Drooling Ogre
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Drooling Ogre; Memnite
+Bot2.Battlefield =
+Bot3.Battlefield = Memnite

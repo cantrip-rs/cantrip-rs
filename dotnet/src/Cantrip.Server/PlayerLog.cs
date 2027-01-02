@@ -156,6 +156,12 @@ public sealed class PlayerLog
             long number = _lastNumber[seat] = _lastNumber.GetValueOrDefault(seat) + 1;
             shared.Readers[seat] = (number, [.. written.References]);
             added.Add(shared);
+
+            // What follows a restart (CR 728) is before the first turn of another game.
+            if (entry is GameRestartedEvent)
+            {
+                at = (0, 0, null);
+            }
         }
 
         _at[seat] = at;

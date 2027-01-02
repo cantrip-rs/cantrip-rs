@@ -1,0 +1,11 @@
+{
+  "name": "Sigarda, Heron's Grace",
+  "manaCost": "{3}{G}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nYou and Humans you control have hexproof.\n{2}, Exile a card from your graveyard: Create a 1/1 white Human Soldier creature token.",
+  "keywords": [
+    "Flying"
+  ]
+}

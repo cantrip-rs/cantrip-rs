@@ -1,0 +1,45 @@
+# Ondu War Cleric: "Cohort — {T}, Tap an untapped Ally you control: You gain 2 life." Bot1's second Cleric came under its control
+# this turn and is summoning-sick, but its cost has no {T} symbol, so it may be the Ally tapped (ruling 2016-01-22). The first
+# Cleric taps itself and gains 2 (20 to 22). Bot2's Cleric is an Ally too but not Bot1's, and stays untapped. Once tapped, the
+# first Cleric can't pay again: its {T} is already spent.
+
+[Bot1 Deck]
+Black Lotus
+Ondu War Cleric
+Ondu War Cleric
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Ondu War Cleric
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ondu War Cleric.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ondu War Cleric.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ondu War Cleric.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Ondu War Cleric#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+! Bot1.Battlefield.Ondu War Cleric#1.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Ondu War Cleric#1.Tapped = true
+Bot1.Battlefield.Ondu War Cleric#2.Tapped = true
+Bot2.Life = 20
+Bot2.Battlefield.Ondu War Cleric.Tapped = false

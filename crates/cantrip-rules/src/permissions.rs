@@ -18,14 +18,14 @@ pub fn permissions_for<'a>(cx: &'a Cx, card: ObjectId, player: PlayerId) -> impl
 
 /// Uses up the "a card" permission (`Playable::ExiledWith { one: true }`) that `player` plays or casts `card` by, as it is
 /// played and while the card is still where the permission covers it: one card is all it lets be played. Of two that are
-/// the same - two of one ability's triggers - one is used. "One of those cards" (`PlayGrant::one_of`) is used up as a whole: the
-/// permissions for the others of its group end, and the one for `card` ends as it moves.
+/// the same - two of one ability's triggers - one is used. Of "one of those cards" and "up to two of those cards" (`PlayGrant::among`)
+/// one of the number is used up, and with the last of it the permissions for the others of the group end.
 pub(crate) fn use_up_permission(cx: &mut Cx, card: ObjectId, player: PlayerId, by: Option<Grant>) {
     let Some(by) = by else { return };
     let s = cx.s();
-    let group = s.permissions.iter().find(|p| p.grant.one_of.is_some() && p.player == player && p.by == by && s.permission_covers(p, card));
-    if let Some(one_of) = group.map(|p| p.grant.one_of) {
-        cx.st().permissions_retain(|p| p.grant.one_of != one_of || p.player != player || p.what == Playable::Card(card));
+    let mut named = s.permissions.iter().filter(|p| p.player == player && p.by == by && s.permission_covers(p, card));
+    if let Some(among) = named.find_map(|p| p.grant.among) {
+        cx.st().permission_group_played(among, player, card);
         return;
     }
     let Some(at) = s.permissions.iter().position(|p| {
@@ -312,7 +312,7 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
     each_play_rule_named(cx, cx.cards(), player, |source, ability, rule| match rule {
         PlayRule::ExtraLandPlays(n) | PlayRule::PlayersExtraLandPlays(n) => rules.extra += *n as u32,
         PlayRule::AnyNumberOfLandPlays => rules.unlimited = true,
-        PlayRule::HandForetell | PlayRule::EchoForNothing => {}
+        PlayRule::HandForetell | PlayRule::EchoForNothing | PlayRule::OpponentsAdditionalVillainousChoices(_) => {}
         // About cards being drawn, not land plays: Booby Trap.
         PlayRule::RevealsCardsDrawn(_) => {}
         PlayRule::LandsFromGraveyard => {
@@ -492,6 +492,8 @@ pub(crate) struct Given<T: 'static> {
     /// The words of the text that made it, for one a resolved spell or ability made (`EffectKind::SpellAlternative`, CR
     /// 612.1, 608.2h): read in place of its source's own. None for a static ability, whose text is read as it is now.
     words: Option<Words>,
+    /// The one player whose graveyard it reaches, where the effect that gave it names one (`EffectKind::LastingWay`).
+    whose: Option<PlayerId>,
 }
 
 impl<T> Given<T> {
@@ -530,9 +532,10 @@ impl Given<GrantedWay> {
         layers::given_ability_lost(cards, s, log, card, given)
     }
 
-    /// The cost `player` may cast or play `card` for by this way now (`usable_cost`), in the words of its text (`reads`).
+    /// The cost `player` may cast or play `card` for by this way now (`usable_cost`), in the words of its text (`reads`): none for a
+    /// card outside the one graveyard it reaches, where it names one (`whose`).
     pub(crate) fn usable_cost(&self, q: &dyn Query, card: ObjectId, player: PlayerId) -> Option<Cost> {
-        if self.taken_from(q, card) {
+        if self.whose.is_some_and(|whose| q.state().obj(card).zone != Zone::graveyard(whose)) || self.taken_from(q, card) {
             return None;
         }
         self.reads(q, |q| usable_cost(self.what, q, &self.asker(), card, player))
@@ -593,7 +596,7 @@ fn given<T>(
             }
             let acquired = s.copy_acquired(id, cards.linked_card(card));
             for (k, what) in items.iter().enumerate() {
-                all.push(Given { source: id, controller: obj.controller, grant: Grant::new(id, name(card, k)), acquired, what, by, words: None });
+                all.push(Given { source: id, controller: obj.controller, grant: Grant::new(id, name(card, k)), acquired, what, by, words: None, whose: None });
             }
         }
     }
@@ -622,7 +625,7 @@ pub(crate) fn has_granted_way(q: &dyn Query, cards: &CardTable, card: ObjectId) 
         return q.state().effects.iter().any(|e| e.affected == card && matches!(e.kind, EffectKind::GivenWay(_)))
             || obj.cast_from.is_some() && {
                 let caster = q.history().cast_of(card).map_or(obj.controller, |c| c.player);
-                spell_has_given_alternative(q, cards, card, None, caster, None)
+                spell_has_given_alternative(q, cards, card, None, caster, None, None)
             };
     }
     let _others = q.others_text();
@@ -661,19 +664,26 @@ pub(crate) fn has_granted_way_as_cast(cx: &Cx, card: ObjectId, face: Option<Card
         }
         (t.way, t.player)
     };
-    Some(given_way_cast_by(cx, way, player, card).is_some() || spell_has_given_alternative(cx, cx.cards(), card, face, player, spell_chars(cx, card, face)))
+    Some(given_way_cast_by(cx, way, player, card).is_some() || spell_has_given_alternative(cx, cx.cards(), card, face, player, spell_chars(cx, card, face), None))
 }
 
 /// Whether a permanent gives `card`, as the spell `caster` casts, an alternative cost that is an ability of the spell's: "each
 /// legendary spell you cast that's one or more colors has web-slinging {G}{W}{U}" (Amazing Spider-Man; CR 702.188a, 113.6d).
 /// One a permanent lets its controller pay ("you may cast spells ... without paying their mana costs", Omniscience) is the
 /// permanent's ability (`WayKind::Other`). `face`, `spell`: the face it would be cast as (`None`: as it is) and the
-/// characteristics the spell would have, as `alternatives_for` reads them.
-fn spell_has_given_alternative(q: &dyn Query, cards: &CardTable, card: ObjectId, face: Option<CardId>, caster: PlayerId, spell: Option<Chars>) -> bool {
+/// characteristics the spell would have, as `alternatives_for` reads them. `of`: the one keyword asked about, if one is. The spell
+/// has the ability whether or not its cost may be paid now (`SpellAlternative::condition`).
+pub(crate) fn spell_has_given_alternative(q: &dyn Query, cards: &CardTable, card: ObjectId, face: Option<CardId>, caster: PlayerId, spell: Option<Chars>, of: Option<WayKind>) -> bool {
     let mut given = spell_alternatives_of(cards, q.state(), q.events());
-    given.retain(|a| a.what.kind != WayKind::Other);
+    given.retain(|a| of.map_or(a.what.kind != WayKind::Other, |kind| a.what.kind == kind));
     let judged = cards.get(face.unwrap_or(q.state().obj(card).card));
-    !given.is_empty() && !alternatives_for(q, cards, &given, caster, card, judged, face.is_none(), spell).is_empty()
+    !given.is_empty() && !alternatives_for(q, cards, &given, caster, card, judged, face.is_none(), spell, Asks::Ability).is_empty()
+}
+
+/// Whether `spell`, on the stack, has the keyword `kind`, which is a way to cast it: its own, on the face it is cast as (none for a
+/// face-down spell, CR 708.2), or given to it as its controller's spell.
+pub(crate) fn spell_has_way(cx: &Cx, spell: ObjectId, kind: WayKind) -> bool {
+    has_way_of_its_own(cx, spell, kind) || spell_has_given_alternative(cx, cx.cards(), spell, None, cx.s().obj(spell).controller, None, Some(kind))
 }
 
 /// Runs `f`, which judges casts `player` may make of `card` by the way `by` names (`None`: by the rules, a permission of the
@@ -711,23 +721,23 @@ pub(crate) fn granted_ways_of(cards: &CardTable, s: &GameState, log: &[Record]) 
                 // static ability to its own permanent.
                 if !all.iter().any(|w| w.grant == grant) {
                     let acquired = layers::acquired_instance(cards, s, log, id, &chars, slot).1;
-                    all.push(Given { source: id, controller: s.obj(id).controller, grant, acquired, what, by: None, words: None });
+                    all.push(Given { source: id, controller: s.obj(id).controller, grant, acquired, what, by: None, words: None, whose: None });
                 }
             }
         }
     }
     for e in &s.effects {
-        if let EffectKind::LastingWay { card, index, player, words, .. } = e.kind {
+        if let EffectKind::LastingWay { card, index, player, words, whose, .. } = e.kind {
             let ability = AbilityRef::lasting_way(card, index as usize);
             let what = &cards.get(card).lasting_ways[index as usize];
             // Each activation of an ability makes its own effect. Those that do the same to what is cast by them are offered as one
             // way, which lets what any of them does, each in its own words (`Given::reads`); those that do something else are ways of
             // their own, and the player chooses which is used (CR 601.2b): The Tomb of Aclazotz's "is a Vampire" and, its text
-            // changed before it is activated again this turn, "is a Zombie".
+            // changed before it is activated again this turn, "is a Zombie"; and Whispersteel Dagger's for each player it hit.
             let of_ability = || all.iter().filter(|w| (w.grant.object, w.grant.ability, w.controller) == (e.source, ability, player));
-            if !of_ability().any(|w| w.words.is_some_and(|w| ways_alike(what, w, words))) {
+            if !of_ability().any(|w| w.whose == whose && w.words.is_some_and(|w| ways_alike(what, w, words))) {
                 let grant = Grant { nth: of_ability().count() as u32, ..Grant::new(e.source, ability) };
-                all.push(Given { source: e.source, controller: player, grant, acquired: Acquired::OWN, what, by: None, words: Some(words) });
+                all.push(Given { source: e.source, controller: player, grant, acquired: Acquired::OWN, what, by: None, words: Some(words), whose });
             }
         }
     }
@@ -766,7 +776,7 @@ pub(crate) fn own_zone_casts(cards: &CardTable, s: &GameState, log: &[Record], c
         .iter()
         .enumerate()
         .filter(|(_, what)| what.from == zone)
-        .map(|(k, what)| Given { source: card, controller: obj.controller, grant: Grant::new(card, AbilityRef::exile_cast(printed, k)), acquired: s.copy_acquired(card, cards.linked_card(printed)), what, by: None, words: None })
+        .map(|(k, what)| Given { source: card, controller: obj.controller, grant: Grant::new(card, AbilityRef::exile_cast(printed, k)), acquired: s.copy_acquired(card, cards.linked_card(printed)), what, by: None, words: None, whose: None })
         .collect()
 }
 
@@ -780,7 +790,7 @@ pub(crate) fn spell_alternatives_of(cards: &CardTable, s: &GameState, log: &[Rec
             let ability = AbilityRef::lasting_spell_alternative(card, index as usize);
             let what = &cards.get(card).lasting_spell_alternatives[index as usize];
             let words = Some(words);
-            all.push(Given { source: e.source, controller: e.controller, grant: Grant::new(e.source, ability), acquired: Acquired::OWN, what, by: None, words });
+            all.push(Given { source: e.source, controller: e.controller, grant: Grant::new(e.source, ability), acquired: Acquired::OWN, what, by: None, words, whose: None });
         }
     }
     all
@@ -791,7 +801,7 @@ pub(crate) fn spell_alternatives_of(cards: &CardTable, s: &GameState, log: &[Rec
 fn named<T>(q: &dyn Query, cards: &CardTable, g: Grant, list: fn(&'static CardDef) -> &'static [T], k: Option<usize>) -> Option<Given<T>> {
     let what = list(cards.get(g.ability.card)).get(k?)?;
     let s = q.state();
-    Some(Given { source: g.object, controller: s.obj(g.object).controller, grant: g, acquired: grant_acquired(q, cards, g), what, by: cards.link_of_text(s, g.object, g.ability.card), words: None })
+    Some(Given { source: g.object, controller: s.obj(g.object).controller, grant: g, acquired: grant_acquired(q, cards, g), what, by: cards.link_of_text(s, g.object, g.ability.card), words: None, whose: None })
 }
 
 /// Whether `what`, given by a text in the words `a` and by one in the words `b`, does the same to a spell cast or a land played by
@@ -803,18 +813,19 @@ fn ways_alike(what: &GrantedWay, a: Words, b: Words) -> bool {
 
 /// The effects of resolved spells or abilities that gave `player` the way `g` names, `what` (`EffectKind::LastingWay`), oldest first:
 /// the place of each among the state's effects, and the words of the text that made it (CR 612.1, 611.2c). Of those of one ability,
-/// the ones that do the same (`ways_alike`) as the `Grant::nth` told apart. None where `g` names no such way.
+/// the ones that do the same (`ways_alike`), to the cards of the same graveyard where they name one, as the `Grant::nth` told
+/// apart. None where `g` names no such way.
 fn lasting_way_effects(s: &GameState, what: &GrantedWay, g: Grant, player: PlayerId) -> Vec<(usize, Words)> {
     let k = g.ability.as_lasting_way();
-    let mut apart: Vec<Words> = Vec::new();
+    let mut apart: Vec<(Option<PlayerId>, Words)> = Vec::new();
     let mut named = Vec::new();
     for (at, e) in s.effects.iter().enumerate() {
-        let EffectKind::LastingWay { card, index, player: p, words, .. } = e.kind else { continue };
+        let EffectKind::LastingWay { card, index, player: p, words, whose, .. } = e.kind else { continue };
         if e.source != g.object || card != g.ability.card || Some(usize::from(index)) != k || p != player {
             continue;
         }
-        let nth = apart.iter().position(|&other| ways_alike(what, other, words)).unwrap_or_else(|| {
-            apart.push(words);
+        let nth = apart.iter().position(|&(of, other)| of == whose && ways_alike(what, other, words)).unwrap_or_else(|| {
+            apart.push((whose, words));
             apart.len() - 1
         });
         if nth == g.nth as usize {
@@ -841,13 +852,14 @@ pub(crate) fn named_way(q: &dyn Query, cards: &CardTable, g: Grant, player: Play
     let s = q.state();
     if let Some(k) = g.ability.as_lasting_way() {
         let what = cards.get(g.ability.card).lasting_ways.get(k)?;
-        let &(_, words) = lasting_way_effects(s, what, g, player).first()?;
-        return Some(Given { source: g.object, controller: player, grant: g, acquired: Acquired::OWN, what, by: None, words: Some(words) });
+        let &(at, words) = lasting_way_effects(s, what, g, player).first()?;
+        let EffectKind::LastingWay { whose, .. } = s.effects[at].kind else { return None };
+        return Some(Given { source: g.object, controller: player, grant: g, acquired: Acquired::OWN, what, by: None, words: Some(words), whose });
     }
     // One the permanent was given (`AbilityDef::GrantedWay`): of the card that lists it, linked to nothing of a component's.
     if g.ability.is_delayed() {
         let what = cards.get(g.ability.card).permanent_way(g.ability)?;
-        return Some(Given { source: g.object, controller: s.obj(g.object).controller, grant: g, acquired: grant_acquired(q, cards, g), what, by: None, words: None });
+        return Some(Given { source: g.object, controller: s.obj(g.object).controller, grant: g, acquired: grant_acquired(q, cards, g), what, by: None, words: None, whose: None });
     }
     named(q, cards, g, |d| d.granted_ways, g.ability.as_granted_way())
 }
@@ -1048,7 +1060,7 @@ pub(crate) fn named_alternative(q: &dyn Query, cards: &CardTable, g: Grant) -> O
             EffectKind::SpellAlternative { card, index, words, .. } if e.source == g.object && card == g.ability.card && usize::from(index) == k => Some((e, words)),
             _ => None,
         })?;
-        return Some(Given { source: g.object, controller: e.controller, grant: g, acquired: Acquired::OWN, what, by: None, words: Some(words) });
+        return Some(Given { source: g.object, controller: e.controller, grant: g, acquired: Acquired::OWN, what, by: None, words: Some(words), whose: None });
     }
     named(q, cards, g, |d| d.spell_alternatives, g.ability.as_spell_alternative())
 }
@@ -1163,13 +1175,23 @@ fn flash_of_its_own(cx: &Cx, def: &CardDef, card: ObjectId, player: PlayerId) ->
     def.cast_as_though_flash || own_speed(def) || flash_if_met(cx, def, card, player)
 }
 
+/// What `alternatives_for` is asked of an alternative cost given to a spell.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Asks {
+    /// Whether the spell has the ability (`SpellAlternative::applies`).
+    Ability,
+    /// Whether the spell may be cast for the cost now: it has the ability, and `SpellAlternative::condition` holds.
+    Cost,
+}
+
 /// The alternative costs among `all` (`spell_alternatives_of`) that `player` may pay rather than the mana cost of `card` cast
 /// as `face` (CR 118.9, 601.2b), `whole` when that is the card itself: judged on that face (CR 709.3a, 716.3a, 712.6a), in
 /// the zone the card is in, the spell's characteristics those it would have on the stack under `player` where they are not
 /// the card's there (`spell`, `SpellsAsCast`: Dracogenesis's "Dragon spells" finds an opponent's creature card the caster's
 /// Arcane Adaptation makes a Dragon as their spell). One that two permanents of a player give (two copies of a card) is offered once,
-/// by the first, since paying it is one choice - but for one that leaves a delayed ability only while its giver still gives it
-/// (`SpellAlternative::end_step_rider`): each permanent's is an instance of its own (CR 702.152b), and which is used is a choice.
+/// by the first, since paying it is one choice - but for one of which it matters whose is used (`SpellAlternative::each_giver_apart`):
+/// each permanent's is an instance of its own (CR 113.2c), however alike they are now, and which is used is a choice.
+/// `asks`: those the spell has, or only those that may be paid now.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn alternatives_for(
     q: &dyn Query,
@@ -1180,6 +1202,7 @@ pub(crate) fn alternatives_for(
     face: &'static CardDef,
     whole: bool,
     spell: Option<Chars>,
+    asks: Asks,
 ) -> Vec<Given<SpellAlternative>> {
     if all.is_empty() {
         return Vec::new();
@@ -1198,7 +1221,7 @@ pub(crate) fn alternatives_for(
     let mut applying: Vec<Given<SpellAlternative>> = Vec::new();
     for given in all {
         let alike = |a: &Given<SpellAlternative>| a.controller == given.controller && std::ptr::eq(a.what, given.what);
-        if applying.iter().any(|a| alike(a) && (a.source == given.source || given.what.end_step_rider.is_none())) {
+        if applying.iter().any(|a| alike(a) && (a.source == given.source || !given.what.each_giver_apart())) {
             continue;
         }
         // One a resolved spell or ability made reads its source's text through the words it was made with (CR 612.1, 608.2h).
@@ -1207,9 +1230,12 @@ pub(crate) fn alternatives_for(
             Some(view) => view,
             None => judged,
         };
-        let applies = |q: &dyn Query, asker: &Asker, card: ObjectId| (given.what.applies)(q, asker, card, player);
+        let applies = |q: &dyn Query, asker: &Asker, card: ObjectId| {
+            (given.what.applies)(q, asker, card, player)
+                && (asks == Asks::Ability || given.what.condition.is_none_or(|holds| holds(q, asker, card, player)))
+        };
         // An X still to be announced for a cost that is the mana cost may be what gives the spell the quality (CR 601.4).
-        let x_to_come = matches!(given.what.cost, InsteadOfManaCost::ItsManaCost) && !q.obj(card).zone.is(ZoneKind::Stack);
+        let x_to_come = matches!(given.what.cost, InsteadOfManaCost::ItsManaCost(_)) && !q.obj(card).zone.is(ZoneKind::Stack);
         if if x_to_come { allowed_with_some_x(reads, &given.asker(), applies, card) } else { applies(reads, &given.asker(), card) } {
             applying.push(*given);
         }
@@ -1252,6 +1278,8 @@ pub(crate) enum Allows {
     Any,
     /// The spells a play permission names (`PlayGrant::spells`): "you may cast red spells from among them".
     Spells(SpellsAllowed),
+    /// One spell of each nonland card type from among the cards this grant names (`SpellsAllowed::OneOfEachCardType`).
+    OnePerCardType(Grant),
     /// A permanent's permission to cast cards in exile (Dawnhand Dissident's "creature spells").
     Exile(Asker, &'static ExileCast),
     /// A permanent's rule for the top of the library (Mystic Forge's "artifact spells and colorless spells").
@@ -1270,14 +1298,28 @@ impl Allows {
             Allows::Spells(SpellsAllowed::InstantOrSorcery) => q.chars(card).is(CardType::Instant) || q.chars(card).is(CardType::Sorcery),
             Allows::Spells(SpellsAllowed::Permanent) => !q.chars(card).is(CardType::Instant) && !q.chars(card).is(CardType::Sorcery),
             Allows::Spells(SpellsAllowed::Creature) => q.chars(card).is(CardType::Creature),
+            Allows::Spells(SpellsAllowed::Noncreature) => !q.chars(card).is(CardType::Creature),
             Allows::Spells(SpellsAllowed::Artifact) => q.chars(card).is(CardType::Artifact),
             Allows::Spells(SpellsAllowed::Equipment) => q.chars(card).has_subtype(Subtype::Equipment),
-            Allows::Spells(SpellsAllowed::None) => false,
+            // Named by no grant, it is of no group of cards (`Route::permission`).
+            Allows::Spells(SpellsAllowed::OneOfEachCardType | SpellsAllowed::None) => false,
+            Allows::OnePerCardType(by) => {
+                let mut spells: Vec<TypeSet> = q.history().casts_by(player).filter(|c| c.by == by).map(|c| c.types).collect();
+                spells.push(q.chars(card).types);
+                each_has_a_card_type_of_its_own(&spells, TypeSet::of(&[CardType::Land]))
+            }
             Allows::Exile(asker, c) => (c.allows)(q, &asker, card, player),
             Allows::Top(asker, f) => allowed_with_some_x(q, &asker, f, card),
             Allows::Way(way, _) => way.usable_cost(q, card, player).is_some(),
         }
     }
+}
+
+/// Whether `spells` can each be given a card type it has that no other is given and `taken` hasn't: "for each nonland card type,
+/// you may cast a spell of that type" of all of them.
+fn each_has_a_card_type_of_its_own(spells: &[TypeSet], taken: TypeSet) -> bool {
+    let Some((first, rest)) = spells.split_first() else { return true };
+    first.iter().any(|t| !taken.has(t) && each_has_a_card_type_of_its_own(rest, taken.with(t)))
 }
 
 /// The most mana value a spell's X is tried up to before it is cast (`allowed_with_some_x`, `deltas_by_x`): no permission and no
@@ -1366,7 +1408,7 @@ mod tests {
         let elf = put(&mut game, &ELF_SPELL);
         let mut cx = cx(&mut game);
         for _ in 0..2 {
-            cx.add_player_effect(YOU, bear, EffectKind::NextSpellAsThoughFlash(Subtype::Elf), Duration::EndOfTurn);
+            cx.add_player_effect(YOU, bear, EffectKind::NextSpellAsThoughFlash(SpellsNamed::WithSubtype(Subtype::Elf)), Duration::EndOfTurn);
         }
         let by = |cx: &Cx, player, spell| flash_permissions(cx, cx, &[], player, spell).len();
         assert_eq!((by(&cx, YOU, elf), by(&cx, YOU, bear), by(&cx, PlayerId(1), elf)), (2, 0, 0));
@@ -1375,6 +1417,23 @@ mod tests {
         assert_eq!(by(&cx, YOU, elf), 2);
         crate::cast::apply_next_spell_effects(&mut cx, YOU, elf);
         assert_eq!(by(&cx, YOU, elf), 0);
+    }
+
+    /// CR 601.3b, 611.2c: "the next creature card you play this turn can be played as though it had flash" (Scout's Warning) is of a
+    /// creature spell of any subtype. A sorcery, though an Elf, is none and leaves it; the first creature spell uses it up.
+    #[test]
+    fn the_next_spell_of_a_card_type_uses_up_the_permission_and_another_card_type_does_not() {
+        let mut game = game_with(&[&ELF_SPELL]);
+        let bear = put(&mut game, &BEAR);
+        let elf = put(&mut game, &ELF_SPELL);
+        let mut cx = cx(&mut game);
+        let creature = SpellsNamed::WithType(TypeSet::of(&[CardType::Creature]));
+        cx.add_player_effect(YOU, elf, EffectKind::NextSpellAsThoughFlash(creature), Duration::EndOfTurn);
+        let by = |cx: &Cx, spell| flash_permissions(cx, cx, &[], YOU, spell).len();
+        crate::cast::apply_next_spell_effects(&mut cx, YOU, elf);
+        assert_eq!((by(&cx, bear), by(&cx, elf)), (1, 0));
+        crate::cast::apply_next_spell_effects(&mut cx, YOU, bear);
+        assert_eq!(by(&cx, bear), 0);
     }
 
     /// CR 508.1a, 611.2: "during any turn you attacked with this creature" is asked of the turn's attack declarations: by
@@ -1395,6 +1454,24 @@ mod tests {
             let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithThis(this));
             assert_eq!(held, holds, "declared by {declared:?}, with this creature: {own}");
         }
+    }
+
+    /// CR 601.3b, 611.2c: "the next spell you cast this turn can be cast as though it had flash" (Ride the Avalanche) is of a spell of
+    /// any card type, and the first one its controller casts uses it up, whatever it is; an opponent's cast does not.
+    #[test]
+    fn the_next_spell_of_any_type_uses_up_the_permission_to_cast_it_as_though_it_had_flash() {
+        let mut game = game_with(&[&ELF_SPELL]);
+        let bear = put(&mut game, &BEAR);
+        let elf = put(&mut game, &ELF_SPELL);
+        let mut cx = cx(&mut game);
+        let any = SpellsNamed::WithType(TypeSet::of(&CardType::ALL));
+        cx.add_player_effect(YOU, bear, EffectKind::NextSpellAsThoughFlash(any), Duration::EndOfTurn);
+        let by = |cx: &Cx, player, spell| flash_permissions(cx, cx, &[], player, spell).len();
+        assert_eq!((by(&cx, YOU, elf), by(&cx, YOU, bear), by(&cx, PlayerId(1), elf)), (1, 1, 0));
+        crate::cast::apply_next_spell_effects(&mut cx, PlayerId(1), elf);
+        assert_eq!(by(&cx, YOU, elf), 1);
+        crate::cast::apply_next_spell_effects(&mut cx, YOU, bear);
+        assert_eq!(by(&cx, YOU, elf), 0);
     }
 
     /// CR 508.1a, 611.2: "during any turn you attacked with three or more creatures" counts the different creatures the

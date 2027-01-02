@@ -19,14 +19,14 @@ use crate::cast::cost::{
 };
 use crate::layers;
 use crate::mana::available::{
-    Alternative, available, mana_trigger_holders, replaced_yields, sacrifice_triggers, Tap, tap_triggers, waiting_mana_triggers,
+    Alternative, available, mana_trigger_holders, mana_triggers_from, permanent_kinds, replaced_yields, sacrifice_triggers, Tap, tap_triggers, waiting_mana_triggers,
 };
 use crate::mana::search::any_types;
 use crate::mana::yields::{advised_productions, producible_types};
 use crate::pay::executor::{Bill, Deferred, pay_scheduled_costs, PaymentScope};
 use crate::mana::spending::{asks_symbols, ManaGroup, Spending};
 use crate::pay::mana::{
-    ability_payment, activation_any, as_paid_on, Helpers, Paying, payment_for, quality_groups, quality_uncovered,
+    ability_payment, activation_any, as_paid_on, Helpers, mana_only_from, Paying, payment_for, quality_groups, quality_uncovered,
     payment_now, restriction_from, spend_any_now, uncovered_helps, uncovered_now,
 };
 use crate::pay::offer::{
@@ -157,12 +157,7 @@ pub(crate) fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWin
                     option.mana = Some(Mana::C);
                 }
             } else if def.any_color {
-                option.color_choices = match def.colors_from {
-                    Some(from) => from(cx, &Asker::ability(id, player, AbilityInstance { ability, acquisition: instance_nth(cx, id, &chars, index) }, by)),
-                    None if def.colors.is_empty() => ColorSet(0b11111),
-                    None => def.colors,
-                };
-                // With no color to choose it is still offered, and adds no mana (CR 106.5).
+                option.color_choices = named_colors(cx, id, player, &chars, index, ability, def, by);
             }
             options.push(option);
         }
@@ -180,37 +175,73 @@ pub(crate) fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWin
             }
         }
     }
-    // Mana abilities that function from the hand (CR 113.6, 605): Elvish Spirit Guide's exile-this-card - no land's.
-    for &id in cx.s().zone(Zone::hand(player)).iter().filter(|_| !lands_only) {
-        let def = cx.card(cx.s().obj(id).card);
-        for (index, ability) in def.abilities.iter().enumerate() {
-            let AbilityDef::Activated(a) = ability else { continue };
-            if !a.is_mana_ability()
-                || !window.allows(a)
-                || a.from != ZoneKind::Hand
-                || static_rules::activation_barred(cx, &forbidders, player, id, a)
-            {
-                continue;
-            }
-            let ability_ref = AbilityRef { card: cx.s().obj(id).card, index: index as u8 };
-            if !under_way.abilities.is_empty() && under_way.bars(cx, id, &cx.chars(id), index, ability_ref, a) {
-                continue;
-            }
-            let costed = Costed::Ability(id, ability_ref, None);
-            let cost = mana_activation_cost(cx, &changers, player, costed, a);
-            if !can_pay_other_as(cx, &cost_asker(cx, player, id, &cx.chars(id), index, ability_ref, None, a, &cost), &cost, judged, Some(CostFor::ManaAbility)) {
-                continue;
-            }
-            if let Some(condition) = a.condition
-                && !condition(cx, &Asker::ability(id, player, AbilityInstance { ability: ability_ref, acquisition: instance_nth(cx, id, &cx.chars(id), index) }, None))
-            {
-                continue;
-            }
+    // Those of cards in the hand and the graveyard (CR 113.6, 605) - no land's.
+    if !lands_only {
+        card_mana_abilities(cx, player, true, None, window, &changers, &forbidders, &under_way, judged, |id, chars, index, ability, def, _| {
             // Offered whatever its mana cost (above).
             options.push(ActionOption {
-                restriction: a.restricted.map(|r| restriction_from(cx, id, r, None)),
+                restriction: def.restricted.map(|r| restriction_from(cx, id, r, None)),
+                color_choices: if def.any_color { named_colors(cx, id, player, chars, index, ability, def, None) } else { ColorSet::NONE },
                 ..ActionOption::on(ActionKind::ActivateAbility, id, index as u8)
             });
+        });
+    }
+}
+
+/// The colors the one who activates `def`, the `index`th ability of `id`, names one of ("add one mana of any color"). With no color
+/// to choose it is still offered, and adds no mana (CR 106.5).
+#[allow(clippy::too_many_arguments)]
+fn named_colors(cx: &Cx, id: ObjectId, player: PlayerId, chars: &Chars, index: usize, ability: AbilityRef, def: &ActivatedDef, by: Option<Linked>) -> ColorSet {
+    match def.colors_from {
+        Some(from) => from(cx, &Asker::ability(id, player, AbilityInstance { ability, acquisition: instance_nth(cx, id, chars, index) }, by)),
+        None if def.colors.is_empty() => ColorSet(0b11111),
+        None => def.colors,
+    }
+}
+
+/// The mana abilities `player` could activate now that function from the zone their card is in (CR 113.6, 605.1a): of the cards in
+/// their hand, where `hand` says those are known (Elvish Spirit Guide's "Exile this card from your hand"), and in their graveyard
+/// (Jack-o'-Lantern's), `skip` left out. Each is given to `each` with its source, its place among that card's abilities - one that
+/// has lost them has none (CR 613.1f) - and its cost, whose mana is not judged. Nothing but a look at the cards where none has one.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn card_mana_abilities(
+    cx: &Cx,
+    player: PlayerId,
+    hand: bool,
+    skip: Option<ObjectId>,
+    window: ManaWindow,
+    changers: &[ObjectId],
+    forbidders: &[ObjectId],
+    under_way: &UnderWay,
+    judged: Judged,
+    mut each: impl FnMut(ObjectId, &Chars, usize, AbilityRef, &'static ActivatedDef, &Cost),
+) {
+    let zones = hand.then(|| Zone::hand(player)).into_iter().chain([Zone::graveyard(player)]);
+    for &id in zones.flat_map(|zone| cx.s().zone(zone)) {
+        let obj = cx.s().obj(id);
+        if !cx.cards().card_mana[obj.card.0 as usize] || skip == Some(id) {
+            continue;
+        }
+        let chars = cx.chars(id);
+        for (index, ability) in chars.abilities().enumerate() {
+            let Some(def) = activated(cx, ability) else { continue };
+            if !def.is_mana_ability()
+                || !window.allows(def)
+                || !obj.zone.is(def.from)
+                || static_rules::activation_barred(cx, forbidders, player, id, def)
+                || under_way.bars(cx, id, &chars, index, ability, def)
+            {
+                continue;
+            }
+            let cost = mana_activation_cost(cx, changers, player, Costed::Ability(id, ability, None), def);
+            if !can_pay_other_as(cx, &cost_asker(cx, player, id, &chars, index, ability, None, def, &cost), &cost, judged, Some(CostFor::ManaAbility))
+                || def.condition.is_some_and(|condition| {
+                    !condition(cx, &Asker::ability(id, player, AbilityInstance { ability, acquisition: instance_nth(cx, id, &chars, index) }, None))
+                })
+            {
+                continue;
+            }
+            each(id, &chars, index, ability, def, &cost);
         }
     }
 }
@@ -521,7 +552,7 @@ fn activate_mana_worded(
     let before = mana_held_everywhere(cx);
     // A permanent tapped for mana produces it as one event a replacement effect may change (CR 106.12b): where one could, the
     // mana the effect adds is held, not added, and proposed whole once the effect is done.
-    let replaceable = def.cost.taps() && !adds_nothing && crate::replace::mana_may_be_replaced(cx);
+    let replaceable = def.cost.taps() && !adds_nothing && crate::replace::mana_may_be_replaced(cx).of(true);
     let mut replaced = None;
     // The mana it produces carries its delayed ability (`Adds::when_spent`), whatever replacement effects make of it.
     let rider = if def.mana_rider.is_some() && !adds_nothing { cx.s().new_mana_rider() } else { 0 };
@@ -551,7 +582,8 @@ fn activate_mana_worded(
                     let Answer::Modes(chosen) = cx.ask_core(player, request, true)? else { return Err(Stop::Cancel) };
                     def.adds = bundles[chosen[0] as usize];
                 }
-                add_listed(cx, player, &def, if colorless { Some(Mana::C) } else { color.map(Color::mana) });
+                let chosen = if colorless { Some(Mana::C) } else { color.map(Color::mana) };
+                cx.acting_as(player, |cx| add_listed(cx, player, &def, chosen));
                 Ok(())
             }
         };
@@ -576,9 +608,12 @@ fn activate_mana_worded(
             if replaceable {
                 replaced = Some(produce(cx, player, source, &held));
             } else if own_restriction.is_some() {
-                // Re-added as the effect added it, the ability's "when that mana is spent" rider with it (`Adds::when_spent`).
-                for h in &held {
-                    crate::takeback::add_mana(cx, h.to, h.mana, h.amount, source, h.restriction, h.lasts, h.kinds);
+                // Re-added as the effect added it, the ability's "when that mana is spent" rider with it (`Adds::when_spent`), and
+                // now met by the effects on what any ability adds (CR 614.1a).
+                for h in held {
+                    for h in crate::replace::added_mana(cx, h, source, Some(player)) {
+                        crate::takeback::add_mana(cx, h.to, h.mana, h.amount, source, h.restriction, h.lasts, h.kinds);
+                    }
                 }
             }
         }
@@ -665,7 +700,7 @@ fn produce(cx: &mut Cx, player: PlayerId, source: ObjectId, held: &[crate::Produ
         for h in held.iter().filter(|h| (h.to, h.restriction, h.lasts, h.kinds) == (to, restriction, lasts, kinds)) {
             mana.0[h.mana as usize] += h.amount;
         }
-        let result = crate::replace::mana_production(cx, ManaProduction { permanent: source, player, to, mana, restriction, lasts });
+        let result = crate::replace::mana_production(cx, ManaProduction { permanent: source, player, to, mana, restriction, lasts, tapped: true });
         for m in Mana::ALL {
             let n = result.mana.get(m);
             if n > 0 {
@@ -939,7 +974,8 @@ pub(crate) fn delayed_mana_abilities(cx: &mut Cx, event: &Event, statics: &mut c
 }
 
 /// The mana abilities `player` may activate while paying for `source` (CR 601.2g, 605.3a), each whose mana is restricted
-/// so that none of it may pay this cost, `cost` of it still to be paid, marked as paying nothing (CR 106.6).
+/// so that none of it may pay this cost, `cost` of it still to be paid, or whose source's mana may not be spent on it, marked as paying
+/// nothing (CR 106.6, 106.3).
 pub(crate) fn mana_options_while_paying(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, cost: &ManaCost) -> Vec<ActionOption> {
     let mut options = Vec::new();
     mana_ability_options(cx, player, ManaWindow::Payment, &mut options);
@@ -947,6 +983,15 @@ pub(crate) fn mana_options_while_paying(cx: &Cx, player: PlayerId, source: Objec
         let how = Spending::of(Some(payment_for(cx, player, source, purpose)));
         for option in &mut options {
             option.pays_nothing = option.restriction.is_some_and(|r| !how.admits(Some(r)) || !r.pays_generic() && !asks_symbols(cost));
+        }
+    }
+    // "Spend only mana produced by creatures to cast this spell" (CR 106.3): what another source makes pays none of it, but where a
+    // triggered mana ability of one of those could make mana as it is tapped (CR 605.1b), which nobody says here.
+    let from = mana_only_from(cx, source, purpose);
+    if !from.is_empty() && mana_triggers_from(cx, from).is_empty() {
+        for option in &mut options {
+            let source = option.source.filter(|_| option.index < PLAYER_SPECIAL_ACTION);
+            option.pays_nothing |= source.is_none_or(|id| permanent_kinds(cx, id).among(from).is_empty());
         }
     }
     options
@@ -992,7 +1037,7 @@ fn spent_on_what_is_owed(cx: &Cx, player: PlayerId, pool: &[ManaGroup], due: &Ma
     };
     let helps = |id: ObjectId, cost: &Cost, made: &[u32; 6], restriction: Option<ManaRestriction>| {
         let each = |made: &[u32; 6]| helps(made, restriction) || !waiting.is_empty() && triggered_helps(id, cost, made);
-        match (replaceable && cost.taps()).then(|| replaced_yields(cx, id, player, *made, 0, 0, None)).flatten() {
+        match replaceable.of(cost.taps()).then(|| replaced_yields(cx, id, player, *made, 0, 0, None, cost.taps())).flatten() {
             Some(out) => out.iter().any(|o| each(&o.mana.0)),
             None => each(made),
         }

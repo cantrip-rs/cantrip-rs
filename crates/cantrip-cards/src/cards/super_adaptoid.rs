@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{keywords_they_have, targets};
 use cantrip_mechanics::triggers::THIS_ENTERS_OR_ATTACKS;
 use cantrip_oracle as oracle;
 
@@ -19,31 +19,33 @@ fn power_is_legendary_creatures(q: &dyn LayerQuery, source: ObjectId, chars: &mu
     chars.power = Some(count as i32);
 }
 
-/// The keywords it compares, in the order its text names them, each with the counter that gives it (CR 122.1b).
-const KINDS: [(Keyword, CounterKind); 11] = [
-    (Keyword::Haste, CounterKind::Haste),
-    (Keyword::Flying, CounterKind::Flying),
-    (Keyword::FirstStrike, CounterKind::FirstStrike),
-    (Keyword::DoubleStrike, CounterKind::DoubleStrike),
-    (Keyword::Deathtouch, CounterKind::Deathtouch),
-    (Keyword::Indestructible, CounterKind::Indestructible),
-    (Keyword::Lifelink, CounterKind::Lifelink),
-    (Keyword::Menace, CounterKind::Menace),
-    (Keyword::Reach, CounterKind::Reach),
-    (Keyword::Trample, CounterKind::Trample),
-    (Keyword::Vigilance, CounterKind::Vigilance),
+/// The keywords it compares, in the order its text names them.
+const NAMED_KEYWORDS: [Keyword; 11] = [
+    Keyword::Haste,
+    Keyword::Flying,
+    Keyword::FirstStrike,
+    Keyword::DoubleStrike,
+    Keyword::Deathtouch,
+    Keyword::Indestructible,
+    Keyword::Lifelink,
+    Keyword::Menace,
+    Keyword::Reach,
+    Keyword::Trample,
+    Keyword::Vigilance,
 ];
 
 /// "Choose another target creature. If that creature has haste and Super-Adaptoid doesn't, put a haste counter on
 /// Super-Adaptoid. Do the same for flying, first strike, double strike, deathtouch, indestructible, lifelink, menace, reach,
-/// trample, and vigilance." Each keyword is judged in turn, as both are then (CR 608.2c). Nothing if the target is no longer
+/// trample, and vigilance." Each keyword is judged in turn, as both are then (CR 608.2c), and each variant of it for itself. Nothing if the target is no longer
 /// legal (CR 608.2b); a Super-Adaptoid that has left the battlefield gets no counters (CR 400.7).
 fn adapt(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     let me = item.object;
-    for (keyword, kind) in KINDS {
-        if g.chars(creature).keywords.has(keyword) && !g.chars(me).keywords.has(keyword) {
-            g.add_counters(me, kind, 1);
+    for keyword in NAMED_KEYWORDS {
+        for kind in keywords_they_have::listed_of(&g.chars(creature), Keywords::of(&[keyword])).counters(&[keyword]) {
+            if kind.keyword().is_some_and(|given| !g.chars(me).keywords.has(given)) {
+                g.add_counters(me, kind, 1);
+            }
         }
     }
     Ok(())

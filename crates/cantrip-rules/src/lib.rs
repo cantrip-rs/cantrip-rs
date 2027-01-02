@@ -13,12 +13,17 @@ mod mana;
 mod pay;
 mod permissions;
 mod special;
+mod target_demands;
 mod targets;
 mod x_rules;
+#[cfg(test)]
+mod on_threads;
 #[cfg(test)]
 mod computed_x_tests;
 #[cfg(test)]
 mod cant_have_tests;
+#[cfg(test)]
+mod triggered_cause_bans_tests;
 #[cfg(test)]
 mod loyalty_cost_tests;
 #[cfg(test)]
@@ -37,6 +42,9 @@ mod delayed_capture_tests;
 mod rebound_hand_tests;
 mod takeback;
 mod required;
+mod restart;
+#[cfg(test)]
+mod restart_tests;
 mod speculate;
 #[cfg(test)]
 mod speculate_tests;
@@ -58,6 +66,8 @@ mod colorless_eldrazi_mana_tests;
 mod colorless_spells_mana_tests;
 #[cfg(test)]
 mod as_transforms_tests;
+#[cfg(test)]
+mod as_attached_tests;
 #[cfg(test)]
 mod daybound_copy_tests;
 #[cfg(test)]
@@ -123,6 +133,8 @@ mod library_visibility_tests;
 mod mana_under_way_tests;
 #[cfg(test)]
 mod covered_window_tests;
+#[cfg(test)]
+mod graveyard_mana_tests;
 mod hand_visibility;
 #[cfg(test)]
 mod hand_visibility_tests;
@@ -528,6 +540,8 @@ mod crewed_tests;
 #[cfg(test)]
 mod cycled_tests;
 #[cfg(test)]
+mod any_player_action_tests;
+#[cfg(test)]
 mod control_look_back_tests;
 #[cfg(test)]
 mod hideaway_look_tests;
@@ -543,6 +557,8 @@ mod discover_event_tests;
 mod investigate_event_tests;
 #[cfg(test)]
 mod clash_tests;
+#[cfg(test)]
+mod villainous_tests;
 #[cfg(test)]
 mod vote_tests;
 #[cfg(test)]
@@ -563,6 +579,8 @@ mod pt_counter_tests;
 mod toxic_tests;
 #[cfg(test)]
 mod remove_up_to_tests;
+#[cfg(test)]
+mod counter_removal_ban_tests;
 #[cfg(test)]
 mod counters_removed_tests;
 #[cfg(test)]
@@ -610,6 +628,8 @@ mod each_counter_tests;
 #[cfg(test)]
 mod counter_maximum_tests;
 #[cfg(test)]
+mod counters_remain_tests;
+#[cfg(test)]
 mod wide_number_tests;
 #[cfg(test)]
 mod regeneration_ban_tests;
@@ -628,6 +648,8 @@ mod command_zone_tests;
 #[cfg(test)]
 mod command_zone_cost_tests;
 #[cfg(test)]
+mod stack_cost_tests;
+#[cfg(test)]
 mod way_cost_change_tests;
 mod validate;
 
@@ -637,8 +659,8 @@ use cantrip_state::{Frame, FrameKind, Mark, Rng, SecretChoice};
 pub use advice::{activation_alternative, activation_costs, cast_face_of, cast_total, describe, lasting_way_text, granted_cast_cost, life_for_cast, option_costs, OptionCosts, Advice, looks_payable, looks_payable_with_mana_to_spare, advice_copies, sacrifices_for_reduction, most_affordable_x, replaced_mana_yields, worked_out_mana_yields, options_with_mana_to_spare, payment_mana_options_with_mana_to_spare, spend_as_though_now};
 pub use permissions::{exile_cast_texts, permission_taken};
 pub use special::{mana_special_action, own_special_actions, own_special_action_cost, OwnSpecialAction, revealed_companion, special_action_costs};
-pub use validate::{as_asked, check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, first_choices, attack_targets};
-pub use turn::{counted_mulligans, eligible_companions};
+pub use validate::{as_asked, check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, target_verdict, first_obliged_answer, first_choices, attack_targets};
+pub use turn::{eligible_companions, REVEAL_COMPANION};
 pub use layers::{ApplyContract, apply_contract_check, chars, control_order, live, summoning_sick};
 
 /// The text a run reads where it is not the resolving ability's (`Game::effect_words`): its source, its words, and the number
@@ -649,8 +671,13 @@ pub(crate) type EffectText = (ObjectId, Words, u32, Option<PlayerId>);
 pub struct Game {
     pub state: GameState,
     /// The event history (`cantrip_api::history`): every event since the game began, in order, with its serial,
-    /// turn, step and cause. Cut back only with the journal, when a run is redone.
+    /// turn, step and cause. Cut back only with the journal, when a run is redone. A game that was restarted (CR 728) is another
+    /// game, whose history begins there: this is all the rules and the cards ever read, so no question of the past reaches further.
     pub log: Vec<Record>,
+    /// The events of the games that ended as this one was restarted, end to end, each game's serials its own: what the game-log tree
+    /// and those who watch a game (the host, a seat's knowledge) go through on their way here, and no rule reads. As many as
+    /// `GameState::began` says. Empty, and nothing allocated, in a game that never was restarted.
+    pub past: Vec<Record>,
     /// The game log as the search tree, and the node the working state is at (`tree`).
     pub tree: tree::Tree,
     pub at: tree::NodeId,
@@ -744,13 +771,13 @@ pub struct Game {
     /// goes no further once its caster or the spell leaves the game (`Cx::still_casting`). Cleared as each frame
     /// begins. Bookkeeping of a call.
     pub(crate) casting: Option<Casting>,
-    /// The cost changes the cast of a spell makes itself (CR 601.2f), each effect's its own: what the permission it is cast by takes
-    /// off (`CastTerms::reduced`), what each optional additional cost its caster pays does to it (`CostOption::change`: the
+    /// The cost changes the cast of a spell makes itself (CR 601.2f), each effect's its own: what the permission it is cast by
+    /// does (`CastTerms::reduced`, `cost_change`), what each optional additional cost its caster pays does to it (`CostOption::change`: the
     /// Defilers), and what the parts of its cost take off in mana of each type once what they take is chosen
     /// (`PayRule::less_mana`: offering, CR 702.48a). Of the spell being cast, or of the card the advice judges as cast so
     /// (`cast::cost::cast_change`). Each is one of the spell's cost changes from then on (`deltas_each`), so whatever works out a
     /// total has it. Cleared as a cast begins. Bookkeeping of a call; empty, and nothing allocated, in nearly every cast.
-    pub(crate) cast_changes: std::cell::RefCell<Vec<(ObjectId, CostDelta)>>,
+    pub(crate) cast_changes: std::cell::RefCell<Vec<(ObjectId, cast::cost::CastDelta)>>,
     /// Which keyword's cost the spell being cast is cast for (CR 118.9, `CastFor`), from when it is put on the stack, or the card the
     /// advice judges as cast so (`cast::cost::judged_for`). Cleared as each frame begins. Bookkeeping of a call.
     pub(crate) cast_for: std::cell::Cell<Option<CastFor>>,
@@ -814,9 +841,9 @@ pub(crate) struct CastFor {
 pub(crate) struct Casting {
     pub player: PlayerId,
     pub spell: ObjectId,
-    /// Its caster may spend colorless mana as though it were mana of any color to cast it (`CastTerms::colorless_as_any_color`):
-    /// kept while it is being cast, for each payment of it and each judgment of what could pay for it.
-    pub colorless_as_any_color: bool,
+    /// The mana its caster may spend as though it were mana of any color to cast it (`CastTerms::colorless_as_any_color`,
+    /// `snow_as_any_color`): kept while it is being cast, for each payment of it and each judgment of what could pay for it.
+    pub any_color_from: static_rules::AnyColorFrom,
 }
 
 /// An immediate mana ability's own declaration, final {T} cost and resolution boundaries (CR 605.3, 611.2b).
@@ -907,6 +934,7 @@ impl Clone for Game {
         Game {
             state: self.state.clone_with_journal(),
             log: self.log.clone(),
+            past: self.past.clone(),
             tree: self.tree.clone(),
             at: self.at,
             cards: self.cards,
@@ -930,6 +958,7 @@ impl Game {
         Game {
             state: self.state.clone(),
             log: self.log.clone(),
+            past: self.past.clone(),
             tree: tree::Tree::new(),
             at: tree::NodeId::ROOT,
             cards: self.cards,
@@ -1164,7 +1193,7 @@ impl Game {
             t.priority = chooser;
         });
 
-        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
+        let mut game = Game { state, log: Vec::new(), past: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
         // CR 103.2b: the companion chosen as the deck was built is revealed once the starting player is known, if the starting
         // deck - the library as dealt - fulfils its condition; one that doesn't is a sideboard card, and nothing is said of it.
         for (p, id) in companions {
@@ -1263,7 +1292,7 @@ impl Game {
                 return;
             }
             // RX-1: a game as long as the engine records is a draw, between two frames, so that no frame is left half done.
-            if self.log.len() >= self.max_events {
+            if self.recorded() >= self.max_events {
                 let mut cx = Cx { g: self, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
                 ops::end_game(&mut cx, Outcome::Draw);
                 cx.record(Event::GameDrawn { reason: DrawReason::EventLimit });
@@ -1296,6 +1325,7 @@ impl Game {
             // for another position it is none.
             self.declaring.clear();
             self.one_event = OneEvent::NONE;
+            let began = self.state.began;
             let (flow, asked_at) = {
                 let mut cx = Cx { g: self, frame: at, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
                 let flow = match kind {
@@ -1317,7 +1347,9 @@ impl Game {
                         cx.g.check = StateCheck { depth: 1, resolving, due: carried, open: false, done: carried, judged: false, replacement_callback: false, unsettled: false };
                         let flow = resolve::resolve(&mut cx);
                         let check = std::mem::replace(&mut cx.g.check, StateCheck::NONE);
-                        if check.due {
+                        // What changed before the resolution restarted the game (CR 728) is no matter for the state triggers of a game
+                        // that is over; the new one's opening comes first.
+                        if check.due && cx.s().began == began {
                             match flow {
                                 Ok(_) => settle::state_triggers_now(&mut cx),
                                 // A staged run stopped at its question keeps what it did (`Game::ask_then`): the change is
@@ -1401,8 +1433,8 @@ impl Game {
                         assert!(probe == before, "a rollback did not restore the state: some write was not journalled");
                     }
                     // A staged run that stopped with nothing to ask (a cost a player who left would have paid, CR 800.4f)
-                    // goes on at its next stage.
-                    if self.state.agenda.get(at).is_some_and(|f| f.staged && f.pending.is_none()) {
+                    // goes on at its next stage. One that restarted the game (CR 728) waits for the new one's opening.
+                    if self.state.agenda.get(at).is_some_and(|f| f.staged && f.pending.is_none()) || self.state.began != began {
                         continue;
                     }
                     return;
@@ -1457,7 +1489,7 @@ impl Game {
             (here, &self.log[..0])
         } else {
             let log_mark = self.state.agenda[at].log_mark as usize;
-            ((here.0, log_mark), &self.log[log_mark..])
+            ((here.0, self.past.len() + log_mark), &self.log[log_mark..])
         };
         let child = self.tree.add(self.at, (request, player, answer.clone()), child_start, displaced);
 
@@ -1500,7 +1532,7 @@ impl Game {
             // its length and that tail are what can change; copying the whole history at every answer made a long
             // game quadratic (a 256-round loop to a draw took a minute).
             let from = self.tree.start(child).1;
-            let (state, len, tail) = (self.state.clone(), self.log.len(), self.log[from.min(self.log.len())..].to_vec());
+            let (state, len, tail) = (self.state.clone(), self.recorded(), self.recorded_from(from));
             // The journal as the answer wrote it, from where the child began: coming back down journals each write's
             // undo entry again from the entry that redoes it (`GameState::step_forward`), and the journal made again
             // must undo to the same states as the one written, entry by entry.
@@ -1508,10 +1540,10 @@ impl Game {
             let mut written = self.state.clone_with_journal_from(child_mark);
             let parent = self.tree.parent(child).expect("a parent");
             self.goto(parent);
-            assert_eq!(self.log.len(), here.1, "going back up to the node the answer was given at did not restore its history");
+            assert_eq!(self.recorded(), here.1, "going back up to the node the answer was given at did not restore its history");
             self.goto(child);
             assert!(
-                self.state == state && self.log.len() == len && self.log[from.min(len)..] == tail[..],
+                self.state == state && self.recorded() == len && self.recorded_from(from) == tail,
                 "moving through the game tree did not restore the position"
             );
             let mut redone = self.state.clone_with_journal_from(child_mark);
@@ -1536,9 +1568,47 @@ impl Game {
         self.verify && (self.state.objects.len() <= VERIFY_EVERY_ONE_UP_TO || tick % VERIFY_STRIDE == 0)
     }
 
-    /// Where the working state's path ends now: the journal mark and the history's length.
+    /// Where the working state's path ends now: the journal mark and how many events have been recorded.
     fn marks(&self) -> (Mark, usize) {
-        (self.state.mark(), self.log.len())
+        (self.state.mark(), self.recorded())
+    }
+
+    /// How many events have been recorded, those of the games before a restart included (`past`): a place on the game-log tree's
+    /// path, or in what one who watches the game has been told.
+    pub fn recorded(&self) -> usize {
+        self.past.len() + self.log.len()
+    }
+
+    /// The event at the place `at` (`recorded`), whichever game it is of.
+    pub fn recorded_at(&self, at: usize) -> Option<&Record> {
+        self.past.get(at).or_else(|| self.log.get(at.checked_sub(self.past.len())?))
+    }
+
+    /// The events from the place `from` (`recorded`) on, whichever game they are of.
+    pub fn recorded_from(&self, from: usize) -> Vec<Record> {
+        let (past, log) = (&self.past[from.min(self.past.len())..], &self.log[from.saturating_sub(self.past.len()).min(self.log.len())..]);
+        [past, log].concat()
+    }
+
+    /// Takes the events from the place `from` (`recorded`) on off the history.
+    fn split_history(&mut self, from: usize) -> Vec<Record> {
+        if from >= self.past.len() {
+            return self.log.split_off(from - self.past.len());
+        }
+        let mut events = self.past.split_off(from);
+        events.append(&mut self.log);
+        events
+    }
+
+    /// Parts the history between the present game and those before it as the state says it is parted (`GameState::began`), after the
+    /// game-log tree has moved the two across a restart.
+    fn part_history(&mut self) {
+        let began = self.state.began.records as usize;
+        if self.past.len() == began {
+            return;
+        }
+        self.past.append(&mut self.log);
+        self.log = self.past.split_off(began);
     }
 
     /// Moves the working state to `target` through the tree (`tree`): undoes up to the common ancestor and redoes down
@@ -1555,15 +1625,18 @@ impl Game {
         for &node in from[shared..].iter().rev() {
             let (mark, events_from) = self.tree.start(node);
             let redos = self.state.step_back(mark);
-            let events = self.log.split_off(events_from);
+            let events = self.split_history(events_from);
             self.log.extend_from_slice(self.tree.displaced(node));
+            self.part_history();
             self.tree.put_away(node, redos, events);
         }
         for &node in &to[shared..] {
             let (redos, events) = self.tree.take_back(node);
             self.state.step_forward(redos);
-            self.log.truncate(self.tree.start(node).1);
+            // What the node's run threw away was recorded since that run began, so in the game it began in.
+            self.log.truncate(self.tree.start(node).1 - self.past.len());
             self.log.extend(events);
+            self.part_history();
         }
         self.at = target;
         // Searches that waited where the game was are none of the position it is at now.
@@ -1681,8 +1754,8 @@ impl Game {
         let floor = Mark(waiting.unwrap_or(self.state.mark().0));
         let state = self.state.clone_with_journal_from(floor);
         let root = self.tree.next();
-        let tree = tree::Tree::rooted(root, (state.mark(), self.log.len()));
-        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
+        let tree = tree::Tree::rooted(root, (state.mark(), self.recorded()));
+        Game { state, log: self.log.clone(), past: self.past.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), next_texts: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), cast_for: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
     }
 
     /// Gives the game's generator another seed (`GameState::reseed`): a fork for search that must not shuffle or roll
@@ -1764,17 +1837,14 @@ impl Game {
                     keywords: c.keywords,
                     toxic: c.toxic,
                     protection: c.protection_colors(),
-                    protection_colorless: c.protection_colorless,
+                    protection_color_counts: c.protection_color_counts,
                     protection_players: c.protection_players,
                     protection_types: c.protection_card_types(),
-                    protection_subtypes: c.protection_subtypes,
-                    protection_creatures_without: c.protection_creatures_without,
-                    protection_mana_values: c.protection_mana_values,
+                    protection_rare: c.protection_rare,
                     protection_name: c.protection_name,
                     spell: c.spell,
                     protection_colored_spells: c.protection_colored_spells,
                     protection_spell_types: c.protection_spell_types,
-                    protection_multicolored: c.protection_multicolored,
                     protection_snow: c.protection_snow,
                     corrupted: c.corrupted,
                     protection_corrupted: c.protection_corrupted,
@@ -1801,6 +1871,7 @@ impl Game {
                     mana_value,
                     abilities: c.abilities,
                     words: Words::NONE,
+                    madness: self.cards.get(c.card).madness.is_some(),
                 };
                 (id, row)
             })
@@ -2841,7 +2912,8 @@ impl<'a> Cx<'a> {
         self.g.state.delayed_push(cantrip_state::Delayed { when, source, controller, ability, subject, members: cantrip_state::Span::default(), since, acquired, words, unless: None, chosen });
     }
 
-    /// A reflexive triggered ability triggers (CR 603.12): `count` is the number its "that many" counts, if it has one.
+    /// A reflexive triggered ability triggers (CR 603.12): `count` is the number its "that many" counts, if it has one, which the
+    /// filter of its targets reads too (`Query::event_data`).
     fn reflexive(&mut self, source: ObjectId, controller: PlayerId, ability: AbilityRef, subject: Target, count: Option<u32>, objects: &[ObjectId]) {
         // A reflexive triggered ability is an ordinary one (CR 603.12): its intervening "if" must hold for it to trigger at all
         // (CR 603.4), not only as it resolves.
@@ -2859,7 +2931,7 @@ impl<'a> Cx<'a> {
             ability,
             controller,
             subject,
-            data: [0; 2],
+            data: [count.unwrap_or(0), 0],
             members,
             count,
             since: None,
@@ -2933,12 +3005,12 @@ impl<'a> Cx<'a> {
         // CR 113.11: the part of it that would give the object an ability an effect says it can't have doesn't apply to it, now or
         // once that effect has ended; its other parts do.
         let kind = match kind {
-            EffectKind::AddKeywords(k) => match Keywords(k.0 & !layers::cant_have(&self.g.state, affected).0) {
+            EffectKind::AddKeywords(k) => match Keywords(k.0 & !self.banned_keywords(affected).0) {
                 given if given == k => kind,
                 Keywords(0) => return,
                 given => EffectKind::AddKeywords(given),
             },
-            EffectKind::HexproofFrom(_) if layers::cant_have(&self.g.state, affected).has(Keyword::Hexproof) => return,
+            EffectKind::HexproofFrom(_) if self.banned_keywords(affected).has(Keyword::Hexproof) => return,
             other => other,
         };
         // "During its controller's next turn" counts from the turn it begins in, which the core reads, never the card.
@@ -3224,16 +3296,86 @@ impl<'a> Cx<'a> {
         start
     }
 
-    /// The natural results of `dice` dice `player` rolls together, with the dice an effect has them roll besides, as many of the
-    /// lowest ignored (CR 706.6, `static_rules::extra_dice`). An ignored roll never happened, so only these are ever recorded.
+    /// The natural results of `dice` dice `player` rolls together, with the dice an effect has them roll besides, as many
+    /// ignored (CR 706.6): the lowest for each static ability that says so (`static_rules::extra_dice`), and one its controller
+    /// chooses for each effect about the player's next roll (`EffectKind::NextRollOneMoreAndIgnoreOne`), which this uses up. Which
+    /// kind is applied first (CR 616.1) makes no difference: either way the lowest goes, and any one of the others can go with it.
+    /// An ignored roll never happened, so only the others are ever recorded.
     fn natural_results(&mut self, player: PlayerId, sides: u32, dice: usize) -> Vec<u32> {
+        let (mut naturals, choosers) = self.roll_together(player, sides, dice);
+        for (chooser, source) in choosers {
+            let ignored = self.roll_to_ignore(chooser, source, &naturals);
+            naturals.remove(ignored);
+        }
+        naturals
+    }
+
+    /// `natural_results` as the dice have just fallen: the lowest ignored where a static ability says so, and who has yet to choose one
+    /// to ignore, each by the effect of a source, in turn order (CR 101.4).
+    fn roll_together(&mut self, player: PlayerId, sides: u32, dice: usize) -> (Vec<u32>, Vec<(PlayerId, ObjectId)>) {
         let extra = static_rules::extra_dice(self, self.cards(), player) as usize;
-        let mut naturals: Vec<u32> = (0..dice + extra).map(|_| self.roll_face(sides)).collect();
+        let once = |e: &ContinuousEffect| e.kind == EffectKind::NextRollOneMoreAndIgnoreOne(player);
+        let mut choosers: Vec<(PlayerId, ObjectId)> = self.s().effects.iter().filter(|e| once(e)).map(|e| (e.controller, e.source)).collect();
+        if !choosers.is_empty() {
+            if choosers.len() > 1 {
+                let apnap: Vec<PlayerId> = self.s().apnap().collect();
+                choosers.sort_by_key(|(chooser, _)| apnap.iter().position(|p| p == chooser));
+            }
+            self.st().effects_retain(|e| !once(e));
+            // An effect that ends changes the game with no event (CR 603.8).
+            self.state_changed();
+        }
+        let mut naturals: Vec<u32> = (0..dice + extra + choosers.len()).map(|_| self.roll_face(sides)).collect();
         for _ in 0..extra {
             let lowest = (0..naturals.len()).min_by_key(|&i| naturals[i]).expect("the dice an effect adds were rolled");
             naturals.remove(lowest);
         }
-        naturals
+        (naturals, choosers)
+    }
+
+    /// Which of the dice rolled together, which show `naturals`, `chooser` ignores, by the effect of `source`: they see every one
+    /// first. Dice that show the same are one choice, and where all do there is none. With the question unanswered the run goes on
+    /// with the first ignored, and is replayed with the answer (see `ask_core`).
+    fn roll_to_ignore(&mut self, chooser: PlayerId, source: ObjectId, naturals: &[u32]) -> usize {
+        let mut shown = naturals.to_vec();
+        shown.sort_unstable();
+        shown.dedup();
+        if shown.len() == 1 {
+            return 0;
+        }
+        let modes: Vec<Label> = shown.iter().map(|&natural| Label::IgnoredRoll { natural }).collect();
+        let eligible = (0..modes.len() as u8).collect();
+        let ask = RequestKind::ChooseModes { source, modes, eligible, count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
+        let chosen = match self.ask_core(chooser, ask, false) {
+            Ok(Answer::Modes(chosen)) => chosen.first().copied().unwrap_or(0) as usize,
+            _ => 0,
+        };
+        naturals.iter().position(|&natural| natural == shown[chosen]).expect("a roll that was offered")
+    }
+
+    /// The natural result of the one die each of `players` rolls at one time (CR 608.2e), `natural_results` of each: every die is
+    /// rolled, and told where someone is to choose a roll to ignore, before the first choice is made.
+    fn natural_result_each(&mut self, players: &[PlayerId], sides: u32) -> Vec<u32> {
+        let mut thrown: Vec<(Vec<u32>, Vec<(PlayerId, ObjectId)>)> = players.iter().map(|&player| self.roll_together(player, sides, 1)).collect();
+        if thrown.iter().any(|(_, choosers)| !choosers.is_empty()) {
+            for (&player, (naturals, _)) in players.iter().zip(&thrown) {
+                for &natural in naturals {
+                    self.tell_die(player, natural as i32);
+                }
+            }
+        }
+        // The choices about all of the dice are made in turn order (CR 101.4), as those about one player's are.
+        let mut choices: Vec<(usize, PlayerId, ObjectId)> =
+            thrown.iter().enumerate().flat_map(|(at, (_, choosers))| choosers.iter().map(move |&(chooser, source)| (at, chooser, source))).collect();
+        if choices.len() > 1 {
+            let apnap: Vec<PlayerId> = self.s().apnap().collect();
+            choices.sort_by_key(|&(_, chooser, _)| apnap.iter().position(|&p| p == chooser));
+        }
+        for (at, chooser, source) in choices {
+            let ignored = self.roll_to_ignore(chooser, source, &thrown[at].0);
+            thrown[at].0.remove(ignored);
+        }
+        thrown.into_iter().map(|(naturals, _)| naturals[0]).collect()
     }
 
     /// `natural_results` of `dice` dice, one or more, all but the highest ignored.
@@ -3356,6 +3498,16 @@ impl<'a> Cx<'a> {
             Cause::Spell(_) | Cause::Ability { .. } => self.resolving().map(|i| i.controller),
             _ => None,
         }
+    }
+
+    /// The controller of the triggered ability whose own instructions are being carried out (CR 603.1, 608.2c): what it does,
+    /// "a triggered ability [that player] controls" causes. None for a spell, an activated ability, and what a replacement
+    /// effect or a mana ability does in the middle of one (`Cx::doer`), as for `effect_controller`.
+    pub(crate) fn triggered_ability_controller(&self) -> Option<PlayerId> {
+        if self.doer.is_some() {
+            return None;
+        }
+        self.instructing().filter(|i| i.kind == StackKind::Triggered).map(|i| i.controller)
     }
 
     /// The player doing what card code is doing now (CR 608.2, 609.1): the controller of the replacement effect or mana
@@ -3722,6 +3874,10 @@ impl Query for Game {
         permissions::has_granted_way(self, self.cards, card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        static_rules::has_madness(self, self.cards, card)
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         permissions::has_given_flashback(self, self.cards, card)
     }
@@ -3853,6 +4009,10 @@ impl Query for Cx<'_> {
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
         permissions::has_granted_way_as_cast(self, card, None).unwrap_or_else(|| permissions::has_granted_way(self, self.cards(), card))
+    }
+
+    fn has_madness(&self, card: ObjectId) -> bool {
+        static_rules::has_madness(self, self.cards(), card)
     }
 
     fn has_given_flashback(&self, card: ObjectId) -> bool {
@@ -4012,6 +4172,11 @@ impl Cx<'_> {
         }
     }
 
+    /// Every keyword something says `id` can't have (CR 113.11).
+    fn banned_keywords(&self, id: ObjectId) -> Keywords {
+        layers::banned_keywords(self.g.cards, &self.g.state, &self.g.log, id)
+    }
+
     /// What a sacrifice or a destruction did (`LeftBattlefield`): the new objects it returned, and the permanents whose own
     /// moves made them, a merged permanent once (CR 731.2, 731.3c; `Query::permanents_left`).
     fn left_battlefield(&self, objects: Vec<ObjectId>) -> LeftBattlefield {
@@ -4142,7 +4307,8 @@ impl Cx<'_> {
     /// and therefore ignore the effect" - answered with
     /// nothing, unasked, when the rule then lets nothing be chosen. A choice of exactly N with fewer that can be then takes
     /// as many as it can (CR 701.21a). What is chosen to change zones as a permanent enters - to exile, discard, return or put
-    /// anywhere - is never that object or one that moves with it (CR 614.13a, `ops::moves_already`); a choice that moves
+    /// anywhere - is never that object or one that moves with it (CR 614.13a, `ops::moves_already`), nor, to exile, a permanent the
+    /// player's own resolving triggered ability can't cause them to exile (`ops::exilable`); a choice that moves
     /// nothing (what to copy, what to reveal) is not narrowed. Asked with nothing left to choose among public objects, it is
     /// answered with nothing, unasked. What left the game with a player who has left is not there to be chosen (CR 800.4a),
     /// though what they had is still known (CR 800.4i, `Query::permanents_of`).
@@ -4182,11 +4348,19 @@ impl Cx<'_> {
                 }
                 self.as_far_as_it_can_be(player, kind)
             }
-            RequestKind::ChooseCards { purpose, source, cards, rule } if !self.s().moving_together.borrow().is_empty() && changes_zones(*purpose) => {
-                if !cards.iter().any(|&c| ops::moves_already(self, c)) {
+            // What the controller of a resolving triggered ability chooses to exile is what it can cause them to exile (CR 101.2,
+            // 608.2d, `ops::exilable`); what they exile to pay a cost is the payment's to judge (`pay::bans`).
+            RequestKind::ChooseCards { purpose, source, cards, rule }
+                if changes_zones(*purpose)
+                    && (!self.s().moving_together.borrow().is_empty()
+                        || matches!(purpose, Purpose::Exile) && self.triggered_ability_controller() == Some(player)) =>
+            {
+                let own_exile = matches!(purpose, Purpose::Exile) && rule.pays.is_none() && self.triggered_ability_controller() == Some(player);
+                let allowed = |c| !ops::moves_already(self, c) && (!own_exile || ops::exilable(self, c));
+                if cards.iter().all(|&c| allowed(c)) {
                     return Ok(kind);
                 }
-                narrow(rule, cards, &|c| !ops::moves_already(self, c));
+                narrow(rule, cards, &allowed);
                 let none = cantrip_api::select::Choice { chooser: player, source: *source, candidates: cards, selected: &[] };
                 let hidden = cards.iter().any(|&c| matches!(self.s().obj(c).zone.kind(), ZoneKind::Hand | ZoneKind::Library));
                 if !hidden && !cantrip_api::select::judge(self, rule, &none).addable.any() {
@@ -4271,6 +4445,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::sacrificeable(self, player, permanent)
     }
 
+    fn can_exile(&self, object: ObjectId) -> bool {
+        ops::exilable(self, object)
+    }
+
     fn can_get_counters(&self, player: PlayerId, kind: PlayerCounter) -> bool {
         !static_rules::player_counters_banned(self, self.cards(), player, kind)
     }
@@ -4351,6 +4529,14 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn would_explore(&mut self, creature: ObjectId) {
         replace::would_explore(self, creature);
+    }
+
+    fn would_learn(&mut self, player: PlayerId) -> bool {
+        replace::would_learn(self, player)
+    }
+
+    fn scry_count(&mut self, player: PlayerId, count: u32) -> u32 {
+        replace::scry_count(self, player, count)
     }
 
     fn gains_activated_abilities_of(&mut self, source: ObjectId, receiver: ObjectId, donor: ObjectId, as_any_color: Option<Mana>, duration: Duration) {
@@ -4560,11 +4746,18 @@ impl cantrip_api::Game for Cx<'_> {
         if self.g.state.obj(object).zone.is(ZoneKind::PhasedOut) {
             return object;
         }
+        if to.is(ZoneKind::Exile) && !ops::exilable(self, object) {
+            return object;
+        }
         ops::move_to(self, object, to)
     }
 
     fn exile_with(&mut self, cards: &[ObjectId], by: Linked, until_leaves: bool) -> Vec<ObjectId> {
         ops::exile_with(self, cards, by, until_leaves)
+    }
+
+    fn exile_with_by(&mut self, player: PlayerId, cards: &[ObjectId], by: Linked) -> Vec<ObjectId> {
+        ops::exile_with_by(self, player, cards, by)
     }
 
     fn link_exiled(&mut self, cards: &[ObjectId], by: Linked) {
@@ -4601,6 +4794,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn put_all_onto_battlefield_face_down_as(&mut self, objects: &[(ObjectId, PlayerId)], values: CardId) -> Result<Vec<Option<ObjectId>>, Suspend> {
         ops::put_all_face_down_listed(self, objects, values).map_err(|_| Suspend)
+    }
+
+    fn put_all_onto_battlefield_face_down_as_tapped(&mut self, objects: &[(ObjectId, PlayerId)], values: CardId) -> Result<Vec<Option<ObjectId>>, Suspend> {
+        ops::put_all_face_down_listed_tapped(self, objects, values).map_err(|_| Suspend)
     }
 
     fn put_all_onto_battlefield_face_down(&mut self, objects: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Vec<Option<ObjectId>>, Suspend> {
@@ -4678,8 +4875,13 @@ impl cantrip_api::Game for Cx<'_> {
         ops::remember_chosen(self, by, cantrip_state::Kept::secret_subtype(subtype, among, player));
     }
 
+    fn remember_secret_player(&mut self, by: Linked, chosen: PlayerId, player: PlayerId) {
+        ops::remember_chosen(self, by, cantrip_state::Kept::SecretPlayer(chosen, player));
+    }
+
     fn move_together(&mut self, moves: &[(ObjectId, Zone)], reason: MoveReason) -> Vec<ObjectId> {
-        let moves: Vec<ops::Moving> = moves.iter().map(|&(id, to)| ops::Moving::to(id, to)).collect();
+        let moves: Vec<ops::Moving> =
+            moves.iter().filter(|&&(id, to)| !to.is(ZoneKind::Exile) || ops::exilable(self, id)).map(|&(id, to)| ops::Moving::to(id, to)).collect();
         ops::move_together(self, &moves, reason.into())
     }
 
@@ -4800,6 +5002,10 @@ impl cantrip_api::Game for Cx<'_> {
         static_rules::counters_banned(self, self.cards(), object, controller, kind)
     }
 
+    fn can_remove_counters(&self, object: ObjectId, kind: CounterKind) -> bool {
+        counters::removable(self, object, kind)
+    }
+
     fn cant_draw(&self, player: PlayerId, n: u32) -> bool {
         static_rules::cant_draw(self, self.cards(), player, n)
     }
@@ -4814,14 +5020,16 @@ impl cantrip_api::Game for Cx<'_> {
             .map_err(|_| Suspend)
     }
 
-    fn put_onto_battlefield_with_counters_if(&mut self, object: ObjectId, controller: PlayerId, tapped: bool, counters: CountersIf) -> Result<ObjectId, Suspend> {
-        ops::put_onto_battlefield_with_counters_if(self, &[(object, controller, tapped)], counters)
+    fn put_onto_battlefield_with_counters_if(&mut self, item: &StackItem, object: ObjectId, controller: PlayerId, tapped: bool, counters: CountersIf) -> Result<ObjectId, Suspend> {
+        let words = self.words(item.object);
+        ops::put_onto_battlefield_with_counters_if(self, &[(object, controller, tapped)], counters, words)
             .map(|v| v.first().copied().unwrap_or(object))
             .map_err(|_| Suspend)
     }
 
-    fn put_all_onto_battlefield_with_counters_if(&mut self, objects: &[(ObjectId, PlayerId, bool)], counters: CountersIf) -> Result<Vec<ObjectId>, Suspend> {
-        ops::put_onto_battlefield_with_counters_if(self, objects, counters).map_err(|_| Suspend)
+    fn put_all_onto_battlefield_with_counters_if(&mut self, item: &StackItem, objects: &[(ObjectId, PlayerId, bool)], counters: CountersIf) -> Result<Vec<ObjectId>, Suspend> {
+        let words = self.words(item.object);
+        ops::put_onto_battlefield_with_counters_if(self, objects, counters, words).map_err(|_| Suspend)
     }
 
     fn create_tokens_with_counters(&mut self, def: CardId, controller: PlayerId, count: u32, tapped: bool, counters: &[(CounterKind, i32)], words: Words) -> Result<Vec<ObjectId>, Suspend> {
@@ -5083,7 +5291,7 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn roll_die_each(&mut self, players: &[PlayerId], sides: u32) -> Vec<Roll> {
-        let naturals: Vec<u32> = players.iter().map(|&player| self.highest_rolled(player, sides, 1)).collect();
+        let naturals = self.natural_result_each(players, sides);
         // Told only where someone may still change their own: otherwise the rolls recorded below say it all.
         let decided = players.iter().any(|&player| {
             !static_rules::rerolls(self, self.cards(), player).is_empty() || !static_rules::roll_modifiers(self, self.cards(), player).is_empty()
@@ -5190,6 +5398,11 @@ impl cantrip_api::Game for Cx<'_> {
         turn::end_the_combat_phase(self).map_err(|_| Suspend)
     }
 
+    fn restart_then(&mut self, next: u16, left_in_exile: &[ObjectId]) -> Suspend {
+        restart::restart(self, next, left_in_exile);
+        Suspend
+    }
+
     fn lose_game(&mut self, player: PlayerId) {
         ops::lose_game(self, player);
     }
@@ -5253,7 +5466,7 @@ impl cantrip_api::Game for Cx<'_> {
         // doesn't apply, now or once that effect has ended. What it copies it copies, and layer 6 takes it (`layers::starting`).
         let given = Keywords(values.extra_keywords.0 & !copied.extra_keywords.0);
         if given.0 != 0 {
-            values.extra_keywords = Keywords(values.extra_keywords.0 & !(given.0 & layers::cant_have(&self.g.state, permanent).0));
+            values.extra_keywords = Keywords(values.extra_keywords.0 & !(given.0 & self.banned_keywords(permanent).0));
         }
         self.instruction(|cx| ops::become_copy(cx, source, permanent, values, duration), |_| true);
     }
@@ -5285,8 +5498,10 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn may_search(&self, searcher: PlayerId, library: PlayerId) -> bool {
-        // CR 101.2, 701.23: only a spell or ability can be forbidden to cause a search; outside one there is no causer.
-        self.effect_controller().is_none_or(|causer| cantrip_api::may_cause(self, causer, searcher, CauseKind::Search { library }))
+        // CR 101.2, 701.23: a resolved rule forbids the player the search itself, whatever has them make it; a static one forbids a
+        // spell or ability to cause it, and outside one there is no causer.
+        !static_rules::search_barred(self, searcher)
+            && self.effect_controller().is_none_or(|causer| cantrip_api::may_cause(self, causer, searcher, CauseKind::Search { library }))
     }
 
     fn searching(&mut self, searches: &[LibrarySearch], find: &mut dyn FnMut(&mut dyn cantrip_api::Game) -> Result<Vec<Vec<ObjectId>>, Suspend>) -> Result<Vec<Vec<ObjectId>>, Suspend> {
@@ -5344,6 +5559,18 @@ impl cantrip_api::Game for Cx<'_> {
         votes
     }
 
+    fn additional_villainous_choices(&self, player: PlayerId) -> u32 {
+        let mut additional = 0;
+        for opponent in self.s().apnap().filter(|&p| p != player) {
+            permissions::each_play_rule(self, self.cards(), opponent, |_, rule| {
+                if let PlayRule::OpponentsAdditionalVillainousChoices(n) = rule {
+                    additional += u32::from(*n);
+                }
+            });
+        }
+        additional
+    }
+
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool) {
         self.emit(Event::CumulativeUpkeep { permanent, player, paid });
     }
@@ -5358,6 +5585,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn attach(&mut self, attachment: ObjectId, host: ObjectId) -> bool {
         ops::attach_all(self, &[(attachment, host)])
+    }
+
+    fn attach_as_though_to_a_creature(&mut self, equipment: ObjectId, host: ObjectId) -> bool {
+        ops::attach_as_though_to_a_creature(self, equipment, host)
     }
 
     fn attach_all(&mut self, attaching: &[(ObjectId, ObjectId)]) -> bool {
@@ -5569,12 +5800,16 @@ impl cantrip_api::Game for Cx<'_> {
         {
             assert!(r.is_known(), "a mana restriction with no name in ManaRestriction::NAMED, so no word on the wire: {}", r.name());
         }
-        let kinds = self.mana_source_kinds();
-        if self.hold(Produced { to: player, mana, amount, restriction, lasts, kinds }) {
+        let made = Produced { to: player, mana, amount, restriction, lasts, kinds: self.mana_source_kinds() };
+        // What a mana ability holds meets the replacement effects whole, once its effect is done (`pay::window`).
+        if self.mana_source.is_some() && self.hold(made) {
             return;
         }
         let source = self.mana_source();
-        takeback::add_mana(self, player, mana, amount, source, restriction, lasts, kinds);
+        for p in replace::added_mana(self, made, source, self.acting_player()) {
+            self.hold(p);
+            takeback::add_mana(self, p.to, p.mana, p.amount, source, p.restriction, p.lasts, p.kinds);
+        }
     }
 
     fn add_mana_in_any_combination(&mut self, asker: &Asker, colors: ColorSet, count: u32) -> Result<(), Suspend> {
@@ -5612,6 +5847,10 @@ impl cantrip_api::Game for Cx<'_> {
         self.g.state.empty_mana_keeping(player, ManaLasts::Turn, [false; 6], becomes);
         if becomes.is_some() {
             lost = ManaPool::default();
+        }
+        // "A player losing unspent mana causes that player to lose that much life" (CR 119.3), as part of losing it.
+        if !lost.is_empty() && static_rules::lost_mana_costs_life(self) {
+            ops::change_life(self, player, -i64::from(lost.total()));
         }
         lost
     }
@@ -5732,11 +5971,22 @@ impl cantrip_api::Game for Cx<'_> {
         if !layers::live(self.s(), object) || self.s().obj(object).zone.is(ZoneKind::PhasedOut) {
             return Ok(None);
         }
-        counters::choose_kind(self, player, source, object, false).map_err(|_| Suspend)
+        counters::choose_kind(self, player, source, object, false, |_, _| true).map_err(|_| Suspend)
+    }
+
+    fn choose_counter_kind_to_remove(&mut self, player: PlayerId, source: ObjectId, object: ObjectId, onto: Option<ObjectId>) -> Result<Option<CounterKind>, Suspend> {
+        if !layers::live(self.s(), object) || self.s().obj(object).zone.is(ZoneKind::PhasedOut) {
+            return Ok(None);
+        }
+        let possible = |cx: &Cx, kind| {
+            counters::removable(cx, object, kind)
+                && onto.is_none_or(|onto| !static_rules::counters_banned(cx, cx.cards(), onto, cx.s().obj(onto).controller, kind))
+        };
+        counters::choose_kind(self, player, source, object, false, possible).map_err(|_| Suspend)
     }
 
     fn choose_counter_kind_to_pay(&mut self, player: PlayerId, source: ObjectId, object: ObjectId) -> Result<Option<CounterKind>, Suspend> {
-        match counters::choose_kind(self, player, source, object, true) {
+        match counters::choose_kind(self, player, source, object, true, |cx, kind| counters::removable(cx, object, kind)) {
             Ok(kind) => Ok(kind),
             Err(Stop::Cancel) => Ok(None),
             Err(Stop::Suspend) => Err(Suspend),
@@ -5772,7 +6022,12 @@ impl cantrip_api::Game for Cx<'_> {
         debug_assert!(kind.outlives_affected(), "a player's effect is about the player, not an object");
         let timestamp = self.g.state.timestamp();
         let words = self.granting_words(source, kind);
-        self.g.state.effect_push(ContinuousEffect { source, controller, timestamp, affected: source, kind, duration, words });
+        let effect = ContinuousEffect { source, controller, timestamp, affected: source, kind, duration, words };
+        // "For as long as [the source] remains on the battlefield" is over before it begins once the source has left (CR 611.2b).
+        if ops::source_departed(self.s(), &effect) {
+            return;
+        }
+        self.g.state.effect_push(effect);
         self.state_changed();
     }
 
@@ -6363,6 +6618,12 @@ mod shared_exile_helpers_tests;
 
 #[cfg(test)]
 mod non_target_attachment_tests;
+
+#[cfg(test)]
+mod attach_as_though_tests;
+
+#[cfg(test)]
+mod target_demands_tests;
 
 #[cfg(test)]
 mod copy_retarget_tests;

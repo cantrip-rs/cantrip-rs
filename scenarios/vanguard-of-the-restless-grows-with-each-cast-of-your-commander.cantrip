@@ -1,0 +1,82 @@
+# Bot1 has cast Isamaru from the command zone once, then, after it died, again: Spirits Bot1 controls get +1/+1 for each
+# time (CR 903.8), Vanguard of the Restless and Shacklegeist, not Isamaru. Bot2's cast of its own commander doesn't
+# count, nor does its Spirit grow.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus x4
+Vanguard of the Restless
+Shacklegeist
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Black Lotus
+Shacklegeist
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vanguard of the Restless.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vanguard of the Restless.Power = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+? Bot1.Battlefield.Vanguard of the Restless.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shacklegeist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Shacklegeist.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Vanguard of the Restless.Power = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vanguard of the Restless.Power = 4
+Bot1.Battlefield.Vanguard of the Restless.Toughness = 4
+Bot1.Battlefield.Shacklegeist.Power = 4
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot2.Battlefield.Shacklegeist.Power = 2

@@ -1,0 +1,11 @@
+{
+  "name": "Thunderfoot Baloth",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nLieutenant — As long as you control your commander, this creature gets +2/+2 and other creatures you control get +2/+2 and have trample.",
+  "keywords": [
+    "Trample"
+  ]
+}

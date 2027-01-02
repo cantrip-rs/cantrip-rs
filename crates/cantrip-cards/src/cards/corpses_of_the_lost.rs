@@ -3,22 +3,7 @@ use cantrip_mechanics::statics::{have_haste, plus_pt};
 use cantrip_mechanics::{history, lands, statics, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// The 2/2 black Skeleton Pirate creature token.
-pub static SKELETON_PIRATE: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    ..token!(Skeleton Pirate)
-};
-
 const ASK: Question = Question::new("ReturnToHand", "pay {cost} to return {subject} to its owner's hand?", "", "Pay {cost}", "Leave it");
-
-/// "Create a 2/2 black Skeleton Pirate creature token."
-fn skeleton_pirate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &SKELETON_PIRATE, 1)?;
-    Ok(())
-}
 
 /// "You may pay 1 life. If you do, return this enchantment to its owner's hand." The life is paid as the ability
 /// resolves, even if the enchantment has left, by a player with the life to pay (CR 119.4); it is returned only if it is
@@ -32,7 +17,7 @@ fn pay_to_return(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(triggers::THIS_ENTERS, skeleton_pirate, "When this enchantment enters, create a 2/2 black Skeleton Pirate creature token."),
+        triggered(triggers::THIS_ENTERS, tokens::create_a_skeleton_pirate, "When this enchantment enters, create a 2/2 black Skeleton Pirate creature token."),
         triggered(
             triggers::YOUR_END_STEP,
             pay_to_return,
@@ -47,4 +32,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::CORPSES_OF_THE_LOST
 };
 
-pub static EXTRA: &[&CardDef] = &[&SKELETON_PIRATE];
+pub static EXTRA: &[&CardDef] = &[&tokens::SKELETON_PIRATE];

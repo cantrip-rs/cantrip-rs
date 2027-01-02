@@ -1,0 +1,68 @@
+# Blood-Chin Rager attacks the turn it arrives (Rushblade Commander: Warriors your team controls have haste) and gives Warrior
+# creatures you control menace until end of turn (CR 702.111, 611.2c): itself and the Commander, not Memnite, not Bot2's Goblin
+# Piker (a Warrior), and a Piker cast after it resolved gets none. Bot2's Piker has no haste from Bot1's Commander.
+[Bot1 Deck]
+Blood-Chin Rager
+Rushblade Commander
+Memnite
+Black Lotus
+Mox Jet
+Mox Ruby
+Goblin Piker
+Swamp x20
+
+[Bot2 Deck]
+Goblin Piker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood-Chin Rager.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rushblade Commander.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blood-Chin Rager.Keywords = Haste
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Piker.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Blood-Chin Rager > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blood-Chin Rager.Keywords = Haste; Menace
+? Bot1.Battlefield.Rushblade Commander.Keywords = Haste; Menace
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Goblin Piker.Keywords = (absent)
+! Bot2.Block(Goblin Piker > Blood-Chin Rager)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Keywords = Haste
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Blood-Chin Rager.Keywords = Haste
+Bot1.Battlefield.Rushblade Commander.Keywords = Haste
+Bot2.Life = 18

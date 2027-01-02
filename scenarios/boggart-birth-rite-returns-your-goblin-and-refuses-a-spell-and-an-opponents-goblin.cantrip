@@ -1,0 +1,70 @@
+# Boggart Birth Rite (CR 115.1, 400.3): a kindred sorcery, "Return target Goblin card from your graveyard to your hand". Bot1's
+# graveyard holds its Goblin Piker (taken) and two Lightning Bolts (instants, refused); Bot2's Goblin Piker, in Bot2's graveyard,
+# is refused. Turn 5 Bolts kill Bot1's Piker and then Bot2's; the Swamp pays {B} for the Rite.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Goblin Piker
+Lightning Bolt
+Boggart Birth Rite
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mountain
+Goblin Piker
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Goblin Piker
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Boggart Birth Rite.Cast(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Hand.Boggart Birth Rite.Cast(Bot2.Graveyard.Goblin Piker)
+Bot1.Hand.Boggart Birth Rite.Cast(Bot1.Graveyard.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard = Goblin Piker

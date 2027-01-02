@@ -1,0 +1,12 @@
+{
+  "name": "Crimson Caravaneer",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Scout",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Double strike, trample\nWhenever this creature deals combat damage to a player, create a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
+  "keywords": [
+    "DoubleStrike",
+    "Trample"
+  ]
+}

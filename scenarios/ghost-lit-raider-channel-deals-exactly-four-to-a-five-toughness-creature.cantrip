@@ -1,0 +1,46 @@
+# Channel {3}{R}: the Raider deals exactly 4 to Aegis Turtle (0/5), which survives with 4 damage marked (CR 120.3). Mox Ruby,
+# Mox Pearl and Mox Emerald plus the Mountain pay the four mana; the Raider is discarded to the graveyard (CR 602.2).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Ghost-Lit Raider
+Aegis Turtle
+Plains x20
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ghost-Lit Raider.Activate(Bot1.Battlefield.Aegis Turtle)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aegis Turtle.Toughness = 5
+Bot1.Battlefield.Aegis Turtle.Damage = 4
+Bot1.Graveyard = Ghost-Lit Raider
+Stack.Count = 0

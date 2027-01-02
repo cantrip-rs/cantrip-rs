@@ -1,0 +1,32 @@
+# Tin Street Hooligan (CR 603.4 intervening if): with no {G} spent to cast it, the enters trigger does not happen. Bot1 pays {1}{R} with a
+# Swamp and a Mountain, so no green mana is spent and Bot2's Mox Ruby stays on the battlefield.
+
+[Bot1 Deck]
+Tin Street Hooligan
+Mountain
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tin Street Hooligan.Cast
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Tin Street Hooligan.Power = 2
+Bot2.Battlefield = Mox Ruby
+Bot2.Graveyard.Count = 0
+Stack.Count = 0

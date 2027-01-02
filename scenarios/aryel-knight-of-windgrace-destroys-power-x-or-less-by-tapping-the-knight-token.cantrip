@@ -1,0 +1,56 @@
+# Aryel, Knight of Windgrace: "{B}, {T}, Tap X untapped Knights you control: Destroy target creature with power X or less." X is announced before the target (CR 107.3a, 601.2b-c, 602.2b). Aryel's own {T} is paid and it is tapped, so it cannot be one of the X Knights (CR 118.3). Here X = 1 taps the one Knight token and destroys Bot2's Memnite (power 1) (CR 701.8).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Aryel, Knight of Windgrace
+Plains
+Plains
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Aryel, Knight of Windgrace.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Aryel, Knight of Windgrace.Activate(Ability: {2}{W})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Aryel, Knight of Windgrace.Activate(Ability: {B}; X: 1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Memnite.Power = 1
+? Bot1.Battlefield.Knight Token.Tapped = true
+? Bot1.Battlefield.Aryel, Knight of Windgrace.Tapped = true

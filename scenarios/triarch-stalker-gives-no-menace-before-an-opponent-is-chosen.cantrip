@@ -1,0 +1,57 @@
+# Triarch Stalker cast after combat, three players: on turn 2 no opponent has been chosen yet, and Bot2's Raging Goblin attacking Bot3 has no
+# menace. On turn 4 Bot1 chooses Bot3, and on turn 5 the same attack has menace.
+
+[Variant]
+Bot1: hand 7; maximum 20
+Bot2: hand 2; maximum 20
+
+[Bot1 Deck]
+Gleemox x6
+Triarch Stalker
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Raging Goblin
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Triarch Stalker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot3)
+? Bot2.Battlefield.Raging Goblin.Keywords = Haste
+[T4 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot3)
+? Bot2.Battlefield.Raging Goblin.Keywords = Haste; Menace
+[T5 Bot2.Main2]
+? Turn = 5
+? Bot3.Life = 18
+
+[Expect]
+Turn = 5
+Bot3.Life = 18

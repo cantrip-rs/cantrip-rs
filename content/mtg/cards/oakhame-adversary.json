@@ -1,0 +1,11 @@
+{
+  "name": "Oakhame Adversary",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "This spell costs {2} less to cast if an opponent controls a green permanent.\nDeathtouch\nWhenever this creature deals combat damage to a player, draw a card.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

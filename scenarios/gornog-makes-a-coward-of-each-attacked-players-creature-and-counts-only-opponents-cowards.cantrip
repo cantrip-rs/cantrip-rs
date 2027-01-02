@@ -1,0 +1,50 @@
+# Three players. Gornog attacks Bot2 and Defense Force Aggressor attacks Bot3: one trigger for each player attacked, each
+# targeting a creature of that player's. Both Cowards count, +2/+0; Bot1's own Universal Automaton, a Coward too, doesn't.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gornog, the Red Reaper
+Defense Force Aggressor
+Universal Automaton
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gornog, the Red Reaper.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Defense Force Aggressor.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Gornog, the Red Reaper > Bot2; Defense Force Aggressor > Bot3)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.Subtypes = Coward
+? Bot3.Battlefield.Ornithopter.Subtypes = Coward
+? Bot1.Battlefield.Gornog, the Red Reaper.Power = 4
+? Bot1.Battlefield.Defense Force Aggressor.Power = 4
+? Bot1.Battlefield.Universal Automaton.Power = 1
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 16

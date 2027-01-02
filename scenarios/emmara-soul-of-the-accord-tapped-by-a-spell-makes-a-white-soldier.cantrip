@@ -1,0 +1,64 @@
+# Emmara's ability triggers whenever Emmara becomes tapped, not only by attacking: Twiddle taps Emmara and a 1/1 white
+# Soldier with lifelink is created. Tapping Memnite with a second Twiddle makes none, and neither does untapping Emmara
+# with a third.
+
+[Variant]
+Bot1: hand 10; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Emmara, Soul of the Accord
+Memnite
+Twiddle
+Twiddle
+Twiddle
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Emmara, Soul of the Accord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot1.Battlefield.Memnite.Tapped = true
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Emmara, Soul of the Accord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token.Power = 1
+? Bot1.Battlefield.Soldier Token.Toughness = 1
+? Bot1.Battlefield.Soldier Token.Colors = White
+? Bot1.Battlefield.Soldier Token.Subtypes = Soldier
+? Bot1.Battlefield.Soldier Token.Keywords = Lifelink
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Emmara, Soul of the Accord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Emmara, Soul of the Accord.Tapped = false
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Soldier Token#2 = (absent)

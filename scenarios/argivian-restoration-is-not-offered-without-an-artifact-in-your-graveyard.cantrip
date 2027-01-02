@@ -1,0 +1,64 @@
+# Argivian Restoration ({2}{U}{U}, CR 115.1, 400.3): Bot1's graveyard holds only its Lightning Bolt, an instant, so the sorcery has no
+# target, though Bot1 has four lands by turn 7. Bot2's Ornithopter, killed by Bot2's own Bolt on turn 2, is in Bot2's graveyard and
+# refused.
+
+[Bot1 Deck]
+Island
+Mountain
+Lightning Bolt
+Argivian Restoration
+Island
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Argivian Restoration.Cast
+! Bot1.Hand.Argivian Restoration.Cast(Bot2.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard.Count = 2

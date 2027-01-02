@@ -1,0 +1,40 @@
+# Chaos Wand's ability stops on Lightning Bolt as in the first scenario, but Bot1 declines the "may cast": the Bolt is not cast,
+# so it goes to the bottom of Bot2's library with the Grizzly Bears and the Island (CR 608.2g). Bot2's library goes from five
+# cards to two and back to five; Bot2 stays at 20 and Bot1 has no Bolt in its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Chaos Wand
+Island x6
+
+[Bot2 Deck]
+Swamp x7
+Grizzly Bears
+Island
+Lightning Bolt
+Island
+Island
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chaos Wand.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Chaos Wand.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Library.Count = 5
+Bot2.Hand.Count = 7
+Bot1.Graveyard = Black Lotus; Black Lotus
+Exile =

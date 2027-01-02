@@ -1,0 +1,47 @@
+# Grudge Keeper (CR 701.38, 119.3; three players): Bot2 casts Plea for Power and votes time, Bot3 and Bot1 vote knowledge: only Bot2
+# voted for a choice Bot1 didn't. Bot2 draws its three cards, then the Keeper's ability takes 2 from Bot2 and nothing from Bot3.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Grudge Keeper
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Plea for Power
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Grudge Keeper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Hand.Plea for Power.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Modes(time)
+Bot3.Modes(knowledge)
+Bot1.Modes(knowledge)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 20

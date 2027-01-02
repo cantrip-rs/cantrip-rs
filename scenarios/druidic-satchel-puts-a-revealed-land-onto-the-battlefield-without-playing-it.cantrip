@@ -1,0 +1,35 @@
+# "If it's a land card, put that card onto the battlefield under your control": no land is played (CR 305.4), so Bot1 still plays its
+# Island. No Saproling and no life come of it.
+
+[Bot1 Deck]
+Gleemox x5
+Druidic Satchel
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Druidic Satchel.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Druidic Satchel.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Tapped = false
+Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Druidic Satchel; Forest; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Island
+Bot1.Life = 20

@@ -1,0 +1,50 @@
+# T'Challa, the Black Panther: "Whenever T'Challa enters or attacks, create a tapped Vibranium token." (CR 111.10w, 603.2).
+# One token on entry, tapped; it untaps in Bot1's turn-3 untap step, so Token#1 is untapped by the attack. The attack trigger makes
+# Token#2, created tapped. T'Challa's 2 power attacks an empty board: Bot2 20 -> 18 after the combat damage step.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+T'Challa, the Black Panther
+Island x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.T'Challa, the Black Panther.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vibranium Token.Tapped = true
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(T'Challa, the Black Panther > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vibranium Token#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vibranium Token#1.Tapped = false
+Bot1.Battlefield.Vibranium Token#2.Tapped = true
+Bot2.Life = 18
+Bot1.Battlefield.T'Challa, the Black Panther.Power = 2

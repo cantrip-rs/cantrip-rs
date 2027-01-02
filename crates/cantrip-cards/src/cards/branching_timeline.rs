@@ -67,6 +67,7 @@ mod tests {
         fn goaders(&self, _: ObjectId) -> Vec<PlayerId> { unreachable!() }
         fn colorless_as_damage_source(&self, _: ObjectId, _: ColorSet) -> bool { unreachable!() }
         fn has_granted_way(&self, _: ObjectId) -> bool { unreachable!() }
+        fn has_madness(&self, _: ObjectId) -> bool { unreachable!() }
         fn has_given_flashback(&self, _: ObjectId) -> bool { unreachable!() }
         fn casting_for(&self, _: ObjectId, _: WayKind) -> bool { unreachable!() }
         fn state(&self) -> &GameState {
@@ -101,17 +102,14 @@ mod tests {
                 keywords: Keywords::NONE,
                 protection: ColorSet::NONE,
                 protection_spared: SparedProtection::NONE,
-                protection_colorless: false,
+                protection_color_counts: ColorCounts::NONE,
                 protection_players: 0,
                 protection_types: TypeSet::NONE,
-                protection_subtypes: SubtypeSet::NONE,
-                protection_creatures_without: SubtypeSet::NONE,
-                protection_mana_values: ManaValueSet::NONE,
+                protection_rare: RareKey::NONE,
                 protection_name: None,
                 spell: false,
                 protection_colored_spells: false,
                 protection_spell_types: TypeSet::NONE,
-                protection_multicolored: false,
                 protection_snow: false,
                 corrupted: false,
                 protection_corrupted: false,
@@ -128,6 +126,7 @@ mod tests {
                 name_and_cost: NameAndCost::PRINTED,
                 lost_all: false,
                 text_lost: false,
+                cant_have: Keywords::NONE,
             }
         }
 

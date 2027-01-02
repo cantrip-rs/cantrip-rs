@@ -1,0 +1,47 @@
+# The token ceases to exist in exile (CR 111.7), so it doesn't return, and Flickerform and Holy Strength remain exiled (the ruling). The other Soldier stays.
+
+[Bot1 Deck]
+Gleemox x5
+Raise the Alarm
+Flickerform
+Holy Strength
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Flickerform.Cast(Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Flickerform.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile = Flickerform; Holy Strength
+[T5 Bot1.Main1]
+
+[Expect]
+Exile = Flickerform; Holy Strength
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token#2 = (absent)

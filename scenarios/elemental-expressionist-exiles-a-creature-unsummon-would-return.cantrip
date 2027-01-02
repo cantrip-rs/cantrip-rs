@@ -1,0 +1,55 @@
+# "If this creature would leave the battlefield", not only die: Unsummon would return Memnite to Bot1's hand; it is exiled and the token is
+# made. Bot2's Ornithopter is no creature Bot1 controls and can't be the target.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Elemental Expressionist
+Memnite
+Shock
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Sapphire
+Unsummon
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Elemental Expressionist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Exile = Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Elemental Expressionist; Elemental Token; Island; Mox Ruby

@@ -1,0 +1,30 @@
+# Wretched Anurid's own entry costs nothing; Bot1's Memnite and then Bot2's each cost Bot1 1 life. A Mox is no creature.
+
+[Bot1 Deck]
+Black Lotus
+Wretched Anurid
+Memnite
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wretched Anurid.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+? Bot1.Life = 19
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Wretched Anurid.Power = 3
+Bot1.Battlefield.Wretched Anurid.Subtypes = Beast; Frog; Zombie

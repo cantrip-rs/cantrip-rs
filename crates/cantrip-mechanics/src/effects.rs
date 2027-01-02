@@ -115,6 +115,28 @@ pub fn target_opponent_gains_control_of_target(g: &mut dyn Game, item: &StackIte
     Ok(())
 }
 
+/// "Target [player] gains control of this [permanent]" with no duration (CR 611.2a, 613.1b): the player in the first target slot takes
+/// the source. Nothing if that player is no longer a legal target (CR 608.2b), and a source that has left the battlefield is
+/// nobody's to take (CR 400.7). Jinxed Idol, Jinxed Ring, Measure of Wickedness, Crown of Doom, Sleeper Agent, Goblin Cadets, Witch
+/// Hunt, Witch Engine and Avarice Amulet print it.
+pub fn target_player_gains_control_of_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.gain_control(item.object, item.object, player, Duration::Indefinite);
+    }
+    Ok(())
+}
+
+/// "That [object]'s controller gains control of this [permanent]" with no duration (CR 611.2a, 608.2h), of the object the trigger is
+/// about: whoever controls it as the ability resolves, or controlled it last if it has left. Contested War Zone (a creature) and
+/// Crag Saurian (a source) print it.
+pub fn subjects_controller_gains_control_of_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(id) = item.subject.object() {
+        let controller = g.controller(id);
+        g.gain_control(item.object, item.object, controller, Duration::Indefinite);
+    }
+    Ok(())
+}
+
 /// "You may choose new targets for target spell" (CR 115.7d-f), or "for target spell or ability", or "You may change any targets of"
 /// one (CR 115.7c), the first target being it: the resolving spell's controller may leave any of its targets as they are, even illegal
 /// ones, or change them to legal ones, only the final set being judged; a division stays as it was. Redirect, Deflecting Swat,
@@ -943,15 +965,14 @@ pub fn destroy_nonland_permanents_with_mana_value_at_most(g: &mut dyn Game, limi
 /// first strike, double strike, ..." (CR 611.2a, 613.1f, 702): each ability in `keywords` that at least one creature its
 /// controller controls has as the ability resolves is granted to every creature that controller controls until end of
 /// turn. The list is the card's (Concerted Effort's, Odric, Lunarch Marshal's hexproof, indestructible, lifelink...);
-/// what a card's list holds beyond keywords, such as protection, is that card's own to hand out.
+/// what a card's list holds beyond keywords, such as protection, is that card's own to hand out. A variant of a listed ability one of
+/// them has is gained as that variant (`keywords_they_have`).
 pub fn creatures_you_control_gain_keywords_they_have(g: &mut dyn Game, item: &StackItem, keywords: &[Keyword]) {
+    let found = crate::keywords_they_have::of_creatures_controlled_by(g, item.controller, Keywords::of(keywords));
     let creatures: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
-    let present: Vec<Keyword> = keywords.iter().copied().filter(|&k| creatures.iter().any(|&id| g.chars(id).has(k))).collect();
     instruction(g, |g| {
-        for keyword in present {
-            for &id in &creatures {
-                gain_until_end_of_turn(g, item.object, id, keyword);
-            }
+        for id in creatures {
+            crate::keywords_they_have::gain_until_end_of_turn(g, item.object, id, found);
         }
     });
 }
@@ -1542,6 +1563,24 @@ pub fn subtypes_you_control_get(g: &mut dyn Game, item: &StackItem, subtypes: [S
 /// Thalia's Lieutenant, Rescue Retriever, Camellia, the Seedmiser, Agent Phil Coulson, Doctor Spectrum and Vampire Socialite.
 pub fn plus_one_counter_on_each_other_of_subtype_you_control<const SUBTYPE: u16>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     counters_on_each_other_of_subtype_you_control(g, item, crate::lands::printed(SUBTYPE), CounterKind::PlusOne, 1);
+    Ok(())
+}
+
+/// "Put a +1/+1 counter on each other creature you control. Those creatures gain [keywords] until end of turn." (CR 122.1a,
+/// 101.4, 608.2c, 611.2c): the creatures its controller controls as it resolves but the source get the counters together, and
+/// the next sentence affects those same creatures - none that enters later, and one the counter did not stay on still
+/// among them. `KEYWORDS` is a `Keywords` as `u128`. Spider-Man, Miles Morales (trample) and Dion, Bahamut's Dominant (flying)
+/// print it.
+pub fn plus_one_counter_on_each_other_creature_you_control_which_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let others: Vec<ObjectId> =
+        g.permanents_of(item.controller).into_iter().filter(|&id| id != item.object && g.chars(id).is(CardType::Creature)).collect();
+    counters_on_each(g, &others, CounterKind::PlusOne, 1);
+    g.end_sentence();
+    instruction(g, |g| {
+        for id in others {
+            g.add_effect(item.object, id, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+        }
+    });
     Ok(())
 }
 
@@ -4803,6 +4842,29 @@ pub fn destroy_first_target_then_scry<const N: usize>(g: &mut dyn Game, item: &S
     scry(g, item, N)
 }
 
+const TAKE_DAMAGE_INSTEAD: Question = Question::new(
+    "TakeDamage",
+    "take the damage instead of having it destroyed?",
+    "Otherwise the target is destroyed",
+    "Take the damage",
+    "Let it be destroyed",
+);
+
+/// "Destroy target [permanent] unless its controller has [this] deal N damage to them" (CR 701.8, 118.12a, 608.2b): the target's
+/// controller chooses as the ability resolves, only if the target is still legal; if they take the damage, the permanent is not
+/// destroyed. The source of the damage is the object the ability came from, the spell or the creature (CR 608.2h). Lava Blister
+/// (six) and Dwarven Driller (two) print it.
+pub fn destroy_first_target_unless_its_controller_takes_damage<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let controller = g.controller(permanent);
+    if ask_may(g, controller, item.object, Purpose::Ask(&TAKE_DAMAGE_INSTEAD))? {
+        g.damage(item.object, Target::Player(controller), N);
+    } else {
+        destroy_first_target(g, item)?;
+    }
+    Ok(())
+}
+
 const MAY_DESTROY_TARGET: Question = Question::new("Destroy", "destroy the targeted permanent?", "", "Destroy it", "Don't destroy");
 
 /// "You may destroy target [permanent]" (CR 701.8, 608.2b, 603.3d): the target is chosen as the ability goes on the stack and
@@ -6284,6 +6346,23 @@ pub fn any_player_pays(g: &mut dyn Game, item: &StackItem, payment: Cost, questi
     Ok(paid)
 }
 
+/// "Any player may have [this] deal `N` damage to them" (CR 101.4, 608.2c-d, 120.3): `any_player_may`, the resolving object dealing
+/// `N` damage to each player who says yes, as soon as they do. Whether any did, for "if no one does": what counts is the choice, not
+/// whether the damage was dealt. `question` is the card's own wording. Browbeat (five) and Book Burning (six) print it.
+pub fn any_player_may_take_damage<const N: u32>(g: &mut dyn Game, item: &StackItem, question: &'static Question) -> Result<bool, Suspend> {
+    let mut anyone = false;
+    let take = |g: &mut dyn Game, player: PlayerId| {
+        let takes = ask_may(g, player, item.object, Purpose::Ask(question))?;
+        if takes {
+            g.damage_together(&[(item.object, Target::Player(player), N)]);
+            anyone = true;
+        }
+        Ok(takes)
+    };
+    any_player_may(g, item, take, |_, _| Ok(()))?;
+    Ok(anyone)
+}
+
 /// "Any player may sacrifice a land of their choice. If a player does, put this creature on top of its owner's library" (CR 701.21a,
 /// 608.2d, 400.3): `any_player_may`, the ability's own source going to its owner's library if it is still the object the ability came
 /// from (CR 400.7). Argothian Wurm and Shivan Wumpus print it.
@@ -6358,6 +6437,21 @@ pub fn return_first_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result
     if let Some(permanent) = crate::targets::object(g, item, 0) {
         g.return_to_hand(&[permanent]);
     }
+    Ok(())
+}
+
+/// "Return target creature card from your graveyard to your hand. [This source] deals damage equal to that card's power to
+/// [the second target]" (CR 608.2b, 208.1, 120.3). The power is the card's as it sits in the graveyard, read before it moves
+/// (the rulings of both). A card that is no longer a legal target is not returned and gives no information, so no damage is
+/// dealt; a damage target that is gone still lets the card return. A card sent elsewhere instead (a commander, CR 903.9b)
+/// still gives its power, as `moved_this_way` says of a "returned this way" that names no zone. A power of 0 or
+/// less is no damage (CR 120.8). Lie in Wait (target creature) and Morgue Burst ("the card returned this way", any target)
+/// print it.
+pub fn return_first_target_to_hand_then_its_power_damages_second_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let power = g.chars(card).power.unwrap_or(0).max(0) as u32;
+    g.return_to_hand(&[card]);
+    crate::damage_target(g, item, 1, power);
     Ok(())
 }
 
@@ -6484,6 +6578,18 @@ pub fn may_exile_first_target_with_this(g: &mut dyn Game, item: &StackItem) -> R
     if crate::targets::object(g, item, 0).is_some() && ask_may(g, item.controller, item.object, Purpose::Optional)? {
         exile_first_target_with_this(g, item)?;
     }
+    Ok(())
+}
+
+/// "Defending player loses 1 life and you gain 1 life" (CR 508.5, 119.3) of "whenever [a creature] you control attacks": the defending
+/// player of the creature that attacked, the trigger's subject, not of the ability's source. The gain does not depend on the loss.
+/// Brutal Hordechief, Campaign of Vengeance and Fumulus, the Infestation print it.
+pub fn defending_player_of_attacker_loses_1_you_gain_1(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(attacker) = item.subject.object() else { return Ok(()) };
+    if let Some(defending) = g.defending_player(attacker) {
+        g.lose_life(defending, 1);
+    }
+    g.gain_life(item.controller, 1);
     Ok(())
 }
 
@@ -7596,6 +7702,19 @@ pub fn exile_first_target_players_graveyard(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
+/// "Exile target player's graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way" (CR 701.13a, 122.1a,
+/// 608.2c): the whole graveyard of the first target player is exiled together, and the creature cards among what was exiled are
+/// counted. Malanthrope prints it, and Grey Host Reinforcements in other words ("a number of +1/+1 counters equal to").
+pub fn exile_first_target_players_graveyard_then_grow_per_creature_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let cards: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
+    let exiled = g.exile_all(&cards);
+    g.end_sentence();
+    let creatures = exiled.iter().filter(|&&card| g.chars(card).is(CardType::Creature)).count();
+    g.add_counters(item.object, CounterKind::PlusOne, creatures as i32);
+    Ok(())
+}
+
 /// "Exile any number of target players' graveyards" (CR 406.2, 608.2b): every card in the graveyard of each of the ability's
 /// target players still legal, in one move. With no targets, or none still legal, nothing happens. The Death of Gwen
 /// Stacy's chapter III and Stonespeaker Crystal print it.
@@ -7634,6 +7753,17 @@ pub fn exile_all_graveyards(g: &mut dyn Game) {
         cards.extend(g.state().graveyard_cards(owner));
     }
     g.exile_all(&cards);
+}
+
+/// "Target player exiles a card from their graveyard" (CR 608.2b, 608.2d, 701.13a): the first target, if still legal, chooses
+/// exactly one card of their own graveyard as the ability resolves - the chooser is that player, not the controller - and it is
+/// exiled; with an empty graveyard nothing is. Merrow Bonegnawer and Relic of Progenitus print it.
+pub fn target_player_exiles_a_card_from_their_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let graveyard = g.state().graveyard_cards(player).collect();
+    let chosen = crate::choose::select(g, player, item.object, Purpose::Exile, graveyard, crate::select::cards(crate::select::exactly(1)))?;
+    g.exile_all(&chosen);
+    Ok(())
 }
 
 /// "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn." (CR 613.1b,
@@ -7917,16 +8047,45 @@ pub fn loses_all_abilities_and_becomes_a_creature_for_good(
     toughness: i32,
 ) {
     let Some(target) = crate::targets::object(g, item, slot) else { return };
+    loses_all_abilities_and_becomes_a_creature(g, item, target, color, kind, power, toughness, Duration::Indefinite);
+}
+
+/// `loses_all_abilities_and_becomes_a_creature_for_good` until end of turn (CR 514.2), for the target in `slot`: "Until end of
+/// turn, target nonland permanent loses all abilities and becomes your choice of a blue Frog creature ... or a blue Octopus
+/// creature ..." (Mercurial Transformation, which chooses as it resolves).
+pub fn loses_all_abilities_and_becomes_a_creature_until_end_of_turn(
+    g: &mut dyn Game,
+    item: &StackItem,
+    slot: usize,
+    color: Color,
+    kind: Subtype,
+    power: i32,
+    toughness: i32,
+) {
+    let Some(target) = crate::targets::object(g, item, slot) else { return };
+    loses_all_abilities_and_becomes_a_creature(g, item, target, color, kind, power, toughness, Duration::EndOfTurn);
+}
+
+fn loses_all_abilities_and_becomes_a_creature(
+    g: &mut dyn Game,
+    item: &StackItem,
+    target: ObjectId,
+    color: Color,
+    kind: Subtype,
+    power: i32,
+    toughness: i32,
+    duration: Duration,
+) {
     let source = item.object;
     let words = g.words(source);
     // One instruction (CR 608.2c): the state triggers see it all done.
     instruction(g, |g| {
-        g.add_effect(source, target, EffectKind::LoseAllAbilities, Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])), Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::LoseAllCreatureTypes, Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::AddSubtype(words.subtype(kind)), Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::SetColors(words.colors(ColorSet::of(color))), Duration::Indefinite);
-        g.add_effect(source, target, EffectKind::SetPt(power, toughness), Duration::Indefinite);
+        g.add_effect(source, target, EffectKind::LoseAllAbilities, duration);
+        g.add_effect(source, target, EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])), duration);
+        g.add_effect(source, target, EffectKind::LoseAllCreatureTypes, duration);
+        g.add_effect(source, target, EffectKind::AddSubtype(words.subtype(kind)), duration);
+        g.add_effect(source, target, EffectKind::SetColors(words.colors(ColorSet::of(color))), duration);
+        g.add_effect(source, target, EffectKind::SetPt(power, toughness), duration);
     });
 }
 
@@ -8323,6 +8482,21 @@ pub fn exile_first_target_and_may_cast_it_this_turn(g: &mut dyn Game, item: &Sta
     Ok(())
 }
 
+/// "Exile [those objects]. For as long as that card remains exiled, its owner may [cast or play] it" (CR 406.2, 400.7, 601.3): they
+/// leave together, and each card that reached exile gives `grant` to that card's own owner, whoever controlled it. A merged permanent
+/// is every card it became (CR 731.3c); a token is no card (CR 111.7), and a card sent elsewhere instead is not exiled. Release to
+/// the Wind, Aerial Extortionist, Extraordinary Journey, Suspend Aggression and Elite Spellbinder print it, each on its own terms.
+pub fn exile_and_owners_may_play(g: &mut dyn Game, objects: &[ObjectId], grant: PlayGrant) {
+    let exiled = g.exile_all(objects);
+    g.end_sentence();
+    for card in exiled {
+        let (owner, in_exile) = (g.obj(card).owner, g.obj(card).zone.is(ZoneKind::Exile));
+        if in_exile && !g.obj(card).token {
+            g.allow_play(card, owner, grant);
+        }
+    }
+}
+
 /// "You may cast [the target card]" as the ability resolves, whatever the timing restrictions of its types (CR 608.2g): the
 /// first target is cast if its controller says yes, asked about that card by name, and it can be cast; the way is chosen for a card that has several (CR 716.3,
 /// 721.3), and a cast that cannot be paid for is given up (CR 734.1). `instead` is the cost paid in place of its own (`None`:
@@ -8581,6 +8755,18 @@ pub fn add_one_each_of_two_kinds<const A: u8, const B: u8>(g: &mut dyn Game, ite
 /// Transmutation and Twisted Image print this effect.
 pub fn switch_power_toughness_this_turn(g: &mut dyn Game, source: ObjectId, creature: ObjectId) {
     g.add_effect(source, creature, EffectKind::SwitchPt, Duration::EndOfTurn);
+}
+
+/// "Switch the power and toughness of each of up to two target creatures until end of turn", or of any number of them (CR 613.4d,
+/// 611.2a): each still a legal target as it resolves is switched, all of them in one instruction (`Game::one_instruction`), so the
+/// state triggers judge it whole; one that has become illegal is skipped (CR 608.2b). Inversion Behemoth and Invert print it.
+pub fn switch_power_toughness_of_each_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.one_instruction(&mut |g| {
+        for creature in crate::targets::legal_objects(g, item) {
+            switch_power_toughness_this_turn(g, item.object, creature);
+        }
+        Ok(())
+    })
 }
 
 /// Triskelion and Walking Ballista both remove a +1/+1 counter to deal one damage to any target (CR 602.2, 115.4).

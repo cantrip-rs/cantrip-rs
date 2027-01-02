@@ -1,0 +1,90 @@
+# Workshop Elders: at the beginning of combat on your turn, you may have target noncreature artifact you control become a 0/0 artifact
+# creature; if you do, put four +1/+1 counters on it. Turn 1: Bot1 pays {6}{U} exactly (Black Lotus for UUU, Mox Sapphire, Mox Pearl,
+# Mox Jet, Island) to cast Workshop Elders. At turn 1's beginning of combat it targets Mox Sapphire and accepts: it is a 4/4 artifact
+# creature with flying. Turn 3, the wrong targets are refused: Bot2's Mox Ruby (not yours), Bot2's Ornithopter (an artifact creature,
+# not yours), Bot1's Mox Sapphire (now a creature, so not noncreature), and Workshop Elders (not an artifact). Bot1 then targets
+# Mox Jet and accepts, so Mox Jet is a 4/4 artifact creature with flying. Mox Pearl is never targeted and gets no counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Workshop Elders
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Workshop Elders.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire.Power = 4
+? Bot1.Battlefield.Mox Sapphire.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+! Bot1.Target(Bot1.Battlefield.Workshop Elders)
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Sapphire.Power = 4
+Bot1.Battlefield.Mox Sapphire.Toughness = 4
+Bot1.Battlefield.Mox Sapphire.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Mox Sapphire.Types = Artifact; Creature
+Bot1.Battlefield.Mox Sapphire.Keywords = Flying
+Bot1.Battlefield.Mox Jet.Power = 4
+Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Mox Jet.Keywords = Flying
+Bot1.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Mox Pearl.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Workshop Elders.Keywords = (absent)
+Bot1.Battlefield.Workshop Elders.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Mox Ruby.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)

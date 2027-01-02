@@ -1,0 +1,34 @@
+# Brimaz, King of Oreskos: "Whenever Brimaz blocks a creature, create a 1/1 white Cat Soldier creature token with vigilance
+# that's blocking that creature." Steel Leaf Champion can't be blocked by creatures with power 2 or less, which the 1/1 token,
+# never declared as a blocker, blocks all the same (CR 509.4, 509.4b). Its 1 damage with Brimaz's 3 destroys the 5/4.
+
+[Bot1 Deck]
+Black Lotus
+Brimaz, King of Oreskos
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Steel Leaf Champion
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Brimaz, King of Oreskos.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Steel Leaf Champion.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Steel Leaf Champion > Bot1)
+Bot1.Block(Brimaz, King of Oreskos > Steel Leaf Champion)
+Bot2.Pass
+Bot1.Pass
+? Combat.Blocks = Brimaz, King of Oreskos > Steel Leaf Champion; Cat Soldier Token > Steel Leaf Champion
+? Bot1.Battlefield.Cat Soldier Token.Tapped = false
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Steel Leaf Champion = (absent)

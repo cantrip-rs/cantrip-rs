@@ -1,0 +1,64 @@
+# Veronica, Dissident Scribe: attacking on turn 3 Bot1 discards Memnite and draws; that first nonland discard of the turn makes a Junk token. Tormenting Voice's discard
+# later that turn makes none. On turn 4, Bot2's, a new turn, a discard of two nonland cards at once makes one Junk.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Veronica, Dissident Scribe
+Memnite
+Tormenting Voice
+Lightning Bolt
+Opt
+Opt
+Opt
+Opt
+Opt
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Mind Rot
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Veronica, Dissident Scribe.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Veronica, Dissident Scribe.Keywords = Menace
+Bot1.Attack(Veronica, Dissident Scribe > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Junk Token.Types = Artifact
+? Bot1.Hand.Count = 4
+[T3 Bot1.Main2]
+Bot1.Hand.Tormenting Voice.Cast(Ability: Without paying)
+Bot1.Choose(Lightning Bolt)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mind Rot.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Opt#1; Opt#2)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot2.Life = 17

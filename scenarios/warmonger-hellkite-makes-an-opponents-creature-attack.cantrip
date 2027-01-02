@@ -1,0 +1,31 @@
+# Warmonger Hellkite's "All creatures attack each combat if able" is about every player's creatures: on turn 4 Bot2 can't keep its Memnite
+# home (CR 508.1d). The Memnite attacks and Bot1 goes to 19.
+
+[Bot1 Deck]
+Black Lotus x2
+Warmonger Hellkite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Warmonger Hellkite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Warmonger Hellkite > Bot2)
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Life = 15

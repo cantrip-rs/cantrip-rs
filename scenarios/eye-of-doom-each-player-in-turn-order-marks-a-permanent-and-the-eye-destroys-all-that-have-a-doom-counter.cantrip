@@ -1,0 +1,91 @@
+# With three players Bot1 chooses first, then Bot2, then Bot3 (CR 101.4), and only then are the counters put on
+# together. No land can be chosen. Bot1 and Bot2 both choose Bot2's Memnite, Bot3 its Darksteel Ingot. The Eye destroys
+# Memnite and Bot1's Armageddon Clock, whose doom counter came from its own ability; the Ingot is indestructible and
+# keeps its counter; Ornithopter has none and stays.
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Bot1 Deck]
+Eye of Doom
+Armageddon Clock
+Gleemox x6
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Darksteel Ingot
+Gleemox x3
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Armageddon Clock.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox#1.Activate(Color: White)
+Bot3.Battlefield.Gleemox#2.Activate(Color: White)
+Bot3.Battlefield.Gleemox#3.Activate(Color: White)
+Bot3.Hand.Darksteel Ingot.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Armageddon Clock.Counters.Doom = 1
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Eye of Doom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Bot1.Battlefield.Island)
+Bot1.Choose(Bot2.Battlefield.Memnite)
+? Bot2.Battlefield.Memnite.Counters.Doom = (absent)
+Bot2.Choose(Bot2.Battlefield.Memnite)
+Bot3.Choose(Bot3.Battlefield.Darksteel Ingot)
+? Bot2.Battlefield.Memnite.Counters.Doom = 2
+? Bot3.Battlefield.Darksteel Ingot.Counters.Doom = 1
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Eye of Doom.Activate
+? Bot1.Mana =
+? Bot1.Graveyard = Eye of Doom
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Armageddon Clock; Eye of Doom
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter
+Bot3.Battlefield.Darksteel Ingot.Counters.Doom = 1

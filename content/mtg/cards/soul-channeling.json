@@ -1,0 +1,6 @@
+{
+  "name": "Soul Channeling",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nPay 2 life: Regenerate enchanted creature."
+}

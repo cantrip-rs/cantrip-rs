@@ -1,0 +1,11 @@
+{
+  "name": "Galea, Kindler of Hope",
+  "manaCost": "{1}{G}{W}{U}",
+  "type": "Legendary Creature — Elf Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Vigilance\nYou may look at the top card of your library any time.\nYou may cast Aura and Equipment spells from the top of your library. When you cast an Equipment spell this way, it gains \"When this Equipment enters, attach it to target creature you control.\"",
+  "keywords": [
+    "Vigilance"
+  ]
+}

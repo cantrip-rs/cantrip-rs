@@ -1,0 +1,8 @@
+{
+  "name": "Hama Pashar, Ruin Seeker",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Room abilities of dungeons you own trigger an additional time."
+}

@@ -1,0 +1,48 @@
+# Guardian Idol enters tapped (turn 1) and untaps on turn 3. Its "{T}: Add {C}" puts {C} in the pool and Mox Emerald's {G} pays the rest of
+# "{2}: becomes a 2/2 Golem artifact creature until end of turn" (CR 611.2a): the pool is empty afterwards and the Idol is 2/2. On turn 5 it is
+# no longer a creature, and it stays an artifact (its Golem subtype goes with the effect).
+
+[Bot1 Deck]
+Guardian Idol
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guardian Idol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian Idol.Tapped = true
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Guardian Idol.Tapped = false
+Bot1.Battlefield.Guardian Idol.Activate(Ability: Add)
+? Bot1.Mana = {C}
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Guardian Idol.Activate(Ability: {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian Idol.Power = 2
+? Bot1.Battlefield.Guardian Idol.Toughness = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Guardian Idol.Power = (absent)
+
+[Expect]
+Bot1.Battlefield.Guardian Idol.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false

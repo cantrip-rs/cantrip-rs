@@ -1,0 +1,57 @@
+# Uurg, Spawn of Turg: "Uurg's power is equal to the number of land cards in your graveyard." and "{B}{G}, Sacrifice a land: You gain 2 life."
+# On turn 1 Bot1 casts Uurg with Swamp, Mox Jet and Mox Emerald ({B}{B}{G}); its power is 0 and toughness 5. On turn 3 Bot1 plays a Forest,
+# pays {B}{G} with Mox Jet and the Forest and sacrifices the Swamp: the Swamp is a land card in the graveyard, so Uurg is 1/5, and Bot1 gains 2.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Uurg, Spawn of Turg
+Forest
+Swamp
+Mountain
+Forest x8
+
+[Bot2 Deck]
+Mountain x14
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Uurg, Spawn of Turg.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Uurg, Spawn of Turg.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Choose(Swamp)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Uurg, Spawn of Turg.Power = 1
+Bot1.Battlefield.Uurg, Spawn of Turg.Toughness = 5
+Bot1.Life = 22
+Bot1.Battlefield.Swamp = (absent)
+Bot1.Graveyard.Count = 1

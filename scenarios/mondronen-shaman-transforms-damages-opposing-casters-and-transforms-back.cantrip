@@ -1,0 +1,49 @@
+# Mondronen Shaman: after a turn without spells it transforms at the upkeep; Tovolar's Magehunter deals 2 damage to an opponent
+# who casts a spell, not to its controller, and after a player casts two spells in a turn it transforms back.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mondronen Shaman
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mondronen Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Tovolar's Magehunter.Power = 5
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Mondronen Shaman.Power = 3
+Bot2.Life = 16
+Bot1.Life = 20

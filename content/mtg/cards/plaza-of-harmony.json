@@ -1,0 +1,5 @@
+{
+  "name": "Plaza of Harmony",
+  "type": "Land",
+  "oracleText": "When this land enters, if you control two or more Gates, you gain 3 life.\n{T}: Add {C}.\n{T}: Add one mana of any type that a Gate you control could produce."
+}

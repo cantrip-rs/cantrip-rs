@@ -1,0 +1,46 @@
+# Dryad Arbor is a Forest card, a 1/1 green Dryad: the kicked Hunting Wilds makes it a 3/3 with haste that keeps its
+# types (CR 205.1b). The Forest found with it is a creature without a creature type.
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Bot1 Deck]
+Hunting Wilds
+Gleemox x8
+Dryad Arbor
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Hand.Hunting Wilds.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Dryad Arbor; Forest)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Forest
+Bot1.Battlefield.Dryad Arbor.Power = 3
+Bot1.Battlefield.Dryad Arbor.Toughness = 3
+Bot1.Battlefield.Dryad Arbor.Keywords = Haste
+Bot1.Battlefield.Dryad Arbor.Tapped = false
+Bot1.Battlefield.Forest.Subtypes = Forest
+Bot1.Battlefield.Forest.Power = 3

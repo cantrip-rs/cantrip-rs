@@ -1,0 +1,61 @@
+# Crystal, Inhuman Princess: "{T}: Add {R}, {G}, {W}, or {U}." Crystal is cast on turn 5 (Forest, Mountain, Island pay for it) and is no
+# longer summoning sick on turn 7. Bot1 then taps it on turns 7, 9, 11 and 13 and asks for red, white, blue and green in turn. Each
+# activation puts exactly that colour into the pool, checked before the phase ends.
+
+[Bot1 Deck]
+Crystal, Inhuman Princess
+Forest
+Mountain
+Island
+Swamp
+Mox Pearl
+Abrupt Decay
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Crystal, Inhuman Princess.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Crystal, Inhuman Princess.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Crystal, Inhuman Princess.Activate(Color: White)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Crystal, Inhuman Princess.Activate(Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Crystal, Inhuman Princess.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Crystal, Inhuman Princess.Tapped = true
+Bot1.Battlefield.Crystal, Inhuman Princess.Keywords = Flying

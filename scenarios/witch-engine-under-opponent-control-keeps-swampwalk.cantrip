@@ -1,0 +1,40 @@
+# Witch Engine's swampwalk works for whoever controls it (CR 702.14c). Bot1, who has a Swamp, gives it to Bot2 on turn 3. On turn 4 it
+# attacks Bot1 beside a Memnite: Bot1's own Memnite may not block the Engine, but may block the other attacker. Only the Engine's 4
+# damage gets through.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Swamp
+Memnite
+Witch Engine
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Witch Engine.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Witch Engine.Activate(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Witch Engine > Bot1; Memnite > Bot1)
+! Bot1.Block(Memnite > Witch Engine)
+Bot1.Block(Memnite > Bot2.Battlefield.Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Battlefield = Witch Engine
+Bot1.Battlefield = Swamp

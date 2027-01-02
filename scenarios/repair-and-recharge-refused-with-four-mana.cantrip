@@ -1,0 +1,24 @@
+# Repair and Recharge ({3}{W}{W}) is refused with only four mana: Black Lotus gives WWW and the single Plains gives one more.
+# Only one Plains is on the battlefield, so there is no fifth source.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Black Lotus
+Repair and Recharge
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Repair and Recharge.Cast(Bot1.Graveyard.Black Lotus; Mana: short)
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Plains
+Bot1.Hand.Count = 6

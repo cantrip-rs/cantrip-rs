@@ -1,0 +1,44 @@
+# Ironclad Slayer: an Equipment card can be returned as well as an Aura. Bot1's Thought Scour mills Bonesplitter, an Equipment, and Sol Ring,
+# an artifact that is none (cards 8 and 9 of the library). Only Bonesplitter is a legal target, so it is taken without a question.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Emerald
+Thought Scour
+Ironclad Slayer
+Forest
+Bonesplitter
+Sol Ring
+Forest x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ironclad Slayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Thought Scour; Sol Ring
+Bot1.Hand = Forest; Forest; Bonesplitter
+Bot1.Battlefield.Ironclad Slayer.Power = 3

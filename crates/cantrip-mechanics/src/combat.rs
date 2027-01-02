@@ -269,7 +269,7 @@ pub fn choose_among(g: &mut dyn Game, you: PlayerId, source: ObjectId, candidate
                 optional: false,
                 least: 1,
                 count: 1,
-                any_number: false,
+                any_number: false, obliged: None,
             };
             match g.ask(you, ask)? {
                 Answer::Targets(t) => t.first().copied().or(Some(candidates[0])),
@@ -412,13 +412,18 @@ pub fn can_block_an_additional_creature(_: &dyn Query, source: ObjectId, blocker
 /// control this turn too), and the chosen ones are tapped together. None is a number too, so "you may tap any number" is the same
 /// instruction. Guild Summit, Jaddi Lifestrider, Orphans of the Wheat and Yotia Declares War print it.
 pub fn tap_any_number_you_control(g: &mut dyn Game, item: &StackItem, keep: ObjectFilter) -> Result<u32, Suspend> {
+    Ok(tap_any_number_of_yours(g, item, keep)?.len() as u32)
+}
+
+/// `tap_any_number_you_control`, and which permanents were "tapped this way". Urge to Feed puts a counter on each.
+pub fn tap_any_number_of_yours(g: &mut dyn Game, item: &StackItem, keep: ObjectFilter) -> Result<Vec<ObjectId>, Suspend> {
     let you = item.controller;
     let asker = g.item_asker(item, you);
     let untapped: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| !g.obj(id).tapped && keep(g, &asker, id)).collect();
     let chosen = crate::choose::select(g, you, item.object, Purpose::Tap, untapped.clone(), Selection::listed(crate::select::ANY_NUMBER, &untapped, untapped.clone()))?;
     g.tap_together(&chosen);
     g.end_sentence();
-    Ok(chosen.iter().filter(|&&id| g.obj(id).tapped).count() as u32)
+    Ok(chosen.into_iter().filter(|&id| g.obj(id).tapped).collect())
 }
 
 /// "Tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this
@@ -531,7 +536,7 @@ pub fn may_reselect_among(
         optional: true,
         least: 0,
         count: 1,
-        any_number: false,
+        any_number: false, obliged: None,
     };
     let Answer::Targets(chosen) = g.ask(item.controller, ask)? else { return Ok(()) };
     if let Some(&defender) = chosen.first() {
@@ -870,6 +875,17 @@ pub fn declared_attackers(q: &dyn Query, _: Target) -> Vec<ObjectId> {
 pub fn compel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
     must_attack_and_destroy_if_it_doesnt(g, item, creature);
+    Ok(())
+}
+
+/// "At the beginning of combat on your turn, choose an opponent at random. This creature attacks that player this combat if able"
+/// (CR 508.1d): the opponent is chosen as the trigger resolves, and the forced attack lasts for this combat only. With no
+/// opponent there is nothing to choose. Knight Rampager and Ruhan of the Fomori print it.
+pub fn attack_a_random_opponent_this_combat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    if let Some(chosen) = crate::library::random_of(g, &opponents) {
+        g.add_effect(item.object, item.object, EffectKind::MustAttackAt(Target::Player(chosen)), Duration::EndOfCombat);
+    }
     Ok(())
 }
 

@@ -1,0 +1,56 @@
+# Khalni Ambush: Hill Giant fights Bot2's Grizzly Bears (CR 701.14a). A second Ambush is played as Khalni Territory, which
+# enters tapped and adds {G} from turn 3 (CR 614.1c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Jet
+Hill Giant
+Khalni Ambush
+Khalni Ambush
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Khalni Ambush.Cast
+Bot1.Target(Hill Giant)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Hill Giant.Damage = 2
+Bot1.Hand.Khalni Ambush.Play
+? Bot1.Battlefield.Khalni Territory.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Khalni Territory.Activate
+
+[Expect]
+Bot1.Mana = {G}

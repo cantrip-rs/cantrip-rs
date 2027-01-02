@@ -1,0 +1,5 @@
+{
+  "name": "Endless Sands",
+  "type": "Land — Desert",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}: Exile target creature you control.\n{4}, {T}, Sacrifice this land: Return each creature card exiled with this land to the battlefield under its owner's control."
+}

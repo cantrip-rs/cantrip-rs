@@ -1,0 +1,43 @@
+# Ferocious Tigorilla enters with its controller's choice of a trample or a menace counter (CR 614.1c, 122.1b): the second, with menace, cannot be blocked
+# by one creature (CR 702.111b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ferocious Tigorilla
+Ferocious Tigorilla
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ferocious Tigorilla.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(trample counter)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ferocious Tigorilla.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(menace counter)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ferocious Tigorilla#2 > Bot2)
+! Bot2.Block(Memnite > Ferocious Tigorilla#2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ferocious Tigorilla#1.Keywords = Trample
+Bot1.Battlefield.Ferocious Tigorilla#2.Keywords = Menace
+Bot2.Life = 16

@@ -1,0 +1,6 @@
+{
+  "name": "Relic Crush",
+  "manaCost": "{4}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment and up to one other target artifact or enchantment."
+}

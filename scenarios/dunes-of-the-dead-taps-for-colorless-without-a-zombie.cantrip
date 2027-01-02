@@ -1,0 +1,26 @@
+# Tapping Dunes of the Dead for {C} is not a put into a graveyard, so no Zombie token is made. The colorless mana is in the pool during the
+# main phase and is gone by Bot1's end step.
+
+[Bot1 Deck]
+Dunes of the Dead
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dunes of the Dead.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dunes of the Dead.Activate
+? Bot1.Mana = {C}
+[T3 Bot1.End]
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Dunes of the Dead
+Bot1.Battlefield.Dunes of the Dead.Tapped = true
+Bot1.Battlefield.Zombie Token = (absent)
+Bot1.Mana =

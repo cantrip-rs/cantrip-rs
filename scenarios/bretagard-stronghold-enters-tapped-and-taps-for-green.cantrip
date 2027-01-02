@@ -1,0 +1,25 @@
+# Bretagard Stronghold: "This land enters tapped." and "{T}: Add {G}."
+# Played on turn 1, the land is tapped; it untaps on turn 3, taps for {G} then (the pool holds exactly one green), and stays tapped.
+
+[Bot1 Deck]
+Bretagard Stronghold
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bretagard Stronghold.Play
+? Bot1.Battlefield.Bretagard Stronghold.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bretagard Stronghold.Activate(Ability: #1)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Bretagard Stronghold.Tapped = true
+Stack.Count = 0

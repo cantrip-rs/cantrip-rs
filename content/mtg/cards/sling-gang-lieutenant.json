@@ -1,0 +1,8 @@
+{
+  "name": "Sling-Gang Lieutenant",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, create two 1/1 red Goblin creature tokens.\nSacrifice a Goblin: Target player loses 1 life and you gain 1 life."
+}

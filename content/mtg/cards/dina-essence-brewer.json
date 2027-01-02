@@ -1,0 +1,8 @@
+{
+  "name": "Dina, Essence Brewer",
+  "manaCost": "{1}{B}{G}",
+  "type": "Legendary Creature — Dryad Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you sacrifice a creature, draw a card. This ability triggers only once each turn.\n{2}, {T}, Sacrifice another creature: You gain X life and put X +1/+1 counters on target creature you control, where X is the sacrificed creature's power."
+}

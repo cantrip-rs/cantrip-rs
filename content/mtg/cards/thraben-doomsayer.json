@@ -1,0 +1,8 @@
+{
+  "name": "Thraben Doomsayer",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Create a 1/1 white Human creature token.\nFateful hour — As long as you have 5 or less life, other creatures you control get +2/+2."
+}

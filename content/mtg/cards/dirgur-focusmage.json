@@ -1,0 +1,15 @@
+{
+  "name": "Dirgur Focusmage",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Djinn Monk",
+  "oracleText": "Instant and sorcery spells you cast cost {1} less to cast.\nWhenever you cast an instant or sorcery spell with mana value 5 or greater from your hand, this creature becomes prepared.",
+  "power": 1,
+  "toughness": 4,
+  "keywords": [],
+  "prepare": {
+    "name": "Braingeyser",
+    "manaCost": "{X}{U}{U}",
+    "type": "Sorcery",
+    "oracleText": "Target player draws X cards."
+  }
+}

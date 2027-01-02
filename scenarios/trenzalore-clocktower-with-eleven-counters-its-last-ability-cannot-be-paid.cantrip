@@ -1,0 +1,78 @@
+# With a Time Lord in play that is no Doctor and eleven time counters the last ability can't be paid. Vorel doubles them
+# to twenty-two, and it can (CR 118.3).
+
+[Variant]
+Bot1: hand 11; maximum 11
+
+[Bot1 Deck]
+Trenzalore Clocktower
+Vorel of the Hull Clade
+Twiddle
+The Master, Multiplied
+Gleemox x7
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Trenzalore Clocktower.Play
+Bot1.Battlefield.Trenzalore Clocktower.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Vorel of the Hull Clade.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Trenzalore Clocktower.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Vorel of the Hull Clade.Activate(Bot1.Battlefield.Trenzalore Clocktower)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.The Master, Multiplied.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Trenzalore Clocktower.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Vorel of the Hull Clade.Activate(Bot1.Battlefield.Trenzalore Clocktower)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Trenzalore Clocktower.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Trenzalore Clocktower)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Trenzalore Clocktower.Counters.Time = 11
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+! Bot1.Battlefield.Trenzalore Clocktower.Activate(Ability: Shuffle; Cost: short)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Vorel of the Hull Clade.Activate(Bot1.Battlefield.Trenzalore Clocktower)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trenzalore Clocktower.Counters.Time = 22
+Bot1.Battlefield.Trenzalore Clocktower.Activate(Ability: Shuffle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Hand.Count = 7
+Exile = Trenzalore Clocktower

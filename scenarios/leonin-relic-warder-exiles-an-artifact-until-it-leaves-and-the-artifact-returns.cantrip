@@ -1,0 +1,45 @@
+# Leonin Relic-Warder cast on turn 3 with two Plains; its enters trigger exiles Bot2's Mox Sapphire, the only artifact or
+# enchantment in play, and Bot1 accepts. Bot1 then bolts the Warder on turn 5, and the leaves trigger returns the Mox to Bot2.
+
+[Bot1 Deck]
+Plains x2
+Leonin Relic-Warder
+Mountain
+Lightning Bolt
+Forest x21
+
+[Bot2 Deck]
+Mox Sapphire
+Island x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Leonin Relic-Warder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Mox Sapphire = (absent)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Leonin Relic-Warder)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Leonin Relic-Warder = (absent)
+Bot2.Battlefield.Mox Sapphire.Tapped = false

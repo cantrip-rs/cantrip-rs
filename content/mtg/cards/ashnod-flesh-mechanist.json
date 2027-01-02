@@ -1,0 +1,11 @@
+{
+  "name": "Ashnod, Flesh Mechanist",
+  "manaCost": "{B}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Deathtouch\nWhenever Ashnod attacks, you may sacrifice another creature. If you do, create a tapped Powerstone token.\n{5}, Exile a creature card from your graveyard: Create a tapped 3/3 colorless Zombie artifact creature token.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

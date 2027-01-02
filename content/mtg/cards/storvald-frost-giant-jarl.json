@@ -1,0 +1,8 @@
+{
+  "name": "Storvald, Frost Giant Jarl",
+  "manaCost": "{4}{G}{W}{U}",
+  "type": "Legendary Creature — Giant",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Ward {3}\nOther creatures you control have ward {3}.\nWhenever Storvald enters or attacks, choose one or both —\n• Target creature has base power and toughness 7/7 until end of turn.\n• Target creature has base power and toughness 1/1 until end of turn."
+}

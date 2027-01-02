@@ -1,0 +1,67 @@
+# Selesnya Evangel: "{1}, {T}, Tap an untapped creature you control: Create a 1/1 green Saproling creature token." On turn 5 its
+# ability is paid with Mox Pearl for {1}, its own {T}, and the untapped Grizzly Bears (cast turn 1). The Bears stay tapped and a
+# 1/1 green Saproling appears (CR 118.3, 111.1, 602.2b). The Evangel was cast on turn 3, so it is no longer summoning sick.
+
+[Bot1 Deck]
+Forest
+Plains
+Mox Pearl
+Grizzly Bears
+Selesnya Evangel
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Selesnya Evangel.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Selesnya Evangel.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Toughness = 1
+Bot1.Battlefield.Saproling Token.Colors = Green
+Bot1.Battlefield.Saproling Token.Token = true
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Selesnya Evangel.Tapped = true

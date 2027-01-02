@@ -140,8 +140,8 @@ fn phase_out_event(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<Ob
     // CR 702.26f: so does an effect "for as long as [its source] remains on the battlefield" whose source phased out, and
     // what it gave or took is settled at once (CR 611.2b, 613.1b): a permanent it gave control of goes back now.
     crate::ops::settle_at_once(cx);
-    // CR 702.26f: so does a "for as long as you control" permission about one of them, for good though it phase in.
-    if cx.s().permissions.iter().any(|p| p.grant.expiry.controlled().is_some_and(leaving)) {
+    // CR 702.26f: so does a "for as long as you control" or "remains on the battlefield" permission about one of them, for good though it phase in.
+    if cx.s().permissions.iter().any(|p| p.grant.expiry.tracked().is_some_and(leaving)) {
         cx.st().end_lapsed_permissions();
     }
     events

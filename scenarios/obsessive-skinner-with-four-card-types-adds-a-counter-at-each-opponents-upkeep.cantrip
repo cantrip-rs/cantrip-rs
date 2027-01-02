@@ -1,0 +1,56 @@
+# Obsessive Skinner with four card types in Bot1's graveyard (artifact: Black Lotus; sorcery: Wheel of Fortune; creature: Ornithopter;
+# land: a discarded Island). Wheel makes Bot1 discard the hand and draw seven: Forest and Obsessive Skinner come from there. Skinner's
+# enters trigger puts a counter on Bot2's Memnite on T3; the delirium trigger at Bot2's upkeep (T4) puts a second one, so the Memnite is 3/3.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Island
+Island
+Island
+Forest
+Island
+Island
+Island
+Mountain
+Obsessive Skinner
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Obsessive Skinner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 3
+
+[Expect]
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Obsessive Skinner.Power = 1

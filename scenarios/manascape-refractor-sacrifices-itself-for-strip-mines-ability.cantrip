@@ -1,0 +1,38 @@
+# Manascape Refractor with Strip Mine's "{T}, Sacrifice this land: Destroy target land": the ability is the Refractor's own, so the
+# Refractor is tapped and sacrificed, and Strip Mine stays untapped. Bot2's Forest is destroyed.
+
+[Bot1 Deck]
+Gleemox x3
+Manascape Refractor
+Strip Mine
+Memnite x2
+Memnite x20
+
+[Bot2 Deck]
+Forest
+Memnite x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Manascape Refractor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Manascape Refractor.Activate(Bot2.Battlefield.Forest; Ability: Destroy target land)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Strip Mine
+Bot1.Battlefield.Strip Mine.Tapped = false
+Bot1.Graveyard = Manascape Refractor
+Bot2.Graveyard = Forest

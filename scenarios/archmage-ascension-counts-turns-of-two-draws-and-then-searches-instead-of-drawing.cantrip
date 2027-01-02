@@ -1,0 +1,99 @@
+# Archmage Ascension: Ancestral Recall draws three on turn 1, and the end step puts a quest counter on it. Turns 2 and 3 have no
+# second draw: the ability doesn't trigger (CR 603.4). Flux Channeler and five Moxen bring it to six on turn 3. On turn 5
+# Bot1 searches instead of drawing for the turn, and finds Divination; of its two draws, asked one at a time, Bot1 searches
+# instead of the first and draws the second. One card was drawn that turn, so the end step adds nothing: a card found is not drawn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Archmage Ascension
+Ancestral Recall
+Island
+Flux Channeler
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Forest
+Forest
+Divination
+Lightning Bolt
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Archmage Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Archmage Ascension.Counters.Quest = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Archmage Ascension.Counters.Quest = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flux Channeler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension)
+? Bot1.Battlefield.Archmage Ascension.Counters.Quest = 5
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Archmage Ascension)
+? Bot1.Battlefield.Archmage Ascension.Counters.Quest = 6
+[T3 Bot1.End]
+? Stack =
+[T5 Bot1.Draw]
+Bot1.Accept
+Bot1.Search(Divination)
+? Bot1.Revealed = (absent)
+? Bot1.Hand = Divination
+? Bot1.Shuffles = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Lightning Bolt)
+Bot1.Decline
+? Bot1.Hand.Count = 2
+? Bot1.Shuffles = 2
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Archmage Ascension.Counters.Quest = 6

@@ -1,0 +1,55 @@
+# Spectral Procession ({2/W}{2/W}{2/W}, CR 107.4f): each hybrid symbol can be paid with {W} or two generic mana. Six Forests on turn 11
+# give six green mana, none white: each symbol is paid with two generic, so the six mana pay all three symbols. Three Spirits are made;
+# nine permanents at the end: six Forests and three Spirits.
+
+[Bot1 Deck]
+Spectral Procession
+Forest x6
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}{G}{G}{G}{G}
+Bot1.Hand.Spectral Procession.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Spectral Procession = (absent)
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#3.Keywords = Flying
+Bot1.Battlefield.Count = 9

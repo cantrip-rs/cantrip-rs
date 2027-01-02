@@ -1,0 +1,55 @@
+# Aura Gnarlid ({2}{G}) is 2/2 with no Aura on the battlefield. Creatures with power less than 2 can't block it (CR 509.1b): Bot2's
+# Ornithopter (0 power) is refused, so Gnarlid deals 2 combat damage on turn 7 and Bot2 goes to 18.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Aura Gnarlid
+Forest x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aura Gnarlid.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Aura Gnarlid > Bot2)
+! Bot2.Block(Ornithopter > Aura Gnarlid)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Aura Gnarlid.Power = 2
+Bot1.Battlefield.Aura Gnarlid.Toughness = 2
+Bot2.Life = 18

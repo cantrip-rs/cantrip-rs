@@ -1,0 +1,64 @@
+# Manifold Insights, three players: Bot1 draws Lightning Bolt in turn 1 (CR 103.8c: only two-player games skip the first draw), so the top ten is
+# Island, Grizzly Bears, Forest, Llanowar Elves, Serra Angel, Plains, Shock, Savannah, Giant Growth, Island. Starting with the next opponent,
+# Bot2 takes Serra Angel; Bot3 may then choose only a nonland card no opponent has chosen, so Serra Angel is refused for Bot3 and Bot3
+# takes Grizzly Bears. The chosen cards go to Bot1's hand: three Forests + Lightning Bolt (drawn) + Serra Angel + Grizzly Bears = 6.
+# Bot2 and Bot3 keep their seven. Library: 13 -> 12 (draw) -> 10 (two chosen, eight to the bottom via the rest-to-bottom step).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Manifold Insights
+Forest
+Forest
+Forest
+Lightning Bolt
+Island
+Grizzly Bears
+Forest
+Llanowar Elves
+Serra Angel
+Plains
+Shock
+Savannah
+Giant Growth
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Manifold Insights.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 4
+? Bot1.Library.Count = 12
+Bot2.Choose(Serra Angel)
+! Bot3.Choose(Serra Angel)
+Bot3.Choose(Grizzly Bears)
+? Bot1.Hand = Forest; Forest; Forest; Grizzly Bears; Lightning Bolt; Serra Angel
+? Bot1.Hand.Count = 6
+? Bot1.Library.Count = 10
+? Bot1.Graveyard.Count = 1
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Hand = Forest; Forest; Forest; Grizzly Bears; Lightning Bolt; Serra Angel
+Bot1.Library.Count = 10
+Bot1.Graveyard.Count = 1
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7

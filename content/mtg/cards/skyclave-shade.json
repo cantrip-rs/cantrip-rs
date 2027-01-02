@@ -1,0 +1,8 @@
+{
+  "name": "Skyclave Shade",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Shade",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Kicker {2}{B}\nThis creature can't block.\nIf this creature was kicked, it enters with two +1/+1 counters on it.\nLandfall — Whenever a land you control enters, if this card is in your graveyard and it's your turn, you may cast it from your graveyard this turn."
+}

@@ -1,0 +1,99 @@
+# Captain America, First Avenger: "{3}, Unattach an Equipment from Captain America: He deals damage equal to that Equipment's mana
+# value divided as you choose among one, two, or three targets." The Equipment that will pay is chosen before the division is
+# announced (CR 601.2d, 601.5). With only Accorder's Shield (mana value 0) attached the ability can't be activated: a target needs at
+# least 1 damage. Chosen beside others, the Shield gives nothing to divide and the activation is taken back; Bonesplitter's 1
+# can't be divided between two targets. Fireshrieker's 3 is divided 2 and 1, for exactly {3}, and it stays on the battlefield
+# unattached while the other two stay on him. "Catch" attaches Equipment on turns 1 and 3, and none on turn 5.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Captain America, First Avenger
+Black Lotus x2
+Fireshrieker
+Bonesplitter
+Accorder's Shield
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Captain America, First Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Accorder's Shield.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fireshrieker.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Accorder's Shield)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Accorder's Shield.AttachedTo = Captain America, First Avenger
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Captain America, First Avenger.Activate(Ability: Throw)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Captain America, First Avenger; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Fireshrieker)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Captain America, First Avenger.Power = 6
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Captain America, First Avenger.Activate(Ability: Throw)
+Bot1.Choose(Accorder's Shield)
+? Stack.Count = 0
+Bot1.Battlefield.Captain America, First Avenger.Activate(Ability: Throw)
+Bot1.Choose(Bonesplitter)
+! Bot1.Divide(Bot2: 1; Bot2.Battlefield.Ornithopter: 1)
+Bot1.Cancel
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Captain America, First Avenger
+Bot1.Battlefield.Captain America, First Avenger.Activate(Ability: Throw)
+Bot1.Choose(Fireshrieker)
+Bot1.Divide(Bot2: 2; Bot2.Battlefield.Ornithopter: 1)
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Battlefield.Fireshrieker.AttachedTo = (absent)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot2.Life = 18
+? Bot2.Battlefield.Ornithopter.Damage = 1
+[T5 Bot1.BeginCombat]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Fireshrieker.AttachedTo = (absent)
+Bot1.Battlefield.Bonesplitter.AttachedTo = Captain America, First Avenger
+Bot1.Battlefield.Accorder's Shield.AttachedTo = Captain America, First Avenger

@@ -1,5 +1,4 @@
 use cantrip_api::*;
-use cantrip_mechanics::history;
 use cantrip_oracle as oracle;
 
 /// "Once each turn, you may pay {0} rather than pay the mana cost for a colorless spell you cast from your hand": an alternative
@@ -11,13 +10,13 @@ fn once_each_turn_colorless_spell_from_hand(q: &dyn Query, asker: &Asker, spell:
     player == asker.controller
         && q.obj(spell).zone == Zone::hand(player)
         && q.chars(spell).colors.is_empty()
-        && !history::permission_used_this_turn(q, asker)
 }
 
 pub static CARD: CardDef = CardDef {
     spell_alternatives: &[SpellAlternative {
         text: "Once each turn, you may pay {0} rather than pay the mana cost for a colorless spell you cast from your hand.",
         applies: once_each_turn_colorless_spell_from_hand,
+        once_each_turn: true,
         cost: InsteadOfManaCost::Mana(ManaCost::ZERO),
         flash: false,
         ..SpellAlternative::PLAIN

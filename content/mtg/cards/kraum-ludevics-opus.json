@@ -1,0 +1,12 @@
+{
+  "name": "Kraum, Ludevic's Opus",
+  "manaCost": "{3}{U}{R}",
+  "type": "Legendary Creature — Zombie Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, haste\nWhenever an opponent casts their second spell each turn, draw a card.\nPartner (You can have two commanders if both have partner.)",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

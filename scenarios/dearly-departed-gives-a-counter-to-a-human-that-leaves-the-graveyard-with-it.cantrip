@@ -1,0 +1,34 @@
+# Rise of the Dark Realms returns Dearly Departed and Elite Vanguard from Bot1's graveyard at once. Dearly Departed is in the graveyard
+# as the Vanguard, a Human, would enter (CR 614.4), so the Vanguard enters with a +1/+1 counter; Dearly Departed, no Human, has none.
+
+[Bot1 Deck]
+Black Lotus x4
+Buried Alive
+Rise of the Dark Realms
+Swamp
+Dearly Departed
+Elite Vanguard
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Dearly Departed; Elite Vanguard)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rise of the Dark Realms.Cast
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Dearly Departed; Elite Vanguard
+Bot1.Battlefield.Elite Vanguard.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Dearly Departed.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,57 @@
+# Haruspex: "Whenever another creature dies", whoever controls it. Bot2 Bolts Bot1's Memnite and its own, so Haruspex has two counters.
+# On turn 3 it removes both: "add X mana of any one color", here {U}{U}.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Haruspex
+Memnite
+Island x16
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Memnite
+Mox Ruby
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Haruspex.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Haruspex.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Haruspex.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Haruspex.Activate(Color: Blue; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}{U}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Haruspex.Power = 2
+Bot1.Battlefield.Haruspex.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,64 @@
+# Knight Rampager is forced to attack Bot2 on turns 3 and 5 (20 -> 14 -> 8). Bot1 casts Aggravated Assault on turn 3 ({2}{R}: Ruby,
+# Sapphire, Pearl). On turn 5, in the second main phase, it pays the ability ({3}{R}{R}: Ruby and Mountain for the red, Jet and two
+# Islands for the rest). Its trigger reads "At the beginning of combat on your turn", so it fires again in the additional combat and
+# the Rampager attacks once more (8 -> 2), staying tapped.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Knight Rampager
+Aggravated Assault
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Knight Rampager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aggravated Assault.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.EndCombat]
+? Bot2.Life = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 2
+Bot1.Battlefield.Knight Rampager.Tapped = true

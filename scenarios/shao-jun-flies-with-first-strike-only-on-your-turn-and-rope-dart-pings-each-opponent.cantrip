@@ -1,0 +1,53 @@
+# Shao Jun has flying and first strike during Bot1's turn only. Rope Dart taps two untapped artifacts, a freshly cast Memnite
+# among them (the ruling), and deals 1 damage to each of the two opponents; with one untapped artifact left it can't be used.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Shao Jun
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shao Jun.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Shao Jun.Keywords = FirstStrike; Flying
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Shao Jun.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Bot1.Life = 20
+! Bot1.Battlefield.Shao Jun.Activate(Cost: short)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Shao Jun.Keywords = (absent)

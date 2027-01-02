@@ -1,0 +1,6 @@
+{
+  "name": "Vow of Lightning",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +2/+2, has first strike, and can't attack you or planeswalkers you control."
+}

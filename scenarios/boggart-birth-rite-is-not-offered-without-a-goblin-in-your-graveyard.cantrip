@@ -1,0 +1,58 @@
+# Boggart Birth Rite (CR 115.1, 400.3): Bot1's graveyard holds only a Lightning Bolt, so no Goblin card is in it and the sorcery has no
+# target, though Bot1 has the Swamp's {B} for it on turn 5. Bot2's Goblin Piker, dead on turn 5 in Bot2's graveyard, is refused.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Boggart Birth Rite
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mountain
+Goblin Piker
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Goblin Piker
+! Bot1.Hand.Boggart Birth Rite.Cast
+! Bot1.Hand.Boggart Birth Rite.Cast(Bot2.Graveyard.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard = Goblin Piker

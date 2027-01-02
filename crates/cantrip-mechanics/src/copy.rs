@@ -217,7 +217,7 @@ fn choose_copy_of_one_of(
             optional: false,
             least: 1,
             count: 1,
-            any_number: false,
+            any_number: false, obliged: None,
         };
         match g.ask(controller, ask)? {
             Answer::Targets(t) => t.first().and_then(|t| t.object()).unwrap_or(candidates[0]),
@@ -816,19 +816,36 @@ pub fn copy_for_each_it_could_target(
     original: Target,
     counts: impl Fn(&dyn Query, Target) -> bool,
 ) -> Result<(), Suspend> {
+    copy_for_each_it_could_target_for(g, item, item.controller, original, counts)
+}
+
+/// `copy_for_each_it_could_target` where another player makes the copies ("that player copies that spell", CR 707.10, 707.10d):
+/// `copier` controls them and says the order they are put onto the stack. Mirrorwing Dragon prints it.
+pub fn copy_for_each_it_could_target_for(
+    g: &mut dyn Game,
+    item: &StackItem,
+    copier: PlayerId,
+    original: Target,
+    counts: impl Fn(&dyn Query, Target) -> bool,
+) -> Result<(), Suspend> {
     let mut others = g.things_it_could_target(original);
     others.retain(|&t| counts(&*g, t));
-    let ordered = in_the_order_copied(g, item, others, "target of the next copy, the last one resolving first")?;
-    g.copy_targeting_each(original, item.controller, &ordered)
+    let ordered = in_the_order_of(g, copier, item.object, others, "target of the next copy, the last one resolving first")?;
+    g.copy_targeting_each(original, copier, &ordered)
 }
 
 /// `things`, one for each copy the resolving `item` makes, in the order its controller says the copies are put onto the stack, the last
 /// one resolving first (CR 405.3, 608.2f; Display of Power's ruling: "you can put the copies on the stack in any order"): asked for each
 /// but the last, `label` saying what is chosen. Ulalek, Fused Atrocity orders the spells and the abilities it copies by it.
-pub fn in_the_order_copied(g: &mut dyn Game, item: &StackItem, mut things: Vec<Target>, label: &'static str) -> Result<Vec<Target>, Suspend> {
+pub fn in_the_order_copied(g: &mut dyn Game, item: &StackItem, things: Vec<Target>, label: &'static str) -> Result<Vec<Target>, Suspend> {
+    in_the_order_of(g, item.controller, item.object, things, label)
+}
+
+/// `in_the_order_copied`, `player` saying which comes when.
+fn in_the_order_of(g: &mut dyn Game, player: PlayerId, source: ObjectId, mut things: Vec<Target>, label: &'static str) -> Result<Vec<Target>, Suspend> {
     let mut ordered = Vec::new();
     while things.len() > 1 {
-        let Some(next) = crate::choose::one_target(g, item.controller, item.object, things.clone(), label)? else { break };
+        let Some(next) = crate::choose::one_target(g, player, source, things.clone(), label)? else { break };
         things.retain(|&t| t != next);
         ordered.push(next);
     }
@@ -853,6 +870,16 @@ pub fn copy_target_spell_twice(g: &mut dyn Game, item: &StackItem) -> Result<(),
     Ok(())
 }
 
+/// "Copy it, except the copy isn't legendary", of the spell a triggered ability is about (CR 707.10): the exception is part of the
+/// copy's copiable values (CR 707.9b, 707.2), so the token a permanent spell's copy becomes as it resolves (CR 608.3f) is not legendary
+/// either. The text lets nobody choose new targets for it (CR 707.10c). The Clone Saga and The Sixth Doctor print it.
+pub fn copy_that_spell_nonlegendary(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = item.subject.object() else { return Ok(()) };
+    let values = g.copiable_values(spell).nonlegendary();
+    g.copy_spell_as(spell, item.controller, false, values)?;
+    Ok(())
+}
+
 /// "Copy that spell", of the spell a triggered ability is about. The text gives no new targets, so the copy keeps the spell's
 /// (CR 707.10). It is not cast, so it sets nothing off (CR 707.10), and a copy of a permanent spell becomes a token as it
 /// resolves (CR 608.3f). Double Down, Reflections of Littjara and Case of the Shifting Visage print it.
@@ -860,6 +887,29 @@ pub fn copy_that_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     let Some(spell) = item.subject.object() else { return Ok(()) };
     g.copy_spell(spell, item.controller, false)?;
     Ok(())
+}
+
+/// "Copy that spell and you may choose new targets for the copy. If the copy is a permanent spell, it gains haste and
+/// \"[`gained`]\"" (CR 707.10, 707.10c): the copy gains both by an effect, which goes on applying to the token it becomes
+/// (CR 400.7a, 611.2a); neither is part of its copiable values, so a copy of the token has neither. Mizzix, Replica Rider and
+/// Nalfeshnee print it.
+pub fn copy_spell_whose_permanent_copy_gains_haste_and(
+    g: &mut dyn Game,
+    source: ObjectId,
+    spell: ObjectId,
+    copier: PlayerId,
+    gained: AbilityRef,
+) -> Result<(), Suspend> {
+    let copies = g.copy_spell_times(spell, copier, true, 1)?;
+    g.one_instruction(&mut |g| {
+        for &copy in &copies {
+            if crate::targets::is_permanent_card(&g.chars(copy)) {
+                effects::gain_haste(g, source, copy);
+                g.add_effect(source, copy, EffectKind::AddAbility(gained), Duration::Indefinite);
+            }
+        }
+        Ok(())
+    })
 }
 
 /// What `each_may_copy_the_spell` asks each player.

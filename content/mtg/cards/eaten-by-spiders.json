@@ -1,0 +1,6 @@
+{
+  "name": "Eaten by Spiders",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with flying and all Equipment attached to that creature."
+}

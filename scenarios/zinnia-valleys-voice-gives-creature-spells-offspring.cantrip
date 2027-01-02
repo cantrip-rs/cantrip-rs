@@ -1,0 +1,85 @@
+# Zinnia gives Bot1's creature spells offspring {2}: with one mana it can't be paid and Memnite is cast without it, nor does Tormod's Crypt gain it; with two it is paid and Ornithopter makes a 1/1 copy with
+# flying. Zinnia, 1/3, gets +1/+0 for each other creature Bot1 controls with base power 1: Memnite and the token, not Ornithopter (0) nor itself, nor Bot2's Memnite, which can't block Zinnia, flying.
+
+[Bot1 Deck]
+Gleemox x5
+Tormod's Crypt
+Zinnia, Valley's Voice
+Memnite
+Ornithopter
+Mountain x12
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Zinnia, Valley's Voice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zinnia, Valley's Voice.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Memnite.Cast
+! Bot2.Modes
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Memnite.Cast
+Bot1.Modes(pay an additional)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Memnite.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2 = (absent)
+? Bot1.Battlefield.Zinnia, Valley's Voice.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zinnia, Valley's Voice)
+! Bot2.Block(Memnite > Zinnia, Valley's Voice)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Modes(pay an additional)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 1
+? Bot1.Battlefield.Ornithopter#2.Toughness = 1
+? Bot1.Battlefield.Ornithopter#2.Token = true
+? Bot1.Battlefield.Ornithopter#1.Power = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Zinnia, Valley's Voice.Power = 3
+Bot1.Battlefield.Zinnia, Valley's Voice.Toughness = 3
+Bot1.Battlefield.Ornithopter#3 = (absent)

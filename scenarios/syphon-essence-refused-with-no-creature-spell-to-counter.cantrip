@@ -1,0 +1,30 @@
+# Syphon Essence {2}{U}: with Bot1 holding enough mana (Island and a Black Lotus) but nothing on the stack to target, the cast is
+# refused on Bot1's own turn. The card stays in hand and no Blood token is made.
+
+[Bot1 Deck]
+Syphon Essence
+Black Lotus
+Island
+Island
+Island
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Syphon Essence.Cast
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand = Syphon Essence; Island; Island; Island; Swamp
+Bot1.Battlefield = Island
+? Stack.Count = 0

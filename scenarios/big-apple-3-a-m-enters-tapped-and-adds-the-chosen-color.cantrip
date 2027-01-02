@@ -1,0 +1,24 @@
+# Big Apple, 3 a.m., a land: "This land enters tapped. As it enters, choose a color. {T}: Add one mana of the chosen color"
+# (CR 614.1c, 605.1a, 607.2d). Bot1 plays it on turn 1 and chooses blue: it enters tapped, so it cannot be tapped for mana
+# (refused). On turn 3 it adds blue, and no other color is accepted (red refused).
+
+[Bot1 Deck]
+Big Apple, 3 a.m.
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Big Apple, 3 a.m..Play
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Big Apple, 3 a.m..Tapped = true
+? Bot1.Battlefield.Big Apple, 3 a.m..ChosenColor = Blue
+! Bot1.Battlefield.Big Apple, 3 a.m..Activate(Color: Blue)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Big Apple, 3 a.m..Activate(Color: Red)
+Bot1.Battlefield.Big Apple, 3 a.m..Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Big Apple, 3 a.m..ChosenColor = Blue

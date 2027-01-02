@@ -1,0 +1,53 @@
+# Bot1 gives Molting Skin to Bot2 with Donate. Bot2 activates it: it goes to its owner's hand, Bot1's (CR 108.3), and the shield saves Bot2's
+# Memnite from Shock once. The next Shock destroys the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Molting Skin
+Donate
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Mox Ruby
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Molting Skin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Donate.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Molting Skin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Molting Skin.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Hand.Count = 4
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 3

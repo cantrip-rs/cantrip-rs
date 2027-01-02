@@ -1,0 +1,6 @@
+{
+  "name": "Lightning Rift",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player cycles a card, you may pay {1}. If you do, this enchantment deals 2 damage to any target."
+}

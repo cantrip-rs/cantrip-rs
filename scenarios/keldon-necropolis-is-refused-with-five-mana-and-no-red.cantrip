@@ -1,0 +1,44 @@
+# The {R} of "{4}{R}, {T}, Sacrifice a creature" must be red (CR 202.1a): five mana of other colors with Memnite ready to sacrifice is refused. In the
+# second main phase {B}{B}{B}{R} has the red but is one mana short.
+
+[Bot1 Deck]
+Keldon Necropolis
+Memnite
+Mox Pearl
+Mox Jet
+Sol Ring
+Mox Ruby
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Keldon Necropolis.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana = {W}{U}{B}{C}{C}
+! Bot1.Battlefield.Keldon Necropolis.Activate(Ability: {4}{R}; Bot2; Mana: short)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {B}{B}{B}{R}
+! Bot1.Battlefield.Keldon Necropolis.Activate(Ability: {4}{R}; Bot2; Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Keldon Necropolis.Tapped = false
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 20

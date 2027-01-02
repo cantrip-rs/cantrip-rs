@@ -1,0 +1,68 @@
+# What Must Be Done (CR 701.8a, 700.6, 614.1c): Let the World Burn destroys both players' artifacts and creatures and leaves
+# a land. Release Juno then returns Isamaru, a legendary creature, with two +1/+1 counters. A creature card that is not historic,
+# a sorcery card in the graveyard and a legend in the opponent's graveyard are no targets.
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Isamaru, Hound of Konda
+Grizzly Bears
+Black Lotus
+Black Lotus
+What Must Be Done
+Black Lotus
+Black Lotus
+What Must Be Done
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Kytheon, Hero of Akros
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Kytheon, Hero of Akros.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.What Must Be Done.Cast
+Bot1.Modes(Let the World Burn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield =
+? Bot2.Battlefield = Island
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.What Must Be Done.Cast
+Bot1.Modes(Release Juno)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot1.Graveyard.What Must Be Done)
+! Bot1.Target(Bot2.Graveyard.Kytheon, Hero of Akros)
+Bot1.Target(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4

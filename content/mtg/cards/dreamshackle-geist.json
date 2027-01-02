@@ -1,0 +1,11 @@
+{
+  "name": "Dreamshackle Geist",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\nAt the beginning of combat on your turn, choose up to one —\n• Tap target creature.\n• Target creature doesn't untap during its controller's next untap step.",
+  "keywords": [
+    "Flying"
+  ]
+}

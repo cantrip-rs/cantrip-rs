@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Tinkerer",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{R}, {T}: Destroy target artifact. That artifact deals damage equal to its mana value to this creature."
+}

@@ -1,0 +1,44 @@
+# Capashen Unicorn's target is an artifact or enchantment, so Bot2's Llanowar Elves (a creature that is not an artifact) and Forest (a land)
+# are both refused, though Bot1 has the mana for {1}{W} and the Unicorn is untapped and able to tap. Nothing is destroyed, and the Unicorn stays.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Capashen Unicorn
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Capashen Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Capashen Unicorn.Activate(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Battlefield.Capashen Unicorn.Activate(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Llanowar Elves; Forest
+Bot1.Battlefield = Capashen Unicorn; Mox Ruby; Mox Pearl
+Bot1.Graveyard.Count = 0
+Stack.Count = 0

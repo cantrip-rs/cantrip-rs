@@ -1,0 +1,12 @@
+{
+  "name": "Bruna, Light of Alabaster",
+  "manaCost": "{3}{W}{W}{U}",
+  "type": "Legendary Creature — Angel",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, vigilance\nWhenever Bruna attacks or blocks, you may attach to it any number of Auras on the battlefield and you may put onto the battlefield attached to it any number of Aura cards that could enchant it from your graveyard and/or hand.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

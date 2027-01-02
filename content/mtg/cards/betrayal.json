@@ -1,0 +1,6 @@
+{
+  "name": "Betrayal",
+  "manaCost": "{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature an opponent controls\nWhenever enchanted creature becomes tapped, you draw a card."
+}

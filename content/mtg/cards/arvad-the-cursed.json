@@ -1,0 +1,12 @@
+{
+  "name": "Arvad the Cursed",
+  "manaCost": "{3}{W}{B}",
+  "type": "Legendary Creature — Vampire Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Deathtouch, lifelink\nOther legendary creatures you control get +2/+2.",
+  "keywords": [
+    "Deathtouch",
+    "Lifelink"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Wyleth, Soul of Steel",
+  "manaCost": "{1}{R}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample\nWhenever Wyleth attacks, draw a card for each Aura and Equipment attached to it.",
+  "keywords": [
+    "Trample"
+  ]
+}

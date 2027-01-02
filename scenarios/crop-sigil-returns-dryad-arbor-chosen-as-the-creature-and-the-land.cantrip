@@ -1,0 +1,45 @@
+# Bot1's graveyard holds four card types after its turn 1 Wheel of Fortune: Black Lotus (artifact), the Wheel (sorcery) and
+# Dryad Arbor, a land creature, beside Islands. Crop Sigil's last ability targets the Arbor both as the creature card and as
+# the land card (CR 115.3), and returns the one card to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Dryad Arbor
+Island x4
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Crop Sigil
+Island x2
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Crop Sigil.Cast
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Crop Sigil.Activate
+Bot1.Target(Dryad Arbor)
+Bot1.Target(Dryad Arbor)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Dryad Arbor; Forest; Forest; Island; Island
+Bot1.Graveyard = Crop Sigil; Wheel of Fortune; Island; Island; Island; Island; Black Lotus

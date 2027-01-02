@@ -4,15 +4,19 @@ use cantrip_oracle as oracle;
 
 /// "This creature gets +X/+Y, where X is the exiled creature card's power and Y is its toughness" (CR 613.4c, 607.2a): the card's
 /// values in exile, a characteristic-defining ability's included, kept up to date (the 2011-06-01 rulings). A card that is no
-/// creature card in exile gives nothing; with two exiled, both count (CR 607.3).
+/// creature card in exile gives nothing; with two exiled, both count (CR 607.3). An X or a Y
+/// that comes out below zero is zero (CR 107.1b).
 fn plus_the_exiled_cards_power_and_toughness(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let (mut x, mut y) = (0, 0);
     for card in view.exiled_with(view.linked_to(source)) {
         let theirs = view.chars(card);
         if theirs.is(CardType::Creature) {
-            chars.power = chars.power.map(|v| v + theirs.power.unwrap_or(0));
-            chars.toughness = chars.toughness.map(|v| v + theirs.toughness.unwrap_or(0));
+            x += theirs.power.unwrap_or(0);
+            y += theirs.toughness.unwrap_or(0);
         }
     }
+    chars.power = chars.power.map(|v| v + x.max(0));
+    chars.toughness = chars.toughness.map(|v| v + y.max(0));
 }
 
 pub static CARD: CardDef = CardDef {

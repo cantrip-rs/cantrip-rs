@@ -1,0 +1,48 @@
+# Fleshpulper Giant's trigger targets Bot2's Ornithopter (toughness 2). Bot2 answers with Giant Growth, so its toughness is 5 when the trigger
+# would resolve: the target is illegal and the Ornithopter stays (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Fleshpulper Giant
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fleshpulper Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Toughness = 5
+Bot2.Graveyard = Giant Growth
+Stack.Count = 0

@@ -1,0 +1,11 @@
+{
+  "name": "Calculating Lich",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Menace\nWhenever a creature attacks one of your opponents, that player loses 1 life.",
+  "keywords": [
+    "Menace"
+  ]
+}

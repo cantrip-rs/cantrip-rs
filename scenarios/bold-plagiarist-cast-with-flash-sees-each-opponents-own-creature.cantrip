@@ -1,0 +1,69 @@
+# Three players: Bold Plagiarist is cast on Bot2's turn while Arcbound Worker is on the stack, and gets its counter as
+# the Worker enters. Bot3's Battlegrowth on Bot2's creature, which Bot3 doesn't control, gives none; Bot3's own Arcbound
+# Worker gives a second.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Bold Plagiarist
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Arcbound Worker
+Island x20
+
+[Bot3 Deck]
+Mox Emerald
+Mox Pearl
+Battlegrowth
+Arcbound Worker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bold Plagiarist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Bold Plagiarist.Power = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Bold Plagiarist.Power = 3
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Battlegrowth.Cast(Bot2.Battlefield.Arcbound Worker)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Arcbound Worker.Power = 2
+? Stack.Count = 0
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Arcbound Worker.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Bold Plagiarist.Power = 4
+Bot1.Battlefield.Bold Plagiarist.Counters.PlusOnePlusOne = 2

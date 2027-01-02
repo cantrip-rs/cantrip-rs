@@ -1,0 +1,51 @@
+# Bot2's Jayemdae Tome (mana value 4) does not give Bot1's Packleader a counter as it enters. Hill Giant (mana value 4)
+# then does as it is cast; Gray Ogre (mana value 3) doesn't.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ascendant Packleader
+Gray Ogre
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jayemdae Tome
+Mox Ruby
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Jayemdae Tome.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ascendant Packleader.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ascendant Packleader.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ascendant Packleader.Power = 3
+Bot1.Battlefield.Ascendant Packleader.Toughness = 2
+Bot1.Battlefield.Ascendant Packleader.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ascendant Packleader.Subtypes = Wolf

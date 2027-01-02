@@ -1,0 +1,46 @@
+# Stinkdrinker Daredevil: a Giant spell costs {2} less. Turn 1 pays {2}{R} with three Gleemox. On turn 3 Thundercloud Shaman
+# ({3}{R}{R}) is cast for {1}{R}{R}, paid by three Gleemox (the other three are cast for free). The Shaman's enter trigger
+# counts only itself (a Giant) and deals one damage to the non-Giant Stinkdrinker (1/3), which survives.
+
+[Bot1 Deck]
+Gleemox x6
+Stinkdrinker Daredevil
+Thundercloud Shaman
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Stinkdrinker Daredevil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Thundercloud Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Thundercloud Shaman.Power = 4
+Bot1.Battlefield.Stinkdrinker Daredevil.Power = 1
+Bot1.Battlefield.Stinkdrinker Daredevil.Toughness = 3

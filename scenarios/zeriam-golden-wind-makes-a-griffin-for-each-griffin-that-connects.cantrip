@@ -1,0 +1,53 @@
+# Zeriam, Golden Wind: "Whenever a Griffin you control deals combat damage to a player" (CR 510.2, 603.2). On turn 3 Zeriam connects and
+# one Griffin token enters: 2/2, white, flying. On turn 5 Zeriam and that token connect together and two more enter, while the
+# Memnite that hits with them makes none. On turn 7 a Griffin that is blocked makes none.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Memnite
+Zeriam, Golden Wind
+Island x16
+
+[Bot2 Deck]
+Island
+Island
+Suntail Hawk
+Gleemox
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Zeriam, Golden Wind.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Suntail Hawk.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Zeriam, Golden Wind > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Griffin Token.Power = 2
+? Bot1.Battlefield.Griffin Token.Toughness = 2
+? Bot1.Battlefield.Griffin Token.Colors = White
+? Bot1.Battlefield.Griffin Token.Keywords = Flying
+? Bot1.Battlefield.Griffin Token.Subtypes = Griffin
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Attack(Zeriam, Golden Wind > Bot2; Griffin Token > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 11
+? Bot1.Battlefield.Count = 6
+[T7 Bot1.Main1]
+Bot1.Attack(Griffin Token#1 > Bot2)
+Bot2.Block(Suntail Hawk > Griffin Token#1)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Life = 11
+Bot1.Battlefield.Count = 6

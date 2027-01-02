@@ -1,0 +1,70 @@
+# Universal Automaton is every creature type. Full Moon's Rise gives Bot1's +1/+0 and trample, and nothing to Bot2's or to Bot1's Llanowar
+# Elves. Bot1 sacrifices it in response to Pyroclasm: Bot1's Automaton regenerates (CR 701.19a) and loses the bonus, the Elves and Bot2's
+# Automaton are destroyed, and a Shock after that destroys Bot1's Automaton too.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Full Moon's Rise
+Mox Ruby
+Universal Automaton
+Forest
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Universal Automaton
+Black Lotus
+Pyroclasm
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Full Moon's Rise.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Universal Automaton.Power = 2
+? Bot1.Battlefield.Universal Automaton.Keywords = Changeling; Trample
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Universal Automaton.Power = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Battlefield.Full Moon's Rise.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Universal Automaton.Tapped = true
+? Bot1.Battlefield.Universal Automaton.Power = 1
+? Bot2.Battlefield.Universal Automaton = (absent)
+? Bot1.Battlefield.Llanowar Elves = (absent)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Universal Automaton)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Universal Automaton = (absent)
+Bot1.Graveyard.Count = 3

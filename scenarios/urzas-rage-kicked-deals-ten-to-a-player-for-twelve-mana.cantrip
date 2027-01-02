@@ -1,0 +1,47 @@
+# Urza's Rage kicked (kicker {8}{R}, paid on top of the {2}{R}, so twelve mana in all with two red): it deals 10 damage to Bot2 instead
+# of 3. Bot1 has three Black Lotuses (nine mana, all red), Mox Ruby, Mox Pearl and a Mountain for exactly twelve. No green source is
+# on the battlefield, so a green kicker cost could not be paid. Bot2 goes from 20 to 10 and the three Lotuses and the spell are in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mountain
+Urza's Rage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Urza's Rage.Cast(Kicked: 1; Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10
+Bot1.Graveyard.Count = 4

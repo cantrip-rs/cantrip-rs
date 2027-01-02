@@ -1,0 +1,43 @@
+# Elite Vanguard attacks beside Cavalry Pegasus and gains flying, so Grizzly Bears can't block it; attacking Memnite, no
+# Human, is blocked, and Glory Seeker, a Human that stays home, gains nothing. The flying ends with the turn.
+
+[Bot1 Deck]
+Black Lotus x2
+Cavalry Pegasus
+Elite Vanguard
+Glory Seeker
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cavalry Pegasus.Cast
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Glory Seeker.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Cavalry Pegasus > Bot2; Elite Vanguard > Bot2; Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Elite Vanguard)
+Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Elite Vanguard.Keywords = Flying
+? Bot1.Battlefield.Cavalry Pegasus.Keywords = Flying
+? Bot1.Battlefield.Glory Seeker.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Elite Vanguard.Keywords = (absent)
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus

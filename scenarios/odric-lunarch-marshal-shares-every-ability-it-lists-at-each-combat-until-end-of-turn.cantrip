@@ -1,0 +1,85 @@
+# Odric, Lunarch Marshal: Bot1's creatures have among them all thirteen abilities the text lists, so its Memnite gains them all at the
+# beginning of combat, haste to attack at once included. They are gone on turn 2, and come again at Bot2's combat.
+
+[Variant]
+Bot1: hand 22; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Deck]
+Gleemox x10
+Omniscience
+Odric, Lunarch Marshal
+Rograkh, Son of Rohgahh
+Vampire Nighthawk
+Farbog Revenant
+Giant Spider
+Fencing Ace
+Slippery Bogle
+Raging Goblin
+Darksteel Myr
+Ardent Militia
+Memnite
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Omniscience.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Odric, Lunarch Marshal.Cast(Ability: Without paying)
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Hand.Vampire Nighthawk.Cast(Ability: Without paying)
+Bot1.Hand.Farbog Revenant.Cast(Ability: Without paying)
+Bot1.Hand.Giant Spider.Cast(Ability: Without paying)
+Bot1.Hand.Fencing Ace.Cast(Ability: Without paying)
+Bot1.Hand.Slippery Bogle.Cast(Ability: Without paying)
+Bot1.Hand.Raging Goblin.Cast(Ability: Without paying)
+Bot1.Hand.Darksteel Myr.Cast(Ability: Without paying)
+Bot1.Hand.Ardent Militia.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch; DoubleStrike; FirstStrike; Flying; Haste; Hexproof; Indestructible; Lifelink; Menace; Reach; Skulk; Trample; Vigilance
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 22
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main2]
+? Turn = 2
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch; DoubleStrike; FirstStrike; Flying; Haste; Hexproof; Indestructible; Lifelink; Menace; Reach; Skulk; Trample; Vigilance
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Memnite.Keywords = Deathtouch; DoubleStrike; FirstStrike; Flying; Haste; Hexproof; Indestructible; Lifelink; Menace; Reach; Skulk; Trample; Vigilance
+Bot2.Battlefield.Memnite.Keywords = (absent)

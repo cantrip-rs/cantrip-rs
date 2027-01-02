@@ -1,0 +1,11 @@
+{
+  "name": "Hexavus",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Construct",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flying\nThis creature enters with six +1/+1 counters on it.\n{1}, Remove a +1/+1 counter from this creature: Put a flying counter on another target creature.\n{1}, Remove a counter from another creature you control: Put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,78 @@
+# Spectral Steel, graveyard: "{1}{W}, Exile this card from your graveyard: Return another target Aura or Equipment card from
+# your graveyard to your hand." Turn 1 Bot1 enchants its Memnite with Spectral Steel (3/3). Turn 2 Bot2 Bolts the Memnite (3
+# damage kills it), so Steel goes to Bot1's graveyard. Turn 3 Bot1 casts Mortarpod (Equipment, {2}) from Mox Pearl and Mox Jet.
+# Turn 4 Bot2 casts Ancient Grudge ({1}{R}) on the Mortarpod, which goes to Bot1's graveyard. Turn 5 Steel is refused itself as
+# the target ("another"), then returns the Mortarpod, an Equipment, to hand for {1}{W} from Mox Pearl and Mox Jet (pool empty),
+# and Steel is exiled as the cost (CR 113.7a, 115.1).
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Plains
+Spectral Steel
+Mortarpod
+Plains x20
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Ancient Grudge
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spectral Steel.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mortarpod.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Ancient Grudge.Cast(Bot1.Battlefield.Mortarpod)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Graveyard.Spectral Steel.Activate(Bot1.Graveyard.Spectral Steel)
+Bot1.Graveyard.Spectral Steel.Activate(Bot1.Graveyard.Mortarpod)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mortarpod; Plains; Plains
+Exile = Spectral Steel
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Ancient Grudge; Lightning Bolt
+Stack.Count = 0

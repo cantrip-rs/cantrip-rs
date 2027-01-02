@@ -1,0 +1,17 @@
+{
+  "name": "Striding Shotcaller",
+  "manaCost": "{G}{U}",
+  "type": "Creature — Troll Druid",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Reach\nWhenever one or more creatures you control deal combat damage to a player, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+  "keywords": [
+    "Reach"
+  ],
+  "prepare": {
+    "name": "Run the Play",
+    "manaCost": "{X}{G}{U}",
+    "type": "Sorcery",
+    "oracleText": "Put a +1/+1 counter on each of up to X target creatures. Those creatures gain flying until end of turn. Draw a card."
+  }
+}

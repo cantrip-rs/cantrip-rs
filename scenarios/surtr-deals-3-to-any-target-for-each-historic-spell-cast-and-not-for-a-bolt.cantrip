@@ -1,0 +1,52 @@
+# Surtr: a historic spell (an artifact, CR 700.6) triggers 3 damage to any target and the trigger resolves before the spell (CR 603.2); Lightning
+# Bolt is no historic spell and triggers nothing. Its trample carries the excess of 5 power over a 1/1 to the player (CR 702.19b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Surtr, Fiery Jötun
+Mox Jet
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Surtr, Fiery Jötun.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Surtr, Fiery Jötun > Bot2)
+Bot2.Block(Memnite > Surtr, Fiery Jötun)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Surtr, Fiery Jötun.Keywords = Trample
+Bot2.Life = 10
+Bot2.Battlefield.Memnite = (absent)

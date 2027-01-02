@@ -1,0 +1,76 @@
+# Of Lightning Bolt and Divination Bot1 exiles Lightning Bolt and puts the other on the bottom. Only Bot1 sees the exiled card. It is cast
+# without red mana, which Shock, in hand, needs. On turn 5 Siphon Insight, with flashback for {1}{U}{B}, takes Forest, which is played, and
+# is exiled.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Siphon Insight
+Shock
+Plains x20
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Divination
+Memnite
+Island
+Forest
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Siphon Insight.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Lightning Bolt)
+? Exile.FaceDown = Lightning Bolt
+? Bot1.Sees.Bot1.FaceDownExile =
+? Bot1.Sees.Bot2.FaceDownExile = Lightning Bolt
+? Bot2.Sees.Bot2.FaceDownExile =
+? Bot2.Library.Count = 25
+[T2 Bot2.Main1]
+? Bot2.Hand = Island; Island; Island; Island; Island; Island; Island; Memnite
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Shock.Cast(Bot2; Mana: short)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Lightning Bolt
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Graveyard.Siphon Insight.Cast(Bot2; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Exile.FaceDown = Forest
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Plains.Play
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Exile = Siphon Insight
+Bot1.Battlefield.Forest.Tapped = False
+Bot2.Library.Count = 22

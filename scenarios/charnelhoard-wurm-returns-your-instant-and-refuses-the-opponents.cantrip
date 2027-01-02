@@ -1,0 +1,97 @@
+# Charnelhoard Wurm (6/6 trample): Bot1 bolts Bot2 on T3 and again on T5, then casts the Wurm on T7 with seven mana. Bot2's own Lightning
+# Bolt is in Bot2's graveyard (Bot2 bolts Bot1 on T2). On T9 the Wurm deals 6 to Bot2 and the trigger asks for a target among Bot1's two
+# Bolts and Bot2's Bolt: Bot2's is refused, Bot1's is chosen, and the "may" is accepted.
+
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Gleemox
+Mox Ruby
+Mox Emerald
+Mountain
+Lightning Bolt
+Island
+Lightning Bolt
+Charnelhoard Wurm
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Charnelhoard Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charnelhoard Wurm.Power = 6
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Charnelhoard Wurm > Bot2)
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt#1)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 8
+
+[Expect]
+Turn = 9
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Lightning Bolt
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard = Lightning Bolt
+Bot2.Life = 8

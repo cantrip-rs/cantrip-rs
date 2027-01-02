@@ -1,0 +1,59 @@
+# Bot1 bribes Bot2's Memnite after it was declared as an attacker: it goes on attacking (its ruling), and Bot2 draws. On turn 3 Bot1 takes
+# control of it with Act of Treason, and it can't attack for Bot1 either: "creatures with bribery counters on them", whoever controls
+# them.
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Gleemox x7
+Concordant Crossroads
+Gwafa Hazid, Profiteer
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Gwafa Hazid, Profiteer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gwafa Hazid, Profiteer.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 8
+[T2 Bot2.Main2]
+? Bot1.Life = 19
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Memnite)
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Memnite > Bot2)
+Bot1.Attack(Gwafa Hazid, Profiteer > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Life = 19

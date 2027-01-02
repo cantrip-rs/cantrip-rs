@@ -1,0 +1,45 @@
+# Baral and Kari Zev: Bot1's first spell of the turn is Gush, cast by returning two Islands to hand and spending no mana. Its mana
+# value is still 5 (CR 202.3, 118.9c), so Fire Ambush, a sorcery, may not be chosen, and Lightning Bolt, mana value 1, may.
+
+[Bot1 Deck]
+Baral and Kari Zev
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Gush
+Lightning Bolt
+Fire Ambush
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Baral and Kari Zev.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gush.Cast(Ability: Return)
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Fire Ambush)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Stack.Count = 1
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.First Mate Ragavan = (absent)
+Bot1.Hand = Fire Ambush; Island; Island; Island; Island
+Bot2.Life = 17

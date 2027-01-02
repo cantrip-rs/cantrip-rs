@@ -1,0 +1,67 @@
+# Vexilus Praetor on Bot1's side: Isamaru attacks and Bot2's Memnite can't block him. Pyroclasm deals him no damage and
+# kills both of Bot2's Memnites.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 6; maximum 20
+Bot2: hand 5; maximum 20
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Gleemox x5
+Vexilus Praetor
+Island x30
+
+[Bot2 Commander]
+Kytheon, Hero of Akros
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Memnite
+Pyroclasm
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Vexilus Praetor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda)
+! Bot2.Block(Memnite > Isamaru, Hound of Konda)
+[T3 Bot1.Main2]
+? Bot2.Life = 38
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Bot2.Graveyard = Memnite; Memnite; Pyroclasm
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+? Bot1.Battlefield.Vexilus Praetor.Toughness = 4
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Memnite; Memnite; Pyroclasm
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+Bot1.Battlefield.Vexilus Praetor.Toughness = 4

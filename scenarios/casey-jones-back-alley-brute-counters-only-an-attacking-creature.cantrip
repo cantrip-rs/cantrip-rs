@@ -1,0 +1,34 @@
+# Casey Jones, Back Alley Brute attacks with Ornithopter while Memnite stays home: Memnite is no legal target for the counter, Ornithopter is.
+# The counter makes Casey deal 1 to Bot2, then combat deals 4 and 1: 20 to 14.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ornithopter
+Memnite
+Casey Jones, Back Alley Brute
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Casey Jones, Back Alley Brute.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Casey Jones, Back Alley Brute > Bot2; Ornithopter > Bot2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Casey Jones, Back Alley Brute.Power = 4
+Bot1.Battlefield.Casey Jones, Back Alley Brute.Keywords = Menace

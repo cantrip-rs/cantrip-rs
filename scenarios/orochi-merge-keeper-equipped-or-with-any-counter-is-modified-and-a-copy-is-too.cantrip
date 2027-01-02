@@ -1,0 +1,67 @@
+# Bonesplitter attached to it and a +1/+1 counter on it each modify a creature (CR 700.9). Bot1's Clone copies Orochi
+# Merge-Keeper with the whole ability: unmodified it hasn't the second mana ability, and with a counter from Travel
+# Preparations it has.
+
+[Variant]
+Bot1: hand 20; maximum 20
+
+[Bot1 Deck]
+Orochi Merge-Keeper
+Clone
+Bonesplitter
+Travel Preparations
+Gleemox x12
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Orochi Merge-Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Orochi Merge-Keeper#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Orochi Merge-Keeper#1.Activate(Ability: #2)
+? Bot1.Mana = {G}{G}
+! Bot1.Battlefield.Orochi Merge-Keeper#2.Activate(Ability: #2)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Travel Preparations.Cast
+Bot1.Target(Bot1.Battlefield.Orochi Merge-Keeper#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Orochi Merge-Keeper#2.Activate(Ability: #2)
+
+[Expect]
+Turn = 3
+Bot1.Mana = {G}{G}{G}{G}

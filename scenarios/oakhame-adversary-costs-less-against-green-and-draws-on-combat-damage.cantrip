@@ -1,0 +1,57 @@
+# Oakhame Adversary: with only Bot1's own Grizzly Bears green, it costs all of {3}{G} and {G} plus {1} is short (CR 601.2f).
+# Once Bot2 has a green creature it costs {1}{G}. On turn 5 it attacks: Bot1 draws for the combat damage (CR 510.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Oakhame Adversary
+Island
+Island
+Swamp
+Plains
+Mountain
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Oakhame Adversary.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Oakhame Adversary.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Oakhame Adversary > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 5

@@ -1,0 +1,11 @@
+{
+  "name": "Deus of Calamity",
+  "manaCost": "{R/G}{R/G}{R/G}{R/G}{R/G}",
+  "type": "Creature — Spirit Avatar",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhenever this creature deals 6 or more damage to an opponent, destroy target land that player controls.",
+  "keywords": [
+    "Trample"
+  ]
+}

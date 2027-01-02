@@ -1,0 +1,46 @@
+# First Family: Bot1 controls a white Savannah Lions and an Island, so with First Family's own green and blue X is 3. Bot2's red Mons's
+# Goblin Raiders is not a permanent Bot1 controls and adds nothing. Bot1 draws 3 and gains 3 (20 -> 23).
+
+[Bot1 Deck]
+Savannah
+Savannah Lions
+Island
+Mox Sapphire
+Mox Jet
+First Family
+Plains
+Island x14
+
+[Bot2 Deck]
+Mountain
+Mons's Goblin Raiders
+Mountain x18
+
+[Actions]
+Bot1.Hand.Savannah.Play
+Bot1.Battlefield.Savannah.Activate(Ability: #2)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain#1.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Savannah.Activate(Ability: #1)
+Bot1.Hand.First Family.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Library.Count = 10
+Bot2.Battlefield = Mons's Goblin Raiders; Mountain

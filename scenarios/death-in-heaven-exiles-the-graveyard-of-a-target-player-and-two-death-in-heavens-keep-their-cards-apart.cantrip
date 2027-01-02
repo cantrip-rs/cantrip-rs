@@ -1,0 +1,70 @@
+# Two Death in Heavens: one exiles Grizzly Bears with its first chapter, the other Hill Giant with its first. When the first is
+# destroyed by Disenchant its Grizzly Bears stays exiled, and the other's chapter III returns only what it exiled itself.
+
+[Bot1 Deck]
+Gleemox x4
+Death in Heaven
+Death in Heaven
+Disenchant
+Plains x20
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Island
+Island
+Hill Giant
+Island
+Island
+Air Elemental
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Death in Heaven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Death in Heaven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears; Hill Giant; Island; Island; Island; Plains; Plains
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Death in Heaven#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.#1.Power = 2
+? Bot1.Battlefield.#2.Power = 2
+? Bot1.Battlefield.#3 = (absent)
+
+[Expect]
+Bot1.Battlefield.Gleemox#4.Tapped = false

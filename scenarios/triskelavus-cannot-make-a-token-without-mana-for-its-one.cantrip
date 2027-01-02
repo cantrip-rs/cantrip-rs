@@ -1,0 +1,47 @@
+# Triskelavus's ability costs {1} as well as a counter. With no mana left after the seven for the cast, the ability cannot be
+# activated: the refusal line is the check, and the counters stay at three (Triskelavus stays 4/4 with the base 1/1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Triskelavus
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Triskelavus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Triskelavus.Activate(Mana: short)
+? Bot1.Battlefield.Triskelavite Token = (absent)
+
+[Expect]
+Bot1.Battlefield.Triskelavus.Power = 4
+Bot1.Battlefield.Triskelavus.Toughness = 4
+Bot1.Battlefield.Triskelavite Token = (absent)

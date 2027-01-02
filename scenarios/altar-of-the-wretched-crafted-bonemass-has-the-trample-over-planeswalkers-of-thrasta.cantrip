@@ -1,0 +1,51 @@
+# Trample over planeswalkers is a variant of trample (CR 702.19c), had with it as Soulflayer's 2020-01-24 ruling has it for the same words:
+# Altar of the Wretched is crafted with Thrasta, Tempest's Roar from the graveyard, and Wretched Bonemass has both tramples and haste.
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Thought Scour
+Altar of the Wretched
+Thrasta, Tempest's Roar
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Altar of the Wretched.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Altar of the Wretched.Activate(Ability: Craft)
+Bot1.Choose(Thrasta, Tempest's Roar)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Thrasta, Tempest's Roar
+Bot1.Battlefield.Wretched Bonemass.Power = 7
+Bot1.Battlefield.Wretched Bonemass.Keywords = Haste; Trample; TrampleOverPlaneswalkers

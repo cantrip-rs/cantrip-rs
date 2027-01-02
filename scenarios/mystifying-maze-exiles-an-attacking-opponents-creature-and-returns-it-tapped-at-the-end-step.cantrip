@@ -1,0 +1,43 @@
+# Mystifying Maze (CR 602.2b, 118.3): {4}, {T} is paid with Mox Pearl, Mox Sapphire, Mox Jet and Mox Ruby, and it exiles Bot2's attacking
+# Memnite (CR 508.1). At the beginning of the next end step (turn 4) Memnite returns tapped under its owner's control, so no damage is dealt.
+
+[Bot1 Deck]
+Mystifying Maze
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mystifying Maze.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mystifying Maze.Activate(Ability: #2; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Battlefield.Memnite.Tapped = true

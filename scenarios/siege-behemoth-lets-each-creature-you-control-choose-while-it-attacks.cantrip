@@ -1,0 +1,73 @@
+# Siege Behemoth attacks with Grizzly Bears, both blocked: for each creature its controller may have it assign its combat damage as though it
+# weren't blocked, creature by creature (CR 510.1c, the ruling). The first asked does, the second doesn't. On turn 5 the Behemoth itself is unblocked,
+# and the blocked Bears may still deal its 2 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox x2
+Siege Behemoth
+Grizzly Bears
+Forest
+Gleemox
+Forest x12
+
+[Bot2 Deck]
+Wall of Air
+Ornithopter
+Gleemox x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Siege Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Wall of Air.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Siege Behemoth; Grizzly Bears)
+Bot2.Block(Ornithopter > Siege Behemoth; Wall of Air > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+[T5 Bot1.Main2]
+? Bot2.Life = 13
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Wall of Air.Damage = 2
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Siege Behemoth; Grizzly Bears)
+Bot2.Block(Wall of Air > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 4

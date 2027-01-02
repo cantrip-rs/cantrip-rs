@@ -1,0 +1,37 @@
+# Bot1 searches its library, may take no card with another name, finds no card named TARDIS and shuffles (CR 701.23).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+The First Doctor
+Island
+Island
+Island
+Island
+Darksteel Relic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The First Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Darksteel Relic)
+Bot1.Search()
+
+[Expect]
+Bot1.Shuffles = 1
+Bot1.Battlefield.The First Doctor.Power = 2
+Bot1.Hand.Count = 3

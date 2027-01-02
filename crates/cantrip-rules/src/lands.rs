@@ -121,6 +121,7 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     // judging the card as that face (CR 712.6a: "play a land" asks of the face that is played).
     let granted: OnceCell<Vec<Given<GrantedWay>>> = OnceCell::new();
     let granted = || granted.get_or_init(|| granted_ways_of(cx.cards(), cx.s(), &cx.g.log));
+    let reaches_any_graveyard = |way: &GrantedWay| way.from == ZoneKind::Graveyard && way.permission && way.any_graveyard;
     let by_way = |id: ObjectId, from: ZoneKind, options: &mut Vec<ActionOption>| {
         if (!bans.is_empty() && crate::static_rules::enter_banned(cx, &bans, id)) || crate::static_rules::play_forbidden(cx, cx.cards(), id, player) {
             return;
@@ -131,8 +132,10 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
         if !front && back.is_none() {
             return;
         }
+        let own = from != ZoneKind::Graveyard || cx.s().obj(id).zone == Zone::graveyard(player);
         for way in granted() {
-            if !way.what.lands || way.what.from != from {
+            let reached = way.what.from == from && (own || reaches_any_graveyard(&way.what));
+            if !way.what.lands || !reached {
                 continue;
             }
             if front && way.usable_cost(cx, id, player).is_some() {
@@ -147,6 +150,18 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     };
     for &id in cx.s().zone(Zone::graveyard(player)) {
         by_way(id, ZoneKind::Graveyard, options);
+    }
+    // The land cards in the other players' graveyards, for a permission that names every graveyard (`GrantedWay::any_graveyard`):
+    // Coram, the Undertaker's "from among cards in graveyards". They are looked at only while such a way is there.
+    for zone in cx.s().seats().filter(|&p| p != player).map(Zone::graveyard) {
+        for &id in cx.s().zone(zone) {
+            if !granted().iter().any(|way| way.what.lands && reaches_any_graveyard(&way.what)) {
+                break;
+            }
+            if !cx.s().obj(id).card_copy {
+                by_way(id, ZoneKind::Graveyard, options);
+            }
+        }
     }
     // The land cards in exile, whoever owns them (CR 406.1): "you may play a card from exile with a discovery counter on it".
     // Its cards are looked at only while such a way is there.

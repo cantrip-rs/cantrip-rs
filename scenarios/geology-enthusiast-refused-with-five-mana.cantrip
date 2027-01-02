@@ -1,0 +1,56 @@
+# Geology Enthusiast: "{6}: Draw a card and put a +1/+1 counter on this creature." Bot1 makes a tapped Powerstone at its end step on
+# turns 3 and 5, and both are untapped on turn 7, with three Islands: five mana, one short of six. The ability is refused and nothing
+# changes: the Enthusiast stays 2/5 and both Powerstones stay untapped.
+
+[Bot1 Deck]
+Geology Enthusiast
+Black Lotus
+Black Lotus
+Island
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Geology Enthusiast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Geology Enthusiast.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Geology Enthusiast.Power = 2
+Bot1.Battlefield.Geology Enthusiast.Toughness = 5
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Powerstone Token#1.Tapped = false
+Bot1.Battlefield.Powerstone Token#2.Tapped = false

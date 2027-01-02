@@ -1,0 +1,8 @@
+{
+  "name": "Loyal Retainers",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Advisor",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Return target legendary creature card from your graveyard to the battlefield. Activate only during your turn, before attackers are declared."
+}

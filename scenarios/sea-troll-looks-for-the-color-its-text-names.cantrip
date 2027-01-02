@@ -1,0 +1,44 @@
+# Sleight of Mind changes blue to red in Sea Troll's text (CR 612.2): after blue Zephyr Falcon blocked it, the ability is refused, and the
+# Troll dies in combat with it.
+
+[Bot1 Deck]
+Black Lotus
+Sea Troll
+Island
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Zephyr Falcon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea Troll.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Zephyr Falcon.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Sea Troll)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sea Troll > Bot2)
+Bot2.Block(Zephyr Falcon > Sea Troll)
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Sea Troll.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sea Troll = (absent)
+Bot2.Battlefield.Zephyr Falcon = (absent)

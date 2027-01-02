@@ -1,0 +1,50 @@
+# "Becomes a 3/3 Dinosaur artifact creature" replaces the creature types the Fountain has (CR 205.1b), and Dinosaur is a word (CR 612.1). The Fountain
+# is a Dinosaur when Artificial Evolution changes Dinosaur to Bear in its text; activated again, it is a Bear and nothing else.
+
+[Bot1 Deck]
+Fountain of Ichor
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Artificial Evolution
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fountain of Ichor.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fountain of Ichor.Activate(Ability: {3})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fountain of Ichor.Subtypes = Dinosaur
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Fountain of Ichor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Bear)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Fountain of Ichor.Activate(Ability: {3})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Fountain of Ichor.Subtypes = Bear
+Bot1.Battlefield.Fountain of Ichor.Types = Artifact; Creature
+Bot1.Battlefield.Fountain of Ichor.Power = 3

@@ -1,0 +1,44 @@
+# Sunset Revelry: on turn 2 Bot2 casts Lightning Bolt at Bot1 (20 -> 17), so Bot2 (20) has more life than Bot1 and Bot1 gains 4 (-> 21).
+# Bot2 holds 7 cards against Bot1's 6 as the spell resolves on turn 5, so Bot1 draws one. Neither side has a creature: no tokens.
+
+[Bot1 Deck]
+Plains
+Sunset Revelry
+Island x5
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x5
+Forest x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Sunset Revelry.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 7
+Bot2.Graveyard = Lightning Bolt

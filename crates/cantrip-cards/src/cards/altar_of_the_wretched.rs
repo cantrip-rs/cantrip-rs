@@ -20,35 +20,13 @@ fn sacrifice_to_draw_and_mill(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     Ok(())
 }
 
-/// The keywords the Bonemass has while an exiled card used to craft it has them.
-const SHARED: [Keyword; 12] = [
-    Keyword::Flying,
-    Keyword::FirstStrike,
-    Keyword::DoubleStrike,
-    Keyword::Deathtouch,
-    Keyword::Haste,
-    Keyword::Hexproof,
-    Keyword::Indestructible,
-    Keyword::Lifelink,
-    Keyword::Menace,
-    Keyword::Reach,
-    Keyword::Trample,
-    Keyword::Vigilance,
-];
-
 /// "This creature has flying as long as an exiled card used to craft it has flying. The same is true for first strike, double
 /// strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance." (CR
-/// 613.1f) Each of these the exiled cards have, as they are in exile, it has; protection with whatever it is from (CR
-/// 702.16a).
+/// 613.1f) Each of these the exiled cards have, as they are in exile, it has, and the variants of them; protection with whatever
+/// it is from (CR 702.16a).
 fn crafted_keywords(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     for card in craft::used_to_craft(q.state(), source) {
-        let c = q.chars(card);
-        for k in SHARED {
-            if c.keywords.has(k) {
-                chars.keywords = chars.keywords.with(k);
-            }
-        }
-        protection::gain_every_protection_of(q, card, chars);
+        protection::gain_its_keywords(q, card, chars);
     }
 }
 

@@ -1,0 +1,47 @@
+# Raze to the Ground destroys Smuggler's Copter, a mana value 2 artifact, and draws nothing (Oracle text: if its mana value was 1 or less, draw a card).
+[Bot1 Deck]
+Raze to the Ground
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Forest
+Forest
+Mountain x20
+[Bot2 Deck]
+Smuggler's Copter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Smuggler's Copter.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raze to the Ground.Cast(Bot2.Battlefield.Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Smuggler's Copter
+Bot1.Hand.Count = 5

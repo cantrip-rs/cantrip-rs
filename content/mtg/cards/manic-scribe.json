@@ -1,0 +1,8 @@
+{
+  "name": "Manic Scribe",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "When this creature enters, each opponent mills three cards.\nDelirium — At the beginning of each opponent's upkeep, if there are four or more card types among cards in your graveyard, that player mills three cards."
+}

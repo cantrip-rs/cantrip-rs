@@ -1,0 +1,28 @@
+# Goldhound is a creature, so its {T} ability waits until it has been controlled since the turn began (CR 302.6, the
+# ruling). It has first strike and menace, and is a Treasure artifact creature Dog. Later it is sacrificed for one blue.
+
+[Bot1 Deck]
+Goldhound
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goldhound.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Battlefield.Goldhound.Activate
+? Bot1.Battlefield.Goldhound.Keywords = FirstStrike; Menace
+? Bot1.Battlefield.Goldhound.Types = Artifact; Creature
+? Bot1.Battlefield.Goldhound.Subtypes = Dog; Treasure
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goldhound.Activate(Color: U)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Graveyard = Goldhound

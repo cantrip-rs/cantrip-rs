@@ -1,0 +1,52 @@
+# Splinter, the Mentor cast from the command zone attacks with menace: one Memnite can't block it. Put into the command
+# zone instead of Bot1's hand, it has left the battlefield all the same and makes a Mutagen token.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 4; maximum 20
+Bot2: hand 1; maximum 20
+
+[Bot1 Commander]
+Splinter, the Mentor
+
+[Bot1 Deck]
+Gleemox x3
+Unsummon
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Command.Splinter, the Mentor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Splinter, the Mentor)
+! Bot2.Block(Memnite > Splinter, the Mentor)
+[T3 Bot1.Main2]
+? Bot2.Life = 38
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Splinter, the Mentor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+? Bot1.Command = Splinter, the Mentor
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Mutagen Token
+
+[Expect]
+Turn = 3
+Bot1.Command = Splinter, the Mentor
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Mutagen Token

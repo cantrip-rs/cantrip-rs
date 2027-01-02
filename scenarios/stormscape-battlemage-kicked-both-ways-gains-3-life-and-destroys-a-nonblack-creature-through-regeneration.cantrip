@@ -1,0 +1,98 @@
+# Without white mana for the {W} kicker or without black mana for the {2}{B} one, seven mana don't pay for both. Both
+# paid, both abilities trigger (CR 702.33f). Black Knight is black and no target. Bot2 regenerates River Boa in
+# response, but that creature can't be regenerated and dies.
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Bot1 Deck]
+Stormscape Battlemage
+Gleemox x7
+Island x20
+
+[Bot2 Deck]
+Black Knight
+River Boa
+Gleemox x5
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Hand.River Boa.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Stormscape Battlemage.Cast(Kicked: 1)
+Bot1.Modes(Kicker {2}{B}: destroy target nonblack creature)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Stormscape Battlemage.Cast(Kicked: 1)
+Bot1.Modes(Kicker {2}{B}: destroy target nonblack creature)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Stormscape Battlemage.Cast(Kicked: 1)
+Bot1.Modes(Kicker {2}{B}: destroy target nonblack creature)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Target(Bot2.Battlefield.Black Knight)
+Bot1.Target(Bot2.Battlefield.River Boa)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.River Boa.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 7
+Bot1.Life = 23
+Bot2.Graveyard = River Boa
+Bot2.Battlefield.Black Knight.Power = 2

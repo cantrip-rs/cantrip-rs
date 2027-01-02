@@ -1,0 +1,40 @@
+# Betrayal on Bot2's Llanowar Elves: Bot2 taps the Elves for mana on turn 4 and Bot1 draws a card (6, then 7). Bot1 draws and plays an
+# Island on turn 5 (7). The Elves untapping on turn 6 draws nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Betrayal
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Betrayal.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 7
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Hand.Count = 7
+
+[Expect]
+Turn = 6

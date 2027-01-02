@@ -20,21 +20,40 @@ fn from_each_opponent_apply(view: &dyn LayerQuery, source: ObjectId, chars: &mut
     }
 }
 
+/// "Protection from everything" (CR 702.16j, layer 6) as a static ability's `StaticDef::apply`: it can't be blocked, enchanted,
+/// equipped or targeted, and damage to it is prevented; the core does each of those. Progenitus, Hexdrinker and Vexilus Praetor
+/// print it.
+pub fn from_everything_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.protection_everything = true;
+}
+
+/// Whether a static ability's `text` is the keyword itself: "Protection from Demons", and "Void Shields — Protection from mana value
+/// 3 or less" (Reaver Titan), whose flavor word means nothing (CR 207.2d). "This creature has protection from ..." is an ability that
+/// gives it, which a card off the battlefield doesn't have.
+fn is_printed_protection(text: &str) -> bool {
+    text.rsplit(" — ").next().is_some_and(|ability| ability.starts_with("Protection from"))
+}
+
 /// "This has protection as long as [a card in exile] has protection": every protection `card` has, whatever it is from (CR 702.16a),
 /// added to `chars` in layer 6. Protection from anything but colors is printed as a static ability, which no layer applies to a card
 /// that is not on the battlefield, so the printed ones are applied here. A new kind of protection in `Chars` is added here, once.
-/// Death-Mask Duplicant and Wretched Bonemass (Altar of the Wretched) print it.
+/// Death-Mask Duplicant prints it, and `gain_its_keywords` has it among others.
 pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &mut Chars) {
     let mut theirs = view.chars(card);
-    for printed in view.cards().get(view.text_of(card)).statics.iter().filter(|s| s.text.starts_with("Protection from")) {
+    for printed in view.cards().get(view.text_of(card)).statics.iter().filter(|s| is_printed_protection(s.text)) {
         (printed.apply)(view, card, &mut theirs);
     }
     chars.protection = ColorSet(chars.protection.0 | theirs.protection_colors().0);
     chars.protection_types = TypeSet(chars.protection_types.0 | theirs.protection_card_types().0);
-    chars.protection_subtypes = chars.protection_subtypes.union(theirs.protection_subtypes);
-    chars.protection_creatures_without = chars.protection_creatures_without.union(theirs.protection_creatures_without);
+    let rare = theirs.rare_protections();
+    chars.protect_rarely(|own| {
+        own.subtypes = own.subtypes.union(rare.subtypes);
+        own.creatures_without = own.creatures_without.union(rare.creatures_without);
+        own.creatures_of = own.creatures_of.union(rare.creatures_of);
+        own.mana_values = own.mana_values.union(rare.mana_values);
+    });
     chars.protection_players |= theirs.protection_players;
-    chars.protection_colorless |= theirs.protection_colorless;
+    chars.protection_color_counts = chars.protection_color_counts.union(theirs.protection_color_counts);
     chars.protection_colored_spells |= theirs.protection_colored_spells;
     chars.protection_spell_types = TypeSet(chars.protection_spell_types.0 | theirs.protection_spell_types.0);
     chars.protection_snow |= theirs.protection_snow;
@@ -42,9 +61,30 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_ring_bearers |= theirs.protection_ring_bearers;
     chars.protection_spells |= theirs.protection_spells;
     chars.protection_cast_this_turn |= theirs.protection_cast_this_turn;
-    chars.protection_multicolored |= theirs.protection_multicolored;
     chars.protection_everything |= theirs.protection_everything;
-    chars.protect_from_mana_values(theirs.protection_mana_values);
+}
+
+/// "This has flying as long as [a card in exile] has flying. The same is true for first strike, double strike, deathtouch, haste,
+/// hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance" (CR 613.1f): each of these `card` has, as it
+/// is in exile, added to `chars` in layer 6 - each with its variants (`keywords_they_have`), protection with whatever it is from (CR
+/// 702.16a). Wretched Bonemass (Altar of the Wretched) and Rayami, First of the Fallen print it.
+pub fn gain_its_keywords(view: &dyn LayerQuery, card: ObjectId, chars: &mut Chars) {
+    const SHARED: Keywords = Keywords::of(&[
+        Keyword::Flying,
+        Keyword::FirstStrike,
+        Keyword::DoubleStrike,
+        Keyword::Deathtouch,
+        Keyword::Haste,
+        Keyword::Hexproof,
+        Keyword::Indestructible,
+        Keyword::Lifelink,
+        Keyword::Menace,
+        Keyword::Reach,
+        Keyword::Trample,
+        Keyword::Vigilance,
+    ]);
+    crate::keywords_they_have::has_those_of(&view.chars(card), SHARED, chars);
+    gain_every_protection_of(view, card, chars);
 }
 
 /// "You have protection from the chosen card type" (CR 702.16a, 607.2d) as a `CardDef::player_protection` entry: the
@@ -101,11 +141,11 @@ pub const fn from_type<const TYPE: u8>(text: &'static str) -> StaticDef {
 
 /// "Protection from [creature type]" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`, `SUBTYPE` a `Subtype` as
 /// `u16` (`lands::sub`): it can't be the target of, enchanted or equipped by, blocked by, or dealt damage by a source that is
-/// that type (CR 702.16b-e, `Chars::protection_subtypes`). The type is a word of the permanent's own text (CR 612.2). Baneslayer
+/// that type (CR 702.16b-e, `RareProtections::subtypes`). The type is a word of the permanent's own text (CR 612.2). Baneslayer
 /// Angel (Demons, Dragons), Dragonstalker (Dragons) and Grave Bramble (Zombies) print it.
 pub fn from_subtype_apply<const SUBTYPE: u16>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     if let Some(word) = subtype_word(view, source, SUBTYPE) {
-        chars.protection_subtypes = chars.protection_subtypes.with(word);
+        chars.protect_rarely(|rare| rare.subtypes = rare.subtypes.with(word));
     }
 }
 
@@ -116,11 +156,11 @@ pub const fn from_subtype<const SUBTYPE: u16>(text: &'static str) -> StaticDef {
 
 /// "Protection from non-[creature type] creatures" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`, `SUBTYPE` a
 /// `Subtype` as `u16`: it can't be the target of, enchanted or equipped by, blocked by, or dealt damage by a creature that is not
-/// that type (CR 702.16b-e, `Chars::protection_creatures_without`). A source that is no creature is not covered, whatever its
+/// that type (CR 702.16b-e, `RareProtections::creatures_without`). A source that is no creature is not covered, whatever its
 /// types. The type is a word of the permanent's own text (CR 612.2). Harbinger of Spring prints it.
 pub fn from_creatures_without_apply<const SUBTYPE: u16>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     if let Some(word) = subtype_word(view, source, SUBTYPE) {
-        chars.protection_creatures_without = chars.protection_creatures_without.with(word);
+        chars.protect_rarely(|rare| rare.creatures_without = rare.creatures_without.with(word));
     }
 }
 
@@ -144,9 +184,9 @@ pub const fn from_each_color(text: &'static str) -> StaticDef {
 
 /// "Protection from multicolored" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: it can't be the target of,
 /// enchanted or equipped by, blocked by, or dealt damage by a source that is two or more colors (CR 105.2b, 702.16b-e,
-/// `Chars::protection_multicolored`). The phrase prints no color word (CR 612.2).
+/// `Chars::protection_color_counts`). The phrase prints no color word (CR 612.2).
 pub fn from_multicolored_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protection_multicolored = true;
+    chars.protection_color_counts = chars.protection_color_counts.union(ColorCounts::MULTICOLORED);
 }
 
 /// The permanent's own "protection from multicolored" (CR 702.16a): Soldier of the Pantheon and Spectrum Sentinel print it.
@@ -154,9 +194,20 @@ pub const fn from_multicolored(text: &'static str) -> StaticDef {
     static_ability(Layer::Ability, itself, from_multicolored_apply, text)
 }
 
+/// "Protection from monocolored" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: from every source that is exactly
+/// one color (CR 105.2a), whichever, as `from_multicolored_apply` is from those of two or more.
+pub fn from_monocolored_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.protection_color_counts = chars.protection_color_counts.union(ColorCounts::MONOCOLORED);
+}
+
+/// The permanent's own "protection from monocolored" (CR 702.16a): Guardian of the Guildpact prints it.
+pub const fn from_monocolored(text: &'static str) -> StaticDef {
+    static_ability(Layer::Ability, itself, from_monocolored_apply, text)
+}
+
 /// "Protection from mana value N or greater" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: it can't be the
 /// target of, enchanted or equipped by, blocked by, or dealt damage by a source whose mana value (CR 202.3) is `LEAST` or more
-/// (CR 702.16b-e, `Chars::protection_mana_values`). Mistmeadow Skulk prints it.
+/// (CR 702.16b-e, `RareProtections::mana_values`). Mistmeadow Skulk prints it.
 pub fn from_mana_value_at_least_apply<const LEAST: u32>(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.protect_from_mana_values(ManaValueSet::at_least(LEAST));
 }

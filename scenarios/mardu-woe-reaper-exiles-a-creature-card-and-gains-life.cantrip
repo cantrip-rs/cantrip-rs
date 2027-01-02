@@ -1,0 +1,43 @@
+# Mardu Woe-Reaper, {W}: Careful Study draws two Islands and discards Memnite and Ornithopter, both creature cards. The
+# Woe-Reaper enters and its trigger targets Memnite in Bot1's graveyard; Bot1 accepts, exiles it, and gains 1 life. Ornithopter
+# stays in the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Careful Study
+Memnite
+Ornithopter
+Mardu Woe-Reaper
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Hand.Mardu Woe-Reaper.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Mardu Woe-Reaper.Power = 2

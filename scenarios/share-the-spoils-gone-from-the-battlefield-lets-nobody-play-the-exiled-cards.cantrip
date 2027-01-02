@@ -1,0 +1,34 @@
+# Once Share the Spoils is destroyed, its exiled Memnite can no longer be cast.
+
+[Bot1 Deck]
+Black Lotus
+Share the Spoils
+Black Lotus
+Disenchant
+Island
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Share the Spoils.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Share the Spoils)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Memnite.Cast
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Exile = Island; Memnite

@@ -1,0 +1,54 @@
+# Rise from the Grave: "Put target creature card from a graveyard onto the battlefield under your control. That creature is a
+# black Zombie in addition to its other colors and types." Bot2's Entomb puts Grizzly Bears into Bot2's graveyard on turn 2.
+# On turn 3 Bot1 pays {4}{B} exactly (Black Lotus, Mox Jet, one Swamp) and takes the Bears: under Bot1, green and now black,
+# a Bear and a Zombie, and Bot2's graveyard keeps only Entomb.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Swamp
+Rise from the Grave
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Entomb
+Island x6
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot2.Search(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Rise from the Grave.Cast(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Colors = Black; Green
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Zombie
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Graveyard = Entomb
+Bot2.Battlefield = Swamp

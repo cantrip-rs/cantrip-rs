@@ -1,0 +1,50 @@
+# Vigor prevents combat damage too, whatever deals it: Bot1's Memnite attacks and two of Bot2's Memnites block it, dealing it 1
+# each at once. Both are prevented and it gets two +1/+1 counters, before state-based actions are checked (CR 615.5), so it
+# survives as a 3/3.
+
+[Bot1 Deck]
+Vigor
+Memnite
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vigor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite#1 > Memnite; Memnite#2 > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Memnite.Power = 3
+Bot2.Life = 20

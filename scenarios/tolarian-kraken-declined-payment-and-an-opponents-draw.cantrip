@@ -1,0 +1,41 @@
+# On turn 3 Bot1 draws and declines to pay {1}, with six Gleemoxen untapped: no creature is targeted. Bot2's draw on turn 4 sets nothing
+# off ("you draw").
+
+[Bot1 Deck]
+Gleemox x6
+Tolarian Kraken
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Tolarian Kraken.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Draw]
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T4 Bot2.Draw]
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Tapped = false

@@ -1,0 +1,37 @@
+# III, one of the four energy paid: Bot1 plays the one Island exiled, which is the turn's land play (CR 305.1), so the Island in hand can't be played.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vault 112: Sadistic Simulation
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Vault 112: Sadistic Simulation.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Choose(Island)
+Bot1.Accept
+! Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield = Omniscience; Island
+Bot1.Energy = 3
+Exile =

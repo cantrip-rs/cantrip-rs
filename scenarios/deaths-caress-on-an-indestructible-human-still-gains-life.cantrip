@@ -1,0 +1,50 @@
+# Death's Caress on Bot2's Black Knight, a Human 2/2. Bot2 answers with Withstand Death, so the Knight is indestructible and stays. Bot1
+# gains 2 life all the same: the life depends on the creature being a Human, not on its being destroyed (ruling of 2013-07-01).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Death's Caress
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Black Knight
+Withstand Death
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death's Caress.Cast(Bot2.Battlefield.Black Knight)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Withstand Death.Cast(Bot2.Battlefield.Black Knight)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Battlefield = Black Knight; Forest
+Bot1.Graveyard = Death's Caress; Black Lotus
+Stack.Count = 0

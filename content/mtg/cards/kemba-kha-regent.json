@@ -1,0 +1,8 @@
+{
+  "name": "Kemba, Kha Regent",
+  "manaCost": "{1}{W}{W}",
+  "type": "Legendary Creature — Cat Cleric",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, create a 2/2 white Cat creature token for each Equipment attached to Kemba."
+}

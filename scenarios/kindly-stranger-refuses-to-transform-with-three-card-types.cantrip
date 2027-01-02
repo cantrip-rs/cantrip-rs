@@ -1,0 +1,57 @@
+# Kindly Stranger's delirium activation needs four card types. Turn 1 Wheel of Fortune (paid with Black Lotus's red mana) discards
+# only Island, Plains, Island and Island after Black Lotus (artifact) and Wheel (sorcery) are in the graveyard: three types
+# (CR 602.5b, the restriction is checked on activation). On turn 7 the {2}{B} activation is refused and the Kindly Stranger
+# stays a 2/3 Human.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Wheel of Fortune
+Island
+Plains
+Island
+Island
+Kindly Stranger
+Island
+Island x5
+Island x20
+
+[Bot2 Deck]
+Memnite x7
+Ornithopter
+Memnite x40
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kindly Stranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Kindly Stranger.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Kindly Stranger.Power = 2
+Bot1.Battlefield.Kindly Stranger.Toughness = 3
+Bot2.Battlefield.Ornithopter.Toughness = 2

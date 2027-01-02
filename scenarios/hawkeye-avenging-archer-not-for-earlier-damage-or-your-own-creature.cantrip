@@ -1,0 +1,70 @@
+# Damage of an earlier turn doesn't count: Hawkeye hits Bot2's Grizzly Bears on turn 3, and Shock kills it on turn 4. Nor does a creature
+# of its own controller: on turn 5 Hawkeye kills Bot1's Memnite. No card is drawn. On turn 8 Hawkeye blocks a second Memnite, and combat
+# damage is damage too: a card.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Gleemox x5
+Hawkeye, Avenging Archer
+Shock
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Hawkeye, Avenging Archer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hawkeye, Avenging Archer.Activate(Grizzly Bears)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Hawkeye, Avenging Archer.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Shock
+? Stack.Count = 0
+[T8 Bot2.DeclareAttackers]
+? Bot1.Hand.Count = 3
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Hawkeye, Avenging Archer > Memnite)
+[T8 Bot2.Main2]
+
+[Expect]
+Turn = 8
+Bot1.Hand.Count = 4
+Bot1.Life = 20

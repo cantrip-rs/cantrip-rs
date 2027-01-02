@@ -1,0 +1,57 @@
+# Valiant Veteran (2/2, {1}{W}): "Other Soldiers you control get +1/+1." (CR 604.1, 613.4c) Turn 1 Bot1 casts Valiant Veteran and
+# Alaborn Trooper (2/3 Soldier) from Plains, Mox Pearl, Mox Jet, Mox Emerald and Mox Sapphire, with the pool empty afterwards.
+# The Trooper is 3/4; the Veteran is not its own "other" Soldier, so it stays 2/2. Bot2's Ageless Guardian (1/4 Soldier) is not
+# one of Bot1's Soldiers and stays 1/4.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Valiant Veteran
+Alaborn Trooper
+Plains
+Island x19
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Ageless Guardian
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Valiant Veteran.Cast
+Bot1.Hand.Alaborn Trooper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ageless Guardian.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Alaborn Trooper.Power = 3
+? Bot1.Battlefield.Alaborn Trooper.Toughness = 4
+? Bot1.Battlefield.Valiant Veteran.Power = 2
+? Bot1.Battlefield.Valiant Veteran.Toughness = 2
+? Bot2.Battlefield.Ageless Guardian.Power = 1
+? Bot2.Battlefield.Ageless Guardian.Toughness = 4
+
+[Expect]
+Turn = 3

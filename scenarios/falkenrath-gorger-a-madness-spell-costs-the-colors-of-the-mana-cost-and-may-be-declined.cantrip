@@ -1,0 +1,40 @@
+# Vampire Nighthawk's madness from Falkenrath Gorger costs {1}{B}{B}: with {R}{R}{R} it can't be cast and goes to the graveyard as the ability resolves.
+
+[Bot1 Deck]
+Gleemox x5
+Falkenrath Gorger
+Faithless Looting
+Vampire Nighthawk
+Grizzly Bears
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Falkenrath Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Vampire Nighthawk; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Cancel
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Vampire Nighthawk; Faithless Looting; Grizzly Bears

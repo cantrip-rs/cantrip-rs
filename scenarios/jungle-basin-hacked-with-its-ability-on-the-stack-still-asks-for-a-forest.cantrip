@@ -1,0 +1,38 @@
+# The ability on the stack exists independently of Jungle Basin (CR 113.7a): Magical Hack changing "Forest" to
+# "Mountain" in the land's text then doesn't change what the ability asks. The Mountain can't be returned, the Forest
+# is.
+
+[Bot1 Deck]
+Mountain
+Forest
+Jungle Basin
+Magical Hack
+Mox Sapphire
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Jungle Basin.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Jungle Basin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Choose(Mountain)
+Bot1.Choose(Forest)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Jungle Basin; Mountain; Mox Sapphire

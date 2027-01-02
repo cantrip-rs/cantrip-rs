@@ -1,0 +1,50 @@
+# Swarm of Rats's power is the number of Rats its controller has, itself among them (CR 604.3): 2 with one more Rat, the
+# opponent's Rat not counted. In the graveyard it is still counted: 1, the other Rat. Its toughness stays 1.
+
+[Bot1 Deck]
+Swarm of Rats
+Typhoid Rats
+Black Lotus
+Mox Jet
+Island x21
+
+[Bot2 Deck]
+Typhoid Rats
+Lightning Bolt
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Swarm of Rats.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swarm of Rats.Power = 1
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swarm of Rats.Power = 2
+? Bot1.Battlefield.Swarm of Rats.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Swarm of Rats.Power = 2
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Swarm of Rats)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Swarm of Rats.Power = 1
+Bot1.Graveyard.Swarm of Rats.Toughness = 1

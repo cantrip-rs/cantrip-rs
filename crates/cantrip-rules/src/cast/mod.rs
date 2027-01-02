@@ -13,7 +13,7 @@ use cantrip_state::{XCost, XCosted};
 use crate::{Cx, ops, R, static_rules, Stop};
 use crate::actions::stack_item;
 use crate::cast::announce::{
-    announce_cast_option, announce_hybrids_as, announce_life, announce_optional, announce_order, announce_reduction,
+    announce_any_number, announce_cast_option, announce_hybrids_as, announce_life, announce_optional, announce_order, announce_reduction,
     announce_symbol_life_as, announce_twobrids_for, announce_x, ask_optional, cast_modes, cast_options, choose_additional,
     choose_one_additional, least_x, most_x, multikick_most, on_announced, paid_options_now, share_within, spell_x_mana,
     x_bound, x_only_zero, x_spent_as_the_text_says,
@@ -21,17 +21,16 @@ use crate::cast::announce::{
 use crate::cast::as_cast::{back_face_of, cast_face, mutating_face_of, WithWords};
 use crate::cast::cost::{
     add_extra_totals, apply_cost_changes_before_least, at_least, cast_way_costs, cost_additions, cost_change_sources, cost_options,
-    granted_way_cost, kicker_total, lasting_changes, WayCosts, x_total,
+    CastDelta, granted_way_cost, kicker_total, lasting_changes, PermissionChange, WayCosts, x_total,
 };
 use crate::cast::payable::{pay_with, pay_with_grantors};
 use crate::cast::ways::{
-    By, cost_label, could_cast_face_down_during_resolution, could_cast_transformed_during_resolution, pays_its_own_costs,
+    By, cost_labels, could_cast_face_down_during_resolution, could_cast_transformed_during_resolution, pays_its_own_costs,
     resolution_ways,
 };
 use crate::pay::executor::{Bill, commit, Deferred, Paid, pay_scheduled_costs, PaymentScope};
-use crate::mana::spending::Spending;
 use crate::pay::mana::{
-    any_type_part, has_mana_cost_spend_rules, Helpers, mana_cost_spending, pay_mana_used, Paying, payment_now, generic_payable,
+    any_type_part, has_mana_cost_spend_rules, Helpers, mana_cost_spending, pay_mana_used, Paying, generic_payable, spending,
 };
 use crate::pay::offer::{
     can_pay_other, can_pay_other_known, Judged, life_payable_fed, mana_feed, takes_a_permanent,
@@ -48,7 +47,7 @@ use crate::permissions::{
 };
 use crate::resolve::announced_x;
 use crate::targets::{
-    announce_divided, choose_slots, mode_specs, optional_cost_paid, set_item_targets, targets_with_way,
+    announce_divided, choose_slots, choose_slots_after, mode_specs, optional_cost_paid, set_item_targets, targets_with_way,
 };
 
 /// "The next spell you cast this turn can't be countered" (CR 611.2c, 601.2, 701.5a): each such effect of `player` marks
@@ -57,11 +56,11 @@ use crate::targets::{
 /// (CR 601.2f), and they end with the cast (Don & Raph, Hard Science). So is each alternative cost a resolved spell or ability
 /// gave the next spell (`EffectKind::SpellAlternative`) this spell is one of, offered to it while it was cast (World War Hulk). So is
 /// each permission to cast the next spell of a type as though it had flash (`EffectKind::NextSpellAsThoughFlash`), whether or not
-/// the cast needed it (Progenitor's Icon).
+/// the cast needed it (Progenitor's Icon, Scout's Warning).
 pub(crate) fn apply_next_spell_effects(cx: &mut Cx, player: PlayerId, spell: ObjectId) {
     let uncounterable = |e: &cantrip_state::ContinuousEffect| e.kind == EffectKind::NextSpellCantBeCountered && e.controller == player;
     let used_up = |e: &cantrip_state::ContinuousEffect| match e.kind {
-        EffectKind::NextSpellAsThoughFlash(subtype) => e.controller == player && cx.chars(spell).has_subtype(subtype),
+        EffectKind::NextSpellAsThoughFlash(spells) => e.controller == player && static_rules::FlashSpells::NextOf(spells).has(&cx.chars(spell)),
         EffectKind::SpellCostChange { card, index, player: whose, .. } => {
             whose == player && cx.card(card).lasting_cost_changes[index as usize].next.is_some_and(|next| next(&*cx, spell))
         }
@@ -200,13 +199,14 @@ pub(crate) fn cast(
     by: CastBy,
     resolving: bool,
 ) -> R<()> {
-    let CastTerms { instead, any_type, any_color, colorless_as_any_color, exile_instead, flashback, harmonize, life, discard: _, energy: _, waterbend: bent, more, reduced, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
+    let CastTerms { instead, any_type, any_color, colorless_as_any_color: _, snow_as_any_color: _, exile_instead, flashback, harmonize, life, discard: _, energy: _, waterbend: bent, more, reduced, cost_change, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
     // An {X} the cost paid instead defines (`ManaCost::x_defined`, CR 107.3c: Hama, the Bloodbender's "where X is its mana
     // value"), or the alternative cost another object gives does (Kentaro, the Smiling Cat's), is announced by no one: the cast
     // pays the generic mana it comes to, and the total contains {X} (below).
     let instead_x = instead.is_some_and(|c| c.x_defined) || by.defines_x();
     let instead = instead.map(ManaCost::comes_to);
     let any = AnyMana::of(any_type, any_color);
+    let any_color_from = static_rules::AnyColorFrom::of(&terms);
     // CR 406.3a: a card exiled face down is turned face up just before it is announced.
     ops::turn_up_to_play(cx, card);
     let printed = cx.s().obj(card).card;
@@ -231,7 +231,7 @@ pub(crate) fn cast(
     // The card's own id where it is cast as itself; a face's is looked up.
     let face = if std::ptr::eq(def, whole) { printed } else { cx.card_id(def) };
     // Whether its target was announced with the action, judged in the position it was offered in.
-    let with_the_cast = targets_with_way(cx, printed, def, way);
+    let with_the_cast = targets_with_way(cx, player, printed, def, way);
     // The cost of the way it is cast by and what every cast by it owes besides (CR 601.2b-f, 118.8, 118.9), as the menu row
     // reckons them (`cast_way_costs`): what is paid rather than the mana cost, and the life paid with it.
     let Some(WayCosts { instead, life, cost: way_cost, extra: owed }) =
@@ -324,13 +324,12 @@ pub(crate) fn cast(
         o.controller = player;
         o.cast_from = Some(from);
     });
-    cx.g.casting = Some(crate::Casting { player, spell, colorless_as_any_color });
+    cx.g.casting = Some(crate::Casting { player, spell, any_color_from });
     let changes = cx.g.cast_changes.get_mut();
     changes.clear();
-    // What the permission it is cast by takes off the total (CR 601.2f): one of the spell's cost changes from here on.
-    if reduced > 0 {
-        changes.push((spell, CostDelta::less(reduced)));
-    }
+    // What the permission it is cast by does to the total (CR 601.2f): the spell's cost changes from here on.
+    let by_permission = PermissionChange { less: reduced, rule: cost_change };
+    changes.extend(by_permission.each().map(|change| (spell, change)));
     cx.g.cast_for.set(Some(crate::CastFor { spell, kind, cost: way_cost.mana, had_flashback }));
     // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8), and its X bounded where that one is.
     let flash_owed = flash_needed && other_flash.is_empty();
@@ -463,6 +462,8 @@ pub(crate) fn cast(
     // Each instance paid, once, with how many times its cost was: a cost that may be paid any number of times (CR 702.56a)
     // is paid separately for each instance, which triggers on its own payments (CR 702.56b, `Event::PaidRepeatedly`).
     let mut paid_instances: Vec<(AbilityRef, ObjectId, u32)> = Vec::new();
+    // The {X}s of those payments: a cost equal to the spell's mana cost has the X announced for the spell (CR 107.3a, 107.3i).
+    let mut options_x: u32 = 0;
     for (option_index, (ability, giver, optional)) in cast_options(cx, spell).into_iter().enumerate() {
         let times = announce_cast_option(cx, player, spell, ability.card, &optional)?;
         // What each payment pays besides mana is scheduled with the other costs; a cost paid any number of times is mana
@@ -472,7 +473,9 @@ pub(crate) fn cast(
         }
         if times > 0 {
             // Each payment every symbol (`ManaCost::times`); one past what a count holds is taken back, never cheaper.
-            cost.mana = cost.mana.plus(&optional.cost.mana.times(times).ok_or(Stop::Cancel)?);
+            let payments = optional.cost.mana.times(times).ok_or(Stop::Cancel)?;
+            options_x += u32::from(payments.x);
+            cost.mana = cost.mana.plus(&payments);
             paid_instances.push((ability, giver, times));
         }
     }
@@ -482,6 +485,19 @@ pub(crate) fn cast(
     // life owed already is not asked about (CR 118.3, 119.4).
     let mut options_added: Vec<(CostOrigin, Cost, Option<Asker>)> = Vec::new();
     for (asker, worded, option) in cost_options(cx, &cost_change_sources(cx), cx, player, spell) {
+        // "You may pay any amount of mana": how much is announced as a number (CR 601.2b) and is in the total cost; what the
+        // payment does for the spell is a replacement effect about it, with that number (`CostOption::any_number`).
+        if let Some(index) = option.any_number {
+            let times = announce_any_number(cx, player, spell, option.cost.mana)?;
+            if times > 0 {
+                cost.mana = cost.mana.plus(&option.cost.mana.times(times).ok_or(Stop::Cancel)?);
+                let timestamp = cx.st().timestamp();
+                let kind = EffectKind::Replacement { card: worded, index, to: Target::None, into: Target::None, value: times };
+                cx.st().effect_push(ContinuousEffect { source: asker.source, controller: player, timestamp, affected: spell, kind, duration: Duration::Indefinite, words: Words::NONE });
+                cx.state_changed();
+            }
+            continue;
+        }
         let owed = option.cost.try_plus_life(cost.life() + extra.life() + u32::from(life));
         if !owed.is_some_and(|owed| can_pay_other(cx, spell, player, &owed)) || !ask_optional(cx, player, spell, worded, cx.card(worded).labels.len(), true)? {
             continue;
@@ -489,7 +505,7 @@ pub(crate) fn cast(
         extra = add_extra_totals(extra, option.cost).ok_or(Stop::Cancel)?;
         cost.mana = cost.mana.plus(&option.cost.mana);
         options_added.push((CostOrigin::Imposed(asker.source), option.cost, Some(asker)));
-        cx.g.cast_changes.get_mut().push((spell, option.change));
+        cx.g.cast_changes.get_mut().push((spell, CastDelta::Of(option.change)));
     }
 
     // CR 601.2b: what the parts that take something off the total take is chosen as their costs are, before X and any target
@@ -501,7 +517,7 @@ pub(crate) fn cast(
         || modes_after_costs
         || def.cost_of_targets.is_some()
         || !splice::onto(cx, player, spell, announced_costs(&cost, &extra_parts, &options_paid)).is_empty();
-    let targeted = !specs.is_empty() && (!cost_change_sources(cx).is_empty() || def.changes_its_cost() || lasting_changes(cx));
+    let targeted = !specs.is_empty() && (!cost_change_sources(cx).is_empty() || def.changes_its_cost() || cost_change.is_some() || lasting_changes(cx));
     let mut lessened: Vec<Lessened> = Vec::new();
     {
         let way_cost = cost;
@@ -526,7 +542,7 @@ pub(crate) fn cast(
     // others wherever the total is worked out from here on, as it is announced and as it is determined (CR 601.2f).
     let off_mana = lessened.iter().fold(ManaCost::ZERO, |sum, l| sum.plus(&l.off_mana(cx, player, spell)));
     if !off_mana.is_zero() {
-        cx.g.cast_changes.get_mut().push((spell, CostDelta::less_mana(off_mana)));
+        cx.g.cast_changes.get_mut().push((spell, CastDelta::Of(CostDelta::less_mana(off_mana))));
     }
     // The permanent such a part taps for the cost (harmonize's creature), which makes no mana for it (CR 601.2h): one at most, as
     // harmonize taps up to one (CR 702.180a).
@@ -578,7 +594,9 @@ pub(crate) fn cast(
     let mut kicks: u32 = 0;
     for kicker in [def.kicker.map(Some), Some(None)].into_iter().flatten() {
         // The {X}s announced: a kicker's with the rest, one X between them (CR 107.3), once it is kicked.
-        let x_symbols = u32::from(x_symbols) + if kicked_by_x { 0 } else { def.kicker.map_or(0, |k| u32::from(k.cost.x)) * kicks };
+        // So are those of the optional costs paid, where the spell announces X at all, for mana or not (a Shoal's card of mana value
+        // X, CR 107.3a): otherwise it is 0 (CR 107.3b).
+        let x_symbols = u32::from(x_symbols) + if x_too { options_x } else { 0 } + if kicked_by_x { 0 } else { def.kicker.map_or(0, |k| u32::from(k.cost.x)) * kicks };
         if kicker.is_none() && !x_too && (kicked_by_x || x_symbols == 0) {
             continue;
         }
@@ -855,16 +873,14 @@ pub(crate) fn cast(
         for spliced in spliced {
             let specs = cx.card(spliced).spell.map_or(&[][..], |s| s.targets);
             if !specs.is_empty() {
-                let (chosen, chosen_of) = choose_slots(cx, player, spell, None, specs, counted, optional_cost_paid(&item), announced_x(&item), None)?;
-                of.extend(chosen_of.iter().map(|&s| next + s));
+                let (chosen, chosen_of) = choose_slots_after(cx, player, spell, None, specs, counted, optional_cost_paid(&item), announced_x(&item), None, &[], next)?;
+                of.extend(chosen_of);
                 all.extend(chosen);
+                set_item_targets(cx, &all, &of);
             }
             next += specs.len() as u8;
         }
-        if all.len() != targets.len() {
-            targets = all;
-            set_item_targets(cx, &targets, &of);
-        }
+        targets = all;
     }
 
     // CR 601.2c: each target becomes the target of this spell's own stack item now, and what triggers on that triggers at this
@@ -873,7 +889,7 @@ pub(crate) fn cast(
     if !targets.is_empty()
         && let Some(&item) = cx.s().stack.iter().rfind(|i| i.kind == StackKind::Spell && i.object == spell)
     {
-        ops::became_targets(cx, targets.iter().copied(), &item);
+        ops::announced_targets(cx, targets.iter().copied(), &item);
     }
 
     // CR 601.6: the proposal (CR 601.2a-d) is complete; a spell with qualities a static ability forbids now (its X announced,
@@ -895,7 +911,7 @@ pub(crate) fn cast(
     // And so is one cast for a cost that is its mana cost, which the X announced for it leaves without the quality that gave it that
     // cost (CR 601.4, 202.3e: Henzie "Toolbox" Torre's "each creature spell you cast with mana value 4 or greater has blitz").
     if let Some((paid, instance)) = by.paid_by.filter(|_| x_symbols > 0)
-        && named_alternative(&*cx, cx.cards(), paid).is_some_and(|a| matches!(a.what.cost, InsteadOfManaCost::ItsManaCost))
+        && named_alternative(&*cx, cx.cards(), paid).is_some_and(|a| matches!(a.what.cost, InsteadOfManaCost::ItsManaCost(_)))
         && still_gives_alternative(cx, paid, AbilityInstance::new(paid.ability, instance).acquisition, player, spell).is_none()
     {
         return Err(Stop::Cancel);
@@ -1031,7 +1047,7 @@ pub(crate) fn cast(
         // A permanent's (or an emblem's) permission to cast cards in exile is a static ability (CR 604.1): what it lets be spent
         // is asked again as the mana is (`spend_any_now`). The card's own (CR 113.6e) is the spell's, and an effect's lasts.
         // Its controller is kept with it: usually the caster, but not where it lets each player cast (Ian Malcolm, Chaotician).
-        any_by: by.by.filter(|g| any != AnyMana::No && g.object != card && g.ability.as_exile_cast().is_some())
+        any_by: by.by.filter(|g| (any != AnyMana::No || any_color_from != Default::default()) && g.object != card && g.ability.as_exile_cast().is_some())
             .map(|g| (g, named_exile_cast(&*cx, cx.cards(), g).map_or(player, |c| c.controller))),
         // Less the symbols announced to be paid with life, where some were (`announce_symbol_life`).
         mana_cost: if mana_cost_any == AnyMana::No {
@@ -1101,13 +1117,16 @@ pub(crate) fn cast(
         restrictions = mana_effects_with(restrictions, a.restrictions, 1);
     }
     // CR 106.6: a creature spell paid for with mana that gives it haste gains haste until end of turn, and so has the
-    // permanent it becomes (CR 400.7a; Arena of Glory's ruling: "each of those spells (and resulting creatures)"); a spell
-    // paid for with mana that makes it uncounterable can't be countered.
-    if restrictions & MANA_GIVES_HASTE != 0 && cx.chars(spell).is(CardType::Creature) {
-        let timestamp = cx.st().timestamp();
-        let kind = EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste]));
-        cx.st().effect_push(ContinuousEffect { source: spell, controller: player, timestamp, affected: spell, kind, duration: Duration::EndOfTurn, words: Words::NONE });
-        cx.state_changed();
+    // permanent it becomes (CR 400.7a; Arena of Glory's ruling: "each of those spells (and resulting creatures)"), or for good where
+    // the mana names no duration (CR 611.2a; Hall of the Bandit Lord's ruling); a spell paid for with mana that makes it
+    // uncounterable can't be countered.
+    for (gives, duration) in [(MANA_GIVES_HASTE, Duration::EndOfTurn), (MANA_GIVES_LASTING_HASTE, Duration::Indefinite)] {
+        if restrictions & gives != 0 && cx.chars(spell).is(CardType::Creature) {
+            let timestamp = cx.st().timestamp();
+            let kind = EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste]));
+            cx.st().effect_push(ContinuousEffect { source: spell, controller: player, timestamp, affected: spell, kind, duration, words: Words::NONE });
+            cx.state_changed();
+        }
     }
     // One paid for with mana that gives it riot gains an instance of riot for each (CR 702.136b), for as long as it is a spell and the
     // permanent it becomes (CR 400.7a), so it is judged with it as it enters (CR 614.12; Domri, Chaos Bringer).
@@ -1244,7 +1263,7 @@ fn assist(cx: &mut Cx, caster: PlayerId, spell: ObjectId, total: ManaCost, payin
     assist_window(cx, caster, spell, total, AssistStep::CasterActivates, paying)?;
     // Any amount of the generic mana, as much as their pool could pay of it (any mana, restricted mana that may pay for this
     // spell, CR 106.6): announced, then paid from the pool.
-    let most = total.generic.min(generic_payable(cx, helper, &Spending::of(payment_now(cx, helper, spell, paying))));
+    let most = total.generic.min(generic_payable(cx, helper, &spending(cx, helper, spell, paying, AnyMana::No, static_rules::AS_ITSELF)));
     let mut n: u32 = 0;
     if most > 0 {
         loop {
@@ -1466,7 +1485,7 @@ fn cast_during_resolution_inner(cx: &mut Cx, card: ObjectId, terms: CastTerms) -
                 let ask = RequestKind::ChooseModes {
                     source: card,
                     eligible: (0..choices.len() as u8).collect(),
-                    modes: choices.iter().map(|w| cost_label(cx, card, player, w)).collect(),
+                    modes: cost_labels(cx, card, player, &choices),
                     count: 1,
                     at_most: 0,
                     affordable: Vec::new(),

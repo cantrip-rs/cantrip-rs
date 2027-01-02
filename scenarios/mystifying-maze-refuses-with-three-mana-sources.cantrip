@@ -1,0 +1,39 @@
+# Mystifying Maze's {4} (CR 118.3): Bot1 has only three mana sources (Pearl, Sapphire and Jet, all tapped for mana), so the {4} cost cannot
+# be paid and the activation is refused. Bot2's attacking Memnite is unblocked and deals 1 to Bot1.
+
+[Bot1 Deck]
+Mystifying Maze
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mystifying Maze.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Mystifying Maze.Activate(Ability: #2; Bot2.Battlefield.Memnite; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Tapped = true

@@ -1,0 +1,79 @@
+# Each tap for {U} adds a time counter; Vorel doubles them, 2 to 4 and 6 to 12. Untapped by Twiddle on turn 7 with
+# exactly twelve, the last ability is refused until Bot1 controls a Time Lord, The Ninth Doctor. Then the Clocktower is
+# exiled as a cost, and Bot1 shuffles its graveyard and hand into its library and draws seven cards (CR 701.24).
+
+[Variant]
+Bot1: hand 11; maximum 11
+
+[Bot1 Deck]
+Trenzalore Clocktower
+Vorel of the Hull Clade
+Twiddle
+The Ninth Doctor
+Gleemox x7
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Trenzalore Clocktower.Play
+Bot1.Battlefield.Trenzalore Clocktower.Activate
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Trenzalore Clocktower.Counters.Time = 1
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Vorel of the Hull Clade.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Trenzalore Clocktower.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Vorel of the Hull Clade.Activate(Bot1.Battlefield.Trenzalore Clocktower)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trenzalore Clocktower.Counters.Time = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Trenzalore Clocktower.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Trenzalore Clocktower.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Vorel of the Hull Clade.Activate(Bot1.Battlefield.Trenzalore Clocktower)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trenzalore Clocktower.Counters.Time = 12
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Trenzalore Clocktower)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+! Bot1.Battlefield.Trenzalore Clocktower.Activate(Ability: Shuffle)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.The Ninth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot1.Graveyard = Twiddle
+Bot1.Battlefield.Trenzalore Clocktower.Activate(Ability: Shuffle)
+? Exile = Trenzalore Clocktower
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Hand.Count = 7
+Bot1.Graveyard.Count = 0
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

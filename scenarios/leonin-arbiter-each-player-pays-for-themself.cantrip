@@ -1,0 +1,51 @@
+# Bot2 pays {2} on turn 2: "that player" ignores the effect, so Bot1's Evolving Wilds, sacrificed the same turn, finds nothing and Bot1 shuffles. On turn 3
+# Bot1, the Arbiter's controller, pays for themself ("any player") and the second Wilds finds a Forest.
+
+[Bot1 Deck]
+Gleemox x2
+Leonin Arbiter
+Evolving Wilds x2
+Forest x20
+
+[Bot2 Deck]
+Gleemox x2
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Leonin Arbiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Leonin Arbiter.Activate
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Pass
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search
+? Bot1.Searches = 0
+? Bot1.Shuffles = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Leonin Arbiter.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+? Bot1.Mana =
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+
+[Expect]
+Turn = 3
+Bot1.Searches = 1
+Bot1.Shuffles = 2
+Bot1.Battlefield.Forest.Tapped = true

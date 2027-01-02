@@ -1,0 +1,65 @@
+# Ribbons of Night: "deals 4 damage to target creature and you gain 4 life." Bot2's Crested Sunmare is a 5/5: Bot2 casts it on turn 2 with
+# Black Lotus (white). Bot1 pays {4}{B} with five Moxes and targets it: 4 damage does not kill a 5-toughness creature (it has 4 damage
+# marked), and Bot1 gains 4 (20 to 24). A 5-damage effect would kill it, so the Sunmare's survival tells the amounts apart.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Ribbons of Night
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Crested Sunmare
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Crested Sunmare.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Ribbons of Night.Cast(Bot2.Battlefield.Crested Sunmare)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot2.Battlefield.Crested Sunmare.Damage = 4
+Bot1.Graveyard = Ribbons of Night

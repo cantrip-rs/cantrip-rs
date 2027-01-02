@@ -1,0 +1,59 @@
+# Tivash, Gloom Summoner: lifelink, then "At the beginning of your end step, if you gained life this turn, you may pay X life, where X
+# is the amount of life you gained this turn. If you do, create an X/X black Demon creature token with flying." (CR 603.2, 118.12a, 608.2d).
+# Tivash is cast on turn 1 for {4}{B}: Black Lotus (three black) plus both Moxen. On turn 3 it attacks Bot2 and gains 4 (Bot1 20 -> 24, Bot2 20 -> 16).
+# The end-step trigger asks for 4 life, the amount gained: Bot1 pays it (24 -> 20) and gets a 4/4 black Demon with flying.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Tivash, Gloom Summoner
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tivash, Gloom Summoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Tivash, Gloom Summoner > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 16
+Bot1.Battlefield.Demon Token.Power = 4
+Bot1.Battlefield.Demon Token.Toughness = 4
+Bot1.Battlefield.Demon Token.Colors = Black
+Bot1.Battlefield.Demon Token.Keywords = Flying

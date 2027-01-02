@@ -1,0 +1,51 @@
+# Bot1's party is Soul Warden, a Cleric, and Squad Commander itself, a Warrior; the second Cleric adds nothing and
+# Bot2's Prodigal Sorcerer isn't Bot1's (CR 700.8a). Two 1/1 white Kor Warriors; with no full party nothing triggers at
+# combat.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus x3
+Soul Warden x2
+Squad Commander
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Soul Warden.Cast
+Bot1.Hand.Soul Warden.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Squad Commander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Kor Warrior Token#2.Power = 1
+Bot1.Battlefield.Kor Warrior Token#2.Toughness = 1
+Bot1.Battlefield.Kor Warrior Token#2.Colors = White
+Bot1.Battlefield.Kor Warrior Token#2.Subtypes = Kor; Warrior
+Bot1.Battlefield.Kor Warrior Token#3 = (absent)

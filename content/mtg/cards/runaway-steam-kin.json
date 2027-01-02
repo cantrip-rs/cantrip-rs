@@ -1,0 +1,8 @@
+{
+  "name": "Runaway Steam-Kin",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Elemental",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever you cast a red spell, if this creature has fewer than three +1/+1 counters on it, put a +1/+1 counter on this creature.\nRemove three +1/+1 counters from this creature: Add {R}{R}{R}."
+}

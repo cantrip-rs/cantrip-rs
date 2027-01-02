@@ -1,0 +1,45 @@
+# Fungal Rebirth ({2}{G} instant): only a permanent card in YOUR graveyard is a target. Bot2's own Memnite, in Bot2's graveyard after Bot2's
+# Lightning Bolt kills it, is refused, and Bot1 has no creature in its own graveyard to choose instead, so nothing is cast or created.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Fungal Rebirth
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Fungal Rebirth.Cast(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Mox Pearl; Mox Sapphire
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 2
+Bot2.Life = 20

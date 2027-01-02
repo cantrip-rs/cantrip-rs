@@ -1,0 +1,66 @@
+# Lena: with a Memnite, a Hill Giant and two Saproling tokens (and Bot2's Memnite), her enters trigger counts the Memnite,
+# the Giant and herself: three Soldiers. Sacrificed (power 3), she makes the creatures with power less than 3 indestructible:
+# not the Hill Giant, and not Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Lena, Selfless Champion
+Hill Giant
+Saproling Migration
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Saproling Migration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Lena, Selfless Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Lena, Selfless Champion.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Memnite; Saproling Token; Saproling Token; Soldier Token; Soldier Token; Soldier Token
+Bot1.Battlefield.Memnite.Keywords = Indestructible
+Bot1.Battlefield.Saproling Token#1.Keywords = Indestructible
+Bot1.Battlefield.Soldier Token#3.Keywords = Indestructible
+Bot1.Battlefield.Hill Giant.Keywords = (absent)
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Soldier Token#1.Colors = White

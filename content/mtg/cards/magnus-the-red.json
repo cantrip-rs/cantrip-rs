@@ -1,0 +1,11 @@
+{
+  "name": "Magnus the Red",
+  "manaCost": "{3}{U}{R}",
+  "type": "Legendary Creature — Demon Primarch",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nUnearthly Power — Instant and sorcery spells you cast cost {1} less to cast for each creature token you control.\nBlade of Magnus — Whenever Magnus the Red deals combat damage to a player, create a 3/3 red Spawn creature token.",
+  "keywords": [
+    "Flying"
+  ]
+}

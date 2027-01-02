@@ -1,0 +1,50 @@
+# Archangel of Strife in a game of three: Bot2 concedes as it is asked for war or peace. Nothing has entered yet (CR 614.12a), so the choices
+# are made again without Bot2 (CR 800.4a): Bot1 chooses peace this time, Bot3 war, and nobody has a choice of Bot2's.
+
+[Variant]
+Bot1: hand 8; maximum 20
+Bot3: hand 1; maximum 20
+
+[Bot1 Deck]
+Gleemox x7
+Archangel of Strife
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Memnite
+Island x30
+
+[Actions]
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Archangel of Strife.Cast
+Bot1.Modes(War)
+Bot2.Concede
+Bot1.Modes(Peace)
+Bot3.Modes(War)
+
+[Expect]
+Turn = 4
+Bot2.Status = Lost
+Bot1.Battlefield.Archangel of Strife.ChosenBy.Bot1 = Peace
+Bot1.Battlefield.Archangel of Strife.ChosenBy.Bot3 = War
+Bot1.Battlefield.Archangel of Strife.Toughness = 9
+Bot3.Battlefield.Memnite.Power = 4

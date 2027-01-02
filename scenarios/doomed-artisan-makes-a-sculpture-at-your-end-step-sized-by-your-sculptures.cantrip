@@ -1,0 +1,44 @@
+# Doomed Artisan (CR 111.1): at the beginning of Bot1's end step it makes a colorless Sculpture artifact creature token. Its power and
+# toughness are each the number of Sculptures Bot1 controls: 1/1 after the turn 1 end step, and 2/2 each after the turn 3 end step.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Doomed Artisan
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Doomed Artisan.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sculpture Token.Power = 1
+? Bot1.Battlefield.Sculpture Token.Toughness = 1
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sculpture Token#1.Power = 2
+? Bot1.Battlefield.Sculpture Token#1.Toughness = 2
+? Bot1.Battlefield.Sculpture Token#2.Power = 2
+? Bot1.Battlefield.Sculpture Token#2.Toughness = 2

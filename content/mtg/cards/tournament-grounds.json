@@ -1,0 +1,5 @@
+{
+  "name": "Tournament Grounds",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Add {R}, {W}, or {B}. Spend this mana only to cast a Knight or Equipment spell."
+}

@@ -1,0 +1,37 @@
+# Polygoyf (*/1+*, trample, myriad): Black Lotus is the only card in a graveyard, an artifact, so Polygoyf is 1/2 and tramples in for 1 on turn 3.
+# In a two-player game there is no opponent other than the defending player, so myriad makes no token and Bot2 takes 1 (20 to 19).
+[Bot1 Deck]
+Polygoyf
+Black Lotus
+Forest x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Polygoyf.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Polygoyf.Power = 1
+? Bot1.Battlefield.Polygoyf.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Polygoyf > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Forest; Polygoyf

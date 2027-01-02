@@ -1,0 +1,23 @@
+# First strike and vigilance are chosen: Greymond has those and no lifelink.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Greymond, Avacyn's Stalwart
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Greymond, Avacyn's Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(First strike and vigilance)
+
+[Expect]
+Bot1.Battlefield.Greymond, Avacyn's Stalwart.Keywords = FirstStrike; Vigilance

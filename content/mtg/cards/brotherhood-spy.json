@@ -1,0 +1,8 @@
+{
+  "name": "Brotherhood Spy",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Assassin",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, if you control a legendary Assassin, this creature gets +1/+0 until end of turn and can't be blocked this turn."
+}

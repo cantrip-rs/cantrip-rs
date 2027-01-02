@@ -1,0 +1,43 @@
+# CR 608.2h: Gomazoa dies to Lightning Bolt with its ability on the stack. Grizzly Bears, which it was blocking, goes to its owner's
+# library all the same, and Gomazoa's owner shuffles too.
+
+[Bot1 Deck]
+Black Lotus
+Gomazoa
+Island x5
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mox Ruby
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gomazoa.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Gomazoa > Grizzly Bears)
+Bot2.Pass
+Bot1.Battlefield.Gomazoa.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Gomazoa)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Gomazoa; Black Lotus
+Bot2.Battlefield = Mox Ruby
+Bot2.Library.Count = 12
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1

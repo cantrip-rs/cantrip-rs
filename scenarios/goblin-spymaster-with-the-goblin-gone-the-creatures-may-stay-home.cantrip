@@ -1,0 +1,32 @@
+# Goblin Spymaster: the requirement is the Goblin token's, so once Bot1's Lightning Bolt has destroyed the token (CR 113.6)
+# Bot2's Memnite need not attack on turn 4. Bot2 then gets another Goblin at that turn's end step.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Spymaster
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Spymaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Goblin Token)
+[T4 Bot2.Main2]
+? Bot2.Battlefield = Memnite
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield = Goblin Token; Memnite

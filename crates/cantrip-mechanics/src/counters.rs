@@ -1,6 +1,6 @@
 //! Putting counters on a creature its controller chooses as an effect resolves, and counting those on a permanent.
 
-use crate::{choose, select};
+use crate::{choose, select, targets};
 use cantrip_api::*;
 
 /// "Put a [kind] counter on each of [up to] N target creatures" (CR 122.1, 601.2c, 608.2b), `KIND` being `CounterKind::X as usize`: one on
@@ -33,7 +33,8 @@ pub fn on_this<const KIND: usize>(q: &dyn Query, asker: &Asker) -> u32 {
 }
 
 /// "Remove all [kind] counters from this [permanent]" as a cost (CR 118.3, 122.1), `KIND` being `CounterKind::X as usize`: every one there is,
-/// with no number to announce; with none on it the cost removes none, and is paid. `words` says it with the kind. How many were removed is
+/// with no number to announce; with none on it the cost removes none, and is paid. Its part's number is
+/// 0, as no counter has to be there, or be one that can be removed, for it to be paid. `words` says it with the kind. How many were removed is
 /// `on_this` as the ability's `counted_by`. Essence Bottle (elixir) and Sage of Hours (+1/+1) print it.
 pub const fn remove_all_from_this<const KIND: usize>(words: fn(&dyn Query, &pay::Payment) -> String) -> pay::PayRule {
     pay::PayRule {
@@ -50,6 +51,19 @@ pub const fn remove_all_from_this<const KIND: usize>(words: fn(&dyn Query, &pay:
         ..pay::PayRule::NOTHING
     }
 }
+
+/// `chosen::BLIGHT`'s payment under the words of a text that does not say "blight", and asked in them.
+static PUT_A_MINUS_ONE: pay::PayRule = pay::PayRule {
+    words: |_, _| "Put a -1/-1 counter on a creature you control".into(),
+    told: Some((CostPaymentKind::Counters, Purpose::PutCounters(CounterKind::MinusOne, 1))),
+    ..pay::chosen::BLIGHT
+};
+
+/// "Put a -1/-1 counter on a creature you control" as a cost (CR 118.3, 122.1): the creature is chosen as the cost is paid, among those that
+/// can have the counter, and with none it can't be paid. The same payment as blight 1, and not blighting: that is a keyword action these
+/// texts do not use (CR 701.68a), so nothing that asks whether or how much a cost blights counts it. Wandering Mage and Lethal Sting print it.
+pub const PUT_A_MINUS_ONE_ON_A_CREATURE_YOU_CONTROL: Cost =
+    Cost { parts: pay::PayParts::one_of(&PUT_A_MINUS_ONE, 1, CounterKind::MinusOne), ..Cost::NONE };
 
 /// "Unless that player puts a counter on a creature they control" (Thelon's Chant and Tourach's Chant, CR 118.12a).
 /// The caller supplies the printed population; this recipe asks whether to pay and which one receives the counters.
@@ -173,24 +187,99 @@ pub fn put_and_say_on_which(g: &mut dyn Game, puts: &[(PlayerId, ObjectId, Count
 }
 
 /// "Move a counter from target [permanent] onto a second target [permanent]" (CR 122.5, 608.2d): the kind is chosen as the
-/// ability resolves, among the kinds on the first (the rulings), and one counter of it is removed from the first and put onto
+/// ability resolves, among the kinds on the first (the rulings) that can be moved, and one counter of it is removed from the first and put onto
 /// the second. If either target is illegal by now, no counter is removed or put (the rulings, CR 608.2b); a first permanent
 /// with no counters has nothing to move. Which permanents the two targets may be is the card's own. Nesting Grounds and Leech
 /// Bonder print it.
 pub fn move_a_counter_from_first_target_onto_second(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let (Some(from), Some(onto)) = (crate::targets::object(g, item, 0), crate::targets::object(g, item, 1)) else { return Ok(()) };
-    let Some(kind) = g.choose_counter_kind(item.controller, item.object, from)? else { return Ok(()) };
+    let Some(kind) = g.choose_counter_kind_to_remove(item.controller, item.object, from, Some(onto))? else { return Ok(()) };
     g.move_counters(from, onto, kind, 1);
     Ok(())
 }
 
+/// "Move any number of counters from [these permanents] onto [that one]" (CR 122.5, 608.2d): the controller chooses as the ability
+/// resolves which of the counters on each of `from`, of any kinds and how many of each, from none to all of them, and each is
+/// removed and put onto `onto`, together by one instruction (`Game::move_counters_together`): a kind `onto` can't have put on it stays
+/// where it was. Nothing is asked when none of them has a counter. Resourceful Defense and Slippery Bogbonder print it.
+pub fn move_any_number_onto(g: &mut dyn Game, item: &StackItem, from: &[ObjectId], onto: ObjectId) -> Result<(), Suspend> {
+    let mut pools: Vec<CounterPool> = Vec::new();
+    for &object in from {
+        pools.extend(g.obj(object).counter_kinds().map(|(kind, count)| CounterPool { object, kind, count: count as u32 }));
+    }
+    move_any_number_of(g, item, pools, onto)
+}
+
+/// `move_any_number_onto` of the counters in `pools` alone, each a kind there is on a permanent. Aetherborn Marauder moves only +1/+1
+/// counters.
+pub fn move_any_number_of(g: &mut dyn Game, item: &StackItem, pools: Vec<CounterPool>, onto: ObjectId) -> Result<(), Suspend> {
+    if pools.is_empty() {
+        return Ok(());
+    }
+    let total = pools.iter().map(|pool| pool.count).sum();
+    // The core has checked the answer against the question: it is the counters chosen, which are moved onto `onto` rather than removed.
+    let Answer::Counters(chosen) = g.ask(item.controller, RequestKind::RemoveCounters { source: item.object, pools, total, up_to: true, onto: Some(onto) })? else { return Ok(()) };
+    let moves: Vec<_> = chosen.into_iter().map(|(object, kind, n)| (object, onto, kind, n as i32)).collect();
+    g.move_counters_together(&moves);
+    Ok(())
+}
+
+/// The kinds of counters on permanents `player` controls (CR 122.1), each once, in the order found. Aven Courier and Bribe Taker ask it.
+pub fn kinds_on_permanents_of(q: &dyn Query, player: PlayerId) -> Vec<CounterKind> {
+    let mut kinds: Vec<CounterKind> = Vec::new();
+    for id in q.permanents_of(player) {
+        for (kind, _) in q.obj(id).counter_kinds() {
+            if !kinds.contains(&kind) {
+                kinds.push(kind);
+            }
+        }
+    }
+    kinds
+}
+
 /// "Remove a counter from target [permanent]" (CR 122.1, 608.2d): the kind is chosen as the ability resolves, among the kinds
-/// on the permanent; one with no counters, or an illegal target (CR 608.2b), has nothing removed. Which permanents the target
+/// on the permanent that can be removed; one with no counters, or an illegal target (CR 608.2b), has nothing removed. Which permanents the target
 /// may be is the card's own. Spinal Parasite and Thrull Parasite print it.
 pub fn remove_a_counter_from_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
-    let Some(kind) = g.choose_counter_kind(item.controller, item.object, permanent)? else { return Ok(()) };
+    let Some(kind) = g.choose_counter_kind_to_remove(item.controller, item.object, permanent, None)? else { return Ok(()) };
     g.remove_counters(permanent, kind, 1);
+    Ok(())
+}
+
+/// "For each kind of counter on target permanent or player, give that permanent or player another counter of that kind." (CR 122.1,
+/// 122.6, 608.2b): one more of every kind it has as the ability resolves, each kind counted once however many counters of it there
+/// are; a player's counters are poison, energy, experience, rad and contract (CR 122.1). The permanent's are put on at once as one
+/// placement, and the player's by this ability's controller, who gives them (CR 122.6a). A target that is gone, or has no counters,
+/// gets none. Skyship Plunderer and Powerful Broker print it.
+pub fn give_target_another_of_each_kind(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(object) = targets::object(g, item, 0) {
+        let have = g.obj(object).counter_array();
+        let puts: Vec<(ObjectId, CounterKind, i32)> =
+            CounterKind::ALL.into_iter().filter(|&kind| have[kind as usize] > 0).map(|kind| (object, kind, 1)).collect();
+        g.add_counters_together(&puts);
+        return Ok(());
+    }
+    let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
+    let (poison, energy, experience, rad, contract) = {
+        let counters = g.state().player(player);
+        (counters.poison() > 0, counters.energy() > 0, counters.experience() > 0, counters.rad() > 0, counters.contract() > 0)
+    };
+    if poison {
+        g.give_poison(player, 1);
+    }
+    if energy {
+        g.change_energy(player, 1);
+    }
+    if experience {
+        g.give_experience(player, 1);
+    }
+    if rad {
+        g.give_rad(player, 1);
+    }
+    if contract {
+        g.give_contract(player, 1);
+    }
     Ok(())
 }
 

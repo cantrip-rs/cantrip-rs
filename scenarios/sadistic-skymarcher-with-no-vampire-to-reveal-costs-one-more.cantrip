@@ -1,0 +1,44 @@
+# Sadistic Skymarcher with no Vampire card in hand but itself, a spell by then: only "pay {1}" is left of its additional
+# cost, so {B}{B}{B} is not enough on turn 1 and four mana are on turn 3. Memnite, no Vampire, can't be revealed.
+
+[Variant]
+Bot1: hand 7; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Sadistic Skymarcher
+Memnite
+Raging Goblin
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+! Bot1.Hand.Sadistic Skymarcher.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Sadistic Skymarcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sadistic Skymarcher.Keywords = Flying; Lifelink
+Bot1.Hand = Island; Memnite
+Bot1.Revealed = (absent)

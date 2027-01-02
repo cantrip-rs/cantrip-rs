@@ -1,0 +1,38 @@
+# Bot2's Rancor is on Bot1's Llanowar Elves. Bot1's Seedling Charm returns it to its owner's hand (CR 108.3): Bot2's, not Bot1's.
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Seedling Charm
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Rancor
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Rancor.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 6
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seedling Charm.Cast
+Bot1.Modes(Return target Aura)
+Bot1.Target(Bot2.Battlefield.Rancor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Hand.Count = 7
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Llanowar Elves.Power = 1

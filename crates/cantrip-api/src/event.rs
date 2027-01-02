@@ -66,6 +66,29 @@ impl DamageKind {
     }
 }
 
+/// What a creature was as a block was made (CR 509.1g, 509.4): its colors, and whether it was legendary. What the texts that look back at
+/// a block ask of the other creature in it (Sea Troll, You Cannot Pass!), in one byte: a quality another text asks joins it here.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct InBlock(u8);
+
+impl InBlock {
+    pub const fn new(colors: ColorSet, legendary: bool) -> Self {
+        Self(colors.0 | ((legendary as u8) << 5))
+    }
+
+    pub fn of(chars: &crate::Chars) -> Self {
+        Self::new(chars.colors, chars.supertypes.legendary)
+    }
+
+    pub const fn colors(self) -> ColorSet {
+        ColorSet(self.0 & 0b1_1111)
+    }
+
+    pub const fn legendary(self) -> bool {
+        self.0 & (1 << 5) != 0
+    }
+}
+
 /// The damage one instruction dealt - its "damage dealt this way" - after replacement and prevention (CR 120.4b, 120.10): what
 /// each recipient was really dealt, each once, a redirection of a part (CR 614.9: Harm's Way) making more than one. Empty when no
 /// damage was dealt. What a card counts of the excess is what its words name: all of it (`excess`), one permanent's (`excess_to`)
@@ -158,6 +181,12 @@ pub enum Together {
     /// The top `count` cards of `player`'s library are exiled (CR 406.2), or all of them when there are fewer: by number, so
     /// that two effects that each exile some exile different ones.
     ExileFromTop { player: PlayerId, count: u32 },
+    /// `card` is exiled from where it is (CR 406.2), judged as `Game::exile_all` judges it: what a player chose to exile instead of
+    /// damage dealt to them (Nefarious Lich).
+    Exile { card: ObjectId },
+    /// `player` loses the game (CR 104.3e), once everything else in the event has happened: "if you can't, you lose the game" of
+    /// what was to happen in it. Beside damage, that is once the damage and its results have happened too.
+    LoseGame { player: PlayerId },
     /// `player` mills `count` cards (CR 701.17a): one mill of all they mill in the event.
     Mill { player: PlayerId, count: u32 },
 }
@@ -243,6 +272,13 @@ pub enum Event {
     /// "an ability that targets a creature you control" is asked of them of a targeting past, whatever the permanent is, and
     /// wherever it is, since (Professor Hojo). A target that is no permanent has no types and is nobody's.
     BecameTarget { target: Target, by: ObjectId, controller: PlayerId, ability: bool, serial: u32, types: TypeSet, whose: Option<PlayerId> },
+    /// A player chose one or more targets for the spell or ability `by` is (`ability`, `serial` as `BecameTarget` has them): as it
+    /// was cast, activated or put on the stack (CR 601.2c, 602.2b, 603.3d), for a copy of it (CR 707.10c), or anew (CR 115.7a,
+    /// 115.7d). One event for all it chose at once, after their `BecameTarget`s, and one of its own because neither says the other: a
+    /// target a copy keeps, one an effect names and one picked at random become targets with no player choosing them, and a player who
+    /// changes two targets each to the other chooses targets where nothing becomes one. "Whenever a player chooses one or more
+    /// targets" (Psychic Battle) listens for it; it is emitted and recorded only while an ability in the game could.
+    TargetsChosen { by: ObjectId, ability: bool, serial: u32 },
     /// An object moved between zones. A token's creation comes from no zone (`Zone::GONE`).
     ///
     /// `part`: `new` is one of the merged permanent `old`'s components other than its topmost, put into `to` as `old` left the
@@ -398,6 +434,11 @@ pub enum Event {
     /// A player exerted a permanent (CR 701.43a-c), independently of tapping or paying an attack cost.
     /// Each exertion is recorded even when the permanent was already untapped or exerted.
     Exerted { permanent: ObjectId, player: PlayerId },
+    /// A permanent regenerated (CR 701.19a-b): its destruction was replaced, its damage removed, it is tapped and out of combat.
+    /// Whatever regenerated it: a shield, or a static ability's "if this would be destroyed, regenerate it". Not recorded as a
+    /// shield is made, nor where it can't be regenerated (CR 701.19c). Spiny Starfish counts them. "When it regenerates this way"
+    /// is about one shield alone, and is that shield's own (`GrantedReplacementDef::then`).
+    Regenerated { permanent: ObjectId },
     /// A permanent was tapped for mana (CR 106.12, 605.1b): a mana ability with {T} in its cost was activated by `player` and
     /// resolved. `produced` is the mana that ability added (CR 106.12a), of any restriction - not what the triggered mana
     /// abilities it triggers add: "one mana of any type that land produced" reads it. Either kind of observer triggers only
@@ -498,12 +539,16 @@ pub enum Event {
     /// block come as `declared: false`. "Whenever this creature blocks" (CR 509.3a) reads the declared one alone, triggering
     /// once however many it blocks; "whenever it blocks a creature" (CR 509.3b) and "becomes blocked by a creature" (CR 509.3d)
     /// read each. An effect changing the attacker of an already-blocking creature emits `declared: false`.
-    Blocks { blocker: ObjectId, attacker: ObjectId, declared: bool },
+    /// `blocker_was` and `attacker_was` are what each was as the block was made, which "blocked or was blocked by a blue creature
+    /// this turn" (`cantrip_mechanics::history::blocked_or_was_blocked_by_this_turn`) asks whatever it has become and wherever it
+    /// has gone since (CR 608.2i).
+    Blocks { blocker: ObjectId, attacker: ObjectId, declared: bool, blocker_was: InBlock, attacker_was: InBlock },
     /// A creature entered the battlefield blocking this attacker (CR 509.4): one event for each attacker it blocks, as the
     /// members of a band it blocks too (CR 702.22h). "Such creatures are 'blocking' but, for the purposes of trigger events
     /// and effects, they never 'blocked'", so nothing about a creature blocking reads it; "becomes blocked by a creature"
-    /// (CR 509.3d) reads it with `Blocks`, through `Event::becomes_blocked_by`.
-    EnteredBlocking { blocker: ObjectId, attacker: ObjectId },
+    /// (CR 509.3d) reads it with `Blocks`, through `Event::becomes_blocked_by`. `blocker_was` is what the blocker was as the attacker
+    /// became blocked by it; what the attacker was is asked only of a creature that "blocked" it, which this one never did.
+    EnteredBlocking { blocker: ObjectId, attacker: ObjectId, blocker_was: InBlock },
     /// An unblocked attacking creature became blocked (CR 509.3c): once for the creature, however many blockers
     /// were declared, or when an effect makes it blocked. Further blockers do not repeat the transition.
     BecameBlocked { attacker: ObjectId },
@@ -626,6 +671,9 @@ pub enum Event {
         /// kept here because records side by side cannot tell an Equipment that left with its creature from one that left
         /// just before it. `cantrip_mechanics::attach::equipment_last_attached_to` asks it.
         equipped_left: bool,
+        /// The same of an Aura (CR 303.4b): `from` left the battlefield in this same event, enchanted by `attachment`, an Aura
+        /// then. `cantrip_mechanics::attach::auras_and_equipment_last_attached_to` asks both.
+        enchanted_left: bool,
     },
     /// An Aura, Equipment or Fortification became attached to `to` (CR 701.3a, 301.5, 303.4): an object, or a player an
     /// Aura enchants. Raised wherever it really does - attached by an effect or an equip, reconfigure or bestow ability, moved
@@ -843,6 +891,9 @@ pub enum Event {
     GameLost { player: PlayerId, reason: LossReason, had: Option<Had> },
     /// The game ended in a draw (CR 104.4), and why.
     GameDrawn { reason: DrawReason },
+    /// The game was restarted by a spell or ability `player` controlled (CR 728.1), who starts the new one: the last event of the
+    /// game that ended, which nobody won, lost or drew. No event of the new game's history, which begins after it.
+    GameRestarted { player: PlayerId },
     /// A hidden card was named by a question `player` was asked (the cards looked at by a scry or surveil, a library
     /// searched, an opponent's hand chosen from): from then on `player` knows what it is. Recorded only, as the answer
     /// is replayed, so the history says who has seen which hidden card.
@@ -1068,7 +1119,7 @@ impl Event {
     /// `Event::Blocks` alone. None for any other event.
     pub fn becomes_blocked_by(&self) -> Option<(ObjectId, ObjectId)> {
         match *self {
-            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => Some((blocker, attacker)),
+            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker, .. } => Some((blocker, attacker)),
             _ => None,
         }
     }
@@ -1169,6 +1220,7 @@ impl Event {
             Event::LandPlayed { land, .. } => land == object,
             Event::Copied { copy, original, .. } => copy == object || original == object,
             Event::BecameTarget { target, by, .. } => by == object || target == Target::Object(object),
+            Event::TargetsChosen { by, .. } => by == object,
             Event::ZoneChange { old, new, .. } => old == object || new == object,
             Event::EntrySacrifice { entering, sacrificed, .. } => entering == object || sacrificed == object,
             Event::EntryAttemptFailed { entering } => entering == object,
@@ -1192,7 +1244,7 @@ impl Event {
             Event::Attacks { attacker, .. } | Event::AttackAssigned { attacker, .. }
             | Event::Unblocked { attacker, .. } | Event::BecameBlocked { attacker } => attacker == object,
             Event::PaidToAttack { attacker, tapped, .. } => attacker == object || tapped == object,
-            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker } => blocker == object || attacker == object,
+            Event::Blocks { blocker, attacker, .. } | Event::EnteredBlocking { blocker, attacker, .. } => blocker == object || attacker == object,
             Event::ClassLevel { object: o, .. }
             | Event::Flipped { object: o }
             | Event::CountersPut { object: o, .. }
@@ -1203,6 +1255,7 @@ impl Event {
             | Event::AttractionVisited { permanent, .. }
             | Event::PrizeClaimed { permanent, .. }
             | Event::Untapped { permanent }
+            | Event::Regenerated { permanent }
             | Event::Exerted { permanent, .. }
             | Event::TappedForMana { permanent, .. }
             | Event::Monstrous { permanent, .. }
@@ -1230,7 +1283,7 @@ impl Event {
             Event::CumulativeUpkeep { permanent, .. } | Event::EchoPaid { permanent, .. } => permanent == object,
             Event::Crewed { creature, vehicle, .. } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::PlayerCountersRemoved { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::VotingFinished { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
+            Event::LifeChange { .. } | Event::PlayerCountersRemoved { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::VotingFinished { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::GameRestarted { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
         }
     }
 }
@@ -1270,6 +1323,8 @@ impl EventMask {
     pub const MANA_ABILITY_RESOLVED: EventMask = EventMask(1 << 100);
     /// An ability caused a player to add mana (CR 106.4, `Event::ManaAdded`).
     pub const MANA_ADDED: EventMask = EventMask(1 << 103);
+    /// A permanent regenerated (CR 701.19a-b, `Event::Regenerated`).
+    pub const REGENERATED: EventMask = EventMask(1 << 105);
     /// Becoming untapped is distinct from tapping, including for mask-only history queries.
     pub const UNTAPPED: EventMask = EventMask(1 << 64);
     pub const LIFE_CHANGE: EventMask = EventMask(1 << 16);
@@ -1367,6 +1422,8 @@ impl EventMask {
     pub const BENT: EventMask = EventMask(1 << 76);
     /// A triggered ability was put on the stack (CR 603.3b).
     pub const TRIGGER_ON_STACK: EventMask = EventMask(1 << 77);
+    /// A player chose one or more targets (CR 601.2c, 115.7).
+    pub const TARGETS_CHOSEN: EventMask = EventMask(1 << 106);
     /// A player collected evidence (CR 701.59a).
     pub const COLLECTED_EVIDENCE: EventMask = EventMask(1 << 71);
     /// A card became plotted (CR 702.170a).
@@ -1441,7 +1498,7 @@ impl EventMask {
             Event::Done { .. } => EventMask::DONE,
             Event::TurnEnded { .. } => EventMask::TURN_ENDED,
             Event::TurnBegan { .. } => EventMask::TURN_BEGAN,
-            Event::GameLost { .. } | Event::GameDrawn { .. } => EventMask::GAME_OVER,
+            Event::GameLost { .. } | Event::GameDrawn { .. } | Event::GameRestarted { .. } => EventMask::GAME_OVER,
             Event::ManaSpent { .. } | Event::SpentOnX { .. } => EventMask::MANA_SPENT,
             Event::Convoked { .. } => EventMask::CONVOKED,
             Event::Entered { .. } => EventMask::ENTERED,
@@ -1477,6 +1534,7 @@ impl EventMask {
             Event::SpellCast { .. } => EventMask::SPELL_CAST,
             Event::LandPlayed { .. } => EventMask::LAND_PLAYED,
             Event::BecameTarget { .. } => EventMask::BECAME_TARGET,
+            Event::TargetsChosen { .. } => EventMask::TARGETS_CHOSEN,
             Event::ZoneChange { .. } => EventMask::ZONE_CHANGE,
             Event::ControlChanged { .. } => EventMask::CONTROL_CHANGED,
             Event::Damage { .. } => EventMask::DAMAGE,
@@ -1490,6 +1548,7 @@ impl EventMask {
             Event::Resolved { .. } => EventMask::RESOLVED,
             Event::PaidToAttack { .. } => EventMask::PAID_TO_ATTACK,
             Event::Exerted { .. } => EventMask::EXERTED,
+            Event::Regenerated { .. } => EventMask::REGENERATED,
             Event::PhasedOut { .. } => EventMask::PHASED_OUT,
             Event::PhasedIn { .. } => EventMask::PHASED_IN,
             Event::ClassLevel { .. } => EventMask::CLASS_LEVEL,

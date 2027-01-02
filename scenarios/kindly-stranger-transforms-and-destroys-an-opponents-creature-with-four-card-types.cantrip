@@ -1,0 +1,67 @@
+# Kindly Stranger: Turn 1 Wheel of Fortune (paid with Black Lotus's red mana) discards Black Lotus (artifact), Ornithopter (artifact
+# creature), Plains and Islands (land), and Wheel itself is a sorcery: four card types, so delirium is on. Wheel draws Kindly
+# Stranger. Turn 5 Bot1 casts it with Swamp and two Islands ({2}{B}). Turn 7 Bot1 activates {2}{B} and the Kindly Stranger
+# transforms into Demon-Possessed Witch, 4/3 (CR 701.8a). Its trigger targets Bot2's Ornithopter, which Wheel drew for Bot2 on
+# turn 2 cast for 0; Bot1 accepts the "may", so the Ornithopter dies (CR 603.3d, 608.2d).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Wheel of Fortune
+Ornithopter
+Plains
+Island
+Island
+Kindly Stranger
+Island
+Island x5
+Island x20
+
+[Bot2 Deck]
+Memnite x7
+Ornithopter
+Memnite x40
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kindly Stranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Kindly Stranger.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Demon-Possessed Witch.Power = 4
+
+[Expect]
+Bot1.Battlefield.Demon-Possessed Witch.Power = 4
+Bot1.Battlefield.Demon-Possessed Witch.Toughness = 3
+Bot2.Battlefield.Ornithopter = (absent)
+Stack.Count = 0

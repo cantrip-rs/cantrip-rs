@@ -146,6 +146,8 @@ fn mana_that_shelters_instants_and_sorceries_pays_for_anything() {
         flashback: false,
         face_down: false,
         kicked: false,
+        freerunning: false,
+        devoid: false,
         symbols: CostSymbols::NONE,
     };
     let ability = ManaPayment::Ability {
@@ -346,5 +348,35 @@ fn each_mana_that_gives_riot_gives_a_creature_spell_an_instance() {
         let spell = g.state.stack.last().expect("the spell").object;
         let given = g.state.effects.iter().filter(|e| e.affected == spell && matches!(e.kind, EffectKind::GainRiot)).count();
         assert_eq!(given, instances, "{} for {floating:?}", def.name);
+    }
+}
+
+/// CR 106.6, 611.2a: "if that mana is spent on a creature spell, it gains haste" limits nothing and names no duration, so the haste
+/// stays past the turn's cleanup, where "gains haste until end of turn" ends; each is given once, and an instant gets neither.
+#[test]
+fn mana_that_gives_haste_gives_it_for_as_long_as_it_says() {
+    const TURN: Option<ManaRestriction> = Some(ManaRestriction::GainsHaste);
+    const LASTING: Option<ManaRestriction> = Some(ManaRestriction::GainsLastingHaste);
+    const ONLY_SPELLS: Option<ManaRestriction> = Some(ManaRestriction::OnlySpellsGainsLastingHaste);
+    let cases: [(&'static CardDef, &[Option<ManaRestriction>], &[Duration]); 6] = [
+        (&COMMONER, &[TURN], &[Duration::EndOfTurn]),
+        (&COMMONER, &[LASTING], &[Duration::Indefinite]),
+        (&COMMONER, &[ONLY_SPELLS], &[Duration::Indefinite]),
+        (&TWO_GREEN, &[LASTING, LASTING], &[Duration::Indefinite]),
+        (&TWO_GREEN, &[TURN, LASTING], &[Duration::EndOfTurn, Duration::Indefinite]),
+        (&CANTRIP, &[LASTING], &[]),
+    ];
+    for (def, floating, lasting) in cases {
+        let floating: Vec<_> = floating.iter().map(|&r| (Mana::G, r)).collect();
+        let mut g = paying_for(def, &floating);
+        while let RequestKind::PayCosts { options, .. } = next(&mut g).kind {
+            let r = next(&mut g);
+            let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("the pool pays").clone();
+            g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+        }
+        let spell = g.state.stack.last().expect("the spell").object;
+        let haste = EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste]));
+        let given: Vec<Duration> = g.state.effects.iter().filter(|e| e.affected == spell && e.kind == haste).map(|e| e.duration).collect();
+        assert_eq!(given, lasting, "{} for {floating:?}", def.name);
     }
 }

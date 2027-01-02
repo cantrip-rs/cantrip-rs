@@ -1,0 +1,48 @@
+# What counts is a nonbasic land type, not a nonbasic land: Dryad Arbor is a Forest, a basic land type, and Bot1 discards. Urza's Mine has
+# Urza's and Mine: Bot1 keeps all. With no land the cost can't be paid.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Concordant Crossroads
+Wonderscape Sage
+Dryad Arbor
+Urza's Mine
+Shock
+Fork
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Wonderscape Sage.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Wonderscape Sage.Activate(Cost: short)
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Wonderscape Sage.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+? Bot1.Hand = Dryad Arbor; Fork; Island; Urza's Mine
+[T3 Bot1.Main1]
+Bot1.Hand.Urza's Mine.Play
+Bot1.Battlefield.Wonderscape Sage.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+
+[Expect]
+Turn = 3
+Bot1.Hand = Dryad Arbor; Fork; Island; Island; Island; Urza's Mine
+Bot1.Graveyard = Shock

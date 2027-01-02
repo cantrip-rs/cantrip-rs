@@ -1,0 +1,41 @@
+# Ezuri, Claw of Progress: Ezuri is cast on turn 1 (Forest, Mox Emerald, Mox Sapphire, Mox Ruby). Then Black Lotus (green) pays for Grizzly Bears,
+# power 2, which is "power 2 or less": Bot1 gets an experience counter. Turn 1 combat: X = 1, so Bears gets a counter (3/3). Turn 3 combat:
+# X = 1 again, so Bears is a 4/4. A threshold of 1 would give no experience at all and leave Bears a 2/2.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Ezuri, Claw of Progress
+Grizzly Bears
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ezuri, Claw of Progress.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Ezuri, Claw of Progress.Power = 3

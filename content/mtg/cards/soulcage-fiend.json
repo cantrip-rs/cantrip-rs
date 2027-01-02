@@ -1,0 +1,8 @@
+{
+  "name": "Soulcage Fiend",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature dies, each player loses 3 life."
+}

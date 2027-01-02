@@ -1,0 +1,32 @@
+# Two Dearly Departeds in Bot1's graveyard, put there by Buried Alive, each give a counter of their own: Elite Vanguard, a 2/1 Human,
+# enters with two +1/+1 counters.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Buried Alive
+Elite Vanguard
+Plains x4
+Dearly Departed x2
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Dearly Departed; Dearly Departed)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Elite Vanguard.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Elite Vanguard.Power = 4
+Bot1.Battlefield.Elite Vanguard.Toughness = 3

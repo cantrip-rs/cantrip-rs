@@ -1,0 +1,61 @@
+# The Thopter Ornithopter with Conjurer's Mantle attacks on turn 3, and the top six hold no creature sharing a type with it: Grizzly
+# Bears, Forests and Mountains. Nothing can go to hand, so the hand keeps its three and all six go to the bottom: the library keeps
+# its twelve cards.
+# Bot2 takes 1 from the 1/3 attacker.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Ornithopter
+Conjurer's Mantle
+Plains
+Island
+Island
+Island
+Forest
+Grizzly Bears
+Mountain
+Forest
+Mountain
+Forest
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Conjurer's Mantle.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Conjurer's Mantle.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Arrange( | Forest; Grizzly Bears; Mountain; Forest; Mountain; Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 12

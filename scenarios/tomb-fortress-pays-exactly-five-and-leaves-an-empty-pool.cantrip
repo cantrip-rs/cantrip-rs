@@ -1,0 +1,32 @@
+# Tomb Fortress: "This land enters tapped", so nothing can be done with it on turn 1. On turn 3 Black Lotus makes {B}{B}{B} and two Moxes
+# the {2}: exactly five, so the pool is empty after the activation. The Fortress is exiled as part of the cost.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Tomb Fortress
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Tomb Fortress.Play
+? Bot1.Battlefield.Tomb Fortress.Tapped = true
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Tomb Fortress.Activate(Ability: #2)
+? Bot1.Mana =
+? Exile = Tomb Fortress
+? Stack.Count = 1
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Tomb Fortress = (absent)

@@ -1,0 +1,14 @@
+{
+  "name": "Blex, Vexing Pest",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Pest",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Other Pests, Bats, Insects, Snakes, and Spiders you control get +1/+1.\nWhen Blex dies, you gain 4 life.",
+  "backFace": {
+    "name": "Search for Blex",
+    "manaCost": "{2}{B}{B}",
+    "type": "Sorcery",
+    "oracleText": "Look at the top five cards of your library. You may put any number of them into your hand and the rest into your graveyard. You lose 3 life for each card you put into your hand this way."
+  }
+}

@@ -1,0 +1,41 @@
+# Sun Droplet only counts damage dealt to its controller (CR 120.3): Bot1's Lightning Bolt to Bot2 adds no charge counters, and
+# Bot1 is not asked anything at its upkeep because there are no counters to remove.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Sun Droplet
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sun Droplet.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 20
+? Bot1.Battlefield.Sun Droplet.Counters.Charge = (absent)
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Sun Droplet.Counters.Charge = (absent)

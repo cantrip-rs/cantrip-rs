@@ -1,0 +1,26 @@
+# Wild Dogs' cycling {2} (CR 702.29a): paying two discards it from the hand and draws a card. On turn 3 Bot1 has two Forests,
+# pays {2} exactly with them, and the Dogs go to the graveyard with one card drawn, so the hand ends with six Forests.
+
+[Bot1 Deck]
+Forest
+Wild Dogs
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Wild Dogs.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Wild Dogs
+Bot1.Hand = Forest; Forest; Forest; Forest; Forest; Forest

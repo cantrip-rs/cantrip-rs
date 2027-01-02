@@ -1268,8 +1268,9 @@ pub fn look_at_top_may_put_land_onto_battlefield(g: &mut dyn Game, item: &StackI
     look_at_top_may_put_onto_battlefield(g, item, |c| c.is(CardType::Land), Purpose::Optional, tapped)
 }
 
-/// `look_at_top_may_put_land_onto_battlefield` for a card `wanted` says qualifies, asked as `purpose`.
-fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, wanted: impl Fn(&Chars) -> bool, purpose: Purpose, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
+/// `look_at_top_may_put_land_onto_battlefield` for a card `wanted` says qualifies, asked as `purpose`. The card looked at is handed back
+/// whether or not it was put there. Kenessos, Priest of Thassa prints it of four creature types.
+pub fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, wanted: impl Fn(&Chars) -> bool, purpose: Purpose, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
     let looked = top_of_library(g, item.controller, 1);
     g.look_at(item.controller, &looked);
     g.end_sentence();
@@ -1563,7 +1564,8 @@ pub fn reveal_top_take_one_rest_to_graveyard(
     count: usize,
     wanted: fn(&Chars) -> bool,
 ) -> Result<(), Suspend> {
-    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, 1), wanted)
+    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, 1), wanted)?;
+    Ok(())
 }
 
 /// "Reveal the top `count` cards of your library. You may put any number of `wanted` cards from among them into your hand. Put the
@@ -1578,7 +1580,8 @@ pub fn reveal_top_take_any_rest_to_graveyard(
     most: u32,
     wanted: fn(&Chars) -> bool,
 ) -> Result<(), Suspend> {
-    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, most), wanted)
+    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, most), wanted)?;
+    Ok(())
 }
 
 /// "Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library"
@@ -1681,7 +1684,8 @@ pub fn look_at_top_put_back_in_any_order(g: &mut dyn Game, looker: PlayerId, own
 /// what it has and one is taken (CR 609.3 for a short library); the rest go together, in the order their owner arranges them
 /// (CR 404.3). Stirring Honormancer prints it, as do Forbidden Alchemy, Glimpse the Future and Professor Onyx.
 pub fn look_at_top_take_one_rest_to_graveyard(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usize) -> Result<(), Suspend> {
-    top_take_one_rest_to_graveyard(g, player, source, count, false, (1, 1), |_| true)
+    top_take_one_rest_to_graveyard(g, player, source, count, false, (1, 1), |_| true)?;
+    Ok(())
 }
 
 /// "Look at the top `count` cards of your library. Put `take` of them into your hand and the rest into your graveyard"
@@ -1690,7 +1694,8 @@ pub fn look_at_top_take_one_rest_to_graveyard(g: &mut dyn Game, player: PlayerId
 /// the rest go together, in the order their owner arranges them (CR 404.3). Rakshasa's Bargain (two of four) and Underrealm
 /// Lich (one of three, in place of a draw) print it.
 pub fn look_at_top_take_some_rest_to_graveyard(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usize, take: u32) -> Result<(), Suspend> {
-    top_take_one_rest_to_graveyard(g, player, source, count, false, (take, take), |_| true)
+    top_take_one_rest_to_graveyard(g, player, source, count, false, (take, take), |_| true)?;
+    Ok(())
 }
 
 /// "Look at the top `N` cards of your library. Put up to `BACK` of them back on top of your library in any order and the rest into
@@ -1742,7 +1747,8 @@ fn look_at_top_put_up_to_back(g: &mut dyn Game, item: &StackItem, count: usize, 
 /// "Reveal the top `count` cards of your library. Put a [wanted] card from among them into your hand and the rest into your
 /// graveyard" (CR 701.20a, 404.3), or, not `reveal`, the same of cards looked at: between `min` and `max` of the cards that pass
 /// `wanted` are taken, fewer when fewer pass (CR 609.3). The wrappers above fix the shapes several cards print; Tracker's
-/// Instincts reveals four and must take a creature card if there is one.
+/// Instincts reveals four and must take a creature card if there is one. The cards taken that arrived in the hand, as they are
+/// there (a replacement may send one elsewhere), for a "for each card you put into your hand this way" (Search for Blex).
 pub fn top_take_one_rest_to_graveyard(
     g: &mut dyn Game,
     player: PlayerId,
@@ -1751,10 +1757,10 @@ pub fn top_take_one_rest_to_graveyard(
     reveal: bool,
     (min, max): (u32, u32),
     wanted: fn(&Chars) -> bool,
-) -> Result<(), Suspend> {
+) -> Result<Vec<ObjectId>, Suspend> {
     let revealed = top_of_library(g, player, count);
     if revealed.is_empty() {
-        return Ok(());
+        return Ok(Vec::new());
     }
     if reveal {
         g.reveal(player, &revealed);
@@ -1779,14 +1785,10 @@ pub fn top_take_one_rest_to_graveyard(
             taken = placements[0].clone();
         }
     }
-    if reveal {
-        g.return_to_hand_revealed(&taken);
-    } else {
-        g.return_to_hand(&taken);
-    }
+    let arrived = if reveal { g.return_to_hand_revealed(&taken) } else { g.return_to_hand(&taken) };
     let rest: Vec<ObjectId> = revealed.into_iter().filter(|c| !taken.contains(c)).collect();
     g.put_into_graveyard(&rest);
-    Ok(())
+    Ok(arrived)
 }
 
 /// "If two cards that share [a quality] were milled this way" (CR 608.2c): whether any two of `milled`, every card milled
@@ -1810,8 +1812,9 @@ pub fn each_target_player_mills(g: &mut dyn Game, item: &StackItem, cards: u32) 
 /// "Mill `count` cards. You may put a [`kind`] card from among them into your hand" (CR 701.17, 701.17c): the cards milled
 /// are the ones it may take from, as they are where they went (a graveyard, or another public zone by a replacement effect); `wanted`
 /// says which of them qualify, `kind` is how the question words it. Nobody is asked when none qualifies, and choosing none
-/// declines. The card put into the hand, as it is there (a replacement may send it elsewhere), is returned for a card that
-/// asks what it was. Six and Town Greeter (a land), Tetzin, Gnome Champion (an artifact), Eerie Gravestone and Barrowgoyf
+/// declines. The card chosen is returned, as it was before it moved: a following "if you don't" asks only whether the player chose
+/// to, wherever a replacement then sent the card (CR 118.12; a commander to the command zone, CR 903.9b). What a text that names the
+/// hand asks of it is asked of what it became. Six and Town Greeter (a land), Tetzin, Gnome Champion (an artifact), Eerie Gravestone and Barrowgoyf
 /// (a creature, the latter after its own "you may mill"), Dredger's Insight (an artifact, creature, or land) and Rick Jones, Destined
 /// Sidekick (a Hero or enchantment, `wanted` capturing the Hero word of its text, CR 612) and Midnight Tilling (a permanent) print it.
 pub fn mill_then_may_take_into_hand(
@@ -1825,11 +1828,12 @@ pub fn mill_then_may_take_into_hand(
     let milled = g.mill(player, count);
     let takeable: Vec<ObjectId> = milled.iter().copied().filter(|&c| wanted(&g.chars(c))).collect();
     let chosen = crate::choose::cards_from_kind(g, player, source, Purpose::PutIntoHand, kind, milled, takeable, 1, true)?;
-    Ok(g.return_to_hand(&chosen))
+    g.return_to_hand(&chosen);
+    Ok(chosen)
 }
 
 /// "Mill `count` cards. You may put a land card from among them into your hand. If you don't, put a +1/+1 counter on this
-/// creature" (CR 701.17, 608.2c): declining, or no land among the milled cards, puts nothing into the hand and so gives the
+/// creature" (CR 701.17, 608.2c, 118.12): declining, or no land among the milled cards, is not doing so and gives the
 /// counter, on the ability's source (nothing if it has left the battlefield, CR 400.7). Ainok Wayfarer and Ostrich-Horse print it.
 pub fn mill_then_may_take_land_or_grow(g: &mut dyn Game, item: &StackItem, count: u32) -> Result<(), Suspend> {
     let taken = mill_then_may_take_into_hand(g, item.controller, item.object, count, "land", |c| c.is(CardType::Land))?;
@@ -2223,7 +2227,7 @@ pub fn mill_a_card_and_play_it_this_turn(g: &mut dyn Game, item: &StackItem) -> 
 /// and it ends as `player`'s next end step begins (CR 500.4). The cards still in exile. Dragonhawk, Fate's Tempest (X cards),
 /// Inti, Seneschal of the Sun (one) and Questing Druid's Seek the Beast (two) print it.
 pub fn exile_top_play_until_your_next_end_step(g: &mut dyn Game, player: PlayerId, count: usize) -> Vec<ObjectId> {
-    let grant = PlayGrant { lands: true, expiry: Expiry::UntilYourNextEndStep, ..PlayGrant::CAST };
+    let grant = PlayGrant { lands: true, expiry: Expiry::UntilNextEndStepOf(player), ..PlayGrant::CAST };
     exile_top_may_play(g, player, count, player, grant)
 }
 
@@ -3028,10 +3032,26 @@ pub const fn exile_top_cost(n: u32) -> Cost {
 /// but not both, so the land is chosen from the rest. The cards taken go to the hand revealed; the others go to the graveyard
 /// together. In the Presence of Ages, Relentless Pursuit and Kiora, Master of the Depths print it.
 pub fn reveal_four_and_take_a_creature_and_or_a_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creature = crate::select::creature_cards(crate::select::up_to(1));
+    reveal_top_take_a_card_and_or_a_card(g, item, 4, creature, crate::select::land_cards(crate::select::up_to(1)))
+}
+
+/// "Reveal the top `count` cards of your library. You may put a [first] card and/or a [second] card from among them into your
+/// hand. Put the rest into your graveyard." (CR 701.20a, 608.2d, 404.3): up to one of each, both chosen with every card in view
+/// before either moves (`choose::a_card_and_or_a_card`: a card that is both kinds is one or the other), the cards taken moved to
+/// the hand revealed and the rest to the graveyard together. A short library shows what it has (CR 609.3). Benefaction of Rhonas
+/// (five, a creature and an enchantment) and `reveal_four_and_take_a_creature_and_or_a_land`'s cards print it.
+pub fn reveal_top_take_a_card_and_or_a_card(
+    g: &mut dyn Game,
+    item: &StackItem,
+    count: usize,
+    first: Selection,
+    second: Selection,
+) -> Result<(), Suspend> {
     let you = item.controller;
-    let revealed = top_of_library(g, you, 4);
+    let revealed = top_of_library(g, you, count);
     g.reveal(you, &revealed);
-    let taken = crate::choose::a_creature_card_and_or_a_land_card(g, you, item.object, Purpose::PutIntoHand, revealed.clone())?;
+    let taken = crate::choose::a_card_and_or_a_card(g, you, item.object, Purpose::PutIntoHand, revealed.clone(), first, second)?;
     g.return_to_hand_revealed(&taken);
     let rest: Vec<ObjectId> = revealed.into_iter().filter(|card| !taken.contains(card)).collect();
     g.put_into_graveyard(&rest);

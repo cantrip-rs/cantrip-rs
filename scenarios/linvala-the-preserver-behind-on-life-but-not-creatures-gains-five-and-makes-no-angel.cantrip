@@ -1,0 +1,43 @@
+# Linvala, the Preserver, with Bot2 ahead on life (20 to 18) but with no creatures. Bot1's Linvala is the only creature, so the creature
+# "if" is false and no Angel is made, while the life "if" is true and Bot1 gains 5 (18 to 23).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Linvala, the Preserver
+Black Lotus
+Ancient Tomb
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Hand.Linvala, the Preserver.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield = Ancient Tomb; Linvala, the Preserver; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire

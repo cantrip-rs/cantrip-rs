@@ -1,0 +1,38 @@
+# Karvanista, Loyal Lupari's adventure Lupari Shield ({1}{G} sorcery): "Humans you control gain indestructible until your next turn"
+# (CR 611.2a, 702.12b). Chaplain of Alms, a Human, gains indestructible on turn 3 and keeps it through Bot2's turn 4; it is gone
+# when Bot1's turn 5 begins, the end of "until your next turn". Karvanista itself is not a Human and is not in play.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Chaplain of Alms
+Karvanista, Loyal Lupari
+Forest x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Chaplain of Alms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Karvanista, Loyal Lupari.Cast(Ability: Lupari Shield)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chaplain of Alms.Keywords = FirstStrike; Indestructible
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Chaplain of Alms.Keywords = FirstStrike; Indestructible
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Chaplain of Alms.Keywords = FirstStrike

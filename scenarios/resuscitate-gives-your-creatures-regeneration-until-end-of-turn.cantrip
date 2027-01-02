@@ -1,0 +1,65 @@
+# Resuscitate: "Until end of turn, creatures you control gain "{1}: Regenerate this creature."" (CR 611.2a, 701.19a). Bot1's Grizzly
+# Bears gets the granted ability as Resuscitate resolves, is blocked by Bot2's Grizzly Bears, and regenerates for {1} from the third
+# Forest: Bot1's Bears survives, tapped with no damage (CR 701.19a), and Bot2's Bears dies.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Resuscitate
+Forest
+Forest x20
+
+[Bot2 Deck]
+Grizzly Bears
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Resuscitate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+Bot2.Block(Grizzly Bears > Grizzly Bears)
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Grizzly Bears.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Damage = 0

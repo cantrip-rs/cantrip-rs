@@ -1,0 +1,69 @@
+# Belt of Giant Strength: Juggernaut (5/3) is cast on turn 1 with Forest and three Moxes; the Belt is cast on turn 3 for {1}{G}.
+# Equip {10} costs {X} less where X is the power of the creature targeted: Juggernaut's power is 5, so equip costs exactly 5.
+# Bot1 is refused with the mana of four sources (Forest and three Moxes), plays Island and pays with its mana too. The equipped
+# Juggernaut's base power and toughness are set to 10/10 in layer 7b, replacing its printed 5/3.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Juggernaut
+Belt of Giant Strength
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Belt of Giant Strength.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Battlefield.Juggernaut.Power = 5
+! Bot1.Battlefield.Belt of Giant Strength.Activate(Juggernaut; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Belt of Giant Strength.Activate(Juggernaut)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Forest; Island;Mox Emerald; Mox Ruby; Mox Pearl; Juggernaut; Belt of Giant Strength
+Bot1.Battlefield.Juggernaut.Power = 10
+Bot1.Battlefield.Juggernaut.Toughness = 10

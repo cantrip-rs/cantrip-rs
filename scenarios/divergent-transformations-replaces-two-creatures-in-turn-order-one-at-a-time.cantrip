@@ -1,0 +1,55 @@
+# Divergent Transformations costs {1} less for the one opponent: {5}{R}, paid exactly. Bot1 casts it on its turn at its Ornithopter and
+# Bot2's Memnite. Bot1, whose turn it is, reveals first (the ruling): its Soul Warden enters before Bot2's Grizzly Bears, sees it
+# enter and gains 1 life. The replacements are sequential (CR 608.2c).
+
+[Variant]
+Bot1: hand 10; maximum 20
+Bot2: hand 7; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Ornithopter
+Divergent Transformations
+Island x2
+Soul Warden
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Memnite
+Island x3
+Forest x2
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Divergent Transformations.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite; Ornithopter
+Bot1.Battlefield.Soul Warden.Power = 1
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Life = 21
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1

@@ -1,0 +1,48 @@
+# At 2 life Bot1 Bolts itself to -1: it doesn't lose for 0 or less life, and Transcendence gains it 6 (2 for each 1 lost): 5.
+# Life paid is life lost (CR 119.4): the 1 Mana Confluence costs gains 2 more.
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Transcendence
+Lightning Bolt
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Mana Confluence
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Hand.Transcendence.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 5
+Bot1.Hand.Mana Confluence.Play
+Bot1.Battlefield.Mana Confluence.Activate(Color: R)
+? Bot1.Life = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 6

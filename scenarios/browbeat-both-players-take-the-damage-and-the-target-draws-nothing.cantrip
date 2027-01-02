@@ -1,0 +1,25 @@
+# "Any player may have Browbeat deal 5 damage to them": Bot1, the active player, is asked first and takes it, and Bot2 is still asked and
+# takes it too. Bot1, the target, draws nothing: 7 cards - Black Lotus - Browbeat = 5.
+
+[Bot1 Deck]
+Black Lotus
+Browbeat
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Browbeat.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Accept
+
+[Expect]
+Turn = 1
+Bot1.Life = 15
+Bot2.Life = 15
+Bot1.Hand.Count = 5

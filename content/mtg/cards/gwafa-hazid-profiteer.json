@@ -1,0 +1,8 @@
+{
+  "name": "Gwafa Hazid, Profiteer",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{W}{U}, {T}: Put a bribery counter on target creature you don't control. Its controller draws a card.\nCreatures with bribery counters on them can't attack or block."
+}

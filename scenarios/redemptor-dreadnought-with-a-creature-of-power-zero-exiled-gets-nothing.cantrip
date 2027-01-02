@@ -1,0 +1,40 @@
+# Redemptor Dreadnought cast with Ornithopter, of power 0, exiled from the graveyard: a card is exiled with it, so its attack triggers,
+# but X is 0 and it hits Bot2 for 4.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Entomb
+Redemptor Dreadnought
+Plains x3
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Ornithopter)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Redemptor Dreadnought.Cast
+Bot1.Modes(Exile a creature card)
+Bot1.Choose(Bot1.Graveyard.Ornithopter)
+[Bot1.Main2]
+? Exile = Ornithopter
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Redemptor Dreadnought > Bot2)
+? Stack.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Battlefield.Redemptor Dreadnought.Power = 4

@@ -1,0 +1,32 @@
+# Commune with Lava ({X}{R}{R}): X = 0 costs two mana (Black Lotus for RRR, two of it spent). It exiles the top zero cards, so the
+# exile stays empty and the top card is still in the library. Bot1 draws on turn 3 only: library 14 -> 13.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Commune with Lava
+Island x4
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Commune with Lava.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Library.Count = 13

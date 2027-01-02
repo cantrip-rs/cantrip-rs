@@ -1,0 +1,40 @@
+# Shadowgrange Archfiend: "you may cast it by paying [cost] rather than its mana cost. If you don't, put it into your
+# graveyard" (CR 702.35a). With {2}{B} in the pool Bot1 declines: no life is paid and the card goes from exile to the
+# graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Shadowgrange Archfiend
+Mana Crypt
+Mox Jet
+Forest x18
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shadowgrange Archfiend; Forest)
+? Exile = Shadowgrange Archfiend
+Bot1.Decline
+? Exile.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot1.Graveyard = Shadowgrange Archfiend; Faithless Looting; Forest

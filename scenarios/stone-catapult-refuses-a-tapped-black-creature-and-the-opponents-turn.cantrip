@@ -1,0 +1,44 @@
+# Stone Catapult: Bot2's black Walking Corpse and colorless Memnite attack on turn 4 and stay tapped. In Bot2's second main phase the ability is
+# refused on Memnite, as it is not Bot1's turn. On Bot1's turn 5 the black Corpse is refused, and Memnite, as tapped as before, is destroyed.
+[Bot1 Deck]
+Stone Catapult
+Black Lotus
+Mox Jet
+Mox Ruby
+Swamp x16
+[Bot2 Deck]
+Walking Corpse
+Memnite
+Mox Jet
+Swamp x17
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stone Catapult.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Walking Corpse > Bot1; Memnite > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+! Bot1.Battlefield.Stone Catapult.Activate(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Stone Catapult.Activate(Bot2.Battlefield.Walking Corpse)
+Bot1.Battlefield.Stone Catapult.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Bot1.Life = 17
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Walking Corpse.Tapped = true

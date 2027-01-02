@@ -1,0 +1,44 @@
+# Umaro, Raging Yeti: the die shows 3: mode three, "Umaro deals 5 damage to any target". Bot1 targets Bot2: 20 -> 15.
+# Elves stays 1/1 (no pump in this mode).
+
+[Dice]
+3
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Umaro, Raging Yeti
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Umaro, Raging Yeti.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Battlefield.Llanowar Elves.Power = 1

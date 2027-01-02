@@ -1,0 +1,8 @@
+{
+  "name": "Scaretiller",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Whenever this creature becomes tapped, choose one —\n• You may put a land card from your hand onto the battlefield tapped.\n• Return target land card from your graveyard to the battlefield tapped."
+}

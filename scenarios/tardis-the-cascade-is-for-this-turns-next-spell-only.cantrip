@@ -1,0 +1,36 @@
+# TARDIS attacks with a Time Lord there and Bot1 casts nothing more that turn. On Bot2's turn Bot1 casts Lightning Bolt, and it has no cascade.
+
+[Bot1 Deck]
+Black Lotus
+TARDIS
+Woodland Changeling
+Mox Ruby
+Lightning Bolt
+Island x2
+Memnite x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.TARDIS.Cast
+Bot1.Hand.Woodland Changeling.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.TARDIS.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(TARDIS > Bot2)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15

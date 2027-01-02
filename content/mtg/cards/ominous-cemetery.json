@@ -1,0 +1,5 @@
+{
+  "name": "Ominous Cemetery",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{5}, {T}, Exile this land: Target creature's owner shuffles it into their library."
+}

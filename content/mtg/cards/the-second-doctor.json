@@ -1,0 +1,8 @@
+{
+  "name": "The Second Doctor",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Time Lord Doctor",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Players have no maximum hand size.\nHow Civil of You — At the beginning of your end step, each player may draw a card. Each opponent who does can't attack you or permanents you control during their next turn."
+}

@@ -1,0 +1,43 @@
+# The 2016-04-08 ruling on Odric, Lunarch Marshal: with its ability on the stack at the beginning of combat Jump gives Memnite flying, and as
+# the ability resolves every creature Bot1 controls gains it.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Gleemox x5
+Odric, Lunarch Marshal
+Memnite
+Jump
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Odric, Lunarch Marshal.Cast
+[T1 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jump.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Odric, Lunarch Marshal.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot1.Battlefield.Odric, Lunarch Marshal.Keywords = Flying

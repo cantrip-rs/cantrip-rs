@@ -1,0 +1,79 @@
+# Bot1 cages one of two Shivan Dragons from its hand, not both, and pumps once. Unsummoned and cast again, Mairsil is a
+# new object (CR 400.7) but the card still has its cage counter, so with a second Shivan Dragon caged it has "{R}:
+# +1/+0" twice and may activate it twice this turn, though the earlier Mairsil did once, not three times (the rulings).
+
+[Variant]
+Bot1: hand 20; maximum 20
+
+[Bot1 Deck]
+Mairsil, the Pretender
+Shivan Dragon
+Shivan Dragon
+Unsummon
+Gleemox x15
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Mairsil, the Pretender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shivan Dragon#1; Shivan Dragon#2)
+Bot1.Choose(Shivan Dragon)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Mairsil, the Pretender.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mairsil, the Pretender.Power = 5
+! Bot1.Battlefield.Mairsil, the Pretender.Activate
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Mairsil, the Pretender)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Hand.Mairsil, the Pretender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shivan Dragon)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Red)
+Bot1.Battlefield.Mairsil, the Pretender.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mairsil, the Pretender.Activate(Ability: #3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mairsil, the Pretender.Power = 6
+! Bot1.Battlefield.Mairsil, the Pretender.Activate
+
+[Expect]
+Turn = 1
+Exile = Shivan Dragon; Shivan Dragon

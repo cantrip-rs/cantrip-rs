@@ -1,0 +1,47 @@
+# Mark of the Vampire gives the creature it enchants +2/+2 and lifelink: Bot2's Memnite, chosen over Bot1's, is a 3/3
+# with lifelink. Three green mana and one black pay {3}{B}; a noncreature permanent is refused.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Mark of the Vampire
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+! Bot1.Hand.Mark of the Vampire.Cast(Bot1.Battlefield.Gleemox#1)
+Bot1.Hand.Mark of the Vampire.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 3
+? Bot2.Battlefield.Memnite.Keywords = Lifelink
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)

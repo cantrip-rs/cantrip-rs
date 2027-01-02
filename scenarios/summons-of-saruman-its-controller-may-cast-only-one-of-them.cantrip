@@ -1,0 +1,42 @@
+# Summons of Saruman: "You may cast an instant or sorcery spell with mana value X or less from among them". With X 3 Bot1 mills
+# Lightning Bolt, Divination and Memnite. Divination, whose mana value is just 3, is cast and draws two cards; Lightning Bolt,
+# which could have been cast instead, stays in the graveyard.
+
+[Bot1 Deck]
+Summons of Saruman
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Island x3
+Lightning Bolt
+Divination
+Memnite
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Summons of Saruman.Cast(X: 3)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Swamp; Swamp
+Bot2.Life = 20
+Bot1.Graveyard = Divination; Summons of Saruman; Memnite; Lightning Bolt; Black Lotus

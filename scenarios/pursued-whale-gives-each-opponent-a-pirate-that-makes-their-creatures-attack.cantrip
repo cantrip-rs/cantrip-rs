@@ -1,0 +1,50 @@
+# Pursued Whale: "When this creature enters, each opponent creates a 1/1 red Pirate creature token with "This token can't block"
+# and "Creatures you control attack each combat if able."" Three players: Bot2 and Bot3 have one each. The token's "you" is its
+# controller (CR 109.5), so on turn 2 Bot2's Pirate must attack (CR 508.1d), and Bot3's can't block it. On turn 4 Bot1's Whale
+# may stay home.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Pursued Whale
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pursued Whale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Mox Sapphire; Pursued Whale
+? Bot2.Battlefield = Pirate Token
+? Bot3.Battlefield = Pirate Token
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Pirate Token > Bot3)
+[T2 Bot2.DeclareBlockers]
+! Bot3.Block
+[T2 Bot2.Main2]
+? Bot3.Life = 19
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Pursued Whale.Tapped = false
+Bot2.Battlefield.Pirate Token.Power = 1
+Bot2.Battlefield.Pirate Token.Toughness = 1
+Bot2.Battlefield.Pirate Token.Colors = Red
+Bot2.Battlefield.Pirate Token.Subtypes = Pirate

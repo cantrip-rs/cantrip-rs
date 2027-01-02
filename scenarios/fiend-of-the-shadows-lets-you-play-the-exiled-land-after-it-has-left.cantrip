@@ -1,0 +1,38 @@
+# Fiend of the Shadows: "you may play that card" covers a land, and lasts as long as the card is exiled, not as long as the Fiend is
+# there. Bot2, hit for 3, exiles one Mountain of its hand. Bot1 kills its own Fiend with Murder and plays the Mountain from exile.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Fiend of the Shadows
+Murder
+Swamp x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fiend of the Shadows.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fiend of the Shadows > Bot2)
+Bot2.Choose(Mountain)
+[Bot1.Main2]
+? Bot2.Life = 17
+? Exile = Mountain
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Fiend of the Shadows)
+Bot1.Exile.Mountain.Play
+[Bot1.End]
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield = Mountain
+Bot2.Hand.Count = 6

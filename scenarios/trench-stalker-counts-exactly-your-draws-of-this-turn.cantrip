@@ -1,0 +1,49 @@
+# Trench Stalker has deathtouch and lifelink as long as you've drawn two or more cards this turn. Bot2's three cards
+# from Ancestral Recall don't count, and neither does Bot1's one draw of turn 3; Reach Through Mists's card is the
+# second, and it has both. On turn 4 the count begins again.
+
+[Variant]
+Bot1: hand 9; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Trench Stalker
+Ancestral Recall
+Reach Through Mists
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Trench Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trench Stalker.Keywords = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Trench Stalker.Keywords = (absent)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Reach Through Mists.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trench Stalker.Keywords = Deathtouch; Lifelink
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Trench Stalker.Keywords = (absent)

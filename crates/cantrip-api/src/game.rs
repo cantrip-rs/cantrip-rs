@@ -173,11 +173,16 @@ pub struct CastTerms {
     pub any_color: bool,
     /// Colorless mana may be spent as though it were mana of any color for it (CR 609.4b, `PlayGrant::colorless_as_any_color`).
     pub colorless_as_any_color: bool,
+    /// Mana from a snow source may be spent as though it were mana of any color for it (CR 609.4b, `PlayGrant::snow_as_any_color`).
+    pub snow_as_any_color: bool,
     /// Generic mana added to its cost (CR 601.2f).
     pub more: u32,
     /// Generic mana taken off its total cost (CR 601.2f, 118.7a), one of the reductions applied after every increase: what the
     /// permission it is cast by takes off (`PlayGrant::less`, Urianger Augurelt's).
     pub reduced: u32,
+    /// What the permission it is cast by does to its total cost by a rule read as the total is determined (CR 601.2f), with the
+    /// targets announced (`PlayGrant::cost_change`, Mavinda, Students' Advocate's).
+    pub cost_change: Option<(CardId, u8)>,
     /// Mana added to its cost beside `more`, its colors included (CR 118.8, 601.2f): "by paying {R}{R} in addition to its other
     /// costs" (Ogre Battlecaster). It is owed whatever the spell is cast for, and is no part of its mana cost.
     pub added: ManaCost,
@@ -948,16 +953,15 @@ pub trait Query {
         &[]
     }
 
-    /// The opponent the target slot being chosen or checked is for, when it is one of a `TargetSpec::EACH_OPPONENT`
-    /// ("for each opponent, up to one target creature that player controls", CR 601.2c). `None` outside such a slot.
     /// Whether the targets are being judged as if the gift of the spell they are for were promised (CR 702.174m): asked of a
     /// gift spell with no target without it, to see whether the promise would give it one. `gift::promised` reads it.
     fn gift_assumed(&self) -> bool {
         false
     }
 
-    /// The opponent the target slot being judged is for: its opponent in a `TargetSpec::EACH_OPPONENT` slot, or the opponent
-    /// who chooses a slot of an opponent's choice (`TargetSpec::opponent_chooses`, CR 601.7a, 602.3a). None for any other.
+    /// The player the target slot being judged is for: its opponent in a `TargetSpec::EACH_OPPONENT` slot ("for each opponent, up to
+    /// one target creature that player controls", CR 601.2c), its player in a `TargetSpec::EACH_PLAYER` slot, or the opponent who chooses
+    /// a slot of an opponent's choice (`TargetSpec::opponent_chooses`, CR 601.7a, 602.3a). None for any other.
     fn slot_opponent(&self) -> Option<PlayerId> {
         None
     }
@@ -1006,7 +1010,9 @@ pub trait Query {
     /// second names the cycling ability, whose X is read as it is then (`triggers::x_of_that_cycling`, CR 107.3e, 608.2h). For an
     /// activated ability on the stack, whose targets are judged again or changed (CR 608.2b, 115.7), the first is the history's head
     /// as it was activated: "who has more life than you do as you activate this ability" (Keeper of the Light) reads the events
-    /// since from there. `[u32::MAX; 2]` elsewhere, and while an activated ability's targets are first chosen.
+    /// since from there. For a reflexive triggered ability made with a count (`Game::reflexive_trigger_counted`, CR 603.12) the
+    /// first is that count: "when you do, return target creature card with mana value X" on "you may pay {X}" (Isareth the Awakener).
+    /// `[u32::MAX; 2]` elsewhere, and while an activated ability's targets are first chosen.
     fn event_data(&self) -> [u32; 2] {
         [u32::MAX; 2]
     }
@@ -1573,6 +1579,11 @@ pub trait Query {
     /// What "with no abilities" asks besides the card's own text (`targets::has_no_abilities`).
     fn has_granted_way(&self, card: ObjectId) -> bool;
 
+    /// Whether `card` has madness where it is (CR 702.35a): its own (`CardDef::madness`), or one a permanent gives it
+    /// (`CardDef::granted_madness`: Falkenrath Gorger). Of a card that has left that zone, whether it had madness as it did (CR 608.2h).
+    /// "Whenever you discard a card, if it has madness" (Anje Falkenrath).
+    fn has_madness(&self, card: ObjectId) -> bool;
+
     /// Whether `card`, in a graveyard, has flashback an effect gives it there (CR 702.34a): a resolved spell's or ability's
     /// ("target instant or sorcery card in your graveyard gains flashback until end of turn", Snapcaster Mage;
     /// `PlayGrant::flashback`), or a permanent's ("each instant and sorcery card in your graveyard has flashback", Lier,
@@ -1672,6 +1683,14 @@ pub trait Game: Query {
     /// explores" (Twists and Turns) scries, once for each such effect (CR 614.5); the explore itself is the caller's
     /// (`cantrip_mechanics::explore`).
     fn would_explore(&mut self, creature: ObjectId);
+    /// Whether an effect has replaced `player`'s learning (CR 701.48a, 614.1a), so that they don't learn (CR 614.6): "you may instead
+    /// return this card to the battlefield" (Retriever Phoenix) is asked and done here. The learning itself is the caller's
+    /// (`cantrip_mechanics::learn::learn`).
+    fn would_learn(&mut self, player: PlayerId) -> bool;
+    /// How many cards `player` scries when told to scry `count`, once every effect that changes the number has applied (CR 614.1a:
+    /// "scry that many cards plus one instead"), before any card is looked at. `cantrip_mechanics::scry` and `scry_at_once` ask it,
+    /// never for scry 0 (CR 701.22b).
+    fn scry_count(&mut self, player: PlayerId, count: u32) -> u32;
     /// "`receiver` gains all activated abilities of `donor`" for `duration` (CR 602.1, 611.2c, 613.1f): the activated abilities `donor`
     /// has as the effect begins, mana abilities and activated keywords among them, however it has them, but no special action (CR
     /// 116.2). Each becomes the receiver's own, so "this permanent" in it, or its name, means the receiver (CR 201.5); one another
@@ -1811,6 +1830,11 @@ pub trait Game: Query {
     /// offered when it is impossible), offers a sacrifice as one option among others, or as a cost to pay "unless", asks it
     /// (CR 118.3).
     fn can_sacrifice(&self, player: PlayerId, permanent: ObjectId) -> bool;
+    /// Whether the resolving spell or ability can cause its controller to exile this object (CR 101.2): not a permanent
+    /// its `CardDef::triggered_cause_bans` name (The Master, Multiplied). A choice of what to exile asked of that player with
+    /// `Purpose::Exile` already offers only these; "you may exile" and "unless you exile" ask it first (CR 608.2d: not offered
+    /// when it is impossible).
+    fn can_exile(&self, object: ObjectId) -> bool;
     /// Whether `player` could get `kind` counters now (CR 122.1, 101.2): no static ability says they can't (Melira,
     /// Sylvok Outcast's "you can't get poison counters"). A cost of getting counters (ward) is paid only when this holds
     /// (CR 118.3).
@@ -1910,16 +1934,21 @@ pub trait Game: Query {
     /// applied among the others that modify how it enters, in the order its controller chooses (CR 616.1), and judged on it
     /// as it would exist on the battlefield as it applies (CR 614.12) - after the copy effect it enters with (CR 616.1c), so
     /// a Phyrexian Metamorph entering as a copy of an artifact is no creature, and an artifact March of the Machines makes a
-    /// creature is one. Returns the new object.
-    fn put_onto_battlefield_with_counters_if(&mut self, object: ObjectId, controller: PlayerId, tapped: bool, counters: CountersIf) -> Result<ObjectId, Suspend>;
+    /// creature is one. A subtype it names is read through the words of `item`, the spell or ability putting it there (CR 612.2).
+    /// Returns the new object.
+    fn put_onto_battlefield_with_counters_if(&mut self, item: &StackItem, object: ObjectId, controller: PlayerId, tapped: bool, counters: CountersIf) -> Result<ObjectId, Suspend>;
     /// `put_onto_battlefield_with_counters_if` for several objects at once (CR 603.6a), each judged on its own: the cards of a
     /// merged permanent returned together (CR 731.3c). Teferi's Time Twist. The new objects.
-    fn put_all_onto_battlefield_with_counters_if(&mut self, objects: &[(ObjectId, PlayerId, bool)], counters: CountersIf) -> Result<Vec<ObjectId>, Suspend>;
+    fn put_all_onto_battlefield_with_counters_if(&mut self, item: &StackItem, objects: &[(ObjectId, PlayerId, bool)], counters: CountersIf) -> Result<Vec<ObjectId>, Suspend>;
     /// Whether a counter of `kind` can't be put on `object`, controlled by `controller`, right now (CR 122.6, 101.2): a static
     /// ability on the battlefield says so (Solemnity's "counters can't be put on creatures", Melira's -1/-1 counters). Asked
     /// of a permanent entering as its own replacement is applied, it is judged as it would exist on the battlefield
     /// (CR 614.12), which is how riot learns that the +1/+1 counter it chose can't be put on it (its ruling).
     fn counters_banned(&self, object: ObjectId, controller: PlayerId, kind: CounterKind) -> bool;
+    /// Whether counters of `kind` may be removed from `object` right now (CR 101.2, 122.1, `CardDef::counter_removal_bans`: Fear of
+    /// Sleep Paralysis). A card that offers counters to take off offers only those that may be (CR 608.2d); what comes off is
+    /// what `remove_counters` says.
+    fn can_remove_counters(&self, object: ObjectId, kind: CounterKind) -> bool;
     /// Whether `player` can't draw `n` more cards right now (CR 121.2b, 121.3, 614.17): a static ability of a permanent with its
     /// abilities, or of an emblem, says so (`CardDef::cant_draw`), each rules text of a merged permanent included (CR
     /// 702.140e). With `n` of 1 it is about the card about to be drawn, which then is not drawn and which no replacement
@@ -2233,7 +2262,8 @@ pub trait Game: Query {
     /// `reflexive_trigger` for an ability that counts what the first part did (CR 603.12): "When you discard one or
     /// more nonland cards this way, tap up to that many target creatures". `count` is that many: a
     /// `TargetSpec::COUNTED` bound of the ability's target slots reads it as the ability is put on the stack, and its
-    /// stack item's `x` is it, for an effect that does "that many" of something (and for a copy of the ability).
+    /// stack item's `x` is it, for an effect that does "that many" of something (and for a copy of the ability). The filter of
+    /// its targets reads it as the first of `Query::event_data` ("target creature card with mana value X").
     fn reflexive_trigger_counted(&mut self, source: ObjectId, controller: PlayerId, ability: AbilityRef, subject: Target, count: u32);
     /// `reflexive_trigger`, carrying the objects the first part acted on to the ability (`event_objects` of its stack
     /// item), as `delayed_trigger_about` does (CR 603.12, 603.7c): "When you put one or more Equipment onto the battlefield
@@ -2340,6 +2370,16 @@ pub trait Game: Query {
     /// cleanup step when it is ended during one. Abilities that trigger from here on go on the stack in that cleanup step,
     /// and players then get priority, with another cleanup step after it (725.1f, 514.3a).
     fn end_the_turn(&mut self) -> Result<(), Suspend>;
+    /// "Restart the game, leaving in exile [`left_in_exile`]" (CR 728), from a resolving spell or ability written in stages, as
+    /// `ask_then` is: this game ends, nobody winning, losing or drawing it, and every player still in it starts a new one, the
+    /// controller of the spell or ability first (728.1a). The resolution goes on at stage `next` once the new game's hands are
+    /// kept and its opening-hand actions taken, just before the first turn's untap step (728.4).
+    ///
+    /// Nothing of this game reaches the new one: no effect, counter, designation, emblem or waiting ability, no object, no turn
+    /// and no event of its history. Each player's cards are their deck again, wherever they were and whoever brought them into
+    /// the game (728.2). Of a card left in exile (728.5) there is a new object there, exiled with what the old one was
+    /// (`Query::exiled_with`), which is how the stages after find it.
+    fn restart_then(&mut self, next: u16, left_in_exile: &[ObjectId]) -> Suspend;
     /// "End the combat phase" (CR 725.2), from a resolving spell or ability, if the game is in a combat phase (nothing
     /// happens outside one, 725.2g): triggered abilities waiting to be put on the stack cease to exist (725.2a); every object
     /// on the stack is exiled, the resolving one included (725.2b), so the spell or ability that ends the phase does not go
@@ -2520,7 +2560,14 @@ pub trait Game: Query {
     /// With `once`, it is a way to play a single card: the first spell cast or land played by it uses it up (Tarrian's Journal's
     /// "a creature spell", Wish's "a card").
     fn give_a_way_this_turn(&mut self, item: &StackItem, player: PlayerId, index: u8, once: bool) {
-        let kind = EffectKind::LastingWay { card: item.ability.card, index, player, words: self.words(item.object), once };
+        let kind = EffectKind::LastingWay { card: item.ability.card, index, player, words: self.words(item.object), once, whose: None };
+        self.add_player_effect(item.controller, item.object, kind, Duration::EndOfTurn);
+    }
+    /// `give_a_way_this_turn` for the cards in one player's graveyard, `whose`: "you may cast a creature spell from that player's
+    /// graveyard this turn" (CR 611.2a, 601.3). It chooses no card, so it reaches what is put there later; the way itself says
+    /// `GrantedWay::any_graveyard`, which this narrows to the one. Whispersteel Dagger.
+    fn give_a_way_from_graveyard_this_turn(&mut self, item: &StackItem, player: PlayerId, index: u8, once: bool, whose: PlayerId) {
+        let kind = EffectKind::LastingWay { card: item.ability.card, index, player, words: self.words(item.object), once, whose: Some(whose) };
         self.add_player_effect(item.controller, item.object, kind, Duration::EndOfTurn);
     }
     /// A rule about an open set of objects (CR 611.2c), made by the resolving spell or ability `item`: the `index`th of the
@@ -2583,7 +2630,8 @@ pub trait Game: Query {
     fn reorder_graveyard_at_random(&mut self, player: PlayerId);
     /// Whether the spell or ability resolving may cause `searcher` to search the library of `library` (CR 701.23)
     /// now: false when a rule forbids it (CR 101.2: "can't" wins, `CardDef.cause_rules` with `CauseKind::Search`, as Ashiok,
-    /// Dream Render's "can't cause their controller to search their library"). A search that can't be made finds nothing
+    /// Dream Render's "can't cause their controller to search their library"; `LastingRuleKind::CantSearch`, a resolved spell's
+    /// "players can't search libraries this turn", Shadow of Doubt). A search that can't be made finds nothing
     /// and records no search, but a "then shuffle" still shuffles; a "you may search" is not offered (Ashiok's rulings).
     /// The library recipes ask it (`cantrip_mechanics::search_library`, `library::ask_may_search`): a card that picks
     /// cards out of a library some other way asks it itself (Doomsday).
@@ -2635,6 +2683,10 @@ pub trait Game: Query {
     /// The votes `player` has while voting beyond their first: what each permanent they control says, added up (the rulings of
     /// Brago's Representative and Tivit, Seller of Secrets).
     fn additional_votes(&self, player: PlayerId) -> VotesBeyondFirst;
+    /// How many additional times `player` faces a villainous choice they would face
+    /// (`PlayRule::OpponentsAdditionalVillainousChoices`): what each permanent their opponents control says, added up, as each of
+    /// those replacement effects applies once (CR 614.5).
+    fn additional_villainous_choices(&self, player: PlayerId) -> u32;
     /// Records that `player` paid the cumulative upkeep of `permanent`, or did not (CR 702.24a): `cantrip_mechanics::cumulative_upkeep`
     /// calls it as the ability resolves, before the permanent of a cost not paid is sacrificed.
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool);
@@ -2650,6 +2702,10 @@ pub trait Game: Query {
     /// (CR 701.3b) or already is. It becomes a new object with respect to what it is attached to (CR 701.3c, 613.7e).
     /// Returns whether it became attached (`Event::Attached`): "when one or more Equipment become attached this way".
     fn attach(&mut self, attachment: ObjectId, host: ObjectId) -> bool;
+    /// `attach` of an Equipment to `host` "as though [it] were a creature" (equip planeswalker; Luxior, Giada's Gift's ruling): CR 301.5's
+    /// creature is not asked of it as it is attached, and everything else is. Whether the Equipment stays is judged as ever,
+    /// so it becomes unattached when `host` is no creature once it is (CR 301.5c, 704.5n).
+    fn attach_as_though_to_a_creature(&mut self, equipment: ObjectId, host: ObjectId) -> bool;
     /// `attach` of each of `attaching`, an attachment and its host, as one instruction does it (CR 701.3a, 608.2c): at once, so whether
     /// each may be attached is judged before any is - protection one of them gives a host keeps none of the others off it, though
     /// it may put them off as a state-based action (CR 702.16c-d). In the order of their new timestamps, `timestamp_order`'s.
@@ -2793,6 +2849,10 @@ pub trait Game: Query {
     /// battlefield (CR 610.3), no stack and nothing
     /// to respond to; and if `by` has already left, nothing is exiled at all (CR 610.3b). The new objects.
     fn exile_with(&mut self, cards: &[ObjectId], by: Linked, until_leaves: bool) -> Vec<ObjectId>;
+    /// `exile_with` for good, where the text has `player`, and not the ability's controller, exile them ("an opponent chooses a
+    /// permanent you control ... and exiles it", CR 608.2c): what can't cause the controller to exile doesn't stop it (CR 101.2).
+    /// Wormfang Crab.
+    fn exile_with_by(&mut self, player: PlayerId, cards: &[ObjectId], by: Linked) -> Vec<ObjectId>;
     /// Cards already in exile become linked to `by` as though exiled by it (CR 607.2a), for `exiled_with(by)` to find: the
     /// exiled cards used to craft a permanent (CR 702.167c), linked to the craft card in exile that is about to return as it.
     /// Nothing returns them (CR 610.3 does not apply). A card no longer in exile, or no longer the object it was, is left
@@ -2829,6 +2889,8 @@ pub trait Game: Query {
     /// together, each of them what `values` lists. For each object, in the order given, the permanent it became, or None if it did not
     /// enter face down.
     fn put_all_onto_battlefield_face_down_as(&mut self, objects: &[(ObjectId, PlayerId)], values: CardId) -> Result<Vec<Option<ObjectId>>, Suspend>;
+    /// `put_all_onto_battlefield_face_down_as`, the permanents entering tapped (CR 110.5b, 614.1): Missy.
+    fn put_all_onto_battlefield_face_down_as_tapped(&mut self, objects: &[(ObjectId, PlayerId)], values: CardId) -> Result<Vec<Option<ObjectId>>, Suspend>;
     /// `put_onto_battlefield_face_down` for several objects at once (CR 110.2a): they enter together, so each sees the others
     /// enter (CR 603.6a). For each object, the permanent it became, or None if it did not enter face down.
     fn put_all_onto_battlefield_face_down(&mut self, objects: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Vec<Option<ObjectId>>, Suspend>;
@@ -2908,6 +2970,12 @@ pub trait Game: Query {
     /// revealed as a cost is paid (`pay::source::REVEAL_SECRET_TYPE`). A later choice by the same ability replaces it. Nothing if the
     /// permanent is no longer on the battlefield. `among` is what it was chosen among, which every player knows.
     fn remember_secret_subtype(&mut self, by: Linked, subtype: Subtype, among: [Subtype; 3], player: PlayerId);
+    /// A player `player` chose in secret as `by`, an ability of a permanent, resolved: "When this creature enters, secretly choose an
+    /// opponent" (Stalking Leonin). What `Entering::secret_player` is for a choice made as the permanent enters, kept as
+    /// `remember_secret_subtype` keeps a type: read with `GameState::secret_player`, never as a plain chosen player, and shown to no
+    /// other player until it is revealed as a cost is paid (`pay::source::REVEAL_SECRET_PLAYER`). A later choice by the same
+    /// ability replaces it. Nothing if the permanent is no longer on the battlefield.
+    fn remember_secret_player(&mut self, by: Linked, chosen: PlayerId, player: PlayerId);
     fn exile(&mut self, object: ObjectId) -> ObjectId {
         let owner = self.obj(object).owner;
         self.move_to(object, Zone::exile(owner))
@@ -2993,7 +3061,8 @@ pub trait Game: Query {
     ) -> Result<(), Suspend>;
     /// The player loses all unspent mana (CR 106.4, 609.1): normal, restricted and extended-duration mana alike.
     /// Unlike step/phase emptying, this ignores rules keeping mana as steps and phases end. Returns the lost types,
-    /// for an instruction that counts them ("add an amount of {C} equal to the amount of mana lost this way", Pygmy Hippo).
+    /// for an instruction that counts them ("add an amount of {C} equal to the amount of mana lost this way", Pygmy Hippo). The life
+    /// it costs the player, where a permanent says so (`CardDef::lost_mana_costs_life`), is lost with it.
     fn empty_mana_pool(&mut self, player: PlayerId) -> ManaPool;
     /// "[`from`] loses all unspent mana and [`to`] adds the mana lost this way" (CR 106.13: Drain Power): the mana `from`
     /// loses (`empty_mana_pool`: none that becomes other mana instead) is put into `to`'s pool, the same mana - what produced
@@ -3099,6 +3168,10 @@ pub trait Game: Query {
     /// Chooses one kind of counter already on `object`, without removing it (CR 122.1, 608.2d). No choice when the object
     /// has changed zones, phased out, or has no counters; otherwise the sole kind is automatic and several kinds are asked.
     fn choose_counter_kind(&mut self, player: PlayerId, source: ObjectId, object: ObjectId) -> Result<Option<CounterKind>, Suspend>;
+    /// `choose_counter_kind` for an effect that removes the counter chosen from `object`, or moves it onto `onto`: only among the
+    /// kinds for which that is possible (CR 608.2d, 122.5) - one that may be removed (`can_remove_counters`), and that `onto` can have
+    /// put on it (`counters_banned`).
+    fn choose_counter_kind_to_remove(&mut self, player: PlayerId, source: ObjectId, object: ObjectId, onto: Option<ObjectId>) -> Result<Option<CounterKind>, Suspend>;
     /// `choose_counter_kind` for a cost that removes a counter of any kind from `object` (CR 118.3, `pay::source::REMOVE_A_COUNTER`):
     /// the payer may give the payment up instead (CR 734.1), and `None` is that or no counter there.
     fn choose_counter_kind_to_pay(&mut self, player: PlayerId, source: ObjectId, object: ObjectId) -> Result<Option<CounterKind>, Suspend>;

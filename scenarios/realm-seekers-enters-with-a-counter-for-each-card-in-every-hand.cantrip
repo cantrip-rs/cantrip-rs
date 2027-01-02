@@ -1,0 +1,45 @@
+# Realm Seekers: "enters with X +1/+1 counters on it, where X is the total number of cards in all players' hands" (CR 614.1c, 402.1,
+# 122.1). Turn 1, Black Lotus (green) and Mox Pearl, Mox Jet, Mox Ruby pay {4}{G}{G}. Bot1's hand then holds two Islands and Bot2's
+# hand holds seven Islands, so X is 9: an opponent's hand counts too, and the spell itself is not in a hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Realm Seekers
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Realm Seekers.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Realm Seekers.Counters.PlusOnePlusOne = 9
+
+[Expect]
+Bot1.Battlefield.Realm Seekers.Counters.PlusOnePlusOne = 9
+Bot1.Battlefield.Realm Seekers.Power = 9
+Bot1.Battlefield.Realm Seekers.Toughness = 9
+Bot1.Hand = Island; Island
+Bot2.Hand.Count = 7

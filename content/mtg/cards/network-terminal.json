@@ -1,0 +1,6 @@
+{
+  "name": "Network Terminal",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add one mana of any color.\n{1}, {T}, Tap another untapped artifact you control: Draw a card, then discard a card."
+}

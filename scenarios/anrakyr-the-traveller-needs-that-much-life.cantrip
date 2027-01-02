@@ -1,0 +1,35 @@
+# At 3 life Bot1 can't pay 4 for Juggernaut (CR 119.4), but Sol Ring's 1 it can.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Anrakyr the Traveller
+Juggernaut
+Sol Ring
+Island x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Anrakyr the Traveller.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Anrakyr the Traveller > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Juggernaut)
+Bot1.Choose(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 2
+Bot1.Battlefield = Anrakyr the Traveller; Sol Ring

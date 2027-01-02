@@ -1,0 +1,130 @@
+# Archon of Falling Stars: "Flying. When this creature dies, you may return target enchantment card from your graveyard to the battlefield."
+# Bot2 Dawns Bot1's Absolute Grace on T4 and on T6 (the second copy), so both are in Bot1's graveyard. On T8 Bot2 Dawns its own Absolute Law,
+# which gives every creature protection from red, so Bot2's Bolts can target the Archon only after the Law is gone. On T10 Bot2 Bolts the
+# Archon twice (3 + 3 damage kills the 4/4). The dies trigger refuses Bot2's Absolute Law (in Bot2's graveyard) and returns the first Absolute
+# Grace from Bot1's graveyard, which holds two Absolute Graces and the Archon.
+
+[Bot1 Deck]
+Gleemox
+Mox Pearl
+Archon of Falling Stars
+Absolute Grace
+Absolute Grace
+Plains x5
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Absolute Law
+Dawn to Dusk
+Dawn to Dusk
+Dawn to Dusk
+Plains
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Absolute Grace.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Absolute Law.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dawn to Dusk.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot1.Battlefield.Absolute Grace)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Absolute Grace.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Dawn to Dusk.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot1.Battlefield.Absolute Grace)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Archon of Falling Stars.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Archon of Falling Stars.Power = 4
+? Bot1.Battlefield.Archon of Falling Stars.Keywords = Flying
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Dawn to Dusk.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot2.Battlefield.Absolute Law)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 4
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archon of Falling Stars)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archon of Falling Stars)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot2.Graveyard.Absolute Law)
+Bot1.Target(Bot1.Graveyard.Absolute Grace#1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T10 Bot2.Main2]
+
+[Expect]
+Turn = 10
+Bot1.Graveyard = Archon of Falling Stars; Absolute Grace
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 6

@@ -5,7 +5,9 @@
 //! able" (`EffectKind::MustBlockEach`, Blaze of Glory) is a requirement for each attacker (CR 509.1c). A creature blocking
 //! several divides its combat damage among them as its controller chooses (CR 510.1d), triggers "whenever this creature
 //! blocks" once (CR 509.3a) and "whenever it blocks a creature" for each (CR 509.3b), and one of those attackers leaving
-//! combat leaves it blocking the rest. Over test cards; every declaration is judged by the core's validator.
+//! combat leaves it blocking the rest. The fewest creatures that may block an attacker, by a static ability that counts them
+//! (`CardDef::blocker_minimums`: Tromokratis), is judged with these. Over test cards; every declaration is judged by the core's
+//! validator.
 
 use crate::{Game, Setup};
 use cantrip_api::*;
@@ -128,8 +130,17 @@ static COMPOSED: CardDef = CardDef {
     ..TWO_HEADED
 };
 
+/// "Can't be blocked unless all creatures defending player controls block it."
+fn all_or_none(q: &dyn Query, source: ObjectId, attacker: ObjectId) -> Option<usize> {
+    let defending = q.defending_player(source).filter(|_| source == attacker)?;
+    Some(q.permanents_of(defending).into_iter().filter(|&p| q.chars(p).is(CardType::Creature)).count())
+}
+static KRAKEN: CardDef = CardDef { blocker_minimums: &[all_or_none], ..creature("Multi Block Test Kraken", 8, 8, Keywords::NONE) };
+/// The same with menace, so two at least (CR 702.111b).
+static MENACING: CardDef = CardDef { blocker_minimums: &[all_or_none], ..creature("Multi Block Test Menacing", 8, 8, Keywords::of(&[Keyword::Menace])) };
+
 fn table() -> &'static CardTable {
-    Box::leak(Box::new(CardTable::new([&FILLER, &BLAZE, &VALOR, &HEROISM, &KILL, &BEAR, &FLYER, &WALL, &TWO_HEADED, &WATCHER, &COMPOSED])))
+    Box::leak(Box::new(CardTable::new([&FILLER, &BLAZE, &VALOR, &HEROISM, &KILL, &BEAR, &FLYER, &WALL, &TWO_HEADED, &WATCHER, &COMPOSED, &KRAKEN, &MENACING])))
 }
 
 /// A game of two on turn 1, each deck starting with `spells` (P0's, then P1's), and `permanents` on the battlefield.
@@ -364,4 +375,38 @@ fn generated_and_upstream_block_allowances_compose_once() {
         assert!(legal(&g, &ask, &blocks[..4]));
         assert_eq!(legal(&g, &ask, &blocks), resolved);
     }
+}
+
+/// CR 509.1b: a minimum a static ability counts holds for its attacker alone, every one of those creatures or none; with menace
+/// beside it the greater of the two holds.
+#[test]
+fn an_attacker_blocked_by_all_or_none_is_blocked_by_no_fewer() {
+    let (mut g, ids) = game([&[], &[]], &[(&KRAKEN, P0), (&BEAR, P0), (&BEAR, P1), (&BEAR, P1), (&BEAR, P1)]);
+    let (kraken, bear, b1, b2, b3) = (ids[0], ids[1], ids[2], ids[3], ids[4]);
+    let ask = declare(&mut g, &[kraken, bear]);
+    assert!(legal(&g, &ask, &[]));
+    assert!(legal(&g, &ask, &[(b1, bear)]));
+    assert!(!legal(&g, &ask, &[(b1, kraken), (b2, kraken)]));
+    assert!(!legal(&g, &ask, &[(b1, kraken), (b2, kraken), (b3, bear)]));
+    assert!(legal(&g, &ask, &[(b1, kraken), (b2, kraken), (b3, kraken)]));
+}
+
+/// With one creature, "all" is one, and menace still asks for two: that creature can't block it, and one without menace it can.
+#[test]
+fn the_greatest_minimum_holds() {
+    let (mut g, ids) = game([&[], &[]], &[(&KRAKEN, P0), (&MENACING, P0), (&BEAR, P1)]);
+    let ask = declare(&mut g, &[ids[0], ids[1]]);
+    assert!(legal(&g, &ask, &[(ids[2], ids[0])]));
+    assert!(!legal(&g, &ask, &[(ids[2], ids[1])]));
+}
+
+/// A creature that is tapped is one of "all creatures" too, so nothing can block, and no declaration is asked for.
+#[test]
+fn a_tapped_creature_is_one_that_must_block() {
+    let (mut g, ids) = game([&[], &[]], &[(&KRAKEN, P0), (&BEAR, P1), (&BEAR, P1)]);
+    g.state.update_obj(ids[2], |o| o.tapped = true);
+    let attack = until(&mut g, |_, r| matches!(r.kind, RequestKind::DeclareAttackers { .. }));
+    g.answer(attack.id, P0, Answer::Attack(vec![(ids[0], Target::Player(P1))])).unwrap();
+    let next = until(&mut g, |g, r| matches!(r.kind, RequestKind::DeclareBlockers { .. }) || g.state.turn.step() > Step::CombatDamage);
+    assert!(!matches!(next.kind, RequestKind::DeclareBlockers { .. }) || !legal(&g, &next, &[(ids[1], ids[0])]));
 }

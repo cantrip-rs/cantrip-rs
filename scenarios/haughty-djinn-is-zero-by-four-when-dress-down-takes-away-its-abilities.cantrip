@@ -1,0 +1,49 @@
+# Haughty Djinn's power counts its controller's instant and sorcery cards (CR 604.3); Thought Scour makes it 1/4. Bot2's Dress Down takes the
+# ability away (CR 613.1f), and what is left is 0/4: the power it has no value for is 0 (CR 208.5), the printed toughness stays.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Thought Scour
+Haughty Djinn
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Dress Down
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Haughty Djinn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Haughty Djinn.Power = 1
+[T6 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dress Down.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Haughty Djinn.Power = 0
+Bot1.Battlefield.Haughty Djinn.Toughness = 4

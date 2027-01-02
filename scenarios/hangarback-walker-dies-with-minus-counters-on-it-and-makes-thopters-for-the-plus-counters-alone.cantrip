@@ -1,0 +1,35 @@
+# Hangarback Walker cast with X=2 has two +1/+1 counters. Puncture Blast (wither) puts three -1/-1 counters on it, and it dies with both
+# kinds on it (CR 704.3). "For each +1/+1 counter on this creature" counts those alone: two Thopters, not five (CR 122.1, 608.2h).
+
+[Bot1 Deck]
+Hangarback Walker
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Puncture Blast
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hangarback Walker.Cast(X: 2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Puncture Blast.Cast(Bot1.Battlefield.Hangarback Walker)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Hangarback Walker
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Thopter Token; Thopter Token

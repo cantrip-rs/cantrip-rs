@@ -1,0 +1,35 @@
+# Drawn from Dreams with a library of three: the top seven is only those three, so Bot1 takes the Mountain and the Plains
+# and the Swamp goes to the bottom, leaving one card in the library.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Drawn from Dreams
+Island
+Island
+Island
+Mountain
+Plains
+Swamp
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drawn from Dreams.Cast
+Bot1.Arrange(Mountain; Plains | Swamp)
+[Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Island; Island; Mountain; Plains
+Bot1.Library.Count = 1

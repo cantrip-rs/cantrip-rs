@@ -1,0 +1,54 @@
+# Matopi Golem's "{1}: Regenerate this creature. When it regenerates this way, put a -1/-1 counter on it." (CR 701.19a, 603.12): the {1} is
+# all the mana Bot1 has, so a second activation is refused. The first Murder uses the shield: the Golem is tapped and still 3/3 until its
+# trigger resolves, then 2/2. The shield is gone, so the second Murder destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Matopi Golem
+Black Lotus
+Black Lotus
+Murder
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Matopi Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Matopi Golem.Activate
+? Bot1.Mana =
+! Bot1.Battlefield.Matopi Golem.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Matopi Golem)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Matopi Golem.Tapped = true
+? Bot1.Battlefield.Matopi Golem.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Matopi Golem.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Matopi Golem.Power = 2
+? Bot1.Battlefield.Matopi Golem.Toughness = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Matopi Golem)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Matopi Golem = (absent)
+Bot1.Graveyard.Count = 7

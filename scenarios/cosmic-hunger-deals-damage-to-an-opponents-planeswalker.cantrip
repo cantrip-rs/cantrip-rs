@@ -1,0 +1,34 @@
+# Elite Vanguard deals 2 damage to Bot2's Jace Beleren, a planeswalker: 3 loyalty becomes 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Elite Vanguard
+Cosmic Hunger
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cosmic Hunger.Cast
+Bot1.Target(Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1

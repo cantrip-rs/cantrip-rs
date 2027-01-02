@@ -1,0 +1,59 @@
+# Blaze with X = 3 has mana value 4 on the stack (CR 202.3e). Bot2 counters it while the ability waits: X is what the
+# mana value last was (CR 608.2h), and Bot2's own Memnite, a legal target, gets four counters. Bot1's next spell
+# triggers nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus x2
+Ride the Avalanche
+Blaze
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Memnite
+Counterspell
+Mox Sapphire
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ride the Avalanche.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Blaze.Cast(Bot2; X: 3)
+Bot1.Choose(Confirm X)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Blaze)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Blaze.Colors = Red
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 4

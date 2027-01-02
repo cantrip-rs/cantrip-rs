@@ -1,0 +1,39 @@
+# Mikaeus, the Lunarch: "Mikaeus enters with X +1/+1 counters on it" (CR 614.1c, 122.6) and "{T}: Put a +1/+1 counter on Mikaeus"
+# (CR 602.2). Bot1 casts it with X = 2 from three Moxen (one white for {W}), so it is a 2/2. Its tap ability is not available
+# until its controller's next turn (summoning sickness, CR 302.6), and then it taps for a third counter and is tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mikaeus, the Lunarch
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mikaeus, the Lunarch.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mikaeus, the Lunarch.Counters.PlusOnePlusOne = 2
+! Bot1.Battlefield.Mikaeus, the Lunarch.Activate(Ability: Put a +1/+1 counter on Mikaeus; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mikaeus, the Lunarch.Activate(Ability: Put a +1/+1 counter on Mikaeus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mikaeus, the Lunarch.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Mikaeus, the Lunarch.Power = 3
+Bot1.Battlefield.Mikaeus, the Lunarch.Toughness = 3
+Bot1.Battlefield.Mikaeus, the Lunarch.Tapped = true

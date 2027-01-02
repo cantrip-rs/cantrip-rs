@@ -1,0 +1,6 @@
+{
+  "name": "Wrap in Vigor",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Regenerate each creature you control."
+}

@@ -1,0 +1,49 @@
+# Loyal Subordinate: "each opponent loses 3 life." Of three players Bot1 controls its commander Raging Goblin as combat
+# begins on turn 1: Bot2 and Bot3 each go from 40 to 37 and Bot1 stays at 40.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Black Lotus
+Loyal Subordinate
+Mountain x28
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Plains x30
+
+[Bot3 Commander]
+Llanowar Elves
+
+[Bot3 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Loyal Subordinate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Life = 40
+Bot2.Life = 37
+Bot3.Life = 37

@@ -1,0 +1,40 @@
+# Umaro, Raging Yeti: the die shows 2: mode two, "discard your hand, then draw four cards". Bot1 holds a Mountain and Lightning Bolt, which
+# go to the graveyard beside the Black Lotus; then four Islands come into its hand (library 13 -> 9).
+
+[Dice]
+2
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Umaro, Raging Yeti
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Umaro, Raging Yeti.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Mountain; Black Lotus
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 9

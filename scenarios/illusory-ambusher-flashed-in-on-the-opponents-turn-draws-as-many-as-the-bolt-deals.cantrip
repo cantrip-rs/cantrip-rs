@@ -1,0 +1,46 @@
+# Illusory Ambusher has flash: Bot1 casts it in Bot2's second-turn main phase, paying with two Black Lotuses (a 5-mana cost).
+# Bot2 then Bolts it for 3, and its trigger has Bot1 draw three cards - the three Islands left in Bot1's library, so the
+# library is empty after and nothing is drawn from an empty library. The Ambusher (toughness 1) dies to the Bolt.
+# Bot1's hand: Ambusher, Islands x3 after turn 1; cast on turn 2 and three drawn gives six. Bot2 pays Bolt's {R} with the Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Illusory Ambusher
+Island x7
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Swamp x5
+Swamp x5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Illusory Ambusher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Illusory Ambusher)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island
+Bot1.Graveyard = Illusory Ambusher; Black Lotus; Black Lotus
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 0
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield = Mountain

@@ -1,0 +1,12 @@
+{
+  "name": "Skyfire Phoenix",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Phoenix",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying, haste\nWhen you cast your commander, return this card from your graveyard to the battlefield.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

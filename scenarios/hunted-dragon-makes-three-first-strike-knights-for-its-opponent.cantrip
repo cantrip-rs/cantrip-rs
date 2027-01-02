@@ -1,0 +1,46 @@
+# Hunted Dragon (5 mana, 6/6 flying haste): "When this creature enters, target opponent creates three 2/2 white Knight creature
+# tokens with first strike" (CR 111.2, 603.6a, 702.7). Bot1 casts it on turn 1 for five: Black Lotus (Red), Mox Ruby and Mountain.
+# Bot2, not Bot1, gets the three Knights, each a white 2/2 with first strike.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Hunted Dragon
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hunted Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Hunted Dragon; Mountain; Mox Ruby
+? Bot2.Battlefield = Knight Token; Knight Token; Knight Token
+? Bot2.Battlefield.Knight Token#1.Power = 2
+? Bot2.Battlefield.Knight Token#1.Toughness = 2
+? Bot2.Battlefield.Knight Token#1.Colors = White
+? Bot2.Battlefield.Knight Token#1.Subtypes = Knight
+? Bot2.Battlefield.Knight Token#1.Token = true
+? Bot2.Battlefield.Knight Token#1.Keywords = FirstStrike
+
+[Expect]
+Bot1.Battlefield = Hunted Dragon; Mountain; Mox Ruby
+Bot2.Battlefield = Knight Token; Knight Token; Knight Token
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 20
+Bot2.Life = 20

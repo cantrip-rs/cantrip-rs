@@ -1,0 +1,71 @@
+# Riders of the Mark with two Humans of Bot1's costs {4}{R} (Bot2's Human doesn't count). It attacks at once (haste), gets
+# Giant Growth, and at Bot1's end step returns to hand for 7 Soldiers, its toughness then. Bot2's end step does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Riders of the Mark
+Elite Vanguard
+Elite Vanguard
+Mox Pearl
+Island
+Giant Growth
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Elite Vanguard
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+! Bot1.Hand.Riders of the Mark.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Riders of the Mark.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Attack(Riders of the Mark > Bot2)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Giant Growth.Cast(Riders of the Mark)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Riders of the Mark = (absent)
+? Bot2.Life = 10
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Battlefield = Elite Vanguard; Elite Vanguard; Island; Mox Emerald; Mox Emerald; Mox Pearl; Human Soldier Token; Human Soldier Token; Human Soldier Token; Human Soldier Token; Human Soldier Token; Human Soldier Token; Human Soldier Token

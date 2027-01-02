@@ -1,0 +1,6 @@
+{
+  "name": "Reckless Air Strike",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Reckless Air Strike deals 3 damage to target creature with flying.\n• Destroy target artifact."
+}

@@ -1,0 +1,72 @@
+# Exploding Barrel deals 20 damage, no more: Ancient Adamantoise with Giant Growth has toughness 23 and survives with 20 damage marked on it.
+# Three pressure counters (turns 3, 5 and 7) make the ability cost {5} on turn 9. "Activate only as a sorcery" (CR 307.5): with the {5} in the
+# pool it is refused while Giant Growth is still on the stack, and accepted once the stack is empty.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Ancient Adamantoise
+Exploding Barrel
+Forest
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ancient Adamantoise.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Exploding Barrel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Exploding Barrel.Activate(Ability: #1; Color: Red)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Exploding Barrel.Activate(Ability: #1; Color: Red)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Exploding Barrel.Activate(Ability: #1; Color: Red)
+? Bot1.Battlefield.Exploding Barrel.Counters.Pressure = 3
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ancient Adamantoise)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack = Giant Growth
+! Bot1.Battlefield.Exploding Barrel.Activate(Ability: #2; Bot1.Battlefield.Ancient Adamantoise)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Exploding Barrel.Activate(Ability: #2; Bot1.Battlefield.Ancient Adamantoise)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Ancient Adamantoise.Toughness = 23
+Bot1.Battlefield.Ancient Adamantoise.Damage = 20
+Bot1.Graveyard = Exploding Barrel; Giant Growth; Black Lotus

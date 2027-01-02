@@ -1,0 +1,59 @@
+# Gunner Conscript with Bonesplitter is 5/3, and Bot2's Shock leaves it alive with 2 damage. Nature's Claim then destroys Bonesplitter: the
+# Conscript is 2/2 and the damage still marked on it is lethal (CR 704.5g and the 2024-03-08 ruling). When it dies the Equipment has already
+# left, so it was not equipped (CR 603.10a) and no Junk token is made. Nature's Claim gives Bot1 4 life.
+
+[Bot1 Deck]
+Gunner Conscript
+Bonesplitter
+Black Lotus
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Shock
+Nature's Claim
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gunner Conscript.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Gunner Conscript)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Gunner Conscript)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gunner Conscript.Toughness = 3
+? Bot1.Battlefield.Gunner Conscript.Damage = 2
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Nature's Claim.Cast(Bot1.Battlefield.Bonesplitter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot1.Battlefield = Mox Emerald
+Bot1.Graveyard = Gunner Conscript; Bonesplitter; Black Lotus

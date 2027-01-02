@@ -1,0 +1,77 @@
+# Bot2's Clone copies Bot1's Familiar. Bot2 controls its commander, so the Clone is a 7/7 with the granted attack
+# trigger; Bot1's commander is still in the command zone, so the original stays 5/5 (CR 903.3d, 707.2). The Clone has
+# haste and attacks at once, and its trigger takes a creature of Bot1's.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Elvish Mystic
+
+[Bot2 Commander]
+Elvish Mystic
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Bot1 Deck]
+Tyrant's Familiar
+Memnite
+Gleemox x7
+Island x20
+
+[Bot2 Deck]
+Clone
+Gleemox x5
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Tyrant's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Command.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot1.Battlefield.Tyrant's Familiar)
+? Bot2.Battlefield.Tyrant's Familiar.Power = 7
+? Bot2.Battlefield.Tyrant's Familiar.Toughness = 7
+? Bot1.Battlefield.Tyrant's Familiar.Power = 5
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Tyrant's Familiar > Bot1)
+Bot2.Target(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 33
+Bot1.Graveyard = Memnite

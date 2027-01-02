@@ -1,0 +1,34 @@
+# Black Lotus makes three black for Netherborn Altar ({1}{B}) on turn 1. Its ability ({T}, put a soul counter) puts Liesa, Bot1's commander,
+# from the command zone into Bot1's hand, then Bot1 loses 3 life for the one soul counter: 40 to 37.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Swamp
+Netherborn Altar
+Black Lotus
+Island x4
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Netherborn Altar.Cast
+Bot1.Battlefield.Netherborn Altar.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Life = 37
+Bot1.Hand.Count = 5
+Bot1.Battlefield = Swamp; Netherborn Altar

@@ -1,0 +1,12 @@
+{
+  "name": "Akiri, Line-Slinger",
+  "manaCost": "{R}{W}",
+  "type": "Legendary Creature — Kor Soldier Ally",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "First strike, vigilance\nAkiri gets +1/+0 for each artifact you control.\nPartner (You can have two commanders if both have partner.)",
+  "keywords": [
+    "FirstStrike",
+    "Vigilance"
+  ]
+}

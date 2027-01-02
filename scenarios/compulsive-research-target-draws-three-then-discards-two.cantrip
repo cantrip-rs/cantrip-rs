@@ -1,0 +1,40 @@
+# Compulsive Research: Bot2 draws three cards, then chooses to discard two cards (a land and a nonland card) rather than one land
+# card (the 2017-03-14 ruling). The drawn cards are among what may be discarded: the draw comes first (CR 608.2c).
+
+[Bot1 Deck]
+Compulsive Research
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Memnite
+Forest
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Compulsive Research.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Discard two cards)
+Bot2.Choose(Memnite; Forest)
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 8

@@ -1,0 +1,20 @@
+# Moorland Haunt: "{T}: Add {C}." The land has no basic land type, so this ability is printed on it (CR 605.1a). It taps for one
+# colorless mana and stays on the battlefield.
+
+[Bot1 Deck]
+Moorland Haunt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Moorland Haunt.Play
+Bot1.Battlefield.Moorland Haunt.Activate(Ability: #1)
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Moorland Haunt.Tapped = true
+Bot1.Battlefield = Moorland Haunt

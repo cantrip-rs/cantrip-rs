@@ -1,0 +1,6 @@
+{
+  "name": "Subjugate the Hobbits",
+  "manaCost": "{5}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of each noncommander creature with mana value 3 or less."
+}

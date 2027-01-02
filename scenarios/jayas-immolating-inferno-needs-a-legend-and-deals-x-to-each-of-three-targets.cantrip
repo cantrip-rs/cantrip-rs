@@ -1,0 +1,57 @@
+# Jaya's Immolating Inferno: a legendary sorcery needs a legendary creature or planeswalker to be cast (CR 205.4e); the legend removed in
+# response, the spell still resolves (the ruling). X = 2 to each of up to three targets: the player and the Bears, the two still legal (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Jaya's Immolating Inferno
+Isamaru, Hound of Konda
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Mox Ruby
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Hand.Jaya's Immolating Inferno.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jaya's Immolating Inferno.Cast(X: 2)
+Bot1.Target(Bot2; Bot1.Battlefield.Isamaru, Hound of Konda; Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Isamaru, Hound of Konda = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)

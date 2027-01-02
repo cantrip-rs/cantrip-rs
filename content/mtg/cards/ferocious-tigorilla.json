@@ -1,0 +1,8 @@
+{
+  "name": "Ferocious Tigorilla",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Cat Ape",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "This creature enters with your choice of a trample counter or a menace counter on it. (A creature with menace can't be blocked except by two or more creatures.)"
+}

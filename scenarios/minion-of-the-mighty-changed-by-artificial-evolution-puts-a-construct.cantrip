@@ -1,0 +1,53 @@
+# Artificial Evolution changes Dragon to Construct in Minion of the Mighty's text (CR 612.2): Memnite may be put onto the battlefield attacking, Shivan Dragon may not.
+
+[Bot1 Deck]
+Gleemox x6
+Minion of the Mighty
+Colossal Dreadmaw
+Artificial Evolution
+Shivan Dragon
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Minion of the Mighty.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Colossal Dreadmaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Minion of the Mighty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Construct)
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Minion of the Mighty > Bot2; Colossal Dreadmaw > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shivan Dragon)
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.Tapped = true
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13

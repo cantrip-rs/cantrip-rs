@@ -1,0 +1,47 @@
+# Titania, Nature's Force: "Whenever an Elemental you control dies, you may mill three cards." The token dies on turn 1 and Bot1 mills three; Titania, an Elemental itself, dies and
+# Bot1 declines.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Titania, Nature's Force
+Forest
+Murder
+Murder
+Island x16
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Titania, Nature's Force.Cast(Ability: Without paying)
+[T1 Bot1.Main2]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Elemental Token; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Titania, Nature's Force; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard.Count = 8
+Bot1.Battlefield = Forest; Omniscience
+Stack.Count = 0

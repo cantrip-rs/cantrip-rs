@@ -274,12 +274,10 @@ fn place_prepared_with_limit(cx: &mut Cx, placements: &[Placement], limit: Optio
             cx.st().see_statics();
         }
         // CR 613.7c: a counter gets a timestamp as it is put on, and every counter of its kind already there gets the same
-        // one; the ability a keyword counter gives applies in layer 6 at it (CR 613.1f, 122.1b).
-        if cx.s().obj(id).zone.is(ZoneKind::Battlefield) {
-            for k in CounterKind::KEYWORDS {
-                if counts[k as usize] > 0 {
-                    cx.st().stamp_counters(id, k);
-                }
+        // one; the ability a keyword counter gives applies in layer 6 at it (CR 613.1f), on a card in any zone (CR 122.1b).
+        for k in CounterKind::KEYWORDS {
+            if counts[k as usize] > 0 {
+                cx.st().stamp_counters(id, k);
             }
         }
         // The counters that were put are announced (CR 121.1, 122.6a), for a Saga's chapters (CR 715.2b) and for "whenever
@@ -312,13 +310,19 @@ pub fn remove(cx: &mut Cx, id: ObjectId, kind: CounterKind, n: i32) {
     }
 }
 
+/// Whether counters of `kind` may be removed from `id` (CR 101.2, `CardDef::counter_removal_bans`: Fear of Sleep Paralysis).
+/// Every way of taking counters off meets it in `take_off`; what offers a choice of counters asks it to offer only those.
+pub(crate) fn removable(cx: &Cx, id: ObjectId, kind: CounterKind) -> bool {
+    !crate::static_rules::counter_removal_banned(cx, cx.cards(), id, kind)
+}
+
 /// `remove` by `by`, its event left to the caller to announce with what happens at the same time. None where nothing came off.
 pub(crate) fn take_off(cx: &mut Cx, id: ObjectId, kind: CounterKind, n: i32, by: Option<PlayerId>) -> Option<Event> {
     if n <= 0 || !can_put(cx, id) {
         return None;
     }
     let before = cx.s().obj(id).counters(kind);
-    if before <= 0 {
+    if before <= 0 || !removable(cx, id, kind) {
         return None;
     }
     cx.st().update_obj(id, |o| o.remove_counters(kind, n));
@@ -344,8 +348,9 @@ pub fn move_all(cx: &mut Cx, from: ObjectId, to: ObjectId) -> i32 {
 /// and puts them onto `to`. A move is both a removal and a putting, and if either isn't possible no counter is removed from
 /// or put onto anything; each move is judged so here, against the state before any counter moves - the one copy of that
 /// check: nothing moves onto the same object, from or onto an object that has left its zone (CR 400.7) or phased out
-/// (CR 702.26b), onto one that can't have that kind put on it (CR 101.2: `counters_banned`, under its controller), or from
-/// one with none of that kind. A move that can't happen leaves its counters where they are while the others go ahead.
+/// (CR 702.26b), onto one that can't have that kind put on it (CR 101.2: `counters_banned`, under its controller), from one
+/// that can't have that kind removed (CR 101.2: `removable`), or from one with none of that kind. A move that can't happen
+/// leaves its counters where they are while the others go ahead.
 ///
 /// What can move comes off each source, each kind its own `CountersRemoved`; moves drawing on one source's counters of one
 /// kind share what it has, in the order given. Then everything that came off is put on by the player doing it
@@ -368,6 +373,7 @@ pub fn move_among(cx: &mut Cx, moves: &[(ObjectId, ObjectId, CounterKind, i32)])
             || !here(cx, from)
             || !here(cx, to)
             || crate::static_rules::counters_banned(cx, cx.cards(), to, cx.s().obj(to).controller, kind)
+            || !removable(cx, from, kind)
         {
             continue;
         }
@@ -416,6 +422,11 @@ fn pools_on(s: &GameState, id: ObjectId) -> impl Iterator<Item = CounterPool> + 
     s.obj(id).counter_kinds().map(move |(kind, count)| CounterPool { object: id, kind, count: count as u32 })
 }
 
+/// `pools_on`, of the kinds that may be removed (`removable`).
+fn removable_pools_on<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = CounterPool> + 'a {
+    pools_on(cx.s(), id).filter(move |pool| removable(cx, id, pool.kind))
+}
+
 /// "Remove up to `maximum` counters from target creature" as an effect resolves (CR 608.2d, 122.1): `player` chooses
 /// which of the counters on `id`, of any kinds and how many of each, from none to `maximum` in all, and they come off
 /// together. Nothing is asked of an object that has changed zones (CR 400.7) or that has no counters. How many came off:
@@ -424,7 +435,7 @@ pub fn remove_up_to(cx: &mut Cx, player: PlayerId, source: ObjectId, id: ObjectI
     if maximum == 0 || !live(cx.s(), id) || cx.s().obj(id).zone.is(ZoneKind::PhasedOut) {
         return Ok(0);
     }
-    let pools: Vec<CounterPool> = pools_on(cx.s(), id).collect();
+    let pools: Vec<CounterPool> = removable_pools_on(cx, id).collect();
     if pools.is_empty() {
         return Ok(0);
     }
@@ -450,7 +461,7 @@ pub fn remove_to_pay(cx: &mut Cx, player: PlayerId, source: ObjectId, permanents
         if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) {
             continue;
         }
-        pools.extend(pools_on(cx.s(), id).filter(|pool| kind.is_none_or(|kind| kind == pool.kind)));
+        pools.extend(removable_pools_on(cx, id).filter(|pool| kind.is_none_or(|kind| kind == pool.kind)));
     }
     if pools.iter().map(|p| p.count).sum::<u32>() < total {
         return Err(crate::Stop::Cancel);
@@ -477,7 +488,7 @@ pub fn remove_one_from_among(cx: &mut Cx, player: PlayerId, source: ObjectId, pe
         if !live(cx.s(), id) || cx.s().obj(id).zone.is(ZoneKind::PhasedOut) {
             continue;
         }
-        pools.extend(pools_on(cx.s(), id));
+        pools.extend(removable_pools_on(cx, id));
     }
     if pools.is_empty() {
         return Ok(false);
@@ -497,9 +508,12 @@ pub fn remove_one_from_among(cx: &mut Cx, player: PlayerId, source: ObjectId, pe
 /// Chooses a kind of counter already on `object`, removing none (CR 122.1): the only kind it has with no question, or the
 /// player's choice among several. For an effect (CR 608.2d; Dathon, His Heart Open), `cost` false: no kind is `None`, and
 /// the question can't be cancelled. For a cost that removes "a counter of any kind" from its source (CR 118.3, 601.2b),
-/// `cost` true: the question is asked as part of the cost, and the player may back out of it (`Stop::Cancel`).
-pub fn choose_kind(cx: &mut Cx, player: PlayerId, source: ObjectId, object: ObjectId, cost: bool) -> crate::R<Option<CounterKind>> {
-    let kinds: Vec<CounterKind> = cx.s().obj(object).counter_kinds().map(|(kind, _)| kind).collect();
+/// `cost` true: the question is asked as part of the cost, so the player may back out of it (`Stop::Cancel`). Only a kind that is
+/// `possible` is one: for a counter that comes off, one that may be removed (`removable`).
+pub fn choose_kind(
+    cx: &mut Cx, player: PlayerId, source: ObjectId, object: ObjectId, cost: bool, possible: impl Fn(&Cx, CounterKind) -> bool,
+) -> crate::R<Option<CounterKind>> {
+    let kinds: Vec<CounterKind> = cx.s().obj(object).counter_kinds().map(|(kind, _)| kind).filter(|&kind| possible(cx, kind)).collect();
     if kinds.len() <= 1 {
         return Ok(kinds.first().copied());
     }
@@ -599,6 +613,37 @@ pub fn place_arrived(cx: &mut Cx, id: ObjectId, counts: [i32; CounterKind::COUNT
             events.push(Event::CountersPut { object: id, kind, amount, total, by, types });
         }
     }
+}
+
+/// Whether the counters on `id` remain on it as it moves (`remain_in` says to which zones), the exception some cards make to CR
+/// 122.2 (`CardDef::counters_remain`): asked of it as it is where it is, before anything moves, so an effect that takes its
+/// abilities there (Yixlid Jailer's in a graveyard, Humility's on the battlefield) takes this one. A card exiled face down has no
+/// abilities (CR 406.3a).
+pub(crate) fn remain(cx: &Cx, id: ObjectId) -> bool {
+    !cx.s().obj(id).face_down_card() && crate::layers::counters_remain(cx.cards(), cx.s(), &cx.g.log, id)
+}
+
+/// Whether `id` has counters and its card says they remain on it as it moves, lost though that ability may be.
+pub(crate) fn may_remain(cx: &Cx, id: ObjectId) -> bool {
+    let obj = cx.s().obj(id);
+    obj.has_counters() && cx.cards().texts(cx.s(), obj).any(|text| cx.card(text).counters_remain)
+}
+
+/// "Any zone other than a player's hand or library": where counters that `remain` are kept. Asked of each object a merged permanent
+/// becomes, since they can go to different zones (CR 731.3, 903.9c).
+pub(crate) fn remain_in(to: ZoneKind) -> bool {
+    !matches!(to, ZoneKind::Hand | ZoneKind::Library)
+}
+
+/// Has the counters on `was` remain on `new`, the object it is after its move (`remain`), before those it arrives with are put on
+/// it (`put`). They are not put on it: nothing replaces or is told of it. Keyword counters keep their timestamps, but for a kind
+/// more of which it arrives with, all of them having the new ones' (CR 613.7c).
+pub(crate) fn keep(cx: &mut Cx, was: &Obj, from: ObjectId, new: ObjectId, put: &[i32; CounterKind::COUNT]) {
+    let counts = was.counter_array();
+    let kinds: Vec<CounterKind> =
+        CounterKind::KEYWORDS.into_iter().filter(|&kind| counts[kind as usize] > 0 && put[kind as usize] <= 0).collect();
+    cx.st().keep_counter_stamps(from, new, &kinds);
+    cx.st().update_obj(new, |o| o.put_path_add(&counts));
 }
 
 /// The permanent as it would exist on the battlefield with the counters it would enter with (CR 614.12): not counters
@@ -1041,23 +1086,28 @@ mod tests {
     #[test]
     fn only_the_put_path_puts_counters() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-        let mut offenders = Vec::new();
+        let mut sources = Vec::new();
         let mut stack = vec![root.clone()];
         while let Some(dir) = stack.pop() {
             for entry in std::fs::read_dir(&dir).unwrap() {
-                let path = entry.unwrap().path();
-                if path.is_dir() {
+                let entry = entry.unwrap();
+                let (path, kind) = (entry.path(), entry.file_type().unwrap());
+                // The listing says which it is, without asking the disk of each of the 25,000 card files; but for a link.
+                if kind.is_dir() || kind.is_symlink() && path.is_dir() {
                     stack.push(path);
                 } else if path.extension().is_some_and(|e| e == "rs") {
-                    let text = std::fs::read_to_string(&path).unwrap();
-                    let normal = path.to_string_lossy().replace('\\', "/");
-                    let allowed = normal.ends_with("cantrip-rules/src/counters.rs") || normal.ends_with("cantrip-state/src/object.rs");
-                    if !allowed && text.contains(concat!("put_path", "_add")) {
-                        offenders.push(normal);
-                    }
+                    sources.push(path);
                 }
             }
         }
+        // On threads, as the disk is what is waited for.
+        let offends = crate::on_threads::each(&sources, |path| {
+            let text = std::fs::read_to_string(path).unwrap();
+            let normal = path.to_string_lossy().replace('\\', "/");
+            let allowed = normal.ends_with("cantrip-rules/src/counters.rs") || normal.ends_with("cantrip-state/src/object.rs");
+            (!allowed && text.contains(concat!("put_path", "_add"))).then_some(normal)
+        });
+        let offenders: Vec<String> = offends.into_iter().flatten().collect();
         assert!(offenders.is_empty(), "counters put outside the put path (crates/cantrip-rules/src/counters.rs): {offenders:?}");
     }
 }

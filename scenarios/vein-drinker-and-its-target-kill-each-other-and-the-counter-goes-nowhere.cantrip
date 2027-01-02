@@ -1,0 +1,61 @@
+# Vein Drinker (4/4) and Bot2's Scavenged Brawler (4/4) deal each other 4 damage and are destroyed at the same time. Vein
+# Drinker's trigger still fires (CR 603.10a; the ruling of 2008-10-01), and does nothing as it resolves. Bot2 gains 4 from the
+# Brawler's lifelink.
+
+[Bot1 Deck]
+Vein Drinker
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Scavenged Brawler
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vein Drinker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Scavenged Brawler.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Vein Drinker.Activate(Bot2.Battlefield.Scavenged Brawler)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vein Drinker = (absent)
+? Bot2.Battlefield.Scavenged Brawler = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Vein Drinker; Black Lotus
+Bot2.Life = 24

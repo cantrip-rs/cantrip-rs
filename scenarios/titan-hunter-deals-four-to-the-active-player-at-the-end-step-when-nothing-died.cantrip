@@ -1,0 +1,48 @@
+# Titan Hunter ({4}{B}, 4/5): cast on turn 1 with five Moxen (B from Mox Jet, one of each other colour or colourless). At the
+# beginning of Bot1's end step on turn 1 no creature has died this turn, so it deals 4 damage to Bot1 (the active player, Bot1
+# at 20 goes to 16). Bot2's own end step is still to come on turn 2, so Bot2 is still at 20 when turn 2's main phase begins.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Titan Hunter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Titan Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Life = 16
+Bot2.Life = 20
+Bot1.Battlefield.Titan Hunter.Power = 4
+Bot1.Battlefield.Titan Hunter.Toughness = 5

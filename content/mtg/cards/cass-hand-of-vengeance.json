@@ -1,0 +1,11 @@
+{
+  "name": "Cass, Hand of Vengeance",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Human Ranger",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Vigilance\nWhenever Cass or another creature you control dies, if it was enchanted or equipped, return any number of Aura cards that were attached to it from your graveyard to the battlefield attached to target creature, then attach any number of Equipment that were attached to it to that creature.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,29 @@
+# Scale the Heights, {2}{G}, with no creature on the battlefield: "up to one target creature" is zero targets, so no counter
+# is put anywhere, but Bot1 still gains 2 life, plays an extra land after it resolves, and draws a card. Black Lotus pays
+# all three mana as green.
+
+[Bot1 Deck]
+Black Lotus
+Scale the Heights
+Forest x2
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Scale the Heights.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Hand.Count = 4

@@ -1,0 +1,87 @@
+# Bot1's Fleshbag Marauder makes each player sacrifice a creature. For Bot1 that is its own triggered ability, so no
+# Soldier token may be chosen: it sacrifices the Marauder. Viscera Seer's cost is no triggered ability and takes a
+# Soldier. Bot2's Marauder is not Bot1's ability, so Bot1 may sacrifice the other Soldier to it.
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Bot1 Deck]
+The Master, Multiplied
+Fleshbag Marauder
+Viscera Seer
+Raise the Alarm
+Gleemox x10
+Island x20
+
+[Bot2 Deck]
+Fleshbag Marauder
+Memnite
+Gleemox x3
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.The Master, Multiplied.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Hand.Raise the Alarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Fleshbag Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Soldier Token#1)
+Bot1.Choose(Fleshbag Marauder)
+? Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token#2 = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Hand.Fleshbag Marauder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+Bot1.Choose(Soldier Token)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Soldier Token = (absent)
+Bot1.Graveyard = Fleshbag Marauder; Raise the Alarm
+Bot1.Battlefield.The Master, Multiplied.Power = 4

@@ -1,0 +1,51 @@
+# Concerted Effort's text names landwalk and no land type, so Magical Hack on it changes no word of it (CR 612.2): the landwalk Memnite
+# gains in the upkeep is the one Grayscaled Gharial has, islandwalk (CR 702.14a).
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Gleemox x8
+Concerted Effort
+Magical Hack
+Grayscaled Gharial
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Concerted Effort.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Grayscaled Gharial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Concerted Effort)
+Bot1.Modes(Island)
+Bot1.Modes(Swamp)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Memnite.Keywords = Islandwalk

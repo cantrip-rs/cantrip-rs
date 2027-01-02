@@ -398,6 +398,19 @@ and Secret Tunnel's rulings). Every part is downward-closed
 keep the choice legal. The client keeps a total's running total in the caption (`Tally`), shows the rule's words, and offers
 only the candidates the host's verdict on those picked says may be added.
 
+"While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player
+must choose at least one Flagbearer on the battlefield if able" (CR 601.2c, 602.2b) is `CardDef::target_demands`: which
+permanents one must be chosen of. It binds the whole announcement, not a slot, so `target_demands::Announcement` lays out every
+slot of the item on the stack - its modes', a divided one's, each opponent's, each spliced card's - and searches them: an announcement
+is acceptable if no other with as many targets in each slot (the numbers are announced first) obeys more such effects, the most
+that can be being obeyed (`acceptable`, the one place that says so). As `targets::choose_slots` and `ask_divided` reach a slot,
+`narrow` leaves it the candidates some acceptable announcement has beside what was chosen, and a question for several targets
+carries what is asked and what the slots before it chose (`Obliged`), by which the validator (`target_verdict`) says of any part of a choice whether it
+is an answer and what may be added. A filter that read the earlier slots' choices is told by `Given::reads_earlier`, so only slots that
+do are searched target by target. A target announced with the action is narrowed as the action is offered (`narrow_options`), and asked for after the
+splicing instead where a spliced card could be what obeys (`wait_for_splice`). A triggered ability's targets, a copy's new ones and changed ones (CR
+115.7) go other ways and are never held to it. With no such ability on the battlefield all of it is one look at the layers' sources.
+
 "Target [thing] of an opponent's choice" (CR 601.7, 602.3) is `TargetSpec::of_an_opponents_choice`: the slot is never
 announced with the action (`targets_with_action`), and as `targets::choose_slots` reaches it the controller's opponent is
 asked it - the one the controller picks where there are several (CR 601.7a, 602.3a, `opponent_choosing`), who cannot take
@@ -407,6 +420,16 @@ The opponent is decided before the candidates, among those the slot has a legal 
 targets are judged again (Preacher's "target creature of an opponent's choice they control"). Before the announcement,
 whether the slot has a legal choice asks every opponent in turn. A spell's or an activated ability's slot; no triggered
 ability implemented prints it.
+
+"For each opponent, target [thing] that player controls" is `TargetSpec::EACH_OPPONENT` and "for each player, ..."
+`TargetSpec::EACH_PLAYER`: a slot of at most one target for each of those players in turn (`resolve::expand_specs`), judged for its player
+(`Query::slot_opponent`). The player each target is for is worked out from who controls the item only as the targets are chosen
+(`slot_players_as_chosen`), and kept beside them (`StackItem::slot_players`, in the share arena as a division is), since a copy
+another player controls (CR 707.10) and a spell taken over have the same targets and another "opponent" (CR 109.5). On
+resolution a target is illegal where its player is no opponent of the item's controller, as the controller is not (CR 608.2b); the
+number of targets stays what it was, so an opponent who had none chosen has none. As targets are changed or chosen anew, each may become one for any
+player the slot is for now whom no other target is for, and only the final set is judged (`ops::new_targets`, CR 115.7d-e). Text that is
+for each player is never written as a slot of "you" and one for each opponent, which would read a copy's targets as its controller's.
 
 "Target [thing] chosen at random" is `TargetSpec::chosen_at_random`: as the triggered ability is put on the stack
 (`settle::choose_trigger_targets`), or as the activated ability is activated, before its costs are paid
@@ -556,11 +579,13 @@ its controller chooses, `ActivatedDef::x_rule` ("X is the number of cards in an 
   "protection from [color]" (`CardDef::protection`, White Knight) and a basic landwalk (`Keyword::Islandwalk` ...,
   702.14: Bog Wraith's swampwalk to Magical Hack's plainswalk); an ability another permanent grants reads the word through
   its source's text instead (Lord of Atlantis's islandwalk). Protection (702.16) is a set of qualities on `Chars`: colors,
-  colorless, card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons),
-  creatures without a type (`protection_creatures_without`: Harbinger of Spring's non-Spirit creatures), mana values
-  (`protection_mana_values`, a `ManaValueSet`: Mistmeadow Skulk's 3 or greater), players, colored spells and everything; `Chars::protected_from_by` judges a
+  numbers of colors (`protection_color_counts`: colorless, monocolored, multicolored), card types, creature types (`RareProtections::subtypes`: Baneslayer Angel's Demons and Dragons),
+  creatures without a type (`RareProtections::creatures_without`: Harbinger of Spring's non-Spirit creatures), mana values
+  (`RareProtections::mana_values`, a `ManaValueSet`: Mistmeadow Skulk's 3 or greater), players, colored spells and everything; `Chars::protected_from_by` judges a
   source against them for targeting, damage, blocking and attaching, reading the source's mana value (a closure, worked out only
   when the protection reads it) at each of those sites. Protection from snow (`protection_snow`: Ronom Hulk) reads its supertypes.
+  The qualities that take a whole set to hold, which few objects have, are kept together as one four-byte `RareKey` (`Chars::protection_rare`),
+  since every row of last known information carries them and a copy of the state copies every row.
   Protection from spells of a card type (`protection_spell_types`: Devoted Caretaker) is asked of a source that is a spell only.
   Protection from permanents with corruption counters on them (`protection_corrupted`: Geyadrone Dihada) reads `Chars::corrupted`,
   a fact of the object that the layers fill in from its counters, so that it is kept as last known information too; protection from
@@ -1270,10 +1295,11 @@ Triggers are indexed by the kinds of event they listen for (`EventMask`), so an 
 could match it. The mask uses 128 bits, with distinct bits for exerting, tapping, mutating and transforming
 (CR 701.43a-b, 701.26, 702.140). Both the trigger index (`EventMask::of`) and the history's filing
 (`EventMask::of_history`) therefore keep those different rules events separate; the recorded `Event` stays unchanged.
-Two kinds few cards listen for are looked at for triggers only while something in the game could trigger on them
+Three kinds few cards listen for are looked at for triggers only while something in the game could trigger on them
 (`settle::listened`, over the card table's `Listeners` for the kind and the objects there are now, those an ability could be
 lent from among them - Koh, the Face Stealer's card in exile - but none in a hidden zone): a triggered ability
-being put on the stack (`Event::TriggerOnStack`, not recorded either while nothing listens) and a spell or ability
+being put on the stack (`Event::TriggerOnStack`, not recorded either while nothing listens), a player choosing targets
+(`Event::TargetsChosen`, likewise; what becomes a target is `Event::BecameTarget`, always recorded) and a spell or ability
 resolving (`Event::Resolved`, always recorded, as the history is asked of it). What a resolution triggers is looked for
 once the spell or ability has left the stack (`resolve::resolution_triggers`; CR 608.2n, Tom Bombadil's ruling): a
 permanent the resolution put onto the battlefield sees it, and the state-based actions are checked between it and the
@@ -1376,7 +1402,14 @@ to one recipient at once into one trigger (CR 603.2c; the enrage ruling of Ripja
 damage to ..." is one for each source and is written with `when` (`TriggeredDef::sums`). The same `Event::Damage` matches
 both, so the words decide, and the constructor is the only way to write them: `.sums_per_subject()` beside one does not
 build, and `card-lint.py` flags a damage condition written by hand whose text says "is", "are" or "you're dealt".
+`when_dealt_excess_damage(filter)` is the same for "is dealt excess damage" (CR 120.10): the engine asks that there was an excess,
+and the trigger carries the recipient's, taken once however many sources dealt the damage (Toralf, God of Fury).
 `Trigger::or_when` adds other events to one ("becomes tapped or is dealt damage"), each its own trigger event.
+
+"Whenever this creature deals damage" or "deals combat damage", naming no recipient, is one trigger for all its source deals at
+one time, with the amounts added up (CR 510.2, 603.2c): `Trigger::all_it_deals`, which the shared trigger conditions with that
+wording carry (`THIS_DEALS_DAMAGE`, `THIS_DEALS_COMBAT_DAMAGE`, `EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE`, ...), so that a card can't
+forget it. "To a creature" and "to a player" are one for each. `damage_dealt_matches_text.rs` holds every card to its words.
 
 "Whenever [something happens] for the first time each turn" is two questions, and `Trigger::for_the_first_time` is the half a
 matcher can't ask. The matcher asks the event history whether it happened before this turn, and the history it sees ends just
@@ -1487,7 +1520,7 @@ spell source specified by its effect (CR120.2b; its2009-02-01 source ruling). Sh
 change that source or classification. All components are recorded and announced together. Prevention's additional effects (`PreventionThen`) still happen
 immediately after that event (CR 615.5), so Divine Deflection remains a separate damage event. What an ordinary replacement's
 `then` returns happens with the damage (`replace::with_the_event`), but for damage it returns (`Together::Damage`), which is a
-separate event from the one it replaced part of; such callbacks keep their instruction verification.
+separate event from the one it replaced part of, and a loss of the game (`Together::LoseGame`), which waits for that event; such callbacks keep their instruction verification.
 
 A token creation grows the same way (CR 614.1a). Its tokens are one event per player, a group per definition and copy
 (`replace::token_batch`), and an effect that applies reshapes every group it applies to (`apply`: Doubling Season's count,
@@ -1618,6 +1651,12 @@ Sephiroth, One-Winged Angel ("you get an emblem"), Shinryu, Transcendent Rival (
 ("attach it to a player") and Olag, Ludevic's Hubris print it; `cantrip-rules/src/as_transforms_tests.rs` proves it over
 test cards. The benchmark measured 11.57 and 11.55 us per decision before and 11.15 and 11.26 us after (with two noisy
 runs of 11.93 and 13.57 between, on a shared machine, 2026-10-18): the check is one field read per transformation.
+
+"As this [attachment] becomes attached to a [permanent], ..." is `CardDef::as_attached` (`AsAttached`): `ops::attach_all`, where
+every attaching to a permanent happens, applies it once the attachments have their new hosts, and the moves and token creations
+apply it to what entered attached, each before anything is told of it. `attach_all` answers whether anything was attached and not
+a suspension, so a question the ability asks stays pending and the run is replayed with the answer, as a question asked within
+a zone change is. Psychic Paper prints it; `cantrip-rules/src/as_attached_tests.rs` proves it over test cards.
 
 "As this [permanent] is turned face up, ..." is `CardDef::as_turned_face_up` (`AsTurnedFaceUp`, CR 708.11: an ability the
 permanent would have face up "is applied while that permanent is being turned face up"), the same shape for `ops::turn_face_up_as`,
@@ -1815,7 +1854,8 @@ draws from an empty library under it end after the first (#3452). Once the game 
 an instruction's own included (`ops::draw_cards`): Laboratory Maniac's win instead of the first of 2^X ends them; the rest of
 the run under way goes on as before, making nothing more of a game that is over. A "you may ... instead" (`ReplacementDef::optional`, dredge, Abundance) asks its question as it would apply, and
 declined leaves the event to the others. Dredge functions in its owner's graveyard (`ReplacementDef::in_graveyard`), the one
-kind of replacement a card there has, printed on it or given it (`AbilityDef::Replacement`). A resolved "the next time you would draw a card" is a granted replacement that is used
+kind of replacement a card there has, printed on it or given it (`AbilityDef::Replacement`), beside one of its owner's learning
+(Retriever Phoenix; both looked for by `replace::graveyard_replaces`). A resolved "the next time you would draw a card" is a granted replacement that is used
 up as it applies (`GrantedReplacementDef::once`). A question a `then` asks (which card to discard) suspends a run that cannot
 stop there; the run is wound back to where the question was asked (`Cx::asked_at`), so the question names objects that exist.
 What such a run does after its question, with a default answer no one gave, is thrown away however it ends, so it makes no
@@ -1873,10 +1913,17 @@ An effect that offers one of several ways to do the event ("you may instead crea
 lists them in `ReplacementDef::alternatives` (`tokens_replaced_by_one_of`), each an `apply` of its own: the affected player says whether
 it applies, if it is optional, and then picks the way by the card's `labels`. It is one effect with one opportunity (CR 614.5).
 
+Three more events are met the same way, each where it is about to happen. An instruction to scry (CR 701.22a) is
+`Proposal::Scry { player, count }`: "scry X plus one instead" (Kenessos, Priest of Thassa) changes the number before any card is
+looked at (`replace::scry_count`). A player learning (CR 701.48a) is `Proposal::Learn`: an effect that does something else instead
+sets `replaced` and does it in its `then` (`replace::would_learn`: Retriever Phoenix, from its owner's graveyard). The loyalty counters
+one event's damage removes from a planeswalker (CR 120.3c) are `Proposal::LoyaltyLoss`, a result of damage already dealt, so an effect
+on it prevents none of that damage (`replace::loyalty_loss`: Deification, which leaves the last counter).
+
 What an effect does besides reshaping the event is its `then`, and **when that is run is decided in one place, from the kind of
 event alone** (`ReplacementKind::more_done`); no card says it, and there is one way for a card to say what it does. A draw is one at
-a time, what replaced one completed before the next (CR 121.2, 614.11a), and a connive, an explore and a proliferate are each one
-action replaced whole: their `then` is run as the effect applies, before what the effect leaves of the action. What is done instead
+a time, what replaced one completed before the next (CR 121.2, 614.11a), and a connive, an explore, a proliferate and a learning are
+each one action replaced whole: their `then` is run as the effect applies, before what the effect leaves of the action. What is done instead
 of damage is a part of the one damage event (CR 614.6; Dralnu, Lich Lord's ruling: what is sacrificed instead is sacrificed at the
 time the rest of the damage is dealt, and its own abilities don't trigger on it): each `then` is run once all of the damage is formed
 (`replace::with_the_event`), and `ops::happen_at_once` - `Game::together`'s own procedure - makes what they returned happen with the
@@ -2014,7 +2061,7 @@ including combat damage. All simultaneous recipients are read before any damage 
 effects are active on the current battlefield, all battlefield objects are read to cover redirected recipients. Each `Event::Damage::recipient_excess` repeats the recipient's total for that simultaneous
 event; it is never summed across source records or attributed to one source. `Event::Damage::together` says that a record is of one
 event with the one before it, so the excess of a whole turn is one amount for each event (Overclocked Electromancer). Violent Echoes uses the direct result;
-Toralf and Aegar can ask the event history without reconstructing pre-damage characteristics from later state.
+an ability that triggers on a permanent's being dealt excess damage is `when_dealt_excess_damage`, and one that asks it of the past reads the event history without reconstructing pre-damage characteristics from later state.
 
 ### Preventing damage
 
@@ -2145,7 +2192,11 @@ or sorcery spell", Arvinox, the Mind Flail's "permanent spells", Vivien, Champio
 among those cards"), judged of the spell the card would be cast as - the face, a bestowed creature, one cast face down - and not of the card.
 The spells it casts may cost less generic mana (`PlayGrant::less`, CR 601.2f, 118.7a: Urianger Augurelt's "spells you cast this way cost
 {2} less to cast"): an effect of its own among the spell's cost changes (`Game::cast_changes`), of that permission's casts alone. So is the
-affinity for artifacts one gives the spell (`PlayGrant::affinity_for_artifacts`, CR 702.41a-b: Chiss-Goria, Forge Tyrant).
+affinity for artifacts one gives the spell (`PlayGrant::affinity_for_artifacts`, CR 702.41a-b: Chiss-Goria, Forge Tyrant), and the undaunted
+(`PlayGrant::undaunted`, CR 702.125a: Durnan of the Yawning Portal).
+"You may play one of those cards" and "up to two of those cards" (March of Reckless Joy) are a permission for each card, which name
+their group and how many of it may still be played (`PlayGrant::among`): a play by one of them takes one off for the group
+(`GameState::permission_group_played`, undone with the journal as the cast is), and the last ends the rest.
 One ability may give two permissions for one card on terms that differ, told apart by `Grant::nth`: Nahiri, Forged in Fury's "you may play
 that card" and "you may cast Equipment spells this way without paying their mana costs" are two ways to cast an Equipment card.
 A spell cast by a permission may be paid for with life equal to its mana value rather than its mana cost
@@ -2644,6 +2695,42 @@ words besides; nothing bounds what it keeps but `MAX_GAME_EVENTS`. The fingerpri
 object's row hash is kept from one priority to the next while the row is the same (`loops::row`). A normal game pays a
 fingerprint per priority with something on the stack but the first two of each run, and a count per read of the history.
 
+### A restarted game
+
+One card restarts the game (CR 728, Karn Liberated). `Game::restart_then(next, left_in_exile)` is called by a resolving spell or ability
+written in stages, as `ask_then` is: the game ends with nobody having won, lost or drawn it, the opening of a new one runs (`turn::opening`, the
+one every game has), and the resolution goes on at stage `next` just before the first untap step (728.4), its frame having waited under the
+opening's. What it triggers then waits for the first upkeep as any trigger does.
+
+"No actions taken in the restarted game apply to the new game" is decided in two places and nowhere else:
+
+- **The state: `GameState::restart`.** The new game is `GameState::new`, not the old state cleaned up, so a field added later is
+  reset without anyone thinking of it. What does pass over is named in one list, `keep_across_games`: what was fixed at the deal, the arenas
+  that only grow and are read by index (the old objects' rows and last-known information, so that no id is used twice and the ability
+  that is resolving can still name its source), the generator, the counters that must not repeat, and the journal. Of each player,
+  `Player::restarting` keeps how they start a game. `GameState::began` says where the game began: how many events and how many objects there
+  were before it, and which seats had left and so are not in it (`players_at_start`, `opponents_ever`).
+- **The history: `Game::log`.** The ended game's events move to `Game::past`, and the log begins again at serial 0. Everything that asks about
+  the past reads the log, so no card, count, "this turn" or once-each-game limit has to know that there was a restart. `past` is
+  for what goes through a game rather than asks about it: the game-log tree, the host's telling of events, a seat's knowledge. They
+  count places in both together (`Game::recorded`, `recorded_at`, `recorded_from`).
+
+It is one journal entry, `Undo::Restarted`, which holds the other game and trades places with it, so rolling back, `Game::goto` and a
+search's fork go through a restart as through any write; `goto` then parts the events between `past` and `log` where `began` says. A game that
+was never restarted has an empty `past`, and asks for nothing more than its length.
+
+`cantrip-rules/src/restart.rs` does what the rules say of the cards. Each card of a player still in the game, wherever it is - phased out, face
+down, under another player's control, a component of a merged permanent, brought in from outside the game (728.2) - is a new object in its
+owner's library, a commander in the command zone, an Attraction in its deck; a card outside the game stays there; tokens, copies, emblems (but those
+a variant's players begin with) and dungeons are gone. New ids go by card, not by where each was, so that they say nothing. A card left
+in exile (728.5) is a new object there with the old one's `ExileLink`, which is how `exiled_with` finds it at the later stage. The companion is chosen
+anew (CR 103.2b), since the deck may have changed: each player whose deck allows one is asked (`turn::REVEAL_COMPANION`), where a first
+game's choice was made as the deck was built.
+
+Outside the rules: to a table it is the same game of the match (`GameRestartedEvent`, docs/host-protocol.md). A seat's `Knowledge` forgets every
+hidden card and which card is which, keeping only what it has seen each opponent's deck hold, and a search's worlds deal the new
+game's cards alone (`worlds::roots`, from `began.objects`).
+
 ### Payments as parts
 
 **The owner's decisions.** These stand over everything below.
@@ -2822,6 +2909,16 @@ artifact (CR 118.3). A permanent chosen before the mana (emerge's, offering's or
 judged again once it is paid (the step's `objects`, each still one its part may take): one a mana ability sacrificed or tapped meanwhile can't pay the cost,
 and the cast or activation is taken back (CR 734.1), never paid with less.
 
+One instruction is one part and one event, however many objects it names ("whenever one or more ..." sees it once, CR 603.2c, and
+what leaves together sees each other go, CR 603.10a). "Sacrifice a creature and a Swamp" is one choice of two with a rule of the
+group (`sacrifice_together`); "sacrifice this creature and another green creature" is `SACRIFICE_THIS.along_with(..)`: the source's
+part and the part of the others (`PayPart::with_source`) stay two in the cost, for its offer and its receipts, and are one step of
+the payment. Two instructions ("Sacrifice a creature, Discard a card", craft's two exiles) are two parts and two events. The order
+of two steps is the payer's where it could matter (`order_matters`): where one changes what the other may be paid with, or where
+what triggers on the other hangs on a permanent the one takes away (`sees`). Sacrificed before the life is paid, or before another
+permanent becomes tapped for the {T} or for convoke, a permanent doesn't see it, and one that makes such an ability trigger again
+(CR 603.2d) doubles nothing. A sacrifice paid before the source's own {T} never takes the source (`leaves_the_source`).
+
 What is chosen later is paid with what there is by then. Every cast or activation is offered whatever it costs; one whose cost
 can't be paid with what is there, where the mana abilities of its payment could change what the cost hangs on
 (`payable_by_then`, `unsure::may_change_by_then`), is not guessed unpayable but unsure, and the payment, which chooses what the
@@ -2872,7 +2969,7 @@ scenario's `[Auto Mana]`) and by an action the seat takes with priority that say
 client's setting with each action), written in that action's run, so that the game-log tree, every replay of the run and a
 take-back carry it as they carry the action; it then holds for every payment of the seat's until another action says
 otherwise, a cost to attack or block and a cast an effect makes included. A window is asked only where a mana ability can
-be activated in it, one that works from the hand included (Simian Spirit Guide's), and closes by itself where none can;
+be activated in it, one that works from the hand or the graveyard included (Simian Spirit Guide's), and closes by itself where none can;
 the owner ruled on 2026-12-06 that asking only when a mana ability is available, hand included, is not treated as a leak
 of the hand. An "unless pays" payment (`RequestKind::UnlessPays`) offers its mana abilities beside `PayCost`, the
 payer paying when they are done.
@@ -3260,7 +3357,8 @@ play a land (CR 116.2a, 305.1) - and an offered action (`ActionOption`) names fo
   (`PlayPermission::by`, from the cause as `allow_play` runs); Yawgmoth's Will's is the spell whose effect it is. The effects one
   ability made each time it resolved (`EffectKind::LastingWay`) are one grant where they do the same to what is cast by them, and
   told apart by `Grant::nth` where a text change in between makes them do other things (CR 611.2a, 612.1: The Tomb of
-  Aclazotz's Vampire and Zombie), so the player chooses which is used. None for a
+  Aclazotz's Vampire and Zombie) or they name different players' graveyards (Whispersteel Dagger), so the player chooses which is
+  used. None for a
   card cast or played from its owner's hand, a card on an Adventure (CR 716.3d), a prepare spell's copy (CR 723.3) and a
   card's own "you may cast this card from your graveyard".
 - **paid_by** (`Option<Grant>`): the alternative cost another object gives that a cast pays rather than its mana cost (CR
@@ -3321,7 +3419,8 @@ sent elsewhere or under another player's control, and which is what Torpor Orb s
 
 **The history records provenance.** `Cast::by` (read with `Cast::granted_by()`) and `Event::LandPlayed { land, player, way, granted_by }` keep what
 each cast and land play was made by, so "once during each of your turns" is a history question
-(`cantrip_mechanics::history::permission_used_this_turn`, which Lurrus and Serra Paragon share) and "if you cast it this
+(`cantrip_api::history::permission_used_this_turn`, which Lurrus and Serra Paragon share, and which the core asks for an
+alternative cost that says `once_each_turn`) and "if you cast it this
 way" can be one. The question is asked of the ability, not of its object (CR 113.2c): the core asks a static ability that
 lets cards be cast, or gives a cost for them, with an `Asker` whose `instance` names it, and a record of what an ability did
 (`AbilityActivated`, `Resolved`, `ModesChosen`, `Done`, `Cast`, `LandPlayed`, `PaidAlternative`) is followed by an
@@ -3423,7 +3522,9 @@ not have it. `Query::has_granted_way` is the question (Jasmine Boreal of the Sev
 Yawgmoth's Will, is a spell without it. So while a cast is judged before it is made (`judging_cast`, the offer's and a
 resolving effect's), the question is answered for the spell that cast would make, not for the card where it is. Web-slinging a
 permanent gives the spells its controller casts is an ability of each of them, whatever it is cast for (CR 113.6d,
-`SpellAlternative::kind`), judged on the face it is cast as: a legendary card cast face down is no legendary spell.
+`SpellAlternative::kind`), judged on the face it is cast as: a legendary card cast face down is no legendary spell. So is prowl or
+freerunning it gives, whether or not that cost may be paid now: `SpellAlternative::applies` says which spells have it, and
+`SpellAlternative::condition` when its cost may be paid.
 
 A way a permanent is given rather than prints is a `GrantedWay` held as an ability: `AbilityDef::GrantedWay` in its card's
 `delayed` list (`granted_way`), given by a static ability or an `EffectKind::AddAbility` as any ability is, as a given play
@@ -3472,7 +3573,7 @@ mana cost for spells that you cast" (Jodah, Archmage Eternal; Fist of Suns), "yo
 Zombie creature spells you cast" (Rooftop Storm), "you may cast spells from your hand without paying their mana costs"
 (Omniscience) and "you may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If
 you cast a spell this way, you may cast it as though it had flash" (Primal Prayers) are `CardDef::spell_alternatives`
-(`SpellAlternative`: `applies(q, asker, spell, player)`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
+(`SpellAlternative`: `applies(q, asker, spell, player)`, `condition`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
 107.14), life equal to the mana value of the face cast (Access Maze, CR 119.4), an {X} that is the spell's mana value (CR 107.3c; Kentaro, the Smiling Cat) or the mana cost itself (`ItsManaCost`, below), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
 cast the player may already make of a face for that face's mana cost - from a hand, a graveyard (Yawgmoth's Will, the card's
 own say-so, aftermath, retrace, Lurrus), exile (an Adventure, `ExileCast`, a `PlayPermission`), a library's top - as an
@@ -3492,7 +3593,8 @@ owner's graveyard only, CR 702.34a) and each `Label::AlternativeCost` that appli
 per offer, and only once something could be cast.
 A keyword with an alternative cost that a permanent gives to spells wherever they are cast from is one too, `kind` naming the
 keyword: Amazing Spider-Man's web-slinging, and "each creature spell you cast with mana value 4 or greater has blitz. The blitz
-cost is equal to its mana cost" (Henzie "Toolbox" Torre, `blitz::granted`). That cost is announced as the mana cost is, its {X}
+cost is equal to its mana cost" (Henzie "Toolbox" Torre, `blitz::granted`; Herigast, Erupting Nullkite's emerge, `emerge::granted`, whose `ItsManaCost` holds the
+sacrifice that goes with it). That cost is announced as the mana cost is, its {X}
 too, so the card is offered where some X would give it the mana value, and the cast is taken back when the one announced doesn't
 (CR 601.4, 202.3e). What the keyword does to the spell comes of the giver's `delayed` abilities, as a `GrantedWay`'s does: `gains`
 (haste and the draw) is given as the spell is cast and stays with the permanent whatever becomes of the giver (CR 611.3d);
@@ -3603,13 +3705,13 @@ permanent at once remove each other.
 
 ### Craft
 
-Craft with [materials] [cost] (CR 702.167a) is an activated ability whose cost exiles its source and its materials
-(`craft::cost`: "exile this" and a part of `craft::EXACTLY`, `OR_MORE` or a card's own, `PayPart::crafts`): `count`
+Craft with [materials] [cost] (CR 702.167a) is an activated ability whose cost exiles its source, and its materials
+(`craft::cost`: "exile this", and a part of `craft::EXACTLY`, `OR_MORE` or a card's own, `PayPart::crafts`): `count`
 objects, or `count` or more, from among the permanents the activator controls and the cards in their graveyard, the
 source apart, each passing the materials' filter, which reads where the object is (a type alone is a permanent or a card
 of that type, CR 702.167b). They are chosen as the part is paid, a choice of cards (`ChooseCards`, `Purpose::Craft`),
-and exiled together with the source in one move, the source first, so the history holds the source's exile and then the
-materials' just before the activation; the cost's "exile this" is left to that part. The ability is
+and exiled in one move. The source's exile is another cost, so another event, before or after it as the payer chooses where
+it could matter (CR 601.2h, `order_matters`). The ability is
 `cantrip_mechanics::craft`'s: it returns the card the cost exiled transformed under its owner's
 control (CR 712.11a; a token, or a card that was only a copy of a craft card, stays where it is). Before it moves, the
 materials, the part's receipts, are linked to the craft card in exile as exiled with it
@@ -3712,7 +3814,8 @@ counters are none (CR 118.3): a loyalty ability's (CR 606.4), "put a page counte
 (CR 701.68a) go through the replacements with `effect` false (`counters::How::Cost`), as does the lore counter a player puts on each
 Saga as their precombat main phase begins (CR 715.3c, a turn-based action). So Doubling Season doubles a planeswalker's entering
 loyalty and not its +1, and Innkeeper's Talent doubles both. A cost that would put counters a static ability forbids (CR 101.2,
-`CardDef::counter_bans`: Solemnity, Melira) can't be paid (CR 118.3, Solemnity's ruling): such a loyalty ability, counter cost or
+`CardDef::counter_bans`: Solemnity, Melira), or a resolved effect on the object (`EffectKind::CantHaveCounters`, and for a player
+`PlayerCantGetCounters`: Suncleanser, both read in `static_rules::counters_banned` and `player_counters_banned`), can't be paid (CR 118.3, Solemnity's ruling): such a loyalty ability, counter cost or
 blight is not offered. Whether damage's -1/-1 counters (infect, CR 120.3d) are an effect's has no ruling; they are put as one.
 
 Read ahead (CR 702.155, `Keyword::ReadAhead`) is a core keyword, since it changes how a Saga enters and when its chapters
@@ -3747,6 +3850,10 @@ of counter is decided as it enters (CR 702.44a).
 A static ability may say an activated or triggered ability can't be countered (CR 101.2, 701.6a,
 `CardDef::uncounterable_abilities`): `resolve::counter_at` leaves such an ability on the stack
 (`static_rules::ability_cant_be_countered`), as it leaves a spell that can't be countered.
+
+One that says so of spells by what their finished characteristics are (Spellbreaker Behemoth's "creature spells you control with power 5
+or greater", the power a characteristic-defining ability gives in layer 7a included) is `CardDef::uncounterable_spells`
+(`static_rules::spell_cant_be_countered`, CR 613.11), asked as an effect would counter the spell.
 
 A spell that can't be countered under a condition (Demonfire's "If you have no cards in hand, this spell can't be countered")
 lists the condition in `CardDef::uncounterable_if`: `resolve::can_be_countered` asks it of the spell on the stack as an effect
@@ -3813,6 +3920,9 @@ state-based sacrifice (CR 715.4) leave it; and a choice of what to sacrifice ask
 permanent whose controller the resolving spell or ability can't make sacrifice (Sigarda) - taking as many as it can when fewer
 remain than it asks, and answered with nothing unasked when none does. Card code that takes what it sacrifices without asking,
 or offers a sacrifice as one option among others, asks `Game::can_sacrifice`.
+"Triggered abilities you control can't cause you to sacrifice or exile creature tokens you control" (The Master, Multiplied) is
+`CardDef::triggered_cause_bans`, asked only while a triggered ability resolves, of its controller (`Cx::triggered_ability_controller`):
+`ops::sacrificeable` and `may_sacrifice_for` ask it of a sacrifice, `ops::exilable` of every verb and cost that exiles a permanent.
 A sacrifice always names who sacrifices (CR 701.21a: a player can't sacrifice a permanent they don't control):
 `Game::sacrifice(player, ..)` and `can_sacrifice(player, ..)`, `sacrifice_each` for several players at once ("each player
 sacrifices"), and `ops::sacrificeable` checks the permanent is that player's, so a card can't forget it. Nor can it sacrifice by moving: `Game::move_together` takes a `MoveReason`, which has only the reasons no verb of its own carries out (no sacrifice, destruction, discard, draw or mill), so the type refuses it. The player is the one
@@ -3906,7 +4016,10 @@ changes nothing (the rulings). A card says what it asks with `CardDef::cast_fact
 of the spell and its caster), which `cast::cast` asks just before it records the spell's `Event::Cast`, and the answer is
 kept in that record, `history::Cast::fact`: the past is asked of the history, so nothing is added to the stack item. The
 effect reads it with `History::fact_as_cast(spell)`. A copy of the spell was not cast (CR 707.10), so it has no `Cast` and
-its fact is 0, which is the rulings' "the copy wasn't cast, so whether you controlled a Dragon won't matter". Nor has it
+its fact is 0, which is the rulings' "the copy wasn't cast, so whether you controlled a Dragon won't matter". Where the condition says who the targets are for
+("for each opponent who has three or more poison counters as you cast this spell", Geth's Summons), a copy has the targets of the
+original (CR 707.10), and its filter reads the fact of the original's cast (`History::original_spell`): `Event::Copied` is in the
+history before a copy's new targets are chosen, and is triggered on once the copy is on the stack. Nor has it
 what its object carries of a cast: `ops::copy_spell` gives it no `cast_from` (Sevinne's Reclamation's copy was not cast from a
 graveyard and does not copy itself; `statics::spell_you_cast` is `cast_from` alone, so a cast copy of a card, a prepare
 spell's, is a spell you cast), no `untimely_by_own_flash` and no granted way's `gains`. What was chosen and paid as the original
@@ -4148,8 +4261,10 @@ spells from your hand", Mm'menon's "only to cast a spell from anywhere other tha
 `FlashbackSpellsFromGraveyards` only for casting a spell whose card had flashback in the graveyard it was cast from
 (`ManaPayment::Spell::flashback`, read as the cast begins: Altar of the Lost),
 `KickedSpells` only for casting a spell a printed kicker was paid for (`ManaPayment::Spell::kicked`, CR 702.33d: Elfhame Druid; `Obj::kicked`
-counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `MulticoloredSpells` only for one of two or more
-colors (CR 105.2b: Pillar of the Paruns), `PowerUpAbilities` only for a power-up ability (`ActivatedDef::power_up`: Quinjet Technician),
+counts buyback and its like too, so the card's text is asked, `CardDef::prints_kicker`), `DevoidSpells` only for a spell with devoid (`Keyword::Devoid` of its
+characteristics, from the card's text by `CardDef::devoid`; never its lack of colors: Corrupted Crossroads), `MulticoloredSpells` only for one of two or more
+colors (CR 105.2b: Pillar of the Paruns), `SpellsYouDontOwn` only for one another player owns (`ManaPayment::Spell::own_card`, wherever it
+is cast from: Thieving Varmint), `PowerUpAbilities` only for a power-up ability (`ActivatedDef::power_up`: Quinjet Technician),
 `NotSpells` for anything but casting a spell (Thran Turbine),
 `Subtypes(SubtypeSpells)` only for casting a spell with one of up to two subtypes, a creature spell where it says so,
 uncounterable where it says so, and where it says so also for activating an ability of a source with one of them
@@ -4159,7 +4274,10 @@ CR 105.2c: Eldrazi Temple's "colorless Eldrazi"; `ManaPayment::Spell` and `ManaP
 the spell's on the stack - a devoid card's none, an effect's color counted - and the source's as the ability is activated),
 and where it says so also for a spell of some card types, legendary ones only if it says so, whatever its subtypes
 (`SubtypeSpells::or_spells`, a set of types in one byte: Séance Board's instants and sorceries, The Ringhart Crest's legendary
-creatures, which are paid for though no type was chosen)
+creatures, which are paid for though no type was chosen),
+and where it says so also for a spell that has freerunning, whatever it is cast for (`SubtypeSpells::freerunning`, CR 702.173a:
+Brotherhood Headquarters' Assassins; `ManaPayment::Spell::freerunning`, printed on the face or given to the spell, worked out only
+where some mana at hand asks it, `ManaRestriction::reads_freerunning`)
 (Desolation of Smaug and Sarkhan, Fireblood's Dragon spells, Maelstrom of the Spirit
 Dragon's Dragon or Omen spells, Unclaimed Territory, Pillar of Origins and Cavern of Souls' creature spell of the chosen
 type), `NonSpells(types)` only for casting a spell with none of the card types (Chandra, Chill of Compliance and Narset
@@ -4180,7 +4298,7 @@ Orb of Dragonkind's "a Dragon creature spell", CR 106.6): an effect of the mana,
 per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). `InstantOrSorceryUncounterable`
 is the same for Boseiju, Who Shelters All: no limit, and only an instant or sorcery spell can't be countered. `GainsRiot` (Domri,
 Chaos Bringer) limits nothing and gives a creature spell riot, one instance for each such mana (CR 702.136b, `mana_effects_with`), which the
-permanent it becomes has as it enters (CR 400.7a, 614.12).
+permanent it becomes has as it enters (CR 400.7a, 614.12). `GainsLastingHaste` (Hall of the Bandit Lord) is `GainsHaste` with no duration (CR 611.2a).
 Mana two things restrict - the land's own ability, and Piracy's "spend this mana only to cast spells" of a land another player
 controls - is under both (CR 106.6), kept as the one restriction that says so (`ManaRestriction::only_to_cast_spells`): the part of the
 ability's that is for spells, `OnlySpellsGainsHaste` and its like where the ability's mana limits nothing and only does something,
@@ -4234,6 +4352,11 @@ choice exists. That frame asks each such player in APNAP order before any pool e
 on to the next step. Without a choice the pools empty with no frame, as before. An explicit loss asks from the frame resolving
 it, and is replayed with the answer (`Cx::ask_core`).
 
+Losing unspent mana may cost its player that much life (Yurlok of Scorch Thrash: `CardDef::lost_mana_costs_life`), however many
+permanents say so. It is part of losing the mana: `Game::empty_mana_pool` has the player lose the life as the pool empties, and as
+a step or phase ends the `FrameKind::EmptyMana` frame, pushed whenever some player has mana to lose, takes every player's life
+in one event (`ops::lose_life_together`). Mana that is kept or becomes other mana costs none.
+
 A mana ability without {T} may be activated again for as long as its cost can be paid (CR 602.2, 605): where that cost is
 one permanent sacrificed (`mana::available::Repeat`), the advice counts it once for each permanent it could sacrifice. One that
 leaves its source and every other permanent as they are - it costs mana, life, counters from its source (Cryptic Trilobite)
@@ -4284,9 +4407,12 @@ the other's mana: where the helper's could take a permanent, the caster's cost i
 pay is judged as the caster may be told it (CR 400.2): a face-down permanent of theirs that a mana ability could take leaves it
 unknown, whatever its card is.
 
-The mana abilities of the cards in a player's hand (Elvish Spirit Guide) are sources as permanents are (`hand_sources`), each
-used once, and not for that card itself being cast, which has left the hand (CR 601.2a). Another player's are told to nobody
-(CR 400.2): where one could pay with assist, each card of their hand counts as a mana, whatever it is (`assist_could_pay`).
+The mana abilities of the cards in a player's hand (Elvish Spirit Guide) and graveyard (Jack-o'-Lantern) are sources as permanents
+are (`card_sources`, over `card_mana_abilities`, which the menu of mana abilities reads too), each used once, and not for that card
+itself being cast, which has left its zone (CR 601.2a). Those of another player's hand are told to nobody (CR 400.2): where one
+could pay with assist, each card of their hand counts as a mana, whatever it is (`assist_could_pay`); a graveyard is public. No
+seat pays with one by itself: the engine's automatic payment spends the pool alone, and the AI player's (`cantrip_ai::pay`) leaves a
+card in a graveyard out of the sources it picks from.
 
 A mana ability whose whole cost is one permanent taken (`Repeat::Take`: sacrificed to Ashnod's Altar, exiled for Food Chain) is
 activated once for each there is. Each permanent is one source with its own uses and those of the abilities that could take it, each
@@ -4447,7 +4573,11 @@ activated abilities of target artifact ... You may spend blue mana as though it 
 Grell Philosopher): `Game::gains_activated_abilities_of` gives the abilities as one instruction, each an `EffectKind::AddAbility`, and
 an `EffectKind::SpendAsAnyColorToActivate` beside them that names their timestamp, which an ability given so carries
 (`Acquired::stamp`). The payment of an activation joins what that allows its ability (`static_rules::activating_as_though`) to the
-relation above, and so does the advice (`Available::for_activation`); an ability no effect gave asks nothing.
+relation above, and so does the advice (`Available::for_activation`); an ability no effect gave asks nothing. "You may spend white mana
+as though it were mana of any color" for the turn (False Dawn) is `EffectKind::SpendAsAnyColor`, which joins the relation for every
+payment its controller makes. A permission to cast one spell may say it of colorless mana or of mana from snow sources alone
+(`CastTerms::{colorless_as_any_color, snow_as_any_color}`, read as one `static_rules::AnyColorFrom`): snow mana has a place of its own
+in the relation (`static_rules::SNOW`), because a unit's being snow is not its type (CR 107.4h; Draugr Necromancer).
 
 Which mana pays which symbol is one relation, `mana::spending::pays(unit, symbol, how)` (#3334): a unit (`ManaGroup`: its
 type, snow source, restriction) pays a `Symbol` (a type, a hybrid pair, X's part only some mana may pay, the rest of the
@@ -4516,7 +4646,7 @@ triggers only where something in the game could have one (`settle::mana_tap_watc
 
 Replacement effects on that mana (CR 106.12b: Damping Sphere's "produces {C} instead of any other type and amount", Mana
 Reflection's "twice as much of that mana", Contamination's {B}) are `ReplacementKind::ManaProduction` effects over a
-`Proposal::ManaProduction { permanent, player, to, mana, restriction, lasting }` (`player` the tapper, `to` whose pool): while one could apply
+`Proposal::ManaProduction { permanent, player, to, mana, restriction, lasts, tapped }` (`player` the tapper, `to` whose pool): while one could apply
 (`replace::mana_may_be_replaced`, a permanent whose card has one - `CardTable::mana_replaces` - or a lasting granted one), the
 mana the ability's effect adds is held (`Cx::producing`) rather than added, proposed whole once the effect is done
 (`pay::window::produce`, `replace::mana_production`), ordered by the player who tapped it (CR 616.1), each effect once (CR 614.5),
@@ -4530,6 +4660,12 @@ it produced some mana (CR 106.12a); one that asks (`cantrip_mechanics::mana::add
 a type of `Label::ManaType`, "Choose which type of mana to add") suspends the activation, which runs again with the
 answer. "One mana of any type that land produced" reads `produced`: Lavaleaper, Mana Flare, and Heartbeat of Spring,
 Dictate of Karametra, Zendikar Resurgent, Mirari's Wake and Vorinclex, Voice of Hunger as written.
+
+An effect may replace mana however it is added, not only what a permanent tapped for mana produces: "until end of turn, spells and
+abilities you control that would add colored mana instead add that much white mana" (False Dawn) is a granted replacement built
+`GrantedReplacementDef::of_any_mana`. Mana a resolving spell adds, or an ability without {T} in its cost, is then the same event with
+`tapped` false, `permanent` its source and `player` its controller (`replace::added_mana`, from `Cx::add_mana_with`), and only effects
+on any mana apply to it; mana of a permanent tapped for mana goes through `mana_production` as before, once, and meets both.
 
 Cards read a permanent's mana capabilities with `Query::producible_types` (CR 106.7), which returns colors and whether
 colorless is possible. It ignores activation costs and spending restrictions and reads conditional effects on an advice
@@ -4721,6 +4857,14 @@ came from - the mana of three creatures is one option for "mana from creatures" 
 differ, or while every unit that could be spent is. Lots under different restrictions are asked about for those already; where
 what their sources were differs too, each says that (a Memnite's {G} for creature spells only beside a Mox's {G}).
 
+**A spell whose own text says whose mana may pay for it** ("Spend only mana produced by creatures to cast this spell", Myr Superion;
+CR 113.6e, 601.2h) says so in `CardDef::mana_only_from`, the kinds of source, and asks about them as `mana_told_apart` does. It is
+no restriction of the mana (CR 106.6) but of the payment: `Spending::only_from`, read from the spell as it is paid for
+(`pay::mana::mana_only_from`), and every reader of the pool goes by it (`Spending::admits_source` in `quality_groups`), for the whole total
+cost, cost increases and an assisting player's share included. What pays other than mana, and a cost of no mana, are no matter. A mana
+ability whose source is none of those kinds is marked `pays_nothing` while such a spell is paid for, and the guess of what looks
+payable counts those kinds' sources alone (`available_from`).
+
 **Who asks is every card in sight, not only an ability that functions now** (`static_rules::mana_asked`). The choice is made
 as the mana is spent, and what asks may come after it: Clever Impersonator is cast, and only then enters as a copy of Bat
 Colony; a permanent arrives while the mana that was kept is still there; Thespian's Stage makes {C} and then becomes a copy of
@@ -4830,7 +4974,8 @@ Requirements on a declaration of attackers are counted as CR 508.1d says, as blo
 one `RequiredAttack` per source in the question's `AttackRules` - each instance of "attacks each combat if able"
 (`Chars::must_attack` counts them, printed or gained in layer 6), one for each static ability of another permanent that says so
 of the creature and gives it no ability (CR 613.11, `CardDef::attack_requirements`, read by `static_rules::attack_requirements`
-only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature), two for each player who goaded the creature (attack; attack
+only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature; one that names whom to attack, `CardDef::attack_requirements_on_players`, is one
+requirement an attack on any of those players obeys, `AttackAim::AnyPlayerOf`: Galactus, Devourer of Worlds), two for each player who goaded the creature (attack; attack
 a player other than that one, CR 701.15b-d - goad is an effect, read from the effects, so losing abilities keeps it), and one
 per "attacks [that player or permanent] if able" (`LastingRuleKind::MustAttackThis`, a rule about all of a player's creatures:
 Gideon Jura; `EffectKind::MustAttackAt`: Ursine Monstrosity's player this combat,
@@ -5027,11 +5172,15 @@ abilities ends it, and it outlives its source. `LastingRule` also captures its c
 `AttackingDoesntCauseTap` (CR 508.1f) is read as a declaration taps its attackers, of each of them before any is tapped, beside
 vigilance (CR 702.20b) but no ability: Johan's "attacking doesn't cause creatures you control to tap this combat if Johan is
 untapped", whose set asks whether Johan is still the untapped permanent it was.
-Two kinds are about what the player named may do (`LastingRuleKind::about_plays`), and so are shown beside that player and on no
+Four kinds are about what players may do (`LastingRuleKind::about_plays`), and so are shown beside that player and on no
 object. `CantBeCast` (CR 101.2, 601.3e) is read by `static_rules::spell_bans` beside the static `CardDef::spell_rules`, its set
 asked of the spell as it would be cast, face and face-down form included: Ranger-Captain of Eos's and Hope of Ghirapur's
 "can't cast noncreature spells". `CantBePlayedAsLand` (CR 305.1) is read as a land play is offered (`static_rules::land_play_barred`),
 of the face that would be played, so a modal double-faced card is still cast: Pardic Miner's "can't play lands".
+`YouChooseEachVote` and `CantSearch` are about players alone, their set asked of nothing. `CantSearch` (CR 101.2, 701.23) is read by
+`Game::may_search` beside the static `CardDef::cause_rules`, so every search, "you may search" question and search under way follows
+it: Shadow of Doubt's "players can't search libraries this turn". It bars the searcher whatever causes the search, where a
+`cause_rules` entry is asked who does.
 `AtMostOneBlocks` (CR 509.1b) is about its whole set at once and so on no one object: as blocks are declared, `static_rules::combat_groups`
 makes one group of the eligible blockers its set takes in, at most one of which may block, beside the static group rules (Mirri,
 Weatherlight Duelist's "each opponent can't block with more than one creature this combat", one rule for each opponent).
@@ -5579,6 +5728,14 @@ delayed ability that triggers any number of times for as long as its subject sta
 "Claim the prize!" (CR 702.159b) is `attractions::claim_the_prize`, which records `Event::PrizeClaimed` once the prize is done.
 
 ### Actions with an opening hand
+
+Mulligans are taken as CR 103.5 has it (`turn::opening`): the players who haven't kept declare in turn order, then every hand to be
+replaced is shuffled away and drawn again, then each of those players in turn order puts their cards on the bottom
+(`mulligan_to_the_bottom`), and the next round begins. Before a player declares they may do what a card in their hand lets them
+"any time [they] could mulligan" (CR 103.5b): `CardDef::mulligan_time` is its question and what it does, asked as a "you may" of that card
+(`act_before_declaring`), again for the hand it leaves. That the question is asked says what the hand holds, so the host shows it to
+the other seats as the declaration that follows it (`poses_as_declaration`). The questions of an opening hand below say as much, and
+the host holds them where it can (`asked_of_opening_hand`, `docs/host-protocol.md`).
 
 After the mulligans and before the first turn, each player in turn order takes the actions their opening hand allows (CR
 103.6; `turn::opening`). `CardDef::opening_hand` is a card that may begin the game on the battlefield (CR 103.6a: the

@@ -1,0 +1,56 @@
+# Geology Enthusiast: "{6}: Draw a card and put a +1/+1 counter on this creature." On turn 5 Bot1 has two Islands, the Powerstone it made at
+# its end step on turn 3 (untapped again), and a second Black Lotus (three blue): exactly six mana. The ability resolves: the Enthusiast
+# is 3/6 and Bot1 has drawn a card.
+
+[Bot1 Deck]
+Geology Enthusiast
+Black Lotus
+Black Lotus
+Island
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Geology Enthusiast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Powerstone Token.Activate
+Bot1.Battlefield.Geology Enthusiast.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geology Enthusiast.Power = 3
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Geology Enthusiast.Power = 3
+Bot1.Battlefield.Geology Enthusiast.Toughness = 6
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 5

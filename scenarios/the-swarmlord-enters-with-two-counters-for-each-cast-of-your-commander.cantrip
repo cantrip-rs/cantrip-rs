@@ -1,0 +1,80 @@
+# The Swarmlord as Bot1's commander: its own cast from the command zone counts, so it enters with two +1/+1 counters, 7/7. Killed with its
+# counters it draws a card; cast again it enters with four, 9/9.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 18; maximum 20
+
+[Bot1 Commander]
+The Swarmlord
+
+[Bot1 Deck]
+Gleemox x17
+Murder
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.The Swarmlord.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Swarmlord.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.The Swarmlord.Power = 7
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(The Swarmlord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Command.The Swarmlord.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Battlefield.The Swarmlord.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.The Swarmlord.Toughness = 9
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.The Swarmlord.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.The Swarmlord.Toughness = 9

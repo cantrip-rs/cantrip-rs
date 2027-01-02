@@ -1,0 +1,33 @@
+# Minions' Murmurs counts creatures you control: only Bot2 has one (Memnite), so Bot1 draws nothing and loses no life.
+# Bot1's hand: 7 - 4 Gleemoxen + the turn 3 draw - Minions' Murmurs = 3.
+
+[Bot1 Deck]
+Gleemox x4
+Minions' Murmurs
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Minions' Murmurs.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 3
+Bot1.Life = 20
+Bot2.Life = 20

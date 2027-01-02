@@ -1,0 +1,54 @@
+# Ascendant Acolyte counts the +1/+1 counters "among other creatures you control". Sunshower Druid puts one on itself, and Unsummon
+# returns it to Bot1's hand, so The Ozolith, a noncreature artifact, has that counter as the Acolyte enters: the Acolyte is a 1/1.
+
+[Bot1 Deck]
+Gleemox x3
+The Ozolith
+Sunshower Druid
+Unsummon
+Ascendant Acolyte
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.The Ozolith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Sunshower Druid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Sunshower Druid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Ascendant Acolyte.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ascendant Acolyte.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ascendant Acolyte.Power = 1

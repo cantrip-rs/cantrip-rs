@@ -1,0 +1,47 @@
+# Glorious Protector foretold on turn 1 for {2} is cast for {2}{W} on Bot2's turn 6 (it has flash). With {R}{R}{R}{R} it can't be on turn 4. Bot1 may exile no creature at all.
+
+[Bot1 Deck]
+Gleemox x4
+Glorious Protector
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Glorious Protector.Foretell
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Exile.Glorious Protector.Cast(Mana: short)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Exile.Glorious Protector.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Glorious Protector.Power = 3
+Bot1.Battlefield.Memnite.Power = 1

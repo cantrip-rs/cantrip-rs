@@ -1,0 +1,44 @@
+# Plague Boiler: "Put a plague counter on this artifact or remove a plague counter from it." With two plague counters on it Bot1
+# removes one, and one stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plague Boiler
+Mox Jet
+Mox Emerald
+Mox Ruby
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plague Boiler.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plague Boiler.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a plague counter on it)
+? Bot1.Battlefield.Plague Boiler.Counters.Plague = 2
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plague Boiler.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove a plague counter from it)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Plague Boiler.Counters.Plague = 1

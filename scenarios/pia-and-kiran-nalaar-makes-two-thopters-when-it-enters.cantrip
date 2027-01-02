@@ -1,0 +1,42 @@
+# Pia and Kiran Nalaar (CR 603.6a, 111.1): "When Pia and Kiran Nalaar enters, create two 1/1 colorless Thopter artifact creature
+# tokens with flying." Bot1 casts it on turn 1 for four: Black Lotus (Red) and Mox Ruby. Both Thopters are colorless 1/1 flyers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Pia and Kiran Nalaar
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pia and Kiran Nalaar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Mountain; Pia and Kiran Nalaar; Thopter Token; Thopter Token
+? Bot1.Battlefield.Thopter Token#1.Power = 1
+? Bot1.Battlefield.Thopter Token#1.Toughness = 1
+? Bot1.Battlefield.Thopter Token#1.Colors = (absent)
+? Bot1.Battlefield.Thopter Token#1.Keywords = Flying
+? Bot1.Battlefield.Thopter Token#1.Types = Artifact; Creature
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mountain; Pia and Kiran Nalaar; Thopter Token; Thopter Token
+Bot1.Life = 20
+Bot2.Life = 20

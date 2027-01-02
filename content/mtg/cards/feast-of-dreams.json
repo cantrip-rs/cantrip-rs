@@ -1,0 +1,6 @@
+{
+  "name": "Feast of Dreams",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target enchanted creature or enchantment creature."
+}

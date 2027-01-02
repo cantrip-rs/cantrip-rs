@@ -1,0 +1,45 @@
+# Leonin Relic-Warder cast on turn 3; Bot1 declines the "may" exile, so Bot2's Mox Sapphire stays in play. Bolting the Warder on
+# turn 5 returns nothing, and the Mox is still on Bot2's battlefield at the end.
+
+[Bot1 Deck]
+Plains x2
+Leonin Relic-Warder
+Mountain
+Lightning Bolt
+Forest x21
+
+[Bot2 Deck]
+Mox Sapphire
+Island x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Leonin Relic-Warder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot2.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Leonin Relic-Warder)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Leonin Relic-Warder = (absent)
+Bot2.Battlefield.Mox Sapphire.Tapped = false

@@ -1,0 +1,16 @@
+{
+  "name": "Hit-Monkey",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Creature — Monkey Assassin",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This spell can't be countered.\nReach, vigilance, deathtouch, hexproof, haste",
+  "keywords": [
+    "Reach",
+    "Vigilance",
+    "Deathtouch",
+    "Hexproof",
+    "Haste",
+    "CantBeCountered"
+  ]
+}

@@ -1,0 +1,50 @@
+# Grey Host Reinforcements: "When this creature enters, exile target player's graveyard. Put a number of +1/+1 counters on this creature
+# equal to the number of creature cards exiled this way." Turn 1 Bot1 bolts its own Ornithopter (0/2) so the graveyard holds one
+# creature card, Lightning Bolt and the Black Lotus that helped to pay {3}{W}. The trigger targets Bot1's graveyard: all three cards are
+# exiled, and Grey Host gets one +1/+1 counter, for the Ornithopter.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Black Lotus
+Ornithopter
+Lightning Bolt
+Grey Host Reinforcements
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Grey Host Reinforcements.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Black Lotus; Lightning Bolt; Ornithopter
+Bot1.Graveyard =
+Bot1.Battlefield.Grey Host Reinforcements.Power = 2
+Bot1.Battlefield.Grey Host Reinforcements.Toughness = 2
+Bot1.Battlefield.Ornithopter = (absent)

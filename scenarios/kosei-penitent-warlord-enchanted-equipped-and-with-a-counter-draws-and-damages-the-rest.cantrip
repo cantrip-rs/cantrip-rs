@@ -1,0 +1,40 @@
+# Three players. With Unholy Strength, Bonesplitter and a +1/+1 counter Kosei is 5/8 and has its ability: 5 combat damage to Bot2 draws Bot1 five cards
+# and deals 5 to Bot3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Kosei, Penitent Warlord
+Bonesplitter
+Unholy Strength
+Battlegrowth
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kosei, Penitent Warlord.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Kosei, Penitent Warlord)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Battlegrowth.Cast(Kosei, Penitent Warlord)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Battlefield.Bonesplitter.Activate(Kosei, Penitent Warlord)
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Attack(Kosei, Penitent Warlord > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot3.Life = 15
+Bot1.Hand.Count = 7

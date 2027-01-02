@@ -1,0 +1,72 @@
+# Clone doesn't target, so it may copy the hexproof Kraken. Bot2 controls its own commander: the Clone is a 7/7 with the
+# granted ability, and when Memnite blocks it Bot2 draws two cards. Bot1, whose commander never came down, has a 5/5.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Elvish Mystic
+
+[Bot2 Commander]
+Elvish Mystic
+
+[Bot1 Deck]
+Stormsurge Kraken
+Memnite
+Gleemox x5
+Island x20
+
+[Bot2 Deck]
+Clone
+Gleemox x5
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Stormsurge Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Command.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot1.Battlefield.Stormsurge Kraken)
+? Bot2.Battlefield.Stormsurge Kraken.Power = 7
+? Bot1.Battlefield.Stormsurge Kraken.Power = 5
+[T4 Bot2.DeclareAttackers]
+? Bot2.Hand.Count = 3
+Bot2.Attack(Stormsurge Kraken > Bot1)
+Bot1.Block(Memnite > Stormsurge Kraken)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Hand.Count = 5
+Bot1.Graveyard = Memnite

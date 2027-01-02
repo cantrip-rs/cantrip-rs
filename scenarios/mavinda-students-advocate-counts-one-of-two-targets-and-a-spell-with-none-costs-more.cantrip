@@ -1,0 +1,61 @@
+# Mavinda, Students' Advocate: Forked Bolt divided between Bot1's own creature and Bot2 targets a creature you control, so it costs {R}.
+# Opt targets nothing: it costs {8} more.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mavinda, Students' Advocate
+Phyrexian Walker
+Forked Bolt
+Mox Sapphire
+Opt
+Mox Ruby x10
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mavinda, Students' Advocate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forked Bolt.Cast
+Bot1.Divide(Bot2: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mavinda, Students' Advocate.Activate(Bot1.Graveyard.Forked Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Forked Bolt.Cast
+Bot1.Divide(Bot1.Battlefield.Phyrexian Walker: 1; Bot2: 1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Exile = Forked Bolt
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mavinda, Students' Advocate.Activate(Bot1.Graveyard.Opt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Opt.Cast(Mana: short)
+
+[Expect]
+Turn = 5
+Exile = Forked Bolt

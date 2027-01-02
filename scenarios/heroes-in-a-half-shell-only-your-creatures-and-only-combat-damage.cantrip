@@ -1,0 +1,66 @@
+# Bot2's Changeling Outcast deals combat damage to Bot1 on turn 4: Heroes in a Half Shell doesn't trigger for an opponent's creature. With Ninja changed to Wizard by Artificial Evolution (CR 612.2),
+# Prodigal Sorcerer's ability deals damage to Bot2, no combat damage, and nothing triggers either.
+
+[Bot1 Deck]
+Gleemox x6
+Heroes in a Half Shell
+Artificial Evolution
+Prodigal Sorcerer
+Plains x15
+
+[Bot2 Deck]
+Gleemox
+Changeling Outcast
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Heroes in a Half Shell.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Changeling Outcast.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Heroes in a Half Shell)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ninja)
+Bot1.Modes(Wizard)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Changeling Outcast > Bot1)
+[T4 Bot2.CombatDamage]
+? Bot1.Life = 19
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Prodigal Sorcerer.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Changeling Outcast.Counters.PlusOnePlusOne = (absent)

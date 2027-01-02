@@ -1,0 +1,46 @@
+# Scythe Specter: "Whenever this creature deals combat damage to a player, each opponent discards a card. Each player who
+# discarded a card with the greatest mana value among cards discarded this way loses life equal to that mana value." Three
+# players. The Specter hits Bot2 for 4; Bot2 discards Divination, mana value 3, and Bot3 Grizzly Bears, mana value 2. Only Bot2
+# loses 3 life, and Bot1 discards nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Scythe Specter
+Island x30
+
+[Bot2 Deck]
+Divination
+Island x30
+
+[Bot3 Deck]
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scythe Specter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Scythe Specter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Divination)
+Bot3.Choose(Grizzly Bears)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot3.Life = 20
+Bot1.Life = 20
+Bot2.Graveyard = Divination
+Bot3.Graveyard = Grizzly Bears
+Bot1.Battlefield.Scythe Specter.Keywords = Flying
+Bot1.Graveyard = Black Lotus; Black Lotus

@@ -1,0 +1,6 @@
+{
+  "name": "Fountain of Ichor",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add one mana of any color.\n{3}: This artifact becomes a 3/3 Dinosaur artifact creature until end of turn."
+}

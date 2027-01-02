@@ -1,0 +1,31 @@
+# The Mountain is the opponent's, so it gives Summit Apes nothing: a lone Memnite blocks them.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Summit Apes
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Summit Apes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Summit Apes > Bot2)
+Bot2.Block(Memnite > Summit Apes)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Summit Apes.Keywords = (absent)

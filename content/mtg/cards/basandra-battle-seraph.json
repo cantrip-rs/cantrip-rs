@@ -1,0 +1,11 @@
+{
+  "name": "Basandra, Battle Seraph",
+  "manaCost": "{3}{R}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nPlayers can't cast spells during combat.\n{R}: Target creature attacks this turn if able.",
+  "keywords": [
+    "Flying"
+  ]
+}

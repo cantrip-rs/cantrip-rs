@@ -1,0 +1,55 @@
+# Titan of Eternal Fire grants its ping only to Humans you control (CR 613.1f). Memnite (a non-Human artifact creature you control), Titan itself (a Giant) and an opponent's Akroan Crusader (a Human the opponent controls) have no such ability, so their activations are refused even when the mana is available.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Titan of Eternal Fire
+Memnite
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Akroan Crusader
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Titan of Eternal Fire.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Akroan Crusader.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Battlefield.Akroan Crusader.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Battlefield.Memnite.Activate(Bot2)
+! Bot1.Battlefield.Titan of Eternal Fire.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot2.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Pursued Whale",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Whale",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "When this creature enters, each opponent creates a 1/1 red Pirate creature token with \"This token can't block\" and \"Creatures you control attack each combat if able.\"\nSpells your opponents cast that target this creature cost {3} more to cast."
+}

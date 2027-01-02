@@ -1,0 +1,37 @@
+# Compulsive Research on yourself: a single land card satisfies "unless they discard a land card" (CR 118.12a), and it is one of the
+# three just drawn. Also shows the target may be its caster.
+
+[Bot1 Deck]
+Compulsive Research
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Forest
+Memnite
+Memnite
+Memnite x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Compulsive Research.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard a land card)
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Graveyard = Compulsive Research; Forest
+Bot1.Hand.Count = 5

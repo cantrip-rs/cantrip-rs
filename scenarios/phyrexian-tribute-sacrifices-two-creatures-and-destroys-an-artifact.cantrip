@@ -1,0 +1,42 @@
+# Phyrexian Tribute's additional cost sacrifices Bot1's two Llanowar Elves, and it destroys Bot2's Mox Pearl (Oracle text, CR 118.8, 701.8a).
+[Bot1 Deck]
+Phyrexian Tribute
+Mox Emerald
+Forest
+Llanowar Elves
+Llanowar Elves
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Mox Pearl
+Forest x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Phyrexian Tribute.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Choose(Llanowar Elves; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot1.Graveyard = Phyrexian Tribute; Llanowar Elves; Llanowar Elves

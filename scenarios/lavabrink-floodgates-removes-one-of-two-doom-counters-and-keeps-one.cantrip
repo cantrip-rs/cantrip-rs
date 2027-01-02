@@ -1,0 +1,54 @@
+# Lavabrink Floodgates (CR 603.2, 608.2): with two doom counters, removing one leaves one (2 -> 1). Turn 2 puts one, turn 3 (Bot1's
+# upkeep) puts a second, turn 4 (Bot2's upkeep) removes one. Removing two would leave none, so the Expect is 1.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Lavabrink Floodgates
+Mox Jet
+Bedrock Tortoise
+Catacomb Crocodile
+Swamp
+Forest
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lavabrink Floodgates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Put a doom counter)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a doom counter)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Remove a doom counter)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Lavabrink Floodgates.Counters.Doom = 1
+Bot1.Battlefield.Lavabrink Floodgates.Tapped = false

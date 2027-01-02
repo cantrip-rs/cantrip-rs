@@ -1,0 +1,86 @@
+# Timber Protector: other Treefolk creatures Bot1 controls get +1/+1, and other Treefolk and Forests it controls are indestructible.
+# Stone Rain leaves Bot1's Forest; Day of Judgment destroys the Protector (not itself indestructible) and every other creature but
+# Bot1's Rowan Treefolk. Bot2's Treefolk and Forest get nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Forest
+Rowan Treefolk
+Timber Protector
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Stone Rain
+Day of Judgment
+Forest
+Rowan Treefolk
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rowan Treefolk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Rowan Treefolk.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Timber Protector.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rowan Treefolk.Power = 4
+? Bot1.Battlefield.Rowan Treefolk.Toughness = 5
+? Bot1.Battlefield.Rowan Treefolk.Keywords = Indestructible
+? Bot1.Battlefield.Forest.Keywords = Indestructible
+? Bot1.Battlefield.Timber Protector.Power = 4
+? Bot1.Battlefield.Timber Protector.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Rowan Treefolk.Power = 3
+? Bot2.Battlefield.Forest.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Forest.Keywords = Indestructible
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Day of Judgment.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Rowan Treefolk
+Bot2.Battlefield = Forest; Mox Pearl; Mox Ruby

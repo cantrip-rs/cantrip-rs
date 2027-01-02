@@ -1,0 +1,40 @@
+# Lava Blister: Bot2 accepts the damage instead of losing Rishadan Port, so Bot2 goes from 20 to 14 and the nonbasic land stays on
+# the battlefield. A basic Swamp is refused as a target: it is not a nonbasic land.
+
+[Bot1 Deck]
+Lava Blister
+Mountain
+Swamp
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Rishadan Port
+Swamp
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Rishadan Port.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Lava Blister.Cast(Bot2.Battlefield.Swamp)
+Bot1.Hand.Lava Blister.Cast(Bot2.Battlefield.Rishadan Port)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = Lava Blister

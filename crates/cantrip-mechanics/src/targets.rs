@@ -371,9 +371,15 @@ fn creature_with_power_four_or_greater_filter(q: &dyn Query, asker: &Asker, t: T
 /// "Target creature with power 4 or greater" (CR 115.1) as the layers give the power now, so a counter or an effect moves a
 /// creature in and out of range. Bring Down, Big Game Hunter, Command Decision and Stone by Sunlight print it.
 pub const CREATURE_WITH_POWER_4_OR_GREATER: TargetSpec = target(creature_with_power_four_or_greater_filter);
+fn creature_with_power_five_or_greater_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|v| v >= 5))
+}
+/// "Target creature with power 5 or greater" (CR 115.1) as the layers give the power now, so a counter or an effect moves a
+/// creature in and out of range. Rakeclaw Gargantuan and Spearbreaker Behemoth print it.
+pub const CREATURE_WITH_POWER_5_OR_GREATER: TargetSpec = target(creature_with_power_five_or_greater_filter);
 /// "Target creature with power `N` or less" (CR 115.1, 208.1) as the layers give the power now, so a counter or an effect moves a
 /// creature in and out of range, judged as it is chosen and again as the spell or ability resolves (CR 608.2b). A creature with no
-/// power cannot be one. Escape Tunnel and Silverquill Charm (2), Petty Revenge (3) and The Fire Nation Drill (4) print it.
+/// power cannot be one. Escape Tunnel and Silverquill Charm (2), Petty Revenge and Smelt-Ward Ignus (3) and The Fire Nation Drill (4) print it.
 pub fn creature_with_power_at_most<const N: i32>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|v| v <= N))
 }
@@ -752,9 +758,9 @@ fn player_other_than_those_chosen_filter(q: &dyn Query, asker: &Asker, t: Target
     player_filter(q, asker, t) && !q.chosen_targets().contains(&t)
 }
 
-/// "Target player" of a mode after the first, where "each mode must target a different player" (CR 601.2c, 700.2): none of the
-/// players the modes before it target. `two_players_can_be_targeted` says whether two such modes can be chosen at all (CR
-/// 700.2a). Casey & Raph, Hotheads and Shadrix Silverquill print it.
+/// "Another target player" (CR 115.3, 601.2c), and "target player" of a mode after the first, where "each mode must target a different
+/// player" (CR 700.2): none of the players already chosen as targets. `two_players_can_be_targeted` says whether two such modes can be
+/// chosen at all (CR 700.2a). Cybernetica Datasmith prints the first, Casey & Raph, Hotheads and Shadrix Silverquill the second.
 pub const PLAYER_OTHER_THAN_THOSE_CHOSEN: TargetSpec = target(player_other_than_those_chosen_filter);
 
 /// Whether two modes that "must target a different player" each could both be chosen (CR 700.2a): two players the asker can target.
@@ -765,6 +771,14 @@ pub fn two_players_can_be_targeted(q: &dyn Query, asker: &Asker) -> bool {
 }
 
 pub const OPPONENT: TargetSpec = target(opponent_filter);
+
+fn opponent_other_than_those_chosen_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    opponent_filter(q, asker, t) && !q.chosen_targets().contains(&t)
+}
+
+/// "Target opponent" of a mode after the first, where "each mode must target a different player" (CR 601.2c, 700.2):
+/// `PLAYER_OTHER_THAN_THOSE_CHOSEN` among the opponents. Balor and Vindictive Lich print it.
+pub const OPPONENT_OTHER_THAN_THOSE_CHOSEN: TargetSpec = target(opponent_other_than_those_chosen_filter);
 
 fn opponent_whose_turn_it_is_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Player(p) if p != asker.controller && p == q.state().turn.active)
@@ -1700,6 +1714,22 @@ fn planeswalker_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
 /// "Target planeswalker" (CR 115.1): a planeswalker on the battlefield, whoever controls it. Casualties of War and Urgent
 /// Necropsy print it.
 pub const PLANESWALKER: TargetSpec = target(planeswalker_filter);
+
+fn planeswalker_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    planeswalker_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "Target planeswalker you control" (CR 115.1, 109.5). Equip planeswalker (Luxior, Giada's Gift) and Compel Brutality print it.
+pub const PLANESWALKER_YOU_CONTROL: TargetSpec = target(planeswalker_you_control_filter);
+fn a_flagbearer(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Flagbearer))
+}
+
+/// "While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player
+/// must choose at least one Flagbearer on the battlefield if able" (CR 601.2c, 602.2b): any player's Flagbearer will do, the one that
+/// says so or another. Standard Bearer and Coalition Honor Guard print it.
+pub const FLAGBEARERS_FIRST: TargetDemand = TargetDemand { among: a_flagbearer, words: "with at least one Flagbearer" };
+
 /// "Target artifact or creature you control" (CR 115.1, 205.2a). Concerted Care, Oko, Thief of Crowns (the permanent it exchanges),
 /// Ozolith, the Shattered Spire and Three Steps Ahead print it.
 pub const ARTIFACT_OR_CREATURE_YOU_CONTROL: TargetSpec = target(artifact_or_creature_you_control_filter);
@@ -1781,6 +1811,12 @@ pub fn artifact_creature_or_enchantment_an_opponent_controls_filter(q: &dyn Quer
 pub const ARTIFACT_CREATURE_OR_ENCHANTMENT_AN_OPPONENT_CONTROLS: TargetSpec = target(artifact_creature_or_enchantment_an_opponent_controls_filter);
 /// "Target permanent". Alpha Deathclaw and Argentum Armor print it.
 pub const PERMANENT: TargetSpec = target(permanent_filter);
+fn permanent_or_player_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    permanent_filter(q, asker, t) || player_filter(q, asker, t)
+}
+/// "Target permanent or player" (CR 115.1): any permanent on the battlefield, or any player. Ardenn, Intrepid Archaeologist and
+/// Skyship Plunderer print it.
+pub const PERMANENT_OR_PLAYER: TargetSpec = target(permanent_or_player_filter);
 fn noncreature_permanent_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if q.is_on_battlefield(id) && !q.chars(id).is(CardType::Creature))
 }
@@ -2219,6 +2255,31 @@ fn largest_in_one_graveyard(q: &dyn Query, choice: &Choice, _: u32) -> Vec<Objec
 /// player's graveyard. Digsite Conservator (up to four) and Lochmere Serpent (five) print it.
 pub const IN_A_SINGLE_GRAVEYARD: Part = select::set_part(&(in_one_graveyard as SelectFn), &(largest_in_one_graveyard as cantrip_api::select::LargestFn), 0, "in a single graveyard");
 
+fn one_controller(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let first = choice.selected.first().map(|&c| q.controller(c));
+    Verdict {
+        complete: choice.selected.iter().all(|&c| Some(q.controller(c)) == first),
+        addable: Bits::of(choice.candidates.len(), |i| first.is_none_or(|p| q.controller(choice.candidates[i]) == p)),
+    }
+}
+
+/// A largest set the rule allows: the objects of the controller who has the most.
+fn largest_of_one_controller(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
+    choice
+        .candidates
+        .iter()
+        .map(|&a| choice.candidates.iter().copied().filter(|&b| q.controller(b) == q.controller(a)).collect::<Vec<_>>())
+        .max_by_key(Vec::len)
+        .unwrap_or_default()
+}
+
+/// "[Permanents] controlled by the same [player]" (CR 109.4, 115.1) as a slot's `together` rule: every one chosen has one
+/// controller, one that has left read as it last was (CR 608.2b). `words` is what the client says of the rule, the card's
+/// own ("controlled by the same player", "... the same opponent"). Cannibalize and Trial of Agony print it.
+pub const fn controlled_by_one(words: &'static str) -> Part {
+    select::set_part(&(one_controller as SelectFn), &(largest_of_one_controller as cantrip_api::select::LargestFn), 0, words)
+}
+
 /// "Target card from a graveyard". Emperor of Bones, Ghost Vacuum, Keen-Eyed Curator and Lion Sash print it.
 pub const CARD_IN_A_GRAVEYARD: TargetSpec = target(card_in_a_graveyard_filter);
 /// "Target card from an opponent's graveyard" (CR 115.1, 404.1): a card in the graveyard of a player other than the ability's
@@ -2602,6 +2663,12 @@ pub fn subtype_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target, s
         && matches!(t, Target::Object(id) if subtypes.iter().any(|&s| q.chars(id).has_subtype(words.subtype(s))))
 }
 
+/// "Target Aura or Equipment card from your graveyard" (CR 115.1, 303.4, 301.5): Red XIII, Proud Warrior, Super Mutant
+/// Scavenger and Forum Filibuster print it, and Unfinished Business, One Last Job and Mantle of the Ancients a private copy of the same filter.
+pub fn aura_or_equipment_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    subtype_card_in_your_graveyard(q, asker, t, &[Subtype::Aura, Subtype::Equipment])
+}
+
 /// "Target artifact card with mana value 1 or less from your graveyard" (CR 115.1, 202.3): Auriok Salvagers and Leonin Squire
 /// print it.
 pub const ARTIFACT_CARD_WITH_MANA_VALUE_1_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(artifact_card_with_mana_value_1_or_less_in_your_graveyard);
@@ -2672,10 +2739,11 @@ pub fn is_permanent_card(c: &Chars) -> bool {
 /// it prints none if its Oracle text is empty (flavor text is not rules text), unless it lost all
 /// abilities (CR 613.1f), and then the printed ones are gone. What it has been given where it is counts: an ability, a keyword,
 /// protection, "hexproof from", toxic, riot or an attack requirement - and a way to cast it a permanent gives it there (CR
-/// 113.6, 604.1: escape from Underworld Breach, `Query::has_granted_way`), which a spell cast that way has too (CR 400.7g).
+/// 113.6, 604.1: escape from Underworld Breach, `Query::has_granted_way`), which a spell cast that way has too (CR 400.7g),
+/// or madness one gives it (`Query::has_madness`: Falkenrath Gorger).
 /// What turns a face-down spell or permanent face up is a special action the rules give (CR 116.2b), no ability of it (CR 708.2).
 pub fn has_no_abilities(q: &dyn Query, id: ObjectId) -> bool {
-    chars_have_no_abilities(q.card_table(), &q.chars(id)) && !q.has_granted_way(id)
+    chars_have_no_abilities(q.card_table(), &q.chars(id)) && !q.has_granted_way(id) && !q.has_madness(id)
 }
 
 /// `has_no_abilities` of the characteristics `chars` as they stand, a way to cast the object apart: what a static ability asks of
@@ -3008,6 +3076,12 @@ pub mod filters {
     /// Umbral Collar Zealot sacrifice one.
     pub fn another_creature_or_artifact(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
         id != asker.source && artifact_or_creature(q, asker, id)
+    }
+    /// "Another creature or an artifact" (CR 701.21a), where "another" is said of the creature alone: any artifact, the source itself
+    /// included while it is one, or a creature other than the source. Not `another_creature_or_artifact`, whose one article leaves the
+    /// source out whatever it is. Gut, True Soul Zealot, Mold Folk and Sivriss, Nightmare Speaker sacrifice one.
+    pub fn another_creature_or_an_artifact(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+        another_creature(q, asker, id) || q.chars(id).is(CardType::Artifact)
     }
     /// "A creature or planeswalker" (CR 701.21a): a permanent that is either, as a cost's "Sacrifice a creature or planeswalker" takes
     /// it, the source included. Silence the Echo and Spark Reaper sacrifice one.

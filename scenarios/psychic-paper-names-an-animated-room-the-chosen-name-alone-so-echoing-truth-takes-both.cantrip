@@ -1,0 +1,60 @@
+# The chosen name is the only one the creature has (CR 612.8). Under Opalescence Bot1's Room, cast as Roaring Furnace, is a creature named for
+# its unlocked door. Equipped with Psychic Paper it is named Grizzly Bears alone, so Echoing Truth on Bot2's Grizzly Bears returns it as well.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Opalescence
+Roaring Furnace // Steaming Sauna
+Psychic Paper
+Echoing Truth
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Roaring Furnace // Steaming Sauna.Cast(Ability: Roaring Furnace)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Roaring Furnace.Types = Enchantment; Creature
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Psychic Paper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Psychic Paper.Activate(Roaring Furnace)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Grizzly Bears)
+Bot1.Modes(Bear)
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Room
+Bot1.Hand.Echoing Truth.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Roaring Furnace // Steaming Sauna
+Bot1.Battlefield = Opalescence; Psychic Paper
+Bot2.Battlefield = Mox Emerald; Mox Ruby

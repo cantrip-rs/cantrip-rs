@@ -1,0 +1,44 @@
+# Ferocious (Whisperer of the Wilds) counts only creatures you control (CR 602.5): Bot2's Surrak, Elusive Hunter (power 4) does not
+# offer Bot1's Whisperer the {G}{G} ability; Bot1's own Grizzly Bears (power 2) and Whisperer (power 0) are not enough either.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Whisperer of the Wilds
+Grizzly Bears
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Surrak, Elusive Hunter
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Whisperer of the Wilds.Cast
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Surrak, Elusive Hunter.Cast
+? Bot2.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Whisperer of the Wilds.Activate(Ability: Ferocious)
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Whisperer of the Wilds.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Surrak, Elusive Hunter.Power = 4
+Bot1.Mana =

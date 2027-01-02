@@ -75,7 +75,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Paths nothing a build or a test reads: a batch of nothing else runs nothing, and origin/main moving by these alone
 # does not run a batch again.
-INERT = ("tools/", ".claude/", "docs/", "decks/", "leagues/")
+INERT = ("tools/", ".claude/", "docs/", "decks/", "leagues/", "CLAUDE.md")
 # Paths whose change runs the .NET side too: the client and server, and the host they drive.
 DOTNET = ("dotnet/", "crates/cantrip-host/")
 REBASES = 3  # times origin/main may move with code under a green batch before the batch goes back in line
@@ -95,9 +95,12 @@ class Refused(Exception):
 
 # What rustc, the linker and Windows say of a build when memory (or the paging file) ran out.
 OUT_OF_MEMORY = re.compile(r"os error 1455|paging file is too small|memory allocation of \d+ bytes failed|"
-                           r"LLVM ERROR: out of memory|LNK1102|"
+                           r"LLVM ERROR: out of memory|LNK1102|failed to mmap|only metadata stub found|"
                            # a library built a moment ago that could not be mapped
-                           r"required to be available in \w+ format, but was not found in this form")
+                           r"required to be available in \w+ format, but was not found in this form|"
+                           # the same, as a test that uses the library says it: one that is really missing is an
+                           # unresolved import (E0432)
+                           r"can't find crate for `cantrip_")
 
 
 class InfraError(Exception):
@@ -200,7 +203,8 @@ class CargoSuite:
         """One cargo command, as `run_to_file`. A build the machine had no memory for says nothing about a change: it
         goes on with fewer jobs, and is an error of the machine's when two are still too many."""
         env = self.env()
-        for jobs in ("4", "2", None):
+        now = int(env.get("CARGO_BUILD_JOBS") or 99)
+        for jobs in (*(j for j in ("4", "2") if int(j) < now), None):
             code, text = run_to_file(["cargo", *args], tree, path, env, timeout)
             # Once cargo runs the tests the build is over, and memory a test ran out of is that test's failure.
             if not code or not OUT_OF_MEMORY.search(text) or re.search(r"(?m)^ +(Running|Doc-tests) ", text):

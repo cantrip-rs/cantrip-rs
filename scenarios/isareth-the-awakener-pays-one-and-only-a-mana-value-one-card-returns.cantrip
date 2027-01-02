@@ -1,0 +1,71 @@
+# X is 1: Raging Goblin (mana value 1) may be the target, Memnite (0) may not. It enters with a corpse counter. Without the counter
+# (Vampire Hexmage) and without Isareth (Lightning Bolt) it is still exiled when it would die (the rulings).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Isareth the Awakener
+Memnite
+Raging Goblin
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Mind Rot
+Vampire Hexmage
+Black Lotus
+Lightning Bolt
+Shock
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Isareth the Awakener.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mind Rot.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Memnite; Raging Goblin)
+[T3 Bot1.Main1]
+Bot1.Attack(Isareth the Awakener > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Counters.Corpse = 1
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+? Bot1.Graveyard = Memnite; Black Lotus
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Vampire Hexmage.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Raging Goblin.Counters.Corpse = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isareth the Awakener)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Isareth the Awakener; Memnite; Black Lotus
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Raging Goblin
+Bot1.Graveyard = Isareth the Awakener; Memnite; Black Lotus

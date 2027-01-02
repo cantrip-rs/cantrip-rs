@@ -1,0 +1,56 @@
+# Big Apple, 3 a.m.: "{5}, {T}: Create a 1/1 black Rat creature token for each opponent you have" (CR 111.1). In a three-player
+# game Bot1 has two opponents, so one activation makes two Rats. On turn 4 Bot1 has Black Lotus, a Mox and one Island in
+# hand. Before the Island is played the total is short of {5}; after it is played the
+# activation is paid exactly (the pool is empty after it), makes two black Rats and taps the land.
+
+[Bot1 Deck]
+Big Apple, 3 a.m.
+Mox Sapphire
+Black Lotus
+Island x4
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Big Apple, 3 a.m..Play
+Bot1.Colors(Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Big Apple, 3 a.m..Activate(Ability: {5})
+? Bot1.Mana =
+? Bot1.Battlefield.Big Apple, 3 a.m..Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rat Token#1.Power = 1
+? Bot1.Battlefield.Rat Token#1.Toughness = 1
+? Bot1.Battlefield.Rat Token#1.Colors = Black
+? Bot1.Battlefield.Rat Token#2.Colors = Black
+
+[Expect]
+Bot1.Battlefield.Rat Token#2.Power = 1

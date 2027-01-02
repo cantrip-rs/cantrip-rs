@@ -1,0 +1,66 @@
+# Faith Unbroken: "exile target creature an opponent controls until this Aura leaves the battlefield" (CR 610.3). Bot1 enchants its
+# Memnite on turn 3 and exiles Bot2's Grizzly Bears. On turn 5 Bot1 destroys the Aura with Disenchant; the Bears return to
+# Bot2's battlefield as a 2/2 and the Memnite goes back to 1/1.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Plains
+Faith Unbroken
+Disenchant
+Plains x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Faith Unbroken.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Disenchant.Cast(Faith Unbroken)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Memnite.Power = 1

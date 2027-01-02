@@ -1,0 +1,6 @@
+{
+  "name": "Resuscitate",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, creatures you control gain \"{1}: Regenerate this creature.\""
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Cult of the Waxing Moon",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Human Shaman",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Whenever a permanent you control transforms into a non-Human creature, create a 2/2 green Wolf creature token."
+}

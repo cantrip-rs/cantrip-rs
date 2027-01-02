@@ -1,0 +1,105 @@
+# Outlast {G} (CR 702.107a) can't be activated while the creature is summoning sick (CR 302.6), nor in the beginning of
+# combat step (CR 602.5d), nor for {W}; in the second main phase {G} puts one +1/+1 counter on it. Only Bot1's creatures
+# with a +1/+1 counter have trample: on turn 3 Bot1's 3/3 Walking Ballista, blocked by a 1/1, deals 2 damage through,
+# while Bot1's Grizzly Bears without a counter, blocked by another 1/1, deals none; on turn 4 Bot2's 2/2 Ballista with
+# counters, blocked by a 1/1, deals none either.
+
+[Variant]
+Bot1: hand 20; maximum 20
+
+[Bot1 Deck]
+Tuskguard Captain
+Walking Ballista
+Memnite
+Grizzly Bears
+Forest
+Gleemox x12
+Island x20
+
+[Bot2 Deck]
+Walking Ballista
+Memnite
+Memnite
+Gleemox x4
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Tuskguard Captain.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 3)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#10.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#12.Activate(Color: Green)
+! Bot1.Battlefield.Tuskguard Captain.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Walking Ballista.Cast(X: 2)
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+! Bot1.Battlefield.Tuskguard Captain.Activate
+Bot1.Attack(Walking Ballista > Bot2; Grizzly Bears > Bot2)
+Bot2.Block(Memnite#1 > Walking Ballista; Memnite#2 > Grizzly Bears)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+! Bot1.Battlefield.Tuskguard Captain.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Tuskguard Captain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tuskguard Captain.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Tuskguard Captain.Tapped = true
+? Bot2.Life = 18
+? Bot1.Battlefield.Tuskguard Captain.Keywords = Trample
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Walking Ballista > Bot1)
+Bot1.Block(Memnite > Walking Ballista)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Walking Ballista.Keywords = (absent)

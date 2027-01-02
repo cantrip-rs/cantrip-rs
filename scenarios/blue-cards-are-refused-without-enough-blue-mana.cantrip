@@ -1,0 +1,30 @@
+# Vision, Spectral Synthezoid and Compulsive Research: with nine mana and none of it blue, neither can be paid for.
+
+[Bot1 Deck]
+Mox Pearl
+Sol Ring
+Mana Vault
+Grim Monolith
+Vision, Spectral Synthezoid
+Compulsive Research
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Grim Monolith.Cast
+[T5 Bot1.Main1]
+! Bot1.Hand.Vision, Spectral Synthezoid.Cast(Mana: short)
+! Bot1.Hand.Compulsive Research.Cast(Mana: short)
+
+[Expect]
+Turn = 5

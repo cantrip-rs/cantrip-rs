@@ -1,0 +1,28 @@
+# Phoenix Chick attacks the turn it is cast (haste) and can't block Bot2's Memnite on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Phoenix Chick
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Phoenix Chick.Cast
+Bot1.Attack(Phoenix Chick > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Phoenix Chick > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 19
+Bot1.Battlefield.Phoenix Chick.Subtypes = Phoenix

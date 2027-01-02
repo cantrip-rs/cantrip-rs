@@ -1,0 +1,46 @@
+# Jarad: "Sacrifice a Swamp and a Forest" is one sacrifice of two lands (CR 701.21a, 603.2c): Nefarious Imp's "whenever one or more
+# permanents you control leave the battlefield" triggers once. Bayou is the Swamp beside a Forest; two Forests don't pay.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Bayou
+Black Lotus
+Nefarious Imp
+Forest
+Jarad, Golgari Lich Lord
+Plains x7
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nefarious Imp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Hand.Bayou.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Graveyard.Jarad, Golgari Lich Lord.Activate
+! Bot1.Choose(Forest#1; Forest#2)
+Bot1.Choose(Bayou; Forest#1)
+? Stack.Count = 2
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Jarad, Golgari Lich Lord.Power = 2
+Bot1.Battlefield = Forest; Mox Jet; Mox Sapphire; Nefarious Imp

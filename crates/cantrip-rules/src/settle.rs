@@ -573,7 +573,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
     // happens, `ops::end_lapsed_durations` as the counter comes off); this is the backstop for any other path.
     let state = cx.s();
     let applies = |e: &cantrip_state::ContinuousEffect| {
-        (live(state, e.affected) || e.kind.outlives(e.affected)) && !ops::source_departed(state, e) && e.duration.holds_for(state.obj(e.affected))
+        (live(state, e.affected) || e.kind.outlives(e.affected) || ops::may_yet_be_copied(cx, e)) && !ops::source_departed(state, e) && e.duration.holds_for(state.obj(e.affected))
     };
     if state.effects.iter().any(|e| !applies(e)) {
         let alive: Vec<bool> = state.effects.iter().map(applies).collect();
@@ -689,7 +689,7 @@ fn choose_trigger_targets_after(
             // slot has a legal choice for, and its filter asks about them, as for a spell (`targets::opponent_choosing`).
             let slot_player = if spec.opponent_chooses {
                 let decided = crate::targets::decide_opponent_choosing(cx, &asker, *opponent, false, "chooses its targets", &|cx, p| {
-                    let own = crate::resolve::Given { q: cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
+                    let own = crate::resolve::Given { q: cx, earlier: &[], reads_earlier: Default::default(), subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
                     let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates_for(cx, Some(p)));
                     crate::targets::enough_together(&own, &asker, &together, &candidates, spec.bounds(counted).0)
                 })?;
@@ -716,7 +716,7 @@ fn choose_trigger_targets_after(
                     })
                 });
             }
-            let own = crate::resolve::Given { q: &*cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
+            let own = crate::resolve::Given { q: &*cx, earlier: &[], reads_earlier: Default::default(), subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None, members: cantrip_state::Span::default() };
             let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates);
             let (least, most) = spec.bounds(counted);
             if !crate::targets::enough_together(&own, &asker, &together, &candidates, least) {
@@ -774,7 +774,7 @@ fn choose_trigger_targets_after(
                 count,
                 // "Any number of targets" (CR 115.1d) is said so, not as "up to" the candidates there are.
                 any_number: spec.is_any_number(),
-                together,
+                together, obliged: None,
             };
             // Its label reads in the words of the text it is put on the stack with (`Request::words`).
             if let Answer::Targets(chosen) = cx.ask_core_in(chooser, ask, false, text.map(|(_, words)| words))? {
@@ -835,7 +835,7 @@ fn put_trigger_as(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>) -> R
         if !targets.is_empty()
             && let Some(&item) = cx.s().stack.last()
         {
-            ops::became_targets(cx, targets.iter().copied(), &item);
+            ops::announced_targets(cx, targets.iter().copied(), &item);
         }
         // Actual placement on the stack commits a crime (CR 603.3a, 700.13). A capability query does neither.
         ops::commit_crime(cx, trigger.controller, trigger.source, targets);
@@ -991,7 +991,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         // CR 603.10, 702.174b: what was true of the source as the ability triggered, for a gift triggered ability to
         // give its gift after the permanent has left.
         gift: cx.s().obj(trigger.source).gift,
-        shares: StackItem::NO_SHARES,
+        shares: StackItem::NO_SHARES, slot_players: StackItem::NO_SHARES,
         opponent_choosing: opponent,
         target_check: TargetCheck::NOT_MADE,
         spill: 0,
@@ -1012,6 +1012,8 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         return Ok(None);
     }
     cx.st().set_item_targets(&mut item, &targets, &of, &shares);
+    let players = crate::resolve::slot_players_as_chosen(cx.cards(), cx.s(), &item);
+    cx.st().set_slot_players(&mut item, &players);
     cx.st().stack_push(item);
     Ok(Some(targets))
 }
@@ -1146,7 +1148,13 @@ fn consider(
             } else if t.attack_option.is_some() {
                 paid_to_attack(source, ability, chars.instance(nth), event)
             } else if let Some(option) = t.cast_option {
-                paid_to_cast(cx, source, &chars, nth, option, event)
+                if t.listens.intersects(EventMask::SPELL_CAST) {
+                    paid_to_cast(cx, source, &chars, nth, option, event)
+                } else if t.listens.intersects(mask) {
+                    t.fires(own, &asker(), event).filter(|_| paid_for_its_permanent(cx, source, &chars, nth))
+                } else {
+                    None
+                }
             } else if t.listens.intersects(mask) {
                 t.fires(own, &asker(), event)
             } else {
@@ -1201,6 +1209,35 @@ fn consider(
             );
         }
     }
+}
+
+/// Whether `event`, were it to happen now, would trigger an ability of the permanent `source` (CR 603.2, 603.10a). Nothing
+/// happens: a cost whose steps the payer orders asks it of what one step takes away about what another does (CR 601.2h).
+pub(crate) fn would_trigger(cx: &Cx, source: ObjectId, event: &Event) -> bool {
+    let (mut statics, mut found) = (TriggerStatics::new(None), Vec::new());
+    for look_back in [true, false] {
+        consider(cx, source, look_back, true, event, true, EventMask::of(event), &mut statics, &mut found, None, None, None);
+    }
+    // A state trigger is about the state, not the event (CR 603.8).
+    found.iter().any(|(_, t, _)| t.state.is_none())
+}
+
+/// Whether the static abilities of the permanent `rules` would stop an ability of a permanent that `event`, were it to happen now,
+/// would trigger, or make it trigger again (CR 603.2, 603.2d). Nothing happens, as with `would_trigger`.
+pub(crate) fn rules_triggers_of(cx: &Cx, rules: ObjectId, event: &Event) -> bool {
+    let triggered = |sources: Vec<ObjectId>| {
+        let mut statics = TriggerStatics { now: Some(sources), ..TriggerStatics::new(None) };
+        let mut found = Vec::new();
+        for &id in cx.s().battlefield() {
+            for look_back in [true, false] {
+                consider(cx, id, look_back, true, event, true, EventMask::of(event), &mut statics, &mut found, None, None, None);
+            }
+        }
+        found.iter().filter(|(_, t, _)| t.state.is_none()).map(|(_, _, again)| 1 + again.len()).sum::<usize>()
+    };
+    let all = trigger_rule_sources(cx, cx.s().battlefield());
+    let without = all.iter().copied().filter(|&id| id != rules).collect();
+    triggered(all) != triggered(without)
 }
 
 /// One triggering for each occurrence of its trigger event that one event contains (CR 603.2c: "it can trigger repeatedly
@@ -1433,7 +1470,7 @@ fn paid_to_attack(source: ObjectId, ability: AbilityRef, instance: u8, event: &E
 fn paid_to_cast(cx: &Cx, source: ObjectId, chars: &Chars, nth: usize, option: OptionalCost, event: &Event) -> Option<Fired> {
     match *event {
         Event::SpellCast { spell, options, .. } if spell == source => {
-            let place = chars.abilities().take(nth).filter(|&a| matches!(cx.cards().ability(a), AbilityDef::Triggered(t) if t.cast_option.is_some())).count();
+            let place = option_place(cx, chars, nth);
             if !options.checked_shr(place as u32).is_some_and(|o| o & 1 == 1) {
                 return None;
             }
@@ -1448,6 +1485,30 @@ fn paid_to_cast(cx: &Cx, source: ObjectId, chars: &Chars, nth: usize, option: Op
         }
         _ => None,
     }
+}
+
+/// The place among the optional costs its abilities offer of the one linked to the `nth` of `chars`' abilities
+/// (`TriggeredDef::cast_option`): its bit of the `SpellCast`'s `options`. Those linked to an ability of the permanent the spell
+/// becomes (offspring, CR 702.175a) come first, so that each has the same place on the permanent, which keeps them (CR
+/// 400.7a), whatever the spell had besides; then those that trigger on the cast.
+pub(crate) fn option_place(cx: &Cx, chars: &Chars, nth: usize) -> usize {
+    let on_cast = |a: AbilityRef| match cx.cards().ability(a) {
+        AbilityDef::Triggered(t) if t.cast_option.is_some() => Some(t.listens.intersects(EventMask::SPELL_CAST)),
+        _ => None,
+    };
+    let Some(this) = chars.abilities().nth(nth).and_then(on_cast) else { return 0 };
+    (chars.abilities().enumerate()).filter(|&(i, a)| on_cast(a).is_some_and(|other| if other == this { i < nth } else { this })).count()
+}
+
+/// Whether the optional cost linked to the `nth` ability of the permanent `source` was paid for the spell that became it (CR
+/// 607.2h, 702.175a; `TriggeredDef::cast_option`): that instance's own payment, read from the cast. Never for a permanent
+/// that was no spell, or a copy of one, which was not cast and doesn't have what the original gained (CR 707.2, 707.10).
+fn paid_for_its_permanent(cx: &Cx, source: ObjectId, chars: &Chars, nth: usize) -> bool {
+    let paid = cx.g.log.iter().rev().find_map(|r| match r.event {
+        Event::SpellCast { spell, options, .. } if cx.s().obj(spell).became == Some(source) => Some(options),
+        _ => None,
+    });
+    paid.is_some_and(|options| options.checked_shr(option_place(cx, chars, nth) as u32).is_some_and(|o| o & 1 == 1))
 }
 
 /// A Saga's chapter ability (CR 715.2b) triggers when lore counters are put on it and their number becomes at least
@@ -1599,7 +1660,7 @@ const GIVEN: u8 = 128;
 
 /// Those of `ids` whose card has a rule that stops abilities from triggering or makes them trigger again, and has not lost
 /// its abilities (CR 613.1f).
-fn trigger_rule_sources(cx: &Cx, ids: &[ObjectId]) -> Vec<ObjectId> {
+pub(crate) fn trigger_rule_sources(cx: &Cx, ids: &[ObjectId]) -> Vec<ObjectId> {
     ids.iter()
         .copied()
         .filter(|&id| cx.cards().texts(cx.s(), cx.s().obj(id)).any(|c| cx.cards().trigger_rules[c.0 as usize]) && !cx.lost_all_abilities(id))
@@ -1908,6 +1969,10 @@ impl Query for BoardThen<'_> {
         self.q.has_granted_way(card)
     }
 
+    fn has_madness(&self, card: ObjectId) -> bool {
+        self.q.has_madness(card)
+    }
+
     fn has_given_flashback(&self, card: ObjectId) -> bool {
         self.q.has_given_flashback(card)
     }
@@ -2168,11 +2233,11 @@ fn that_mana_spent(cx: &Cx, rider: u32, event: &Event) -> u32 {
 /// the `event_subject` (CR 603.7c), and so does a "when [event]" one (`WhenEvent`) made about a player.
 pub(crate) fn delayed_fires(q: &dyn Query, d: &cantrip_state::Delayed, t: &TriggeredDef, asker: &Asker, event: &Event) -> Option<Fired> {
     let about = if d.when == DelayedWhen::ThisTurn || d.watched_player().is_some() { d.subject } else { Target::None };
-    let own = crate::resolve::Given { q, earlier: &[], subject: about, slot_player: None, gift: false, x: None, data: [u32::MAX; 2],
+    let own = crate::resolve::Given { q, earlier: &[], reads_earlier: Default::default(), subject: about, slot_player: None, gift: false, x: None, data: [u32::MAX; 2],
         text: d.words.map(|w| (d.watched(), w)), chosen: d.chosen, members: d.members };
     if d.when.watching() {
         let source_asker = Asker { source: d.source, ..*asker };
-        let source_text = crate::resolve::Given { text: d.words.map(|w| (d.source, w)), ..own };
+        let source_text = crate::resolve::Given { text: d.words.map(|w| (d.source, w)), reads_earlier: Default::default(), ..own };
         if t.only_if.is_some_and(|c| !c(&source_text, &source_asker))
             || t.condition.is_some_and(|c| !c(&source_text, &source_asker)) { return None; }
         t.condition_matches(&own, asker, event)
@@ -2300,6 +2365,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                     let asker = Asker { asks: Asking::Ability(AbilityInstance::new(d.ability, d.acquired)), source: d.watched(), controller: d.controller, by: delayed_link(cx, &d) };
                     // Its text is the one that created it (`Delayed::words`, CR 603.7, 113.7a), its source's now notwithstanding.
                     let given = crate::resolve::Given {
+                        reads_earlier: Default::default(),
                         q: &*cx,
                         earlier: &[],
                         subject: Target::None,
@@ -2485,7 +2551,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                         // still triggers from the zone it was put into.
                         && !(cx.cards().looks_back(ability, event, seen)
                             && events.iter().any(|e| matches!(e, Event::ZoneChange { new, .. } if *new == id)))
-                        && let Some(fired) = if let Some(option) = t.cast_option {
+                        && let Some(fired) = if let Some(option) = t.cast_option.filter(|_| t.listens.intersects(EventMask::SPELL_CAST)) {
                             paid_to_cast(cx, id, &chars, nth, option, event)
                         } else {
                             t.fires(own, &asker(cx.s().obj(id).controller), event)
@@ -2635,7 +2701,9 @@ fn all_triggered(cx: &mut Cx, found: Found, delayed_found: &[(usize, cantrip_sta
                     && (!d.batch_by_data || k.data[1] == trigger.data[1])
             })
         {
-            if def.damage_amount {
+            if def.carries_excess() {
+                // Each record of the event has the recipient's whole excess (CR 120.10): the first one's is it.
+            } else if def.damage_amount {
                 let amount = trigger.event_amount.unwrap_or(0);
                 let previous = existing.0.event_amount.unwrap_or(0);
                 existing.0.event_amount = Some(previous + amount);
@@ -2786,9 +2854,9 @@ pub(crate) fn expire_step_deadlines(cx: &mut Cx, step: Step) {
             }
         }
     }
-    let expires = |p: &cantrip_state::PlayPermission| p.player == active && match p.grant.expiry {
-        Expiry::UntilYourNextEndStep => step == Step::End,
-        Expiry::UntilYourNextStep(s) => s == step,
+    let expires = |p: &cantrip_state::PlayPermission| match p.grant.expiry {
+        Expiry::UntilNextEndStepOf(player) => player == active && step == Step::End,
+        Expiry::UntilYourNextStep(s) => p.player == active && s == step,
         _ => false,
     };
     if cx.s().permissions.iter().any(expires) { cx.st().permissions_retain(|p| !expires(p)); }
@@ -2875,6 +2943,7 @@ fn matched_damage_amount(def: &TriggeredDef, event: &Event) -> Option<u32> {
     // What a "that much damage" trigger captures is the damage of the event it matched; an event that is no damage dealt
     // has none to capture.
     match *event {
+        Event::Damage { recipient_excess, .. } if def.damage_amount && def.carries_excess() => Some(recipient_excess),
         Event::Damage { amount, .. } if def.damage_amount => Some(amount),
         _ => None,
     }

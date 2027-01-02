@@ -1,0 +1,77 @@
+# Oracle's Vault (CR 602.5): the free {T} ability needs three brick counters. Bot1 pays {2}, {T} on turns 3, 5 and 7 (each time with
+# two Moxen, the Vault untapping each turn) for three brick counters. On turn 9 the free ability exiles the top card,
+# Serra Angel, which Bot1 casts for nothing: no mana is made that turn. Library: 13 after the opening hand, minus 4 draws (turns 3, 5, 7, 9) and 4 exiles = 5.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Oracle's Vault
+Island
+Island
+Island
+Memnite
+Lightning Bolt
+Island x4
+Serra Angel
+Island x5
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Oracle's Vault.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Oracle's Vault.Activate(Ability: {2})
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Oracle's Vault.Activate(Ability: {2})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Oracle's Vault.Activate(Ability: {2})
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Oracle's Vault.Activate(Ability: without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 5
+Bot1.Battlefield.Serra Angel.Power = 4

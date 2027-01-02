@@ -1,0 +1,51 @@
+# Wilderness Elemental's power counts only nonbasic lands its opponents control (CR 604.3, 613.4a). Bot2 controls only basic Islands and
+# Bot1 controls one nonbasic land of its own (Mossfire Valley), which does not count: the Elemental is 0/3 on turn 7.
+
+[Bot1 Deck]
+Mossfire Valley
+Mountain
+Forest x3
+Wilderness Elemental
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mossfire Valley.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wilderness Elemental.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wilderness Elemental.Power = 0
+Bot1.Battlefield.Wilderness Elemental.Toughness = 3
+Bot1.Battlefield.Mossfire Valley.Tapped = false

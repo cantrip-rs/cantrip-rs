@@ -1,0 +1,44 @@
+# Misery Charm ({B}, choose one): "Target player loses 2 life." On T1 Bot1 targets itself (life 20 to 18); on T3 it targets Bot2 with a
+# second Charm (life 20 to 18). Each cast takes exactly 2 life from its target and nothing from the other player.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Misery Charm
+Misery Charm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Misery Charm.Cast
+Bot1.Modes(3)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot2.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Misery Charm.Cast
+Bot1.Modes(3)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Turn = 3
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Graveyard = Misery Charm; Misery Charm
+Bot1.Graveyard.Count = 2
+Bot1.Hand = Island; Island; Island; Island

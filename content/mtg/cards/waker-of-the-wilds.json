@@ -1,0 +1,8 @@
+{
+  "name": "Waker of the Wilds",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Merfolk Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{X}{G}{G}: Put X +1/+1 counters on target land you control. That land becomes a 0/0 Elemental creature with haste. It's still a land."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Demon of Wailing Agonies",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nLieutenant — As long as you control your commander, this creature gets +2/+2 and has \"Whenever this creature deals combat damage to a player, that player sacrifices a creature of their choice.\"",
+  "keywords": [
+    "Flying"
+  ]
+}

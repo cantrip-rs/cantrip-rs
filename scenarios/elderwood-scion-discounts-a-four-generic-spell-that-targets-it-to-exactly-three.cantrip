@@ -1,0 +1,44 @@
+# Elderwood Scion (CR 601.2f, 118.7a): "spells you cast that target this creature cost {2} less." Reach of Shadows costs {4}{B}; with
+# the discount it is {2}{B}, three mana. On turn 3 Bot1 taps exactly three sources (Mox Jet, Mox Pearl, Mox Sapphire) to pay it, and the
+# pool is empty afterwards. A reduction of three or one would leave a mana in the pool or refuse the spell.
+
+[Bot1 Deck]
+Elderwood Scion
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Reach of Shadows
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elderwood Scion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reach of Shadows.Cast(Bot1.Battlefield.Elderwood Scion)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Elderwood Scion = (absent)
+Bot1.Graveyard = Reach of Shadows; Elderwood Scion

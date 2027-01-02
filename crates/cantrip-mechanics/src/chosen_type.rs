@@ -62,10 +62,22 @@ pub fn target_creature_becomes_type_other_than_wall_until_end_of_turn(g: &mut dy
     Ok(())
 }
 
+/// Every planeswalker type (CR 205.3j).
+fn planeswalker_types() -> Vec<Subtype> {
+    Subtype::ALL.iter().copied().filter(|t| t.card_types().has(CardType::Planeswalker)).collect()
+}
+
+/// "As this enters, choose a planeswalker type" (CR 614.12a, 205.3j) as a card's `enters`: `enters_choosing_a_creature_type` for the
+/// planeswalker types. Deification prints it.
+pub fn enters_choosing_a_planeswalker_type(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    choose_type_among(g, entering, planeswalker_types())?;
+    Ok(())
+}
+
 /// "Choose a planeswalker type" as a spell or ability resolves (CR 608.2d, 205.3j): `creature_type_now` for the planeswalker types, every
 /// one of them offered. Leori, Sparktouched Hunter asks it.
 pub fn planeswalker_type_now(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<Subtype, Suspend> {
-    let choices = Subtype::ALL.iter().copied().filter(|t| t.card_types().has(CardType::Planeswalker)).collect();
+    let choices = planeswalker_types();
     // The core holds the answer to the question: one of the types offered (`validate`).
     let Answer::Subtype(chosen) = g.ask(player, RequestKind::ChooseSubtype { source, choices, purpose: WordUse::Chosen })? else {
         unreachable!("the core answers a type choice with a type")

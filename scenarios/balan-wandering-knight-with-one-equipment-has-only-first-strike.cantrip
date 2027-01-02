@@ -1,0 +1,41 @@
+# Only Equipment Bot1 controls is attached: Bot2's Accorder's Shield stays off, and with Bonesplitter alone Balan has no double strike.
+# The ability works at instant speed, in Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Balan, Wandering Knight
+Mox Pearl
+Bonesplitter
+Mox Ruby
+Memnite
+Island x12
+
+[Bot2 Deck]
+Accorder's Shield
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Balan, Wandering Knight.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Accorder's Shield.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Balan, Wandering Knight.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Balan, Wandering Knight.Keywords = FirstStrike
+Bot1.Battlefield.Balan, Wandering Knight.Power = 5
+Bot2.Battlefield.Accorder's Shield.AttachedTo = (absent)

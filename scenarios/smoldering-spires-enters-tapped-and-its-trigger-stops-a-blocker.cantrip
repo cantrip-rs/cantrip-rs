@@ -1,0 +1,38 @@
+# "This land enters tapped" (CR 614.1d) and "When this land enters, target creature can't block this turn" (CR 603.1, 509.1b). Turn 3 the
+# Spires' trigger takes Bot2's Ornithopter as its target (a player is refused), and it cannot block Bot1's attacking Ornithopter.
+# On turn 5 the effect is over and the same Ornithopter blocks the same attacker.
+
+[Bot1 Deck]
+Ornithopter
+Smoldering Spires
+Island x19
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Smoldering Spires.Play
+? Bot1.Battlefield.Smoldering Spires.Tapped = true
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+! Bot2.Block(Ornithopter > Ornithopter)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Block(Ornithopter > Ornithopter)
+
+[Expect]
+Turn = 5
+Bot2.Life = 20

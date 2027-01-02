@@ -1,0 +1,62 @@
+# Artificial Evolution changes Lhurgoyf to Bear in Disa's text (CR 612.2): Entomb's Grizzly Bears is put onto the battlefield, a later Lhurgoyf isn't.
+
+[Bot1 Deck]
+Gleemox x6
+Disa the Restless
+Artificial Evolution
+Entomb
+Entomb
+Plains x15
+Lhurgoyf
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Disa the Restless.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Disa the Restless)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Lhurgoyf)
+Bot1.Modes(Bear)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lhurgoyf)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Entomb; Lhurgoyf; Entomb; Artificial Evolution

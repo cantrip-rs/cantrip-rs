@@ -1,0 +1,77 @@
+# Three players. Each of Bot1's creatures gets vigilance, trample and melee: one attacks Bot2 and one Bot3, two opponents, so each gets
+# +2/+2 (CR 702.121a). Bot2's Ornithopter blocks, and trample carries 1 of the 3 damage over. At the beginning of the next main phase Bot1
+# draws a card for each of the two players dealt combat damage, not in the phase the spell was cast in, and none for the damage of its
+# own Shock. Neither Bot2's creature nor a noncreature artifact gets the abilities.
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Deck]
+Gleemox x7
+Shock
+Memnite x2
+Vivien's Stampede
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vivien's Stampede.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Memnite#1.Keywords = Trample; Vigilance
+? Bot1.Battlefield.Gleemox#1.Keywords = (absent)
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 18
+? Stack.Count = 0
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)
+[T4 Bot1.DeclareBlockers]
+? Bot1.Battlefield.Memnite#1.Power = 3
+? Bot1.Battlefield.Memnite#1.Tapped = false
+Bot2.Block(Ornithopter > Memnite#1)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+? Bot3.Life = 17
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 4
+[T6 Bot3.Main1]
+? Bot1.Battlefield.Memnite#1.Power = 1
+? Bot1.Battlefield.Memnite#1.Keywords = (absent)
+
+[Expect]
+Turn = 6
+Bot1.Hand.Count = 4

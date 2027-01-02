@@ -1,0 +1,45 @@
+# Memnite (not the commander) is cast on turn 1 and attacks Bot2 alone on turn 3, with We Ride at Dawn on the battlefield. "Whenever your
+# commander attacks" does not fire, so no Mercenary token is created: Bot2 takes 1 (40 to 39) and the battlefield is only Memnite,
+# the two Plains, Mox Pearl and the enchantment.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Liesa, Shroud of Dusk
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Plains
+Plains
+We Ride at Dawn
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.We Ride at Dawn.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Plains; Memnite; Mox Pearl; Plains; We Ride at Dawn
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield = Plains; Memnite; Mox Pearl; Plains; We Ride at Dawn

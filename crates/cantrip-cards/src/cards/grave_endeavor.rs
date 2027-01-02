@@ -9,22 +9,14 @@ use cantrip_oracle as oracle;
 /// (CR 107.1b).
 fn endeavor(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let rolls = g.roll_dice(you, 10, 2);
-    let &[first, second] = &rolls[..] else { return Ok(()) };
-    let results = [first.result, second.result];
-    let chosen = if results[0] == results[1] {
-        0
-    } else {
-        let labels = results.iter().map(|&result| Label::DieResult { result, cost: None }).collect();
-        usize::from(choose::one_of(g, you, item.object, labels)?)
-    };
+    let Some([result, other]) = choose::one_result_of_two_dice(g, item, 10)? else { return Ok(()) };
     let cards: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
     let rule = select::creature_cards(select::as_many_as_can(1));
     if let Some(&card) = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, cards, rule)?.first() {
-        g.put_onto_battlefield_with_counters(card, you, false, &[(CounterKind::PlusOne, results[chosen].max(0))])?;
+        g.put_onto_battlefield_with_counters(card, you, false, &[(CounterKind::PlusOne, result.max(0))])?;
     }
     g.end_sentence();
-    let other = results[1 - chosen].max(0);
+    let other = other.max(0);
     g.each_opponent_loses_life(you, other);
     g.gain_life(you, other);
     Ok(())

@@ -1,0 +1,74 @@
+# The Shade has no permission before a land enters. After landfall Bot1 casts it from its graveyard and pays the {2}{B}
+# kicker too: a 5/3. Sacrificed to Viscera Seer it is a new object in the graveyard, and the permission is gone (CR
+# 400.7), until the next turn's land.
+
+[Variant]
+Bot1: hand 12; maximum 12
+
+[Bot1 Deck]
+Entomb
+Viscera Seer
+Gleemox x9
+Swamp
+Skyclave Shade
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Skyclave Shade)
+! Bot1.Graveyard.Skyclave Shade.Cast
+Bot1.Hand.Swamp.Play
+? Stack.Count = 1
+! Bot1.Graveyard.Skyclave Shade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Graveyard.Skyclave Shade.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skyclave Shade.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Skyclave Shade.Power = 5
+? Bot1.Battlefield.Skyclave Shade.Toughness = 3
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Skyclave Shade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+! Bot1.Graveyard.Skyclave Shade.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Graveyard.Skyclave Shade.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Skyclave Shade.Power = 3
+Bot1.Battlefield.Skyclave Shade.Counters.PlusOnePlusOne = (absent)

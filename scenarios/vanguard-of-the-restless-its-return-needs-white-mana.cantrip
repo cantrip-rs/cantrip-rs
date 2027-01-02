@@ -1,0 +1,43 @@
+# With only blue mana and no other source {2}{W} can't be paid, so Vanguard of the Restless stays in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Black Lotus x2
+Entomb
+Shacklegeist
+Island
+Island
+Vanguard of the Restless
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Vanguard of the Restless)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shacklegeist.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Mana = {U}{U}{U}{U}{U}
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost(Mana: short)
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Shacklegeist.Power = 2
+Bot1.Graveyard.Vanguard of the Restless.Power = 2
+Bot1.Battlefield.Vanguard of the Restless = (absent)

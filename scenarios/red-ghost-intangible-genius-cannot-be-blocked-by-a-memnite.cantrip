@@ -1,0 +1,58 @@
+# Red Ghost, Intangible Genius: "Red Ghost can't be blocked" (CR 509.1b): on turn 3 Bot2's Memnite, which can block any creature
+# without flying, is refused as a blocker, so Red Ghost's 2 damage goes through and Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Red Ghost, Intangible Genius
+Curate
+Island
+Lightning Bolt
+Counterspell
+Mana Leak
+Island x11
+
+[Bot2 Deck]
+Memnite
+Swamp x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Red Ghost, Intangible Genius.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Red Ghost, Intangible Genius > Bot2)
+! Bot2.Block(Memnite > Red Ghost, Intangible Genius)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Red Ghost, Intangible Genius.Power = 2

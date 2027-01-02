@@ -1,0 +1,64 @@
+# Righteous Authority ({3}{W}{U} Aura; "Enchanted creature gets +1/+1 for each card in its controller's hand."; "At the beginning of the
+# draw step of enchanted creature's controller, that player draws an additional card."): Bot1 enchants its Memnite on turn 5 with three
+# lands and two Moxes, and on turn 7 the extra card is drawn on the draw step. In Bot1's upkeep on turn 7 nothing is on the stack: a
+# draw made at the beginning of upkeep (an upkeep trigger) would leave its trigger on the stack there.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Memnite
+Righteous Authority
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Righteous Authority.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Memnite.Power = 5
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Memnite.Power = 5

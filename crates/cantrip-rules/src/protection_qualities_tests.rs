@@ -1,7 +1,7 @@
 //! Protection from a creature type and from a mana value (CR 702.16a-f): what the creature that has it can't be - the target of,
 //! equipped by, blocked by, dealt damage by - judged against a source of that type or of that mana value, over test cards. The
 //! Equipment path (CR 702.16d) is here because no printed Equipment is a creature type that a printed protection names. Those
-//! qualities, protection from colored spells and protection from multicolored granted by a resolved effect in layer 6 are here
+//! qualities, protection from colored spells and protection from a number of colors granted by a resolved effect in layer 6 are here
 //! too (Concerted Effort).
 
 use crate::{Game, Setup};
@@ -12,11 +12,11 @@ fn itself(_: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -
 }
 
 fn from_dragons(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protection_subtypes = chars.protection_subtypes.with(Subtype::Dragon);
+    chars.protect_rarely(|rare| rare.subtypes = rare.subtypes.with(Subtype::Dragon));
 }
 
 fn from_mana_value_three_or_more(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.protection_mana_values = ManaValueSet::at_least(3);
+    chars.protect_rarely(|rare| rare.mana_values = ManaValueSet::at_least(3));
 }
 
 const DRAGON_WARDED_STATICS: &[StaticDef] = &[static_ability(Layer::Ability, itself, from_dragons, "Protection from Dragons")];
@@ -127,7 +127,7 @@ fn a_dragon_equipment_can_not_equip_a_creature_with_protection_from_dragons_but_
     let plain = put(&mut game, &PLAIN_EQUIPMENT, 1);
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
-    assert!(q.chars(host).protection_subtypes.has(Subtype::Dragon));
+    assert!(q.chars(host).rare_protections().subtypes.has(Subtype::Dragon));
     assert!(!crate::attach::host_allows(&cx, dragon, host, true), "a Dragon can't equip it (CR 702.16d)");
     assert!(crate::attach::host_allows(&cx, plain, host, true), "a non-Dragon Equipment can");
 }
@@ -140,7 +140,7 @@ fn an_equipment_of_mana_value_three_can_not_equip_a_creature_with_protection_fro
     let cheap = put(&mut game, &CHEAP_EQUIPMENT, 1);
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
-    assert_eq!(q.chars(host).protection_mana_values, ManaValueSet::at_least(3));
+    assert_eq!(q.chars(host).rare_protections().mana_values, ManaValueSet::at_least(3));
     assert!(!crate::attach::host_allows(&cx, costly, host, true), "mana value 3 is covered (CR 702.16d)");
     assert!(crate::attach::host_allows(&cx, cheap, host, true), "mana value 2 is not");
 }
@@ -179,8 +179,8 @@ fn a_resolved_effect_grants_protection_from_a_subtype_a_mana_value_and_colored_s
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
     let c = q.chars(bear);
-    assert!(c.protection_subtypes.has(Subtype::Dragon) && c.protection_subtypes.has(Subtype::Demon), "each subtype instance adds its own");
-    assert_eq!(c.protection_mana_values, ManaValueSet::at_least(3), "mana value 3 or greater and 5 or greater cover 3 or greater together");
+    assert!(c.rare_protections().subtypes.has(Subtype::Dragon) && c.rare_protections().subtypes.has(Subtype::Demon), "each subtype instance adds its own");
+    assert_eq!(c.rare_protections().mana_values, ManaValueSet::at_least(3), "mana value 3 or greater and 5 or greater cover 3 or greater together");
     assert!(c.protection_colored_spells);
     let judged = |source: ObjectId| q.chars(bear).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1));
     assert!(judged(dragon) && !judged(plain), "a Dragon source is covered");
@@ -202,19 +202,41 @@ fn losing_all_abilities_takes_granted_protection_from_a_subtype_a_mana_value_and
 }
 
 #[test]
-fn protection_from_multicolored_covers_two_or_more_colors_and_goes_with_all_abilities() {
+fn protection_from_a_number_of_colors_covers_the_sources_of_it_and_goes_with_all_abilities() {
+    use ProtectionQuality::{Colorless, Monocolored, Multicolored};
     let mut game = game();
-    let bear = put(&mut game, &PLAIN_CREATURE, 0);
-    let lost = put(&mut game, &PLAIN_CREATURE, 0);
     let sources = [&PLAIN_CREATURE, &ONE_COLOR, &TWO_COLORS, &FIVE_COLORS].map(|def| put(&mut game, def, 1));
-    grant(&mut game, bear, EffectKind::ProtectionFromMulticolored);
-    grant(&mut game, lost, EffectKind::ProtectionFromMulticolored);
-    grant(&mut game, lost, EffectKind::LoseAllAbilities);
+    // From colorless, from one color, from two colors, from five colors (CR 105.2a-c).
+    let cases: [(&[ColorCounts], [bool; 4]); 5] = [
+        (&[], [false, false, false, false]),
+        (&[ColorCounts::COLORLESS], [true, false, false, false]),
+        (&[ColorCounts::MONOCOLORED], [false, true, false, false]),
+        (&[ColorCounts::MULTICOLORED], [false, false, true, true]),
+        // Two abilities, each adding its own (CR 702.16g).
+        (&[ColorCounts::COLORLESS, ColorCounts::MULTICOLORED], [true, false, true, true]),
+    ];
+    let given = cases.map(|(counts, _)| {
+        let [kept, lost] = [0, 1].map(|_| put(&mut game, &PLAIN_CREATURE, 0));
+        for &c in counts {
+            grant(&mut game, kept, EffectKind::ProtectionFromColorCounts(c));
+            grant(&mut game, lost, EffectKind::ProtectionFromColorCounts(c));
+        }
+        grant(&mut game, lost, EffectKind::LoseAllAbilities);
+        (kept, lost)
+    });
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
-    assert!(q.chars(bear).has_protection() && !q.chars(lost).has_protection(), "CR 613.1f: what is granted before the loss goes with it");
-    let judged = sources.map(|source| q.chars(bear).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1)));
-    assert_eq!(judged, [false, false, true, true], "colorless, one color, two colors, five colors (CR 105.2)");
+    for ((kept, lost), (counts, expected)) in given.into_iter().zip(cases) {
+        assert_eq!(q.chars(kept).has_protection(), !counts.is_empty(), "{counts:?}");
+        assert!(!q.chars(lost).has_protection(), "CR 613.1f: what is granted before the loss goes with it");
+        let judged = sources.map(|source| q.chars(kept).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1)));
+        assert_eq!(judged, expected, "{counts:?} from colorless, one color, two colors, five colors (CR 105.2)");
+        // Each is a quality of its own (CR 702.16h), what a prevention effect is told apart by.
+        let qualities = sources.map(|source| q.chars(kept).protections_from(&q.chars(source), q.mana_value(source), PlayerId(1)));
+        for ((found, covered), quality) in qualities.into_iter().zip(expected).zip([Colorless, Monocolored, Multicolored, Multicolored]) {
+            assert_eq!(found, if covered { vec![quality] } else { vec![] }, "{counts:?}");
+        }
+    }
 }
 
 #[test]
@@ -265,6 +287,33 @@ fn protection_from_creatures_without_a_subtype_covers_only_creatures_that_lack_i
     assert!(judged(&mut game, dragon) && !judged(&mut game, both), "the second instance covers what is no Demon");
     grant(&mut game, host, EffectKind::LoseAllAbilities);
     assert!(!judged(&mut game, plain), "CR 613.1f: what is granted before the loss goes with it");
+}
+
+/// Protection from creatures of a subtype (CR 702.16a, Riders of Gavony's "creatures of the chosen type"): a source with the subtype
+/// that is no creature, a Kindred card, is not covered, as protection from the subtype itself would cover it.
+#[test]
+fn protection_from_creatures_of_a_subtype_covers_creatures_alone() {
+    static DRAGON: CardDef = CardDef { name: "Dragon Test Creature", subtypes: SubtypeSet::of(&[Subtype::Dragon]), ..PLAIN_CREATURE };
+    static KINDRED: CardDef = CardDef {
+        name: "Kindred Dragon Test Enchantment",
+        types: TypeSet::of(&[CardType::Kindred, CardType::Enchantment]),
+        subtypes: SubtypeSet::of(&[Subtype::Dragon]),
+        ..CardDef::BLANK
+    };
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&PLAIN_CREATURE, &DRAGON, &KINDRED])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let [of_creatures, of_type] = [(); 2].map(|()| put(&mut game, &PLAIN_CREATURE, 0));
+    let [plain, dragon, kindred] = [&PLAIN_CREATURE, &DRAGON, &KINDRED].map(|def| put(&mut game, def, 1));
+    grant(&mut game, of_creatures, EffectKind::ProtectionFromCreaturesOf(Subtype::Dragon));
+    grant(&mut game, of_type, EffectKind::ProtectionFromSubtype(Subtype::Dragon));
+    let covered = |host: ObjectId, source: ObjectId| {
+        let source = game.chars(source);
+        let by = game.chars(host).protections_from(&source, 0, PlayerId(1));
+        assert_eq!(game.chars(host).protected_from(&source, || 0), !by.is_empty(), "the one answer, and the qualities it is from");
+        !by.is_empty()
+    };
+    assert_eq!([plain, dragon, kindred].map(|source| covered(of_creatures, source)), [false, true, false]);
+    assert_eq!([plain, dragon, kindred].map(|source| covered(of_type, source)), [false, true, true]);
 }
 
 /// Protection from snow (CR 702.16a): a source with the snow supertype is covered and one without it is not; what

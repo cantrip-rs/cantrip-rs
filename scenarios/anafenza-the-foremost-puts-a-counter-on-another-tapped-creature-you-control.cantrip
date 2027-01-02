@@ -1,0 +1,50 @@
+# Memnite attacks and Llanowar Elves is only tapped for mana: each can be the target (the ruling), and Anafenza itself, the untapped
+# Ornithopter and Bot2's tapped Elves can't.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Anafenza, the Foremost
+Llanowar Elves
+Memnite
+Ornithopter
+Mountain x15
+
+[Bot2 Deck]
+Mox Emerald
+Elvish Mystic
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Anafenza, the Foremost.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Anafenza, the Foremost; Memnite)
+! Bot1.Target(Ornithopter)
+! Bot1.Target(Anafenza, the Foremost)
+! Bot1.Target(Elvish Mystic)
+Bot1.Target(Llanowar Elves)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 15

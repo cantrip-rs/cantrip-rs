@@ -1,0 +1,63 @@
+# Rootwire Amalgam, prototyped as a 2/3, has power -2 and toughness 1 under two Weaknesses (-2/-1 each). X is three times that, and it
+# sets the token's power and toughness, so it stays -6 (CR 107.1b's exception): with Intangible Virtue's +1/+1 the Golem is a -5/-5
+# and dies, where a 0/0 would live as a 1/1.
+
+[Variant]
+Bot1: hand 16; maximum 30
+
+[Bot1 Deck]
+Gleemox x12
+Rootwire Amalgam
+Intangible Virtue
+Weakness x2
+Island x30
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Intangible Virtue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Rootwire Amalgam.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Weakness.Cast(Rootwire Amalgam)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Weakness.Cast(Rootwire Amalgam)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rootwire Amalgam.Power = -2
+? Bot1.Battlefield.Rootwire Amalgam.Toughness = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Rootwire Amalgam.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Golem Token = (absent)
+Bot1.Battlefield.Intangible Virtue.Types = Enchantment
+Bot1.Graveyard = Weakness; Weakness; Rootwire Amalgam

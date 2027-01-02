@@ -37,6 +37,7 @@ pub mod companion;
 pub mod compleated;
 pub mod conspire;
 pub mod convert;
+pub mod convoke;
 pub mod copy;
 pub mod counters;
 pub mod cumulative_upkeep;
@@ -79,6 +80,7 @@ pub mod harness;
 pub mod haunt;
 pub mod hexproof_from;
 pub mod keep_creatures;
+pub mod keywords_they_have;
 pub mod job_select;
 pub mod jump_start;
 pub mod hideaway_play;
@@ -294,10 +296,14 @@ pub fn creature_types_among_non_borg(q: &dyn Query, source: ObjectId, player: Pl
         .into_iter()
         .filter(|&id| q.chars(id).is(CardType::Creature) && !q.chars(id).has_subtype(borg))
         .collect();
-    Subtype::CREATURE_TYPES
-        .iter()
-        .filter(|&&kind| creatures.iter().any(|&id| q.chars(id).has_subtype(kind)))
-        .count()
+    creature_types_among(q, &creatures)
+}
+
+/// "Each creature type among" `creatures` (CR 205.3m, 702.73a): each type is counted once if one of them has it as they are now, so a
+/// changeling alone is every creature type. `creature_types_among_non_borg` and Valiant Changeling ask it.
+pub fn creature_types_among(q: &dyn Query, creatures: &[ObjectId]) -> usize {
+    let types: Vec<SubtypeSet> = creatures.iter().map(|&id| q.chars(id).subtypes).collect();
+    Subtype::CREATURE_TYPES.iter().filter(|&&kind| types.iter().any(|set| set.has(kind))).count()
 }
 
 /// "The greatest number of creatures you control that have a creature type in common" (CR 205.3m, 702.73a): each creature type is
@@ -489,7 +495,7 @@ pub fn each_discards_cards(g: &mut dyn Game, players: &[PlayerId], source: Objec
 /// "Draw N cards. Then discard two cards unless you discard [a quality of card]" (CR 121.2, 608.2d): the choice of what to discard is
 /// made with the drawn cards in hand (`discard_two_unless_discarding`, whose `labels` the card gives). Alpharael, Dreaming Acolyte
 /// and Teferi Akosa of Zhalfir print it with two cards, Thirst for Identity and Winternight Stories with three.
-pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackItem, count: u32, qualifies: fn(&Chars) -> bool) -> Result<(), Suspend> {
+pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackItem, count: u32, qualifies: impl Fn(&Chars) -> bool) -> Result<(), Suspend> {
     g.draw(item.controller, count);
     discard_two_unless_discarding(g, item, &[item.controller], qualifies)?;
     Ok(())
@@ -503,13 +509,14 @@ pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackIte
 /// it only with one would tell the other seats it is there (CR 400.2): choosing the one card then discards the two.
 ///
 /// The one card pays the "unless", a cost that specifies a characteristic of it (CR 118.12a): no replacement that would put
-/// it into a hidden zone unrevealed is offered (CR 701.9c, `Game::discard_paying`). The two cards specify none. Steamcore
+/// it into a hidden zone unrevealed is offered (CR 701.9c, `Game::discard_paying`). The two cards specify none. `qualifies` may
+/// capture the words of the source's text, through which a subtype it names is read (CR 612.2: Arm-Mounted Anchor's Pirate). Steamcore
 /// Scholar, Thirst for Identity, Winternight Stories and Bandit's Talent print it.
 pub fn discard_two_unless_discarding(
     g: &mut dyn Game,
     item: &StackItem,
     players: &[PlayerId],
-    qualifies: fn(&Chars) -> bool,
+    qualifies: impl Fn(&Chars) -> bool,
 ) -> Result<Vec<ObjectId>, Suspend> {
     let source = item.object;
     let (mut chosen, mut paying) = (Vec::new(), Vec::new());
@@ -1469,9 +1476,11 @@ pub fn airbend_all(g: &mut dyn Game, player: PlayerId, objects: &[ObjectId]) {
     }
 }
 
-/// "The cards in a player's hand" (CR 402.1). Beza, the Bounding Spring and Robber of the Rich compare it.
+/// "The cards in a player's hand" (CR 402.1). A token returned to a hand stays in the zone until the state-based actions end it,
+/// after the spell or ability that returned it has resolved, and is no card (CR 108.2b, 111.7): not counted. Beza, the Bounding
+/// Spring, Robber of the Rich and Consuming Tide (which returns permanents, then compares the hands) compare it.
 pub fn cards_in_hand(q: &dyn Query, player: PlayerId) -> usize {
-    q.hand_of(player).len()
+    q.hand_of(player).iter().filter(|&&id| q.obj(id).is_card()).count()
 }
 
 /// "If you have no cards in hand" (CR 402.1, 109.5), as a condition: the hand of the asking ability's controller is empty. Bloodhall
@@ -1753,6 +1762,16 @@ pub fn choose_one_or_more_colors(g: &mut dyn Game, player: PlayerId, source: Obj
     Ok(picked.into_iter().fold(ColorSet::NONE, |set, index| set.with(Color::ALL[usize::from(index)])))
 }
 
+/// "Target creature becomes the color or colors of your choice until end of turn" (CR 105.3, 613.1e): chosen as the ability
+/// resolves (CR 608.2d), and the new colors replace all the target had. With the target illegal nothing is chosen (CR 608.2b).
+/// Govern the Guildless (forecast) and Quickchange print it.
+pub fn target_creature_becomes_chosen_colors(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
+    let colors = choose_one_or_more_colors(g, item.controller, item.object, item.ability.card)?;
+    g.add_effect(item.object, creature, EffectKind::SetColors(colors), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// "`count` mana in any combination of [colors]" (CR 106.1b): a color for each mana, among `choices`, repeats allowed,
 /// asked of `player` in one question. Manamorphose, Orcish Lumberjack, Relic of Sauron, Sunken Ruins, Vivi Ornitier,
 /// Coalition Relic, Wizard's Rockets, Desolation of Smaug and Sarkhan, Fireblood ask it.
@@ -1865,11 +1884,13 @@ pub fn you_control_an_artifact_or_enchantment(q: &dyn Query, asker: &Asker) -> b
 ///
 /// The scry is then recorded (`Event::Scried`), for "whenever you scry": once the process is complete, even if some or
 /// all of it was impossible, an empty library included (CR 701.22d). Scry 0 is no scry: nothing is looked at and no
-/// event occurs (CR 701.22b). Every card that scries goes through here, or through `scry_at_once` for several players.
+/// event occurs (CR 701.22b). What changes how many are scried applies first (CR 614.1a, `Game::scry_count`). Every
+/// card that scries goes through here, or through `scry_at_once` for several players.
 pub fn scry(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usize) -> Result<(), Suspend> {
     if count == 0 {
         return Ok(());
     }
+    let count = g.scry_count(player, count_u32(count)) as usize;
     let looked = top_of_library(g, player, count);
     let placements = scry_placements(g, player, source, &looked)?;
     finish_scry(g, player, count, looked.len(), &placements);
@@ -1910,17 +1931,24 @@ pub fn scry_at_once(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, co
     if count == 0 {
         return Ok(());
     }
-    let mut scries: Vec<(PlayerId, Vec<ObjectId>, Vec<Vec<ObjectId>>)> = Vec::new();
+    // How many each of them scries, once what changes the number has applied (CR 614.1a), before any card is looked at.
+    let mut counts = Vec::new();
     for &player in players {
+        if players::reached(g, player) {
+            counts.push((player, g.scry_count(player, count_u32(count)) as usize));
+        }
+    }
+    let mut scries: Vec<(PlayerId, usize, Vec<ObjectId>, Vec<Vec<ObjectId>>)> = Vec::new();
+    for (player, count) in counts {
         if players::reached(g, player) {
             let looked = top_of_library(g, player, count);
             g.look_at(player, &looked);
-            scries.push((player, looked, Vec::new()));
+            scries.push((player, count, looked, Vec::new()));
         }
     }
     let scrying: Vec<PlayerId> = scries.iter().map(|s| s.0).collect();
     players::each_in_turn(g, &scrying, |g, player| {
-        if let Some((_, looked, placements)) = scries.iter_mut().find(|s| s.0 == player) {
+        if let Some((_, _, looked, placements)) = scries.iter_mut().find(|s| s.0 == player) {
             *placements = scry_placements(g, player, source, looked)?;
         }
         Ok(())
@@ -1932,8 +1960,8 @@ pub fn scry_at_once(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, co
         }
     }
     instruction(g, |g| {
-        for (player, looked, placements) in &still {
-            finish_scry(g, *player, count, looked.len(), placements);
+        for (player, count, looked, placements) in &still {
+            finish_scry(g, *player, *count, looked.len(), placements);
         }
     });
     Ok(())

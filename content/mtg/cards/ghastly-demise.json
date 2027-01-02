@@ -1,0 +1,6 @@
+{
+  "name": "Ghastly Demise",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target nonblack creature if its toughness is less than or equal to the number of cards in your graveyard."
+}

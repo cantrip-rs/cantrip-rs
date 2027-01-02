@@ -1,0 +1,37 @@
+# Break Down ({2}{G}, instant) has one target: with that target gone it does not resolve and none of its effects happen (CR 608.2b). Bot1 aims it
+# at Bot2's Black Lotus, and Bot2 sacrifices the Lotus for mana in response. Break Down goes to the graveyard and Bot1 gets no Junk token.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Break Down
+Island x17
+
+[Bot2 Deck]
+Black Lotus
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Break Down.Cast(Bot2.Battlefield.Black Lotus)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Black Lotus
+Bot1.Graveyard = Break Down
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby

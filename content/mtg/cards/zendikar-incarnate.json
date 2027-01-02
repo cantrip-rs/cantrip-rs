@@ -1,0 +1,8 @@
+{
+  "name": "Zendikar Incarnate",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Elemental",
+  "power": "*",
+  "toughness": 4,
+  "oracleText": "Zendikar Incarnate's power is equal to the number of lands you control."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Tangletrap",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Tangletrap deals 5 damage to target creature with flying.\n• Destroy target artifact."
+}

@@ -1,0 +1,33 @@
+# Leaf-Crowned Elder, Yorvo, Abzan Beastmaster, Accomplished Alchemist, Titania's Command: with six mana and none of it green,
+# none of them can be paid for.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Mana Vault
+Leaf-Crowned Elder
+Yorvo, Lord of Garenbrig
+Abzan Beastmaster
+Accomplished Alchemist
+Titania's Command
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+[T5 Bot1.Main1]
+! Bot1.Hand.Leaf-Crowned Elder.Cast(Mana: short)
+! Bot1.Hand.Yorvo, Lord of Garenbrig.Cast(Mana: short)
+! Bot1.Hand.Abzan Beastmaster.Cast(Mana: short)
+! Bot1.Hand.Accomplished Alchemist.Cast(Mana: short)
+! Bot1.Hand.Titania's Command.Cast(Mana: short)
+
+[Expect]
+Turn = 5

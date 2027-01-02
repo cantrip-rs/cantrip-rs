@@ -1,0 +1,45 @@
+# Roots of Life: the land type was chosen as it entered (CR 614.12a), and the trigger names only "the chosen type" (CR 607.2d).
+# Magical Hack changes Island to Forest in its text afterwards (CR 612.2): the choice is no word of that text, so it stays Island.
+# On turn 2 Bot2's Forest taps and nothing triggers, and its Island on turn 4 gains Bot1 1 life (20 to 21).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Roots of Life
+Magical Hack
+Plains x20
+
+[Bot2 Deck]
+Forest
+Island
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Roots of Life.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Roots of Life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Forest)
+? Bot1.Battlefield.Roots of Life.ChosenSubtype = Island
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

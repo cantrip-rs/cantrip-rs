@@ -1,0 +1,56 @@
+# The first Exotic Pets finds no counter and asks nothing; the second puts both kinds of counter on the same Fish, one
+# of the two it made: an older Fish can't be chosen.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus x4
+Exotic Pets x2
+Denry Klin, Editor in Chief
+Efflorescence
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Exotic Pets.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fish Token#2.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Denry Klin, Editor in Chief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vigilance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Efflorescence.Cast(Bot1.Battlefield.Denry Klin, Editor in Chief)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Exotic Pets.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Fish Token#1)
+Bot1.Choose(Fish Token#4)
+Bot1.Choose(Fish Token#4)
+
+[Expect]
+Bot1.Battlefield.Fish Token#4.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Fish Token#4.Counters.Vigilance = 1
+Bot1.Battlefield.Fish Token#3.Power = 1
+Bot1.Battlefield.Fish Token#1.Power = 1

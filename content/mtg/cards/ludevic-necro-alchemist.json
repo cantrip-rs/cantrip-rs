@@ -1,0 +1,8 @@
+{
+  "name": "Ludevic, Necro-Alchemist",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "At the beginning of each player's end step, that player may draw a card if a player other than you lost life this turn.\nPartner (You can have two commanders if both have partner.)"
+}

@@ -1,0 +1,59 @@
+# Spark of Creativity (CR 701.13a, 608.2d; its ruling of 2016-09-20). A Grizzly Bears exiled: 2 damage to Bot1's Phyrexian Walker.
+# An Island: dealing 0 is still offered, and then the Island can't be played. A Mountain kept: it is played. On turn 3 a Mox
+# Pearl kept and left uncast can't be cast on a later turn.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Phyrexian Walker
+Spark of Creativity
+Spark of Creativity
+Spark of Creativity
+Grizzly Bears
+Island
+Mountain
+Spark of Creativity
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spark of Creativity.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Hand.Spark of Creativity.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Phyrexian Walker.Damage = 2
+! Bot1.Exile.Island.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Spark of Creativity.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Exile.Mountain.Play
+? Bot1.Battlefield.Mountain.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Spark of Creativity.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Exile = Grizzly Bears; Island; Mox Pearl
+[T5 Bot1.Main1]
+! Bot1.Exile.Mox Pearl.Cast
+
+[Expect]
+Exile = Grizzly Bears; Island; Mox Pearl
+Bot1.Battlefield.Mountain.Tapped = false

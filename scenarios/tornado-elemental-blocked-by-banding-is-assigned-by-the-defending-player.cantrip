@@ -1,0 +1,60 @@
+# Benalish Hero has banding, so Bot2, whom Tornado Elemental attacks, decides whether its combat damage is assigned as though it weren't
+# blocked (CR 702.22j, the ruling), and not its controller: on turn 3 it isn't and the Hero is dealt the 6. Blocked by Memnite on
+# turn 5, its controller decides again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Tornado Elemental
+Forest x3
+Forest x12
+
+[Bot2 Deck]
+Plains
+Memnite
+Benalish Hero
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tornado Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Benalish Hero.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tornado Elemental)
+Bot2.Block(Benalish Hero > Tornado Elemental)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Graveyard = Benalish Hero
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Tornado Elemental)
+Bot2.Block(Memnite > Tornado Elemental)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot2.Graveyard = Benalish Hero

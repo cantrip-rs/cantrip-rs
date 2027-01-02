@@ -36,11 +36,10 @@ pub static CARD: CardDef = CardDef {
         ),
     ],
     delayed: &[triggered(
-        when(EventMask::DAMAGE, triggers::this_deals_damage),
+        triggers::THIS_DEALS_DAMAGE,
         its_controller_gains_that_much_life,
         "Whenever this creature deals damage, its controller gains that much life.",
     )
-    .sums_per_subject()
     .damage_amount()],
     ..oracle::GENJU_OF_THE_FIELDS
 };

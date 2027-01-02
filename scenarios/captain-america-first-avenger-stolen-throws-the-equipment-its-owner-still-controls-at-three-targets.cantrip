@@ -1,0 +1,83 @@
+# Captain America, First Avenger taken with Act of Treason while Bot1's Fireshrieker is attached to him: "an Equipment from Captain
+# America" is any attached to him, so Bot2 unattaches Bot1's, whose mana value 3 it divides among three targets. The Fireshrieker
+# stays Bot1's. "Catch" is then Bot2's, for an Equipment Bot2 controls: its own Bonesplitter, not Bot1's Fireshrieker.
+
+[Variant]
+Bot2: hand 9; maximum 20
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Captain America, First Avenger
+Black Lotus
+Fireshrieker
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Jet
+Act of Treason
+Bonesplitter
+Bonesplitter
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Captain America, First Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fireshrieker.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Fireshrieker)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Captain America, First Avenger)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bonesplitter#1.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Captain America, First Avenger.Activate(Ability: Throw)
+Bot2.Choose(Fireshrieker)
+Bot2.Divide(Bot1: 1; Bot1.Battlefield.Memnite: 1; Bot2.Battlefield.Captain America, First Avenger: 1)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot1.Life = 19
+? Bot1.Graveyard = Memnite; Black Lotus
+? Bot2.Battlefield.Captain America, First Avenger.Damage = 1
+? Bot1.Battlefield.Fireshrieker.AttachedTo = (absent)
+[T2 Bot2.BeginCombat]
+! Bot2.Target(Bot1.Battlefield.Fireshrieker)
+Bot2.Target(Bot2.Battlefield.Bonesplitter#1)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Captain America, First Avenger.Power = 6

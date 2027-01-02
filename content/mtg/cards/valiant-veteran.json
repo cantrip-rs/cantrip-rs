@@ -1,0 +1,8 @@
+{
+  "name": "Valiant Veteran",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Soldiers you control get +1/+1.\n{3}{W}{W}, Exile this card from your graveyard: Put a +1/+1 counter on each Soldier you control."
+}

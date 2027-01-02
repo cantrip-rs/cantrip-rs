@@ -1,0 +1,43 @@
+# Sun Droplet ({2} artifact): Bot2's Lightning Bolt deals 3 damage to Bot1, so three charge counters go on Sun Droplet (CR 120.3,
+# 122.1). At Bot1's upkeep Bot1 removes one and gains 1 life (CR 118.12, 119.3). Bot2's upkeep on turn 2 comes before the damage,
+# so nothing is asked then.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Sun Droplet
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sun Droplet.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sun Droplet.Counters.Charge = 3
+[T3 Bot1.Upkeep]
+Bot1.PayCost
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+? Bot1.Battlefield.Sun Droplet.Counters.Charge = 2
+
+[Expect]
+Turn = 3
+Bot1.Life = 18
+Bot1.Battlefield.Sun Droplet.Counters.Charge = 2

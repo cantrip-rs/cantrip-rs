@@ -60,6 +60,28 @@ static WATCHER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Secretly choose an opponent", as an ability resolves.
+fn choose_an_opponent_in_secret(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let opponent = g.state().opponents(item.controller).next().expect("an opponent");
+    let by = g.linked(item);
+    g.remember_secret_player(by, opponent, item.controller);
+    Ok(())
+}
+
+/// Keeps a player chosen in secret as an ability of it resolves.
+static STALKER: CardDef = CardDef {
+    name: "Secret Choice Test Stalker",
+    cost: ManaCost::ZERO,
+    has_cost: true,
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[
+        ability(cost("{0}"), choose_an_opponent_in_secret, "{0}: Secretly choose an opponent."),
+        ability(REVEAL_SECRET_PLAYER, note_the_player, "Reveal the player you chose: Note them."),
+        ability(cost("{0}").and(SACRIFICE_THIS), choose_an_opponent_in_secret, "{0}, Sacrifice this enchantment: Secretly choose an opponent."),
+    ],
+    ..CardDef::BLANK
+};
+
 /// Watcher under YOU, for which `chosen` was chosen in secret as it entered, or nobody.
 fn watcher(g: &mut Game, chosen: Option<PlayerId>) -> ObjectId {
     let id = chooser(g);
@@ -91,7 +113,7 @@ static CHOOSER: CardDef = CardDef {
 };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &CHOOSER, &WATCHER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &CHOOSER, &WATCHER, &STALKER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -273,6 +295,32 @@ fn a_player_chosen_in_secret_is_revealed_on_the_ability() {
     assert_eq!((item.revealed_player(), item.announced_type()), (Some(THEM), None));
     resolve(&mut g, Subtype::Human);
     assert_eq!(NOTED_PLAYER.with(Cell::get), Some(THEM));
+}
+
+/// A player chosen in secret as an ability resolves (Stalking Leonin) is kept as one chosen as the permanent entered is: with who chose
+/// them, read as no plain choice, theirs alone to reveal, and nothing of a permanent that is gone by then (CR 400.7, 607.2d).
+#[test]
+fn a_player_chosen_in_secret_as_an_ability_resolves_is_revealed_by_who_chose_them() {
+    let mut g = game();
+    let s = chooser(&mut g);
+    let card = g.cards.id_of(&STALKER);
+    g.state.update_obj(s, |o| o.card = card);
+    let own = Linked { object: s, text: g.cards.linked_card(card), acquired: Acquired::OWN };
+    assert!(offered(&mut g, YOU, s, 1).is_none(), "nobody chosen yet");
+    put_on_the_stack(&mut g, s, 0);
+    assert_eq!(g.state.secret_player(own), None, "chosen as the ability resolves");
+    resolve(&mut g, Subtype::Human);
+    assert_eq!((g.state.secret_player(own), g.state.chosen_player(own)), (Some((THEM, YOU)), None));
+    g.state.update_obj(s, |o| o.controller = THEM);
+    assert!(offered(&mut g, THEM, s, 1).is_none(), "not theirs to reveal");
+    g.state.update_obj(s, |o| o.controller = YOU);
+    put_on_the_stack(&mut g, s, 1);
+    resolve(&mut g, Subtype::Human);
+    assert_eq!(NOTED_PLAYER.with(Cell::get), Some(THEM));
+    put_on_the_stack(&mut g, s, 2);
+    resolve(&mut g, Subtype::Human);
+    let gone = g.state.obj(s).became.expect("sacrificed");
+    assert_eq!(g.state.secret_player(Linked { object: gone, ..own }), None, "the card in the graveyard keeps nothing");
 }
 
 /// With nobody chosen, or chosen by another player, the cost can't be paid (Guardian Archon's ruling, CR 118.3).

@@ -1,0 +1,50 @@
+# Stardew Valley: "{2}, {T}, Tap an untapped creature you control: Create a Food token." Bot1 plays Stardew Valley on T1,
+# casts Memnite on T5 with Stardew and two Swamps, then on T7 pays {2} from two Swamps, taps Stardew and Memnite, and gets a Food.
+
+[Bot1 Deck]
+Stardew Valley
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Stardew Valley.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Stardew Valley.Activate(Ability: Add)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Stardew Valley.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Food Token; Memnite; Stardew Valley; Swamp; Swamp; Swamp;
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 0
