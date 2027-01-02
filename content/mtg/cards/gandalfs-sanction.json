@@ -1,0 +1,6 @@
+{
+  "name": "Gandalf's Sanction",
+  "manaCost": "{1}{U}{R}",
+  "type": "Sorcery",
+  "oracleText": "Gandalf's Sanction deals X damage to target creature, where X is the number of instant and sorcery cards in your graveyard. Excess damage is dealt to that creature's controller instead."
+}
