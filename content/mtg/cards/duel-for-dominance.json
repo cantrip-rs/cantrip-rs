@@ -1,0 +1,6 @@
+{
+  "name": "Duel for Dominance",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Coven — Choose target creature you control and target creature you don't control. If you control three or more creatures with different powers, put a +1/+1 counter on the chosen creature you control. Then the chosen creatures fight each other. (Each deals damage equal to its power to the other.)"
+}
