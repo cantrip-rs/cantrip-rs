@@ -1,0 +1,57 @@
+# "as you cast it" (CR 601.2c, 115.7a): Bot2 changes the target with Deflection to their untapped Ornithopter, the only other creature. A
+# new target need only be a creature, as the spell is being cast no longer, and Bot1 takes the Ornithopter.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Enthralling Hold
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Ornithopter
+Deflection
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Enthralling Hold.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Deflection.Cast(Stack.Enthralling Hold)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Enthralling Hold.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = true

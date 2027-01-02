@@ -1,0 +1,58 @@
+# "As long as you control enchanted creature, it gets +2/+2. Otherwise, it can't block" (CR 611.3a, 509.1b): the Llanowar Elves are 1/1
+# under Bot2 and 3/3 while Bot1 has them with Act of Treason. On turn 5 they are Bot2's again and can't block Bot1's Memnite.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Mishra's Domination
+Act of Treason
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Mishra's Domination.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 3
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Llanowar Elves > Memnite)
+Bot2.Block()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Mishra's Domination.AttachedTo = Llanowar Elves

@@ -1,0 +1,49 @@
+# "Enchant creature with mana value 2 or less" (CR 303.4a, 613.1b): on turn 3 Bot1 pays {1}{U}{U} exactly with Mox Sapphire and two Islands,
+# and Threads of Disloyalty takes Bot2's Grizzly Bears, whose mana value is exactly 2. A creature of mana value 2 is a legal target.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Island
+Threads of Disloyalty
+Island
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Plains
+Grizzly Bears
+Abbey Matron
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Threads of Disloyalty.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Threads of Disloyalty.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears = (absent)

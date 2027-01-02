@@ -1,0 +1,54 @@
+# "mana value 2 or less" (CR 202.3): on turn 3 Bot1 has its mana for Threads of Disloyalty, but Bot2's Abbey Matron (mana
+# value 3, one too high) is refused. Bot1's own Ornithopter (mana value 0) is a legal target, and Threads is attached to it.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Ornithopter
+Island
+Threads of Disloyalty
+Island
+Plains
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Plains
+Llanowar Elves
+Abbey Matron
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Abbey Matron.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Threads of Disloyalty.Cast(Bot2.Battlefield.Abbey Matron)
+Bot1.Hand.Threads of Disloyalty.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Threads of Disloyalty.AttachedTo = Ornithopter
+Bot2.Battlefield.Abbey Matron.Power = 1

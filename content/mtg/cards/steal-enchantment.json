@@ -1,0 +1,6 @@
+{
+  "name": "Steal Enchantment",
+  "manaCost": "{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant enchantment\nYou control enchanted enchantment."
+}

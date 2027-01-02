@@ -1,0 +1,6 @@
+{
+  "name": "Carry Away",
+  "manaCost": "{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant Equipment\nWhen this Aura enters, unattach enchanted Equipment.\nYou control enchanted Equipment."
+}

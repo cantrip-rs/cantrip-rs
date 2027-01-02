@@ -1,11 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers;
+use cantrip_mechanics::{players, triggers};
 use cantrip_oracle as oracle;
-
-/// "Only your opponents may activate this ability" (CR 602.2): the opponents of this creature's controller, not of its owner.
-fn your_opponents(q: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
-    q.state().opponents(asker.controller).any(|opponent| opponent == player)
-}
 
 /// "Draw a card. Gain control of this creature and put a -1/-1 counter on it." (CR 608.2c, 611.2a): "you" is the player who
 /// activated the ability, and the control has no end.
@@ -41,7 +36,7 @@ pub static CARD: CardDef = CardDef {
             nab,
             "{1}: Draw a card. Gain control of this creature and put a -1/-1 counter on it. Only your opponents may activate this ability and only as a sorcery.",
         )
-        .activated_by(your_opponents)
+        .activated_by(players::only_your_opponents)
         .sorcery_speed(),
         triggered(
             triggers::THIS_DIES,

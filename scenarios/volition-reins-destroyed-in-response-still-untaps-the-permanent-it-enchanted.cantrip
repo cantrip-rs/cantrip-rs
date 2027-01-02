@@ -1,0 +1,55 @@
+# "if enchanted permanent is tapped, untap it" (CR 603.4, 608.2h): with the ability on the stack Bot2 Disenchants Volition Reins, and
+# their Forest comes back to them still tapped. The ability asks about the permanent the Aura last enchanted, and untaps it.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Volition Reins
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Forest
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Volition Reins.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Volition Reins)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Forest.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Forest.Tapped = false
+Bot1.Graveyard = Volition Reins

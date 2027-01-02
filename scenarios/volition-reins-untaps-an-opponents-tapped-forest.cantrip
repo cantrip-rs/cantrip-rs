@@ -1,0 +1,47 @@
+# "When this Aura enters, if enchanted permanent is tapped, untap it" (CR 603.4, 701.26a) and "You control enchanted permanent" (CR 613.1b):
+# Bot2 tapped its Forest on turn 2 and it is still tapped on turn 3, when Bot1 pays {3}{U}{U}{U} with six mana (Mox Sapphire, Mox Jet,
+# Mox Ruby, Mox Pearl, Island and Island) and takes the Forest. The Forest is untapped and controlled by Bot1.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Volition Reins
+Island x10
+
+[Bot2 Deck]
+Forest
+Plains x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Volition Reins.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Volition Reins.AttachedTo = Forest
+Bot2.Battlefield.Forest = (absent)

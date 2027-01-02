@@ -1,0 +1,64 @@
+# "a permanent its owner controls" (CR 310.9, 508.5): Bot2's Siege is protected by Bot3 and still controlled by Bot2. On turn 7 Bot1
+# attacks it with Bot2's Memnite: the owner controls the battle attacked, so Bot3, the defending player, may block, and no defense counter
+# is lost.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+Bot3: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Become the Pilot
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Memnite
+Invasion of Dominaria
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Invasion of Dominaria.Cast
+Bot2.ChoosePlayer(Bot3)
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Become the Pilot.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2.Battlefield.Invasion of Dominaria)
+Bot3.Block(Memnite > Memnite)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot3.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Invasion of Dominaria.Counters.Defense = 5

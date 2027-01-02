@@ -1,0 +1,50 @@
+# "Enchant creature with mana value 2 or less" (CR 303.4c, 704.5m): Bot2's face-down Battering Craghorn has mana value 0 (CR 708.2a), so
+# Threads of Disloyalty takes it. Bot1 turns it face up for {1}{R}{R}: its mana value is 4, the Aura is put into its owner's graveyard,
+# and the Craghorn goes back to Bot2.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Threads of Disloyalty
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Battering Craghorn
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Battering Craghorn.Cast(Ability: Morph)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Threads of Disloyalty.Cast(Bot2.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Bot1.Graveyard = Threads of Disloyalty
+Bot1.Battlefield.Battering Craghorn = (absent)
+Bot2.Battlefield.Battering Craghorn.Power = 3

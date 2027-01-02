@@ -1,0 +1,6 @@
+{
+  "name": "Domineer",
+  "manaCost": "{1}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant artifact creature\nYou control enchanted artifact creature."
+}

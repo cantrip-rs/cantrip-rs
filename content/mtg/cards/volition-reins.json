@@ -1,0 +1,6 @@
+{
+  "name": "Volition Reins",
+  "manaCost": "{3}{U}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant permanent\nWhen this Aura enters, if enchanted permanent is tapped, untap it.\nYou control enchanted permanent."
+}

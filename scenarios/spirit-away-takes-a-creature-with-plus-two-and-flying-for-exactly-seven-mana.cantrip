@@ -1,0 +1,62 @@
+# "You control enchanted creature", "+2/+2" and "flying" (CR 613.1b, 613.4c, 613.1f): Bot1 pays {5}{U}{U} with exactly seven
+# mana (five Moxen and two Islands) and takes Bot2's Llanowar Elves. The Elves become 3/3 with flying under Bot1 and are gone
+# from Bot2's battlefield. Bot2's Mox Jet is refused as the target (not a creature) with the full cost available.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island
+Spirit Away
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Jet
+Plains
+Plains
+Plains
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Spirit Away.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Spirit Away.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spirit Away.AttachedTo = Llanowar Elves
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 3
+Bot1.Battlefield.Llanowar Elves.Keywords = Flying
+Bot2.Battlefield.Llanowar Elves = (absent)

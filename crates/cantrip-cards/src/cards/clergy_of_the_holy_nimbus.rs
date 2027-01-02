@@ -24,15 +24,6 @@ fn creature_cant_be_regenerated_only(
     Ok(())
 }
 
-/// "{1}: This creature can't be regenerated this turn. Only your opponents may activate this ability." (CR 602.2).
-fn creature_cant_be_regenerated_only_activators(
-    q: &dyn Query,
-    asker: &Asker,
-    player: PlayerId,
-) -> bool {
-    q.state().opponents(asker.controller).any(|opponent| opponent == player)
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
@@ -40,7 +31,7 @@ pub static CARD: CardDef = CardDef {
                 creature_cant_be_regenerated_only,
                 "{1}: This creature can't be regenerated this turn. Only your opponents may activate this ability.",
             )
-            .activated_by(creature_cant_be_regenerated_only_activators),
+            .activated_by(cantrip_mechanics::players::only_your_opponents),
     ],
     replacements: &[regenerate::THIS_IF_IT_WOULD_BE_DESTROYED],
     ..oracle::CLERGY_OF_THE_HOLY_NIMBUS

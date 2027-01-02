@@ -1,0 +1,47 @@
+# "As an additional cost to cast this spell, sacrifice a creature" (CR 118.8, 601.2b) and "Enchanted creature gets +1/+1" (CR 613.4c): on
+# turn 3 Bot1 pays {2}{U}{U} and sacrifices its own Ornithopter to enchant Bot2's Llanowar Elves. The Elves are Bot1's and a 2/2.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Ruby
+Mox Jet
+Ornithopter
+Grafted Identity
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grafted Identity.Cast(Bot2.Battlefield.Llanowar Elves; Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grafted Identity.AttachedTo = Llanowar Elves
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Graveyard = Ornithopter

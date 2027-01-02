@@ -1,0 +1,49 @@
+# "Enchant Equipment" (CR 303.4a): on turn 5 Carry Away is refused on Bot2's Llanowar Elves, a creature and not an Equipment. Bonesplitter
+# stays equipped to the Elves, so the Elves are still a 3/1.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Carry Away
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Bonesplitter
+Plains x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Battlefield.Bonesplitter.Activate(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Hand.Carry Away.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 3
+Bot2.Battlefield.Bonesplitter.AttachedTo = Llanowar Elves

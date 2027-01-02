@@ -1,0 +1,50 @@
+# "if you control no Demons" (CR 603.4): on turn 1 Bot1 casts Rot-Curse Rakshasa, a Demon, for {1}{B}. On turn 3 Mark of the Oni takes
+# Bot2's Llanowar Elves, and at the end of turn 3 the Demon is still Bot1's, so the intervening "if" is false and the Aura stays attached.
+
+[Bot1 Deck]
+Mox Jet
+Island
+Rot-Curse Rakshasa
+Mark of the Oni
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rot-Curse Rakshasa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mark of the Oni.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mark of the Oni.AttachedTo = Llanowar Elves
+Bot1.Battlefield.Rot-Curse Rakshasa.Power = 5
+Bot1.Graveyard.Count = 0

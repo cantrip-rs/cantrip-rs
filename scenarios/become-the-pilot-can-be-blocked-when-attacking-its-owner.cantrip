@@ -1,0 +1,67 @@
+# "can't be blocked unless it's attacking its owner" (CR 509.1b): on turn 3 Bot1 takes Bot2's Llanowar Elves with Become the Pilot, making
+# it a 3/3. On turn 5 Bot1 attacks Bot2, the Elves' owner, and Bot2's Memnite may block: Memnite dies, and Bot2 takes no damage.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Become the Pilot
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Become the Pilot.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot2.Block(Memnite > Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Battlefield.Become the Pilot.AttachedTo = Llanowar Elves
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20

@@ -1,0 +1,6 @@
+{
+  "name": "Threads of Disloyalty",
+  "manaCost": "{1}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature with mana value 2 or less\nYou control enchanted creature."
+}
