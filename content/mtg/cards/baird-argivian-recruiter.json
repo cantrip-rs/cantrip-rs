@@ -1,0 +1,8 @@
+{
+  "name": "Baird, Argivian Recruiter",
+  "manaCost": "{R}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your end step, if you control a creature with power greater than its base power, create a 1/1 white Soldier creature token."
+}
