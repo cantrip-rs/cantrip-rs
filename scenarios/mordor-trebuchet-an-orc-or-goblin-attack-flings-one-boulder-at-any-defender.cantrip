@@ -1,0 +1,71 @@
+# Mordor Trebuchet: "Defender. Whenever you attack with one or more Goblins and/or Orcs, create a 2/1 colorless Construct
+# artifact creature token with flying named Ballistic Boulder that's tapped and attacking. Sacrifice that token at end of
+# combat." An Orc alone triggers it, the Boulder attacking Bot2 while the Orc attacks Jace (ruling); an Orc and a Goblin together
+# trigger it once; a Memnite alone doesn't.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mordor Trebuchet
+Black Lotus
+Brassclaw Orcs
+Goblin Piker
+Memnite
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Mordor Trebuchet.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mordor Trebuchet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brassclaw Orcs.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Mordor Trebuchet > Bot2)
+Bot1.Attack(Brassclaw Orcs > Jace Beleren)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Bot1.Battlefield.Ballistic Boulder.Tapped = true
+? Bot1.Battlefield.Ballistic Boulder.Power = 2
+? Bot1.Battlefield.Ballistic Boulder.Toughness = 1
+? Bot1.Battlefield.Ballistic Boulder.Keywords = Flying
+? Bot1.Battlefield.Ballistic Boulder.Colors = (absent)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ballistic Boulder = (absent)
+? Bot2.Life = 18
+? Bot2.Graveyard = Jace Beleren; Black Lotus
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Piker > Bot2; Brassclaw Orcs > Bot2)
+? Stack.Count = 1
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mordor Trebuchet.Power = 1
+Bot1.Battlefield.Mordor Trebuchet.Toughness = 4
+Bot1.Battlefield.Mordor Trebuchet.Subtypes = Wall
+Bot2.Life = 10

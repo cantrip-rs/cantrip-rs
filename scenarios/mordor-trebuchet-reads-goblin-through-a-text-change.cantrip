@@ -1,0 +1,47 @@
+# Mordor Trebuchet: its words follow a text change (CR 612.2): with Goblin made Construct, a Memnite attack flings a Boulder;
+# a Goblin no longer does.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mordor Trebuchet
+Memnite
+Goblin Piker
+Artificial Evolution
+Black Lotus
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mordor Trebuchet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Mordor Trebuchet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Construct)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Piker > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

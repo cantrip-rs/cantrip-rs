@@ -1,0 +1,29 @@
+# Mordor Trebuchet: "Whenever you attack": a Goblin its controller's opponent attacks with flings nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mordor Trebuchet
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Goblin Piker
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mordor Trebuchet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Ballistic Boulder = (absent)
