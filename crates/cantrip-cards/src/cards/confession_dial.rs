@@ -24,7 +24,7 @@ pub static CARD: CardDef = CardDef {
         )
         .targets(&[target(legendary_creature_card_in_your_graveyard)]),
     ],
-    delayed: &[escape::GIVEN],
+    delayed: &[escape::given::<3>()],
     lasting_ways: &[escape::given_way::<3>()],
     ..oracle::CONFESSION_DIAL
 };

@@ -35,36 +35,49 @@ pub const fn granted(cost: GrantedCost) -> GrantedWay {
     GrantedWay { text: "Escape", cost, kind: WayKind::Escape, ..GrantedWay::CAST }
 }
 
-const NAME: &str = "Escape";
+/// The name of the escape an effect gives, by the number of other cards it exiles. Cards given escape by two different
+/// effects are told apart by it: a way that exiles two takes no card that was given the one that exiles three.
+const fn given_name(exile: u32) -> &'static str {
+    match exile {
+        2 => "Escape (exile two other cards)",
+        3 => "Escape (exile three other cards)",
+        _ => panic!("no escape is given that exiles that many"),
+    }
+}
 
-/// Escape as an effect gives it to a card (CR 613.1f), to list among the giving card's `delayed`. It changes no characteristic: it is
-/// what `given_way` looks for on a card.
-pub const GIVEN: AbilityDef = granted_static(Layer::Ability, changes_nothing, NAME);
+/// Escape as an effect gives it to a card (CR 613.1f), to list among the giving card's `delayed`, `EXILE` the cards its cost
+/// exiles. It changes no characteristic: it is what `given_way::<EXILE>` looks for on a card.
+pub const fn given<const EXILE: u32>() -> AbilityDef {
+    granted_static(Layer::Ability, changes_nothing, given_name(EXILE))
+}
 
 fn changes_nothing(_: &dyn LayerQuery, _: ObjectId, _: &mut Chars) {}
 
-/// Whether the object has an escape an effect gave it (`GIVEN`), among the abilities the layers leave it (CR 613.1f).
-fn has_been_given_it(q: &dyn Query, id: ObjectId) -> bool {
+/// Whether the object has the escape named `name` an effect gave it (`given`), among the abilities the layers leave it (CR 613.1f).
+fn has_been_given_it(q: &dyn Query, id: ObjectId, name: &str) -> bool {
     q.chars(id).abilities().filter(|r| r.is_delayed()).any(|r| {
-        matches!(q.card(r.card).delayed.get((r.index - AbilityRef::DELAYED) as usize), Some(AbilityDef::Static(s)) if s.text == NAME)
+        matches!(q.card(r.card).delayed.get((r.index - AbilityRef::DELAYED) as usize), Some(AbilityDef::Static(s)) if s.text == name)
     })
 }
 
 /// The cast a given escape allows its card's owner (CR 702.138a), to list first among the giving card's `lasting_ways`: "the escape cost
 /// is equal to its mana cost plus exile `EXILE` other cards from your graveyard", the mana cost that of the card as the spell it would be
-/// cast as (CR 601.3e). A card with no mana cost can't be cast so (CR 118.6).
+/// cast as (CR 601.3e). A card with no mana cost can't be cast so (CR 118.6). It is offered by the name that says how many it exiles, so that
+/// the owner of a card given two escapes can tell which is which as they choose (CR 601.2b).
 pub const fn given_way<const EXILE: u32>() -> GrantedWay {
-    granted(|q, asker, card, caster| {
-        if caster != asker.controller || q.obj(card).owner != caster || !has_been_given_it(q, card) {
+    let way = granted(|q, asker, card, caster| {
+        if caster != asker.controller || q.obj(card).owner != caster || !has_been_given_it(q, card, given_name(EXILE)) {
             return None;
         }
         let def = q.card(q.chars(card).card);
         def.has_cost.then(|| cost(def.cost, EXILE))
-    })
+    });
+    GrantedWay { text: given_name(EXILE), ..way }
 }
 
 /// "Target [card] in your graveyard gains escape until end of turn" (CR 702.138a, 611.2a): the target, if it is still legal, gets the
-/// card's `delayed` ability number `given` (`GIVEN`), and its owner may cast it by `given_way` while it has it. Confession Dial prints it.
+/// card's `delayed` ability number `given` (`given`), and its owner may cast it by `given_way` while it has it. Confession Dial and
+/// Desdemona, Freedom's Edge print it.
 pub fn first_target_gains_it(g: &mut dyn Game, item: &StackItem, given: u8) {
     let Some(card) = crate::targets::object(g, item, 0) else { return };
     // One instruction: the ability and the leave to cast by it.

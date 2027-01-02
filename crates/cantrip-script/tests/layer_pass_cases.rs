@@ -572,8 +572,12 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the basic Islands its controller controls, and the synthetic boards hold none; its scenario shows +1/+0 for each basic Island, and none for an opponent's Island or a nonbasic one",
     ),
     (
-        "Confession Dial (Escape)",
+        "Confession Dial (Escape (exile three other cards))",
         "the escape it gives a card changes no characteristic: the cast it allows looks for it on the card; its scenarios show that cast and its cost of three exiled cards",
+    ),
+    (
+        "Desdemona, Freedom's Edge (Escape (exile two other cards))",
+        "the escape it gives a card changes no characteristic: the cast it allows looks for it on the card; its scenarios show that cast with two exiled cards, and none for a card given the escape of three",
     ),
     (
         "Ellywick Tumblestrum emblem",
