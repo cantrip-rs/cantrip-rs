@@ -1,0 +1,34 @@
+# Aang, Air Nomad has flying and vigilance; your other creatures have vigilance, the opponent's don't.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Aang, Air Nomad
+Island x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aang, Air Nomad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Vigilance
+Bot1.Battlefield.Aang, Air Nomad.Keywords = Flying; Vigilance
+Bot2.Battlefield.Memnite.Keywords = (absent)
