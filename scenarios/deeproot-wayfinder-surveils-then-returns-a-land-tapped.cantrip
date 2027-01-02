@@ -1,0 +1,52 @@
+# Deeproot Wayfinder's combat damage to a player: surveil 1 puts Forest into the graveyard, and then that same card may be
+# returned, onto the battlefield tapped (the ruling: chosen after the surveil, not a target). The Memnite surveilled on the
+# first hit is no land and is not offered.
+
+[Bot1 Deck]
+Deeproot Wayfinder
+Mox Emerald
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Memnite
+Island
+Forest
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deeproot Wayfinder.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deeproot Wayfinder > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Memnite)
+? Bot1.Graveyard = Memnite
+? Bot1.Battlefield.Forest = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Deeproot Wayfinder > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Forest)
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Forest.Tapped = true
