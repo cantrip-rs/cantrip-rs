@@ -1,0 +1,35 @@
+# Make Mischief: "Make Mischief deals 1 damage to any target. Create a 1/1 red Devil creature token. It has 'When this token
+# dies, it deals 1 damage to any target.'" Bot2 takes 1; Shock then kills the token, whose trigger deals 1 more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Make Mischief
+Shock
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Make Mischief.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Devil Token.Power = 1
+? Bot1.Battlefield.Devil Token.Toughness = 1
+? Bot1.Battlefield.Devil Token.Colors = Red
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Devil Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Devil Token = (absent)

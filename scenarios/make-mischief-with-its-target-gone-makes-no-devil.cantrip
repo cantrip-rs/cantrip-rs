@@ -1,0 +1,35 @@
+# Make Mischief: with its one target gone the spell doesn't resolve (CR 608.2b), so no Devil is made. Bot2's Memnite is shot
+# in response.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Make Mischief
+Shock
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Make Mischief.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+! Bot1.Hand.Make Mischief.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Make Mischief.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Devil Token = (absent)
+Bot1.Graveyard = Make Mischief; Shock; Black Lotus
