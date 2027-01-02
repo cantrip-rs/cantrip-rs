@@ -1,0 +1,43 @@
+# The permanent card may be left in exile: Memnite is put in, the Bears are declined, and the process ends with the next card
+# still in the library.
+
+[Bot1 Deck]
+Primal Surge
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Island
+Island
+Memnite
+Grizzly Bears
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primal Surge.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Grizzly Bears = (absent)
+Exile = Grizzly Bears

@@ -1,0 +1,51 @@
+# "If you do" asks whether its controller chose to put the card onto the battlefield (CR 118.12): Containment Priest exiles Memnite
+# instead of letting it enter, and Primal Surge goes on to the Island, the last card. With the library empty the process ends.
+
+[Bot1 Deck]
+Primal Surge
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Memnite
+Island
+
+[Bot2 Deck]
+Containment Priest
+Black Lotus
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Containment Priest.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primal Surge.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield = Island; Mox Emerald
+Bot1.Library.Count = 0
+Stack.Count = 0

@@ -1,0 +1,39 @@
+# Pacifism has nothing to enchant: it can't be put onto the battlefield, so nothing is asked and Primal Surge ends (the ruling).
+
+[Bot1 Deck]
+Primal Surge
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Island
+Island
+Pacifism
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primal Surge.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Pacifism
+Bot1.Battlefield = Mox Emerald
+Bot1.Graveyard.Primal Surge.Colors = Green

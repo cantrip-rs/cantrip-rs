@@ -1,0 +1,6 @@
+{
+  "name": "Primal Surge",
+  "manaCost": "{8}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Exile the top card of your library. If it's a permanent card, you may put it onto the battlefield. If you do, repeat this process."
+}
