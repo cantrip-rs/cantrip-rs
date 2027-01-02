@@ -224,6 +224,24 @@ pub fn move_any_number_of(g: &mut dyn Game, item: &StackItem, pools: Vec<Counter
     Ok(())
 }
 
+/// "Remove any number of counters from among [permanents]" (CR 122.1, 608.2d): the controller chooses as the ability resolves
+/// which of the counters in `pools`, from none to all of them, and they come off together. A counter that can't be removed (CR 101.2:
+/// Fear of Sleep Paralysis) isn't offered. The number that came off, which is what "this way" or "if you do" counts. Nothing is asked
+/// when there is none. Eventide's Shadow and Galloping Lizrog print it.
+pub fn remove_any_number(g: &mut dyn Game, item: &StackItem, mut pools: Vec<CounterPool>) -> Result<i32, Suspend> {
+    pools.retain(|pool| g.can_remove_counters(pool.object, pool.kind));
+    if pools.is_empty() {
+        return Ok(0);
+    }
+    let total = pools.iter().map(|pool| pool.count).sum();
+    // The core has checked the answer against the question: it is the counters chosen.
+    let Answer::Counters(taken) = g.ask(item.controller, RequestKind::RemoveCounters { source: item.object, pools, total, up_to: true, onto: None })? else { return Ok(0) };
+    let before: Vec<i32> = taken.iter().map(|&(object, kind, _)| g.obj(object).counters(kind)).collect();
+    let parts: Vec<Together> = taken.iter().map(|&(from, kind, count)| Together::RemoveCounters { from, kind, count }).collect();
+    g.together(&parts);
+    Ok(taken.iter().zip(before).map(|(&(object, kind, _), had)| had - g.obj(object).counters(kind)).sum())
+}
+
 /// The kinds of counters on permanents `player` controls (CR 122.1), each once, in the order found. Aven Courier and Bribe Taker ask it.
 pub fn kinds_on_permanents_of(q: &dyn Query, player: PlayerId) -> Vec<CounterKind> {
     let mut kinds: Vec<CounterKind> = Vec::new();
