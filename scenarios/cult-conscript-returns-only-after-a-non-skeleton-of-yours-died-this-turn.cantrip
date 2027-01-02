@@ -1,0 +1,76 @@
+# Cult Conscript enters tapped. Shocked, it is in the graveyard: its own death (a Skeleton's) doesn't let it return that turn, nor an
+# opponent's Memnite's on turn 7. After Bot1's Rat token dies it may: {1}{B} brings it back, tapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Cult Conscript
+Lab Rats
+Ashnod's Altar
+Mox Ruby
+Mox Jet
+Shock
+Black Lotus
+Shock
+Swamp x10
+[Bot2 Deck]
+Memnite
+Island x14
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cult Conscript.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cult Conscript.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Cult Conscript)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard = Black Lotus; Cult Conscript; Shock
+? Bot1.Mana = {B}{B}{B}
+! Bot1.Graveyard.Cult Conscript.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}
+! Bot1.Graveyard.Cult Conscript.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lab Rats.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Cult Conscript.Activate
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Rat Token)
+Bot1.Graveyard.Cult Conscript.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cult Conscript.Tapped = true
+Bot1.Battlefield.Rat Token = (absent)
