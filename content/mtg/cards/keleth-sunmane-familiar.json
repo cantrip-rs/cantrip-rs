@@ -1,0 +1,8 @@
+{
+  "name": "Keleth, Sunmane Familiar",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Horse",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a commander you control attacks, put a +1/+1 counter on it.\nPartner (You can have two commanders if both have partner.)"
+}

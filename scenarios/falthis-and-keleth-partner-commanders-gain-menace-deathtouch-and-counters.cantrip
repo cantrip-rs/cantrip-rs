@@ -1,0 +1,66 @@
+# Falthis and Keleth as partner commanders: both commanders its controller controls have menace and deathtouch, and each gets a
+# +1/+1 counter as it attacks; a Memnite that is no commander gets neither, nor the opponent's commander.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Falthis, Shadowcat Familiar
+Keleth, Sunmane Familiar
+
+[Bot2 Commander]
+Grizzly Bears
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Command.Falthis, Shadowcat Familiar.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Command.Keleth, Sunmane Familiar.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Command.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Attack(Falthis, Shadowcat Familiar > Bot2; Keleth, Sunmane Familiar > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Falthis, Shadowcat Familiar.Keywords = Deathtouch; Menace
+Bot1.Battlefield.Keleth, Sunmane Familiar.Keywords = Deathtouch; Menace
+Bot1.Battlefield.Falthis, Shadowcat Familiar.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Keleth, Sunmane Familiar.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 34
