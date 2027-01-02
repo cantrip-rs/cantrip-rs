@@ -1,0 +1,44 @@
+# Rout's flash (CR 601.2b, 601.2f): in Bot2's turn it can be cast only by paying {2} more, {5}{W}{W} in all. With five
+# mana (its printed cost) it can't be paid for; with seven it is cast, and destroys Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Rout
+Mox Sapphire
+Mox Emerald
+Island x12
+[Bot2 Deck]
+Island
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Hand.Rout.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rout.Cast
+? Turn = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Mana =
