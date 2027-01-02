@@ -1,0 +1,41 @@
+# Tithe with "Plains" changed to "Island" by Magical Hack while it is on the stack (CR 612.2): it finds an Island card, and a
+# Plains is no longer one of the cards it may take.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Tithe
+Magical Hack
+Island
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Tithe.Cast(Bot2)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Magical Hack.Cast(Stack.Tithe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Plains)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Revealed = Island

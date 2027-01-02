@@ -1,0 +1,67 @@
+# Tithe: "Search your library for a Plains card. If target opponent controls more lands than you, you may search your
+# library for an additional Plains card." With equal lands only one is found. Bot2 has one more: Tundra, a Plains card
+# that is no Plains, and a Plains are found, revealed and put into the hand. The lands are counted on resolution (the
+# ruling): Strip Mine destroying Bot2's extra land in response leaves one.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Tithe
+Tithe
+Tithe
+Strip Mine
+Island x10
+Tundra
+Plains
+Plains
+Plains
+Tundra
+Island x18
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Strip Mine.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Tithe.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tundra; Plains)
+Bot1.Search(Plains)
+? Bot1.Shuffles = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Tithe.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Tundra; Plains)
+? Bot1.Revealed = Plains; Plains; Tundra
+? Bot1.Shuffles = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Tithe.Cast(Bot2)
+Bot1.Battlefield.Strip Mine.Activate(Bot2.Battlefield.Island#2; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tundra; Plains)
+Bot1.Search()
+
+[Expect]
+Bot1.Shuffles = 3
