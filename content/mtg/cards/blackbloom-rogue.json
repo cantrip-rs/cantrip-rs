@@ -1,0 +1,17 @@
+{
+  "name": "Blackbloom Rogue",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nThis creature gets +3/+0 as long as an opponent has eight or more cards in their graveyard.",
+  "keywords": [
+    "Menace"
+  ],
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Blackbloom Bog",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {B}."
+  }
+}

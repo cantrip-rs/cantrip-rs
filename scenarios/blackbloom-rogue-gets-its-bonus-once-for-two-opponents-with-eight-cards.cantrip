@@ -1,0 +1,44 @@
+# Blackbloom Rogue, the 2020-09-25 ruling: with both opponents at fourteen cards in their graveyards (Fractured Sanity) it
+# gets +3/+0 once, and Bot1's own graveyard is not counted.
+
+[Variant]
+Bot1: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Blackbloom Rogue
+Fractured Sanity
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Blackbloom Rogue.Cast(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Blackbloom Rogue.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fractured Sanity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard.Count = 14
+? Bot3.Graveyard.Count = 14
+
+[Expect]
+Bot1.Battlefield.Blackbloom Rogue.Power = 5
+Bot1.Battlefield.Blackbloom Rogue.Toughness = 3
