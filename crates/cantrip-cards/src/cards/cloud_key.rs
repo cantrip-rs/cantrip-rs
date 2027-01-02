@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::choose;
+use cantrip_mechanics::{choose, cost_reduction};
 use cantrip_oracle as oracle;
 
 /// The five card types Cloud Key offers, words of its text.
@@ -11,20 +11,9 @@ fn enters(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     choose::option_as_enters(g, entering, &CARD, 0..TYPES.len() as u8)
 }
 
-/// "Spells you cast of the chosen type cost {1} less to cast." (CR 601.2f, 118.7a): its controller's spells, judged on the
-/// spell's card types as it is being cast (CR 601.2a, 716.3b: the face or way chosen), so a spell of several types is of each;
-/// only generic mana is taken off (ruling 2021-03-19).
+/// "Spells you cast of the chosen type cost {1} less to cast." (CR 601.2f, 118.7a; ruling 2021-03-19)
 fn chosen_type_spells_cost_less(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
-    let Costed::Spell(spell) = costed else { return CostDelta::NONE };
-    if player != q.controller(source) {
-        return CostDelta::NONE;
-    }
-    // A cost change of its own text: asked as that text (CR 607.2d); with no type chosen for it, nothing is of it (CR 607.5a).
-    let asker = q.rule_asker(source, player, &CARD, RuleList::CostChanges, 0);
-    match choose::chosen_card_type(q, &asker) {
-        Some(chosen) if q.chars(spell).is(chosen) => CostDelta::less(1),
-        _ => CostDelta::NONE,
-    }
+    cost_reduction::spells_you_cast_of_chosen_card_type(q, &CARD, source, player, costed, 1)
 }
 
 pub static CARD: CardDef = CardDef {

@@ -106,6 +106,30 @@ pub fn spells_you_cast(q: &dyn Query, source: ObjectId, player: PlayerId, costed
     if player == q.controller(source) && q.chars(spell).is(card_type) { CostDelta::less(amount) } else { CostDelta::NONE }
 }
 
+/// "Spells you cast of the chosen type cost {`amount`} less to cast" (CR 601.2f, 118.7a), of the card type chosen as `source` entered
+/// (`choose::option_as_enters`): its controller's spells, judged on the spell's card types as it is being cast (CR 601.2a, 716.3b:
+/// the face or way chosen), so a spell of several types is of each; only generic mana is taken off. `card` is the card whose text this
+/// is, the caller's `&CARD`, and the change its first `cost_changes` entry: the choice is the one linked to that text (CR 607.2d), and
+/// with none made for it nothing is of the type (CR 607.5a). Cloud Key and Stenn, Paranoid Partisan print it.
+pub fn spells_you_cast_of_chosen_card_type(
+    q: &dyn Query,
+    card: &'static CardDef,
+    source: ObjectId,
+    player: PlayerId,
+    costed: Costed,
+    amount: u32,
+) -> CostDelta {
+    let Costed::Spell(spell) = costed else { return CostDelta::NONE };
+    if player != q.controller(source) {
+        return CostDelta::NONE;
+    }
+    let asker = q.rule_asker(source, player, card, RuleList::CostChanges, 0);
+    match crate::choose::chosen_card_type(q, &asker) {
+        Some(chosen) if q.chars(spell).is(chosen) => CostDelta::less(amount),
+        _ => CostDelta::NONE,
+    }
+}
+
 /// The face-down spell a cost change is asked about (CR 708.4, 702.37c, 702.168b): a spell cast face down is face down as its
 /// total cost is determined (CR 601.2f). None for a face-up spell or an ability. Goblin Maskmaker and Obscuring Aether ask it.
 pub fn face_down_spell(q: &dyn Query, costed: Costed) -> Option<ObjectId> {
