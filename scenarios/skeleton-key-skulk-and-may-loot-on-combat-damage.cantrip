@@ -1,0 +1,73 @@
+# Skeleton Key: the equipped Grizzly Bears has skulk, so the 3/3 Hill Giant can't block it (CR 702.118b); on combat damage to a
+# player its controller may draw and then discard, taken once and declined once.
+
+[Bot1 Deck]
+Skeleton Key
+Grizzly Bears
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Forest
+Island
+Forest x20
+
+[Bot2 Deck]
+Hill Giant
+Memnite
+Black Lotus
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skeleton Key.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Skeleton Key.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Skulk
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Hill Giant > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+? Bot1.Graveyard.Count = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard.Count = 1
