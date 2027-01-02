@@ -1,0 +1,47 @@
+# Angelic Renewal: two creatures destroyed at once trigger it twice, but it can be sacrificed only once (the 2018-12-07
+# ruling): the first returns its creature, and the second asks nothing (CR 118.12).
+
+[Bot1 Deck]
+Angelic Renewal
+Wrath of God
+Black Lotus
+Mox Pearl
+Memnite
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angelic Renewal.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Angelic Renewal = (absent)
+Stack.Count = 0
+Bot1.Graveyard.Count = 4

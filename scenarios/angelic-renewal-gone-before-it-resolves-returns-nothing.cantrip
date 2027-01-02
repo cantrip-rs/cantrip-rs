@@ -1,0 +1,56 @@
+# Angelic Renewal: destroyed with its trigger on the stack, it can't be sacrificed, so nothing is asked and the creature stays
+# in the graveyard (the 2018-12-07 ruling).
+
+[Bot1 Deck]
+Angelic Renewal
+Memnite
+Shock
+Mox Pearl
+Black Lotus
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Disenchant
+Mox Pearl
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angelic Renewal.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Angelic Renewal)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Angelic Renewal = (absent)
+Stack.Count = 0

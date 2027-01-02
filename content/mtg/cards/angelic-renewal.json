@@ -1,0 +1,6 @@
+{
+  "name": "Angelic Renewal",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature is put into your graveyard from the battlefield, you may sacrifice this enchantment. If you do, return that card to the battlefield."
+}
