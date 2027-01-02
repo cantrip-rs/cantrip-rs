@@ -1,0 +1,42 @@
+# Mishra's Foundry's ruling (2022-10-14): activating the {2} ability again sets its base power and toughness to 2/2 once more,
+# and the +3/+3 of Giant Growth still applies: 5/5 before and after.
+
+[Bot1 Deck]
+Mishra's Foundry
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Giant Growth
+Island x12
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mishra's Foundry.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mishra's Foundry.Activate(Ability: becomes a 2/2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Mishra's Foundry)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Foundry.Power = 5
+Bot1.Battlefield.Mishra's Foundry.Activate(Ability: becomes a 2/2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mishra's Foundry.Power = 5
+Bot1.Battlefield.Mishra's Foundry.Toughness = 5

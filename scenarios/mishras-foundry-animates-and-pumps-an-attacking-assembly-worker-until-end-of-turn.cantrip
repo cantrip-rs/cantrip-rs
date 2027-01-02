@@ -1,0 +1,55 @@
+# Mishra's Foundry: {T} adds {C}; {2} makes it a 2/2 Assembly-Worker artifact creature that is still a land; {1}, {T} gives
+# a target attacking Assembly-Worker +2/+2. A Foundry that became a creature the turn it entered cannot tap (ruling 2022-10-14,
+# CR 302.6). The pump has no target while nothing attacks, and the animation ends with the turn.
+
+[Bot1 Deck]
+Mishra's Foundry
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Island
+Mishra's Foundry
+Island x12
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mishra's Foundry.Play
+Bot1.Battlefield.Mishra's Foundry.Activate(Ability: becomes a 2/2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Foundry.Types = Land; Artifact; Creature
+? Bot1.Battlefield.Mishra's Foundry.Subtypes = Assembly-Worker
+? Bot1.Battlefield.Mishra's Foundry.Power = 2
+! Bot1.Battlefield.Mishra's Foundry.Activate(Ability: Add)
+[T3 Bot1.Main1]
+Bot1.Hand.Mishra's Foundry.Play
+? Bot1.Battlefield.Mishra's Foundry#1.Types = Land
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mishra's Foundry#1.Activate(Ability: becomes a 2/2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mishra's Foundry#2.Activate(Bot1.Battlefield.Mishra's Foundry#1; Ability: attacking)
+Bot1.Attack(Mishra's Foundry > Bot2)
+Bot1.Battlefield.Mishra's Foundry#2.Activate(Bot1.Battlefield.Mishra's Foundry#1; Ability: attacking)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Foundry#1.Power = 4
+? Bot1.Battlefield.Mishra's Foundry#1.Toughness = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mishra's Foundry#1.Activate(Ability: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Mishra's Foundry#1.Types = Land
+Bot1.Battlefield.Mishra's Foundry#2.Types = Land

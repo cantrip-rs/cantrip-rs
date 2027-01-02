@@ -1,0 +1,35 @@
+# Mishra's Foundry reads "Assembly-Worker" through its text (CR 612.2): Artificial Evolution changes it to Construct, and then
+# its pump gives Bot1's attacking Memnite, a Construct, +2/+2: 3/3.
+
+[Bot1 Deck]
+Mishra's Foundry
+Mox Sapphire
+Mox Jet
+Memnite
+Artificial Evolution
+Island x12
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mishra's Foundry.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Mishra's Foundry)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assembly-Worker)
+Bot1.Modes(Construct)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mishra's Foundry.Activate(Bot1.Battlefield.Memnite; Ability: attacking)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
