@@ -1,0 +1,6 @@
+{
+  "name": "Inundate",
+  "manaCost": "{3}{U}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return all nonblue creatures to their owners' hands."
+}

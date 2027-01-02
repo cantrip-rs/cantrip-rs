@@ -1,0 +1,56 @@
+# Inundate returns the creatures of both players that aren't blue. Judge's Familiar is white and blue, so it is not nonblue
+# (the ruling) and stays, as Coral Merfolk does; Memnite (colorless) and Grizzly Bears (green) go back (CR 101.4, 105.2).
+
+[Bot1 Deck]
+Inundate
+Memnite
+Coral Merfolk
+Judge's Familiar
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot1.Hand.Judge's Familiar.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Inundate.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Coral Merfolk; Judge's Familiar; Mox Jet; Mox Pearl; Mox Sapphire
+Bot2.Battlefield =
+Bot1.Hand = Memnite
+Bot2.Hand.Grizzly Bears.Power = 2
