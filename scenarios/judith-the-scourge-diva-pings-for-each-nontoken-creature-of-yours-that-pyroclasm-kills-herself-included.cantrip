@@ -1,0 +1,78 @@
+# Judith, the Scourge Diva (2/2): "Other creatures you control get +1/+0. Whenever a nontoken creature you control dies, Judith
+# deals 1 damage to any target." Bot1 has Judith, Grizzly Bears (3/2 with her), a Memnite and two Servo tokens; Bot2 has its own
+# Bears, which gets no bonus. Bot2's Pyroclasm kills them all at once: Judith triggers for herself, the Bears and the Memnite (the
+# rulings) - three times, not for the tokens and not for Bot2's Bears - and deals 1 damage each time to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Judith, the Scourge Diva
+Grizzly Bears
+Memnite
+Servo Exhibition
+Mox Ruby
+Plains
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Pyroclasm
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Judith, the Scourge Diva.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Servo Exhibition.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Judith, the Scourge Diva.Power = 2
+? Bot1.Battlefield.Judith, the Scourge Diva.Toughness = 2
+? Bot1.Battlefield.Judith, the Scourge Diva.Subtypes = Human; Shaman
+? Bot1.Battlefield.Judith, the Scourge Diva.Types = Creature
+? Bot1.Battlefield.Judith, the Scourge Diva.Supertypes = Legendary
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Count = 2

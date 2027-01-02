@@ -1,0 +1,8 @@
+{
+  "name": "Judith, the Scourge Diva",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Creature — Human Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other creatures you control get +1/+0.\nWhenever a nontoken creature you control dies, Judith deals 1 damage to any target."
+}
