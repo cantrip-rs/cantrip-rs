@@ -1,0 +1,9 @@
+{
+  "name": "Alexi's Cloak",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature\nEnchanted creature has shroud. (It can't be the target of spells or abilities.)",
+  "keywords": [
+    "Flash"
+  ]
+}

@@ -1,0 +1,49 @@
+# Alexi's Cloak has flash: cast with Bot2's Lightning Bolt on the stack at the Grizzly Bears it gives them shroud, so the Bolt's
+# target is illegal and it does nothing; Bot1 can't target them either (Battlegrowth). The Aura already there (One with Nature)
+# stays (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+One with Nature
+Alexi's Cloak
+Battlegrowth
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.One with Nature.Cast(Grizzly Bears)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Alexi's Cloak.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+! Bot1.Hand.Battlegrowth.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = Shroud
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield = Alexi's Cloak; Grizzly Bears; Mox Emerald; One with Nature
+Bot2.Graveyard = Lightning Bolt
