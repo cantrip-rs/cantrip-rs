@@ -1,0 +1,61 @@
+# Bot1 attacks with Slaughter Singer (toxic 2), Crawling Chorus (toxic 1) and Grizzly Bears. Only Chorus is another creature
+# with toxic: it gets +1/+1, the Singer and the Bears do not. Bot2's own toxic creature attacking on its turn gets nothing.
+# The bonus ends with the turn (CR 702.164, 508.3a).
+
+[Bot1 Deck]
+Slaughter Singer
+Crawling Chorus
+Grizzly Bears
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Bilious Skulldweller
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Slaughter Singer.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Crawling Chorus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Bilious Skulldweller.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Slaughter Singer; Crawling Chorus; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crawling Chorus.Power = 2
+? Bot1.Battlefield.Crawling Chorus.Toughness = 2
+? Bot1.Battlefield.Slaughter Singer.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Crawling Chorus.Power = 1
+Bot2.Attack(Bilious Skulldweller)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Bilious Skulldweller.Power = 1
+
+[Expect]
+Bot2.Battlefield.Bilious Skulldweller.Power = 1

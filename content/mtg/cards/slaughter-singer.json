@@ -1,0 +1,11 @@
+{
+  "name": "Slaughter Singer",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Phyrexian Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)\nWhenever another creature you control with toxic attacks, it gets +1/+1 until end of turn.",
+  "keywords": [
+    "Toxic 2"
+  ]
+}
