@@ -1,0 +1,45 @@
+# Ankle Biter, which has deathtouch, attacks with Mirror Shield and is blocked by a Memnite. Mirror Match puts a copy of it, with deathtouch
+# too, onto the battlefield blocking it: that creature is blocking but never "blocked" (CR 509.4), so "whenever a creature with
+# deathtouch blocks" the equipped creature does not trigger.
+
+[Bot1 Deck]
+Black Lotus x2
+Ankle Biter
+Mirror Shield
+Forest x21
+
+[Bot2 Deck]
+Black Lotus x2
+Memnite
+Mirror Match
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ankle Biter.Cast
+Bot1.Hand.Mirror Shield.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mirror Shield.Activate(Ankle Biter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ankle Biter > Bot2)
+Bot1.Pass
+Bot2.Block(Memnite > Ankle Biter)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mirror Match.Cast
+Bot2.Pass
+Bot1.Pass
+? Combat.Blocks = Memnite > Ankle Biter; Ankle Biter > Ankle Biter
+? Stack.Count = 0
+
+[Expect]
+Turn = 3

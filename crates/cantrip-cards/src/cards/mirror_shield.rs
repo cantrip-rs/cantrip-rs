@@ -1,18 +1,19 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::{attached_object, equip};
 use cantrip_mechanics::statics::{grant_delayed_ability, have_hexproof, plus_pt};
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::effects;
 use cantrip_oracle as oracle;
 
-/// "Whenever a creature with deathtouch blocks or becomes blocked by this creature" (CR 509.3b, 509.3d, 603.2):
-/// `triggers::other_creature_in_block_with_this` when that creature has deathtouch as the block happens, so gaining it
-/// later does not trigger this (the ruling of 2020-01-24); each such creature is its own event.
+/// "Whenever a creature with deathtouch blocks or becomes blocked by this creature" (CR 509.3b, 509.3d): it is that creature that blocks
+/// this one, which one put onto the battlefield blocking never does (CR 509.4), or that this one comes to block. It has deathtouch as the
+/// block happens, so gaining it later does not trigger this (the ruling of 2020-01-24); each such creature is its own event.
 fn a_creature_with_deathtouch_blocks_or_is_blocked_by_this(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let other = triggers::other_creature_in_block_with_this(q, asker.source, event)?;
-    if !q.chars(other).has(Keyword::Deathtouch) {
-        return None;
-    }
-    Fired::about(Target::Object(other))
+    let other = match *event {
+        Event::Blocks { blocker, attacker, .. } if attacker == asker.source => blocker,
+        _ => event.becomes_blocked_by().filter(|&(blocker, _)| blocker == asker.source)?.1,
+    };
+    let chars = q.chars(other);
+    if chars.is(CardType::Creature) && chars.has(Keyword::Deathtouch) { Fired::about(Target::Object(other)) } else { None }
 }
 
 /// "Has hexproof and \"...\"" (CR 613.1f): both are the equipped creature's abilities.
