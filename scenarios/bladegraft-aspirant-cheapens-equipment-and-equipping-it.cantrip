@@ -1,0 +1,69 @@
+# Bladegraft Aspirant makes Loxodon Warhammer cost {2} (two Moxen pay it exactly) and its equip ability {2} when it targets
+# the Aspirant, but {3} when it targets Grizzly Bears. Menace keeps a lone creature from blocking it.
+
+[Bot1 Deck]
+Bladegraft Aspirant
+Grizzly Bears
+Loxodon Warhammer
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bladegraft Aspirant.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Loxodon Warhammer.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Loxodon Warhammer.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Loxodon Warhammer.Activate(Bot1.Battlefield.Bladegraft Aspirant)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Attack(Bladegraft Aspirant)
+! Bot2.Block(Grizzly Bears > Bladegraft Aspirant)
+Bot1.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Bladegraft Aspirant.Power = 5
+Bot2.Life = 15

@@ -1,0 +1,11 @@
+{
+  "name": "Bladegraft Aspirant",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Phyrexian Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Menace\nEquipment spells you cast cost {1} less to cast.\nActivated abilities of Equipment you control that target this creature cost {1} less to activate.",
+  "keywords": [
+    "Menace"
+  ]
+}
