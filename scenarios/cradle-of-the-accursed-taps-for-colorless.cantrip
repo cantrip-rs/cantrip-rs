@@ -1,0 +1,17 @@
+# Cradle of the Accursed: "{T}: Add {C}." A Desert has no intrinsic mana ability (ruling): the {C} is all it gives.
+
+[Bot1 Deck]
+Cradle of the Accursed
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cradle of the Accursed.Play
+Bot1.Battlefield.Cradle of the Accursed.Activate(Ability: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Cradle of the Accursed.Tapped = true
+Bot1.Battlefield.Cradle of the Accursed.Subtypes = Desert

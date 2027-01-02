@@ -1,0 +1,37 @@
+# Cradle of the Accursed: "{3}, {T}, Sacrifice this land: Create a 2/2 black Zombie creature token. Activate only as a sorcery."
+# Two Moxen are not {3}; on Bot2's turn three mana is there but it is no sorcery time; on turn 3 it is activated.
+
+[Bot1 Deck]
+Cradle of the Accursed
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cradle of the Accursed.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cradle of the Accursed.Activate(Ability: Create; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Upkeep]
+! Bot1.Battlefield.Cradle of the Accursed.Activate(Ability: Create)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cradle of the Accursed.Activate(Ability: Create)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Cradle of the Accursed
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
