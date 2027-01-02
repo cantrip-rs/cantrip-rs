@@ -414,6 +414,7 @@ mod tests {
     #[test]
     fn every_label_that_names_a_changeable_word() {
         const DECIDED: &[&str] = &[
+            "Ayula, Queen Among Bears | Whenever another Bear you control enters, choose one | rules text",
             "Black Market Connections | \u{2022} Hire a Mercenary | label",
             "Blue Mage's Cane | Spirit of the Whalaqee | label",
             "Boggart Mob | Champion a Goblin | rules text",

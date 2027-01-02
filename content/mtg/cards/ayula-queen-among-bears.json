@@ -1,0 +1,8 @@
+{
+  "name": "Ayula, Queen Among Bears",
+  "manaCost": "{1}{G}",
+  "type": "Legendary Creature — Bear",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another Bear you control enters, choose one —\n• Put two +1/+1 counters on target Bear.\n• Target Bear you control fights target creature you don't control."
+}

@@ -1,0 +1,77 @@
+# Ayula, Queen Among Bears (2/2 Bear): "Whenever another Bear you control enters, choose one — put two +1/+1 counters on target Bear;
+# or target Bear you control fights target creature you don't control." Casting Ayula triggers nothing. Grizzly Bears entering puts
+# two counters on Ayula herself (the ruling). A Runeclaw Bear then has the Grizzly Bears (2/2, not the entering Bear) fight Bot2's
+# Memnite: neither Bot1's own Memnite, no Bear, nor Bot2's Grizzly Bears, not Bot1's, can be the one to fight. An Ashcoat Bear then
+# puts two counters on Bot2's Grizzly Bears: "target Bear" is anyone's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ayula, Queen Among Bears
+Grizzly Bears
+Runeclaw Bear
+Memnite
+Ashcoat Bear
+Island x30
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ayula, Queen Among Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Ayula, Queen Among Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ayula, Queen Among Bears.Power = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ashcoat Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite; Black Lotus
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Battlefield.Memnite.Power = 1

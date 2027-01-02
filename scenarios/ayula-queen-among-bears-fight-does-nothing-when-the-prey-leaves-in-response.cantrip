@@ -1,0 +1,52 @@
+# Ayula, Queen Among Bears: the ruling - if either target is illegal as the fight resolves, no creature deals or is dealt damage.
+# Bot2 Unsummons its Memnite in response.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ayula, Queen Among Bears
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Mox Sapphire
+Memnite
+Unsummon
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ayula, Queen Among Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Target(Ayula, Queen Among Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ayula, Queen Among Bears.Damage = 0
+Bot2.Graveyard = Unsummon
+Stack.Count = 0
+Bot1.Battlefield.Ayula, Queen Among Bears.Subtypes = Bear
+Bot1.Battlefield.Ayula, Queen Among Bears.Toughness = 2
+Bot1.Battlefield.Ayula, Queen Among Bears.Power = 2
+Bot1.Battlefield.Ayula, Queen Among Bears.Supertypes = Legendary
+Bot1.Battlefield.Ayula, Queen Among Bears.Types = Creature
