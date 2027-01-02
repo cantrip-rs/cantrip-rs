@@ -1,0 +1,30 @@
+# "Whenever this creature becomes blocked" is an attacker's (CR 509.3c). Johtull Wurm blocks Memnite: it is blocked by nothing, and no
+# ability is on the stack.
+
+[Bot1 Deck]
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Black Lotus x2
+Johtull Wurm
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Johtull Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Johtull Wurm > Memnite)
+? Combat.Blocks = Johtull Wurm > Memnite
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot2.Life = 20

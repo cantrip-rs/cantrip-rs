@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 /// Both faces print it.
 const BECOMES_BLOCKED: AbilityDef = triggered(
-    when_asked(EventMask::BECAME_BLOCKED, triggers::this_blocks_or_becomes_blocked),
+    when(EventMask::BECAME_BLOCKED, rampage::this_becomes_blocked),
     rampage::each_creature_blocking_this_gets::<-1, -1>,
     "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn.",
 );
