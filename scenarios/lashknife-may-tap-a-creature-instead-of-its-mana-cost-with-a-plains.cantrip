@@ -1,0 +1,43 @@
+# Lashknife (CR 118.9, 702.5a, 613.1f): with a Plains, Bot1 taps its Ornithopter (which arrived this turn) rather than pay {1}{W},
+# and enchants Bot2's Grizzly Bears, which gets first strike. Before the Plains is played the way is not open, though Bot2 has a
+# Plains. Neither the tapped Memnite nor Bot2's creature can be tapped for it.
+
+[Bot1 Deck]
+Memnite
+Lashknife
+Plains
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Plains
+Gleemox x2
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Lashknife.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Tap an untapped creature you control)
+Bot1.Hand.Plains.Play
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Lashknife.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Tap an untapped creature you control)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Keywords = FirstStrike
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Plains.Tapped = false
