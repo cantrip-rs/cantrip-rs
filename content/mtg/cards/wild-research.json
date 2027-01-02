@@ -1,0 +1,6 @@
+{
+  "name": "Wild Research",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "{1}{W}: Search your library for an enchantment card and reveal that card. Put it into your hand, then discard a card at random. Then shuffle.\n{1}{U}: Search your library for an instant card and reveal that card. Put it into your hand, then discard a card at random. Then shuffle."
+}

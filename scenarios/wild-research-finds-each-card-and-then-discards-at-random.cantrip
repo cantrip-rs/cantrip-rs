@@ -1,0 +1,56 @@
+# {1}{W} searches for an enchantment card (an instant is not offered) and {1}{U} for an instant card; each is revealed, put into
+# the hand and then, being the only card there, is the one discarded at random.
+
+[Bot1 Deck]
+Black Lotus
+Wild Research
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Island
+Rancor
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Wild Research.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Wild Research.Activate(Ability: {1}{W})
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Counterspell)
+Bot1.Search(Rancor)
+? Bot1.Graveyard = Rancor; Black Lotus
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wild Research.Activate(Ability: {1}{U})
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+Bot1.Search(Counterspell)
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Counterspell; Rancor; Black Lotus
+Bot1.Shuffles = 2
+Bot2.Graveyard.Count = 0
