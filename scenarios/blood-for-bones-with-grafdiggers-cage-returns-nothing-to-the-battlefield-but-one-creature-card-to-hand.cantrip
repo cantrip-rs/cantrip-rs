@@ -1,0 +1,53 @@
+# Under Grafdigger's Cage a creature card in a graveyard can't enter the battlefield, so the first part has nothing to choose
+# (CR 608.2d); the second still returns a creature card to hand, here the sacrificed Grizzly Bears rather than the Memnite.
+
+[Bot1 Deck]
+Blood for Bones
+Memnite
+Grizzly Bears
+Shock
+Mox Ruby
+Mox Emerald
+Mox Jet
+Grafdigger's Cage
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Grafdigger's Cage.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Blood for Bones.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield = Grafdigger's Cage; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Hand = Grizzly Bears
+Bot1.Graveyard.Memnite.Power = 1
