@@ -1,0 +1,18 @@
+{
+  "name": "Hanweir Militia Captain",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your upkeep, if you control four or more creatures, transform this creature.",
+  "backFace": {
+    "name": "Westvale Cult Leader",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Creature — Human Cleric",
+    "power": "*",
+    "toughness": "*",
+    "oracleText": "Westvale Cult Leader's power and toughness are each equal to the number of creatures you control.\nAt the beginning of your end step, create a 1/1 white and black Human Cleric creature token."
+  }
+}

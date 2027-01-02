@@ -1,0 +1,87 @@
+# Hanweir Militia Captain: at the upkeep, with four or more creatures, transform. With three nothing triggers. With four,
+# Shock killing a Memnite in response leaves three and it doesn't transform (the ruling). Then it does; Westvale Cult
+# Leader counts itself, makes a Cleric at Bot1's end step, and stays with fewer than four creatures (the ruling).
+
+[Variant]
+Bot1: hand 10; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Hanweir Militia Captain
+Memnite
+Memnite
+Memnite
+Memnite
+Shock
+Shock
+Shock
+Shock
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Hanweir Militia Captain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hanweir Militia Captain.Types = Creature
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Westvale Cult Leader.Power = 4
+? Bot1.Battlefield.Westvale Cult Leader.Toughness = 4
+? Bot1.Battlefield.Westvale Cult Leader.Colors = White
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Cleric Token.Colors = Black; White
+? Bot1.Battlefield.Westvale Cult Leader.Power = 5
+[T8 Bot2.Upkeep]
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Westvale Cult Leader.Power = 2
