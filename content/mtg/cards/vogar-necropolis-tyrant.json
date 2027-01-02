@@ -1,0 +1,11 @@
+{
+  "name": "Vogar, Necropolis Tyrant",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Zombie Giant",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Menace\nWhenever another creature dies during your turn, put a +1/+1 counter on Vogar.\nWhen Vogar dies, draw a card for each +1/+1 counter on it.",
+  "keywords": [
+    "Menace"
+  ]
+}
