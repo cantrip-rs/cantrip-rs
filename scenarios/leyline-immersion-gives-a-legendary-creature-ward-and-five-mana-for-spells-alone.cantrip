@@ -1,0 +1,85 @@
+# Leyline Immersion (CR 702.5a, 613.1f, 702.21a, 106.6): only a legendary creature can be enchanted. Isamaru then taps for five
+# mana, one of each color. With one Gleemox left it can't pay {2} for Pathway Arrows' equip, an ability, and it casts Serra's Guardian.
+# Bot2's Lightning Bolt meets ward {2}, is not paid for and is countered.
+
+[Bot1 Deck]
+Gleemox x8
+Isamaru, Hound of Konda
+Memnite
+Leyline Immersion
+Serra's Guardian
+Pathway Arrows
+Stone Golem
+Island x20
+
+[Bot2 Deck]
+Island
+Gleemox x3
+Lightning Bolt
+Island x20
+
+[Variant]
+Bot1: hand 14; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Pathway Arrows.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.Leyline Immersion.Cast(Memnite)
+Bot1.Hand.Leyline Immersion.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Isamaru, Hound of Konda.Damage = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Pathway Arrows.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Stone Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Isamaru, Hound of Konda.Activate
+Bot1.Colors(White; Blue; Black; Red; Green)
+? Bot1.Mana = {W} (Spells) {U} (Spells) {B} (Spells) {R} (Spells) {G} (Spells)
+! Bot1.Battlefield.Pathway Arrows.Activate(Stone Golem; Mana: short)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Serra's Guardian.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Serra's Guardian.Power = 5
+Bot2.Graveyard = Lightning Bolt
