@@ -1,0 +1,63 @@
+# On a permanent you control with a time counter (Aven Riftwatcher, vanishing 3) Timebug adds one; once Solemnity stops counters
+# on creatures, putting another is not offered (CR 101.2) and removing still is. On a permanent with none (a Mox) nothing is asked.
+
+[Bot1 Deck]
+Jhoira's Timebug
+Aven Riftwatcher
+Solemnity
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jhoira's Timebug.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Riftwatcher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aven Riftwatcher.Counters.Time = 3
+Bot1.Battlefield.Jhoira's Timebug.Activate(Bot1.Battlefield.Aven Riftwatcher)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put another)
+? Bot1.Battlefield.Aven Riftwatcher.Counters.Time = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Aven Riftwatcher.Counters.Time = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jhoira's Timebug.Activate(Bot1.Battlefield.Aven Riftwatcher)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(Put another)
+Bot1.Modes(Remove a time counter)
+? Bot1.Battlefield.Aven Riftwatcher.Counters.Time = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Jhoira's Timebug.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Counters.Time = (absent)
+Bot1.Battlefield.Jhoira's Timebug.Tapped = True

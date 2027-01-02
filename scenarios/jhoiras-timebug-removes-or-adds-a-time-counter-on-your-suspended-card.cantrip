@@ -1,0 +1,61 @@
+# "Target permanent you control or suspended card you own": Bot2's Memnite and Bot2's suspended Rift Bolt are refused. Timebug
+# removes a time counter from Bot1's suspended Shivan Sand-Mage (3 to 2), later adds one (1 to 2), and may do neither.
+
+[Bot1 Deck]
+Jhoira's Timebug
+Shivan Sand-Mage
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Rift Bolt
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jhoira's Timebug.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shivan Sand-Mage.Suspend
+? Bot1.Exile.Shivan Sand-Mage.Counters.Time = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Rift Bolt.Suspend
+[T3 Bot1.Main1]
+? Bot1.Exile.Shivan Sand-Mage.Counters.Time = 3
+! Bot1.Battlefield.Jhoira's Timebug.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Battlefield.Jhoira's Timebug.Activate(Bot2.Exile.Rift Bolt)
+Bot1.Battlefield.Jhoira's Timebug.Activate(Bot1.Exile.Shivan Sand-Mage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove a time counter)
+? Bot1.Exile.Shivan Sand-Mage.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Exile.Shivan Sand-Mage.Counters.Time = 1
+Bot1.Battlefield.Jhoira's Timebug.Activate(Bot1.Exile.Shivan Sand-Mage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put another)
+? Bot1.Exile.Shivan Sand-Mage.Counters.Time = 2
+[T7 Bot1.Main1]
+? Bot1.Exile.Shivan Sand-Mage.Counters.Time = 1
+Bot1.Battlefield.Jhoira's Timebug.Activate(Bot1.Exile.Shivan Sand-Mage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Leave it)
+
+[Expect]
+Bot1.Exile.Shivan Sand-Mage.Counters.Time = 1
