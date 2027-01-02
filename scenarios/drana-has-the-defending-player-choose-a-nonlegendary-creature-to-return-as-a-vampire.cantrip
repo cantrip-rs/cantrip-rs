@@ -1,0 +1,58 @@
+# Drana attacks and Bot2, the defending player, chooses from Bot1's graveyard: the legendary Isamaru and the Black Lotus
+# aren't choices. Drana leaves the battlefield with the trigger on the stack; the Bears still return with a +1/+1 counter,
+# and stay a Vampire (CR 508.5, 608.2d, its rulings).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Drana, the Last Bloodchief
+One with Nothing
+Grizzly Bears
+Isamaru, Hound of Konda
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Drana, the Last Bloodchief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Drana, the Last Bloodchief > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Drana, the Last Bloodchief)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Isamaru, Hound of Konda)
+! Bot2.Choose(Black Lotus)
+Bot2.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire
+Exile = Drana, the Last Bloodchief

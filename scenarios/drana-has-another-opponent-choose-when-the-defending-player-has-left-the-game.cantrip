@@ -1,0 +1,63 @@
+# Drana attacks Bot2, who loses the game to a Lightning Bolt with the trigger on the stack: another opponent, Bot3, chooses the
+# creature card in their place, and it returns under Bot1's control (CR 800.4g).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Drana, the Last Bloodchief
+One with Nothing
+Grizzly Bears
+Memnite
+Lightning Bolt
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Life]
+Bot2: 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Drana, the Last Bloodchief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Drana, the Last Bloodchief > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 0
+Bot1.Pass
+Bot3.Pass
+Bot3.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire
