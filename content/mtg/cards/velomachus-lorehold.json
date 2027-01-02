@@ -1,0 +1,13 @@
+{
+  "name": "Velomachus Lorehold",
+  "manaCost": "{5}{R}{W}",
+  "type": "Legendary Creature — Elder Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, vigilance, haste\nWhenever Velomachus Lorehold attacks, look at the top seven cards of your library. You may cast an instant or sorcery spell with mana value less than or equal to Velomachus Lorehold's power from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.",
+  "keywords": [
+    "Flying",
+    "Vigilance",
+    "Haste"
+  ]
+}
