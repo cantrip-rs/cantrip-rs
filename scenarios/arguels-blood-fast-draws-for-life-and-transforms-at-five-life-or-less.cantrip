@@ -1,0 +1,78 @@
+# Arguel's Blood Fast: "{1}{B}, Pay 2 life: Draw a card." and "At the beginning of your upkeep, if you have 5 or less
+# life, you may transform". At 7 life nothing triggers; at 5 the transform is declined, then accepted next turn. Temple
+# of Aclazotz taps for {B}, and its sacrifice gains the pumped creature's toughness as it last was (the ruling).
+
+[Life]
+Bot1: 9
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Arguel's Blood Fast
+Memnite
+Giant Growth
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Arguel's Blood Fast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 9
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Arguel's Blood Fast.Activate
+? Bot1.Mana =
+? Bot1.Life = 7
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Arguel's Blood Fast.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 5
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Arguel's Blood Fast.Types = Enchantment
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Temple of Aclazotz.Types = Land
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Temple of Aclazotz.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 9
+[T11 Bot1.Main1]
+Bot1.Battlefield.Temple of Aclazotz.Activate(Ability: {B})
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Life = 9

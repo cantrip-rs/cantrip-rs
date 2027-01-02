@@ -1,0 +1,11 @@
+{
+  "name": "Arguel's Blood Fast",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Enchantment",
+  "oracleText": "{1}{B}, Pay 2 life: Draw a card.\nAt the beginning of your upkeep, if you have 5 or less life, you may transform Arguel's Blood Fast.",
+  "backFace": {
+    "name": "Temple of Aclazotz",
+    "type": "Legendary Land",
+    "oracleText": "(Transforms from Arguel's Blood Fast.)\n{T}: Add {B}.\n{T}, Sacrifice a creature: You gain life equal to the sacrificed creature's toughness."
+  }
+}
