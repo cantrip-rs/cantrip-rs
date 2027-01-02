@@ -1,0 +1,6 @@
+{
+  "name": "Peel from Reality",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature you control and target creature you don't control to their owners' hands."
+}
