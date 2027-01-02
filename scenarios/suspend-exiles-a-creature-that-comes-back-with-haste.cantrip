@@ -1,0 +1,46 @@
+# Suspend: Bot1 exiles Bot2's Centaur Courser with two time counters, and it gains suspend (CR 702.62a). Bot2, its owner, removes
+# one at each of Bot2's upkeeps; after the second Bot2 casts it for free, and it has haste and attacks the same turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Suspend
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Centaur Courser
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Suspend.Cast(Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Centaur Courser.Counters.Time = 2
+? Bot1.Mana =
+[T4 Bot2.Main1]
+? Bot2.Exile.Centaur Courser.Counters.Time = 1
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Centaur Courser > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield.Centaur Courser.Keywords = Haste
