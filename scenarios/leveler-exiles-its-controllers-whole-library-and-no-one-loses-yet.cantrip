@@ -1,0 +1,41 @@
+# Leveler (CR 406.2, 704.5b): entering, it exiles every card of its controller's library and not the opponent's; with the library
+# empty the game goes on until Bot1 has to draw in its next draw step, and loses (the ruling).
+
+[Bot1 Deck]
+Gleemox x5
+Leveler
+Island
+Forest x3
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Leveler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+[T2 Bot2.End]
+? Result = InProgress
+? Exile.Count = 3
+? Bot2.Library.Count = 4
+? Bot1.Battlefield.Leveler.Power = 10
+[T3 Bot1.Upkeep]
+? Result = InProgress
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot2 won
