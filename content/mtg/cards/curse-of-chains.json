@@ -1,0 +1,6 @@
+{
+  "name": "Curse of Chains",
+  "manaCost": "{1}{W/U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nAt the beginning of each upkeep, tap enchanted creature."
+}

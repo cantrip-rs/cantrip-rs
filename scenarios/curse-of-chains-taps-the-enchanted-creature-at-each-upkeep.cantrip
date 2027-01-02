@@ -1,0 +1,40 @@
+# Curse of Chains, cast for {1}{W} (its hybrid {W/U} paid with white), on Bot2's Memnite: it is tapped at every upkeep, Bot2's and
+# Bot1's alike. Bot2's Memnite untaps in Bot2's untap step and is tapped again in the upkeep after it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Curse of Chains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Curse of Chains.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Curse of Chains.Types = Enchantment
