@@ -1,0 +1,38 @@
+# Early Harvest untaps the basic lands the targeted player controls, and nothing else (CR 205.4): Bot1's Forest untaps, its
+# tapped Tundra (no basic supertype) and Mox Emerald don't, and neither does the Island Bot2 taps in response.
+
+[Bot1 Deck]
+Forest
+Tundra
+Mox Emerald
+Early Harvest
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Early Harvest.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Early Harvest
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Tundra.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot2.Battlefield.Island.Tapped = true

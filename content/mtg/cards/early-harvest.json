@@ -1,0 +1,6 @@
+{
+  "name": "Early Harvest",
+  "manaCost": "{1}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Target player untaps all basic lands they control."
+}

@@ -1,0 +1,34 @@
+# Early Harvest's target is any player: cast at Bot2 during Bot1's turn, it untaps the Island Bot2 tapped, and leaves Bot1's
+# Forest tapped.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Early Harvest
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+? Bot2.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Early Harvest.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Battlefield.Island.Tapped = false
