@@ -25,6 +25,16 @@ const PREDEFINED_NAMED: [(&str, &str); 9] = [
 /// The words a type line's card types and supertypes are, which may come between a token's subtypes and "token".
 const TYPE_WORDS: [&str; 9] = ["artifact", "creature", "enchantment", "land", "planeswalker", "battle", "legendary", "snow", "kindred"];
 
+/// The color words a listed token's line may give between its power and toughness and its types, and the colors each says.
+const COLOR_WORDS: [(&str, ColorSet); 6] = [
+    ("white ", ColorSet::of(Color::White)),
+    ("blue ", ColorSet::of(Color::Blue)),
+    ("black ", ColorSet::of(Color::Black)),
+    ("red ", ColorSet::of(Color::Red)),
+    ("green ", ColorSet::of(Color::Green)),
+    ("colorless ", ColorSet::NONE),
+];
+
 /// The keywords whose rules make a token, as the card's text says them, and the token as the rule says it, for a card printed
 /// without reminder text still makes it: the keyword ability job select (CR 702.182a) and the keyword actions
 /// empower Jace (CR 701.71a), amass (CR 701.47a, Orcs and Goblins) and investigate (CR 701.16a).
@@ -109,12 +119,21 @@ fn makes_one_of_a_chosen_type(text: &str) -> bool {
 }
 
 /// Whether `text` lists the token's characteristics apart from the "create ... token" ("Create a red and white creature token with
-/// those characteristics. • 3/1 Human Warrior with trample and haste.", Outlaws' Merriment): the token is named for the types
-/// its line gives (CR 111.4), all of them, after the power and toughness the line gives `def`.
+/// those characteristics. • 3/1 Human Warrior with trample and haste.", Outlaws' Merriment; "• 2/2 white Fox with vigilance.",
+/// Genku, Future Shaper): the token is named for the types its line gives (CR 111.4), all of them, after the power and toughness
+/// the line gives `def` and the color the line may give, which is then `def`'s.
 fn lists_the_characteristics_of(text: &str, def: &CardDef, words: &str) -> bool {
     let (Some(power), Some(toughness)) = (def.power, def.toughness) else { return false };
-    let line = format!("\u{2022} {power}/{toughness} {words} with ");
-    text.contains("creature token with those characteristics") && text.lines().any(|l| l.starts_with(&line))
+    let numbers = format!("\u{2022} {power}/{toughness} ");
+    let types = format!("{words} with ");
+    text.contains("creature token with those characteristics")
+        && text.lines().filter_map(|l| l.strip_prefix(&numbers)).any(|rest| {
+            let color = COLOR_WORDS.iter().find_map(|&(word, colors)| rest.strip_prefix(word).map(|rest| (rest, colors)));
+            match color {
+                Some((rest, colors)) => def.colors == Some(colors) && rest.starts_with(&types),
+                None => rest.starts_with(&types),
+            }
+        })
 }
 
 /// Whether `text` names a token `name`: "a ... token named [name]", or "create [name], a ... token"; or
@@ -187,6 +206,14 @@ fn a_token_listed_by_its_characteristics_is_held_to_its_whole_line() {
     assert!(!lists_the_characteristics_of(text, &WARRIOR, "Human Cleric"));
     assert!(!lists_the_characteristics_of(text, &SMALL, "Human Warrior"));
     assert!(!lists_the_characteristics_of("\u{2022} 3/1 Human Warrior with trample and haste.", &WARRIOR, "Human Warrior"));
+    // The line may give the color itself, and the token is then that color.
+    static WHITE: CardDef = CardDef { colors: Some(ColorSet::of(Color::White)), ..WARRIOR };
+    static RED: CardDef = CardDef { colors: Some(ColorSet::of(Color::Red)), ..WARRIOR };
+    let colored = "Create a creature token with those characteristics.\n\u{2022} 3/1 white Human Warrior with haste.";
+    assert!(lists_the_characteristics_of(colored, &WHITE, "Human Warrior"));
+    assert!(!lists_the_characteristics_of(colored, &WHITE, "Warrior"));
+    assert!(!lists_the_characteristics_of(colored, &WHITE, "Human Cleric"));
+    assert!(!lists_the_characteristics_of(colored, &RED, "Human Warrior"));
 }
 
 #[test]
