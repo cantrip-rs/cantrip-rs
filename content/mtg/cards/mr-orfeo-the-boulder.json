@@ -1,0 +1,8 @@
+{
+  "name": "Mr. Orfeo, the Boulder",
+  "manaCost": "{1}{B}{R}{G}",
+  "type": "Legendary Creature — Rhino Warrior",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever you attack, double target creature's power until end of turn."
+}
