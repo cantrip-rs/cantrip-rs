@@ -1,0 +1,42 @@
+# Indestructibility on a creature (CR 303.4, 702.12b), and its rulings of 2013-07-01: lethal damage from Lightning Bolt stays
+# marked on the enchanted Memnite, which lives; once Disenchant destroys the Aura later that turn, the Memnite is destroyed
+# for the damage still on it (CR 704.5g).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Memnite
+Indestructibility
+Lightning Bolt
+Disenchant
+Island x12
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Indestructibility.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Damage = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Indestructibility)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Memnite; Disenchant; Indestructibility; Lightning Bolt; Black Lotus

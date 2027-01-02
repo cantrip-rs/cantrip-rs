@@ -1,0 +1,32 @@
+# Indestructibility enchants any permanent (CR 303.4): on Bot1's Plains, which Bot2's Stone Rain then does not destroy
+# (CR 702.12b). The Plains stays on the battlefield and Stone Rain goes to the graveyard.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Indestructibility
+Island x12
+[Bot2 Deck]
+Island
+Black Lotus
+Stone Rain
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Indestructibility.Cast(Bot1.Battlefield.Plains)
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Plains)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Indestructibility; Mox Pearl; Plains
+Bot2.Graveyard = Stone Rain; Black Lotus
