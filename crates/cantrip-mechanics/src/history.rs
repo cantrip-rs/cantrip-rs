@@ -851,10 +851,10 @@ pub fn creatures_that_blocked_this_turn(q: &dyn Query, attacker: ObjectId) -> Ve
 /// A creature put onto the battlefield blocking never "blocked" (CR 509.4), but the attacker was blocked by it, as an attacker becomes
 /// blocked by such a creature (CR 509.3d; the ruling of You Cannot Pass! on a creature "currently being blocked"). Sea Troll (blue) and
 /// You Cannot Pass! (legendary) print it.
-pub fn blocked_or_was_blocked_by_this_turn(q: &dyn Query, creature: ObjectId, other: impl Fn(InBlock) -> bool) -> bool {
+pub fn blocked_or_was_blocked_by_this_turn(q: &dyn Query, creature: ObjectId, other: impl Fn(&Chars) -> bool) -> bool {
     q.history().select(EventQuery::kind(EventMask::BLOCKS).object(creature).this_turn()).any(|record| match record.event {
-        Event::Blocks { blocker, attacker_was, .. } if blocker == creature => other(attacker_was),
-        Event::Blocks { attacker, blocker_was, .. } | Event::EnteredBlocking { attacker, blocker_was, .. } if attacker == creature => other(blocker_was),
+        Event::Blocks { blocker, attacker_was, .. } if blocker == creature => other(&attacker_was.chars(q)),
+        Event::Blocks { attacker, blocker_was, .. } | Event::EnteredBlocking { attacker, blocker_was, .. } if attacker == creature => other(&blocker_was.chars(q)),
         _ => false,
     })
 }

@@ -1,0 +1,52 @@
+# Sleight of Mind makes Amphibious Kavu's "blue" "green". Grizzly Bears block it and it gets +3/+3. Mirror Match then puts a green copy of
+# the Kavu onto the battlefield blocking it too: "The ability only triggers once per combat" (the ruling of 2004-10-04; CR 509.3e).
+
+[Bot1 Deck]
+Black Lotus
+Amphibious Kavu
+Sleight of Mind
+Island x21
+
+[Bot2 Deck]
+Black Lotus x3
+Grizzly Bears
+Mirror Match
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Amphibious Kavu.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Amphibious Kavu)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Green)
+Bot1.Attack(Amphibious Kavu > Bot2)
+Bot1.Pass
+Bot2.Block(Grizzly Bears > Amphibious Kavu)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Amphibious Kavu.Power = 5
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mirror Match.Cast
+Bot2.Pass
+Bot1.Pass
+? Combat.Blocks = Grizzly Bears > Amphibious Kavu; Amphibious Kavu > Amphibious Kavu
+? Stack.Count = 0
+? Bot1.Battlefield.Amphibious Kavu.Power = 5
+
+[Expect]
+Turn = 3

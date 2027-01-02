@@ -1,0 +1,56 @@
+# Rashka blocks the black Scathe Zombies and gets +1/+2. General Jarkeld then exchanges the blockers of the Zombies and Walking Corpse, also
+# black: she has been blocking a black creature all along and triggers no second time (CR 509.3e; General Jarkeld's ruling of 2004-10-04).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus x2
+Scathe Zombies
+Walking Corpse
+General Jarkeld
+Plains x20
+
+[Bot2 Deck]
+Black Lotus x2
+Rashka the Slayer
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scathe Zombies.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Corpse.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Rashka the Slayer.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.General Jarkeld.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Scathe Zombies > Bot2; Walking Corpse > Bot2)
+Bot2.Block(Rashka the Slayer > Scathe Zombies; Memnite > Walking Corpse)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.General Jarkeld.Activate
+Bot1.Target(Scathe Zombies; Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+? Combat.Blocks = Rashka the Slayer > Walking Corpse; Memnite > Scathe Zombies
+? Stack.Count = 0
+? Bot2.Battlefield.Rashka the Slayer.Power = 4
+
+[Expect]
+Turn = 5

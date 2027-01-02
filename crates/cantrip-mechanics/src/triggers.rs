@@ -1548,6 +1548,64 @@ pub fn other_creature_in_block_with_this(q: &dyn Query, source: ObjectId, event:
     q.chars(other).is(CardType::Creature).then_some(other)
 }
 
+/// "Whenever [`creature`] blocks one or more [...] creatures" (CR 509.3e), `such` the quality, asked of each as it is blocked (CR
+/// 509.3f): it blocks such a creature, having blocked none since it became a blocking creature. So an effect that gives it another
+/// attacker to block triggers it only for the first such one, and one that removes it from combat and makes it block again triggers it
+/// again (the rulings of Balduvian Warlord, 2006-07-15, and Sorrow's Path, 2009-10-01). Used with `once_per_batch`: blocks made together
+/// are one (CR 603.2c). Rashka the Slayer prints it, and `blocks_or_becomes_blocked_by_one_or_more` is half of it.
+pub fn blocks_one_or_more(q: &dyn Query, creature: ObjectId, event: &Event, such: impl Fn(&Chars) -> bool) -> Option<Fired> {
+    let Event::Blocks { blocker, attacker, declared, .. } = *event else { return None };
+    if blocker != creature {
+        return None;
+    }
+    let blocks = if declared {
+        // Every creature it began to block with this, whatever it blocked before it was removed from combat.
+        q.creatures_blocked_by(creature).into_iter().any(|a| is_such_a_creature(&q.chars(a), &such))
+    } else {
+        is_such_a_creature(&q.chars(attacker), &such) && {
+            let combat = crate::history::this_combat(q);
+            let began = combat.iter().rposition(|r| matches!(r.event, Event::Blocks { blocker: b, declared: true, .. } if b == creature));
+            !combat[began.unwrap_or(0)..].iter().any(|r| match r.event {
+                Event::Blocks { blocker: b, attacker_was, .. } => b == creature && is_such_a_creature(&attacker_was.chars(q), &such),
+                _ => false,
+            })
+        }
+    };
+    if blocks { Fired::about(Target::Object(creature)) } else { None }
+}
+
+/// "Whenever [`creature`] blocks or becomes blocked by one or more [...] creatures" (CR 509.3e), `such` the quality, a word of it read
+/// through the source's text (CR 612): `blocks_one_or_more`, or it becomes blocked by such a creature, declared as a blocker, made to
+/// block it or put onto the battlefield blocking it (CR 509.3d), when none has blocked it since it became a blocked creature. One
+/// that blocks it after others without the quality triggers it (CR 509.3e, 509.3f); one more, or one that comes once the first has gone,
+/// does not (Amphibious Kavu's ruling, 2004-10-04: once per combat). An attacker that an effect made unblocked and that is blocked again
+/// becomes blocked anew (CR 509.3c). About the creature itself. Used with `when_asked(EventMask::BLOCKS, ..)` and `once_per_batch`
+/// (CR 603.2c). Serra Inquisitors, Amphibious Kavu, Dwarven Soldier and Godsend (the equipped creature, any creature) print it.
+pub fn blocks_or_becomes_blocked_by_one_or_more(q: &dyn Query, creature: ObjectId, event: &Event, such: impl Fn(&Chars) -> bool) -> Option<Fired> {
+    let becomes_blocked = match *event {
+        // Every creature blocking it began to with this, however many have blocked it before it became unblocked.
+        Event::BecameBlocked { attacker } => attacker == creature && q.creatures_blocking(creature).into_iter().any(|b| is_such_a_creature(&q.chars(b), &such)),
+        _ => {
+            event.becomes_blocked_by().is_some_and(|(blocker, attacker)| attacker == creature && is_such_a_creature(&q.chars(blocker), &such)) && {
+                let combat = crate::history::this_combat(q);
+                // The block that made it a blocked creature is the record just before `BecameBlocked`.
+                let began = combat.iter().rposition(|r| r.event == Event::BecameBlocked { attacker: creature });
+                !combat[began.map_or(0, |at| at.saturating_sub(1))..].iter().any(|r| match r.event {
+                    Event::Blocks { attacker, blocker_was, .. } | Event::EnteredBlocking { attacker, blocker_was, .. } => {
+                        attacker == creature && is_such_a_creature(&blocker_was.chars(q), &such)
+                    }
+                    _ => false,
+                })
+            }
+        }
+    };
+    if becomes_blocked { Fired::about(Target::Object(creature)) } else { blocks_one_or_more(q, creature, event, such) }
+}
+
+fn is_such_a_creature(chars: &Chars, such: &impl Fn(&Chars) -> bool) -> bool {
+    chars.is(CardType::Creature) && such(chars)
+}
+
 /// "Whenever this creature blocks or becomes blocked by a non-Wall creature" (CR 509.1, 509.3b, 603.2) as a `when_asked`
 /// condition with `EventMask::BLOCKS`: `other_creature_in_block_with_this` when that creature is not a Wall, the type read
 /// through the words of the source's text (CR 612), about it. Cockatrice and Thicket Basilisk print it.

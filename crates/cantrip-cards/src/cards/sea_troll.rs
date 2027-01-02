@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// read through this card's text (CR 612.2).
 fn blocked_or_was_blocked_by_a_blue_creature_this_turn(q: &dyn Query, asker: &Asker) -> bool {
     let blue = q.words(asker.source).color(Color::Blue);
-    history::blocked_or_was_blocked_by_this_turn(q, asker.source, |other| other.colors().has(blue))
+    history::blocked_or_was_blocked_by_this_turn(q, asker.source, |other| other.colors.has(blue))
 }
 
 pub static CARD: CardDef = CardDef {

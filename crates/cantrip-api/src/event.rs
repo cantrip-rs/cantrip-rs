@@ -66,26 +66,33 @@ impl DamageKind {
     }
 }
 
-/// What a creature was as a block was made (CR 509.1g, 509.4): its colors, and whether it was legendary. What the texts that look back at
-/// a block ask of the other creature in it (Sea Troll, You Cannot Pass!), in one byte: a quality another text asks joins it here.
+/// What a creature was as a block was made (CR 509.1g, 509.4), by the last-known row that keeps it (`GameState::last_known`), as an
+/// attack's `known` does for the attacker. What the texts that look back at a block ask of a creature in it (Sea Troll, You Cannot Pass!,
+/// Dwarven Soldier).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct InBlock(u8);
+pub struct InBlock(pub u32);
 
 impl InBlock {
-    pub const fn new(colors: ColorSet, legendary: bool) -> Self {
-        Self(colors.0 | ((legendary as u8) << 5))
+    /// Its characteristics as the block was made (CR 509.3f), whatever it has become and wherever it has gone since. The rest - its
+    /// card - is this object's.
+    pub fn chars(self, q: &dyn crate::Query) -> crate::Chars {
+        let row = self.row(q);
+        q.chars(row.id).as_known(row)
     }
 
-    pub fn of(chars: &crate::Chars) -> Self {
-        Self::new(chars.colors, chars.supertypes.legendary)
+    /// The creatures that were blocking it just before the block was made, without those that began to block it with this one:
+    /// whether the block made them "two or more" (CR 509.3e).
+    pub fn blockers_before(self, q: &dyn crate::Query) -> &[ObjectId] {
+        q.state().members(self.row(q).blocking_creatures)
     }
 
-    pub const fn colors(self) -> ColorSet {
-        ColorSet(self.0 & 0b1_1111)
+    /// The creatures it was blocking just before the block was made, without those it began to block with this one.
+    pub fn blocking_before(self, q: &dyn crate::Query) -> &[ObjectId] {
+        q.state().members(self.row(q).blocked_creatures)
     }
 
-    pub const fn legendary(self) -> bool {
-        self.0 & (1 << 5) != 0
+    fn row(self, q: &dyn crate::Query) -> &cantrip_state::LastKnown {
+        &q.state().last_known[self.0 as usize]
     }
 }
 
@@ -546,9 +553,9 @@ pub enum Event {
     /// A creature entered the battlefield blocking this attacker (CR 509.4): one event for each attacker it blocks, as the
     /// members of a band it blocks too (CR 702.22h). "Such creatures are 'blocking' but, for the purposes of trigger events
     /// and effects, they never 'blocked'", so nothing about a creature blocking reads it; "becomes blocked by a creature"
-    /// (CR 509.3d) reads it with `Blocks`, through `Event::becomes_blocked_by`. `blocker_was` is what the blocker was as the attacker
-    /// became blocked by it; what the attacker was is asked only of a creature that "blocked" it, which this one never did.
-    EnteredBlocking { blocker: ObjectId, attacker: ObjectId, blocker_was: InBlock },
+    /// (CR 509.3d) reads it with `Blocks`, through `Event::becomes_blocked_by`. `blocker_was` and
+    /// `attacker_was` are what each was as the attacker became blocked by it.
+    EnteredBlocking { blocker: ObjectId, attacker: ObjectId, blocker_was: InBlock, attacker_was: InBlock },
     /// An unblocked attacking creature became blocked (CR 509.3c): once for the creature, however many blockers
     /// were declared, or when an effect makes it blocked. Further blockers do not repeat the transition.
     BecameBlocked { attacker: ObjectId },

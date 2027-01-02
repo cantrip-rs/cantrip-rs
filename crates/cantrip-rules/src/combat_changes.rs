@@ -43,7 +43,8 @@ pub(crate) fn enter_blocking(cx: &mut Cx, entered: &[(ObjectId, Option<ObjectId>
         blockers.push(blocker);
         for attacker in group {
             blocks.push(Block { blocker, attacker, first_strike: false });
-            events.push(Event::EnteredBlocking { blocker, attacker, blocker_was: InBlock::of(&chars) });
+            let (blocker_was, attacker_was) = (in_block(cx, blocker), in_block(cx, attacker));
+            events.push(Event::EnteredBlocking { blocker, attacker, blocker_was, attacker_was });
             let a = attackers.iter_mut().find(|a| a.id == attacker).unwrap();
             if !a.blocked {
                 a.blocked = true;
@@ -56,9 +57,18 @@ pub(crate) fn enter_blocking(cx: &mut Cx, entered: &[(ObjectId, Option<ObjectId>
     if blockers != cx.s().blockers { cx.st().set_blockers(blockers); }
 }
 
+/// `creature` as it is now, kept for the event of a block it is in (`InBlock`). Asked before the new blocks are set
+/// (`GameState::set_blocks`), so the row's blocks are those there were before them (CR 509.3e).
+fn in_block(cx: &mut Cx, creature: ObjectId) -> InBlock {
+    let chars = cx.chars(creature);
+    let row = ops::last_known_from(cx, creature, &chars);
+    InBlock(cx.st().last_known_push(row))
+}
+
 /// The event of `blocker` blocking `attacker` (CR 509.1g), with what each is as it is made.
-pub(crate) fn block_event(cx: &Cx, blocker: ObjectId, attacker: ObjectId, declared: bool) -> Event {
-    Event::Blocks { blocker, attacker, declared, blocker_was: InBlock::of(&cx.chars(blocker)), attacker_was: InBlock::of(&cx.chars(attacker)) }
+pub(crate) fn block_event(cx: &mut Cx, blocker: ObjectId, attacker: ObjectId, declared: bool) -> Event {
+    let (blocker_was, attacker_was) = (in_block(cx, blocker), in_block(cx, attacker));
+    Event::Blocks { blocker, attacker, declared, blocker_was, attacker_was }
 }
 
 pub(crate) fn change_blocks(cx: &mut Cx, removed: &[ObjectId], ending: &[(ObjectId, ObjectId)], starting: &[(ObjectId, ObjectId)]) {

@@ -2,13 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever this creature blocks or becomes blocked by one or more blue and/or black creatures" (CR 509.3b, 603.2c): asked of each
-/// block, and the ability is `once_per_batch`, so blocks declared together trigger it once.
+/// "Whenever this creature blocks or becomes blocked by one or more blue and/or black creatures" (CR 509.3e).
 fn blocks_or_becomes_blocked_by_blue_or_black(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let other = triggers::other_creature_in_block_with_this(q, asker.source, event)?;
-    let colors = q.chars(other).colors;
     let words = q.words(asker.source);
-    if colors.has(words.color(Color::Blue)) || colors.has(words.color(Color::Black)) { Fired::PLAIN } else { None }
+    let (blue, black) = (words.color(Color::Blue), words.color(Color::Black));
+    triggers::blocks_or_becomes_blocked_by_one_or_more(q, asker.source, event, |other| other.colors.has(blue) || other.colors.has(black))
 }
 
 pub static CARD: CardDef = CardDef {

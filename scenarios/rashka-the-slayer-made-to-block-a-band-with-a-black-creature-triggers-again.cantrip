@@ -1,0 +1,58 @@
+# Rashka blocks the black Walking Corpse and gets +1/+2. False Orders removes her from combat and has her block Benalish Hero, a white creature,
+# and so the black Scathe Zombies in its band too (CR 702.22h). She wasn't a blocking creature, so she blocks a black creature anew and
+# triggers again (CR 509.3a, 509.3e), though the black one isn't the one she was told to block.
+
+[Bot1 Deck]
+Black Lotus x2
+Walking Corpse
+Scathe Zombies
+Benalish Hero
+Mox Ruby
+Mox Pearl
+False Orders
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus x2
+Rashka the Slayer
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scathe Zombies.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Benalish Hero.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Rashka the Slayer.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Walking Corpse > Bot2; Benalish Hero > Bot2; Scathe Zombies > Bot2)
+Bot1.Choose(Scathe Zombies)
+Bot2.Block(Rashka the Slayer > Walking Corpse)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Rashka the Slayer.Power = 4
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.False Orders.Cast(Rashka the Slayer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Benalish Hero)
+? Combat.Blocks = Rashka the Slayer > Benalish Hero; Rashka the Slayer > Scathe Zombies
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Rashka the Slayer.Power = 5
+
+[Expect]
+Turn = 3

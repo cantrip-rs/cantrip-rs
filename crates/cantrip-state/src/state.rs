@@ -1783,7 +1783,8 @@ impl GameState {
 
     /// Keeps last-known information (CR 608.2h): an object's as it ceases to be that object, or a spell's as it becomes
     /// cast (`StackItem::cast_known`); or an object as an event saw it, for the history (an attacker as it was declared,
-    /// `Event::Attacks::known`; a creature as it crewed, `Event::Crewed::known`; a permanent as it entered, `Event::Entered::known`). The row it is kept in.
+    /// `Event::Attacks::known`; a creature as it crewed, `Event::Crewed::known`; each creature in a
+    /// block as it was made, `InBlock`; a permanent as it entered, `Event::Entered::known`). The row it is kept in.
     pub fn last_known_push(&mut self, row: LastKnown) -> u32 {
         self.last_known.push(row);
         self.log(Undo::LastKnownPushed);

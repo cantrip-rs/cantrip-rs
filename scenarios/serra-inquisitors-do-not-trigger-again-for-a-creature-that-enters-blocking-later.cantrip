@@ -1,0 +1,50 @@
+# Sleight of Mind makes Serra Inquisitors's "black" "white". Brimaz, King of Oreskos blocks them, which triggers them once, and his own
+# trigger, resolving first, puts a white Cat Soldier onto the battlefield blocking them too. They were already blocked by a white creature:
+# their ability triggers only once (CR 509.3e; Amphibious Kavu's ruling, 2004-10-04), for +2/+0.
+
+[Bot1 Deck]
+Black Lotus x2
+Serra Inquisitors
+Sleight of Mind
+Island x21
+
+[Bot2 Deck]
+Black Lotus
+Brimaz, King of Oreskos
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serra Inquisitors.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Brimaz, King of Oreskos.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Serra Inquisitors)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(White)
+Bot1.Attack(Serra Inquisitors > Bot2)
+Bot1.Pass
+Bot2.Block(Brimaz, King of Oreskos > Serra Inquisitors)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Combat.Blocks = Brimaz, King of Oreskos > Serra Inquisitors; Cat Soldier Token > Serra Inquisitors
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Serra Inquisitors.Power = 5
+
+[Expect]
+Turn = 3

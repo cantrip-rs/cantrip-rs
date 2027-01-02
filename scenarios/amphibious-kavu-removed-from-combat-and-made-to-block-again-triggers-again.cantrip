@@ -1,0 +1,48 @@
+# Amphibious Kavu blocks Walking Corpse, a black creature, and gets +3/+3. False Orders removes it from combat and has it block the Corpse
+# again: it wasn't a blocking creature then, so it blocks anew and triggers a second time (CR 509.3a; Balduvian Warlord's ruling of
+# 2006-07-15 and Sorrow's Path's of 2009-10-01).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Swamp
+Walking Corpse
+False Orders
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Amphibious Kavu
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Walking Corpse.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Amphibious Kavu.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Walking Corpse > Bot2)
+Bot2.Block(Amphibious Kavu > Walking Corpse)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Amphibious Kavu.Power = 5
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.False Orders.Cast(Amphibious Kavu)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Walking Corpse)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Amphibious Kavu.Power = 8
+
+[Expect]
+Turn = 3

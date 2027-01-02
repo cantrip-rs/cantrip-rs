@@ -1,23 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{attach, choose, history, select, statics};
+use cantrip_mechanics::{attach, choose, select, statics, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever equipped creature blocks or becomes blocked by one or more creatures" (CR 509.3a, 509.3c, 509.3e), once however many
-/// there are and only once each combat (Godsend's 2014-04-26 ruling; Amphibious Kavu's of 2004-10-04 for the same words): as it
-/// becomes a blocker; as it becomes blocked with a creature blocking it; and, if an effect had made it blocked with none, as the
-/// first creature blocks it. One more creature blocking it later doesn't trigger it. Asked with the history as it was just before
-/// the event.
+/// "Whenever equipped creature blocks or becomes blocked by one or more creatures" (CR 509.3e), once however many there are (the
+/// 2014-04-26 ruling).
 fn equipped_creature_blocks_or_becomes_blocked_by_creatures(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let equipped = q.attached_to(asker.source)?;
-    let triggers = match *event {
-        Event::Blocks { blocker, declared: true, .. } if blocker == equipped => true,
-        Event::BecameBlocked { attacker } if attacker == equipped => !q.creatures_blocking(equipped).is_empty(),
-        _ => {
-            event.becomes_blocked_by().is_some_and(|(_, attacker)| attacker == equipped)
-                && !history::this_combat(q).iter().any(|r| r.event.becomes_blocked_by().is_some_and(|(_, attacker)| attacker == equipped))
-        }
-    };
-    if triggers { Fired::about(Target::Object(equipped)) } else { None }
+    triggers::blocks_or_becomes_blocked_by_one_or_more(q, q.attached_to(asker.source)?, event, |_| true)
 }
 
 /// "Those creatures" (CR 608.2k): the ones it blocks or that block it as the ability triggers; one that blocks it later is none of them.
@@ -42,7 +30,7 @@ fn exile_one_of_those_creatures(g: &mut dyn Game, item: &StackItem) -> Result<()
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask(EventMask::BLOCKS.0 | EventMask::BECAME_BLOCKED.0), equipped_creature_blocks_or_becomes_blocked_by_creatures),
+            when_asked(EventMask::BLOCKS, equipped_creature_blocks_or_becomes_blocked_by_creatures),
             exile_one_of_those_creatures,
             "Whenever equipped creature blocks or becomes blocked by one or more creatures, you may exile one of those creatures.",
         )
