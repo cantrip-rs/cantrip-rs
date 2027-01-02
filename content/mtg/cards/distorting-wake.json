@@ -1,0 +1,6 @@
+{
+  "name": "Distorting Wake",
+  "manaCost": "{X}{U}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return X target nonland permanents to their owners' hands."
+}
