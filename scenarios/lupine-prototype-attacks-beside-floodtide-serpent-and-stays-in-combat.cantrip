@@ -1,0 +1,55 @@
+# Lupine Prototype, both rulings of 2016-07-13: Bot1's hand is empty as attackers are declared, so Prototype may attack beside
+# Floodtide Serpent, whose cost then returns Seal of Fire to the hand (CR 508.1c, 508.1h). No hand is empty any more, and
+# Prototype stays in combat.
+
+[Variant]
+Bot1: hand 7; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Floodtide Serpent
+Lupine Prototype
+Seal of Fire
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Floodtide Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Seal of Fire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lupine Prototype.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 0
+Bot1.Attack(Floodtide Serpent > Bot2; Lupine Prototype > Bot2)
+Bot1.Choose(Seal of Fire)
+? Bot1.Hand = Seal of Fire
+? Bot2.Hand.Count = 4
+? Combat.Attackers = Floodtide Serpent > Bot2; Lupine Prototype > Bot2
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11

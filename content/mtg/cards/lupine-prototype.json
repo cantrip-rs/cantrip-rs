@@ -1,0 +1,8 @@
+{
+  "name": "Lupine Prototype",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Wolf Construct",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "This creature can't attack or block unless a player has no cards in hand."
+}
