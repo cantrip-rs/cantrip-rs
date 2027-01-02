@@ -119,6 +119,9 @@ fn the_default_name_is_the_suggestion_or_the_first_allowed() {
     let table = table();
     assert_eq!(default_name(table, NameKind::ANY, Some(table.id_of(&CREATURE))), Some(table.id_of(&CREATURE)));
     assert_eq!(default_name(table, NameKind::ANY, None), Some(table.id_of(&CREATURE)), "Grizzly Bears is first of all");
+    let land = Some(table.id_of(&NONBASIC_LAND));
+    assert_eq!(default_name(table, NameKind::NONLAND, land), Some(table.id_of(&CREATURE)), "a suggestion the question refuses is passed over");
+    assert_eq!(default_name(table, NameKind::LAND, land), land);
     assert_eq!(default_name(table, NameKind::LAND, None), Some(table.id_of(&NONBASIC_LAND)), "Hallowed Fountain is the first land");
     assert_eq!(default_name(table, NameKind::NONLAND, None), Some(table.id_of(&CREATURE)));
     let artifact = NameKind { types: TypeSet::of(&[CardType::Artifact]), ..NameKind::ANY };

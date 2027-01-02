@@ -111,10 +111,12 @@ pub fn nameable(cards: &CardTable, kind: NameKind) -> impl Iterator<Item = CardI
 }
 
 /// The name a player with none of their own in mind takes for a question asking for a `kind` of card name: its
-/// `suggestion`, or else the first name `kind` allows, alphabetically. A name must be chosen (CR 201.3), so this is what an
-/// unscripted player, a bot or a host with nothing to suggest answers. `None` only if no card's name is of `kind`.
+/// `suggestion`, or else the first name `kind` allows, alphabetically. A suggestion `kind` refuses is passed over: a card may suggest
+/// the name of a creature that isn't a creature card (an animated Room equipped with Psychic Paper, which asks for a creature card
+/// name; CR 201.4a). A name must be chosen (CR 201.4), so this is what an unscripted player, a bot or a host with nothing to
+/// suggest answers. `None` only if no card's name is of `kind`.
 pub fn default_name(cards: &CardTable, kind: NameKind, suggestion: Option<CardId>) -> Option<CardId> {
-    suggestion.or_else(|| nameable(cards, kind).min_by(|&a, &b| cards.get(a).name.cmp(cards.get(b).name)))
+    suggestion.filter(|&c| name_problem(cards, kind, c).is_none()).or_else(|| nameable(cards, kind).min_by(|&a, &b| cards.get(a).name.cmp(cards.get(b).name)))
 }
 
 /// `f` of `game` as a question's rule reads it: its source's text through the words that text had where the core asked
