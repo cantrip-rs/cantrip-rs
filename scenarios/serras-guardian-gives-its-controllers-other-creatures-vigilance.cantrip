@@ -1,0 +1,63 @@
+# Serra's Guardian (CR 613.1f, 702.20b): it has flying and vigilance itself, its controller's other Memnite has vigilance and
+# attacks without tapping, the opponent's has none. Murdered during that combat, the Memnite loses vigilance and does not become
+# tapped (the ruling).
+
+[Bot1 Deck]
+Gleemox x6
+Serra's Guardian
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Gleemox x3
+Memnite
+Murder
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 20
+Bot2: hand 7; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Serra's Guardian.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Serra's Guardian.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Serra's Guardian)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Life = 19
