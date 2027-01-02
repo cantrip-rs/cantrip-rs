@@ -1,0 +1,6 @@
+{
+  "name": "Epic Struggle",
+  "manaCost": "{2}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, if you control twenty or more creatures, you win the game."
+}
