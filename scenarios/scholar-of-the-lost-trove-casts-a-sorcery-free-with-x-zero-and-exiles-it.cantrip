@@ -1,0 +1,52 @@
+# Scholar of the Lost Trove: "Flying. When this creature enters, you may cast target instant, sorcery, or artifact card from your
+# graveyard without paying its mana cost. If an instant or sorcery spell cast this way would be put into your graveyard, exile it
+# instead." Refused: Bot2's Shock. Fireball is cast with X 0 (ruling) and exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Fireball
+Scholar of the Lost Trove
+Island
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireball.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Scholar of the Lost Trove.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Shock)
+Bot1.Target(Fireball)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Fireball
+Bot1.Battlefield.Scholar of the Lost Trove.Keywords = Flying
