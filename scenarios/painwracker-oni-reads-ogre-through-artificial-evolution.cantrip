@@ -1,0 +1,45 @@
+# Painwracker Oni: Artificial Evolution changes "Ogre" to "Wolf" on it (CR 612.2): with a Young Wolf nothing is sacrificed.
+
+[Bot1 Deck]
+Gleemox x8
+Painwracker Oni
+Young Wolf
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 11; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Young Wolf.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Painwracker Oni.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Painwracker Oni)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ogre)
+Bot1.Modes(Wolf)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Young Wolf.Power = 1
+Bot1.Battlefield.Painwracker Oni.Power = 5

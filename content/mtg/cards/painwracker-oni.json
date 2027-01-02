@@ -1,0 +1,11 @@
+{
+  "name": "Painwracker Oni",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Demon Spirit",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nAt the beginning of your upkeep, sacrifice a creature if you don't control an Ogre.",
+  "keywords": [
+    "Fear"
+  ]
+}
