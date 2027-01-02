@@ -1,0 +1,6 @@
+{
+  "name": "Reap the Past",
+  "manaCost": "{X}{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "Return X cards at random from your graveyard to your hand. Exile Reap the Past."
+}

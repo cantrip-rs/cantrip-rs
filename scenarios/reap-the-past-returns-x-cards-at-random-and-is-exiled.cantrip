@@ -1,0 +1,45 @@
+# Reap the Past with X = 2 returns two of the three cards in its caster's graveyard (three spent Black Lotuses) at random and
+# then exiles itself; the other player's graveyard is left alone (CR 107.3, 701.13a).
+
+[Bot1 Deck]
+Reap the Past
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Reap the Past.Cast(X: 2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Black Lotus; Black Lotus; Island; Island
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard = Black Lotus
+Exile = Reap the Past
