@@ -1,0 +1,52 @@
+# Mesmerizing Dose destroyed with its trigger on the stack: the creature it last enchanted is tapped (CR 608.2h) and it still
+# proliferates; with no Aura left, that creature untaps in its next untap step.
+
+[Bot1 Deck]
+Mesmerizing Dose
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Servant of the Scale
+Disenchant
+Forest
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Servant of the Scale.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mesmerizing Dose.Cast(Bot2.Battlefield.Servant of the Scale)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Mesmerizing Dose)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Servant of the Scale)
+? Bot2.Battlefield.Servant of the Scale.Tapped = true
+? Bot2.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Servant of the Scale.Tapped = false
+Bot1.Battlefield.Mesmerizing Dose = (absent)

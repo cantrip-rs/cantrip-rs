@@ -1,0 +1,37 @@
+# Mesmerizing Dose: taps the enchanted Servant of the Scale, proliferates its +1/+1 counter, and it doesn't untap in its
+# controller's untap step (CR 502.3, 701.34a).
+
+[Bot1 Deck]
+Mesmerizing Dose
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Servant of the Scale
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Servant of the Scale.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mesmerizing Dose.Cast(Bot2.Battlefield.Servant of the Scale)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Servant of the Scale)
+? Bot2.Battlefield.Servant of the Scale.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Servant of the Scale.Tapped = true
+Bot2.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 2
