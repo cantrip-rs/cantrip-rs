@@ -1,0 +1,38 @@
+# "You may look": declined, the library is as it was and nothing enters, though a Bear lies on top.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Call to the Kindred
+Island
+Island
+Island
+Runeclaw Bear
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Call to the Kindred.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Runeclaw Bear
+Bot1.Battlefield = Call to the Kindred; Grizzly Bears

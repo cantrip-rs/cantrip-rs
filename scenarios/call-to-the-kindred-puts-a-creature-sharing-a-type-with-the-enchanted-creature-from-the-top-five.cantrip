@@ -1,0 +1,45 @@
+# Call to the Kindred on Bot1's Grizzly Bears: at Bot1's upkeep Bot1 looks at five; of them only Runeclaw Bear shares a creature
+# type (Bear) - Trained Armodon is an Elephant. It enters, the other four go to the bottom in the order Bot1 chooses.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Call to the Kindred
+Island
+Island
+Island
+Trained Armodon
+Runeclaw Bear
+Forest
+Mountain
+Swamp
+Island x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Call to the Kindred.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Trained Armodon)
+Bot1.Choose(Runeclaw Bear)
+Bot1.Arrange(Swamp; Trained Armodon; Mountain; Forest)
+
+[Expect]
+Bot1.Battlefield.Runeclaw Bear.Power = 2
+Bot1.Library = Island; Island; Swamp; Trained Armodon; Mountain; Forest
