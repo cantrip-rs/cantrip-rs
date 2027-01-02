@@ -1,0 +1,85 @@
+# Blightbeetle stops +1/+1 counters on creatures its controller's opponents control: Bot2's Battlegrowth puts none on Bot2's
+# Memnite, and Bot2's Arcbound Worker enters without its modular counter and dies (the ruling). Bot1's creatures get them, and
+# the counter already on Bot2's Memnite stays (the ruling). Only +1/+1 counters are stopped, and only on creatures: Bot1's
+# Tranquilize puts stun counters on that Memnite, and Bot2's Earthen Arms puts two on its Mox Pearl. Protection from green: Bot2's Battlegrowth can't target it.
+
+[Bot1 Deck]
+Blightbeetle
+Mox Jet
+Mox Emerald
+Memnite
+Battlegrowth
+Tranquilize
+Island x30
+
+[Bot2 Deck]
+Mox Emerald
+Memnite
+Battlegrowth
+Battlegrowth
+Arcbound Worker
+Mox Pearl
+Earthen Arms
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Battlegrowth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blightbeetle.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+! Bot2.Hand.Battlegrowth.Cast(Bot1.Battlefield.Blightbeetle)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Arcbound Worker = (absent)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Battlegrowth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tranquilize.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.Stun = 3
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Earthen Arms.Cast(Bot2.Battlefield.Mox Pearl)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Mox Pearl.Counters.PlusOnePlusOne = 2
+Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Blightbeetle.Power = 1
