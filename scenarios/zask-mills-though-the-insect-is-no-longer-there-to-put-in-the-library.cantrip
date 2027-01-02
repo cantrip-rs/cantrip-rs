@@ -1,0 +1,63 @@
+# "Put it on the bottom of its owner's library, then mill two cards" (CR 608.2c, 609.3): Tormod's Crypt exiles the dead Timebug in
+# response, so there is nothing to put in the library, and Bot1 mills two all the same. One land a turn is all Zask's permission
+# lets Bot1 play, and only in a main phase (the ruling 2022-12-02).
+
+[Bot1 Deck]
+Zask, Skittering Swarmlord
+Jhoira's Timebug
+Tormod's Crypt
+Shock
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Forest x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zask, Skittering Swarmlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jhoira's Timebug.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Jhoira's Timebug)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Jhoira's Timebug.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Forest; Forest
+[T5 Bot1.BeginCombat]
+! Bot1.Graveyard.Forest.Play
+[T5 Bot1.Main2]
+Bot1.Graveyard.Forest.Play
+! Bot1.Graveyard.Forest.Play
+
+[Expect]
+Bot1.Graveyard = Forest
+Bot1.Battlefield.Forest.Tapped = False

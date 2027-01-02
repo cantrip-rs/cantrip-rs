@@ -1,0 +1,88 @@
+# Another Insect you control dies: its card goes to the bottom of the library and you mill two (the Forest and the second Timebug).
+# You may then play the land and cast the Insect from your graveyard (the Shock there is not offered). {1}{B/G} gives a target
+# Insect +1/+0 and deathtouch - Bot2's Insect too, paid with {B}; a non-Insect is refused. Bot2's Insect dying triggers nothing.
+
+[Bot1 Deck]
+Zask, Skittering Swarmlord
+Jhoira's Timebug
+Shock
+Shock
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Jhoira's Timebug
+Forest x2
+Island x20
+
+[Bot2 Deck]
+Jhoira's Timebug
+Memnite
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zask, Skittering Swarmlord.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jhoira's Timebug.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jhoira's Timebug.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Jhoira's Timebug)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Forest; Jhoira's Timebug; Shock; Black Lotus
+Bot1.Graveyard.Forest.Play
+! Bot1.Graveyard.Shock.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Jhoira's Timebug.Cast(Ability: You may play lands)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jhoira's Timebug.Power = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Zask, Skittering Swarmlord.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Zask, Skittering Swarmlord.Activate(Bot2.Battlefield.Jhoira's Timebug)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Jhoira's Timebug.Power = 2
+? Bot2.Battlefield.Jhoira's Timebug.Toughness = 2
+? Bot2.Battlefield.Jhoira's Timebug.Keywords = Deathtouch
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Jhoira's Timebug.Keywords = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Jhoira's Timebug)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Jhoira's Timebug; Black Lotus
+Bot1.Battlefield.Forest.Tapped = False
+Bot1.Battlefield.Jhoira's Timebug.Power = 1

@@ -1,0 +1,78 @@
+# Artificial Evolution turns every "Insect" of Zask into "Goblin" (CR 612.2): Bot1's dying Raging Goblin goes to the bottom of the
+# library and Bot1 mills two; a Goblin may be cast from the graveyard; and {1}{B/G} targets Bot2's Goblin, no longer its Timebug.
+
+[Bot1 Deck]
+Zask, Skittering Swarmlord
+Artificial Evolution
+Raging Goblin
+Shock
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Island
+Raging Goblin
+Forest
+Island x20
+
+[Bot2 Deck]
+Jhoira's Timebug
+Raging Goblin
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Zask, Skittering Swarmlord.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Jhoira's Timebug.Cast
+Bot2.Pass
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Zask, Skittering Swarmlord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Insect)
+Bot1.Modes(Goblin)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Forest; Raging Goblin; Shock; Artificial Evolution; Black Lotus; Black Lotus
+Bot1.Graveyard.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Raging Goblin.Cast(Ability: You may play lands)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Zask, Skittering Swarmlord.Activate(Bot2.Battlefield.Jhoira's Timebug)
+Bot1.Battlefield.Zask, Skittering Swarmlord.Activate(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Raging Goblin.Power = 2
+Bot2.Battlefield.Raging Goblin.Keywords = Deathtouch; Haste
+Bot1.Battlefield.Raging Goblin.Power = 1
