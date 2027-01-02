@@ -1,0 +1,11 @@
+{
+  "name": "Rashel, Fist of Torm",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Double strike\nAuras you control have exalted. (Whenever a creature you control attacks alone, it gets +1/+1 until end of turn for each instance of exalted among permanents you control.)",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

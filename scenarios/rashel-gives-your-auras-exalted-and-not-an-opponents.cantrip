@@ -1,0 +1,67 @@
+# Bot1 has two Auras: Holy Strength on Rashel and Pacifism on Bot2's Memnite. Both have exalted, so Rashel attacking alone gets
+# +1/+1 twice: 5/8. Bot2's Holy Strength gives no exalted. Double strike deals 5 twice.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rashel, Fist of Torm
+Holy Strength
+Pacifism
+Mox Pearl
+Plains x8
+[Bot2 Deck]
+Black Lotus
+Memnite
+Holy Strength
+Memnite
+Plains x12
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Holy Strength.Cast(Memnite#1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rashel, Fist of Torm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Rashel, Fist of Torm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Pacifism.Cast(Memnite#2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Rashel, Fist of Torm > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rashel, Fist of Torm.Power = 5
+? Bot1.Battlefield.Rashel, Fist of Torm.Toughness = 8
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
