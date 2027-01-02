@@ -1,0 +1,69 @@
+# Back for More: the Craw Wurm returns, then a reflexive trigger has it fight a creature its caster doesn't control (CR 603.12,
+# 701.14), chosen only then (the 2024-04-12 ruling).
+
+[Bot1 Deck]
+Back for More
+Wild Mongrel
+Craw Wurm
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Memnite
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wild Mongrel.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wild Mongrel.Activate
+Bot1.Choose(Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Back for More.Cast(Bot1.Graveyard.Craw Wurm)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Craw Wurm.Damage = 0
+! Bot1.Target(Bot1.Battlefield.Wild Mongrel)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant = (absent)
+Bot1.Battlefield.Craw Wurm.Damage = 3
+Bot2.Battlefield.Memnite.Damage = 0

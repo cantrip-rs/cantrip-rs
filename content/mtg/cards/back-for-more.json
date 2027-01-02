@@ -1,0 +1,6 @@
+{
+  "name": "Back for More",
+  "manaCost": "{4}{B}{G}",
+  "type": "Instant",
+  "oracleText": "Return target creature card from your graveyard to the battlefield. When you do, it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)"
+}
