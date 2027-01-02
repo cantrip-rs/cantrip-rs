@@ -1,11 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, statics::your_creatures};
+use cantrip_mechanics::{effects, statics::{have_skulk, your_creatures}};
 use cantrip_oracle as oracle;
-
-/// "Have skulk" (CR 702.118b), given in layer 6 (CR 613.1f).
-fn have_skulk(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.keywords = chars.keywords.with(Keyword::Skulk);
-}
 
 pub static CARD: CardDef = CardDef {
     statics: &[static_ability(

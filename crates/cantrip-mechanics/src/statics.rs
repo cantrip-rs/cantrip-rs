@@ -1133,6 +1133,12 @@ pub fn have_shadow(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Shadow);
 }
 
+/// "... has skulk" (CR 702.118, 613.1f) as a static ability's `StaticDef::apply`: a creature with greater power can't block it.
+/// Behind the Scenes gives it to your creatures and Skeleton Key to the equipped one.
+pub fn have_skulk(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Skulk);
+}
+
 /// "... have wither" (CR 702.80a, 613.1f) as a static ability's `StaticDef::apply`: damage the creature deals to a creature
 /// is dealt as -1/-1 counters (CR 120.3d). Massacre Girl, Known Killer prints it.
 pub fn have_wither(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
