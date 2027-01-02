@@ -1,0 +1,62 @@
+# Annihilating Glare's additional cost, each way (CR 601.2b): the first Glare sacrifices Bot1's Memnite and destroys Bot2's
+# Jace Beleren, a land being no target; the second pays {4} with five mana and destroys Bot2's Ornithopter, and nothing of
+# Bot1's is sacrificed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Memnite
+Annihilating Glare
+Annihilating Glare
+Mox Ruby
+Mox Pearl
+Island
+Mox Sapphire
+Island x12
+[Bot2 Deck]
+Island
+Black Lotus
+Jace Beleren
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Annihilating Glare.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Annihilating Glare.Cast(Bot2.Battlefield.Jace Beleren)
+Bot1.Modes(Sacrifice)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Annihilating Glare.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Modes(Pay {4})
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Bot2.Battlefield = Island
+Bot1.Graveyard = Annihilating Glare; Annihilating Glare; Memnite
+Bot2.Graveyard = Ornithopter; Jace Beleren; Black Lotus
