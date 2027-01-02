@@ -1,0 +1,62 @@
+# At each player's upkeep that player, not the Fountain's controller, chooses a non-Island land they control for the flood counter:
+# Bot2 between its Mountain and Plains (not Bot1's Forest), then Bot1 between its Forest and Mountain. The land is an Island and
+# nothing else for as long as the counter stays, which it does when the Fountain is destroyed (the ruling; CR 603.3d, 305.7).
+
+[Bot1 Deck]
+Quicksilver Fountain
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Forest
+Mountain
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Mountain
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Quicksilver Fountain.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T6 Bot2.Upkeep]
+! Bot2.Target(Bot1.Battlefield.Forest)
+Bot2.Target(Bot2.Battlefield.Mountain)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Mountain.Subtypes = Island
+? Bot2.Battlefield.Mountain.Counters.Flood = 1
+? Bot2.Battlefield.Plains.Subtypes = Plains
+[T7 Bot1.Upkeep]
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot1.Battlefield.Mountain)
+[T7 Bot1.Main1]
+Bot1.Hand.Disenchant.Cast(Quicksilver Fountain)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quicksilver Fountain = (absent)
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Mountain.Subtypes = Island
+Bot1.Battlefield.Mountain.Counters.Flood = 1
+Bot1.Battlefield.Forest.Subtypes = Forest
+Bot2.Battlefield.Mountain.Subtypes = Island

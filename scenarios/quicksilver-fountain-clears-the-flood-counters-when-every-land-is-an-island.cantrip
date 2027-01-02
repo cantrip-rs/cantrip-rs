@@ -1,0 +1,45 @@
+# Once every land on the battlefield is an Island, the next end step removes all flood counters and the lands are what they
+# were (CR 603.4). Bot1's Forest is flooded on turn 3; Bot2's Mountain is not until its turn 4 upkeep, so turn 3's end step
+# removes nothing and turn 4's does.
+
+[Bot1 Deck]
+Quicksilver Fountain
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Quicksilver Fountain.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Forest.Subtypes = Forest
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Forest.Subtypes = Island
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Forest.Subtypes = Island
+? Bot2.Battlefield.Mountain.Subtypes = Island
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Forest.Subtypes = Forest
+? Bot2.Battlefield.Mountain.Subtypes = Mountain
+
+[Expect]
+Bot2.Battlefield.Mountain.Counters.Flood = (absent)
