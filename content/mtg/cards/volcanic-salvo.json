@@ -1,0 +1,6 @@
+{
+  "name": "Volcanic Salvo",
+  "manaCost": "{10}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {X} less to cast, where X is the total power of creatures you control.\nVolcanic Salvo deals 6 damage to each of up to two target creatures and/or planeswalkers."
+}

@@ -1,0 +1,71 @@
+# Volcanic Salvo (CR 601.2f, 118.7a): with one Memnite (power 1) it costs {9}{R}{R}, one more than Bot1's ten mana sources
+# make; with two (total power 2) exactly {8}{R}{R}, all ten. It deals 6 damage to each of
+# a creature and a planeswalker (CR 120.3): Bot2's Wall of Junk (toughness 7) keeps 6 damage and Jace Beleren loses its
+# loyalty. A player is no target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Sol Ring
+Memnite
+Memnite
+Volcanic Salvo
+Island x12
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Pearl
+Mox Ruby
+Jace Beleren
+Wall of Junk
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Jet.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Wall of Junk.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Volcanic Salvo.Cast(Mana: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Volcanic Salvo.Cast
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Wall of Junk; Bot2.Battlefield.Jace Beleren)
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Junk.Damage = 6
+Bot2.Battlefield.Jace Beleren = (absent)
+Bot1.Battlefield.Memnite#1.Damage = 0
+Bot1.Graveyard = Volcanic Salvo; Black Lotus
