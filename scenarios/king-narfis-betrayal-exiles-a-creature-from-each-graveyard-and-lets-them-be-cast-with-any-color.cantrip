@@ -1,0 +1,70 @@
+# King Narfi's Betrayal: chapter I mills four each and exiles Bot1's Typhoid Rats and, of Bot2's two creature cards, the Grizzly
+# Bears. On chapter II Bot1 casts Bot2's Bears with blue mana; on chapter III the Rats. Trained Armodon, not exiled, stays in
+# Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+King Narfi's Betrayal
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Typhoid Rats
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Trained Armodon
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.King Narfi's Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Graveyard.Typhoid Rats)
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Exile.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Typhoid Rats.Power = 1
+Bot2.Graveyard.Count = 5
+Bot2.Graveyard.Trained Armodon.Power = 3

@@ -1,0 +1,59 @@
+# Chapter I exiles only Bot2's Jace Beleren (a planeswalker), declining Bot1's own Typhoid Rats. It can't be cast before chapter
+# II; on chapter II Bot1 doesn't cast it, and on the next turns of Bot1 it no longer can once the Saga is gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+King Narfi's Betrayal
+Mox Jet
+Mox Sapphire
+Island
+Island
+Island
+Typhoid Rats
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Jace Beleren
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.King Narfi's Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Choose(Jace Beleren)
+? Exile = Jace Beleren
+! Bot1.Exile.Jace Beleren.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Exile.Jace Beleren.Cast
+
+[Expect]
+Exile = Jace Beleren
+Bot1.Graveyard.Typhoid Rats.Power = 1
