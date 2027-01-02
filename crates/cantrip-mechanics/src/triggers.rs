@@ -6933,3 +6933,20 @@ pub fn opponents_your_pirates_damaged(q: &dyn Query, item: &StackItem) -> Vec<Pl
     }
     damaged
 }
+
+/// "No opponent has more life than that player" (the ruling of 2022-06-10): none of `you`'s opponents still in the game has more
+/// life than the player attacked; `you` and their own life are not compared. Guild Artisan, Sword Coast Sailor and Agent of the
+/// Shadow Thieves ask it again as their abilities resolve (CR 603.4).
+pub fn no_opponent_has_more_life(q: &dyn Query, you: PlayerId, attacked: PlayerId) -> bool {
+    let state = q.state();
+    let life = state.player(attacked).life;
+    state.opponents(you).all(|other| state.player(other).life <= life)
+}
+
+/// "Whenever this creature attacks a player, if no opponent has more life than that player" (CR 508.3a, 603.4): a player, not a
+/// planeswalker or battle; the "if" is asked here, since a condition doesn't know the player, and the player is the subject. The
+/// three commander Backgrounds Guild Artisan, Sword Coast Sailor and Agent of the Shadow Thieves give it.
+pub fn this_attacks_a_player_no_opponent_outlives(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    this_attacks_defender(q, me.source, event)
+        .filter(|fired| matches!(fired.subject, Target::Player(player) if no_opponent_has_more_life(q, me.controller, player)))
+}
