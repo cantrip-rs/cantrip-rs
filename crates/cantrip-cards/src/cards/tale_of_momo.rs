@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::history::creature_left_battlefield_this_turn;
 use cantrip_mechanics::library::search_zone_and_or_library_to_hand;
 use cantrip_mechanics::select;
 use cantrip_oracle as oracle;
@@ -12,17 +13,9 @@ const ASK: Question = Question::new(
 );
 
 /// "This spell costs {2} less to cast if a creature left the battlefield under your control this turn." (CR 601.2f, 118.7a):
-/// asked of the event history, any departure from the battlefield of an object that was a creature as it left and that you
-/// controlled then (CR 603.10a, 608.2h), a token too. A phased-out permanent did not leave (CR 702.26).
+/// asked of the event history (`history::creature_left_battlefield_this_turn`).
 fn less_if_your_creature_left(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
-    let left = q
-        .history()
-        .select(EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).this_turn())
-        .any(|r| {
-            matches!(r.event, Event::ZoneChange { old, .. }
-                if q.state().last_known(old).is_some_and(|was| was.controller == player && was.types.has(CardType::Creature)))
-        });
-    if left { CostDelta::less(2) } else { CostDelta::NONE }
+    if creature_left_battlefield_this_turn(q, player) { CostDelta::less(2) } else { CostDelta::NONE }
 }
 
 /// "Search your library and/or graveyard for an Ally creature card, reveal it, and put it into your hand. If you search your

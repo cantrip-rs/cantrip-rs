@@ -475,6 +475,19 @@ pub fn permanent_left_battlefield_this_turn(q: &dyn Query, player: PlayerId) -> 
         .any(|r| matches!(r.event, Event::ZoneChange { old, .. } if q.obj(old).controller == player))
 }
 
+/// "A creature left the battlefield under your control this turn" (CR 603.10a, 608.2h): an object that was a creature as it left
+/// and that `player` controlled then, a token too, however it left. What it was is what it last was there, so a land that was
+/// animated counts and a creature that stopped being one first doesn't; a phased-out permanent did not leave (CR 702.26b). Tale of
+/// Momo and That's Rough Buddy print it.
+pub fn creature_left_battlefield_this_turn(q: &dyn Query, player: PlayerId) -> bool {
+    q.history()
+        .select(EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).this_turn())
+        .any(|r| {
+            matches!(r.event, Event::ZoneChange { old, .. }
+                if q.state().last_known(old).is_some_and(|was| was.controller == player && was.types.has(CardType::Creature)))
+        })
+}
+
 /// Disappear (CR 207.2c): "if a permanent left the battlefield under your control this turn", the same question revolt asks,
 /// so the same answer, for the ability's controller. It is the `condition` of the triggered ability (CR 603.4: asked as it
 /// would trigger and again as it resolves). Foot Mystic, Insectoid Exterminator, Lord Dregg, Insect Invader and Rat King print it.
