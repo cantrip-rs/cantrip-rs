@@ -1,0 +1,46 @@
+# Dragon Mantle: "Enchant creature. When this Aura enters, draw a card. Enchanted creature has '{R}: This creature gets +1/+0 until
+# end of turn.'" Put on Bot2's Memnite: Bot1 draws, and the ability is the creature's - Bot2 activates it twice (a 3/1), Bot1
+# can't, and the bonus ends with the turn.
+
+[Bot1 Deck]
+Mox Ruby
+Dragon Mantle
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Mantle.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+Bot1.Pass
+! Bot1.Battlefield.Dragon Mantle.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Memnite.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Memnite.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1

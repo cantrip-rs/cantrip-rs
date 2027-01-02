@@ -1,0 +1,31 @@
+# Dragon Mantle: the ruling - an illegal target as the Aura spell resolves means it doesn't resolve, so it never enters and no
+# card is drawn. Bot1 Shocks the Memnite in response.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Memnite
+Dragon Mantle
+Shock
+Mountain
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Mantle.Cast(Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Dragon Mantle; Memnite; Shock
+Bot1.Hand.Count = 2
