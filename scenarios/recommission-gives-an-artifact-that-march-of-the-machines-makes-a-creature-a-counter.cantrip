@@ -1,0 +1,32 @@
+# March of the Machines makes the returned Black Lotus a 0/0 creature as it enters, so it enters with the additional +1/+1 counter
+# (the 2022-10-14 ruling) and lives as a 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+March of the Machines
+Recommission
+Plains x12
+[Bot2 Deck]
+Island x14
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.March of the Machines.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Recommission.Cast(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Black Lotus.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Black Lotus.Power = 1
+Bot1.Battlefield.Black Lotus.Toughness = 1

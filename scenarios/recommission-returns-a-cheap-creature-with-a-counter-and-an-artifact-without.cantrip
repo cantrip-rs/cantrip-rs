@@ -1,0 +1,46 @@
+# Recommission returns Centaur Courser (mana value 3) with a +1/+1 counter, and then a Black Lotus (a noncreature artifact) with
+# none. Hill Giant (mana value 4) isn't a target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Recommission
+Recommission
+Swamp
+Centaur Courser
+Hill Giant
+Swamp x10
+[Bot2 Deck]
+Island x14
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Centaur Courser; Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Recommission.Cast(Hill Giant)
+Bot1.Hand.Recommission.Cast(Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Centaur Courser.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Recommission.Cast(Black Lotus#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Centaur Courser.Power = 4
+Bot1.Battlefield.Black Lotus.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Black Lotus.Power = (absent)
