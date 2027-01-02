@@ -1,0 +1,6 @@
+{
+  "name": "Narcolepsy",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nAt the beginning of each upkeep, if enchanted creature is untapped, tap it."
+}

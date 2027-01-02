@@ -1,0 +1,44 @@
+# Narcolepsy on Bot2's Grizzly Bears: the turn 4 upkeep taps it, at Bot1's upkeep on turn 5 it
+# is still tapped and nothing triggers, and Bot2's next upkeep taps it again after it untaps.
+
+[Bot1 Deck]
+Black Lotus
+Narcolepsy
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Narcolepsy.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true

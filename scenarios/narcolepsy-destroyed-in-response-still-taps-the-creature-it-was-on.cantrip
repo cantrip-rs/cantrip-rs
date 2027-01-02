@@ -1,0 +1,50 @@
+# The intervening "if" is asked again as the ability resolves (CR 603.4) of the creature the Aura was last attached to (CR 608.2h):
+# Disenchanted in response at Bot2's upkeep, Narcolepsy's ability still taps the Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Narcolepsy
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mox Pearl
+Mox Emerald
+Disenchant
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Narcolepsy.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Disenchant.Cast(Narcolepsy)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Graveyard = Narcolepsy; Black Lotus
