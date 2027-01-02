@@ -1,0 +1,57 @@
+# Into the Fire, first mode: "2 damage to each creature, planeswalker, and battle." Bot2's Memnite, Bot1's Trained Armodon, Bot2's Jace
+# Beleren (loyalty 3) and Bot1's Invasion of Zendikar (defense 3, protected by Bot2) each take 2: the Memnite dies, the Armodon is
+# marked, Jace and the battle keep 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Trained Armodon
+Invasion of Zendikar
+Mox Ruby
+Into the Fire
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Trained Armodon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invasion of Zendikar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Into the Fire.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Trained Armodon.Damage = 2
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot1.Battlefield.Invasion of Zendikar.Counters.Defense = 1
