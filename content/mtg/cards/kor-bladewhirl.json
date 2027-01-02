@@ -1,0 +1,8 @@
+{
+  "name": "Kor Bladewhirl",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Soldier Ally",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain first strike until end of turn."
+}
