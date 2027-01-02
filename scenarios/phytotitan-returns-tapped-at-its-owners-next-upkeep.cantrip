@@ -1,0 +1,83 @@
+# Phytotitan: "When this creature dies, return it to the battlefield tapped under its owner's control at the beginning of
+# their next upkeep." Bot2 steals it with Act of Treason and Bot1 kills it on Bot2's turn with Shock: Bot1 is its owner,
+# so it returns at Bot1's upkeep, tapped, and not before. Bot1 then lets it die again and exiles the graveyard with
+# Tormod's Crypt before the upkeep: nothing returns (the ruling).
+
+[Variant]
+Bot1: hand 9; maximum 40
+Bot2: hand 6; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Phytotitan
+Shock
+Shock
+Tormod's Crypt
+Island
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Act of Treason
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Phytotitan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Phytotitan)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Phytotitan.Types = Creature
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Phytotitan)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Phytotitan; Shock; Black Lotus
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot1.Graveyard = Phytotitan; Shock; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phytotitan.Tapped = true
+? Bot2.Battlefield.Phytotitan = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Phytotitan)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard =
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Phytotitan = (absent)
+Delayed.Count = 0

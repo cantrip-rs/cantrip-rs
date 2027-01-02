@@ -1,0 +1,8 @@
+{
+  "name": "Phytotitan",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Plant Elemental",
+  "power": 7,
+  "toughness": 2,
+  "oracleText": "When this creature dies, return it to the battlefield tapped under its owner's control at the beginning of their next upkeep."
+}
