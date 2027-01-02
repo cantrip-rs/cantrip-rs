@@ -1,13 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::{graveyards, triggers};
+use cantrip_mechanics::graveyards::{self, shares_a_type_with_the_exiled_card};
+use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
-
-/// Whether `played` shares a card type with a card exiled with the source (CR 205.2a, 607.2a). Card types only: supertypes
-/// and subtypes are not among them, and a card with several types shares if any one does.
-fn shares_a_type_with_the_exiled_card(q: &dyn Query, asker: &Asker, played: ObjectId) -> bool {
-    let chars = q.chars(played);
-    q.exiled_with(q.linked_to(asker)).into_iter().any(|card| CardType::ALL.into_iter().any(|t| chars.is(t) && q.chars(card).is(t)))
-}
 
 /// "Whenever a player plays a land or casts a spell, if it shares a card type with the exiled card" (CR 305.1, 601.2i,
 /// 603.2, 603.4): the land played or the spell cast is the subject, its player in the data. A land put onto the battlefield

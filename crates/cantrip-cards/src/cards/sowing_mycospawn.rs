@@ -1,15 +1,8 @@
 use cantrip_api::*;
 use cantrip_mechanics::{devoid, effects, targets};
+use cantrip_mechanics::kicker::was_kicked;
 use cantrip_mechanics::library::{Find, search_to_battlefield};
 use cantrip_oracle as oracle;
-
-/// "If it was kicked" (CR 603.4): the ability does not trigger at all when the kicker was not paid.
-fn cast_this_spell_kicked(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::SpellCast { spell, .. } if *spell == source && q.obj(source).kicked > 0 => Fired::PLAIN,
-        _ => None,
-    }
-}
 
 /// Search your library for a land card, put it onto the battlefield, then shuffle (CR 701.23b: it may find nothing).
 fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -25,7 +18,8 @@ pub static CARD: CardDef = CardDef {
     kicker: kicker(KICKER_COST),
     abilities: &[
         triggered(cantrip_mechanics::triggers::CAST_THIS_SPELL, search, "When you cast this spell, search your library for a land card, put it onto the battlefield, then shuffle."),
-        triggered(when_this_spell_is_cast(cast_this_spell_kicked), effects::exile_first_target, "When you cast this spell, if it was kicked, exile target land.")
+        triggered(cantrip_mechanics::triggers::CAST_THIS_SPELL, effects::exile_first_target, "When you cast this spell, if it was kicked, exile target land.")
+            .condition(was_kicked)
             .targets(&[targets::LAND]),
     ],
     ..oracle::SOWING_MYCOSPAWN

@@ -50,6 +50,21 @@ pub fn creatures_you_control(q: &dyn Query, asker: &Asker, _: Target, id: Object
     q.chars(id).is(CardType::Creature) && q.controller(id) == asker.controller
 }
 
+/// The creature spells `player` has cast this turn (CR 601.2i), with their types as each was cast, in the order cast. A copy
+/// isn't cast (CR 707.10); a cast from any zone counts.
+pub fn creature_spells_cast_this_turn(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
+    let history = q.history();
+    history.casts_by(player).filter(|cast| cast.chars(q).is(CardType::Creature)).map(|cast| cast.spell).collect()
+}
+
+/// "The next creature spell you cast this turn" (CR 611.2c) as the set of a lasting rule, and for a replacement effect to ask of a
+/// spell: the value of either is the number of creature spells its controller had cast this turn as it was made
+/// (`creature_spells_cast_this_turn`). Insist ("can't be countered") and Savage Summoning (that, and "enters with an additional
+/// +1/+1 counter on it") print it.
+pub fn the_next_creature_spell_you_cast(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
+    creature_spells_cast_this_turn(q, asker.controller).get(q.replacement_value() as usize) == Some(&id)
+}
+
 /// The card's first `lasting_rules` entry about the first target, a player, until the turn ends (CR 611.2a). Nothing if the target
 /// is no longer legal (CR 608.2b). Instigator ("creatures target player controls attack this turn if able") and Pardic Miner
 /// ("target player can't play lands this turn") print it.

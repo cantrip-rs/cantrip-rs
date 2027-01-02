@@ -40,15 +40,21 @@ pub fn combat_damage_by_a_non<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, 
     d.combat && !q.chars(d.source).has_subtype(word)
 }
 
-/// Damage "by a creature" (CR 615.1, 109.2, 608.2h): the source is a creature if it is a creature on the battlefield, or was
-/// one there as it last existed (a sacrificed Mogg Fanatic). A creature card in a hand or a graveyard is not a creature (a
-/// discarded Trumpeting Carnosaur), nor is a creature spell on the stack. A departed object's row keeps the zone it left from,
-/// and `Query::chars` reads it as it last existed there, or as it last existed phased in (CR 702.26b).
+/// Damage "by a creature" (CR 615.1): `is_a_creature_as_a_source` of its source.
 /// This is a resolved effect's reading (Eerie Interference); a static ability's prevention also applies to a creature card or
 /// spell off the battlefield (CR 609.7c), so Uncle Istvan asks the source's characteristics alone.
 pub fn damage_by_a_creature(q: &dyn Query, d: &DamageEvent) -> bool {
-    let zone = q.state().obj(d.source).zone;
-    (zone.is(ZoneKind::Battlefield) || zone.is(ZoneKind::PhasedOut)) && q.chars(d.source).is(CardType::Creature)
+    is_a_creature_as_a_source(q, d.source)
+}
+
+/// Whether `source`, a source of damage, is "a creature" (CR 109.2, 608.2h): a creature on the battlefield, or one there as it
+/// last existed (a sacrificed Mogg Fanatic). A creature card in a hand or a graveyard is not a creature (a discarded Trumpeting
+/// Carnosaur), nor is a creature spell on the stack. A departed object's row keeps the zone it left from, and `Query::chars`
+/// reads it as it last existed there, or as it last existed phased in (CR 702.26b). Liliana's Talent ("whenever a creature deals
+/// damage to enchanted planeswalker") and `damage_by_a_creature` ask it.
+pub fn is_a_creature_as_a_source(q: &dyn Query, source: ObjectId) -> bool {
+    let zone = q.state().obj(source).zone;
+    (zone.is(ZoneKind::Battlefield) || zone.is(ZoneKind::PhasedOut)) && q.chars(source).is(CardType::Creature)
 }
 
 /// "Damage that would be dealt to creatures you control" (CR 615.1, 604.1), as a static ability's `PreventionDef::applies`: damage

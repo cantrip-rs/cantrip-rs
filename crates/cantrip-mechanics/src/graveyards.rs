@@ -150,3 +150,32 @@ pub fn return_all_creature_cards_from_your_graveyard(g: &mut dyn Game, item: &St
     g.put_all_onto_battlefield(&creatures)?;
     Ok(())
 }
+
+/// "Each player exiles all [type] cards from their graveyard, then sacrifices all [type]s they control, then puts all cards they
+/// exiled this way onto the battlefield": three instructions in the order written (CR 608.2c), each done by every player at the
+/// same time (CR 101.4). The cards put onto the battlefield are the ones the first instruction exiled: a permanent sacrificed by
+/// the second stays in its owner's graveyard, or wherever a replacement sent it instead. Each card was exiled from its owner's
+/// graveyard (CR 400.3), so its owner puts it onto the battlefield, under their control (CR 110.2a). Every leaves- and
+/// enters-the-battlefield ability waits until the spell has finished resolving (CR 603.3). Living Death and Living End
+/// (creature) and Scrap Mastery (artifact) print it.
+pub fn each_player_exchanges_graveyard_and_battlefield(g: &mut dyn Game, card_type: CardType) -> Result<(), Suspend> {
+    let in_graveyards: Vec<ObjectId> = cards_in_graveyards(g.state()).filter(|&id| g.chars(id).is(card_type)).collect();
+    let exiled = g.exile_all(&in_graveyards);
+    let permanents: Vec<(PlayerId, ObjectId)> = g
+        .state()
+        .apnap()
+        .flat_map(|player| g.permanents_of(player).into_iter().map(move |id| (player, id)))
+        .filter(|&(_, id)| g.chars(id).is(card_type))
+        .collect();
+    g.sacrifice_each(&permanents);
+    let returning: Vec<(ObjectId, PlayerId)> = exiled.into_iter().map(|card| (card, g.obj(card).owner)).collect();
+    g.put_all_onto_battlefield(&returning)?;
+    Ok(())
+}
+
+/// Whether `played` shares a card type with a card exiled with the source (CR 205.2a, 607.2a). Card types only: supertypes
+/// and subtypes are not among them, and a card with several types shares if any one does. Cemetery Gatekeeper and Cemetery
+/// Protector print "if it shares a card type with the exiled card".
+pub fn shares_a_type_with_the_exiled_card(q: &dyn Query, asker: &Asker, played: ObjectId) -> bool {
+    q.exiled_with(q.linked_to(asker)).into_iter().any(|card| crate::select::objects_share_a_card_type(q, &[played, card]))
+}
