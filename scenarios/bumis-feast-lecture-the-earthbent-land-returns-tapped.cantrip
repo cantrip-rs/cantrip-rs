@@ -1,0 +1,36 @@
+# The land Bumi's Feast Lecture earthbends is a 2/2 that Lightning Bolt kills; it returns to the battlefield tapped, no longer
+# a creature (CR 701.66a).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Bumi's Feast Lecture
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bumi's Feast Lecture.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Food Token.Tapped = false

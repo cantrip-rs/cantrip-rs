@@ -1,0 +1,48 @@
+# Each Bumi's Feast Lecture makes its Food first and then earthbends twice the caster's Foods: 2 for Bot1's first, 4 for its
+# second on the same Forest (six counters), Bot2's Food counting for neither.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Bumi's Feast Lecture
+Bumi's Feast Lecture
+Island x30
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Bumi's Feast Lecture
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bumi's Feast Lecture.Cast(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Bumi's Feast Lecture.Cast(Bot2.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bumi's Feast Lecture.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Forest.Power = 6
+Bot1.Battlefield.Forest.Keywords = Haste
+Bot2.Battlefield.Forest.Power = 2
