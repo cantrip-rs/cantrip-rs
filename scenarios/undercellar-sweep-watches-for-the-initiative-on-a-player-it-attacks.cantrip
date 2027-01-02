@@ -1,0 +1,47 @@
+# "If you or a player you're attacking has the initiative": Bot2 takes it by dealing combat damage to Bot1. On turn 5 Bot1
+# doesn't have it and attacks Bot2, who does, so the Soldiers arrive; the combat damage takes the initiative back for Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Undercellar Sweep
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Undercellar Sweep.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T4 Bot2.Main2]
+? Initiative = Bot2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token#2.Power = 1
+[T5 Bot1.Main2]
+
+[Expect]
+Initiative = Bot1
