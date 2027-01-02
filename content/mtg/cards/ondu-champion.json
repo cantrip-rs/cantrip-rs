@@ -1,0 +1,8 @@
+{
+  "name": "Ondu Champion",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Minotaur Warrior Ally",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain trample until end of turn."
+}

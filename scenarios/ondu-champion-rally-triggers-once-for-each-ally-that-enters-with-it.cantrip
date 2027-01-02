@@ -1,0 +1,47 @@
+# Ondu Champion, the 2015-08-25 ruling: entering at the same time as another Ally, its rally triggers once for each
+# of them and once for itself. Living Death returns Ondu Champion and Cliffside Lookout together: two triggers.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Black Lotus x2
+Faithless Looting
+Ondu Champion
+Cliffside Lookout
+Living Death
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ondu Champion; Cliffside Lookout)
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Ondu Champion; Ondu Champion)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cliffside Lookout.Keywords = Trample
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ondu Champion.Keywords = Trample
