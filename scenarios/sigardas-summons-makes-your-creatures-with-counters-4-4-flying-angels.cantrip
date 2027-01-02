@@ -1,0 +1,71 @@
+# Sigarda's Summons: Bot1's Memnite with a +1/+1 counter (Battlegrowth) is a 5/5 flying Angel Construct; Bot1's Ornithopter
+# without one and Bot2's countered Memnite are unchanged. Disenchanting the Summons reverts it (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Ornithopter
+Sigarda's Summons
+Battlegrowth
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Battlegrowth
+Disenchant
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Battlegrowth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sigarda's Summons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 5
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Memnite.Subtypes = Angel; Construct
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Sigarda's Summons)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Memnite.Subtypes = Construct

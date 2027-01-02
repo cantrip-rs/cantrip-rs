@@ -1,0 +1,6 @@
+{
+  "name": "Sigarda's Summons",
+  "manaCost": "{4}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control with +1/+1 counters on them have base power and toughness 4/4, have flying, and are Angels in addition to their other types."
+}
