@@ -1,0 +1,24 @@
+# Servo Exhibition: "Create two 1/1 colorless Servo artifact creature tokens."
+
+[Bot1 Deck]
+Black Lotus
+Servo Exhibition
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Servo Exhibition.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Servo Token#1.Power = 1
+Bot1.Battlefield.Servo Token#1.Toughness = 1
+Bot1.Battlefield.Servo Token#1.Colors = (absent)
+Bot1.Battlefield.Servo Token#2.Types = Artifact; Creature
+Bot1.Battlefield.Servo Token#2.Subtypes = Servo
+Bot1.Battlefield.Count = 2
