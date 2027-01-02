@@ -1,0 +1,33 @@
+# Ashnod's Intervention: "dies or is put into exile from the battlefield". Swords to Plowshares exiles Bot1's Memnite, which
+# returns from exile to Bot1's hand; Bot1, its controller, gains life equal to its power, 3 with the +2/+0.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Memnite
+Ashnod's Intervention
+Swords to Plowshares
+Island x12
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashnod's Intervention.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot1.Hand = Island; Island; Memnite
+Bot1.Life = 23
