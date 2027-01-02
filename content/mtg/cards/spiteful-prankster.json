@@ -1,0 +1,8 @@
+{
+  "name": "Spiteful Prankster",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Devil",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "During your turn, this creature has first strike.\nWhenever another creature dies, this creature deals 1 damage to target player or planeswalker."
+}
