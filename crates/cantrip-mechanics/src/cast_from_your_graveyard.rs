@@ -64,6 +64,18 @@ pub fn card_of_type<const TYPE: u8>(q: &dyn Query, asker: &Asker, card: ObjectId
     def.has_cost.then(|| Cost::mana(def.cost))
 }
 
+/// "You may cast [subtype] spells from your graveyard" (CR 601.3, 601.3e, 604.1): [`card_of_type`] for a subtype, `SUBTYPE` a `Subtype`
+/// as `u16` (`lands::sub`): a card that has it as it would be cast, whatever its card types, the word read through the text of the
+/// permission's source (CR 612.2). Haakon, Stromgald Scourge (Knight) and Zask, Skittering Swarmlord (Insect) print it.
+pub fn card_of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> Option<Cost> {
+    let chars = q.chars(card);
+    if player != asker.controller || !chars.has_subtype(crate::lands::word(q, asker.source, SUBTYPE)) {
+        return None;
+    }
+    let def = q.card(chars.card);
+    def.has_cost.then(|| Cost::mana(def.cost))
+}
+
 /// "You may cast instant and sorcery spells from your graveyard" (CR 601.3, 604.1): [`card_of_type`] for either of the two types. A card
 /// that limits it further asks its own condition first. Jaya Ballard's emblem, Festival of Embers and Maestros Ascendancy (each during
 /// your turn), Bösium Strip (the top card) and Urabrask's The Great Work (any graveyard: `GrantedWay::any_graveyard`) print it.
