@@ -1,0 +1,64 @@
+# Glaring Spotlight: "{3}, Sacrifice this artifact: Creatures you control gain hexproof until end of turn and can't be blocked this
+# turn." Bot1's Grizzly Bears gains hexproof, and Bot2's Shock can't target it. A Raging Goblin cast afterwards has no
+# hexproof but can't be blocked either (the ruling): Bot2's Memnite, which gains nothing, can block neither. On turn 5 both effects
+# are over, and it blocks the Bears.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Glaring Spotlight
+Grizzly Bears
+Raging Goblin
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Glaring Spotlight.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Glaring Spotlight.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Hexproof
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot2.Hand.Shock.Cast(Grizzly Bears)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears; Raging Goblin > Bot2)
+! Bot2.Block(Memnite > Grizzly Bears)
+! Bot2.Block(Memnite > Raging Goblin)
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot2.Life = 17
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Graveyard.Count = 4
