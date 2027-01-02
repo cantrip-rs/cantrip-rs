@@ -1,0 +1,12 @@
+{
+  "name": "Venser, Corpse Puppet",
+  "manaCost": "{U}{B}",
+  "type": "Legendary Creature — Phyrexian Zombie Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Lifelink, toxic 1\nWhenever you proliferate, choose one —\n• If you don't control a creature named The Hollow Sentinel, create The Hollow Sentinel, a legendary 3/3 colorless Phyrexian Golem artifact creature token.\n• Target artifact creature you control gains flying and lifelink until end of turn.",
+  "keywords": [
+    "Lifelink",
+    "Toxic 1"
+  ]
+}

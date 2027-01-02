@@ -1,0 +1,76 @@
+# Venser, Corpse Puppet: "Whenever you proliferate, choose one". Steady Progress proliferates with nothing chosen (the
+# ruling) and it triggers. The first mode creates The Hollow Sentinel; with one already, the same mode does nothing. The
+# second gives the Sentinel flying and lifelink until end of turn. Venser's toxic 1 gives Bot2 a poison counter and its
+# lifelink gains 1.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Venser, Corpse Puppet
+Steady Progress
+Steady Progress
+Steady Progress
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Venser, Corpse Puppet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Steady Progress.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Hollow Sentinel.Types = Artifact; Creature
+? Bot1.Battlefield.The Hollow Sentinel.Subtypes = Golem; Phyrexian
+? Bot1.Battlefield.The Hollow Sentinel.Power = 3
+Bot1.Attack(Venser, Corpse Puppet > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Poison = 1
+? Bot1.Life = 21
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Steady Progress.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Steady Progress.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Hollow Sentinel.Keywords = Flying; Lifelink
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.The Hollow Sentinel.Keywords = (absent)
