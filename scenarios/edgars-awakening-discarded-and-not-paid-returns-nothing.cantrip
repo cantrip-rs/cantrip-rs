@@ -1,0 +1,39 @@
+# Edgar's Awakening discarded with a creature card in the graveyard and {B} to pay: declined, nothing triggers (CR 603.12).
+
+[Bot1 Deck]
+Wild Mongrel
+Craw Wurm
+Edgar's Awakening
+Mox Jet
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wild Mongrel.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wild Mongrel.Activate
+Bot1.Choose(Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wild Mongrel.Activate
+Bot1.Choose(Edgar's Awakening)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Craw Wurm.Power = 6
+Stack.Count = 0
