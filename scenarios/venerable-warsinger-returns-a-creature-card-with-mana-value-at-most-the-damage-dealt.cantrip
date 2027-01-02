@@ -1,0 +1,87 @@
+# Venerable Warsinger: "you may return target creature card with mana value X or less from your graveyard", X the
+# combat damage dealt. Blocked by a 1/1, its trample deals 2 to Bot2, so the 3-mana Trained Armodon is refused though
+# the Warsinger's power is 3; Bot1 declines. Unblocked it deals 3: Hill Giant (4) is refused and Armodon returns.
+# Bot2's graveyard card is no target.
+
+[Variant]
+Bot1: hand 10; maximum 40
+Bot2: hand 6; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Venerable Warsinger
+Faithless Looting
+Faithless Looting
+Grizzly Bears
+Memnite
+Trained Armodon
+Hill Giant
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Memnite
+Grizzly Bears
+Faithless Looting
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Venerable Warsinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Grizzly Bears; Island)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Trained Armodon; Hill Giant)
+Bot1.Attack(Venerable Warsinger > Bot2)
+Bot2.Block(Memnite > Venerable Warsinger)
+! Bot1.Target(Bot1.Graveyard.Trained Armodon)
+! Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Graveyard.Count = 6
+[T5 Bot1.Main1]
+Bot1.Attack(Venerable Warsinger > Bot2)
+! Bot1.Target(Bot1.Graveyard.Hill Giant)
+Bot1.Target(Bot1.Graveyard.Trained Armodon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Trained Armodon.Types = Creature
+Bot1.Battlefield.Venerable Warsinger.Tapped = false
+Bot1.Battlefield.Venerable Warsinger.Keywords = Trample; Vigilance
