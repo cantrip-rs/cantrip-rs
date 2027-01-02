@@ -1,0 +1,93 @@
+# Thundermaw Hellkite: 1 damage to each creature with flying its controller's opponents control, then those are tapped. Akroma,
+# with protection from red, is dealt none and is tapped all the same (the 2017-11-17 ruling); a creature without flying and
+# the Hellkite's controller's own flyer are left alone. The Hellkite has haste.
+
+[Bot1 Deck]
+Suntail Hawk
+Thundermaw Hellkite
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Akroma, Angel of Wrath
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Pearl
+Memnite
+Mox Sapphire
+Wind Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Akroma, Angel of Wrath.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thundermaw Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Akroma, Angel of Wrath.Tapped = true
+? Bot2.Battlefield.Wind Drake.Tapped = true
+? Bot2.Battlefield.Wind Drake.Damage = 1
+? Bot2.Battlefield.Akroma, Angel of Wrath.Damage = 0
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Memnite.Damage = 0
+? Bot1.Battlefield.Suntail Hawk.Tapped = false
+? Bot1.Battlefield.Suntail Hawk.Damage = 0
+? Bot1.Battlefield.Thundermaw Hellkite.Keywords = Flying; Haste
+Bot1.Attack(Thundermaw Hellkite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
