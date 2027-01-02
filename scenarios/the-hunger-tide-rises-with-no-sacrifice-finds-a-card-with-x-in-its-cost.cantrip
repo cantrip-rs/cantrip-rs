@@ -1,0 +1,30 @@
+# The Hunger Tide Rises: sacrificing none, the search is for mana value 0 or less. A card with {X} in its cost has X 0 there
+# (ruling), so Endless One is found and dies as a 0/0.
+
+[Bot1 Deck]
+Black Lotus
+The Hunger Tide Rises
+Island x8
+Endless One
+Grizzly Bears
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Hunger Tide Rises.Cast
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Endless One)
+
+[Expect]
+Bot1.Graveyard = The Hunger Tide Rises; Endless One; Black Lotus
+Bot1.Battlefield.Count = 3
+Bot1.Shuffles = 1

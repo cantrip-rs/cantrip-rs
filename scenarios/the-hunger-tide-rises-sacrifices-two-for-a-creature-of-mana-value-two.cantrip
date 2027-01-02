@@ -1,0 +1,48 @@
+# The Hunger Tide Rises: chapters I-III each make a 1/1 black and green Insect. IV: sacrifice two of the three (Bot2's Memnite
+# is not offered), then search for a creature card of mana value 2 or less: Grizzly Bears, never Hill Giant. The library was
+# searched, so it is shuffled.
+
+[Bot1 Deck]
+Black Lotus
+The Hunger Tide Rises
+Island x8
+Grizzly Bears
+Hill Giant
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.The Hunger Tide Rises.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Hunger Tide Rises.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Hunger Tide Rises.Subtypes = Saga
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Insect Token.Power = 1
+? Bot1.Battlefield.Insect Token.Toughness = 1
+? Bot1.Battlefield.Insect Token.Colors = Black; Green
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Count = 4
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Insect Token#1; Insect Token#2)
+Bot1.Accept
+! Bot1.Search(Hill Giant)
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Count = 2
+Bot1.Shuffles = 1
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = The Hunger Tide Rises; Black Lotus
