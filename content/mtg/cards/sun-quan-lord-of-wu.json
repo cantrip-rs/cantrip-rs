@@ -1,0 +1,8 @@
+{
+  "name": "Sun Quan, Lord of Wu",
+  "manaCost": "{4}{U}{U}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.)"
+}

@@ -1,0 +1,54 @@
+# Sun Quan, Lord of Wu: "Creatures you control have horsemanship." It affects Sun Quan itself (ruling). Bot2's creatures have
+# none, so neither a Bear nor a flying Ornithopter can block (horsemanship doesn't interact with flying or reach, ruling).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Sun Quan, Lord of Wu
+Island
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Ornithopter
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Sun Quan, Lord of Wu.Cast(Mana: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sun Quan, Lord of Wu.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Sun Quan, Lord of Wu > Bot2)
+! Bot2.Block(Grizzly Bears > Memnite)
+! Bot2.Block(Ornithopter > Sun Quan, Lord of Wu)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sun Quan, Lord of Wu.Power = 4
+Bot1.Battlefield.Sun Quan, Lord of Wu.Toughness = 4
+Bot1.Battlefield.Sun Quan, Lord of Wu.Supertypes = Legendary
+Bot2.Life = 15
+Bot1.Battlefield.Memnite.Keywords = Horsemanship
+Bot1.Battlefield.Sun Quan, Lord of Wu.Keywords = Horsemanship
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
