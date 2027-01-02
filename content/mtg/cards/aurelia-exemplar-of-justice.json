@@ -1,0 +1,11 @@
+{
+  "name": "Aurelia, Exemplar of Justice",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Flying\nMentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)\nAt the beginning of combat on your turn, choose up to one target creature you control. Until end of turn, that creature gets +2/+0, gains trample if it's red, and gains vigilance if it's white.",
+  "keywords": [
+    "Flying"
+  ]
+}

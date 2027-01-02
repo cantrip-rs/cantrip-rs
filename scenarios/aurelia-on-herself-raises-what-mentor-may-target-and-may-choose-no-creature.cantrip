@@ -1,0 +1,55 @@
+# "Choose up to one": on turn 1 the trigger is declined (no creature gets anything). On turn 3 Aurelia targets herself, becoming a
+# 4/5 red and white creature with trample and vigilance, and so mentor (CR 702.134a) may give the attacking Grizzly Bears (2 power)
+# a +1/+1 counter - with her printed 2 power it could not. The trigger resolves before attackers are declared, so she does not tap.
+
+[Bot1 Deck]
+Aurelia, Exemplar of Justice
+Grizzly Bears
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aurelia, Exemplar of Justice.Cast
+Bot1.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aurelia, Exemplar of Justice.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Aurelia, Exemplar of Justice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aurelia, Exemplar of Justice.Keywords = Flying; Trample; Vigilance
+Bot1.Attack(Aurelia, Exemplar of Justice > Bot2; Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Aurelia, Exemplar of Justice.Power = 4
+Bot1.Battlefield.Aurelia, Exemplar of Justice.Toughness = 5
+Bot1.Battlefield.Aurelia, Exemplar of Justice.Tapped = False
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Tapped = True
+Bot2.Life = 13

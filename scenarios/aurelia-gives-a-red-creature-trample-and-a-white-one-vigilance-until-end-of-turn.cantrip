@@ -1,0 +1,68 @@
+# Aurelia's beginning of combat trigger (CR 507.1) offers only your own creatures (CR 115.1) and gives +2/+0, trample to a red
+# creature and vigilance to a white one (CR 611.2a). A mono-red Raging Goblin gets trample alone, a mono-white Savannah Lions
+# vigilance alone (so it attacks without tapping, CR 702.20b: the ability resolves before attackers are declared), each until end
+# of turn (CR 514.2). It does not trigger on the opponent's turn.
+
+[Bot1 Deck]
+Aurelia, Exemplar of Justice
+Raging Goblin
+Savannah Lions
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aurelia, Exemplar of Justice.Cast
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = 3
+? Bot1.Battlefield.Raging Goblin.Toughness = 1
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste; Trample
+? Bot1.Battlefield.Savannah Lions.Power = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Raging Goblin.Power = 1
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste
+[T4 Bot2.BeginCombat]
+? Stack.Count = 0
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+Bot1.Attack(Savannah Lions > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Savannah Lions.Tapped = False
+Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot2.Life = 16
