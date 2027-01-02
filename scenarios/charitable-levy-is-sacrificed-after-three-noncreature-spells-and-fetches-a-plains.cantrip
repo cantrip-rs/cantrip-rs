@@ -1,0 +1,70 @@
+# Charitable Levy taxes noncreature spells of both players {1} (a Mox costs one). Bot1's Memnite (a creature) costs nothing more
+# and puts no counter on it. Bot1's Mox Ruby, Bot2's Mox Jet and Bot1's Mox Pearl make three collection counters: it is
+# sacrificed, Bot1 draws and puts a Plains onto the battlefield tapped, then shuffles. Bot2's Mox Emerald afterwards costs
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Charitable Levy
+Memnite
+Mox Ruby
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Jet
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Charitable Levy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charitable Levy.Counters.Collection = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Charitable Levy.Counters.Collection = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Plains)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Charitable Levy; Black Lotus
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Shuffles = 1
+Bot2.Battlefield.Mox Emerald.Tapped = false

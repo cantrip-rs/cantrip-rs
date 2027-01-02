@@ -1,0 +1,67 @@
+# The player who controlled Charitable Levy as its last ability triggered can't sacrifice it once another player controls it (the
+# ruling; CR 701.21a). Bot1's Mox Ruby triggers it; in response Bot2 flashes in Confiscate (Leyline of Anticipation) and takes
+# it. The waiting trigger puts the third counter on it, but Bot1 doesn't sacrifice it, draws nothing and searches for nothing.
+
+[Bot1 Deck]
+Black Lotus
+Charitable Levy
+Mox Pearl
+Mox Ruby
+Island
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Leyline of Anticipation
+Black Lotus
+Black Lotus
+Confiscate
+Island x20
+
+[Actions]
+Bot2.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Charitable Levy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charitable Levy.Counters.Collection = 1
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Confiscate.Cast(Charitable Levy)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Charitable Levy.Counters.Collection = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Charitable Levy.Counters.Collection = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Charitable Levy.Counters.Collection = 3
+Bot1.Hand.Count = 3
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0

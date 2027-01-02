@@ -1,0 +1,49 @@
+# Bot2 answers the Charitable Levy trigger with Disenchant. Disenchant's own trigger puts a counter on first; once the Levy is
+# destroyed the waiting trigger does nothing: Bot1 draws and searches nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Charitable Levy
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Charitable Levy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Charitable Levy)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Charitable Levy.Counters.Collection = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield = Mox Ruby
+Bot1.Shuffles = 0
+Bot1.Hand.Count = 4
