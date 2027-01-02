@@ -1,0 +1,8 @@
+{
+  "name": "Pollywog Symbiote",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Frog",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Each creature spell you cast costs {1} less to cast if it has mutate.\nWhenever you cast a creature spell, if it has mutate, draw a card, then discard a card."
+}
