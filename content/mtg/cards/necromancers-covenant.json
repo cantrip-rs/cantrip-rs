@@ -1,0 +1,6 @@
+{
+  "name": "Necromancer's Covenant",
+  "manaCost": "{3}{W}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, exile all creature cards from target player's graveyard, then create a 2/2 black Zombie creature token for each card exiled this way.\nZombies you control have lifelink."
+}
