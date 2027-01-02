@@ -1,0 +1,8 @@
+{
+  "name": "Azra Oddsmaker",
+  "manaCost": "{1}{B}{R}",
+  "type": "Creature — Azra Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, you may discard a card. If you do, choose a creature. Whenever that creature deals combat damage to a player this turn, you draw two cards."
+}
