@@ -1,0 +1,8 @@
+{
+  "name": "Chasm Guide",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin Scout Ally",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain haste until end of turn."
+}
