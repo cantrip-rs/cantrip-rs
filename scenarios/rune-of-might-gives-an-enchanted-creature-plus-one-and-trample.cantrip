@@ -1,0 +1,46 @@
+# Rune of Might on Grizzly Bears: draw a card, and the Bears are 3/3 with trample. On a Mox, which is neither, it does nothing
+# but draw (the ruling).
+
+[Bot1 Deck]
+Rune of Might
+Rune of Might
+Grizzly Bears
+Mox Emerald
+Black Lotus
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Hand.Rune of Might.Cast(Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rune of Might.Cast(Mox Pearl)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+Bot1.Battlefield.Mox Pearl.Keywords = (absent)
+Bot1.Hand.Count = 3
