@@ -1,0 +1,49 @@
+# Pit Fight's ruling (2013-01-24): with Bot1's Grizzly Bears killed in response, neither creature deals damage, so Bot2's Hill
+# Giant is not dealt any.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Pit Fight
+Island x12
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Ruby
+Hill Giant
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pit Fight.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Graveyard = Pit Fight; Grizzly Bears; Black Lotus
+Stack.Count = 0

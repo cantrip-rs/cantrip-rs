@@ -1,0 +1,61 @@
+# Pit Fight (CR 701.14): the first target is Bot1's own creature, the second any other creature - never the same one (ruling
+# 2013-01-24). Bot1's Grizzly Bears fights Bot1's Wall of Junk, and later Bot2's Hill Giant: each deals its own power.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Wall of Junk
+Pit Fight
+Pit Fight
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island x12
+[Bot2 Deck]
+Island
+Black Lotus
+Hill Giant
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wall of Junk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pit Fight.Cast
+! Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Wall of Junk)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Junk.Damage = 2
+? Bot1.Battlefield.Grizzly Bears.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pit Fight.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Damage = 2
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Wall of Junk.Damage = 0

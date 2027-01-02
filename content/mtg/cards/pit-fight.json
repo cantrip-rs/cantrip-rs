@@ -1,0 +1,6 @@
+{
+  "name": "Pit Fight",
+  "manaCost": "{1}{R/G}",
+  "type": "Instant",
+  "oracleText": "Target creature you control fights another target creature. (Each deals damage equal to its power to the other.)"
+}
