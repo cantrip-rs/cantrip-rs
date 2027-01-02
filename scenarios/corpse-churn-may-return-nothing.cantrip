@@ -1,0 +1,28 @@
+# "May": the creature card Corpse Churn milled can be left in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Corpse Churn
+Island
+Island
+Island
+Island
+Island
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Corpse Churn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Graveyard.Count = 5
+Bot1.Hand.Memnite = (absent)
