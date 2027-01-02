@@ -1,0 +1,8 @@
+{
+  "name": "Naiad of Hidden Coves",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment Creature — Nymph",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "During turns other than yours, spells you cast cost {1} less to cast."
+}

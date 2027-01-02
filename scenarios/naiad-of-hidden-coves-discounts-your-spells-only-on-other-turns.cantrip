@@ -1,0 +1,39 @@
+# Naiad of Hidden Coves: "During turns other than yours, spells you cast cost {1} less to cast." (CR 601.2f, 118.7a). Think Twice
+# is {1}{U}: one Island cannot pay it on Bot1's own turn, nor pay Bot2's on Bot1's behalf on turn 2, and does pay Bot1's on turn 2.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Naiad of Hidden Coves
+Think Twice
+Island x16
+
+[Bot2 Deck]
+Island
+Think Twice
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Naiad of Hidden Coves.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Naiad of Hidden Coves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Naiad of Hidden Coves.Power = 2
+? Bot1.Battlefield.Naiad of Hidden Coves.Toughness = 3
+? Bot1.Battlefield.Naiad of Hidden Coves.Subtypes = Nymph
+! Bot1.Hand.Think Twice.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Hand.Think Twice.Cast(Mana: short)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Think Twice.Cast
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Think Twice; Black Lotus
+Bot2.Hand.Count = 7
