@@ -1,0 +1,81 @@
+# Liliana's Talent on Bot1's Jace Beleren (6 loyalty under Doubling Season, 8 after +2). Bot2's Prodigal Sorcerer pings Jace and
+# Bot2's Memnite attacks it: each is destroyed (the ruling: any damage). Back at 8, Jace's granted -8 puts both creature cards
+# from Bot2's graveyard onto the battlefield under Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Doubling Season
+Jace Beleren
+Liliana's Talent
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana's Talent.Cast(Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 8
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Jace Beleren)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 2
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Jace Beleren)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Jace Beleren.Activate(Ability: Put all creature cards)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Prodigal Sorcerer.Power = 1
+Bot2.Graveyard.Count = 3
