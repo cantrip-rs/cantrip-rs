@@ -1,0 +1,78 @@
+# Falthis, no commander itself: its controller's commander has menace, so one creature can't block it, and deathtouch, so its 2 damage
+# kills the Craw Wurm; Falthis and the opponent's commander have neither.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Grizzly Bears
+
+[Bot2 Commander]
+Balduvian Bears
+
+[Bot1 Deck]
+Falthis, Shadowcat Familiar
+Black Lotus
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Craw Wurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Falthis, Shadowcat Familiar.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Balduvian Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = Deathtouch; Menace
+? Bot1.Battlefield.Falthis, Shadowcat Familiar.Keywords = (absent)
+? Bot2.Battlefield.Balduvian Bears.Keywords = (absent)
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Craw Wurm > Grizzly Bears)
+Bot2.Block(Craw Wurm > Grizzly Bears; Balduvian Bears > Grizzly Bears)
+Bot1.AssignDamage(Grizzly Bears > Craw Wurm: 2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Craw Wurm = (absent)
+Bot2.Battlefield.Balduvian Bears.Damage = 0
+Bot2.Life = 40

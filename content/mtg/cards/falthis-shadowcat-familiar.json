@@ -1,0 +1,8 @@
+{
+  "name": "Falthis, Shadowcat Familiar",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Nightmare Cat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Commanders you control have menace and deathtouch.\nPartner (You can have two commanders if both have partner.)"
+}
