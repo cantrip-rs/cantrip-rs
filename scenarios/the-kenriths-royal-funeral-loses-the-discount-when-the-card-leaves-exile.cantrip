@@ -1,0 +1,59 @@
+# The Kenriths' Royal Funeral with one card to take: Bot1 draws 1 and loses 1. Then its ruling (2023-05-12): once Pull from
+# Eternity puts Isamaru back into the graveyard it no longer counts, and Thalia ({1}{W}) is no cheaper: of {W}{C}{C} Thalia leaves
+# one {C}, where one counted card would leave two.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Mox Pearl
+Swamp
+Entomb
+The Kenriths' Royal Funeral
+Thalia, Guardian of Thraben
+Pull from Eternity
+Mox Emerald
+Mox Sapphire
+Isamaru, Hound of Konda
+Island x12
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Isamaru, Hound of Konda)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.The Kenriths' Royal Funeral.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pull from Eternity.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Exile =
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thalia, Guardian of Thraben.ManaValue = 2
+Bot1.Graveyard.Count = 3

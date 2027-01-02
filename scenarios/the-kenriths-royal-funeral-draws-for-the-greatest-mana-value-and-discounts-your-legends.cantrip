@@ -1,0 +1,90 @@
+# The Kenriths' Royal Funeral: it exiles up to two legendary creature cards from its controller's graveyard only (not the
+# nonlegendary Memnite, not Bot2's Thalia), then draws and loses X = the greatest mana value among them, Kokusho's 6, not the
+# sum 7. With two cards exiled with it Bot1's legendary Thalia ({1}{W}) costs {W}: only generic mana is reduced. Bot1's
+# nonlegendary Wall of Junk still costs {2}, and Bot2's legendary Thalia {1}{W}.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Mox Pearl
+Buried Alive
+The Kenriths' Royal Funeral
+Thalia, Guardian of Thraben
+Swamp
+Wall of Junk
+Island
+Isamaru, Hound of Konda
+Kokusho, the Evening Star
+Memnite
+Island x12
+[Bot2 Deck]
+Island
+Mox Jet
+Mox Pearl
+Entomb
+Thalia, Guardian of Thraben
+Island
+Island
+Island
+Island
+Island
+Island
+Thalia, Guardian of Thraben
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Jet.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Thalia, Guardian of Thraben)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Isamaru, Hound of Konda; Kokusho, the Evening Star; Memnite)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.The Kenriths' Royal Funeral.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot2.Graveyard.Thalia, Guardian of Thraben)
+Bot1.Target(Bot1.Graveyard.Isamaru, Hound of Konda; Bot1.Graveyard.Kokusho, the Evening Star)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Thalia, Guardian of Thraben.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Wall of Junk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thalia, Guardian of Thraben.ManaValue = 2
+Exile = Isamaru, Hound of Konda; Kokusho, the Evening Star
+Bot1.Life = 14
+Bot1.Battlefield.Swamp.Tapped = false

@@ -1,0 +1,6 @@
+{
+  "name": "The Kenriths' Royal Funeral",
+  "manaCost": "{2}{W}{B}",
+  "type": "Legendary Enchantment",
+  "oracleText": "When The Kenriths' Royal Funeral enters, exile up to two target legendary creature cards from your graveyard. You draw X cards and you lose X life, where X is the greatest mana value among cards exiled this way.\nLegendary spells you cast cost {1} less to cast for each card exiled with The Kenriths' Royal Funeral."
+}

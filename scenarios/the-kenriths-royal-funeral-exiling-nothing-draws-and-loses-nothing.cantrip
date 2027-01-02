@@ -1,0 +1,33 @@
+# The Kenriths' Royal Funeral with no legendary creature card in the graveyard: "up to two" takes none, and X is 0.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Mox Pearl
+Swamp
+The Kenriths' Royal Funeral
+Island x14
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.The Kenriths' Royal Funeral.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = The Kenriths' Royal Funeral; Mox Jet; Mox Pearl; Sol Ring; Swamp
+Stack.Count = 0
+Bot1.Hand.Count = 3
