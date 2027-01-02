@@ -1,0 +1,81 @@
+# Galloping Lizrog: "you may remove any number of +1/+1 counters from among creatures you control. If you do, put twice
+# that many +1/+1 counters on this creature." Bot1 takes one of Hagra Constrictor's two and Servant of the Scale's one:
+# Lizrog gets four. The second Lizrog is killed in response: the counters still come off (the ruling).
+
+[Variant]
+Bot1: hand 10; maximum 40
+Bot2: hand 4; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Black Lotus
+Hagra Constrictor
+Servant of the Scale
+Galloping Lizrog
+Galloping Lizrog
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hagra Constrictor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Galloping Lizrog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters(Hagra Constrictor: 1; Servant of the Scale: 1)
+Bot1.Target(Bot1.Battlefield.Hagra Constrictor)
+? Bot1.Battlefield.Galloping Lizrog.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Hagra Constrictor.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Servant of the Scale = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Galloping Lizrog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Galloping Lizrog#2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters(Hagra Constrictor: 1)
+
+[Expect]
+Bot1.Battlefield.Hagra Constrictor = (absent)
+Bot1.Battlefield.Galloping Lizrog.Counters.PlusOnePlusOne = 4

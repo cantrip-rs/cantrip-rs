@@ -1,0 +1,66 @@
+# Galloping Lizrog, the 2019-01-25 ruling: it enters with counters of its own (Metallic Mimic, naming Frog, and Hardened Scales:
+# two), which its ability may remove. Twice that many, four, are put at once, so Hardened Scales makes them five (CR 614.1a).
+# A second Lizrog's ability removes none, and none is put.
+
+[Variant]
+Bot1: hand 9; maximum 40
+Bot2: hand 2; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Metallic Mimic
+Hardened Scales
+Galloping Lizrog
+Galloping Lizrog
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Frog)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Galloping Lizrog.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Galloping Lizrog.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters(Galloping Lizrog: 2)
+? Bot1.Battlefield.Galloping Lizrog.Counters.PlusOnePlusOne = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Galloping Lizrog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters()
+
+[Expect]
+Bot1.Battlefield.Galloping Lizrog#1.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Galloping Lizrog#2.Counters.PlusOnePlusOne = 2
