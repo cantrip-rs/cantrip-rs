@@ -1,0 +1,44 @@
+# Stenn: with Enchantment chosen, its controller's {1}{W} enchantment costs {W}; their instant doesn't, nor the opponent's
+# enchantment (CR 601.2f). Each refusal has one Mox Pearl to pay with.
+
+[Bot1 Deck]
+Stenn, Paranoid Partisan
+Mox Pearl
+Mox Sapphire
+Angelic Renewal
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Angelic Renewal
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stenn, Paranoid Partisan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Enchantment)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Angelic Renewal.Cast(Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Disenchant.Cast(Mana: short)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angelic Renewal.Cast
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Angelic Renewal.Types = Enchantment
+Bot1.Hand.Count = 4

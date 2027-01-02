@@ -1,0 +1,54 @@
+# Stenn activated during an end step returns only at the next one, in the following turn (the 2022-09-09 ruling), and chooses a
+# type again as it enters: Enchantment first, then Instant, after which the {1}{W} instant costs {W} and the enchantment doesn't.
+
+[Bot1 Deck]
+Stenn, Paranoid Partisan
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Angelic Renewal
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stenn, Paranoid Partisan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Enchantment)
+[T3 Bot1.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Stenn, Paranoid Partisan.Activate
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Stenn, Paranoid Partisan = (absent)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Stenn, Paranoid Partisan = (absent)
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Instant)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Angelic Renewal.Cast(Mana: short)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Mox Sapphire)
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Stenn, Paranoid Partisan.Power = 2
+Bot1.Battlefield.Mox Sapphire = (absent)
