@@ -2812,6 +2812,19 @@ pub fn create_a_fish(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     Ok(())
 }
 
+/// The 2/1 colorless Construct artifact creature token with flying named Ballistic Boulder (CR 111.4, 702.9). Fire Navy
+/// Trebuchet and Mordor Trebuchet make it.
+pub static BALLISTIC_BOULDER: CardDef = CardDef {
+    name: "Ballistic Boulder",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Construct]),
+    power: Some(2),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    ..CardDef::BLANK
+};
+
 /// An 8/8 blue Octopus creature token (CR 702.174i). "Gift an Octopus" makes it.
 pub static OCTOPUS: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Blue)),
