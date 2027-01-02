@@ -1,0 +1,8 @@
+{
+  "name": "Kamahl, Heart of Krosa",
+  "manaCost": "{6}{G}{G}",
+  "type": "Legendary Creature — Human Druid",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "At the beginning of combat on your turn, creatures you control get +3/+3 and gain trample until end of turn.\n{1}{G}: Until end of turn, target land you control becomes a 1/1 Elemental creature with vigilance, indestructible, and haste. It's still a land.\nPartner (You can have two commanders if both have partner.)"
+}
