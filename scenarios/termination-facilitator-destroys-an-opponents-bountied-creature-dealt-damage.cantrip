@@ -1,0 +1,96 @@
+# {T}, only as a sorcery (CR 602.5d): a bounty counter on a creature or planeswalker. One an opponent controls is destroyed when it
+# is dealt damage that wouldn't kill it; your own bountied Tusker and an opponent's Giant without a counter survive the same
+# damage.
+
+[Bot1 Deck]
+Termination Facilitator
+Kalonian Tusker
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Shock
+Shock
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Hill Giant
+Hill Giant
+Black Lotus
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Termination Facilitator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kalonian Tusker.Cast
+Bot1.Pass
+Bot1.Battlefield.Termination Facilitator.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Counters.Bounty = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Hill Giant; Black Lotus
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Termination Facilitator.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Termination Facilitator.Activate(Bot1.Battlefield.Kalonian Tusker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kalonian Tusker.Counters.Bounty = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Kalonian Tusker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kalonian Tusker.Damage = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Hill Giant.Damage = 2
+
+[Expect]
+Bot1.Battlefield.Kalonian Tusker.Power = 3
+Bot2.Battlefield.Hill Giant.Power = 3

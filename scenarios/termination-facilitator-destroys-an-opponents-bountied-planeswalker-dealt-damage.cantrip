@@ -1,0 +1,44 @@
+# A planeswalker with a bounty counter that an opponent controls is destroyed when it is dealt damage that leaves it loyalty.
+
+[Bot1 Deck]
+Termination Facilitator
+Shock
+Mox Jet
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Jace Beleren
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Termination Facilitator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Termination Facilitator.Activate(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Jace Beleren.Counters.Bounty = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Jace Beleren; Black Lotus
+Bot2.Battlefield.Count = 0

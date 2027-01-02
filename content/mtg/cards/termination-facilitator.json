@@ -1,0 +1,8 @@
+{
+  "name": "Termination Facilitator",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Put a bounty counter on target creature or planeswalker. Activate only as a sorcery.\nWhenever a creature or planeswalker an opponent controls with a bounty counter on it is dealt damage, destroy it."
+}
