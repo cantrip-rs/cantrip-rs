@@ -1,0 +1,11 @@
+{
+  "name": "Moldgraf Monstrosity",
+  "manaCost": "{4}{G}{G}{G}",
+  "type": "Creature — Insect",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Trample\nWhen this creature dies, exile it, then return two creature cards at random from your graveyard to the battlefield.",
+  "keywords": [
+    "Trample"
+  ]
+}

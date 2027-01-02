@@ -1,0 +1,68 @@
+# Moldgraf Monstrosity dies (sacrificed to Altar's Reap): it is exiled, then two of the three creature cards in its controller's
+# graveyard enter the battlefield. The opponent's Memnite, killed by the same Pyroclasm, stays where it is (CR 603.10a).
+
+[Bot1 Deck]
+Memnite
+Memnite
+Memnite
+Mox Ruby
+Mox Pearl
+Pyroclasm
+Black Lotus
+Black Lotus
+Moldgraf Monstrosity
+Mox Emerald
+Mox Jet
+Altar's Reap
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Moldgraf Monstrosity.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Altar's Reap.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+
+[Expect]
+Exile = Moldgraf Monstrosity
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Graveyard.Memnite.Power = 1
+Bot2.Graveyard.Memnite.Power = 1
+Bot2.Battlefield =
