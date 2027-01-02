@@ -1,0 +1,65 @@
+# Quest for the Necropolis gets a quest counter for each land of its controller that enters, not the opponent's. With two, its
+# ability costs {3}{B}: four Moxen pay it exactly. It puts a creature card from the opponent's graveyard onto the battlefield
+# under its controller's control; a noncreature card is no target (CR 601.2f, 115.1).
+
+[Bot1 Deck]
+Quest for the Necropolis
+Black Lotus
+Forest
+Forest
+Mox Jet
+Mox Pearl
+Shock
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Quest for the Necropolis.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quest for the Necropolis.Counters.Quest = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+? Bot1.Battlefield.Quest for the Necropolis.Counters.Quest = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quest for the Necropolis.Counters.Quest = 2
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Battlefield.Quest for the Necropolis.Activate(Shock)
+Bot1.Battlefield.Quest for the Necropolis.Activate(Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Quest for the Necropolis = (absent)
+Bot2.Graveyard =
