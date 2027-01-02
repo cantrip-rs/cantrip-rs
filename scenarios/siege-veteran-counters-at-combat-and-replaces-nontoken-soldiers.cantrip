@@ -1,0 +1,100 @@
+# At your beginning of combat a +1/+1 counter goes on a creature you control (Bot2's is refused). A nontoken Soldier you control
+# dying makes a 1/1 colorless Soldier artifact token; the token dying makes nothing, and Bot2's Soldier dying makes nothing. Then
+# Wrath of God kills Siege Veteran with two other nontoken Soldiers at once: a token for each (CR 603.10a, the ruling
+# 2022-10-14), and none for itself.
+
+[Bot1 Deck]
+Siege Veteran
+Elite Vanguard
+Mox Ruby
+Mox Pearl
+Plains
+Lightning Bolt
+Black Lotus
+Soldier of the Pantheon
+Lightning Bolt
+Elite Vanguard
+Wrath of God
+Plains x20
+
+[Bot2 Deck]
+Elite Vanguard
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Siege Veteran.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Bot2.Battlefield.Elite Vanguard)
+Bot1.Target(Bot1.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elite Vanguard.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token.Types = Artifact; Creature
+? Bot1.Battlefield.Soldier Token.Subtypes = Soldier
+? Bot1.Battlefield.Soldier Token.Colors = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soldier Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Soldier Token = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soldier of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Siege Veteran)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Soldier Token#1.Toughness = 1
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard = Elite Vanguard; Island; Island
+Bot1.Battlefield.Count = 5
