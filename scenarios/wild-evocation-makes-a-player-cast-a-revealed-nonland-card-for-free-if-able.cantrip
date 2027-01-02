@@ -1,0 +1,41 @@
+# Wild Evocation: Bot2's revealed Grizzly Bears is cast as the ability resolves, without paying, at a time it couldn't be
+# (upkeep), and resolves afterwards (the rulings). At Bot1's upkeep Bot1's revealed Counterspell has no target and stays in its
+# hand.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wild Evocation
+Counterspell
+Counterspell
+Counterspell
+Counterspell
+Counterspell x20
+
+[Bot2 Deck]
+Grizzly Bears x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wild Evocation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Turn = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield = Grizzly Bears
+Bot1.Battlefield = Wild Evocation
+Bot1.Hand.Count = 5

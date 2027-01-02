@@ -1,0 +1,65 @@
+# The ruling on mandatory additional costs: on turn 2 Bot2 reveals Fling with no creature to sacrifice, and it stays in the hand; on
+# turn 4 it has a Memnite, so it casts Fling, sacrificing it, for no mana. At Bot1's upkeep in between its hand is empty: nothing
+# is revealed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wild Evocation
+Ornithopter
+Ornithopter
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Fling x7
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wild Evocation.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+? Bot2.Graveyard.Count = 0
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1)
+Bot2.Choose(Memnite)
+? Stack = Fling
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Graveyard = Fling; Memnite
+Bot2.Hand.Count = 6
