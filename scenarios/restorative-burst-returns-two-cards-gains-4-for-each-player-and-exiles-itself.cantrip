@@ -1,0 +1,58 @@
+# Restorative Burst, the back of Pestilent Cauldron: a creature card and a land card return, an artifact and a sorcery
+# being no targets, each player gains 4, and the spell is exiled. On turn 7 a second returns a planeswalker card alone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+One with Nothing
+Memnite
+Forest
+Jace Beleren
+Pestilent Cauldron
+Black Lotus
+Pestilent Cauldron
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pestilent Cauldron.Cast(Ability: back face)
+! Bot1.Target(Bot1.Graveyard.Black Lotus; Bot1.Graveyard.One with Nothing)
+Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot1.Hand.Count = 2
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pestilent Cauldron.Cast(Ability: back face)
+Bot1.Target(Bot1.Graveyard.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 28
+Bot2.Life = 28
+Bot1.Hand = Jace Beleren; Memnite
+Exile = Pestilent Cauldron; Pestilent Cauldron

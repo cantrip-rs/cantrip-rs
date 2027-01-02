@@ -1,0 +1,12 @@
+{
+  "name": "Pestilent Cauldron",
+  "manaCost": "{2}{B}",
+  "type": "Artifact",
+  "oracleText": "{T}, Discard a card: Create a 1/1 black and green Pest creature token with \"When this token dies, you gain 1 life.\"\n{1}, {T}: Each opponent mills cards equal to the amount of life you gained this turn.\n{4}, {T}: Exile four target cards from a single graveyard. Draw a card.",
+  "backFace": {
+    "name": "Restorative Burst",
+    "manaCost": "{3}{G}{G}",
+    "type": "Sorcery",
+    "oracleText": "Return up to two target creature, land, and/or planeswalker cards from your graveyard to your hand. Each player gains 4 life. Exile Restorative Burst."
+  }
+}

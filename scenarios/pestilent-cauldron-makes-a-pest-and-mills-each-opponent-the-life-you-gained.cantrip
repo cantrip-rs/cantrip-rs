@@ -1,0 +1,74 @@
+# Pestilent Cauldron: discarding a card makes a Pest; on turn 4 Bot1 has lost 3 and gained 5, and each opponent mills 5, the
+# life gained without regard to the life lost (its ruling). On turn 7 Bot1 has gained none that turn, and nobody mills.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Pestilent Cauldron
+Lightning Bolt
+Chaplain's Blessing
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Pestilent Cauldron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Pestilent Cauldron.Activate(Ability: Discard)
+Bot1.Choose(Island#1)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chaplain's Blessing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 22
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Pestilent Cauldron.Activate(Ability: mills)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard.Count = 5
+? Bot3.Graveyard.Count = 5
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Pestilent Cauldron.Activate(Ability: mills)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 5
+Bot3.Graveyard.Count = 5
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Pest Token.Colors = Black; Green
+Bot1.Battlefield.Pest Token.Power = 1
