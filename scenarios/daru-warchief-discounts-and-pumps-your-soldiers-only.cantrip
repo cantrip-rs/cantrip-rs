@@ -1,0 +1,62 @@
+# Daru Warchief: "Soldier spells you cast cost {1} less to cast. Soldier creatures you control get +1/+2." Glory Seeker ({1}{W})
+# costs {W}; a Bear is no Soldier; Bot2's Glory Seeker is neither cheaper (one Plains cannot pay it) nor pumped.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Mox Emerald
+Daru Warchief
+Glory Seeker
+Grizzly Bears
+Plains x16
+
+[Bot2 Deck]
+Plains
+Mox Jet
+Glory Seeker
+Plains x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Daru Warchief.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Daru Warchief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Glory Seeker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+! Bot2.Hand.Glory Seeker.Cast(Mana: short)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Glory Seeker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Daru Warchief.Types = Creature
+Bot1.Battlefield.Daru Warchief.Power = 2
+Bot1.Battlefield.Daru Warchief.Toughness = 3
+Bot1.Battlefield.Glory Seeker.Power = 3
+Bot1.Battlefield.Glory Seeker.Toughness = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Glory Seeker.Power = 2
+Bot2.Battlefield.Glory Seeker.Toughness = 2

@@ -1,0 +1,8 @@
+{
+  "name": "Daru Warchief",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Soldier spells you cast cost {1} less to cast.\nSoldier creatures you control get +1/+2."
+}
