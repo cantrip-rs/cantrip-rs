@@ -1,0 +1,6 @@
+{
+  "name": "Worldfire",
+  "manaCost": "{6}{R}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile all permanents. Exile all cards from all hands and graveyards. Each player's life total becomes 1."
+}
