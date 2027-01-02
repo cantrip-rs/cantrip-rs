@@ -1729,12 +1729,45 @@ pub fn plus_one_counter_on_this_and_scry<const N: usize>(g: &mut dyn Game, item:
 
 /// "You may put a [kind] counter on [this permanent]" (CR 122.1, 608.2d), `KIND` being `CounterKind::X as usize`: asked of the
 /// ability's controller as it resolves, and only while the source is still the permanent that triggered; once it has left the
-/// battlefield it is a new object (CR 400.7), so nothing is asked and nothing is put. Mold Adder and Taurean Mauler (+1/+1),
+/// battlefield it is a new object (CR 400.7), so nothing is asked and nothing is put. Nor is it asked where the counter can't be put
+/// on it (Solemnity): an impossible option can't be chosen (CR 608.2d). Mold Adder and Taurean Mauler (+1/+1),
 /// Beastmaster Ascension (quest), Vile Requiem and the other enchantments that gain a verse counter each upkeep, and the Bakus (ki)
 /// print it.
 pub fn may_put_a_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if ask_may_this_card(g, item, Purpose::PutCounters(CounterKind::ALL[KIND], 1))? {
+    if can_take_counters(g, item.object, CounterKind::ALL[KIND]) && ask_may_this_card(g, item, Purpose::PutCounters(CounterKind::ALL[KIND], 1))? {
         counters_on_self::<KIND, 1>(g, item)?;
+    }
+    Ok(())
+}
+
+/// Whether nothing keeps counters of `kind` from being put on `object` (CR 122.6, 101.2), for an effect that offers to put them: an
+/// impossible option can't be chosen (CR 608.2d), so nothing is asked then. A ban is on permanents, and a card in another zone takes
+/// them (Solemnity's ruling on suspended cards); a phased-out permanent is treated as though it doesn't exist (CR 702.26b).
+fn can_take_counters(g: &dyn Game, object: ObjectId, kind: CounterKind) -> bool {
+    match g.obj(object).zone.kind() {
+        ZoneKind::PhasedOut => false,
+        ZoneKind::Battlefield => !g.counters_banned(object, g.controller(object), kind),
+        _ => true,
+    }
+}
+
+const COUNTERS_FOR_ITS_POWER: Question = Question::new(
+    "CountersForItsPower",
+    "put X +1/+1 counters on it, where X is that creature's power?",
+    "X +1/+1 counters, X being the power of the creature the ability triggered for",
+    "Put the counters",
+    "Don't",
+);
+
+/// "You may put X +1/+1 counters on [this creature], where X is that creature's power" (CR 603.5, 608.2d, 608.2h), "that creature"
+/// being the one the trigger is about: X is its power as the ability resolves, or as it last was on the battlefield if it has left.
+/// The ability's controller decides as it resolves. Nothing is asked when no counter could be put: a power of 0 or less (CR 107.1b),
+/// this creature gone (CR 400.7), or counters that can't be put on it. Hamletback Goliath and Kresh the Bloodbraided print it.
+pub fn may_put_counters_for_that_creatures_power_on_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(creature) = item.subject else { return Ok(()) };
+    let x = crate::targets::power_or_last_known(g, creature);
+    if x > 0 && can_take_counters(g, item.object, CounterKind::PlusOne) && ask_may_this_card(g, item, Purpose::Ask(&COUNTERS_FOR_ITS_POWER))? {
+        g.add_counters(item.object, CounterKind::PlusOne, x);
     }
     Ok(())
 }
@@ -8289,11 +8322,14 @@ pub fn minus_one_counters_on_target<const N: i32>(g: &mut dyn Game, item: &Stack
 }
 
 /// "You may put a -1/-1 counter on target creature" (CR 603.3d, 608.2d): the target is chosen as the trigger goes on the stack, and
-/// its controller chooses whether to put the counter as it resolves. Nothing is asked if the target is no longer legal (CR 608.2b).
+/// its controller chooses whether to put the counter as it resolves. Nothing is asked if the target is no longer legal (CR 608.2b)
+/// or can't have the counter put on it (CR 608.2d).
 /// Festering Mummy and Necropede print it.
 pub fn may_put_a_minus_one_counter_on_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
-    if ask_may(g, item.controller, item.object, Purpose::PutCounters(CounterKind::MinusOne, 1))? {
+    if can_take_counters(g, creature, CounterKind::MinusOne)
+        && ask_may(g, item.controller, item.object, Purpose::PutCounters(CounterKind::MinusOne, 1))?
+    {
         g.add_counters(creature, CounterKind::MinusOne, 1);
     }
     Ok(())
@@ -8317,10 +8353,12 @@ pub fn plus_one_counter_on_target(g: &mut dyn Game, item: &StackItem) -> Result<
 }
 
 /// "You may put a +1/+1 counter on target creature" (CR 608.2d, 122.1a): the choice is made as the ability resolves, and only while
-/// the target is still legal (CR 608.2b). Fungal Behemoth and Oath of the Ancient Wood print it.
+/// the target is still legal (CR 608.2b) and the counter can be put on it. Fungal Behemoth and Oath of the Ancient Wood print it.
 pub fn may_put_a_plus_one_counter_on_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
-    if ask_may(g, item.controller, item.object, Purpose::PutCounters(CounterKind::PlusOne, 1))? {
+    if can_take_counters(g, creature, CounterKind::PlusOne)
+        && ask_may(g, item.controller, item.object, Purpose::PutCounters(CounterKind::PlusOne, 1))?
+    {
         g.add_counters(creature, CounterKind::PlusOne, 1);
     }
     Ok(())

@@ -1,0 +1,37 @@
+# Taurean Mauler: "you may put a +1/+1 counter on this creature" under Solemnity, whose text keeps counters off creatures. An impossible option
+# can't be chosen (CR 608.2d), so when Bot2 casts Memnite on turn 2 the ability resolves and Bot1 is asked nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Taurean Mauler
+Solemnity
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Taurean Mauler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Taurean Mauler.Power = 2
+Bot1.Battlefield.Taurean Mauler.Counters.PlusOnePlusOne = (absent)
