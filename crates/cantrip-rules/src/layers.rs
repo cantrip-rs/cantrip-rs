@@ -3803,8 +3803,9 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
 /// not, a counter of every kind on both, the source kicked, at its highest class level and with choices made (a creature type, a
 /// color, a player, and two ordered basic land types), the object under the other player's control, and life totals high; a crowded game (another of the
 /// source's card, another of the object's - for a creature, one that shares its creature types - an artifact, a black and a
-/// white permanent, a Goblin, two Forests, a snow land, a Mountain/Forest, an Equipment attached to the source, creature cards
-/// and an instant card in the graveyards and cards in hand), with a history; and the source in a hand.
+/// white permanent, a Goblin, a Wolf, two Forests, a snow land, a Mountain/Forest, an Equipment attached to the source, creature
+/// cards and an instant card in the graveyards, cards in hand, and two creature cards exiled with the source, one with first
+/// strike and protection from black and one with an activated ability), with a history; and the source in a hand.
 ///
 /// The crowded game's history is of this turn: the source, the object and the other of its card entered, and then the creatures
 /// among them were declared as attackers. The other scenes have none.
@@ -3871,7 +3872,7 @@ fn contract_scene(cards: &'static CardTable, card: CardId, target: CardId, scene
         // Mons's Goblin Raiders: what a copy made a Goblin beside its own types (`contract_pairs`) shares a type with and the object
         // doesn't, so a count of the creatures that share one (Coat of Arms) is 1 for the object and 2 for the copy. With the
         // other Bear alone it would be 1 and 0, and an effect that does nothing to one of two objects passes for a guard.
-        for name in ["Sol Ring", "Bloodghast", "White Knight", "Mons's Goblin Raiders", "Forest", "Forest", "Snow-Covered Forest", "Taiga"] {
+        for name in ["Sol Ring", "Bloodghast", "White Knight", "Mons's Goblin Raiders", "Young Wolf", "Forest", "Forest", "Snow-Covered Forest", "Taiga"] {
             put(cards.find(name), Zone::BATTLEFIELD, None);
         }
         put(cards.find("Colossus Hammer"), Zone::BATTLEFIELD, Some(source));
@@ -3888,6 +3889,13 @@ fn contract_scene(cards: &'static CardTable, card: CardId, target: CardId, scene
             for _ in 0..3 {
                 put(Some(target), Zone::hand(p), None);
             }
+        }
+        // Exiled by an ability of the source's own text (CR 607.2a), for what reads the cards exiled with it (Eater of Virtue).
+        // Llanowar Elves has an activated ability to lend, White Knight keywords.
+        let exiled = ["Llanowar Elves", "White Knight"].map(|name| put(cards.find(name), Zone::exile(PlayerId(0)), None));
+        let by = cards.linked_to(&state, source);
+        for exiled in exiled.into_iter().flatten() {
+            state.update_obj(exiled, |o| o.exiled = Some(cantrip_state::ExileLink::new(by, Zone::graveyard(PlayerId(0)), false)));
         }
         state.see_statics();
         (state, log) = contract_history(cards, state, &[Some(source), Some(object), another]);

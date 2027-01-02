@@ -416,10 +416,6 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts Auras attached to it, and the synthetic boards hold no attachments; its scenarios show two controllers' Auras, removal of an Aura, an Equipment on it and an Aura on another creature",
     ),
     (
-        "Mirror Golem",
-        "its effect gives protection from the card types of the card exiled with it, a link no synthetic state makes; its scenarios show both types of an exiled artifact creature, an exiled instant, and none with nothing exiled",
-    ),
-    (
         "Academy Instructor",
         "its effect counts Officer tokens its controller controls, and the synthetic boards hold none; a scenario of the card shows the +1/+0 for itself as an Officer token",
     ),
@@ -452,10 +448,6 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts Treasures its controller controls, and the synthetic boards hold none; a scenario of the card shows the +1/+1 for each",
     ),
     (
-        "Agatha's Soul Cauldron",
-        "its effect gives the abilities of the creature cards exiled with it (`Obj::exiled`), a link no synthetic state makes; it reads them through the view and writes abilities only",
-    ),
-    (
         "Evershrike",
         "its effect counts the Auras attached to it, and the synthetic boards hold no attachments; its scenario shows Pacifism attached to it and +2/+2 for that one Aura",
     ),
@@ -466,14 +458,6 @@ const INERT: &[(&str, &str)] = &[
     (
         "Manascape Refractor",
         "its effect gives the activated abilities of every land on the battlefield, and the synthetic boards hold no land there beside the object asked about; its scenarios show the abilities of a Forest, a Strip Mine and a Shivan Gorge, those of both players' lands, and none with no land left; it reads them through the view and writes abilities only",
-    ),
-    (
-        "Territory Forge",
-        "its effect gives the activated abilities of the artifact or land card exiled with it, and the mana ability a basic land's subtype implies (CR 305.6), a link no synthetic state makes; it reads them through the view and writes abilities only",
-    ),
-    (
-        "Drach'Nyen",
-        "its bonus is the power of the card exiled with it, a link no synthetic state makes; its scenarios show an exiled card's power, a power defined in exile, and only menace with nothing exiled",
     ),
     (
         "Psychic Paper",
@@ -504,14 +488,6 @@ const INERT: &[(&str, &str)] = &[
         "the ability it grants is a rule of the declaration of attackers (`CardDef::attack_limits`, CR 508.1c) that the core asks of Tomik; the granted ability's effect changes no characteristic",
     ),
     (
-        "Duplicant",
-        "it reads the creature card exiled with it, through the link to the exiled card (`Obj::exiled`), which no synthetic state makes; its scenarios show the power, toughness and creature types of the exiled card, of the later of two, and its own again once that card has left exile",
-    ),
-    (
-        "Death-Mask Duplicant",
-        "its effect gives the abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show flying, first strike, double strike, haste, trample, fear, landwalk and protection of exiled cards",
-    ),
-    (
         "Escaped Shapeshifter",
         "its effect copies flying, first strike, trample and protection from colors from the creatures of its controller's opponents, and the synthetic boards hold none that has them; its scenarios show each of the four shared, none from a creature of its controller, and none from another Escaped Shapeshifter",
     ),
@@ -526,10 +502,6 @@ const INERT: &[(&str, &str)] = &[
     (
         "Strata Scythe",
         "its effect counts the lands with the name of the card exiled with it, a link no synthetic state makes; its scenarios show +1/+1 for each such land of every player",
-    ),
-    (
-        "Dark Impostor",
-        "its effect gives the activated abilities of the creature cards exiled with it, a link no synthetic state makes; its scenarios show the mana ability of an exiled Elf being activated by the Impostor",
     ),
     (
         "Knight of the Reliquary",
@@ -564,16 +536,8 @@ const INERT: &[(&str, &str)] = &[
         "its ability changes no characteristic: Muscle Burst asks for it as it counts the graveyards; its scenarios show the count with it in either player's graveyard, and without its abilities",
     ),
     (
-        "Myr Welder",
-        "its effect grants the activated abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show the abilities of one and of several exiled artifacts",
-    ),
-    (
         "Mairsil, the Pretender",
         "its effect grants the activated abilities of the exiled cards its controller owns with cage counters on them, and no synthetic board puts a cage counter on a card; its scenarios show the abilities of caged cards, none for a card without a cage counter or while another player controls it, and the limit of one activation each turn",
-    ),
-    (
-        "Steward of the Harvest",
-        "its effect grants the activated abilities of the land cards exiled with it, a link no synthetic state makes; its scenarios show a Forest's, a Strip Mine's and a Mountain's",
     ),
     (
         "Rex, Cyber-Hound",
@@ -582,10 +546,6 @@ const INERT: &[(&str, &str)] = &[
     (
         "Kelsien, the Plague",
         "its effect counts the experience counters its controller has, and the synthetic players have none; its scenarios show +1/+1 for each experience counter from a ping that kills, and none from a ping that does not kill",
-    ),
-    (
-        "Idris, Soul of the TARDIS",
-        "its +X/+X reads the mana value of the card exiled with it and it grants that card's abilities, both through the link to the exiled card (`Obj::exiled`), which no synthetic state makes; its scenarios show 4/4 while Sol Ring is exiled, the mana ability of an exiled Sol Ring, the triggered ability of an exiled Dragon's Claw, and 6/6 with the abilities of both cards when two are exiled",
     ),
     (
         "Evin, Waterdeep Opportunist",
@@ -636,10 +596,6 @@ const INERT: &[(&str, &str)] = &[
         "its effect copies the activated abilities of the other creatures its controller controls, and the synthetic boards hold no creature with an activated ability; its scenarios show the abilities of its controller's creatures (a granted one too), none of an opponent's, and none from a creature with its own name",
     ),
     (
-        "Phyrexian Ingester",
-        "its effect adds the power and toughness of the creature card exiled with it, a link no synthetic state makes; its scenarios show a Tarmogoyf's changing with the graveyards, and nothing for a card that is no creature card",
-    ),
-    (
         "Drana and Linvala",
         "its effect copies the activated abilities of the creatures its controller's opponents control, and the synthetic boards hold no creature with an activated ability; its scenarios show the lent ability of an opposing creature, none of its controller's own creatures and none of an opposing noncreature artifact",
     ),
@@ -658,10 +614,6 @@ const INERT: &[(&str, &str)] = &[
     (
         "Thorin, King of Durin's Folk",
         "its effect counts artifact tokens its controller controls, and the synthetic boards hold none; its scenarios show the +1/+0 for each Treasure on another Dwarf, and none for a nontoken artifact",
-    ),
-    (
-        "Hazel's Brewmaster",
-        "its effect gives the activated abilities of the creature cards exiled with it, a link no synthetic state makes; it reads them through the view and writes abilities only",
     ),
     (
         "Hold the Gates",
