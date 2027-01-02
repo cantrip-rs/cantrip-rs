@@ -1,0 +1,58 @@
+# Field Marshal: "other Soldier creatures", whoever controls them, get +1/+1 and first strike; the Marshal, a Soldier itself,
+# and Grizzly Bears, no Soldier, do not. Bot1's Elite Vanguard (3/2 first strike) attacks and kills the Hill Giant blocking it
+# before being dealt damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Field Marshal
+Elite Vanguard
+Grizzly Bears
+Mox Emerald
+Mox Ruby
+Island x12
+[Bot2 Deck]
+Island
+Black Lotus
+Elite Vanguard
+Hill Giant
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Field Marshal.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Elite Vanguard.Power = 3
+? Bot1.Battlefield.Elite Vanguard.Toughness = 2
+? Bot1.Battlefield.Elite Vanguard.Keywords = FirstStrike
+? Bot1.Battlefield.Field Marshal.Power = 2
+? Bot1.Battlefield.Field Marshal.Keywords = (absent)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Attack(Elite Vanguard > Bot2)
+Bot2.Block(Hill Giant > Elite Vanguard)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield.Elite Vanguard.Damage = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Field Marshal",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Soldier creatures get +1/+1 and have first strike. (They deal combat damage before creatures without first strike.)"
+}
