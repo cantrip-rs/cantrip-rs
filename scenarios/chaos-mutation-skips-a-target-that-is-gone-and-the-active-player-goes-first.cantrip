@@ -1,0 +1,64 @@
+# Three players, a creature of each is targeted. Bot2 kills its own Memnite in response: it is not exiled, so Bot2 reveals nothing.
+# Bot1, the active player, replaces its creature first, so Bot3's Soul Warden enters after Grizzly Bears and does not see it enter
+# (as the 2016-11-08 rulings on Divergent Transformations say of the same words).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Memnite
+Chaos Mutation
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Memnite
+Gut Shot
+Mox Ruby
+Island x5
+Centaur Courser
+Island x10
+
+[Bot3 Deck]
+Memnite
+Island x7
+Soul Warden
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chaos Mutation.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite; Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gut Shot.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Mox Ruby
+Bot3.Battlefield = Soul Warden
+Bot3.Life = 20
+Exile = Memnite; Memnite

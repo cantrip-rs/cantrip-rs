@@ -1,0 +1,40 @@
+# Bot1's only library cards are lands: Chaos Mutation exiles Memnite, every card is revealed and goes to the bottom, and no
+# creature enters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Memnite
+Chaos Mutation
+Island
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chaos Mutation.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Bot1.Library.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 3
+Bot1.Battlefield.Count = 3
+Exile = Memnite

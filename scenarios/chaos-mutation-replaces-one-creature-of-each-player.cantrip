@@ -1,0 +1,62 @@
+# Chaos Mutation: two creatures of one player are refused as targets (the 2022-10-07 ruling). Exiling Bot1's Memnite and Bot2's
+# Centaur Courser, each player reveals from their own library to a creature: Bot1 over two Islands to Grizzly Bears, Bot2 to
+# Phyrexian Walker on top; the passed-over Islands go to the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Memnite
+Chaos Mutation
+Island
+Island
+Island
+Grizzly Bears
+Island x5
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Centaur Courser
+Island x5
+Phyrexian Walker
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chaos Mutation.Cast
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Centaur Courser)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Types = Creature
+Bot2.Battlefield.Phyrexian Walker.Types = Artifact; Creature
+Bot2.Battlefield.Memnite.Types = Artifact; Creature
+Exile = Centaur Courser; Memnite
