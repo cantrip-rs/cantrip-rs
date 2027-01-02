@@ -1,0 +1,12 @@
+{
+  "name": "Yidaro, Wandering Monster",
+  "manaCost": "{5}{R}{R}",
+  "type": "Legendary Creature — Dinosaur Turtle",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Trample, haste\nCycling {1}{R}\nWhen you cycle this card, shuffle it into your library from your graveyard. If you've cycled a card named Yidaro, Wandering Monster four or more times this game, put it onto the battlefield from your graveyard instead. (Do this before you draw.)",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

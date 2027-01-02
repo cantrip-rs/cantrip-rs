@@ -1,0 +1,54 @@
+# With Bot2's Leyline of the Void each cycled Yidaro is exiled, not in the graveyard: it can't be shuffled in, and the first
+# three cycles shuffle the library all the same (the ruling). The fourth time "instead" applies: nothing is put onto
+# the battlefield and nothing is shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Yidaro, Wandering Monster
+Yidaro, Wandering Monster
+Yidaro, Wandering Monster
+Yidaro, Wandering Monster
+Island x20
+
+[Bot2 Deck]
+Leyline of the Void
+Island x20
+
+[Actions]
+Bot2.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Yidaro, Wandering Monster.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Yidaro, Wandering Monster.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Yidaro, Wandering Monster.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Shuffles = 3
+Bot1.Hand.Yidaro, Wandering Monster.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Shuffles = 3
+Bot1.Battlefield =
