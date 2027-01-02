@@ -1,0 +1,9 @@
+{
+  "name": "Savage Summoning",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "This spell can't be countered.\nThe next creature spell you cast this turn can be cast as though it had flash. That spell can't be countered. That creature enters with an additional +1/+1 counter on it.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}
