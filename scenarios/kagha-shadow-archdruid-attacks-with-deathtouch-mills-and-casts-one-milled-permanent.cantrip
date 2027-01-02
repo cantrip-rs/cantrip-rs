@@ -1,0 +1,63 @@
+# Kagha (CR 701.17a, 601.3): attacking she gains deathtouch and mills Grizzly Bears and Forest. One of them can be used from the
+# graveyard: Bears is cast for its cost, and then the Forest can't be played. A card already there (discarded to Faithless
+# Looting, not from the library) is refused, and so is the Forest on the next turn.
+
+[Bot1 Deck]
+Gleemox x8
+Kagha, Shadow Archdruid
+Faithless Looting
+Mox Ruby
+Memnite
+Island
+Island
+Island
+Grizzly Bears
+Forest
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Kagha, Shadow Archdruid.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Island#1)
+[T3 Bot1.Main1]
+Bot1.Attack(Kagha, Shadow Archdruid > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kagha, Shadow Archdruid.Keywords = Deathtouch
+[T3 Bot1.Main2]
+! Bot1.Graveyard.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Graveyard.Grizzly Bears.Cast(Ability: Once during each of your turns)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Forest.Play
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Kagha, Shadow Archdruid.Keywords = (absent)
+Bot2.Life = 19

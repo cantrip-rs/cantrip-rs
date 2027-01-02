@@ -1,0 +1,50 @@
+# Kagha: Mental Note mills a flash creature on Bot2's turn, which may not be cast then ("during each of your turns"). On Bot1's
+# turn a milled Forest is played and uses up the turn's one use; an instant milled with it is never a "permanent spell".
+
+[Bot1 Deck]
+Gleemox x6
+Kagha, Shadow Archdruid
+Mental Note x2
+Bounding Wolf
+Shock
+Island
+Island
+Lightning Bolt
+Forest
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Kagha, Shadow Archdruid.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mental Note.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Mental Note; Shock; Bounding Wolf
+! Bot1.Graveyard.Bounding Wolf.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mental Note.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Lightning Bolt.Cast
+Bot1.Graveyard.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false

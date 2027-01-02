@@ -1,0 +1,73 @@
+# Kagha's rulings: a milled Forest played by Crucible of Worlds doesn't count as her "once", so Bot1 still casts the milled Grizzly Bears
+# by her. Then her once is spent: the milled Memnite can't be cast. Cloudshift makes her a new object, by which the Memnite is cast
+# the same turn. A milled Lotus Bloom has no mana cost to pay, so she never lets it be cast (CR 118.6).
+
+[Bot1 Deck]
+Gleemox x8
+Kagha, Shadow Archdruid
+Crucible of Worlds
+Mental Note x2
+Cloudshift
+Island
+Forest
+Grizzly Bears
+Island
+Lotus Bloom
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Variant]
+Bot1: hand 13; maximum 20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Kagha, Shadow Archdruid.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Crucible of Worlds.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mental Note.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mental Note.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Forest.Play(By: Crucible of Worlds)
+! Bot1.Graveyard.Lotus Bloom.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Graveyard.Grizzly Bears.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Cloudshift.Cast(Kagha, Shadow Archdruid)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Lotus Bloom.Cast
+Bot1.Graveyard.Memnite.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
