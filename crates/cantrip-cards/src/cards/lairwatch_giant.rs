@@ -1,12 +1,17 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::effects;
 use cantrip_oracle as oracle;
 
-/// "Whenever this creature blocks two or more creatures" (CR 509.3a, 603.2): once for its declaration as a blocker, when the
-/// creatures it was declared to block are two or more.
+/// "Whenever this creature blocks two or more creatures" (CR 509.3e): when a block, declared or made by an effect, brings the creatures it
+/// is blocking to two or more, and not when they were already (the ruling of 2007-10-01). Asked on the first creature it newly blocks.
 fn this_blocks_two_or_more(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    let fired = triggers::this_blocks(q, me.source, event)?;
-    (q.state().blocks.iter().filter(|block| block.blocker == me.source).count() >= 2).then_some(fired)
+    let Event::Blocks { blocker, attacker, blocker_was, .. } = *event else { return None };
+    if blocker != me.source {
+        return None;
+    }
+    let (before, now) = (blocker_was.blocking_before(q), q.creatures_blocked_by(blocker));
+    let first = now.iter().find(|id| !before.contains(id));
+    if before.len() < 2 && now.len() >= 2 && first == Some(&attacker) { Fired::PLAIN } else { None }
 }
 
 pub static CARD: CardDef = CardDef {

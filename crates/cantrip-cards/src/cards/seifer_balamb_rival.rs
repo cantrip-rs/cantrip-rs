@@ -2,13 +2,16 @@ use cantrip_api::*;
 use cantrip_mechanics::{combat, effects, goad, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever a creature attacking one of your opponents becomes blocked by two or more creatures" (CR 509.3e): once for each attacker, on
-/// the block that makes its second blocker, whoever controls the attacker. One attacking a planeswalker or a battle is attacking no
-/// player. The attacker is the subject.
+/// "Whenever a creature attacking one of your opponents becomes blocked by two or more creatures" (CR 509.3e): once for each attacker,
+/// whoever controls it, when a block brings its blockers to two or more, and not when they were already (General Jarkeld exchanging two
+/// blockers for two). Asked on the first creature that newly blocks it. One attacking a planeswalker or a battle is attacking no player.
+/// The attacker is the subject.
 fn attacker_becomes_blocked_by_two(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let (blocker, attacker) = event.becomes_blocked_by()?;
-    let second = q.state().blocks.iter().filter(|b| b.attacker == attacker).nth(1)?.blocker;
-    if second == blocker && combat::attacking_one_of_your_opponents(q.state(), asker.controller, attacker) {
+    let (Event::Blocks { blocker, attacker, attacker_was, .. } | Event::EnteredBlocking { blocker, attacker, attacker_was, .. }) = *event else { return None };
+    let (before, now) = (attacker_was.blockers_before(q), q.creatures_blocking(attacker));
+    let first = now.iter().find(|id| !before.contains(id));
+    let becomes_two = before.len() < 2 && now.len() >= 2 && first == Some(&blocker);
+    if becomes_two && combat::attacking_one_of_your_opponents(q.state(), asker.controller, attacker) {
         Fired::about(Target::Object(attacker))
     } else {
         None

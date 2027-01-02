@@ -1,0 +1,58 @@
+# Two Phyrexian Walkers attack Bot2 and two Memnites block each: Seifer triggers for both. General Jarkeld then exchanges their
+# blockers. Each has been blocked by two creatures all along and becomes blocked by two no second time (CR 509.3e): with both players passing,
+# combat damage is dealt at once.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Seifer, Balamb Rival
+General Jarkeld
+Phyrexian Walker x2
+Plains x20
+
+[Bot2 Deck]
+Memnite x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Seifer, Balamb Rival.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.General Jarkeld.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Phyrexian Walker#1 > Bot2; Phyrexian Walker#2 > Bot2)
+Bot1.Target(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite#1 > Phyrexian Walker#1; Memnite#2 > Phyrexian Walker#1; Memnite#3 > Phyrexian Walker#2; Memnite#4 > Phyrexian Walker#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.General Jarkeld.Activate
+Bot1.Target(Phyrexian Walker#1; Phyrexian Walker#2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Blockers.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Step = Damage
+? Bot1.Battlefield.Phyrexian Walker#1.Damage = 2
+
+[Expect]
+Turn = 5

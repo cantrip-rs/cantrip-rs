@@ -1,0 +1,65 @@
+# One Lairwatch Giant blocks Memnite; another blocks Benalish Hero and with it Grizzly Bears, the rest of its band (CR 702.22h), and triggers.
+# General Jarkeld exchanges the blockers of Memnite and the Hero. The first Giant now blocks the two creatures of the band, where it
+# blocked one: it triggers (the ruling of 2007-10-01; CR 509.3e). The second goes on blocking two, Memnite and the Bears, and does not.
+
+[Bot1 Deck]
+Black Lotus x4
+Lairwatch Giant x2
+Plains x20
+
+[Bot2 Deck]
+Black Lotus x2
+Benalish Hero
+Grizzly Bears
+General Jarkeld
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lairwatch Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lairwatch Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.General Jarkeld.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Benalish Hero.Cast
+[T6 Bot2.Main1]
+Bot2.Attack(Benalish Hero > Bot1; Grizzly Bears > Bot1; Memnite > Bot1)
+Bot2.Choose(Grizzly Bears)
+Bot1.Block(Lairwatch Giant#1 > Memnite; Lairwatch Giant#2 > Benalish Hero)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Lairwatch Giant#1.Keywords = (absent)
+? Bot1.Battlefield.Lairwatch Giant#2.Keywords = FirstStrike
+Bot2.Battlefield.General Jarkeld.Activate
+Bot2.Target(Memnite; Benalish Hero)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Lairwatch Giant#1.Keywords = FirstStrike
+
+[Expect]
+Turn = 6

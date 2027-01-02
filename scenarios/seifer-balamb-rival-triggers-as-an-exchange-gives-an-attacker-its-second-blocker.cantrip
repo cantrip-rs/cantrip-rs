@@ -1,0 +1,59 @@
+# Two Phyrexian Walkers attack Bot2. Palace Guard blocks both and Memnite the second: Seifer triggers for the second. General Jarkeld then
+# exchanges their blockers: the Guard goes on blocking both and the Memnite blocks the first, which becomes blocked by two creatures, and
+# Seifer triggers for it (CR 509.3e).
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Seifer, Balamb Rival
+General Jarkeld
+Phyrexian Walker x2
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Palace Guard
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Seifer, Balamb Rival.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Palace Guard.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.General Jarkeld.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Phyrexian Walker#1 > Bot2; Phyrexian Walker#2 > Bot2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Phyrexian Walker#2; Palace Guard > Phyrexian Walker#1; Palace Guard > Phyrexian Walker#2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker#1.Keywords = (absent)
+? Bot1.Battlefield.Phyrexian Walker#2.Keywords = Deathtouch
+Bot1.Battlefield.General Jarkeld.Activate
+Bot1.Target(Phyrexian Walker#1; Phyrexian Walker#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker#1.Keywords = Deathtouch
+
+[Expect]
+Turn = 5
