@@ -1,0 +1,6 @@
+{
+  "name": "Quarrel's End",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, discard a card.\nDraw two cards and create a 1/1 white Human Soldier creature token."
+}

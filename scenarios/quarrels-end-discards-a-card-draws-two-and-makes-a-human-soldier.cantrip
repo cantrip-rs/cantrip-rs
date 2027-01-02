@@ -1,0 +1,31 @@
+# Quarrel's End: a chosen card is discarded as a cost, then two cards are drawn and a 1/1 white Human Soldier made.
+
+[Bot1 Deck]
+Black Lotus
+Quarrel's End
+Grizzly Bears
+Memnite
+Island x3
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Quarrel's End.Cast
+Bot1.Choose(Grizzly Bears)
+? Bot1.Graveyard.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Human Soldier Token.Power = 1
+Bot1.Battlefield.Human Soldier Token.Colors = White
+Bot1.Battlefield.Count = 1
