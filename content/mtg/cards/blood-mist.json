@@ -1,0 +1,6 @@
+{
+  "name": "Blood Mist",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of combat on your turn, target creature you control gains double strike until end of turn."
+}
