@@ -1,0 +1,74 @@
+# Cemetery Protector (flash) exiles Bot2's Grizzly Bears as it enters. Casting a creature spell makes a 1/1 white Human; casting
+# an instant and playing a land don't, and neither does Bot2's creature.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Cemetery Protector
+Memnite
+Island
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Lightning Bolt
+Memnite
+Mountain
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cemetery Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Exile = Grizzly Bears
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Token.Colors = White
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Human Token.Power = 1
+Bot1.Battlefield = Cemetery Protector; Human Token; Island; Memnite; Mox Ruby

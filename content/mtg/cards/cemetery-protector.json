@@ -1,0 +1,11 @@
+{
+  "name": "Cemetery Protector",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flash\nWhen this creature enters, exile a card from a graveyard.\nWhenever you play a land or cast a spell, if it shares a card type with the exiled card, create a 1/1 white Human creature token.",
+  "keywords": [
+    "Flash"
+  ]
+}
