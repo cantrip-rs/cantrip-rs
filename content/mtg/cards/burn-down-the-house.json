@@ -1,0 +1,6 @@
+{
+  "name": "Burn Down the House",
+  "manaCost": "{3}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Burn Down the House deals 5 damage to each creature and each planeswalker.\n• Create three 1/1 red Devil creature tokens with \"When this token dies, it deals 1 damage to any target.\" They gain haste until end of turn."
+}

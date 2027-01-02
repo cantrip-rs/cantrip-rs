@@ -1,0 +1,65 @@
+# Burn Down the House, first mode: 5 damage to each creature and planeswalker, its caster's too. Memnite (1/1) and Bot2's Gloom
+# Pangolin (1/5) die, Bot2's Jace Beleren dies, and Redwood Treefolk (3/6) lives with exactly 5 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Burn Down the House
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gloom Pangolin
+Black Lotus
+Jace Beleren
+Black Lotus
+Mox Emerald
+Mox Jet
+Redwood Treefolk
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gloom Pangolin.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Redwood Treefolk.Cast
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Burn Down the House.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield =
+Bot2.Battlefield.Redwood Treefolk.Damage = 5
+Bot2.Graveyard.Count = 5
+Bot2.Battlefield = Mox Emerald; Mox Jet; Redwood Treefolk
