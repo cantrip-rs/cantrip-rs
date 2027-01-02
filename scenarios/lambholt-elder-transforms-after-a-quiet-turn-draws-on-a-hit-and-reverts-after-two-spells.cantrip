@@ -1,0 +1,58 @@
+# Lambholt Elder: at the upkeep after a turn with spells (turn 1, the Elder itself) it stays; after turn 2, with none, it becomes
+# Silverpelt Werewolf (4/5), whose combat damage draws a card. Turn 4 has one spell each from both players, which is not two
+# by one player, so it stays Silverpelt at turn 5's upkeep; two Memnites on turn 5 turn it back at turn 6's.
+
+[Bot1 Deck]
+Black Lotus
+Lambholt Elder
+Mox Ruby
+Memnite
+Memnite
+Gut Shot
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lambholt Elder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Lambholt Elder.Power = 1
+? Bot1.Battlefield.Lambholt Elder.Toughness = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Silverpelt Werewolf.Power = 4
+? Bot1.Battlefield.Silverpelt Werewolf.Toughness = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Silverpelt Werewolf > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Hand.Count = 7
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gut Shot.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Silverpelt Werewolf.Power = 4
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Lambholt Elder.Power = 1
+? Bot1.Battlefield.Lambholt Elder.Toughness = 2
+
+[Expect]
+Bot2.Life = 15
