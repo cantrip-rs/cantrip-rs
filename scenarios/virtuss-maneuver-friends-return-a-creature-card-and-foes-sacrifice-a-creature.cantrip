@@ -1,0 +1,61 @@
+# Three players, on Bot1's turn: Bot1 and Bot3 are friends and each returns a creature card of their choice from their own
+# graveyard (Bot1 has two, Bot3 one), Bot2 is a foe and sacrifices a creature of their choice among two. A noncreature card
+# in a friend's graveyard is no choice (CR 101.4, 608.2d).
+
+[Bot1 Deck]
+Virtus's Maneuver
+Endless One
+Hangarback Walker
+Black Lotus
+Black Lotus
+Mox Jet
+Shock
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Endless One
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Endless One.Cast(X: 0)
+Bot1.Pass
+Bot1.Hand.Hangarback Walker.Cast(X: 0)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Endless One.Cast(X: 0)
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Virtus's Maneuver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot1; Bot3)
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Hangarback Walker)
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot1.Hand.Hangarback Walker.Power = 0
+Bot1.Graveyard.Endless One.Power = 0
+Bot3.Hand.Endless One.Power = 0
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter

@@ -1,0 +1,6 @@
+{
+  "name": "Virtus's Maneuver",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "For each player, choose friend or foe. Each friend returns a creature card from their graveyard to their hand. Each foe sacrifices a creature of their choice."
+}
