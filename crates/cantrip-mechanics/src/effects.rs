@@ -9357,3 +9357,17 @@ pub fn the_cast_spell_gains_rebound(g: &mut dyn Game, item: &StackItem) -> Resul
     }
     Ok(())
 }
+
+/// "Each player's life total becomes the number of creatures they control." (CR 119.5): every count is taken as it resolves, and
+/// each player gains or loses the difference, all in one event, so a player who can't gain life keeps a total below the count
+/// (CR 119.7). A player with no creature goes to 0 and loses as a state-based action (CR 704.5a). Biorhythm and Shaman of
+/// Forgotten Ways print it.
+pub fn each_life_total_becomes_their_creature_count(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    let changes: Vec<Together> = players
+        .into_iter()
+        .map(|player| Together::Life { player, amount: crate::creatures_you_control(g, player) as i32 - g.state().player(player).life })
+        .collect();
+    g.together(&changes);
+    Ok(())
+}
