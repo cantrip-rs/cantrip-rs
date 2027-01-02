@@ -1,0 +1,69 @@
+# Flensing Raptor: "Flying. Toxic 1. When this creature enters, another target creature you control with toxic gets +1/+1 and
+# gains flying until end of turn." Refused: a creature without toxic, Bot2's toxic creature, the Raptor itself. The pump ends with
+# the turn; the Raptor's combat damage gives a poison counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Crawling Chorus
+Myr Convert
+Memnite
+Flensing Raptor
+Island
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Crawling Chorus
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Flensing Raptor.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crawling Chorus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Myr Convert.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Crawling Chorus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Myr Convert.Activate(Color: White)
+Bot1.Hand.Flensing Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Memnite)
+! Bot1.Target(Bot2.Battlefield.Crawling Chorus)
+! Bot1.Target(Flensing Raptor)
+Bot1.Target(Myr Convert)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myr Convert.Power = 3
+? Bot1.Battlefield.Myr Convert.Toughness = 2
+? Bot1.Battlefield.Myr Convert.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Myr Convert.Power = 2
+? Bot1.Battlefield.Myr Convert.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Flensing Raptor > Bot2)
+! Bot2.Block(Crawling Chorus > Flensing Raptor)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Flensing Raptor.Power = 2
+Bot1.Battlefield.Flensing Raptor.Toughness = 2
+Bot1.Battlefield.Flensing Raptor.Types = Creature
+Bot2.Life = 18
+Bot2.Poison = 1
+Bot1.Battlefield.Flensing Raptor.Keywords = Flying
