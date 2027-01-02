@@ -1,0 +1,81 @@
+# A Memnite with Godsend blocks Bot2's Grizzly Bears. The first time Bot1 exiles nothing and the 4/4 Memnite kills them; the
+# second time, blocking another pair of Bears, it exiles them.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Godsend
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest x10
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Forest x12
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Godsend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Godsend.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Block(Memnite > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Block(Memnite > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Grizzly Bears)
+[T6 Bot2.Main2]
+
+[Expect]
+Exile = Grizzly Bears
+Bot2.Graveyard.Count = 3
+Bot1.Life = 20

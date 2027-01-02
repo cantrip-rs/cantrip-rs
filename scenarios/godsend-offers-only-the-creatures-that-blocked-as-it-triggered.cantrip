@@ -1,0 +1,48 @@
+# Brimaz blocks a Memnite with Godsend. Brimaz's ability resolves first, and its token enters blocking the Memnite: Godsend doesn't
+# trigger again, and the token isn't one of "those creatures" (CR 608.2k). Bot1 exiles Brimaz.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Godsend
+Forest x10
+[Bot2 Deck]
+Black Lotus
+Brimaz, King of Oreskos
+Plains x12
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Godsend.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Brimaz, King of Oreskos.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Godsend.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Block(Brimaz, King of Oreskos > Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Combat.Blocks = Brimaz, King of Oreskos > Memnite; Cat Soldier Token > Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Cat Soldier Token)
+Bot1.Choose(Brimaz, King of Oreskos)
+
+[Expect]
+Exile = Brimaz, King of Oreskos
+Bot2.Battlefield.Cat Soldier Token.Power = 1
