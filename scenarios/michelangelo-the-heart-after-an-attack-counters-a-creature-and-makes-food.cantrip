@@ -1,0 +1,38 @@
+# On turn 1 Bot1 has attacked with nothing: nothing triggers at its second main phase. On turn 3 Michelangelo (trample) attacks, and
+# at the second main phase puts a +1/+1 counter on Memnite and creates a Food.
+
+[Bot1 Deck]
+Black Lotus
+Michelangelo, the Heart
+Memnite
+Forest x10
+[Bot2 Deck]
+Island x14
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Michelangelo, the Heart.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Michelangelo, the Heart.Keywords = Trample
+Bot1.Attack(Michelangelo, the Heart > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Michelangelo, the Heart.Power = 2
+Bot1.Battlefield.Food Token.Types = Artifact
