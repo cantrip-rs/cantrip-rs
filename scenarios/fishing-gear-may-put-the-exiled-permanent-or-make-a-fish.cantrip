@@ -1,0 +1,71 @@
+# Fishing Gear: "Whenever equipped creature deals combat damage to a player, exile the top card of that player's library. If it's
+# a permanent card, you may put it onto the battlefield under your control. If you don't, create a 1/1 blue Fish creature token."
+# Bot2's Grizzly Bears comes under Bot1; the next, a Bear Bot1 leaves in exile (ruling), and then a Shock, each give a Fish.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fishing Gear
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island
+Grizzly Bears
+Island
+Shock
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Fishing Gear.Cast(Mana: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fishing Gear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Fishing Gear.Activate(Ability: Equip; Memnite)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Fishing Gear.Subtypes = Equipment
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Fish Token#2.Colors = Blue
+Bot1.Battlefield.Fish Token#2.Power = 1
+Bot1.Battlefield.Fish Token#2.Toughness = 1
+Bot1.Battlefield.Count = 5
+Exile = Grizzly Bears; Shock
+Bot2.Life = 17

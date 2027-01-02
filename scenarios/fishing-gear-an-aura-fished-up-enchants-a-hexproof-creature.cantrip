@@ -1,0 +1,52 @@
+# Fishing Gear: an Aura put onto the battlefield chooses what it enchants without targeting (ruling): Bot2's Pacifism
+# goes on its hexproof Gladecover Scout, not on its Black Knight, which has protection from white.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fishing Gear
+Memnite
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Gladecover Scout
+Black Lotus
+Black Knight
+Island
+Island
+Island
+Island
+Pacifism
+Island x16
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fishing Gear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Fishing Gear.Activate(Ability: Equip; Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Gladecover Scout.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Target(Black Knight)
+Bot1.Target(Gladecover Scout)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Pacifism.AttachedTo = Gladecover Scout
+Bot1.Battlefield.Pacifism.ManaValue = 2

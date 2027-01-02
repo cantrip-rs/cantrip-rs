@@ -1,0 +1,31 @@
+# Fishing Gear: with no card to exile, none was put onto the battlefield, so "if you don't" makes a Fish.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fishing Gear
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x8
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fishing Gear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Fishing Gear.Activate(Ability: Equip; Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Fish Token.Power = 1
+Exile =
+Bot2.Life = 19
