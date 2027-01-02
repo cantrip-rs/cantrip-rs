@@ -1,0 +1,49 @@
+# Impossible Girl: Clara Oswald is Bot1's commander, so Bot1 chooses a color before the game begins (CR 103.2c, 903.3). She is
+# that color on the battlefield and in the hand (CR 604.3), and it is her color identity (CR 903.4), so
+# Command Tower makes blue mana. The Tower and one Black Lotus do not cast her (four mana); a second Lotus does.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Clara Oswald
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Command Tower
+Ornithopter
+Wastes x30
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Colors(Blue)
+? Bot1.CommanderColorIdentity = Blue
+Bot1.Hand.Command Tower.Play
+Bot1.Battlefield.Command Tower.Activate(Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Command.Clara Oswald.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Clara Oswald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clara Oswald.Colors = Blue
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Clara Oswald)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 2
+Bot1.Hand.Clara Oswald.Colors = Blue
+Bot1.CommanderColorIdentity = Blue

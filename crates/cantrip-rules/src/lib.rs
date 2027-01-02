@@ -300,6 +300,8 @@ mod opponent_modes_tests;
 #[cfg(test)]
 mod pawprint_tests;
 #[cfg(test)]
+mod pay_to_end_tests;
+#[cfg(test)]
 mod special_action_cost_tests;
 #[cfg(test)]
 mod slot_targets_cost_tests;
@@ -1229,9 +1231,11 @@ impl Game {
                 let card = cards.get(game.state.obj(id).card);
                 card.opening_hand.is_some() || card.opening_reveal.is_some()
             };
+            // CR 103.2c: a commander's color may be chosen as it is put into the command zone.
             let begins = game.state.seats().any(|p| {
                 game.state.zone(Zone::hand(p)).iter().any(|&id| acts(id))
                     || game.state.player(p).companion_to_reveal.is_some()
+                    || !turn::commanders_choosing_color(&game, p).is_empty()
             });
             if begins {
                 game.state.frame_push(Frame::new(FrameKind::Opening));
@@ -3032,7 +3036,8 @@ impl<'a> Cx<'a> {
         // `effect_scope`); the layers apply those from one source on one object as one effect (CR 613.6,
         // `layers::collect_entries`). A replacement or prevention effect, found by its timestamp, has one of its own, as
         // does what a mana ability activated within the instruction makes (`with_mana_interval` begins its own scope).
-        let layered = layers::effect_layer(kind).is_some();
+        // "You may pay [cost] to end this effect" names the effect it is a part of by that timestamp (CR 116.2c).
+        let layered = layers::effect_layer(kind).is_some() || matches!(kind, EffectKind::PayToEnd(_));
         let timestamp = match self.g.effect_scope {
             Some(Some(shared)) if layered => shared,
             Some(None) if layered => {

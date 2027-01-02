@@ -3310,6 +3310,14 @@ unless they pay {1} before that draw step") is made with it by `Game::delayed_tr
 effect by its timestamp (`Delayed::unless`), and taking the action takes away that ability and ends the effect, which allowed
 the action once.
 
+"You may pay [cost] to end this effect" (CR 116.2c: the Licids) is `EffectKind::PayToEnd`, a part of the effect it ends: made in
+the one instruction with the effect's other parts, it has their timestamp (`begin_effect`), and the action, offered as the
+others are, ends every part with that timestamp and nothing else. So a Licid that became an Aura twice, each time by an
+activation of its own, is two effects, each paid for alone, and what the effect changed comes back as each ends: the
+permanent is no Aura and is a creature again, and the state-based actions unattach it (CR 704.5p). It is about the
+permanent, so it goes with it (CR 400.7), unlike `PlayerSpecialAction`, which is about the player. "This creature loses this
+ability" is another part, `EffectKind::LoseAbility`: that ability alone, every instance of it (CR 113.10b), in layer 6.
+
 "As an additional cost to cast this spell, you may sacrifice any number of nonland permanents. This spell costs {1} less
 to cast for each permanent sacrificed this way" (Rottenmouth Viper) is `pay::chosen::SACRIFICE` measured, its number the
 announcement, with `Cost::less_each`: how many is announced as the spell is cast (CR 601.2b), no X though it is announced as
@@ -5768,6 +5776,17 @@ it names sets up what the card says. That is a delayed triggered ability control
 603.7g), which doesn't look at the card again. `cantrip_mechanics::opening_hand` has the four the cards print. "When each
 opponent casts their first spell of the game" is one `DelayedWhen::WhenEvent` ability for each opponent, made about that player
 (`Delayed::watched_player`) and used up by the spell.
+
+### A commander's color
+
+"If [this card] is your commander, choose a color before the game begins. [This card] is the chosen color." (CR 903.4b, 103.2c: Clara
+Oswald.) `CardDef::chooses_commander_color` declares the first sentence. The opening asks each owner in turn order, after the companions
+are revealed and before any hand is drawn (`turn::choose_commander_colors`), with an ordinary `RequestKind::ChooseColors`. The choice is
+recorded with the commander's first object, the one `Obj::commander_id` names in every zone the commander goes to, so the second
+sentence, a characteristic-defining ability, reads the same color everywhere (`GameState::commanders_chosen_color`, CR 607.2p), and a
+card that is no commander has none. `commander_color_identity_of` adds the color. The choice applied as the deck was built too: where
+the deck's cards need exactly one color more than the commanders have, that color alone is offered. The deck rules
+(`DeckRules.IdentitiesOf`) let such a commander's deck have the cards of any one color more.
 
 ### Companion
 

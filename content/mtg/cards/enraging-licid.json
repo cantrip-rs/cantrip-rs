@@ -1,0 +1,8 @@
+{
+  "name": "Enraging Licid",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Licid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{R}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {R} to end this effect.\nEnchanted creature has haste."
+}

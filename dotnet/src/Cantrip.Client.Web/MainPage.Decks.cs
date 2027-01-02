@@ -944,12 +944,14 @@ public sealed partial class MainPage
     /// <summary>The cards the search finds, in the order chosen, legal in the deck's format and for Commander within its commanders' identity.</summary>
     private List<CatalogCard> SearchResults()
     {
-        HashSet<ColorView>? identity = null;
+        IReadOnlyList<HashSet<ColorView>> identities = [];
         List<CatalogCard> commanders = [];
         if (_editingFormat.IsCommander && _arrangement is { Command.Count: > 0 } arrangement)
         {
-            commanders = [.. arrangement.Command.Select(place => _catalogByName.GetValueOrDefault(_editorCards[place].Name)).OfType<CatalogCard>()];
-            identity = DeckRules.IdentityOf(commanders);
+            CatalogCard? CardAt(int place) => _catalogByName.GetValueOrDefault(_editorCards[place].Name);
+            commanders = [.. arrangement.Command.Select(CardAt).OfType<CatalogCard>()];
+            identities = DeckRules.IdentitiesOf(commanders,
+                arrangement.Columns.SelectMany(column => column).Concat(arrangement.Side).Concat(arrangement.Companion).Select(CardAt).OfType<CatalogCard>());
         }
 
         string[] words = _searchText.Text.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -961,7 +963,7 @@ public sealed partial class MainPage
         IEnumerable<CatalogCard> found = _catalogCards.Where(card =>
         {
             ObjectView face = card.Card;
-            if (!DeckRules.Fits(card, _editingFormat, identity, commanders))
+            if (identities.Count == 0 ? !DeckRules.Fits(card, _editingFormat, null) : !identities.Any(identity => DeckRules.Fits(card, _editingFormat, identity, commanders)))
             {
                 return false;
             }

@@ -1,0 +1,53 @@
+# Calming Licid enchants Gliding Licid, which may still use its ability ("can't attack" is all Calming says). Gliding
+# Licid becomes an Aura on Memnite and is no creature, so Calming Licid enchants what it can't and goes to the
+# graveyard (CR 704.5m, 303.4c). Then Bot2's Shock kills Memnite, and Gliding Licid goes there too.
+
+[Bot1 Deck]
+Gleemox x4
+Calming Licid
+Gliding Licid
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Calming Licid.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Gliding Licid.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Calming Licid.Activate(Bot1.Battlefield.Gliding Licid)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Calming Licid.AttachedTo = Gliding Licid
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gliding Licid.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Calming Licid
+? Bot1.Battlefield.Gliding Licid.AttachedTo = Memnite
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Gliding Licid; Memnite; Calming Licid
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox

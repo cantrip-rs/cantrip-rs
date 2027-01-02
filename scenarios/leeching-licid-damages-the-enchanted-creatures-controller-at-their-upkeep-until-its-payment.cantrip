@@ -1,0 +1,69 @@
+# Leeching Licid among three players: "{B}, {T}: ... becomes an Aura enchantment with enchant creature. Attach it to
+# target creature. You may pay {B} to end this effect." and "At the beginning of the upkeep of enchanted creature's
+# controller, this creature deals 1 damage to that player." {R} pays for neither. It enchants Bot3's Memnite on turn
+# 4: only Bot3's upkeep triggers it (turn 6). Bot1 pays {B} on turn 7, and Bot3's upkeep on turn 9 does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Leeching Licid
+Mox Ruby
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Leeching Licid.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Leeching Licid.Activate(Bot3.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Leeching Licid.Activate(Bot1.Battlefield.Swamp)
+Bot1.Battlefield.Leeching Licid.Activate(Bot3.Battlefield.Memnite)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Leeching Licid.Types = Enchantment
+? Bot1.Battlefield.Leeching Licid.Subtypes = Aura
+? Bot1.Battlefield.Leeching Licid.AttachedTo = Memnite
+! Bot1.Leeching Licid.Activate(Mana: short)
+[T5 Bot2.Main1]
+? Bot2.Life = 20
+[T6 Bot3.Main1]
+? Bot3.Life = 19
+[T7 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Leeching Licid.Activate
+? Bot1.Mana = {R}
+? Stack.Count = 0
+? Bot1.Battlefield.Leeching Licid.Types = Creature
+? Bot1.Battlefield.Leeching Licid.Subtypes = Licid
+? Bot1.Battlefield.Leeching Licid.AttachedTo = (absent)
+[T9 Bot3.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 19

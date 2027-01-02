@@ -1,0 +1,77 @@
+# Calming Licid: "{W}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature.
+# Attach it to target creature. You may pay {W} to end this effect." and "Enchanted creature can't attack." On the
+# turn it came it can't pay {T}. On turn 3 {R} does not pay for it, a Mox is no target, and {W} does: it is an Aura
+# and nothing else (CR 205.1a), and has lost the ability. Bot2's Memnite can't attack on turn 4, its Ornithopter can,
+# and Bot2 is not the one who may pay. On turn 5 Bot1 pays {W} - not {R} - a special action, so nothing goes on the
+# stack (CR 116.2c): Calming Licid is a creature again, still on the battlefield (CR 704.5p), and attacks that same
+# turn, as Bot1 has controlled it all along (CR 302.6). On turn 6 Memnite attacks.
+
+[Bot1 Deck]
+Black Lotus
+Calming Licid
+Mox Ruby
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Calming Licid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Battlefield.Calming Licid.Activate(Bot1.Battlefield.Calming Licid; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Calming Licid.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Calming Licid.Activate(Bot1.Battlefield.Mox Ruby)
+Bot1.Battlefield.Calming Licid.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Calming Licid.Types = Enchantment
+? Bot1.Battlefield.Calming Licid.Subtypes = Aura
+? Bot1.Battlefield.Calming Licid.AttachedTo = Memnite
+! Bot1.Calming Licid.Activate(Mana: short)
+! Bot1.Battlefield.Calming Licid.Activate(Bot2.Battlefield.Memnite)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+! Bot2.Calming Licid.Activate
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Calming Licid.Activate
+? Bot1.Mana = {R}
+? Stack.Count = 0
+? Bot1.Battlefield.Calming Licid.Types = Creature
+? Bot1.Battlefield.Calming Licid.Subtypes = Licid
+? Bot1.Battlefield.Calming Licid.AttachedTo = (absent)
+! Bot1.Calming Licid.Activate(Ability: #65)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Calming Licid > Bot2)
+Bot2.Block(Count: 0)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
+Bot2.Life = 18
+Bot1.Battlefield.Calming Licid.Power = 2

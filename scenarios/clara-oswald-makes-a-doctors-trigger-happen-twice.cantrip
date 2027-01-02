@@ -1,0 +1,78 @@
+# "If a triggered ability of a Doctor you control triggers, that ability triggers an additional time." (CR 603.2d) Bot1's Third Doctor
+# enters and its ability triggers twice: a Clue and a Food. Bot1's Elvish Visionary is no Doctor and draws one card. Bot2's Third
+# Doctor is not Bot1's and makes one token. Clara is no commander here, so nobody chose a color and she is colorless.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Clara Oswald
+Gleemox x3
+Elvish Visionary
+The Third Doctor
+Wastes x20
+
+[Bot2 Deck]
+Gleemox x4
+The Third Doctor
+Wastes x20
+
+[Actions]
+? Bot1.Hand.Clara Oswald.Colors = 
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Clara Oswald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clara Oswald.Colors = (absent)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.The Third Doctor.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Food)
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.The Third Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(The Third Doctor; The Third Doctor)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Clue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Food)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Clue Token.Types = Artifact
+Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield.The Third Doctor.Power = 4
+Bot2.Battlefield.The Third Doctor.Power = 3

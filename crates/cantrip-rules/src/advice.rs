@@ -1111,12 +1111,14 @@ fn describe_way(cards: &'static CardTable, state: &GameState, log: &[Record], op
         ActionKind::CastSpell if option.index > 0 => {
             cards.get(state.obj(source).card).ways.get(option.index as usize - 1).map_or("", |w| w.text)
         }
-        ActionKind::ActivateAbility if option.index >= PLAYER_SPECIAL_ACTION => state
-            .effects
-            .iter()
-            .find_map(|e| match e.kind {
-                EffectKind::PlayerSpecialAction { ability, .. } if e.source == source => Some(cards.ability(ability).text()),
-                _ => None,
+        // An action an effect allows is the one so numbered of the player whose effect it is: one source may allow several (Necrotic
+        // Ooze with the abilities of two Licids).
+        ActionKind::ActivateAbility if option.index >= PLAYER_SPECIAL_ACTION => (0..state.players.len())
+            .find_map(|p| {
+                crate::special::granted_special_actions(state, PlayerId(p as u8))
+                    .nth(usize::from(option.index - PLAYER_SPECIAL_ACTION))
+                    .filter(|action| action.source == source)
+                    .map(|action| cards.ability(action.ability).text())
             })
             // Else one no effect gives (a plot action for the card on top of its owner's library, a permanent's action for any
             // player): the one `own_special_actions` numbers so, for its source's owner first.

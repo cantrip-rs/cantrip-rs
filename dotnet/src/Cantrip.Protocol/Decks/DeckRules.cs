@@ -255,6 +255,37 @@ public static partial class DeckRules
         return [.. commanders.SelectMany(commander => commander.Identity)];
     }
 
+    /// <summary>Whether a card's color is chosen before the game begins if it is a commander, the choice applying as the deck is built (CR 903.4b).</summary>
+    public static bool ChoosesCommanderColor(CatalogCard card)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+        return card.Card.OracleText.Contains("is your commander, choose a color before the game begins.", StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// The color identities a deck may be held to. It is one, its commanders' (<see cref="IdentityOf"/>), unless a commander's color
+    /// is chosen (<see cref="ChoosesCommanderColor"/>): then it is that with a color more, any with which the most of the deck's cards
+    /// are within it or let in by a commander's own text (<see cref="LetsIn"/>). A deck is legal if one of them has every card of it.
+    /// </summary>
+    public static IReadOnlyList<HashSet<ColorView>> IdentitiesOf(IEnumerable<CatalogCard> commanders, IEnumerable<CatalogCard> deck)
+    {
+        ArgumentNullException.ThrowIfNull(commanders);
+        ArgumentNullException.ThrowIfNull(deck);
+        List<CatalogCard> named = [.. commanders];
+        HashSet<ColorView> printed = IdentityOf(named);
+        if (!named.Any(ChoosesCommanderColor))
+        {
+            return [printed];
+        }
+
+        List<CatalogCard> cards = [.. deck];
+        List<(HashSet<ColorView> Identity, int Within)> choices = [.. Enum.GetValues<ColorView>()
+            .Select(color => new HashSet<ColorView>(printed) { color })
+            .Select(identity => (identity, cards.Count(card => Within(card, identity) || named.Any(commander => LetsIn(commander, card)))))];
+        int most = choices.Max(choice => choice.Within);
+        return [.. choices.Where(choice => choice.Within == most).Select(choice => choice.Identity)];
+    }
+
     /// <summary>Whether a card fits a color identity: each of its own colors is among them (CR 903.5c).</summary>
     public static bool Within(CatalogCard card, IReadOnlySet<ColorView> identity)
     {
@@ -337,7 +368,8 @@ public static partial class DeckRules
             yield return $"{commanders[0].Name} and {commanders[1].Name} can't be commanders together: neither pairs with the other (partner, partner with, friends forever, choose a Background, Doctor's companion).";
         }
 
-        HashSet<ColorView> identity = IdentityOf(commanders);
+        HashSet<ColorView> identity = IdentitiesOf(commanders, deck.Main.Concat(deck.Side).Select(entry => entry.Card).Append(deck.Companion)
+            .Distinct(StringComparer.Ordinal).Select(name => cards.GetValueOrDefault(name)).OfType<CatalogCard>())[0];
         foreach (string outside in deck.Main.Concat(deck.Side).Select(entry => entry.Card).Distinct(StringComparer.Ordinal)
             .Where(name => cards.TryGetValue(name, out CatalogCard? card) && !Within(card, identity) && !commanders.Any(commander => LetsIn(commander, card))).Order(StringComparer.Ordinal))
         {

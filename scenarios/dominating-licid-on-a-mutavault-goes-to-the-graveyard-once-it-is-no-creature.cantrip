@@ -1,0 +1,49 @@
+# "... becomes an Aura enchantment with enchant creature": Dominating Licid enchants Bot1's Mutavault while it is a creature. In the
+# cleanup step the land is a creature no longer, so the Aura enchants what it can't and goes to the graveyard (CR 303.4c, 704.5m).
+
+[Bot1 Deck]
+Gleemox x4
+Dominating Licid
+Mutavault
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Dominating Licid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mutavault.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+! Bot1.Battlefield.Dominating Licid.Activate(Bot1.Battlefield.Mutavault; Ability: becomes an Aura)
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Dominating Licid.Activate(Bot1.Battlefield.Mutavault; Ability: becomes an Aura)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dominating Licid.AttachedTo = Mutavault
+[T3 Bot1.End]
+? Bot1.Battlefield.Dominating Licid.AttachedTo = Mutavault
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Dominating Licid
+Bot1.Battlefield.Mutavault.Types = Land

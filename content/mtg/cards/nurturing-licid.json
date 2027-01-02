@@ -1,0 +1,8 @@
+{
+  "name": "Nurturing Licid",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Licid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{G}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {G} to end this effect.\n{G}: Regenerate enchanted creature."
+}

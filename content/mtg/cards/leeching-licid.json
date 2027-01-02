@@ -1,0 +1,8 @@
+{
+  "name": "Leeching Licid",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Licid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {B} to end this effect.\nAt the beginning of the upkeep of enchanted creature's controller, this creature deals 1 damage to that player."
+}
