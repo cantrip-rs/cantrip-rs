@@ -1,0 +1,55 @@
+# "You" is One with Nature's controller: on Bot2's Grizzly Bears, which hit Bot1, it is Bot1 who searches and puts the Forest onto
+# the battlefield tapped. The next time Bot1 declines: nothing enters and nothing is shuffled.
+
+[Bot1 Deck]
+Black Lotus
+One with Nature
+Island x10
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.One with Nature.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T4 Bot2.CombatDamage]
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Shuffles = 1
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.CombatDamage]
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield = Forest; One with Nature
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
