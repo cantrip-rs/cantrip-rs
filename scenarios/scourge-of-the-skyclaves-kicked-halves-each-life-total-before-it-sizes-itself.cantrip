@@ -1,0 +1,39 @@
+# Bot1 is at 25 and Bot2 at 9, so the Scourge is -5/-5 in hand (the rulings: negative, in every zone). Kicked, its cast trigger
+# halves each life rounded up (13 and 5 lost) before it resolves: 12 and 4, so it enters as an 8/8.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Scourge of the Skyclaves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 25
+Bot2: 9
+
+[Actions]
+? Bot1.Hand.Scourge of the Skyclaves.Power = -5
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scourge of the Skyclaves.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 12
+? Bot2.Life = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scourge of the Skyclaves.Power = 8
+Bot1.Battlefield.Scourge of the Skyclaves.Toughness = 8

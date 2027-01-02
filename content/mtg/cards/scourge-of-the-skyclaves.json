@@ -1,0 +1,8 @@
+{
+  "name": "Scourge of the Skyclaves",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Demon",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Kicker {4}{B}\nWhen you cast this spell, if it was kicked, each player loses half their life, rounded up.\nScourge of the Skyclaves's power and toughness are each equal to 20 minus the highest life total among players."
+}

@@ -1,0 +1,27 @@
+# Unkicked, nothing is lost: with Bot1 at 14 and Bot2 at 17 it is a 3/3 (20 minus the highest total).
+
+[Bot1 Deck]
+Black Lotus
+Scourge of the Skyclaves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 14
+Bot2: 17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scourge of the Skyclaves.Cast(Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 17
+Bot1.Battlefield.Scourge of the Skyclaves.Power = 3
+Bot1.Battlefield.Scourge of the Skyclaves.Toughness = 3
