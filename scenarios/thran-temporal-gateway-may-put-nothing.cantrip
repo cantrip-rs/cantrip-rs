@@ -1,0 +1,33 @@
+# Thran Temporal Gateway: "You may put" (CR 608.2d): a Mox, historic as an artifact, is left in the hand.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Thran Temporal Gateway
+Mox Pearl
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thran Temporal Gateway.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Thran Temporal Gateway.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Mox Pearl = (absent)
+Bot1.Battlefield.Thran Temporal Gateway.Tapped = true

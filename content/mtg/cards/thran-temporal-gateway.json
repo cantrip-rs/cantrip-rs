@@ -1,0 +1,6 @@
+{
+  "name": "Thran Temporal Gateway",
+  "manaCost": "{4}",
+  "type": "Legendary Artifact",
+  "oracleText": "{4}, {T}: You may put a historic permanent card from your hand onto the battlefield. (Artifacts, legendaries, and Sagas are historic.)"
+}
