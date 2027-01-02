@@ -1,0 +1,42 @@
+# Look at the top three; a creature or land card may be revealed and put into your hand (the Island here), not the Bolt; the rest
+# go on the bottom in the order chosen (CR 401.4). A second one takes nothing.
+
+[Bot1 Deck]
+Adventurous Impulse
+Adventurous Impulse
+Mox Emerald
+Black Lotus
+Forest
+Forest
+Forest
+Lightning Bolt
+Island
+Mountain
+Memnite
+Shock
+Plains
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Adventurous Impulse.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Lightning Bolt | Island; Mountain)
+Bot1.Arrange(Island | Lightning Bolt; Mountain)
+? Bot1.Hand.Island.Colors.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Adventurous Impulse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Memnite; Shock; Plains)
+
+[Expect]
+Bot1.Library = Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Lightning Bolt; Mountain; Memnite; Shock; Plains
+Bot1.Graveyard.Count = 3
