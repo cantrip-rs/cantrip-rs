@@ -1,0 +1,6 @@
+{
+  "name": "Argent Dais",
+  "manaCost": "{1}{W}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters with two oil counters on it.\nWhenever two or more creatures attack, put an oil counter on this artifact.\n{2}, {T}, Remove two oil counters from this artifact: Exile another target nonland permanent. Its controller draws two cards."
+}
