@@ -1,0 +1,6 @@
+{
+  "name": "Magnetic Theft",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Attach target Equipment to target creature. (Control of the Equipment doesn't change.)"
+}
