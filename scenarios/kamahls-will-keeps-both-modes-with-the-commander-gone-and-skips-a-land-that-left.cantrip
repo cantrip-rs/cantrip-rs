@@ -1,0 +1,75 @@
+# Both modes are chosen with the commander, Raging Goblin, on the battlefield. In response Bot1 sacrifices one targeted Forest and
+# Bot2 kills the Goblin: both modes still happen (the 2020-11-10 rulings). The other Forest becomes a 1/1, and it and Memnite, the
+# creatures Bot1 controls then, deal 2 damage to Serra Angel.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Forest
+Black Lotus
+Memnite
+Forest
+Mox Pearl
+Mox Sapphire
+Kamahl's Will
+Zuran Orb
+Forest x31
+[Bot2 Commander]
+Memnite
+[Bot2 Deck]
+Serra Angel
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Shock
+Mountain x35
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kamahl's Will.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Forest#1; Forest#2)
+Bot1.Target(Serra Angel)
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Forest#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Raging Goblin = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Serra Angel.Damage = 2
+Bot1.Battlefield.Forest.Power = 1
+Bot1.Battlefield.Forest.Types = Land; Creature

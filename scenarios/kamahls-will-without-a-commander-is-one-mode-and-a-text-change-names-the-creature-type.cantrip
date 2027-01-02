@@ -1,0 +1,41 @@
+# No commander: only one mode may be chosen. Artificial Evolution changes the spell's Elemental to Goblin on the stack, so the
+# Island becomes a 1/1 Goblin land creature until end of turn, and is an ordinary Island the next turn.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Kamahl's Will
+Artificial Evolution
+Island x9
+[Bot2 Deck]
+Mountain x14
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kamahl's Will.Cast
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+Bot1.Target(Island)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Kamahl's Will)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Subtypes = Goblin; Island
+? Bot1.Battlefield.Island.Power = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Island.Subtypes = Island
+Bot1.Battlefield.Island.Types = Land

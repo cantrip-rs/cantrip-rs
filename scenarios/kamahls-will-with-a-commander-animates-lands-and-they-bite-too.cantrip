@@ -1,0 +1,78 @@
+# Bot1 controls its commander, Raging Goblin, so it chooses both modes. Both Forests (tapped to pay) become 1/1 Elemental
+# creatures that are still lands, and then each of Bot1's four creatures deals 1 damage to Serra Angel, which dies.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Forest
+Black Lotus
+Memnite
+Forest
+Mox Pearl
+Mox Sapphire
+Kamahl's Will
+Forest x32
+[Bot2 Commander]
+Memnite
+[Bot2 Deck]
+Serra Angel
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mountain x36
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kamahl's Will.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Forest#1; Forest#2)
+Bot1.Target(Serra Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Serra Angel = (absent)
+Bot1.Battlefield.Forest#1.Subtypes = Elemental; Forest
+Bot1.Battlefield.Forest#1.Types = Land; Creature
+Bot1.Battlefield.Forest#1.Power = 1
+Bot1.Battlefield.Forest#1.Keywords = Haste; Indestructible; Vigilance
+Bot1.Battlefield.Forest#2.Power = 1
+Bot1.Battlefield.Forest#2.Keywords = Haste; Indestructible; Vigilance
