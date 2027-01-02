@@ -1,0 +1,6 @@
+{
+  "name": "Deluge",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Tap all creatures without flying."
+}
