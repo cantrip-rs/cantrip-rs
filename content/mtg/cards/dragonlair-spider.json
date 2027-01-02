@@ -1,0 +1,11 @@
+{
+  "name": "Dragonlair Spider",
+  "manaCost": "{2}{R}{R}{G}{G}",
+  "type": "Creature — Spider",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Reach\nWhenever an opponent casts a spell, create a 1/1 green Insect creature token.",
+  "keywords": [
+    "Reach"
+  ]
+}

@@ -1,0 +1,83 @@
+# Dragonlair Spider: "Whenever an opponent casts a spell, create a 1/1 green Insect creature token." Bot1's own spell
+# triggers nothing; Bot2's Memnite does, and the Insect is there while Memnite waits (the ruling). Bot2's Suntail Hawk,
+# countered, still leaves an Insect (the ruling). The Spider blocks the Mox-cast Hawk with reach.
+
+[Variant]
+Bot1: hand 10; maximum 40
+Bot2: hand 6; maximum 40
+
+[Bot1 Deck]
+Gleemox x3
+Dragonlair Spider
+Black Lotus
+Mana Leak
+Mox Sapphire
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Memnite
+Suntail Hawk
+Suntail Hawk
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dragonlair Spider.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Insect Token.Power = 1
+? Bot1.Battlefield.Insect Token.Colors = Green
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mana Leak.Cast(Stack.Suntail Hawk)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+? Bot2.Graveyard = Suntail Hawk
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Suntail Hawk > Bot1)
+Bot1.Block(Dragonlair Spider > Suntail Hawk)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Suntail Hawk = (absent)
