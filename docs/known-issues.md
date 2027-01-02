@@ -60,6 +60,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-158](#ki-158-the-client-shows-no-melded-faces-text-for-a-meld-card-outside-the-battlefield) | The client shows no melded face's text for a meld card outside the battlefield | Pri-2 | Open |
 | [KI-177](#ki-177-the-simple-auto-player-stops-mid-payment-with-gaeas-cradle-and-mox-emerald) | The simple auto player stops mid-payment with Gaea's Cradle and Mox Emerald | Pri-3 | Open |
 | [KI-3](#ki-3-engine-paths-no-scenario-runs) | Engine paths no scenario runs | Pri-3 | Fix queued |
+| [KI-658](#ki-658-the-ai-encoder-cannot-tell-a-choice-of-who-attacks-for-another-player-from-a-declaration-of-attackers) | The AI encoder cannot tell a choice of who attacks for another player from a declaration of attackers | Pri-3 | Open |
 | [KI-35](#ki-35-the-tactical-bot-counts-no-summoning-sick-creature-as-a-mana-source-under-shang-chi) | The tactical bot counts no summoning-sick creature as a mana source under Shang-Chi | Pri-3 | Open |
 | [KI-49](#ki-49-the-tactical-bot-does-not-know-infect-or-poison) | The tactical bot does not know infect or poison | Pri-3 | Open |
 | [KI-57](#ki-57-the-tactical-bot-does-not-know-islandwalk) | The tactical bot does not know islandwalk | Pri-3 | Open |
@@ -1419,6 +1420,22 @@ whole-corpus run counts (`cargo test --profile checked -p cantrip-ai --test reco
 `rabid-attack-targets-past-255-of-any-number-of-creatures`, `altar-of-the-wretched-crafts-with-past-255-creatures` and
 `guide-of-souls-banks-energy-past-255-and-pays-from-all-of-it`,
 which `scenarios_that_once_failed_record` checks.
+
+### KI-658: The AI encoder cannot tell a choice of who attacks for another player from a declaration of attackers
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-3 | Open | client | 2027-01-01, the review of Master Warcraft |
+
+**Notes.** The engine is right; only what the network sees is short. Under Master Warcraft ("You choose which creatures attack
+this turn") one player chooses who attacks, and the active player then chooses what each attacks and pays (CR 508.1).
+`crates/cantrip-ai/src/ask.rs` and `cantrip-obs` encode both as an ordinary declaration of attackers: nothing says that only
+who attacks is asked, or which declarations were refused for a cost. Whether they show the blocks refused the same way
+(`BlockRequirements::refused`; Melee, Odric, Master Tactician) was not checked. The answers stay legal. A fix adds the facts to the
+encoding, which needs a model trained with them.
+
+**Scenarios.**
+- [`scenarios/master-warcraft-a-group-whose-cost-to-attack-isnt-paid-is-not-chosen-again.cantrip`](../scenarios/master-warcraft-a-group-whose-cost-to-attack-isnt-paid-is-not-chosen-again.cantrip) - the question as a player gets it.
 
 ### KI-142: The AI encoder cannot tell apart options that differ only by their grant, or a companion from exiling to pay
 
