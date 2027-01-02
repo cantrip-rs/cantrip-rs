@@ -1,0 +1,70 @@
+# Valeria Richards: "Noncreature spells you cast cost {1} less to cast. Whenever you cast your first noncreature spell each turn,
+# draw a card." On turn 1 a Mox is the second one, after the Lotus cast before Valeria entered, and draws nothing. On turn 3 Think
+# Twice ({1}{U}) costs {U} and draws, and a second one doesn't; a creature spell is not cheaper; Bot2's spell isn't either. On
+# turn 5 the first one, Think Twice from the graveyard ({2}{U} less {1}), draws again.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Valeria Richards, Precocious
+Think Twice
+Think Twice
+Grizzly Bears
+Mox Emerald
+Island
+Island x16
+
+[Bot2 Deck]
+Island
+Think Twice
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Valeria Richards, Precocious.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Valeria Richards, Precocious.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Hand.Think Twice.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Think Twice.Cast
+? Bot1.Mana = {G}
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Think Twice.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Think Twice#1.Cast(Ability: Flashback)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Valeria Richards, Precocious.Toughness = 3
+Bot1.Battlefield.Valeria Richards, Precocious.Supertypes = Legendary
+Bot1.Hand.Count = 7
+Bot1.Battlefield.Valeria Richards, Precocious.Power = 3

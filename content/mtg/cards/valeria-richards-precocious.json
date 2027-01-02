@@ -1,0 +1,8 @@
+{
+  "name": "Valeria Richards, Precocious",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Human Scientist Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Noncreature spells you cast cost {1} less to cast.\nWhenever you cast your first noncreature spell each turn, draw a card."
+}
