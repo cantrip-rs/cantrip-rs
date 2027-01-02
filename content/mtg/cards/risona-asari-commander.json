@@ -1,0 +1,11 @@
+{
+  "name": "Risona, Asari Commander",
+  "manaCost": "{1}{R}{W}",
+  "type": "Legendary Creature — Human Samurai",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\nWhenever Risona deals combat damage to a player, if it doesn't have an indestructible counter on it, put an indestructible counter on it.\nWhenever combat damage is dealt to you, remove an indestructible counter from Risona.",
+  "keywords": [
+    "Haste"
+  ]
+}

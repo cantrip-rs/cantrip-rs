@@ -1,0 +1,45 @@
+# Risona blocks Hill Giant and takes lethal damage while Memnite hits Bot1: the indestructible counter holds it until the
+# trigger removes it, and then it dies (ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Risona, Asari Commander
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Hill Giant
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Risona, Asari Commander.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Risona, Asari Commander > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1; Memnite > Bot1)
+Bot1.Block(Risona, Asari Commander > Hill Giant)
+[T4 Bot2.Damage]
+? Bot1.Battlefield.Risona, Asari Commander.Damage = 3
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Risona, Asari Commander = (absent)
+Bot1.Life = 19

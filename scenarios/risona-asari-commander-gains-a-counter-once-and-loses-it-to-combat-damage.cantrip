@@ -1,0 +1,52 @@
+# Risona: haste; "deals combat damage to a player, if it doesn't have an indestructible counter on it, put" one: a second hit
+# adds none. Shock on Bot1 is not combat damage; Bot2's attacker is, and the counter comes off.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Risona, Asari Commander
+Island x16
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Shock
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Risona, Asari Commander.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Risona, Asari Commander.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Risona, Asari Commander > Bot2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Risona, Asari Commander.Counters.Indestructible = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Risona, Asari Commander.Counters.Indestructible = 1
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Risona, Asari Commander > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Risona, Asari Commander.Counters.Indestructible = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Risona, Asari Commander.Power = 3
+Bot1.Battlefield.Risona, Asari Commander.Toughness = 3
+Bot1.Battlefield.Risona, Asari Commander.Supertypes = Legendary
+Bot1.Battlefield.Risona, Asari Commander.Counters.Indestructible = (absent)
+Bot1.Life = 17
+Bot2.Life = 14
