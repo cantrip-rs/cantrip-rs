@@ -1,0 +1,34 @@
+# Visions of Phyrexia: any card played from exile counts (ruling), not only the one it exiled: a suspended Rift Bolt cast in the
+# upkeep of turn 3, which makes no token beside turn 1's.
+
+[Bot1 Deck]
+Black Lotus
+Visions of Phyrexia
+Rift Bolt
+Mox Ruby
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Visions of Phyrexia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rift Bolt.Activate(Ability: Suspend)
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2)
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Powerstone Token.Tapped = false
+Bot1.Battlefield.Powerstone Token#2 = (absent)

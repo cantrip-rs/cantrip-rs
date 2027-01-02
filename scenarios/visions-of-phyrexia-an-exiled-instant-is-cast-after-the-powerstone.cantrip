@@ -1,0 +1,43 @@
+# Visions of Phyrexia: an instant exiled can be cast in the end step after the last ability has made its token (ruling), paying
+# its costs: Think Twice for two Islands.
+
+[Bot1 Deck]
+Black Lotus
+Visions of Phyrexia
+Island
+Island
+Island
+Island
+Island
+Think Twice
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Visions of Phyrexia.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Powerstone Token#2.Tapped = true
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Exile.Think Twice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot1.Graveyard = Think Twice; Black Lotus

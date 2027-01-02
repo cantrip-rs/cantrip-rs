@@ -1,0 +1,48 @@
+# Visions of Phyrexia: "At the beginning of your upkeep, exile the top card of your library. You may play that card this turn. At
+# the beginning of your end step, if you didn't play a card from exile this turn, create a tapped Powerstone token." Turn 1: a
+# token. Turn 3 the Forest is played from exile: none. Turn 5 the next one isn't: a second, tapped.
+
+[Bot1 Deck]
+Black Lotus
+Visions of Phyrexia
+Island
+Island
+Island
+Island
+Island
+Forest
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Visions of Phyrexia.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Visions of Phyrexia.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Powerstone Token.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Exile.Forest.Play
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Visions of Phyrexia.Types = Enchantment
+Bot1.Battlefield.Powerstone Token#2.Tapped = true
+Bot1.Battlefield.Powerstone Token#3 = (absent)
+Bot1.Battlefield.Forest.Tapped = false
+Exile = Island
